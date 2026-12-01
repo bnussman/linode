@@ -4,7 +4,7 @@ import { fixNulls } from "./transform-2";
 import { moveApiVersionToServerUrl } from "./transform-3";
 import { removeBrokenSchemas } from "./transform-4";
 
-const OPEN_API_SPEC_URL = 'https://raw.githubusercontent.com/linode/linode-api-docs/refs/heads/development/openapi.json';
+const OPEN_API_SPEC_URL = 'https://raw.githubusercontent.com/linode/linode-api-openapi/refs/heads/main/openapi.json';
 
 const response = await fetch(OPEN_API_SPEC_URL);
 

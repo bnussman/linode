@@ -30,8 +30,8 @@ export const accountSchema = z.object({
         ]).optional(),
         summary: z.string().optional(),
         this_month_credit_remaining: z.string().optional()
-    }).readonly()).readonly().optional(),
-    active_since: z.iso.datetime().readonly().optional(),
+    })).readonly().optional(),
+    active_since: z.string().readonly().optional(),
     address_1: z.string().max(64).optional(),
     address_2: z.string().max(64).optional(),
     balance: z.number().readonly().optional(),
@@ -42,11 +42,11 @@ export const accountSchema = z.object({
     company: z.string().max(128).optional(),
     country: z.string().optional(),
     credit_card: z.object({
-        expiry: z.string().optional(),
-        last_four: z.string().optional()
+        expiry: z.string().nullish(),
+        last_four: z.string().nullish()
     }).readonly().optional(),
     email: z.string().max(128).optional(),
-    euuid: z.uuid().readonly().optional(),
+    euuid: z.string().readonly().optional(),
     first_name: z.string().max(50).optional(),
     last_name: z.string().max(50).optional(),
     phone: z.string().max(32).optional(),
@@ -75,7 +75,7 @@ export const accountSettingsSchema = z.object({
         'linode_default_but_legacy_config_allowed',
         'linode_only'
     ]).optional(),
-    longview_subscription: z.string().readonly().optional(),
+    longview_subscription: z.string().readonly().nullish(),
     maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']).optional(),
     managed: z.boolean().readonly().optional(),
     network_helper: z.boolean().optional(),
@@ -83,7 +83,8 @@ export const accountSettingsSchema = z.object({
         'disabled',
         'suspended',
         'active'
-    ]).readonly().optional().default('disabled')
+    ]).readonly().optional().default('disabled'),
+    tfa_enforced: z.boolean().optional()
 });
 
 /**
@@ -93,7 +94,7 @@ export const addedEmptyObjSchema = z.record(z.string(), z.unknown());
 
 export const addedGetAccountLogins200Schema = z.object({
     data: z.array(z.object({
-        datetime: z.iso.datetime().readonly().optional(),
+        datetime: z.string().readonly().optional(),
         id: z.int().readonly().optional(),
         ip: z.string().readonly().optional(),
         restricted: z.boolean().readonly().optional(),
@@ -110,16 +111,15 @@ export const addedGetAvailability200Schema = z.object({
         available: z.array(z.string()).readonly().optional(),
         region: z.string().readonly().optional(),
         unavailable: z.array(z.string()).readonly().optional()
-    })).optional()
-}).and(z.object({
+    })).optional(),
     page: z.int().readonly().optional(),
     pages: z.int().readonly().optional(),
     results: z.int().readonly().optional()
-}));
+});
 
 export const addedGetChildAccounts200Schema = z.object({
     data: z.array(z.object({
-        active_since: z.iso.datetime().readonly().optional(),
+        active_since: z.string().readonly().optional(),
         address_1: z.string().max(64).optional(),
         address_2: z.string().max(64).optional(),
         balance: z.number().readonly().optional(),
@@ -134,13 +134,13 @@ export const addedGetChildAccounts200Schema = z.object({
             last_four: z.string().optional()
         }).readonly().optional(),
         email: z.string().max(128).optional(),
-        euuid: z.uuid().readonly().optional(),
+        euuid: z.string().readonly().optional(),
         first_name: z.string().max(50).optional(),
         last_name: z.string().max(50).optional(),
         phone: z.string().max(32).optional(),
         state: z.string().max(24).optional(),
         tax_id: z.string().max(25).optional(),
-        zip: z.string().optional()
+        zip: z.string().max(10).optional()
     })).optional(),
     page: z.int().readonly().optional(),
     pages: z.int().readonly().optional(),
@@ -167,31 +167,26 @@ export const addedGetClients200Schema = z.object({
 });
 
 export const addedGetEnrolledBetaPrograms200Schema = z.object({
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
-}).and(z.object({
     data: z.array(z.object({
         description: z.string().readonly().nullish(),
-        ended: z.iso.datetime().readonly().nullish(),
-        enrolled: z.iso.datetime().readonly().optional(),
+        ended: z.string().readonly().nullish(),
+        enrolled: z.string().readonly().optional(),
         id: z.string().optional(),
         label: z.string().readonly().optional(),
-        started: z.iso.datetime().readonly().optional()
-    })).optional()
-}));
-
-export const addedGetEntityTransfers200Schema = z.object({
+        started: z.string().readonly().optional()
+    })).optional(),
     page: z.int().readonly().optional(),
     pages: z.int().readonly().optional(),
     results: z.int().readonly().optional()
-}).and(z.object({
+});
+
+export const addedGetEntityTransfers200Schema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().optional(),
+        created: z.string().optional(),
         entities: z.object({
             linodes: z.array(z.int()).optional()
         }).optional(),
-        expiry: z.iso.datetime().optional(),
+        expiry: z.string().optional(),
         is_sender: z.boolean().optional(),
         status: z.enum([
             'accepted',
@@ -202,19 +197,22 @@ export const addedGetEntityTransfers200Schema = z.object({
             'stale'
         ]).optional(),
         token: z.uuid().optional(),
-        updated: z.iso.datetime().optional()
-    })).optional()
-}));
+        updated: z.string().optional()
+    })).optional(),
+    page: z.int().readonly().optional(),
+    pages: z.int().readonly().optional(),
+    results: z.int().readonly().optional()
+});
 
 export const addedGetInvoiceItems200Schema = z.object({
     data: z.array(z.object({
         amount: z.number().readonly().optional(),
-        from: z.iso.datetime().readonly().optional(),
+        from: z.string().readonly().optional(),
         label: z.string().readonly().optional(),
         quantity: z.int().readonly().optional(),
         region: z.string().readonly().nullish(),
         tax: z.number().readonly().optional(),
-        to: z.iso.datetime().readonly().optional(),
+        to: z.string().readonly().optional(),
         total: z.number().readonly().optional(),
         type: z.enum(['hourly', 'misc']).readonly().optional(),
         unit_price: z.string().readonly().optional()
@@ -227,7 +225,7 @@ export const addedGetInvoiceItems200Schema = z.object({
 export const addedGetInvoices200Schema = z.object({
     data: z.array(z.object({
         billing_source: z.enum(['akamai', 'linode']).readonly().optional(),
-        date: z.iso.datetime().readonly().optional(),
+        date: z.string().readonly().optional(),
         id: z.int().readonly().optional(),
         label: z.string().readonly().optional(),
         subtotal: z.number().readonly().optional(),
@@ -285,8 +283,8 @@ export const addedGetNotifications200Schema = z.object({
             'security_reboot_maintenance_scheduled',
             'tax_id_verifying'
         ]).optional(),
-        until: z.iso.datetime().nullish(),
-        when: z.iso.datetime().nullish()
+        until: z.string().nullish(),
+        when: z.string().nullish()
     })).optional(),
     page: z.int().readonly().optional(),
     pages: z.int().readonly().optional(),
@@ -294,32 +292,40 @@ export const addedGetNotifications200Schema = z.object({
 });
 
 export const addedGetPaymentMethods200Schema = z.object({
-    data: z.array(z.object({
-        created: z.iso.datetime().readonly().optional(),
-        data: z.union([
-            z.object({
+    data: z.array(z.union([
+        z.object({
+            created: z.string().readonly().optional(),
+            data: z.object({
                 card_type: z.string().readonly().optional(),
                 expiry: z.string().readonly().optional(),
                 last_four: z.string().readonly().optional()
-            }),
-            z.object({
+            }).optional(),
+            id: z.int().optional(),
+            is_default: z.boolean().optional(),
+            type: z.enum(['credit_card']).optional()
+        }),
+        z.object({
+            created: z.string().readonly().optional(),
+            data: z.object({
                 card_type: z.string().readonly().optional(),
                 expiry: z.string().readonly().optional(),
                 last_four: z.string().readonly().optional()
-            }),
-            z.object({
+            }).optional(),
+            id: z.int().optional(),
+            is_default: z.boolean().optional(),
+            type: z.enum(['google_pay']).optional()
+        }),
+        z.object({
+            created: z.string().readonly().optional(),
+            data: z.object({
                 email: z.string().readonly().optional(),
                 paypal_id: z.string().readonly().optional()
-            })
-        ]).optional(),
-        id: z.int().optional(),
-        is_default: z.boolean().optional(),
-        type: z.enum([
-            'credit_card',
-            'google_pay',
-            'paypal'
-        ]).optional()
-    })).optional(),
+            }).optional(),
+            id: z.int().optional(),
+            is_default: z.boolean().optional(),
+            type: z.enum(['paypal']).optional()
+        })
+    ])).optional(),
     page: z.int().readonly().optional(),
     pages: z.int().readonly().optional(),
     results: z.int().readonly().optional()
@@ -327,9 +333,9 @@ export const addedGetPaymentMethods200Schema = z.object({
 
 export const addedGetPayments200Schema = z.object({
     data: z.array(z.object({
-        date: z.iso.datetime().readonly().optional(),
+        date: z.string().readonly().optional(),
         id: z.int().readonly().optional(),
-        usd: z.int().readonly().optional()
+        usd: z.number().readonly().optional()
     })).optional(),
     page: z.int().readonly().optional(),
     pages: z.int().readonly().optional(),
@@ -338,11 +344,11 @@ export const addedGetPayments200Schema = z.object({
 
 export const addedGetServiceTransfers200Schema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().optional(),
+        created: z.string().optional(),
         entities: z.object({
             linodes: z.array(z.int()).optional()
         }).optional(),
-        expiry: z.iso.datetime().optional(),
+        expiry: z.string().optional(),
         is_sender: z.boolean().optional(),
         status: z.enum([
             'accepted',
@@ -353,52 +359,38 @@ export const addedGetServiceTransfers200Schema = z.object({
             'stale'
         ]).optional(),
         token: z.uuid().optional(),
-        updated: z.iso.datetime().optional()
+        updated: z.string().optional()
     })).optional(),
     page: z.int().readonly().optional(),
     pages: z.int().readonly().optional(),
     results: z.int().readonly().optional()
 });
 
-export const addedGetUser200Schema = z.object({
-    email: z.email().optional(),
-    last_login: z.object({
-        login_datetime: z.iso.datetime().readonly().optional(),
-        status: z.enum(['successful', 'failed']).readonly().optional()
-    }).readonly().nullish(),
-    password_created: z.iso.datetime().readonly().nullish(),
-    restricted: z.boolean().optional(),
-    ssh_keys: z.array(z.string()).readonly().optional(),
-    tfa_enabled: z.boolean().readonly().optional(),
-    username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/).optional(),
-    verified_phone_number: z.string().readonly().nullish()
-}).and(z.object({
-    user_type: z.enum([
-        'parent',
-        'child',
-        'proxy',
-        'default'
-    ]).readonly().optional()
-}));
-
 export const addedGetUsers200Schema = z.object({
     data: z.array(z.object({
         email: z.email().optional(),
         last_login: z.object({
-            login_datetime: z.iso.datetime().readonly().optional(),
+            login_datetime: z.string().readonly().optional(),
             status: z.enum(['successful', 'failed']).readonly().optional()
         }).readonly().nullish(),
-        password_created: z.iso.datetime().readonly().nullish(),
+        password_created: z.string().readonly().nullish(),
         restricted: z.boolean().optional(),
         ssh_keys: z.array(z.string()).readonly().optional(),
         tfa_enabled: z.boolean().readonly().optional(),
+        tfa_enforced: z.boolean().optional(),
+        user_type: z.enum([
+            'parent',
+            'child',
+            'delegate',
+            'default'
+        ]).readonly().optional(),
         username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/).optional(),
         verified_phone_number: z.string().readonly().nullish()
     }).and(z.object({
         user_type: z.enum([
             'parent',
             'child',
-            'proxy',
+            'delegate',
             'default'
         ]).readonly().optional()
     }))).optional(),
@@ -408,7 +400,7 @@ export const addedGetUsers200Schema = z.object({
 });
 
 /**
- * The Beta Program ID to enroll in for your Account.
+ * The unique identifier for the Beta program.
  */
 export const addedPostBetaProgramSchema = z.object({
     id: z.string()
@@ -422,20 +414,8 @@ export const addedPostCancelAccount200Schema = z.object({
     survey_link: z.string().optional()
 });
 
-export const addedPostCancelAccount409Schema = z.object({
-    errors: z.array(z.object({
-        reason: z.string().optional()
-    })).optional()
-});
-
-export const addedPostCancelAccount504Schema = z.object({
-    errors: z.array(z.object({
-        reason: z.string().optional()
-    })).optional()
-});
-
 /**
- * A third-party application registered to Linode that users may log into with their Linode account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a User's account for the purposes of their application.
+ * A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth client, a third-party developer may be given access to some or all of a user's account to deploy their application.
  */
 export const addedPostClientSchema = z.object({
     id: z.string().readonly().optional(),
@@ -468,14 +448,14 @@ export const addedPostPaymentSchema = z.object({
 });
 
 /**
- * Payment Method Request Object.
+ * Payment method request object.
  */
 export const addedPostPaymentMethodSchema = z.object({
     data: z.object({
         card_number: z.string().min(14).max(24),
         cvv: z.string().min(3).max(4),
         expiry_month: z.int().gte(1).lte(12),
-        expiry_year: z.int()
+        expiry_year: z.int().gte(2026).lte(2050)
     }),
     is_default: z.boolean(),
     type: z.enum(['credit_card'])
@@ -497,37 +477,16 @@ export const addedPostServiceTransferSchema = z.object({
 export const addedPostUserSchema = z.object({
     email: z.email(),
     last_login: z.object({
-        login_datetime: z.iso.datetime().readonly().optional(),
+        login_datetime: z.string().readonly().optional(),
         status: z.enum(['successful', 'failed']).readonly().optional()
     }).readonly().nullish(),
-    password_created: z.iso.datetime().readonly().nullish(),
+    password_created: z.string().readonly().nullish(),
     restricted: z.boolean().optional(),
     ssh_keys: z.array(z.string()).readonly().optional(),
     tfa_enabled: z.boolean().readonly().optional(),
     username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/),
     verified_phone_number: z.string().readonly().nullish()
 });
-
-export const addedPutUser200Schema = z.object({
-    email: z.email().optional(),
-    last_login: z.object({
-        login_datetime: z.iso.datetime().readonly().optional(),
-        status: z.enum(['successful', 'failed']).readonly().optional()
-    }).readonly().nullish(),
-    password_created: z.iso.datetime().readonly().nullish(),
-    restricted: z.boolean().optional(),
-    ssh_keys: z.array(z.string()).readonly().optional(),
-    tfa_enabled: z.boolean().readonly().optional(),
-    username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/).optional(),
-    verified_phone_number: z.string().readonly().nullish()
-}).and(z.object({
-    user_type: z.enum([
-        'parent',
-        'child',
-        'proxy',
-        'default'
-    ]).readonly().optional()
-}));
 
 /**
  * Acknowledgment status for agreements on your account. When acknowledging any agreements, set them to `true` and omit any remainders.
@@ -540,22 +499,22 @@ export const agreementsSchema = z.object({
 });
 
 /**
- * An object representing an enrolled Beta Program for the Account.
+ * An object representing an enrolled Beta program for your account.
  */
 export const betaProgramEnrolledSchema = z.object({
     description: z.string().readonly().nullish(),
-    ended: z.iso.datetime().readonly().nullish(),
-    enrolled: z.iso.datetime().readonly().optional(),
+    ended: z.string().readonly().nullish(),
+    enrolled: z.string().readonly().optional(),
     id: z.string().optional(),
     label: z.string().readonly().optional(),
-    started: z.iso.datetime().readonly().optional()
+    started: z.string().readonly().optional()
 });
 
 /**
  * Child account object.
  */
 export const childAccountSchema = z.object({
-    active_since: z.iso.datetime().readonly().optional(),
+    active_since: z.string().readonly().optional(),
     address_1: z.string().max(64).optional(),
     address_2: z.string().max(64).optional(),
     balance: z.number().readonly().optional(),
@@ -570,13 +529,13 @@ export const childAccountSchema = z.object({
         last_four: z.string().optional()
     }).readonly().optional(),
     email: z.string().max(128).optional(),
-    euuid: z.uuid().readonly().optional(),
+    euuid: z.string().readonly().optional(),
     first_name: z.string().max(50).optional(),
     last_name: z.string().max(50).optional(),
     phone: z.string().max(32).optional(),
     state: z.string().max(24).optional(),
     tax_id: z.string().max(25).optional(),
-    zip: z.string().optional()
+    zip: z.string().max(10).optional()
 });
 
 /**
@@ -586,7 +545,7 @@ export const creditCardSchema = z.object({
     card_number: z.string().min(14).max(24),
     cvv: z.string().min(3).max(4),
     expiry_month: z.int().gte(1).lte(12),
-    expiry_year: z.int()
+    expiry_year: z.int().gte(2026).lte(2050)
 });
 
 /**
@@ -601,16 +560,19 @@ export const creditCardDataSchema = z.object({
 });
 
 /**
- * __Read-only__ Additional details regarding the Beta Program.
+ * __Read-only__ Additional details regarding the Beta program.
  */
 export const descriptionSchema = z.string().readonly().nullable();
 
 /**
- * __Filterable__, __Read-only__ The date-time that the Beta Program ended.
- *
- * `null` indicates that the Beta Program is ongoing.
+ * This user's email address. Akamai uses this address for account management communications.
  */
-export const endedSchema = z.iso.datetime().readonly().nullable();
+export const emailSchema = z.email();
+
+/**
+ * __Filterable__, __Read-only__ The date-time that the Beta program ended. A value of `null` indicates that the Beta program is ongoing.
+ */
+export const endedSchema = z.string().readonly().nullable();
 
 /**
  * A collection of the entities to include in this transfer request, separated by type.
@@ -623,11 +585,11 @@ export const entitiesSchema = z.object({
  * An object representing an Entity Transfer.
  */
 export const entityTransferSchema = z.object({
-    created: z.iso.datetime().optional(),
+    created: z.string().optional(),
     entities: z.object({
         linodes: z.array(z.int()).optional()
     }).optional(),
-    expiry: z.iso.datetime().optional(),
+    expiry: z.string().optional(),
     is_sender: z.boolean().optional(),
     status: z.enum([
         'accepted',
@@ -638,7 +600,7 @@ export const entityTransferSchema = z.object({
         'stale'
     ]).optional(),
     token: z.uuid().optional(),
-    updated: z.iso.datetime().optional()
+    updated: z.string().optional()
 });
 
 /**
@@ -668,8 +630,6 @@ export const eventSchema = z.object({
         'database_create',
         'database_delete',
         'database_update',
-        'database_failed',
-        'database_degraded',
         'database_create_failed',
         'database_update_failed',
         'database_backup_create',
@@ -712,6 +672,10 @@ export const eventSchema = z.object({
         'firewall_device_add',
         'firewall_device_remove',
         'firewall_rules_update',
+        'firewall_ruleset_create',
+        'firewall_ruleset_firewall_update',
+        'firewall_ruleset_update',
+        'firewall_ruleset_delete',
         'host_reboot',
         'image_delete',
         'image_update',
@@ -748,14 +712,14 @@ export const eventSchema = z.object({
         'linode_config_create',
         'linode_config_delete',
         'linode_config_update',
-        'lke_control_plane_acl_create',
-        'lke_control_plane_acl_update',
-        'lke_control_plane_acl_delete',
         'lke_cluster_create',
         'lke_cluster_update',
         'lke_cluster_delete',
         'lke_cluster_recycle',
         'lke_cluster_regenerate',
+        'lke_control_plane_acl_create',
+        'lke_control_plane_acl_update',
+        'lke_control_plane_acl_delete',
         'lke_node_create',
         'lke_node_delete',
         'lke_node_recycle',
@@ -771,6 +735,11 @@ export const eventSchema = z.object({
         'managed_enabled',
         'managed_service_create',
         'managed_service_delete',
+        'natgateway_create',
+        'natgateway_delete',
+        'natgateway_update',
+        'natgateway_add_address',
+        'natgateway_remove_address',
         'nodebalancer_create',
         'nodebalancer_delete',
         'nodebalancer_update',
@@ -798,6 +767,11 @@ export const eventSchema = z.object({
         'placement_group_unassign',
         'placement_group_update',
         'profile_update',
+        'reserved_ip_assign',
+        'reserved_ip_create',
+        'reserved_ip_delete',
+        'reserved_ip_unassign',
+        'reserved_ip_update',
         'stackscript_create',
         'stackscript_delete',
         'stackscript_update',
@@ -840,23 +814,27 @@ export const eventSchema = z.object({
         'vpc_delete',
         'vpc_update'
     ]).readonly().optional(),
-    created: z.iso.datetime().readonly().optional(),
+    created: z.string().readonly().optional(),
     details: z.object({
-        complete_time: z.iso.datetime().optional(),
-        description: z.enum(['Scheduled Maintenance', 'Emergency Maintenance']).optional(),
+        complete_time: z.string().optional(),
+        description: z.enum(['scheduled', 'emergency']).optional(),
         maintenance_policy_set: z.string().optional(),
-        not_before: z.iso.datetime().optional(),
+        not_before: z.string().optional(),
         source: z.enum(['platform', 'user']).optional(),
-        start_time: z.iso.datetime().optional()
+        start_time: z.string().optional()
     }).readonly().optional(),
-    duration: z.number().readonly().optional(),
+    duration: z.number().readonly().nullish(),
     entity: z.object({
+        cpc: z.int().nullish(),
         id: z.int().optional(),
         label: z.string().optional(),
+        node: z.string().nullish(),
+        pool: z.int().nullish(),
         type: z.enum([
             'account',
             'backups',
             'community',
+            'database',
             'disks',
             'domain',
             'entity_transfer',
@@ -864,19 +842,23 @@ export const eventSchema = z.object({
             'image',
             'ipaddress',
             'linode',
+            'lkecluster',
             'longview',
             'loadbalancer',
             'managed_service',
             'nodebalancer',
             'oauth_client',
+            'placement_group',
             'profile',
             'stackscript',
+            'subnet',
             'tag',
             'ticket',
             'token',
             'user',
             'user_ssh_key',
-            'volume'
+            'volume',
+            'vpc'
         ]).readonly().optional(),
         url: z.string().optional()
     }).readonly().optional(),
@@ -884,6 +866,7 @@ export const eventSchema = z.object({
     message: z.string().nullish(),
     percent_complete: z.int().readonly().nullish(),
     rate: z.string().readonly().nullish(),
+    read: z.boolean().optional(),
     secondary_entity: z.object({
         id: z.string().optional(),
         label: z.string().optional(),
@@ -892,11 +875,13 @@ export const eventSchema = z.object({
     }).readonly().optional(),
     seen: z.boolean().readonly().optional(),
     status: z.enum([
-        'failed',
-        'finished',
-        'notification',
         'scheduled',
-        'started'
+        'notification',
+        'started',
+        'in_progress',
+        'completed',
+        'finished',
+        'failed'
     ]).readonly().optional(),
     time_remaining: z.string().readonly().nullish(),
     username: z.string().readonly().nullish()
@@ -919,8 +904,6 @@ export const eventsSchema = z.object({
             'database_create',
             'database_delete',
             'database_update',
-            'database_failed',
-            'database_degraded',
             'database_create_failed',
             'database_update_failed',
             'database_backup_create',
@@ -963,6 +946,10 @@ export const eventsSchema = z.object({
             'firewall_device_add',
             'firewall_device_remove',
             'firewall_rules_update',
+            'firewall_ruleset_create',
+            'firewall_ruleset_firewall_update',
+            'firewall_ruleset_update',
+            'firewall_ruleset_delete',
             'host_reboot',
             'image_delete',
             'image_update',
@@ -1022,6 +1009,11 @@ export const eventsSchema = z.object({
             'managed_enabled',
             'managed_service_create',
             'managed_service_delete',
+            'natgateway_create',
+            'natgateway_delete',
+            'natgateway_update',
+            'natgateway_add_address',
+            'natgateway_remove_address',
             'nodebalancer_create',
             'nodebalancer_delete',
             'nodebalancer_update',
@@ -1049,6 +1041,11 @@ export const eventsSchema = z.object({
             'placement_group_unassign',
             'placement_group_update',
             'profile_update',
+            'reserved_ip_assign',
+            'reserved_ip_create',
+            'reserved_ip_delete',
+            'reserved_ip_unassign',
+            'reserved_ip_update',
             'stackscript_create',
             'stackscript_delete',
             'stackscript_update',
@@ -1090,24 +1087,28 @@ export const eventsSchema = z.object({
             'vpc_create',
             'vpc_delete',
             'vpc_update'
-        ]).optional(),
-        created: z.iso.datetime().optional(),
+        ]).readonly().optional(),
+        created: z.string().readonly().optional(),
         details: z.object({
-            complete_time: z.iso.datetime().optional(),
-            description: z.enum(['Scheduled Maintenance', 'Emergency Maintenance']).optional(),
+            complete_time: z.string().optional(),
+            description: z.enum(['scheduled', 'emergency']).optional(),
             maintenance_policy_set: z.string().optional(),
-            not_before: z.iso.datetime().optional(),
+            not_before: z.string().optional(),
             source: z.enum(['platform', 'user']).optional(),
-            start_time: z.iso.datetime().optional()
-        }).optional(),
-        duration: z.number().optional(),
+            start_time: z.string().optional()
+        }).readonly().optional(),
+        duration: z.number().readonly().nullish(),
         entity: z.object({
+            cpc: z.int().nullish(),
             id: z.int().optional(),
             label: z.string().optional(),
+            node: z.string().nullish(),
+            pool: z.int().nullish(),
             type: z.enum([
                 'account',
                 'backups',
                 'community',
+                'database',
                 'disks',
                 'domain',
                 'entity_transfer',
@@ -1115,54 +1116,59 @@ export const eventsSchema = z.object({
                 'image',
                 'ipaddress',
                 'linode',
+                'lkecluster',
                 'longview',
                 'loadbalancer',
                 'managed_service',
                 'nodebalancer',
                 'oauth_client',
+                'placement_group',
                 'profile',
                 'stackscript',
+                'subnet',
                 'tag',
                 'ticket',
                 'token',
                 'user',
                 'user_ssh_key',
-                'volume'
-            ]).optional(),
+                'volume',
+                'vpc'
+            ]).readonly().optional(),
             url: z.string().optional()
-        }).optional(),
-        id: z.int().optional(),
+        }).readonly().optional(),
+        id: z.int().readonly().optional(),
         message: z.string().nullish(),
-        percent_complete: z.int().nullish(),
-        rate: z.string().nullish(),
+        percent_complete: z.int().readonly().nullish(),
+        rate: z.string().readonly().nullish(),
+        read: z.boolean().optional(),
         secondary_entity: z.object({
             id: z.string().optional(),
             label: z.string().optional(),
-            type: z.string().optional(),
+            type: z.string().readonly().optional(),
             url: z.string().optional()
-        }).optional(),
-        seen: z.boolean().optional(),
+        }).readonly().optional(),
+        seen: z.boolean().readonly().optional(),
         status: z.enum([
-            'completed',
-            'failed',
-            'finished',
-            'in_progress',
-            'notification',
             'scheduled',
-            'started'
-        ]).optional(),
-        time_remaining: z.string().nullish(),
-        username: z.string().nullish()
+            'notification',
+            'started',
+            'in_progress',
+            'completed',
+            'finished',
+            'failed'
+        ]).readonly().optional(),
+        time_remaining: z.string().readonly().nullish(),
+        username: z.string().readonly().nullish()
     })).optional(),
-    page: z.int().optional(),
-    pages: z.int().optional(),
-    results: z.int().optional()
+    page: z.int().readonly().optional(),
+    pages: z.int().readonly().optional(),
+    results: z.int().readonly().optional()
 });
 
 export const getMaintenance200Schema = z.object({
     data: z.array(z.object({
-        complete_time: z.iso.datetime().optional(),
-        description: z.enum(['Scheduled Maintenance', 'Emergency Maintenance']).optional(),
+        complete_time: z.string().nullish(),
+        description: z.enum(['scheduled', 'emergency']).optional(),
         entity: z.object({
             id: z.number().optional(),
             label: z.string().optional(),
@@ -1170,15 +1176,15 @@ export const getMaintenance200Schema = z.object({
             url: z.string().optional()
         }).optional(),
         maintenance_policy_set: z.string().optional(),
-        not_before: z.iso.datetime().optional(),
+        not_before: z.string().optional(),
         reason: z.string().optional(),
         source: z.enum(['platform', 'user']).optional(),
-        start_time: z.iso.datetime().optional(),
+        start_time: z.string().nullish(),
         status: z.enum([
             'pending',
             'scheduled',
             'started',
-            'in-progress',
+            'in_progress',
             'completed',
             'canceled'
         ]).optional(),
@@ -1186,14 +1192,25 @@ export const getMaintenance200Schema = z.object({
             'reboot',
             'cold_migration',
             'live_migration',
-            'migrate',
-            'power_off_on'
+            'warm_migration',
+            'volume_migration',
+            'auto'
         ]).optional(),
-        when: z.iso.datetime().optional()
+        when: z.string().optional()
     })).optional(),
     page: z.int().readonly().optional(),
     pages: z.int().readonly().optional(),
     results: z.int().readonly().optional()
+});
+
+export const getProfileTfaOptionalUsersResponseSchema = z.object({
+    data: z.array(z.object({
+        url: z.url(),
+        username: z.string().min(1)
+    })).min(0),
+    page: z.int().gte(1),
+    pages: z.int().gte(0),
+    results: z.int().gte(0)
 });
 
 /**
@@ -1286,7 +1303,7 @@ export const grantsResponseSchema = z.object({
 });
 
 /**
- * The unique identifier of the Beta Program.
+ * The unique identifier for the Beta program.
  */
 export const idSchema = z.string();
 
@@ -1295,7 +1312,7 @@ export const idSchema = z.string();
  */
 export const invoiceSchema = z.object({
     billing_source: z.enum(['akamai', 'linode']).readonly().optional(),
-    date: z.iso.datetime().readonly().optional(),
+    date: z.string().readonly().optional(),
     id: z.int().readonly().optional(),
     label: z.string().readonly().optional(),
     subtotal: z.number().readonly().optional(),
@@ -1312,32 +1329,35 @@ export const invoiceSchema = z.object({
  */
 export const invoiceItemSchema = z.object({
     amount: z.number().readonly().optional(),
-    from: z.iso.datetime().readonly().optional(),
+    from: z.string().readonly().optional(),
     label: z.string().readonly().optional(),
     quantity: z.int().readonly().optional(),
     region: z.string().readonly().nullish(),
     tax: z.number().readonly().optional(),
-    to: z.iso.datetime().readonly().optional(),
+    to: z.string().readonly().optional(),
     total: z.number().readonly().optional(),
     type: z.enum(['hourly', 'misc']).readonly().optional(),
     unit_price: z.string().readonly().optional()
 });
 
 /**
- * Whether this Payment Method is the default method for automatically processing service charges.
- */
-export const isDefaultSchema = z.boolean();
-
-/**
- * __Filterable__, __Read-only__ The name of the Beta Program.
+ * __Filterable__, __Read-only__ The name of the Beta program.
  */
 export const labelSchema = z.string().readonly();
 
 /**
- * An object representing a previous successful login for a User.
+ * __Read-only__ Details on this user's last login attempt. Returned as `null` if this user hasn't attempted a login since it was created. You can run the [List user logins](https://techdocs.akamai.com/linode-api/reference/get-account-logins) operation for additional login information.
+ */
+export const lastLoginSchema = z.object({
+    login_datetime: z.string().readonly().optional(),
+    status: z.enum(['successful', 'failed']).readonly().optional()
+}).readonly().nullable();
+
+/**
+ * A previous successful login for a user.
  */
 export const loginSchema = z.object({
-    datetime: z.iso.datetime().readonly().optional(),
+    datetime: z.string().readonly().optional(),
     id: z.int().readonly().optional(),
     ip: z.string().readonly().optional(),
     restricted: z.boolean().readonly().optional(),
@@ -1349,8 +1369,8 @@ export const loginSchema = z.object({
  * Information about maintenance affecting an entity.
  */
 export const maintenanceSchema = z.object({
-    complete_time: z.iso.datetime().optional(),
-    description: z.enum(['Scheduled Maintenance', 'Emergency Maintenance']).optional(),
+    complete_time: z.string().nullish(),
+    description: z.enum(['scheduled', 'emergency']).optional(),
     entity: z.object({
         id: z.number().optional(),
         label: z.string().optional(),
@@ -1358,15 +1378,15 @@ export const maintenanceSchema = z.object({
         url: z.string().optional()
     }).optional(),
     maintenance_policy_set: z.string().optional(),
-    not_before: z.iso.datetime().optional(),
+    not_before: z.string().optional(),
     reason: z.string().optional(),
     source: z.enum(['platform', 'user']).optional(),
-    start_time: z.iso.datetime().optional(),
+    start_time: z.string().nullish(),
     status: z.enum([
         'pending',
         'scheduled',
         'started',
-        'in-progress',
+        'in_progress',
         'completed',
         'canceled'
     ]).optional(),
@@ -1374,10 +1394,11 @@ export const maintenanceSchema = z.object({
         'reboot',
         'cold_migration',
         'live_migration',
-        'migrate',
-        'power_off_on'
+        'warm_migration',
+        'volume_migration',
+        'auto'
     ]).optional(),
-    when: z.iso.datetime().optional()
+    when: z.string().optional()
 });
 
 /**
@@ -1424,12 +1445,12 @@ export const notificationSchema = z.object({
         'security_reboot_maintenance_scheduled',
         'tax_id_verifying'
     ]).optional(),
-    until: z.iso.datetime().nullish(),
-    when: z.iso.datetime().nullish()
+    until: z.string().nullish(),
+    when: z.string().nullish()
 });
 
 /**
- * A third-party application registered to Linode that users may log into with their Linode account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a User's account for the purposes of their application.
+ * A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
  */
 export const oauthClientSchema = z.object({
     id: z.string().readonly().optional(),
@@ -1456,51 +1477,105 @@ export const pageSchema = z.int().readonly();
 export const pagesSchema = z.int().readonly();
 
 /**
- * An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](https://techdocs.akamai.com/linode-api/reference/pagination) for more information.
+ * __Read-only__ When this user's current password was created. You initially create a password during the account sign-up process, and you can update it using the [Reset Password](https://login.linode.com/forgot/password) webpage. Returned as `null` if this user doesn't have a password set.
  */
-export const paginationEnvelopeSchema = z.object({
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
-});
+export const passwordCreatedSchema = z.string().readonly().nullable();
 
 /**
  * Payment object response.
  */
 export const paymentSchema = z.object({
-    date: z.iso.datetime().readonly().optional(),
+    date: z.string().readonly().optional(),
     id: z.int().readonly().optional(),
-    usd: z.int().readonly().optional()
+    usd: z.number().readonly().optional()
 });
 
 /**
  * Payment Method Response Object.
  */
-export const paymentMethodSchema = z.object({
-    created: z.iso.datetime().readonly().optional(),
-    data: z.union([
-        z.object({
+export const paymentMethodSchema = z.union([
+    z.object({
+        created: z.string().readonly().optional(),
+        data: z.object({
             card_type: z.string().readonly().optional(),
             expiry: z.string().readonly().optional(),
             last_four: z.string().readonly().optional()
-        }),
-        z.object({
+        }).optional(),
+        id: z.int().optional(),
+        is_default: z.boolean().optional(),
+        type: z.enum(['credit_card']).optional()
+    }),
+    z.object({
+        created: z.string().readonly().optional(),
+        data: z.object({
             card_type: z.string().readonly().optional(),
             expiry: z.string().readonly().optional(),
             last_four: z.string().readonly().optional()
-        }),
-        z.object({
+        }).optional(),
+        id: z.int().optional(),
+        is_default: z.boolean().optional(),
+        type: z.enum(['google_pay']).optional()
+    }),
+    z.object({
+        created: z.string().readonly().optional(),
+        data: z.object({
             email: z.string().readonly().optional(),
             paypal_id: z.string().readonly().optional()
-        })
-    ]).optional(),
+        }).optional(),
+        id: z.int().optional(),
+        is_default: z.boolean().optional(),
+        type: z.enum(['paypal']).optional()
+    })
+]);
+
+/**
+ * Credit card
+ *
+ * A payment method backed by a credit card.
+ */
+export const paymentMethodCreditCardSchema = z.object({
+    created: z.string().readonly().optional(),
+    data: z.object({
+        card_type: z.string().readonly().optional(),
+        expiry: z.string().readonly().optional(),
+        last_four: z.string().readonly().optional()
+    }).optional(),
     id: z.int().optional(),
     is_default: z.boolean().optional(),
-    type: z.enum([
-        'credit_card',
-        'google_pay',
-        'paypal'
-    ]).optional()
+    type: z.enum(['credit_card']).optional()
+});
+
+/**
+ * Google Pay
+ *
+ * A payment method backed by Google Pay.
+ */
+export const paymentMethodGooglePaySchema = z.object({
+    created: z.string().readonly().optional(),
+    data: z.object({
+        card_type: z.string().readonly().optional(),
+        expiry: z.string().readonly().optional(),
+        last_four: z.string().readonly().optional()
+    }).optional(),
+    id: z.int().optional(),
+    is_default: z.boolean().optional(),
+    type: z.enum(['google_pay']).optional()
+});
+
+/**
+ * Paypal
+ *
+ * A payment method backed by a PayPal account.
+ */
+export const paymentMethodPaypalSchema = z.object({
+    created: z.string().readonly().optional(),
+    data: z.object({
+        email: z.string().readonly().optional(),
+        paypal_id: z.string().readonly().optional()
+    }).optional(),
+    id: z.int().optional(),
+    is_default: z.boolean().optional(),
+    type: z.enum(['paypal']).optional()
 });
 
 /**
@@ -1530,8 +1605,20 @@ export const paypalExecuteSchema = z.object({
     payment_id: z.string()
 });
 
+export const postCancelAccount409Schema = z.object({
+    errors: z.array(z.object({
+        reason: z.string().optional()
+    })).optional()
+});
+
+export const postCancelAccount504Schema = z.object({
+    errors: z.array(z.object({
+        reason: z.string().optional()
+    })).optional()
+});
+
 /**
- * __Read-only__ Promotions generally offer a set amount of credit that can be used toward your Linode services, and the promotion expires after a specified date. As well, a monthly cap on the promotional offer is set.
+ * Promotions generally offer a set amount of credit that can be used toward your Linode services, and the promotion expires after a specified date. As well, a monthly cap on the promotional offer is set.
  *
  * Simply put, a promotion offers a certain amount of credit  month, until either the expiration date is passed, or until the total promotional credit is used, whichever comes first.
  */
@@ -1559,7 +1646,7 @@ export const promotionSchema = z.object({
     ]).optional(),
     summary: z.string().optional(),
     this_month_credit_remaining: z.string().optional()
-}).readonly();
+});
 
 /**
  * A collection of the services to include in this transfer request, separated by type.
@@ -1569,11 +1656,21 @@ export const propertiesEntitiesSchema = z.object({
 });
 
 /**
+ * __Read-only__ The OAuth Client ID.  This is used to identify the client, and is a publicly known value (it is not a secret).
+ */
+export const propertiesIdSchema = z.string().readonly();
+
+/**
+ * __Filterable__ The name of this application.  This will be presented to users when they are asked to grant it access to their Account.
+ */
+export const propertiesLabelSchema = z.string().min(1).max(512);
+
+/**
  * The token generated manually for a child account so its proxy user can access the API and CLI without going through an OAuth login.
  */
 export const proxyUserTokenSchema = z.object({
-    created: z.iso.datetime().readonly().optional(),
-    expiry: z.iso.datetime().readonly().optional(),
+    created: z.string().readonly().optional(),
+    expiry: z.string().readonly().optional(),
     id: z.int().readonly().optional(),
     label: z.string().min(1).max(100).optional(),
     scopes: z.string().readonly().optional(),
@@ -1581,19 +1678,51 @@ export const proxyUserTokenSchema = z.object({
 });
 
 /**
+ * __Filterable__ If this is a public or private OAuth Client.  Public clients have a slightly different authentication workflow than private clients.  See the [OAuth spec](https://oauth.net/2/) for more details.
+ */
+export const publicSchema = z.boolean().default(false);
+
+/**
+ * The request data to modify which users can optionally use two-factor authentication (2FA) regardless of the account-level policy.
+ */
+export const putProfileTfaOptionalUsersRequestSchema = z.object({
+    usernames: z.array(z.string()).min(0)
+});
+
+export const putProfileTfaOptionalUsersResponseSchema = z.object({
+    tfa_optional_users_count: z.int().gte(0),
+    url: z.url()
+});
+
+/**
+ * The location a successful log in from [login.linode.com](https://login.linode.com) should be redirected to for this client.  The receiver of this redirect should be ready to accept an OAuth exchange code and finish the OAuth exchange.
+ */
+export const redirectUriSchema = z.string();
+
+/**
+ * Defines user access to account. If `false`, the user is assigned the `account_admin` role. If `true`, the user's access is limited to selected roles.
+ */
+export const restrictedSchema = z.boolean();
+
+/**
  * __Read-only__ The total number of results.
  */
 export const resultsSchema = z.int().readonly();
 
 /**
+ * __Read-only__ The OAuth Client secret, used in the OAuth exchange.  This is returned as `<REDACTED>` except when an OAuth Client is created or its secret is reset.  This is a secret, and should not be shared or disclosed publicly.
+ */
+export const secretSchema = z.string().readonly();
+
+/**
  * An object representing a Service Transfer.
  */
 export const serviceTransferSchema = z.object({
-    created: z.iso.datetime().optional(),
+    created: z.string().optional(),
     entities: z.object({
         linodes: z.array(z.int()).optional()
     }).optional(),
-    expiry: z.iso.datetime().optional(),
+    expiry: z.string().optional(),
     is_sender: z.boolean().optional(),
     status: z.enum([
         'accepted',
@@ -1604,13 +1733,43 @@ export const serviceTransferSchema = z.object({
         'stale'
     ]).optional(),
     token: z.uuid().optional(),
-    updated: z.iso.datetime().optional()
+    updated: z.string().optional()
 });
 
 /**
- * __Filterable__, __Read-only__ The start date-time of the Beta Program.
+ * __Read-only__ A list of the labels for SSH keys added by this user. Users can add keys with the [Add an SSH key](https://techdocs.akamai.com/linode-api/reference/post-add-ssh-key) operation. These keys are deployed when this user is included in the `authorized_users` field of the following requests:
+ *
+ * - [Create a Linode](https://techdocs.akamai.com/linode-api/reference/post-linode-instance)
+ *
+ * - [Rebuild a Linode](https://techdocs.akamai.com/linode-api/reference/post-rebuild-linode-instance)
+ *
+ * - [Create a disk](https://techdocs.akamai.com/linode-api/reference/post-add-linode-disk)
  */
-export const startedSchema = z.iso.datetime().readonly();
+export const sshKeysSchema = z.array(z.string()).readonly();
+
+/**
+ * __Filterable__, __Read-only__ The start date-time of the Beta program.
+ */
+export const startedSchema = z.string().readonly();
+
+/**
+ * __Read-only__ The status of this application, either `active` (default), `disabled`, or `suspended`.
+ */
+export const statusSchema = z.enum([
+    'active',
+    'disabled',
+    'suspended'
+]).readonly();
+
+/**
+ * __Read-only__ Whether this user has Two Factor Authentication (TFA) enabled. Run the [Create a two factor secret](https://techdocs.akamai.com/linode-api/reference/post-tfa-enable) operation to enable TFA.
+ */
+export const tfaEnabledSchema = z.boolean().readonly();
+
+/**
+ * __Read-only__ The URL where this client's thumbnail may be viewed, or `null` if this client does not have a thumbnail set.
+ */
+export const thumbnailUrlSchema = z.string().readonly().nullable();
 
 /**
  * An object representing your network utilization for the current month, in Gigabytes.
@@ -1635,13 +1794,20 @@ export const transferSchema = z.object({
 export const userSchema = z.object({
     email: z.email().optional(),
     last_login: z.object({
-        login_datetime: z.iso.datetime().readonly().optional(),
+        login_datetime: z.string().readonly().optional(),
         status: z.enum(['successful', 'failed']).readonly().optional()
     }).readonly().nullish(),
-    password_created: z.iso.datetime().readonly().nullish(),
+    password_created: z.string().readonly().nullish(),
     restricted: z.boolean().optional(),
     ssh_keys: z.array(z.string()).readonly().optional(),
     tfa_enabled: z.boolean().readonly().optional(),
+    tfa_enforced: z.boolean().optional(),
+    user_type: z.enum([
+        'parent',
+        'child',
+        'delegate',
+        'default'
+    ]).readonly().optional(),
     username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/).optional(),
     verified_phone_number: z.string().readonly().nullish()
 });
@@ -1653,33 +1819,35 @@ export const userTypeSchema = z.object({
     user_type: z.enum([
         'parent',
         'child',
-        'proxy',
+        'delegate',
         'default'
     ]).readonly().optional()
 });
 
 /**
- * An object for describing a single warning associated with a response.
+ * __Filterable__ The name of this user. This user needs to use this value to log in. It may also display alongside actions this user performs, including events or public StackScripts.
  */
-export const warningObjectSchema = z.object({
-    details: z.string().optional(),
-    title: z.string().optional()
-});
+export const usernameSchema = z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/);
+
+/**
+ * __Read-only__ The [verified](https://techdocs.akamai.com/linode-api/reference/post-profile-phone-number-verify) phone number for this user profile. Returned as `null` if the user doesn't have a verified phone number.
+ */
+export const verifiedPhoneNumberSchema = z.string().readonly().nullable();
 
 /**
  * Specifies the `X-Filter` header JSON object's filtering and sort criteria.
  */
 export const xFilterSchema = z.union([
-    z.record(z.string(), z.unknown()),
+    z.record(z.string(), z.string()),
     z.object({
-        '+and': z.array(z.record(z.string(), z.unknown())).optional(),
+        '+and': z.array(z.record(z.string(), z.string())).optional(),
         '+contains': z.string().optional(),
         '+gt': z.number().optional(),
         '+gte': z.number().optional(),
         '+lt': z.number().optional(),
         '+lte': z.number().optional(),
         '+neq': z.string().optional(),
-        '+or': z.array(z.record(z.string(), z.unknown())).optional(),
+        '+or': z.array(z.record(z.string(), z.string())).optional(),
         '+order': z.enum(['asc', 'desc']).optional().default('asc'),
         '+order_by': z.string().optional()
     })
@@ -1690,7 +1858,7 @@ export const xFilterSchema = z.union([
  *
  * Specify the name of the data field and the accompanying value.
  */
-export const xFilterCriteriaSchema = z.record(z.string(), z.unknown());
+export const xFilterCriteriaSchema = z.record(z.string(), z.string());
 
 /**
  * Account object.
@@ -1722,7 +1890,8 @@ export const accountSettingsWritableSchema = z.object({
         'linode_only'
     ]).optional(),
     maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']).optional(),
-    network_helper: z.boolean().optional()
+    network_helper: z.boolean().optional(),
+    tfa_enforced: z.boolean().optional()
 });
 
 export const addedGetAccountLogins200WritableSchema = z.object({
@@ -1730,8 +1899,8 @@ export const addedGetAccountLogins200WritableSchema = z.object({
 });
 
 export const addedGetAvailability200WritableSchema = z.object({
-    data: z.array(z.object({})).optional()
-}).and(z.object({}));
+    data: z.array(z.record(z.string(), z.never())).optional()
+});
 
 export const addedGetChildAccounts200WritableSchema = z.object({
     data: z.array(z.object({
@@ -1746,7 +1915,7 @@ export const addedGetChildAccounts200WritableSchema = z.object({
         phone: z.string().max(32).optional(),
         state: z.string().max(24).optional(),
         tax_id: z.string().max(25).optional(),
-        zip: z.string().optional()
+        zip: z.string().max(10).optional()
     })).optional()
 });
 
@@ -1758,19 +1927,19 @@ export const addedGetClients200WritableSchema = z.object({
     })).optional()
 });
 
-export const addedGetEnrolledBetaPrograms200WritableSchema = z.object({}).and(z.object({
+export const addedGetEnrolledBetaPrograms200WritableSchema = z.object({
     data: z.array(z.object({
         id: z.string().optional()
     })).optional()
-}));
+});
 
-export const addedGetEntityTransfers200WritableSchema = z.object({}).and(z.object({
+export const addedGetEntityTransfers200WritableSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().optional(),
+        created: z.string().optional(),
         entities: z.object({
             linodes: z.array(z.int()).optional()
         }).optional(),
-        expiry: z.iso.datetime().optional(),
+        expiry: z.string().optional(),
         is_sender: z.boolean().optional(),
         status: z.enum([
             'accepted',
@@ -1781,9 +1950,9 @@ export const addedGetEntityTransfers200WritableSchema = z.object({}).and(z.objec
             'stale'
         ]).optional(),
         token: z.uuid().optional(),
-        updated: z.iso.datetime().optional()
+        updated: z.string().optional()
     })).optional()
-}));
+});
 
 export const addedGetInvoiceItems200WritableSchema = z.object({
     data: z.array(z.record(z.string(), z.never())).optional()
@@ -1835,26 +2004,32 @@ export const addedGetNotifications200WritableSchema = z.object({
             'security_reboot_maintenance_scheduled',
             'tax_id_verifying'
         ]).optional(),
-        until: z.iso.datetime().nullish(),
-        when: z.iso.datetime().nullish()
+        until: z.string().nullish(),
+        when: z.string().nullish()
     })).optional()
 });
 
 export const addedGetPaymentMethods200WritableSchema = z.object({
-    data: z.array(z.object({
-        data: z.union([
-            z.record(z.string(), z.never()),
-            z.record(z.string(), z.never()),
-            z.record(z.string(), z.never())
-        ]).optional(),
-        id: z.int().optional(),
-        is_default: z.boolean().optional(),
-        type: z.enum([
-            'credit_card',
-            'google_pay',
-            'paypal'
-        ]).optional()
-    })).optional()
+    data: z.array(z.union([
+        z.object({
+            data: z.record(z.string(), z.never()).optional(),
+            id: z.int().optional(),
+            is_default: z.boolean().optional(),
+            type: z.enum(['credit_card']).optional()
+        }),
+        z.object({
+            data: z.record(z.string(), z.never()).optional(),
+            id: z.int().optional(),
+            is_default: z.boolean().optional(),
+            type: z.enum(['google_pay']).optional()
+        }),
+        z.object({
+            data: z.record(z.string(), z.never()).optional(),
+            id: z.int().optional(),
+            is_default: z.boolean().optional(),
+            type: z.enum(['paypal']).optional()
+        })
+    ])).optional()
 });
 
 export const addedGetPayments200WritableSchema = z.object({
@@ -1863,11 +2038,11 @@ export const addedGetPayments200WritableSchema = z.object({
 
 export const addedGetServiceTransfers200WritableSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().optional(),
+        created: z.string().optional(),
         entities: z.object({
             linodes: z.array(z.int()).optional()
         }).optional(),
-        expiry: z.iso.datetime().optional(),
+        expiry: z.string().optional(),
         is_sender: z.boolean().optional(),
         status: z.enum([
             'accepted',
@@ -1878,26 +2053,21 @@ export const addedGetServiceTransfers200WritableSchema = z.object({
             'stale'
         ]).optional(),
         token: z.uuid().optional(),
-        updated: z.iso.datetime().optional()
+        updated: z.string().optional()
     })).optional()
 });
-
-export const addedGetUser200WritableSchema = z.object({
-    email: z.email().optional(),
-    restricted: z.boolean().optional(),
-    username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/).optional()
-}).and(z.object({}));
 
 export const addedGetUsers200WritableSchema = z.object({
     data: z.array(z.object({
         email: z.email().optional(),
         restricted: z.boolean().optional(),
+        tfa_enforced: z.boolean().optional(),
         username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/).optional()
-    }).and(z.object({}))).optional()
+    })).optional()
 });
 
 /**
- * A third-party application registered to Linode that users may log into with their Linode account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a User's account for the purposes of their application.
+ * A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth client, a third-party developer may be given access to some or all of a user's account to deploy their application.
  */
 export const addedPostClientWritableSchema = z.object({
     label: z.string().min(1).max(512),
@@ -1918,14 +2088,8 @@ export const addedPostUserWritableSchema = z.object({
     username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/)
 });
 
-export const addedPutUser200WritableSchema = z.object({
-    email: z.email().optional(),
-    restricted: z.boolean().optional(),
-    username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/).optional()
-}).and(z.object({}));
-
 /**
- * An object representing an enrolled Beta Program for the Account.
+ * An object representing an enrolled Beta program for your account.
  */
 export const betaProgramEnrolledWritableSchema = z.object({
     id: z.string().optional()
@@ -1946,20 +2110,28 @@ export const childAccountWritableSchema = z.object({
     phone: z.string().max(32).optional(),
     state: z.string().max(24).optional(),
     tax_id: z.string().max(25).optional(),
-    zip: z.string().optional()
+    zip: z.string().max(10).optional()
 });
 
 /**
  * A specific event object. An event is an action taken against an entity related to your account. For example, if you boot a Linode, the system creates an event. The events returned depend on your user grants.
  */
 export const eventWritableSchema = z.object({
-    message: z.string().nullish()
+    message: z.string().nullish(),
+    read: z.boolean().optional()
+});
+
+export const eventsWritableSchema = z.object({
+    data: z.array(z.object({
+        message: z.string().nullish(),
+        read: z.boolean().optional()
+    })).optional()
 });
 
 export const getMaintenance200WritableSchema = z.object({
     data: z.array(z.object({
-        complete_time: z.iso.datetime().optional(),
-        description: z.enum(['Scheduled Maintenance', 'Emergency Maintenance']).optional(),
+        complete_time: z.string().nullish(),
+        description: z.enum(['scheduled', 'emergency']).optional(),
         entity: z.object({
             id: z.number().optional(),
             label: z.string().optional(),
@@ -1967,15 +2139,15 @@ export const getMaintenance200WritableSchema = z.object({
             url: z.string().optional()
         }).optional(),
         maintenance_policy_set: z.string().optional(),
-        not_before: z.iso.datetime().optional(),
+        not_before: z.string().optional(),
         reason: z.string().optional(),
         source: z.enum(['platform', 'user']).optional(),
-        start_time: z.iso.datetime().optional(),
+        start_time: z.string().nullish(),
         status: z.enum([
             'pending',
             'scheduled',
             'started',
-            'in-progress',
+            'in_progress',
             'completed',
             'canceled'
         ]).optional(),
@@ -1983,10 +2155,11 @@ export const getMaintenance200WritableSchema = z.object({
             'reboot',
             'cold_migration',
             'live_migration',
-            'migrate',
-            'power_off_on'
+            'warm_migration',
+            'volume_migration',
+            'auto'
         ]).optional(),
-        when: z.iso.datetime().optional()
+        when: z.string().optional()
     })).optional()
 });
 
@@ -2063,7 +2236,7 @@ export const grantsResponseWritableSchema = z.object({
 export const invoiceWritableSchema = z.record(z.string(), z.never());
 
 /**
- * A third-party application registered to Linode that users may log into with their Linode account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a User's account for the purposes of their application.
+ * A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
  */
 export const oauthClientWritableSchema = z.object({
     label: z.string().min(1).max(512).optional(),
@@ -2074,19 +2247,61 @@ export const oauthClientWritableSchema = z.object({
 /**
  * Payment Method Response Object.
  */
-export const paymentMethodWritableSchema = z.object({
-    data: z.union([
-        z.record(z.string(), z.never()),
-        z.record(z.string(), z.never()),
-        z.record(z.string(), z.never())
-    ]).optional(),
+export const paymentMethodWritableSchema = z.union([
+    z.object({
+        data: z.record(z.string(), z.never()).optional(),
+        id: z.int().optional(),
+        is_default: z.boolean().optional(),
+        type: z.enum(['credit_card']).optional()
+    }),
+    z.object({
+        data: z.record(z.string(), z.never()).optional(),
+        id: z.int().optional(),
+        is_default: z.boolean().optional(),
+        type: z.enum(['google_pay']).optional()
+    }),
+    z.object({
+        data: z.record(z.string(), z.never()).optional(),
+        id: z.int().optional(),
+        is_default: z.boolean().optional(),
+        type: z.enum(['paypal']).optional()
+    })
+]);
+
+/**
+ * Credit card
+ *
+ * A payment method backed by a credit card.
+ */
+export const paymentMethodCreditCardWritableSchema = z.object({
+    data: z.record(z.string(), z.never()).optional(),
     id: z.int().optional(),
     is_default: z.boolean().optional(),
-    type: z.enum([
-        'credit_card',
-        'google_pay',
-        'paypal'
-    ]).optional()
+    type: z.enum(['credit_card']).optional()
+});
+
+/**
+ * Google Pay
+ *
+ * A payment method backed by Google Pay.
+ */
+export const paymentMethodGooglePayWritableSchema = z.object({
+    data: z.record(z.string(), z.never()).optional(),
+    id: z.int().optional(),
+    is_default: z.boolean().optional(),
+    type: z.enum(['google_pay']).optional()
+});
+
+/**
+ * Paypal
+ *
+ * A payment method backed by a PayPal account.
+ */
+export const paymentMethodPaypalWritableSchema = z.object({
+    data: z.record(z.string(), z.never()).optional(),
+    id: z.int().optional(),
+    is_default: z.boolean().optional(),
+    type: z.enum(['paypal']).optional()
 });
 
 /**
@@ -2113,6 +2328,7 @@ export const transferWritableSchema = z.object({
 export const userWritableSchema = z.object({
     email: z.email().optional(),
     restricted: z.boolean().optional(),
+    tfa_enforced: z.boolean().optional(),
     username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/).optional()
 });
 
@@ -2122,19 +2338,9 @@ export const userWritableSchema = z.object({
 export const apiVersionPathSchema = z.enum(['v4', 'v4beta']);
 
 /**
- * The ID of the Beta Program.
+ * The unique identifier for the Beta program.
  */
 export const betaIdSchema = z.string();
-
-/**
- * The OAuth Client ID to look up.
- */
-export const clientIdPathSchema = z.string();
-
-/**
- * The OAuth Client ID to look up.
- */
-export const clientIdPathEcf807FbSchema = z.string();
 
 /**
  * The child account to look up. You can run the [List child accounts](https://techdocs.akamai.com/linode-api/reference/get-child-accounts) operation to find the applicable account and store its `euuid` as your `euuId`.
@@ -2160,6 +2366,11 @@ export const invoiceIdPathSchema = z.int();
  * The ID of the login object to access.
  */
 export const loginIdPathSchema = z.int();
+
+/**
+ * The OAuth Client ID to look up.
+ */
+export const oauthClientIdPathSchema = z.string();
 
 /**
  * The page of a collection to return.
@@ -2192,9 +2403,9 @@ export const paymentMethodIdPathFb39A844Schema = z.int();
 export const regionIdPathSchema = z.string();
 
 /**
- * The UUID of the Service Transfer.
+ * The UUID of the service transfer. This value is sent in an email to the originator of the service transfer request.
  */
-export const tokenPathF857F5A2Schema = z.uuid();
+export const serviceTransferTokenSchema = z.uuid();
 
 /**
  * The UUID of the Entity Transfer.
@@ -2210,16 +2421,16 @@ export const usernamePathSchema = z.string();
  * Specifies the `X-Filter` header JSON object's filtering and sort criteria.
  */
 export const xFilterHeaderSchema = z.union([
-    z.record(z.string(), z.unknown()),
+    z.record(z.string(), z.string()),
     z.object({
-        '+and': z.array(z.record(z.string(), z.unknown())).optional(),
+        '+and': z.array(z.record(z.string(), z.string())).optional(),
         '+contains': z.string().optional(),
         '+gt': z.number().optional(),
         '+gte': z.number().optional(),
         '+lt': z.number().optional(),
         '+lte': z.number().optional(),
         '+neq': z.string().optional(),
-        '+or': z.array(z.record(z.string(), z.unknown())).optional(),
+        '+or': z.array(z.record(z.string(), z.string())).optional(),
         '+order': z.enum(['asc', 'desc']).optional().default('asc'),
         '+order_by': z.string().optional()
     })
@@ -2253,8 +2464,8 @@ export const getAccountResponseSchema = z.object({
         ]),
         summary: z.string(),
         this_month_credit_remaining: z.string()
-    }).readonly()).readonly(),
-    active_since: z.iso.datetime().readonly(),
+    })).readonly(),
+    active_since: z.string().readonly(),
     address_1: z.string().max(64),
     address_2: z.string().max(64),
     balance: z.number().readonly(),
@@ -2265,11 +2476,11 @@ export const getAccountResponseSchema = z.object({
     company: z.string().max(128),
     country: z.string(),
     credit_card: z.object({
-        expiry: z.string(),
-        last_four: z.string()
+        expiry: z.string().nullable(),
+        last_four: z.string().nullable()
     }).readonly(),
     email: z.string().max(128),
-    euuid: z.uuid().readonly(),
+    euuid: z.string().readonly(),
     first_name: z.string().max(50),
     last_name: z.string().max(50),
     phone: z.string().max(32),
@@ -2306,8 +2517,8 @@ export const zPutAccountBody = z.object({
         ]).optional(),
         summary: z.string().optional(),
         this_month_credit_remaining: z.string().optional()
-    }).readonly()).readonly().optional(),
-    active_since: z.iso.datetime().readonly().optional(),
+    })).readonly().optional(),
+    active_since: z.string().readonly().optional(),
     address_1: z.string().max(64).optional(),
     address_2: z.string().max(64).optional(),
     balance: z.number().readonly().optional(),
@@ -2318,11 +2529,11 @@ export const zPutAccountBody = z.object({
     company: z.string().max(128).optional(),
     country: z.string().optional(),
     credit_card: z.object({
-        expiry: z.string().optional(),
-        last_four: z.string().optional()
+        expiry: z.string().nullish(),
+        last_four: z.string().nullish()
     }).readonly().optional(),
     email: z.string().max(128).optional(),
-    euuid: z.uuid().readonly().optional(),
+    euuid: z.string().readonly().optional(),
     first_name: z.string().max(50).optional(),
     last_name: z.string().max(50).optional(),
     phone: z.string().max(32).optional(),
@@ -2359,8 +2570,8 @@ export const putAccountResponseSchema = z.object({
         ]),
         summary: z.string(),
         this_month_credit_remaining: z.string()
-    }).readonly()).readonly(),
-    active_since: z.iso.datetime().readonly(),
+    })).readonly(),
+    active_since: z.string().readonly(),
     address_1: z.string().max(64),
     address_2: z.string().max(64),
     balance: z.number().readonly(),
@@ -2371,11 +2582,11 @@ export const putAccountResponseSchema = z.object({
     company: z.string().max(128),
     country: z.string(),
     credit_card: z.object({
-        expiry: z.string(),
-        last_four: z.string()
+        expiry: z.string().nullable(),
+        last_four: z.string().nullable()
     }).readonly(),
     email: z.string().max(128),
-    euuid: z.uuid().readonly(),
+    euuid: z.string().readonly(),
     first_name: z.string().max(50),
     last_name: z.string().max(50),
     phone: z.string().max(32),
@@ -2422,12 +2633,11 @@ export const getAvailabilityResponseSchema = z.object({
         available: z.array(z.string()).readonly(),
         region: z.string().readonly(),
         unavailable: z.array(z.string()).readonly()
-    }))
-}).and(z.object({
+    })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
-}));
+});
 
 export const zGetAccountAvailabilityPath = z.object({
     regionId: z.string()
@@ -2448,25 +2658,24 @@ export const zGetEnrolledBetaProgramsQuery = z.object({
 });
 
 /**
- * Returns a paginated list of all enrolled Beta Program objects for the Account.
+ * Returns a paginated list of all enrolled Beta program objects for your account.
  */
 export const getEnrolledBetaProgramsResponseSchema = z.object({
+    data: z.array(z.object({
+        description: z.string().readonly().nullable(),
+        ended: z.string().readonly().nullable(),
+        enrolled: z.string().readonly(),
+        id: z.string(),
+        label: z.string().readonly(),
+        started: z.string().readonly()
+    })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
-}).and(z.object({
-    data: z.array(z.object({
-        description: z.string().readonly().nullable(),
-        ended: z.iso.datetime().readonly().nullable(),
-        enrolled: z.iso.datetime().readonly(),
-        id: z.string(),
-        label: z.string().readonly(),
-        started: z.iso.datetime().readonly()
-    }))
-}));
+});
 
 /**
- * The Beta Program ID to enroll in for your Account.
+ * The unique identifier for the Beta program.
  */
 export const zPostBetaProgramBody = z.object({
     id: z.string()
@@ -2482,20 +2691,17 @@ export const zGetEnrolledBetaProgramPath = z.object({
 });
 
 /**
- * An object representing an enrolled Beta Program for the Account.
+ * An object representing an enrolled Beta program for your account.
  */
 export const getEnrolledBetaProgramResponseSchema = z.object({
     description: z.string().readonly().nullable(),
-    ended: z.iso.datetime().readonly().nullable(),
-    enrolled: z.iso.datetime().readonly(),
+    ended: z.string().readonly().nullable(),
+    enrolled: z.string().readonly(),
     id: z.string(),
     label: z.string().readonly(),
-    started: z.iso.datetime().readonly()
+    started: z.string().readonly()
 });
 
-/**
- * Supply a comment stating the reason that you are cancelling your account.
- */
 export const zPostCancelAccountBody = z.object({
     comments: z.string().optional()
 });
@@ -2517,7 +2723,7 @@ export const zGetChildAccountsQuery = z.object({
  */
 export const getChildAccountsResponseSchema = z.object({
     data: z.array(z.object({
-        active_since: z.iso.datetime().readonly(),
+        active_since: z.string().readonly(),
         address_1: z.string().max(64),
         address_2: z.string().max(64),
         balance: z.number().readonly(),
@@ -2532,13 +2738,13 @@ export const getChildAccountsResponseSchema = z.object({
             last_four: z.string()
         }).readonly(),
         email: z.string().max(128),
-        euuid: z.uuid().readonly(),
+        euuid: z.string().readonly(),
         first_name: z.string().max(50),
         last_name: z.string().max(50),
         phone: z.string().max(32),
         state: z.string().max(24),
         tax_id: z.string().max(25),
-        zip: z.string()
+        zip: z.string().max(10)
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
@@ -2553,7 +2759,7 @@ export const zGetChildAccountPath = z.object({
  * Child account object.
  */
 export const getChildAccountResponseSchema = z.object({
-    active_since: z.iso.datetime().readonly(),
+    active_since: z.string().readonly(),
     address_1: z.string().max(64),
     address_2: z.string().max(64),
     balance: z.number().readonly(),
@@ -2568,13 +2774,13 @@ export const getChildAccountResponseSchema = z.object({
         last_four: z.string()
     }).readonly(),
     email: z.string().max(128),
-    euuid: z.uuid().readonly(),
+    euuid: z.string().readonly(),
     first_name: z.string().max(50),
     last_name: z.string().max(50),
     phone: z.string().max(32),
     state: z.string().max(24),
     tax_id: z.string().max(25),
-    zip: z.string()
+    zip: z.string().max(10)
 });
 
 export const zPostChildAccountTokenPath = z.object({
@@ -2585,8 +2791,8 @@ export const zPostChildAccountTokenPath = z.object({
  * The token generated manually for a child account so its proxy user can access the API and CLI without going through an OAuth login.
  */
 export const postChildAccountTokenResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    expiry: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
+    expiry: z.string().readonly(),
     id: z.int().readonly(),
     label: z.string().min(1).max(100),
     scopes: z.string().readonly(),
@@ -2600,7 +2806,7 @@ export const zPostCreditCardBody = z.object({
     card_number: z.string().min(14).max(24),
     cvv: z.string().min(3).max(4),
     expiry_month: z.int().gte(1).lte(12),
-    expiry_year: z.int()
+    expiry_year: z.int().gte(2026).lte(2050)
 });
 
 /**
@@ -2614,19 +2820,15 @@ export const zGetEntityTransfersQuery = z.object({
 });
 
 /**
- * Returns a paginated list of Entity Transfer objects containing the details of all transfers that have been created and accepted by this account.
+ * Returns details on all entity transfers on your account.
  */
 export const getEntityTransfersResponseSchema = z.object({
-    page: z.int().readonly(),
-    pages: z.int().readonly(),
-    results: z.int().readonly()
-}).and(z.object({
     data: z.array(z.object({
-        created: z.iso.datetime(),
+        created: z.string(),
         entities: z.object({
             linodes: z.array(z.int())
         }),
-        expiry: z.iso.datetime(),
+        expiry: z.string(),
         is_sender: z.boolean(),
         status: z.enum([
             'accepted',
@@ -2637,13 +2839,13 @@ export const getEntityTransfersResponseSchema = z.object({
             'stale'
         ]),
         token: z.uuid(),
-        updated: z.iso.datetime()
-    })).optional()
-}));
+        updated: z.string()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
 
-/**
- * The entities to include in this transfer request.
- */
 export const zPostEntityTransferBody = z.object({
     entities: z.object({
         linodes: z.array(z.int()).optional()
@@ -2654,11 +2856,11 @@ export const zPostEntityTransferBody = z.object({
  * An object representing an Entity Transfer.
  */
 export const postEntityTransferResponseSchema = z.object({
-    created: z.iso.datetime(),
+    created: z.string(),
     entities: z.object({
         linodes: z.array(z.int())
     }),
-    expiry: z.iso.datetime(),
+    expiry: z.string(),
     is_sender: z.boolean(),
     status: z.enum([
         'accepted',
@@ -2669,7 +2871,7 @@ export const postEntityTransferResponseSchema = z.object({
         'stale'
     ]),
     token: z.uuid(),
-    updated: z.iso.datetime()
+    updated: z.string()
 });
 
 export const zDeleteEntityTransferPath = z.object({
@@ -2689,11 +2891,11 @@ export const zGetEntityTransferPath = z.object({
  * An object representing an Entity Transfer.
  */
 export const getEntityTransferResponseSchema = z.object({
-    created: z.iso.datetime(),
+    created: z.string(),
     entities: z.object({
         linodes: z.array(z.int())
     }),
-    expiry: z.iso.datetime(),
+    expiry: z.string(),
     is_sender: z.boolean(),
     status: z.enum([
         'accepted',
@@ -2704,7 +2906,7 @@ export const getEntityTransferResponseSchema = z.object({
         'stale'
     ]),
     token: z.uuid(),
-    updated: z.iso.datetime()
+    updated: z.string()
 });
 
 export const zPostAcceptEntityTransferPath = z.object({
@@ -2718,16 +2920,16 @@ export const postAcceptEntityTransferResponseSchema = z.record(z.string(), z.unk
 
 export const zGetEventsHeaders = z.object({
     'X-Filter': z.union([
-        z.record(z.string(), z.unknown()),
+        z.record(z.string(), z.string()),
         z.object({
-            '+and': z.array(z.record(z.string(), z.unknown())).optional(),
+            '+and': z.array(z.record(z.string(), z.string())).optional(),
             '+contains': z.string().optional(),
             '+gt': z.number().optional(),
             '+gte': z.number().optional(),
             '+lt': z.number().optional(),
             '+lte': z.number().optional(),
             '+neq': z.string().optional(),
-            '+or': z.array(z.record(z.string(), z.unknown())).optional(),
+            '+or': z.array(z.record(z.string(), z.string())).optional(),
             '+order': z.enum(['asc', 'desc']).optional().default('asc'),
             '+order_by': z.string().optional()
         })
@@ -2759,8 +2961,6 @@ export const getEventsResponseSchema = z.object({
             'database_create',
             'database_delete',
             'database_update',
-            'database_failed',
-            'database_degraded',
             'database_create_failed',
             'database_update_failed',
             'database_backup_create',
@@ -2803,6 +3003,10 @@ export const getEventsResponseSchema = z.object({
             'firewall_device_add',
             'firewall_device_remove',
             'firewall_rules_update',
+            'firewall_ruleset_create',
+            'firewall_ruleset_firewall_update',
+            'firewall_ruleset_update',
+            'firewall_ruleset_delete',
             'host_reboot',
             'image_delete',
             'image_update',
@@ -2862,6 +3066,11 @@ export const getEventsResponseSchema = z.object({
             'managed_enabled',
             'managed_service_create',
             'managed_service_delete',
+            'natgateway_create',
+            'natgateway_delete',
+            'natgateway_update',
+            'natgateway_add_address',
+            'natgateway_remove_address',
             'nodebalancer_create',
             'nodebalancer_delete',
             'nodebalancer_update',
@@ -2889,6 +3098,11 @@ export const getEventsResponseSchema = z.object({
             'placement_group_unassign',
             'placement_group_update',
             'profile_update',
+            'reserved_ip_assign',
+            'reserved_ip_create',
+            'reserved_ip_delete',
+            'reserved_ip_unassign',
+            'reserved_ip_update',
             'stackscript_create',
             'stackscript_delete',
             'stackscript_update',
@@ -2930,24 +3144,28 @@ export const getEventsResponseSchema = z.object({
             'vpc_create',
             'vpc_delete',
             'vpc_update'
-        ]),
-        created: z.iso.datetime(),
+        ]).readonly(),
+        created: z.string().readonly(),
         details: z.object({
-            complete_time: z.iso.datetime(),
-            description: z.enum(['Scheduled Maintenance', 'Emergency Maintenance']),
+            complete_time: z.string(),
+            description: z.enum(['scheduled', 'emergency']),
             maintenance_policy_set: z.string(),
-            not_before: z.iso.datetime(),
+            not_before: z.string(),
             source: z.enum(['platform', 'user']),
-            start_time: z.iso.datetime()
-        }),
-        duration: z.number(),
+            start_time: z.string()
+        }).readonly(),
+        duration: z.number().readonly().nullable(),
         entity: z.object({
+            cpc: z.int().nullable(),
             id: z.int(),
             label: z.string(),
+            node: z.string().nullable(),
+            pool: z.int().nullable(),
             type: z.enum([
                 'account',
                 'backups',
                 'community',
+                'database',
                 'disks',
                 'domain',
                 'entity_transfer',
@@ -2955,48 +3173,53 @@ export const getEventsResponseSchema = z.object({
                 'image',
                 'ipaddress',
                 'linode',
+                'lkecluster',
                 'longview',
                 'loadbalancer',
                 'managed_service',
                 'nodebalancer',
                 'oauth_client',
+                'placement_group',
                 'profile',
                 'stackscript',
+                'subnet',
                 'tag',
                 'ticket',
                 'token',
                 'user',
                 'user_ssh_key',
-                'volume'
-            ]),
+                'volume',
+                'vpc'
+            ]).readonly(),
             url: z.string()
-        }),
-        id: z.int(),
+        }).readonly(),
+        id: z.int().readonly(),
         message: z.string().nullable(),
-        percent_complete: z.int().nullable(),
-        rate: z.string().nullable(),
+        percent_complete: z.int().readonly().nullable(),
+        rate: z.string().readonly().nullable(),
+        read: z.boolean(),
         secondary_entity: z.object({
             id: z.string(),
             label: z.string(),
-            type: z.string(),
+            type: z.string().readonly(),
             url: z.string()
-        }),
-        seen: z.boolean(),
+        }).readonly(),
+        seen: z.boolean().readonly(),
         status: z.enum([
-            'completed',
-            'failed',
-            'finished',
-            'in_progress',
-            'notification',
             'scheduled',
-            'started'
-        ]),
-        time_remaining: z.string().nullable(),
-        username: z.string().nullable()
+            'notification',
+            'started',
+            'in_progress',
+            'completed',
+            'finished',
+            'failed'
+        ]).readonly(),
+        time_remaining: z.string().readonly().nullable(),
+        username: z.string().readonly().nullable()
     })),
-    page: z.int(),
-    pages: z.int(),
-    results: z.int()
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 export const zGetEventPath = z.object({
@@ -3022,8 +3245,6 @@ export const getEventResponseSchema = z.object({
         'database_create',
         'database_delete',
         'database_update',
-        'database_failed',
-        'database_degraded',
         'database_create_failed',
         'database_update_failed',
         'database_backup_create',
@@ -3066,6 +3287,10 @@ export const getEventResponseSchema = z.object({
         'firewall_device_add',
         'firewall_device_remove',
         'firewall_rules_update',
+        'firewall_ruleset_create',
+        'firewall_ruleset_firewall_update',
+        'firewall_ruleset_update',
+        'firewall_ruleset_delete',
         'host_reboot',
         'image_delete',
         'image_update',
@@ -3102,14 +3327,14 @@ export const getEventResponseSchema = z.object({
         'linode_config_create',
         'linode_config_delete',
         'linode_config_update',
-        'lke_control_plane_acl_create',
-        'lke_control_plane_acl_update',
-        'lke_control_plane_acl_delete',
         'lke_cluster_create',
         'lke_cluster_update',
         'lke_cluster_delete',
         'lke_cluster_recycle',
         'lke_cluster_regenerate',
+        'lke_control_plane_acl_create',
+        'lke_control_plane_acl_update',
+        'lke_control_plane_acl_delete',
         'lke_node_create',
         'lke_node_delete',
         'lke_node_recycle',
@@ -3125,6 +3350,11 @@ export const getEventResponseSchema = z.object({
         'managed_enabled',
         'managed_service_create',
         'managed_service_delete',
+        'natgateway_create',
+        'natgateway_delete',
+        'natgateway_update',
+        'natgateway_add_address',
+        'natgateway_remove_address',
         'nodebalancer_create',
         'nodebalancer_delete',
         'nodebalancer_update',
@@ -3152,6 +3382,11 @@ export const getEventResponseSchema = z.object({
         'placement_group_unassign',
         'placement_group_update',
         'profile_update',
+        'reserved_ip_assign',
+        'reserved_ip_create',
+        'reserved_ip_delete',
+        'reserved_ip_unassign',
+        'reserved_ip_update',
         'stackscript_create',
         'stackscript_delete',
         'stackscript_update',
@@ -3194,23 +3429,27 @@ export const getEventResponseSchema = z.object({
         'vpc_delete',
         'vpc_update'
     ]).readonly(),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     details: z.object({
-        complete_time: z.iso.datetime(),
-        description: z.enum(['Scheduled Maintenance', 'Emergency Maintenance']),
+        complete_time: z.string(),
+        description: z.enum(['scheduled', 'emergency']),
         maintenance_policy_set: z.string(),
-        not_before: z.iso.datetime(),
+        not_before: z.string(),
         source: z.enum(['platform', 'user']),
-        start_time: z.iso.datetime()
+        start_time: z.string()
     }).readonly(),
-    duration: z.number().readonly(),
+    duration: z.number().readonly().nullable(),
     entity: z.object({
+        cpc: z.int().nullable(),
         id: z.int(),
         label: z.string(),
+        node: z.string().nullable(),
+        pool: z.int().nullable(),
         type: z.enum([
             'account',
             'backups',
             'community',
+            'database',
             'disks',
             'domain',
             'entity_transfer',
@@ -3218,19 +3457,23 @@ export const getEventResponseSchema = z.object({
             'image',
             'ipaddress',
             'linode',
+            'lkecluster',
             'longview',
             'loadbalancer',
             'managed_service',
             'nodebalancer',
             'oauth_client',
+            'placement_group',
             'profile',
             'stackscript',
+            'subnet',
             'tag',
             'ticket',
             'token',
             'user',
             'user_ssh_key',
-            'volume'
+            'volume',
+            'vpc'
         ]).readonly(),
         url: z.string()
     }).readonly(),
@@ -3238,6 +3481,7 @@ export const getEventResponseSchema = z.object({
     message: z.string().nullable(),
     percent_complete: z.int().readonly().nullable(),
     rate: z.string().readonly().nullable(),
+    read: z.boolean(),
     secondary_entity: z.object({
         id: z.string(),
         label: z.string(),
@@ -3246,11 +3490,13 @@ export const getEventResponseSchema = z.object({
     }).readonly(),
     seen: z.boolean().readonly(),
     status: z.enum([
-        'failed',
-        'finished',
-        'notification',
         'scheduled',
-        'started'
+        'notification',
+        'started',
+        'in_progress',
+        'completed',
+        'finished',
+        'failed'
     ]).readonly(),
     time_remaining: z.string().readonly().nullable(),
     username: z.string().readonly().nullable()
@@ -3267,16 +3513,16 @@ export const postEventSeenResponseSchema = z.record(z.string(), z.unknown());
 
 export const zGetInvoicesHeaders = z.object({
     'X-Filter': z.union([
-        z.record(z.string(), z.unknown()),
+        z.record(z.string(), z.string()),
         z.object({
-            '+and': z.array(z.record(z.string(), z.unknown())).optional(),
+            '+and': z.array(z.record(z.string(), z.string())).optional(),
             '+contains': z.string().optional(),
             '+gt': z.number().optional(),
             '+gte': z.number().optional(),
             '+lt': z.number().optional(),
             '+lte': z.number().optional(),
             '+neq': z.string().optional(),
-            '+or': z.array(z.record(z.string(), z.unknown())).optional(),
+            '+or': z.array(z.record(z.string(), z.string())).optional(),
             '+order': z.enum(['asc', 'desc']).optional().default('asc'),
             '+order_by': z.string().optional()
         })
@@ -3294,7 +3540,7 @@ export const zGetInvoicesQuery = z.object({
 export const getInvoicesResponseSchema = z.object({
     data: z.array(z.object({
         billing_source: z.enum(['akamai', 'linode']).readonly(),
-        date: z.iso.datetime().readonly(),
+        date: z.string().readonly(),
         id: z.int().readonly(),
         label: z.string().readonly(),
         subtotal: z.number().readonly(),
@@ -3319,7 +3565,7 @@ export const zGetInvoicePath = z.object({
  */
 export const getInvoiceResponseSchema = z.object({
     billing_source: z.enum(['akamai', 'linode']).readonly(),
-    date: z.iso.datetime().readonly(),
+    date: z.string().readonly(),
     id: z.int().readonly(),
     label: z.string().readonly(),
     subtotal: z.number().readonly(),
@@ -3346,12 +3592,12 @@ export const zGetInvoiceItemsQuery = z.object({
 export const getInvoiceItemsResponseSchema = z.object({
     data: z.array(z.object({
         amount: z.number().readonly(),
-        from: z.iso.datetime().readonly(),
+        from: z.string().readonly(),
         label: z.string().readonly(),
         quantity: z.int().readonly(),
         region: z.string().readonly().nullable(),
         tax: z.number().readonly(),
-        to: z.iso.datetime().readonly(),
+        to: z.string().readonly(),
         total: z.number().readonly(),
         type: z.enum(['hourly', 'misc']).readonly(),
         unit_price: z.string().readonly()
@@ -3366,7 +3612,7 @@ export const getInvoiceItemsResponseSchema = z.object({
  */
 export const getAccountLoginsResponseSchema = z.object({
     data: z.array(z.object({
-        datetime: z.iso.datetime().readonly(),
+        datetime: z.string().readonly(),
         id: z.int().readonly(),
         ip: z.string().readonly(),
         restricted: z.boolean().readonly(),
@@ -3383,10 +3629,10 @@ export const zGetAccountLoginPath = z.object({
 });
 
 /**
- * An object representing a previous successful login for a User.
+ * A previous successful login for a user.
  */
 export const getAccountLoginResponseSchema = z.object({
-    datetime: z.iso.datetime().readonly(),
+    datetime: z.string().readonly(),
     id: z.int().readonly(),
     ip: z.string().readonly(),
     restricted: z.boolean().readonly(),
@@ -3399,8 +3645,8 @@ export const getAccountLoginResponseSchema = z.object({
  */
 export const getMaintenanceResponseSchema = z.object({
     data: z.array(z.object({
-        complete_time: z.iso.datetime(),
-        description: z.enum(['Scheduled Maintenance', 'Emergency Maintenance']),
+        complete_time: z.string().nullable(),
+        description: z.enum(['scheduled', 'emergency']),
         entity: z.object({
             id: z.number(),
             label: z.string(),
@@ -3408,15 +3654,15 @@ export const getMaintenanceResponseSchema = z.object({
             url: z.string()
         }),
         maintenance_policy_set: z.string(),
-        not_before: z.iso.datetime(),
+        not_before: z.string(),
         reason: z.string(),
         source: z.enum(['platform', 'user']),
-        start_time: z.iso.datetime(),
+        start_time: z.string().nullable(),
         status: z.enum([
             'pending',
             'scheduled',
             'started',
-            'in-progress',
+            'in_progress',
             'completed',
             'canceled'
         ]),
@@ -3424,10 +3670,11 @@ export const getMaintenanceResponseSchema = z.object({
             'reboot',
             'cold_migration',
             'live_migration',
-            'migrate',
-            'power_off_on'
+            'warm_migration',
+            'volume_migration',
+            'auto'
         ]),
-        when: z.iso.datetime()
+        when: z.string()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
@@ -3479,8 +3726,8 @@ export const getNotificationsResponseSchema = z.object({
             'security_reboot_maintenance_scheduled',
             'tax_id_verifying'
         ]),
-        until: z.iso.datetime().nullable(),
-        when: z.iso.datetime().nullable()
+        until: z.string().nullable(),
+        when: z.string().nullable()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
@@ -3515,7 +3762,7 @@ export const getClientsResponseSchema = z.object({
 });
 
 /**
- * A third-party application registered to Linode that users may log into with their Linode account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a User's account for the purposes of their application.
+ * A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth client, a third-party developer may be given access to some or all of a user's account to deploy their application.
  */
 export const zPostClientBody = z.object({
     id: z.string().readonly().optional(),
@@ -3532,7 +3779,7 @@ export const zPostClientBody = z.object({
 });
 
 /**
- * A third-party application registered to Linode that users may log into with their Linode account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a User's account for the purposes of their application.
+ * A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
  */
 export const postClientResponseSchema = z.object({
     id: z.string().readonly(),
@@ -3562,7 +3809,7 @@ export const zGetClientPath = z.object({
 });
 
 /**
- * A third-party application registered to Linode that users may log into with their Linode account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a User's account for the purposes of their application.
+ * A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
  */
 export const getClientResponseSchema = z.object({
     id: z.string().readonly(),
@@ -3579,7 +3826,7 @@ export const getClientResponseSchema = z.object({
 });
 
 /**
- * A third-party application registered to Linode that users may log into with their Linode account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a User's account for the purposes of their application.
+ * A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
  */
 export const zPutClientBody = z.object({
     id: z.string().readonly().optional(),
@@ -3600,7 +3847,7 @@ export const zPutClientPath = z.object({
 });
 
 /**
- * A third-party application registered to Linode that users may log into with their Linode account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a User's account for the purposes of their application.
+ * A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
  */
 export const putClientResponseSchema = z.object({
     id: z.string().readonly(),
@@ -3621,7 +3868,7 @@ export const zPostResetClientSecretPath = z.object({
 });
 
 /**
- * A third-party application registered to Linode that users may log into with their Linode account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a User's account for the purposes of their application.
+ * A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
  */
 export const postResetClientSecretResponseSchema = z.object({
     id: z.string().readonly(),
@@ -3646,9 +3893,6 @@ export const zGetClientThumbnailPath = z.object({
  */
 export const getClientThumbnailResponseSchema = z.string();
 
-/**
- * The image to set as the thumbnail.
- */
 export const zPutClientThumbnailBody = z.string();
 
 export const zPutClientThumbnailPath = z.object({
@@ -3669,46 +3913,54 @@ export const zGetPaymentMethodsQuery = z.object({
  * Returns a paginated list of Payment Method objects.
  */
 export const getPaymentMethodsResponseSchema = z.object({
-    data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
-        data: z.union([
-            z.object({
+    data: z.array(z.union([
+        z.object({
+            created: z.string().readonly(),
+            data: z.object({
                 card_type: z.string().readonly(),
                 expiry: z.string().readonly(),
                 last_four: z.string().readonly()
             }),
-            z.object({
+            id: z.int(),
+            is_default: z.boolean(),
+            type: z.enum(['credit_card'])
+        }),
+        z.object({
+            created: z.string().readonly(),
+            data: z.object({
                 card_type: z.string().readonly(),
                 expiry: z.string().readonly(),
                 last_four: z.string().readonly()
             }),
-            z.object({
+            id: z.int(),
+            is_default: z.boolean(),
+            type: z.enum(['google_pay'])
+        }),
+        z.object({
+            created: z.string().readonly(),
+            data: z.object({
                 email: z.string().readonly(),
                 paypal_id: z.string().readonly()
-            })
-        ]),
-        id: z.int(),
-        is_default: z.boolean(),
-        type: z.enum([
-            'credit_card',
-            'google_pay',
-            'paypal'
-        ])
-    })),
+            }),
+            id: z.int(),
+            is_default: z.boolean(),
+            type: z.enum(['paypal'])
+        })
+    ])),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
 });
 
 /**
- * Payment Method Request Object.
+ * Payment method request object.
  */
 export const zPostPaymentMethodBody = z.object({
     data: z.object({
         card_number: z.string().min(14).max(24),
         cvv: z.string().min(3).max(4),
         expiry_month: z.int().gte(1).lte(12),
-        expiry_year: z.int()
+        expiry_year: z.int().gte(2026).lte(2050)
     }),
     is_default: z.boolean(),
     type: z.enum(['credit_card'])
@@ -3735,32 +3987,40 @@ export const zGetPaymentMethodPath = z.object({
 /**
  * Payment Method Response Object.
  */
-export const getPaymentMethodResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    data: z.union([
-        z.object({
+export const getPaymentMethodResponseSchema = z.union([
+    z.object({
+        created: z.string().readonly(),
+        data: z.object({
             card_type: z.string().readonly(),
             expiry: z.string().readonly(),
             last_four: z.string().readonly()
         }),
-        z.object({
+        id: z.int(),
+        is_default: z.boolean(),
+        type: z.enum(['credit_card'])
+    }),
+    z.object({
+        created: z.string().readonly(),
+        data: z.object({
             card_type: z.string().readonly(),
             expiry: z.string().readonly(),
             last_four: z.string().readonly()
         }),
-        z.object({
+        id: z.int(),
+        is_default: z.boolean(),
+        type: z.enum(['google_pay'])
+    }),
+    z.object({
+        created: z.string().readonly(),
+        data: z.object({
             email: z.string().readonly(),
             paypal_id: z.string().readonly()
-        })
-    ]),
-    id: z.int(),
-    is_default: z.boolean(),
-    type: z.enum([
-        'credit_card',
-        'google_pay',
-        'paypal'
-    ])
-});
+        }),
+        id: z.int(),
+        is_default: z.boolean(),
+        type: z.enum(['paypal'])
+    })
+]);
 
 export const zPostMakePaymentMethodDefaultPath = z.object({
     paymentMethodId: z.int()
@@ -3773,16 +4033,16 @@ export const postMakePaymentMethodDefaultResponseSchema = z.record(z.string(), z
 
 export const zGetPaymentsHeaders = z.object({
     'X-Filter': z.union([
-        z.record(z.string(), z.unknown()),
+        z.record(z.string(), z.string()),
         z.object({
-            '+and': z.array(z.record(z.string(), z.unknown())).optional(),
+            '+and': z.array(z.record(z.string(), z.string())).optional(),
             '+contains': z.string().optional(),
             '+gt': z.number().optional(),
             '+gte': z.number().optional(),
             '+lt': z.number().optional(),
             '+lte': z.number().optional(),
             '+neq': z.string().optional(),
-            '+or': z.array(z.record(z.string(), z.unknown())).optional(),
+            '+or': z.array(z.record(z.string(), z.string())).optional(),
             '+order': z.enum(['asc', 'desc']).optional().default('asc'),
             '+order_by': z.string().optional()
         })
@@ -3799,36 +4059,28 @@ export const zGetPaymentsQuery = z.object({
  */
 export const getPaymentsResponseSchema = z.object({
     data: z.array(z.object({
-        date: z.iso.datetime().readonly(),
+        date: z.string().readonly(),
         id: z.int().readonly(),
-        usd: z.int().readonly()
+        usd: z.number().readonly()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
 });
 
-/**
- * Information about the payment you're making.
- */
 export const zPostPaymentBody = z.object({
     payment_method_id: z.int().optional(),
     usd: z.string().regex(/^\$?\d+\.\d{2}$/).optional()
 });
 
-export const postPaymentResponseSchema = z.union([
-    z.object({
-        date: z.iso.datetime().readonly(),
-        id: z.int().readonly(),
-        usd: z.int().readonly()
-    }),
-    z.object({
-        warnings: z.array(z.object({
-            details: z.string(),
-            title: z.string()
-        }))
-    })
-]);
+/**
+ * Payment object response.
+ */
+export const postPaymentResponseSchema = z.object({
+    date: z.string().readonly(),
+    id: z.int().readonly(),
+    usd: z.number().readonly()
+});
 
 /**
  * An object representing the staging of a Payment via PayPal.
@@ -3839,18 +4091,13 @@ export const zPostPayPalPaymentBody = z.object({
     usd: z.string()
 });
 
-export const postPayPalPaymentResponseSchema = z.union([
-    z.object({
-        checkout_token: z.string().readonly(),
-        payment_id: z.string()
-    }),
-    z.object({
-        warnings: z.array(z.object({
-            details: z.string(),
-            title: z.string()
-        }))
-    })
-]);
+/**
+ * PayPal Payment staged.
+ */
+export const postPayPalPaymentResponseSchema = z.object({
+    checkout_token: z.string().readonly(),
+    payment_id: z.string()
+});
 
 /**
  * An object representing an execution of Payment to PayPal to capture the funds and credit your Linode Account.
@@ -3860,21 +4107,10 @@ export const zPostExecutePayPalPaymentBody = z.object({
     payment_id: z.string()
 });
 
-export const postExecutePayPalPaymentResponseSchema = z.union([
-    z.record(z.string(), z.unknown()),
-    z.object({
-        warnings: z.array(z.object({
-            details: z.string(),
-            title: z.string()
-        }))
-    }),
-    z.object({
-        warnings: z.array(z.object({
-            details: z.string(),
-            title: z.string()
-        }))
-    })
-]);
+/**
+ * The API responds with an empty object.
+ */
+export const postExecutePayPalPaymentResponseSchema = z.record(z.string(), z.unknown());
 
 export const zGetPaymentPath = z.object({
     paymentId: z.int()
@@ -3884,20 +4120,17 @@ export const zGetPaymentPath = z.object({
  * Payment object response.
  */
 export const getPaymentResponseSchema = z.object({
-    date: z.iso.datetime().readonly(),
+    date: z.string().readonly(),
     id: z.int().readonly(),
-    usd: z.int().readonly()
+    usd: z.number().readonly()
 });
 
-/**
- * Enter a Promo Code to add its associated credit to your Account.
- */
 export const zPostPromoCreditBody = z.object({
     promo_code: z.string().min(1).max(32)
 });
 
 /**
- * __Read-only__ Promotions generally offer a set amount of credit that can be used toward your Linode services, and the promotion expires after a specified date. As well, a monthly cap on the promotional offer is set.
+ * Promotions generally offer a set amount of credit that can be used toward your Linode services, and the promotion expires after a specified date. As well, a monthly cap on the promotional offer is set.
  *
  * Simply put, a promotion offers a certain amount of credit  month, until either the expiration date is passed, or until the total promotional credit is used, whichever comes first.
  */
@@ -3925,7 +4158,7 @@ export const postPromoCreditResponseSchema = z.object({
     ]),
     summary: z.string(),
     this_month_credit_remaining: z.string()
-}).readonly();
+});
 
 export const zGetServiceTransfersQuery = z.object({
     page: z.int().gte(1).optional().default(1),
@@ -3933,15 +4166,15 @@ export const zGetServiceTransfersQuery = z.object({
 });
 
 /**
- * Returns a paginated list of Service Transfer objects containing the details of all transfers that have been created and accepted by this account.
+ * Returns all service transfers for this account.
  */
 export const getServiceTransfersResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime(),
+        created: z.string(),
         entities: z.object({
             linodes: z.array(z.int())
         }),
-        expiry: z.iso.datetime(),
+        expiry: z.string(),
         is_sender: z.boolean(),
         status: z.enum([
             'accepted',
@@ -3952,16 +4185,13 @@ export const getServiceTransfersResponseSchema = z.object({
             'stale'
         ]),
         token: z.uuid(),
-        updated: z.iso.datetime()
+        updated: z.string()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
 });
 
-/**
- * The services to include in this transfer request.
- */
 export const zPostServiceTransferBody = z.object({
     entities: z.object({
         linodes: z.array(z.int()).optional()
@@ -3972,11 +4202,11 @@ export const zPostServiceTransferBody = z.object({
  * An object representing a Service Transfer.
  */
 export const postServiceTransferResponseSchema = z.object({
-    created: z.iso.datetime(),
+    created: z.string(),
     entities: z.object({
         linodes: z.array(z.int())
     }),
-    expiry: z.iso.datetime(),
+    expiry: z.string(),
     is_sender: z.boolean(),
     status: z.enum([
         'accepted',
@@ -3987,7 +4217,7 @@ export const postServiceTransferResponseSchema = z.object({
         'stale'
     ]),
     token: z.uuid(),
-    updated: z.iso.datetime()
+    updated: z.string()
 });
 
 export const zDeleteServiceTransferPath = z.object({
@@ -4007,11 +4237,11 @@ export const zGetServiceTransferPath = z.object({
  * An object representing a Service Transfer.
  */
 export const getServiceTransferResponseSchema = z.object({
-    created: z.iso.datetime(),
+    created: z.string(),
     entities: z.object({
         linodes: z.array(z.int())
     }),
-    expiry: z.iso.datetime(),
+    expiry: z.string(),
     is_sender: z.boolean(),
     status: z.enum([
         'accepted',
@@ -4022,7 +4252,7 @@ export const getServiceTransferResponseSchema = z.object({
         'stale'
     ]),
     token: z.uuid(),
-    updated: z.iso.datetime()
+    updated: z.string()
 });
 
 export const zPostAcceptServiceTransferPath = z.object({
@@ -4045,7 +4275,7 @@ export const getAccountSettingsResponseSchema = z.object({
         'linode_default_but_legacy_config_allowed',
         'linode_only'
     ]),
-    longview_subscription: z.string().readonly(),
+    longview_subscription: z.string().readonly().nullable(),
     maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']),
     managed: z.boolean().readonly(),
     network_helper: z.boolean(),
@@ -4053,7 +4283,8 @@ export const getAccountSettingsResponseSchema = z.object({
         'disabled',
         'suspended',
         'active'
-    ]).readonly().default('disabled')
+    ]).readonly().default('disabled'),
+    tfa_enforced: z.boolean()
 });
 
 /**
@@ -4067,7 +4298,7 @@ export const zPutAccountSettingsBody = z.object({
         'linode_default_but_legacy_config_allowed',
         'linode_only'
     ]).optional(),
-    longview_subscription: z.string().readonly().optional(),
+    longview_subscription: z.string().readonly().nullish(),
     maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']).optional(),
     managed: z.boolean().readonly().optional(),
     network_helper: z.boolean().optional(),
@@ -4075,7 +4306,8 @@ export const zPutAccountSettingsBody = z.object({
         'disabled',
         'suspended',
         'active'
-    ]).readonly().optional().default('disabled')
+    ]).readonly().optional().default('disabled'),
+    tfa_enforced: z.boolean().optional()
 });
 
 /**
@@ -4089,7 +4321,7 @@ export const putAccountSettingsResponseSchema = z.object({
         'linode_default_but_legacy_config_allowed',
         'linode_only'
     ]),
-    longview_subscription: z.string().readonly(),
+    longview_subscription: z.string().readonly().nullable(),
     maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']),
     managed: z.boolean().readonly(),
     network_helper: z.boolean(),
@@ -4097,13 +4329,42 @@ export const putAccountSettingsResponseSchema = z.object({
         'disabled',
         'suspended',
         'active'
-    ]).readonly().default('disabled')
+    ]).readonly().default('disabled'),
+    tfa_enforced: z.boolean()
 });
 
 /**
  * The API responds with an empty object.
  */
 export const postEnableAccountManagedResponseSchema = z.record(z.string(), z.unknown());
+
+/**
+ * A list of users who can optionally use two-factor authentication (2FA).
+ */
+export const getTfaOptionalUsersResponseSchema = z.object({
+    data: z.array(z.object({
+        url: z.url(),
+        username: z.string().min(1)
+    })).min(0),
+    page: z.int().gte(1),
+    pages: z.int().gte(0),
+    results: z.int().gte(0)
+});
+
+/**
+ * The request data to modify which users can optionally use two-factor authentication (2FA) regardless of the account-level policy.
+ */
+export const zPutTfaOptionalUsersBody = z.object({
+    usernames: z.array(z.string()).min(0)
+});
+
+/**
+ * Optional 2FA users updated.
+ */
+export const putTfaOptionalUsersResponseSchema = z.object({
+    tfa_optional_users_count: z.int().gte(0),
+    url: z.url()
+});
 
 /**
  * An object representing your network utilization for the current month, in Gigabytes.
@@ -4134,20 +4395,27 @@ export const getUsersResponseSchema = z.object({
     data: z.array(z.object({
         email: z.email(),
         last_login: z.object({
-            login_datetime: z.iso.datetime().readonly(),
+            login_datetime: z.string().readonly(),
             status: z.enum(['successful', 'failed']).readonly()
         }).readonly().nullable(),
-        password_created: z.iso.datetime().readonly().nullable(),
+        password_created: z.string().readonly().nullable(),
         restricted: z.boolean(),
         ssh_keys: z.array(z.string()).readonly(),
         tfa_enabled: z.boolean().readonly(),
+        tfa_enforced: z.boolean(),
+        user_type: z.enum([
+            'parent',
+            'child',
+            'delegate',
+            'default'
+        ]).readonly(),
         username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/),
         verified_phone_number: z.string().readonly().nullable()
     }).and(z.object({
         user_type: z.enum([
             'parent',
             'child',
-            'proxy',
+            'delegate',
             'default'
         ]).readonly()
     }))),
@@ -4162,10 +4430,10 @@ export const getUsersResponseSchema = z.object({
 export const zPostUserBody = z.object({
     email: z.email(),
     last_login: z.object({
-        login_datetime: z.iso.datetime().readonly().optional(),
+        login_datetime: z.string().readonly().optional(),
         status: z.enum(['successful', 'failed']).readonly().optional()
     }).readonly().nullish(),
-    password_created: z.iso.datetime().readonly().nullish(),
+    password_created: z.string().readonly().nullish(),
     restricted: z.boolean().optional(),
     ssh_keys: z.array(z.string()).readonly().optional(),
     tfa_enabled: z.boolean().readonly().optional(),
@@ -4179,13 +4447,20 @@ export const zPostUserBody = z.object({
 export const postUserResponseSchema = z.object({
     email: z.email(),
     last_login: z.object({
-        login_datetime: z.iso.datetime().readonly(),
+        login_datetime: z.string().readonly(),
         status: z.enum(['successful', 'failed']).readonly()
     }).readonly().nullable(),
-    password_created: z.iso.datetime().readonly().nullable(),
+    password_created: z.string().readonly().nullable(),
     restricted: z.boolean(),
     ssh_keys: z.array(z.string()).readonly(),
     tfa_enabled: z.boolean().readonly(),
+    tfa_enforced: z.boolean(),
+    user_type: z.enum([
+        'parent',
+        'child',
+        'delegate',
+        'default'
+    ]).readonly(),
     username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/),
     verified_phone_number: z.string().readonly().nullable()
 });
@@ -4204,28 +4479,28 @@ export const zGetUserPath = z.object({
 });
 
 /**
- * The requested User object.
+ * A user on your account. Unrestricted users can log in and access information about your account, while restricted users may only access entities or perform actions they've been granted access to.
  */
 export const getUserResponseSchema = z.object({
     email: z.email(),
     last_login: z.object({
-        login_datetime: z.iso.datetime().readonly(),
+        login_datetime: z.string().readonly(),
         status: z.enum(['successful', 'failed']).readonly()
     }).readonly().nullable(),
-    password_created: z.iso.datetime().readonly().nullable(),
+    password_created: z.string().readonly().nullable(),
     restricted: z.boolean(),
     ssh_keys: z.array(z.string()).readonly(),
     tfa_enabled: z.boolean().readonly(),
-    username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/),
-    verified_phone_number: z.string().readonly().nullable()
-}).and(z.object({
+    tfa_enforced: z.boolean(),
     user_type: z.enum([
         'parent',
         'child',
-        'proxy',
+        'delegate',
         'default'
-    ]).readonly()
-}));
+    ]).readonly(),
+    username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/),
+    verified_phone_number: z.string().readonly().nullable()
+});
 
 /**
  * A user on your account. Unrestricted users can log in and access information about your account, while restricted users may only access entities or perform actions they've been granted access to.
@@ -4233,13 +4508,20 @@ export const getUserResponseSchema = z.object({
 export const zPutUserBody = z.object({
     email: z.email().optional(),
     last_login: z.object({
-        login_datetime: z.iso.datetime().readonly().optional(),
+        login_datetime: z.string().readonly().optional(),
         status: z.enum(['successful', 'failed']).readonly().optional()
     }).readonly().nullish(),
-    password_created: z.iso.datetime().readonly().nullish(),
+    password_created: z.string().readonly().nullish(),
     restricted: z.boolean().optional(),
     ssh_keys: z.array(z.string()).readonly().optional(),
     tfa_enabled: z.boolean().readonly().optional(),
+    tfa_enforced: z.boolean().optional(),
+    user_type: z.enum([
+        'parent',
+        'child',
+        'delegate',
+        'default'
+    ]).readonly().optional(),
     username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/).optional(),
     verified_phone_number: z.string().readonly().nullish()
 });
@@ -4249,28 +4531,28 @@ export const zPutUserPath = z.object({
 });
 
 /**
- * User updated successfully.
+ * A user on your account. Unrestricted users can log in and access information about your account, while restricted users may only access entities or perform actions they've been granted access to.
  */
 export const putUserResponseSchema = z.object({
     email: z.email(),
     last_login: z.object({
-        login_datetime: z.iso.datetime().readonly(),
+        login_datetime: z.string().readonly(),
         status: z.enum(['successful', 'failed']).readonly()
     }).readonly().nullable(),
-    password_created: z.iso.datetime().readonly().nullable(),
+    password_created: z.string().readonly().nullable(),
     restricted: z.boolean(),
     ssh_keys: z.array(z.string()).readonly(),
     tfa_enabled: z.boolean().readonly(),
-    username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/),
-    verified_phone_number: z.string().readonly().nullable()
-}).and(z.object({
+    tfa_enforced: z.boolean(),
     user_type: z.enum([
         'parent',
         'child',
-        'proxy',
+        'delegate',
         'default'
-    ]).readonly()
-}));
+    ]).readonly(),
+    username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/),
+    verified_phone_number: z.string().readonly().nullable()
+});
 
 export const zGetUserGrantsPath = z.object({
     username: z.string()
@@ -4499,39 +4781,38 @@ export const zGetBetaProgramsQuery = z.object({
 });
 
 /**
- * Returns a paginated list of all available Beta Program objects.
+ * Returns a paginated list of all available Beta programs.
  */
 export const getBetaProgramsResponseSchema = z.object({
-    page: z.int().readonly(),
-    pages: z.int().readonly(),
-    results: z.int().readonly()
-}).and(z.object({
     data: z.array(z.object({
         description: z.string().readonly().nullable(),
-        ended: z.iso.datetime().readonly().nullable(),
+        ended: z.string().readonly().nullable(),
         greenlight_only: z.boolean().readonly(),
         id: z.string(),
         label: z.string().readonly(),
         more_info: z.string().readonly().nullable(),
-        started: z.iso.datetime().readonly()
-    }))
-}));
+        started: z.string().readonly()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
 
 export const zGetBetaProgramPath = z.object({
     betaId: z.string()
 });
 
 /**
- * An object representing Beta Program information.
+ * Specific information for the Beta program.
  */
 export const getBetaProgramResponseSchema = z.object({
     description: z.string().readonly().nullable(),
-    ended: z.iso.datetime().readonly().nullable(),
+    ended: z.string().readonly().nullable(),
     greenlight_only: z.boolean().readonly(),
     id: z.string(),
     label: z.string().readonly(),
     more_info: z.string().readonly().nullable(),
-    started: z.iso.datetime().readonly()
+    started: z.string().readonly()
 });
 
 export const zGetDatabasesEnginesQuery = z.object({
@@ -4543,16 +4824,15 @@ export const zGetDatabasesEnginesQuery = z.object({
  * Returns a paginated list of all available Managed Databases engines and versions.
  */
 export const getDatabasesEnginesResponseSchema = z.object({
-    page: z.int().readonly(),
-    pages: z.int().readonly(),
-    results: z.int().readonly()
-}).and(z.object({
     data: z.array(z.object({
         engine: z.string(),
         id: z.string(),
         version: z.string()
-    }))
-}));
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
 
 export const zGetDatabasesEnginePath = z.object({
     engineId: z.string()
@@ -4581,71 +4861,204 @@ export const zGetDatabasesInstancesQuery = z.object({
  * Returns a paginated list of all accessible Managed Databases on your account.
  */
 export const getDatabasesInstancesResponseSchema = z.object({
-    page: z.int().readonly(),
-    pages: z.int().readonly(),
-    results: z.int().readonly()
-}).and(z.object({
     data: z.array(z.object({
         allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0),
+        available_restore_times: z.array(z.string()).nullable(),
         cluster_size: z.union([
             z.literal(1),
             z.literal(2),
             z.literal(3)
         ]).default(1),
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         encrypted: z.boolean().readonly().default(true),
-        engine: z.enum(['mysql', 'postgresql']).readonly(),
+        engine: z.enum([
+            'mysql',
+            'postgresql',
+            'valkey'
+        ]).readonly(),
+        engine_config: z.union([
+            z.object({
+                binlog_retention_period: z.int().gte(600).lte(9007199254740991),
+                mysql: z.object({
+                    connect_timeout: z.int().gte(2).lte(3600),
+                    default_time_zone: z.string().min(2).max(100).regex(/^([-+][\d:]*|[\w\/]*)$/),
+                    group_concat_max_len: z.int().gte(4).lte(18446744073709552000),
+                    information_schema_stats_expiry: z.int().gte(900).lte(31536000),
+                    innodb_change_buffer_max_size: z.int().gte(0).lte(50).default(25),
+                    innodb_flush_neighbors: z.int().gte(0).lte(2).default(1),
+                    innodb_ft_min_token_size: z.int().gte(0).lte(16),
+                    innodb_ft_server_stopword_table: z.string().max(1024).regex(/^.+\/.+$/).nullable(),
+                    innodb_lock_wait_timeout: z.int().gte(1).lte(3600).default(120),
+                    innodb_log_buffer_size: z.int().gte(1048576).lte(4294967295),
+                    innodb_online_alter_log_max_size: z.int().gte(65536).lte(1099511627776),
+                    innodb_read_io_threads: z.int().gte(1).lte(64).default(4),
+                    innodb_rollback_on_timeout: z.boolean(),
+                    innodb_thread_concurrency: z.int().gte(0).lte(1000).default(0),
+                    innodb_write_io_threads: z.int().gte(1).lte(64).default(4),
+                    interactive_timeout: z.int().gte(30).lte(604800),
+                    internal_tmp_mem_storage_engine: z.enum(['TempTable', 'MEMORY']),
+                    max_allowed_packet: z.int().gte(102400).lte(1073741824).default(7108864),
+                    max_heap_table_size: z.int().gte(1048576).lte(1073741824).default(16777216),
+                    net_buffer_length: z.int().gte(1024).lte(1048576).default(16384),
+                    net_read_timeout: z.int().gte(1).lte(3600),
+                    net_write_timeout: z.int().gte(1).lte(3600),
+                    sort_buffer_size: z.int().gte(32768).lte(1073741824).default(262144),
+                    sql_mode: z.string().max(1024).regex(/^[A-Z_]*(,[A-Z_]+)*$/).default('ANSI,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,NO_ZERO_DATE,NO_ZERO_IN_DATE,STRICT_ALL_TABLES'),
+                    sql_require_primary_key: z.boolean().default(true),
+                    tmp_table_size: z.int().gte(1048576).lte(1073741824).default(16777216),
+                    wait_timeout: z.int().gte(1).lte(2147483)
+                })
+            }),
+            z.object({
+                pg: z.object({
+                    autovacuum_analyze_scale_factor: z.number().gte(0).lte(1).default(0.2),
+                    autovacuum_analyze_threshold: z.int().gte(0).lte(2147483647).default(50),
+                    autovacuum_max_workers: z.int().gte(1).lte(20).default(3),
+                    autovacuum_naptime: z.int().gte(1).lte(86400).default(60),
+                    autovacuum_vacuum_cost_delay: z.int().gte(-1).lte(100).default(20),
+                    autovacuum_vacuum_cost_limit: z.int().gte(-1).lte(10000).default(-1),
+                    autovacuum_vacuum_scale_factor: z.number().gte(0).lte(1).default(0.2),
+                    autovacuum_vacuum_threshold: z.int().gte(0).lte(2147483647).default(50),
+                    bgwriter_delay: z.int().gte(20).lte(10000).default(200),
+                    bgwriter_flush_after: z.int().gte(0).lte(2048).default(512),
+                    bgwriter_lru_maxpages: z.int().gte(0).lte(1073741823).default(100),
+                    bgwriter_lru_multiplier: z.number().gte(0).lte(10).default(2.5),
+                    deadlock_timeout: z.int().gte(500).lte(1800000),
+                    default_toast_compression: z.enum(['lz4', 'pglz']).default('lz4'),
+                    idle_in_transaction_session_timeout: z.int().gte(0).lte(604800000),
+                    jit: z.boolean(),
+                    max_files_per_process: z.int().gte(1000).lte(4096),
+                    max_locks_per_transaction: z.int().gte(64).lte(6400),
+                    max_logical_replication_workers: z.int().gte(4).lte(64),
+                    max_parallel_workers: z.int().gte(0).lte(96),
+                    max_parallel_workers_per_gather: z.int().gte(0).lte(96),
+                    max_pred_locks_per_transaction: z.int().gte(64).lte(5120),
+                    max_replication_slots: z.int().gte(8).lte(64),
+                    max_slot_wal_keep_size: z.int().gte(-1).lte(2147483647).default(-1),
+                    max_stack_depth: z.int().gte(2097152).lte(6291456),
+                    max_standby_archive_delay: z.int().gte(1).lte(43200000),
+                    max_standby_streaming_delay: z.int().gte(1).lte(43200000),
+                    max_wal_senders: z.int().gte(20).lte(64),
+                    max_worker_processes: z.int().gte(8).lte(96),
+                    password_encryption: z.enum(['scram-sha-256', 'md5']).default('scram-sha-256'),
+                    'pg_partman_bgw.interval': z.int().gte(3600).lte(604800),
+                    'pg_partman_bgw.role': z.string(),
+                    'pg_stat_monitor.pgsm_enable_query_plan': z.boolean(),
+                    'pg_stat_monitor.pgsm_max_buckets': z.int().gte(1).lte(10),
+                    'pg_stat_statements.track': z.enum([
+                        'all',
+                        'top',
+                        'none'
+                    ]).default('top'),
+                    synchronous_replication: z.enum(['quorum', 'off']),
+                    temp_file_limit: z.int().gte(-1).lte(2147483647),
+                    timezone: z.string().max(64).regex(/^[\w\/]*$/),
+                    track_activity_query_size: z.int().gte(1024).lte(10240),
+                    track_commit_timestamp: z.enum(['on', 'off']),
+                    track_functions: z.enum([
+                        'all',
+                        'pl',
+                        'none'
+                    ]).default('none'),
+                    track_io_timing: z.enum(['on', 'off']).default('off'),
+                    wal_sender_timeout: z.int().gte(0).lte(60000),
+                    wal_writer_delay: z.int().gte(10).lte(200).default(200)
+                }),
+                pg_stat_monitor_enable: z.boolean().default(false),
+                pglookout: z.object({
+                    max_failover_replication_time_lag: z.int().gte(10).lte(999999).default(60)
+                }),
+                shared_buffers_percentage: z.number().gte(20).lte(60),
+                synchronous_replication: z.enum(['quorum', 'off']),
+                work_mem: z.int().gte(1).lte(4)
+            }),
+            z.object({
+                backup_hour: z.int().gte(0).lte(23),
+                backup_minute: z.int().gte(0).lte(23).nullable(),
+                frequent_snapshots: z.boolean(),
+                valkey_acl_channels_default: z.string(),
+                valkey_active_expire_effort: z.int().gte(1).lte(10).default(1),
+                valkey_activedefrag: z.boolean().default(false),
+                valkey_lfu_decay_time: z.int().gte(1).lte(120).default(1),
+                valkey_lfu_log_factor: z.int().lte(100).default(10),
+                valkey_maxmemory_policy: z.string().nullable().default('noeviction'),
+                valkey_number_of_databases: z.int().gte(1).lte(128),
+                valkey_persistence: z.enum(['off', 'rdb']).default('rdb'),
+                valkey_pubsub_client_output_buffer_limit: z.int().gte(32).lte(262144),
+                valkey_timeout: z.int().lte(2073600).default(300)
+            })
+        ]),
         fork: z.object({
-            restore_time: z.iso.datetime(),
+            restore_time: z.string(),
             source: z.int()
         }),
         hosts: z.object({
+            endpoints: z.array(z.object({
+                address: z.string(),
+                port: z.int(),
+                public_access: z.boolean(),
+                role: z.enum(['primary', 'standby'])
+            })).readonly(),
             primary: z.string().nullable(),
-            secondary: z.string().nullable()
+            standby: z.string().nullable()
         }).readonly(),
         id: z.int().readonly(),
         instance_uri: z.string().readonly(),
         label: z.string().min(3).max(32),
-        members: z.record(z.string(), z.unknown()).readonly(),
-        oldest_restore_time: z.iso.datetime().readonly(),
+        members: z.record(z.string(), z.enum(['primary', 'failover'])).readonly(),
+        oldest_restore_time: z.string().readonly().nullable(),
         platform: z.enum(['rdbms-legacy', 'rdbms-default']).readonly(),
         port: z.int().readonly(),
+        private_network: z.object({
+            public_access: z.boolean().default(false),
+            subnet_id: z.int(),
+            vpc_id: z.int()
+        }).nullable(),
         region: z.string(),
+        ssl_connection: z.boolean().readonly(),
         status: z.enum([
             'provisioning',
             'active',
             'suspending',
             'suspended',
             'resuming',
-            'failed',
-            'degraded',
             'updating',
             'resizing'
         ]).readonly(),
         total_disk_size_gb: z.int().readonly(),
         type: z.string(),
-        updated: z.iso.datetime().readonly(),
+        updated: z.string().readonly(),
         updates: z.object({
             day_of_week: z.int().gte(1).lte(7),
-            duration: z.int().gte(1).lte(3),
+            duration: z.int().default(4),
             frequency: z.enum(['weekly']).default('weekly'),
             hour_of_day: z.int().gte(0).lte(23),
             pending: z.array(z.object({
-                deadline: z.iso.datetime().nullable(),
+                deadline: z.string().nullable(),
                 description: z.string(),
-                planned_for: z.iso.datetime().nullable()
+                planned_for: z.string().nullable()
             })).min(0).readonly()
         }),
-        used_disk_size_gb: z.int().readonly(),
+        used_disk_size_gb: z.int().readonly().nullable(),
         version: z.string()
-    }))
-}));
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
 
 /**
  * Available [advanced parameters](https://aiven.io/docs/products/mysql/reference/advanced-params) for a MySQL Managed Database.
  */
 export const getDatabasesMysqlConfigResponseSchema = z.object({
-    binlog_retention_period: z.int(),
+    binlog_retention_period: z.object({
+        description: z.string(),
+        example: z.int(),
+        maximum: z.int(),
+        minimum: z.int(),
+        requires_restart: z.boolean(),
+        type: z.string()
+    }),
     mysql: z.object({
         connect_timeout: z.object({
             description: z.string(),
@@ -4710,7 +5123,7 @@ export const getDatabasesMysqlConfigResponseSchema = z.object({
             maxLength: z.int(),
             pattern: z.string(),
             requires_restart: z.boolean(),
-            type: z.string()
+            type: z.array(z.string())
         }).nullable(),
         innodb_lock_wait_timeout: z.object({
             description: z.string(),
@@ -4746,7 +5159,7 @@ export const getDatabasesMysqlConfigResponseSchema = z.object({
         }),
         innodb_rollback_on_timeout: z.object({
             description: z.string(),
-            example: z.string(),
+            example: z.boolean(),
             requires_restart: z.boolean(),
             type: z.string()
         }),
@@ -4776,7 +5189,7 @@ export const getDatabasesMysqlConfigResponseSchema = z.object({
         }),
         internal_tmp_mem_storage_engine: z.object({
             description: z.string(),
-            enum: z.string(),
+            enum: z.array(z.string()),
             example: z.string(),
             requires_restart: z.boolean(),
             type: z.string()
@@ -4821,6 +5234,14 @@ export const getDatabasesMysqlConfigResponseSchema = z.object({
             requires_restart: z.boolean(),
             type: z.string()
         }),
+        sort_buffer_size: z.object({
+            description: z.string(),
+            example: z.int(),
+            maximum: z.int(),
+            minimum: z.int(),
+            requires_restart: z.boolean(),
+            type: z.string()
+        }),
         sql_mode: z.object({
             description: z.string(),
             example: z.string(),
@@ -4831,7 +5252,7 @@ export const getDatabasesMysqlConfigResponseSchema = z.object({
         }),
         sql_require_primary_key: z.object({
             description: z.string(),
-            example: z.string(),
+            example: z.boolean(),
             requires_restart: z.boolean(),
             type: z.string()
         }),
@@ -4863,10 +5284,6 @@ export const zGetDatabasesMysqlInstancesQuery = z.object({
  * Returns a paginated list of all accessible MySQL Managed Databases on your account.
  */
 export const getDatabasesMysqlInstancesResponseSchema = z.object({
-    page: z.int().readonly(),
-    pages: z.int().readonly(),
-    results: z.int().readonly()
-}).and(z.object({
     data: z.array(z.object({
         allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0),
         cluster_size: z.union([
@@ -4874,14 +5291,14 @@ export const getDatabasesMysqlInstancesResponseSchema = z.object({
             z.literal(2),
             z.literal(3)
         ]).default(1),
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         encrypted: z.boolean().readonly().default(true),
         engine: z.string().readonly(),
         engine_config: z.object({
-            binlog_retention_period: z.int().gte(600).lte(86400),
+            binlog_retention_period: z.int().gte(600).lte(9007199254740991),
             mysql: z.object({
                 connect_timeout: z.int().gte(2).lte(3600),
-                default_time_zone: z.string().min(2).max(100).regex(/^([-+][\\d:]*|[\\w\/]*)$/),
+                default_time_zone: z.string().min(2).max(100).regex(/^([-+][\d:]*|[\w\/]*)$/),
                 group_concat_max_len: z.int().gte(4).lte(18446744073709552000),
                 information_schema_stats_expiry: z.int().gte(900).lte(31536000),
                 innodb_change_buffer_max_size: z.int().gte(0).lte(50).default(25),
@@ -4902,24 +5319,31 @@ export const getDatabasesMysqlInstancesResponseSchema = z.object({
                 net_buffer_length: z.int().gte(1024).lte(1048576).default(16384),
                 net_read_timeout: z.int().gte(1).lte(3600),
                 net_write_timeout: z.int().gte(1).lte(3600),
-                sql_mode: z.string().max(1024).regex(/^[A-Z_]*(,[A-Z_]+)*$/),
-                sql_require_primary_key: z.boolean(),
+                sort_buffer_size: z.int().gte(32768).lte(1073741824).default(262144),
+                sql_mode: z.string().max(1024).regex(/^[A-Z_]*(,[A-Z_]+)*$/).default('ANSI,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,NO_ZERO_DATE,NO_ZERO_IN_DATE,STRICT_ALL_TABLES'),
+                sql_require_primary_key: z.boolean().default(true),
                 tmp_table_size: z.int().gte(1048576).lte(1073741824).default(16777216),
                 wait_timeout: z.int().gte(1).lte(2147483)
             })
         }),
         fork: z.object({
-            restore_time: z.iso.datetime(),
+            restore_time: z.string(),
             source: z.int()
         }),
         hosts: z.object({
+            endpoints: z.array(z.object({
+                address: z.string(),
+                port: z.int(),
+                public_access: z.boolean(),
+                role: z.enum(['primary', 'standby'])
+            })).readonly(),
             primary: z.string().nullable(),
-            secondary: z.string().nullable()
+            standby: z.string().nullable()
         }).readonly(),
         id: z.int().readonly(),
         label: z.string().min(3).max(32),
-        members: z.record(z.string(), z.unknown()).readonly(),
-        oldest_restore_time: z.iso.datetime().readonly(),
+        members: z.record(z.string(), z.enum(['primary', 'failover'])).readonly(),
+        oldest_restore_time: z.string().readonly().nullable(),
         platform: z.enum(['rdbms-legacy', 'rdbms-default']).readonly(),
         port: z.int().readonly(),
         private_network: z.object({
@@ -4935,86 +5359,139 @@ export const getDatabasesMysqlInstancesResponseSchema = z.object({
             'suspending',
             'suspended',
             'resuming',
-            'failed',
-            'degraded',
             'updating',
             'resizing'
         ]).readonly(),
         total_disk_size_gb: z.int().readonly(),
         type: z.string(),
-        updated: z.iso.datetime().readonly(),
+        updated: z.string().readonly(),
         updates: z.object({
             day_of_week: z.int().gte(1).lte(7),
-            duration: z.int().gte(1).lte(3),
+            duration: z.int().default(4),
             frequency: z.enum(['weekly']).default('weekly'),
             hour_of_day: z.int().gte(0).lte(23),
             pending: z.array(z.object({
-                deadline: z.iso.datetime().nullable(),
+                deadline: z.string().nullable(),
                 description: z.string(),
-                planned_for: z.iso.datetime().nullable()
+                planned_for: z.string().nullable()
             })).min(0).readonly()
         }),
-        used_disk_size_gb: z.int().readonly(),
+        used_disk_size_gb: z.int().readonly().nullable(),
         version: z.string()
-    }))
-}));
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
 
 /**
  * Managed MySQL Database request object.
  */
-export const zPostDatabasesMysqlInstancesBody = z.object({
-    allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0).optional(),
-    cluster_size: z.union([
-        z.literal(1),
-        z.literal(2),
-        z.literal(3)
-    ]).optional().default(1),
-    engine: z.string(),
-    engine_config: z.object({
-        binlog_retention_period: z.int().gte(600).lte(86400).optional(),
-        mysql: z.object({
-            connect_timeout: z.int().gte(2).lte(3600).optional(),
-            default_time_zone: z.string().min(2).max(100).regex(/^([-+][\\d:]*|[\\w\/]*)$/).optional(),
-            group_concat_max_len: z.int().gte(4).lte(18446744073709552000).optional(),
-            information_schema_stats_expiry: z.int().gte(900).lte(31536000).optional(),
-            innodb_change_buffer_max_size: z.int().gte(0).lte(50).optional().default(25),
-            innodb_flush_neighbors: z.int().gte(0).lte(2).optional().default(1),
-            innodb_ft_min_token_size: z.int().gte(0).lte(16).optional(),
-            innodb_ft_server_stopword_table: z.string().max(1024).regex(/^.+\/.+$/).nullish(),
-            innodb_lock_wait_timeout: z.int().gte(1).lte(3600).optional().default(120),
-            innodb_log_buffer_size: z.int().gte(1048576).lte(4294967295).optional(),
-            innodb_online_alter_log_max_size: z.int().gte(65536).lte(1099511627776).optional(),
-            innodb_read_io_threads: z.int().gte(1).lte(64).optional().default(4),
-            innodb_rollback_on_timeout: z.boolean().optional(),
-            innodb_thread_concurrency: z.int().gte(0).lte(1000).optional().default(0),
-            innodb_write_io_threads: z.int().gte(1).lte(64).optional().default(4),
-            interactive_timeout: z.int().gte(30).lte(604800).optional(),
-            internal_tmp_mem_storage_engine: z.enum(['TempTable', 'MEMORY']).optional(),
-            max_allowed_packet: z.int().gte(102400).lte(1073741824).optional().default(7108864),
-            max_heap_table_size: z.int().gte(1048576).lte(1073741824).optional().default(16777216),
-            net_buffer_length: z.int().gte(1024).lte(1048576).optional().default(16384),
-            net_read_timeout: z.int().gte(1).lte(3600).optional(),
-            net_write_timeout: z.int().gte(1).lte(3600).optional(),
-            sql_mode: z.string().max(1024).regex(/^[A-Z_]*(,[A-Z_]+)*$/).optional(),
-            sql_require_primary_key: z.boolean().optional(),
-            tmp_table_size: z.int().gte(1048576).lte(1073741824).optional().default(16777216),
-            wait_timeout: z.int().gte(1).lte(2147483).optional()
-        }).optional()
-    }).optional(),
-    fork: z.object({
-        restore_time: z.iso.datetime().optional(),
-        source: z.int()
-    }).optional(),
-    label: z.string().min(3).max(32),
-    private_network: z.object({
-        public_access: z.boolean().optional().default(false),
-        subnet_id: z.int().optional(),
-        vpc_id: z.int().optional()
-    }).nullish(),
-    region: z.string(),
-    ssl_connection: z.boolean().optional().default(true),
-    type: z.string()
-});
+export const zPostDatabasesMysqlInstancesBody = z.union([
+    z.object({
+        allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0).optional(),
+        cluster_size: z.union([
+            z.literal(1),
+            z.literal(2),
+            z.literal(3)
+        ]).optional().default(1),
+        engine: z.string(),
+        engine_config: z.object({
+            binlog_retention_period: z.int().gte(600).lte(9007199254740991).optional(),
+            mysql: z.object({
+                connect_timeout: z.int().gte(2).lte(3600).optional(),
+                default_time_zone: z.string().min(2).max(100).regex(/^([-+][\d:]*|[\w\/]*)$/).optional(),
+                group_concat_max_len: z.int().gte(4).lte(18446744073709552000).optional(),
+                information_schema_stats_expiry: z.int().gte(900).lte(31536000).optional(),
+                innodb_change_buffer_max_size: z.int().gte(0).lte(50).optional().default(25),
+                innodb_flush_neighbors: z.int().gte(0).lte(2).optional().default(1),
+                innodb_ft_min_token_size: z.int().gte(0).lte(16).optional(),
+                innodb_ft_server_stopword_table: z.string().max(1024).regex(/^.+\/.+$/).nullish(),
+                innodb_lock_wait_timeout: z.int().gte(1).lte(3600).optional().default(120),
+                innodb_log_buffer_size: z.int().gte(1048576).lte(4294967295).optional(),
+                innodb_online_alter_log_max_size: z.int().gte(65536).lte(1099511627776).optional(),
+                innodb_read_io_threads: z.int().gte(1).lte(64).optional().default(4),
+                innodb_rollback_on_timeout: z.boolean().optional(),
+                innodb_thread_concurrency: z.int().gte(0).lte(1000).optional().default(0),
+                innodb_write_io_threads: z.int().gte(1).lte(64).optional().default(4),
+                interactive_timeout: z.int().gte(30).lte(604800).optional(),
+                internal_tmp_mem_storage_engine: z.enum(['TempTable', 'MEMORY']).optional(),
+                max_allowed_packet: z.int().gte(102400).lte(1073741824).optional().default(7108864),
+                max_heap_table_size: z.int().gte(1048576).lte(1073741824).optional().default(16777216),
+                net_buffer_length: z.int().gte(1024).lte(1048576).optional().default(16384),
+                net_read_timeout: z.int().gte(1).lte(3600).optional(),
+                net_write_timeout: z.int().gte(1).lte(3600).optional(),
+                sort_buffer_size: z.int().gte(32768).lte(1073741824).optional().default(262144),
+                sql_mode: z.string().max(1024).regex(/^[A-Z_]*(,[A-Z_]+)*$/).optional().default('ANSI,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,NO_ZERO_DATE,NO_ZERO_IN_DATE,STRICT_ALL_TABLES'),
+                sql_require_primary_key: z.boolean().optional().default(true),
+                tmp_table_size: z.int().gte(1048576).lte(1073741824).optional().default(16777216),
+                wait_timeout: z.int().gte(1).lte(2147483).optional()
+            }).optional()
+        }).optional(),
+        label: z.string().min(3).max(32),
+        private_network: z.object({
+            public_access: z.boolean().optional().default(false),
+            subnet_id: z.int().optional(),
+            vpc_id: z.int().optional()
+        }).nullish(),
+        region: z.string(),
+        ssl_connection: z.boolean().optional().default(true),
+        type: z.string()
+    }),
+    z.object({
+        allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0).optional(),
+        cluster_size: z.union([
+            z.literal(1),
+            z.literal(2),
+            z.literal(3)
+        ]).optional().default(1),
+        engine_config: z.object({
+            binlog_retention_period: z.int().gte(600).lte(9007199254740991).optional(),
+            mysql: z.object({
+                connect_timeout: z.int().gte(2).lte(3600).optional(),
+                default_time_zone: z.string().min(2).max(100).regex(/^([-+][\d:]*|[\w\/]*)$/).optional(),
+                group_concat_max_len: z.int().gte(4).lte(18446744073709552000).optional(),
+                information_schema_stats_expiry: z.int().gte(900).lte(31536000).optional(),
+                innodb_change_buffer_max_size: z.int().gte(0).lte(50).optional().default(25),
+                innodb_flush_neighbors: z.int().gte(0).lte(2).optional().default(1),
+                innodb_ft_min_token_size: z.int().gte(0).lte(16).optional(),
+                innodb_ft_server_stopword_table: z.string().max(1024).regex(/^.+\/.+$/).nullish(),
+                innodb_lock_wait_timeout: z.int().gte(1).lte(3600).optional().default(120),
+                innodb_log_buffer_size: z.int().gte(1048576).lte(4294967295).optional(),
+                innodb_online_alter_log_max_size: z.int().gte(65536).lte(1099511627776).optional(),
+                innodb_read_io_threads: z.int().gte(1).lte(64).optional().default(4),
+                innodb_rollback_on_timeout: z.boolean().optional(),
+                innodb_thread_concurrency: z.int().gte(0).lte(1000).optional().default(0),
+                innodb_write_io_threads: z.int().gte(1).lte(64).optional().default(4),
+                interactive_timeout: z.int().gte(30).lte(604800).optional(),
+                internal_tmp_mem_storage_engine: z.enum(['TempTable', 'MEMORY']).optional(),
+                max_allowed_packet: z.int().gte(102400).lte(1073741824).optional().default(7108864),
+                max_heap_table_size: z.int().gte(1048576).lte(1073741824).optional().default(16777216),
+                net_buffer_length: z.int().gte(1024).lte(1048576).optional().default(16384),
+                net_read_timeout: z.int().gte(1).lte(3600).optional(),
+                net_write_timeout: z.int().gte(1).lte(3600).optional(),
+                sort_buffer_size: z.int().gte(32768).lte(1073741824).optional().default(262144),
+                sql_mode: z.string().max(1024).regex(/^[A-Z_]*(,[A-Z_]+)*$/).optional().default('ANSI,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,NO_ZERO_DATE,NO_ZERO_IN_DATE,STRICT_ALL_TABLES'),
+                sql_require_primary_key: z.boolean().optional().default(true),
+                tmp_table_size: z.int().gte(1048576).lte(1073741824).optional().default(16777216),
+                wait_timeout: z.int().gte(1).lte(2147483).optional()
+            }).optional()
+        }).optional(),
+        fork: z.object({
+            restore_time: z.string().optional(),
+            source: z.int()
+        }),
+        label: z.string().min(3).max(32).optional(),
+        private_network: z.object({
+            public_access: z.boolean().optional().default(false),
+            subnet_id: z.int().optional(),
+            vpc_id: z.int().optional()
+        }).nullish(),
+        region: z.string().optional(),
+        ssl_connection: z.boolean().optional().default(true),
+        type: z.string().optional()
+    })
+]);
 
 /**
  * Managed MySQL Databases object.
@@ -5026,14 +5503,14 @@ export const postDatabasesMysqlInstancesResponseSchema = z.object({
         z.literal(2),
         z.literal(3)
     ]).default(1),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     encrypted: z.boolean().readonly().default(true),
     engine: z.string().readonly(),
     engine_config: z.object({
-        binlog_retention_period: z.int().gte(600).lte(86400),
+        binlog_retention_period: z.int().gte(600).lte(9007199254740991),
         mysql: z.object({
             connect_timeout: z.int().gte(2).lte(3600),
-            default_time_zone: z.string().min(2).max(100).regex(/^([-+][\\d:]*|[\\w\/]*)$/),
+            default_time_zone: z.string().min(2).max(100).regex(/^([-+][\d:]*|[\w\/]*)$/),
             group_concat_max_len: z.int().gte(4).lte(18446744073709552000),
             information_schema_stats_expiry: z.int().gte(900).lte(31536000),
             innodb_change_buffer_max_size: z.int().gte(0).lte(50).default(25),
@@ -5054,24 +5531,31 @@ export const postDatabasesMysqlInstancesResponseSchema = z.object({
             net_buffer_length: z.int().gte(1024).lte(1048576).default(16384),
             net_read_timeout: z.int().gte(1).lte(3600),
             net_write_timeout: z.int().gte(1).lte(3600),
-            sql_mode: z.string().max(1024).regex(/^[A-Z_]*(,[A-Z_]+)*$/),
-            sql_require_primary_key: z.boolean(),
+            sort_buffer_size: z.int().gte(32768).lte(1073741824).default(262144),
+            sql_mode: z.string().max(1024).regex(/^[A-Z_]*(,[A-Z_]+)*$/).default('ANSI,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,NO_ZERO_DATE,NO_ZERO_IN_DATE,STRICT_ALL_TABLES'),
+            sql_require_primary_key: z.boolean().default(true),
             tmp_table_size: z.int().gte(1048576).lte(1073741824).default(16777216),
             wait_timeout: z.int().gte(1).lte(2147483)
         })
     }),
     fork: z.object({
-        restore_time: z.iso.datetime(),
+        restore_time: z.string(),
         source: z.int()
     }),
     hosts: z.object({
+        endpoints: z.array(z.object({
+            address: z.string(),
+            port: z.int(),
+            public_access: z.boolean(),
+            role: z.enum(['primary', 'standby'])
+        })).readonly(),
         primary: z.string().nullable(),
-        secondary: z.string().nullable()
+        standby: z.string().nullable()
     }).readonly(),
     id: z.int().readonly(),
     label: z.string().min(3).max(32),
-    members: z.record(z.string(), z.unknown()).readonly(),
-    oldest_restore_time: z.iso.datetime().readonly(),
+    members: z.record(z.string(), z.enum(['primary', 'failover'])).readonly(),
+    oldest_restore_time: z.string().readonly().nullable(),
     platform: z.enum(['rdbms-legacy', 'rdbms-default']).readonly(),
     port: z.int().readonly(),
     private_network: z.object({
@@ -5087,31 +5571,29 @@ export const postDatabasesMysqlInstancesResponseSchema = z.object({
         'suspending',
         'suspended',
         'resuming',
-        'failed',
-        'degraded',
         'updating',
         'resizing'
     ]).readonly(),
     total_disk_size_gb: z.int().readonly(),
     type: z.string(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     updates: z.object({
         day_of_week: z.int().gte(1).lte(7),
-        duration: z.int().gte(1).lte(3),
+        duration: z.int().default(4),
         frequency: z.enum(['weekly']).default('weekly'),
         hour_of_day: z.int().gte(0).lte(23),
         pending: z.array(z.object({
-            deadline: z.iso.datetime().nullable(),
+            deadline: z.string().nullable(),
             description: z.string(),
-            planned_for: z.iso.datetime().nullable()
+            planned_for: z.string().nullable()
         })).min(0).readonly()
     }),
-    used_disk_size_gb: z.int().readonly(),
+    used_disk_size_gb: z.int().readonly().nullable(),
     version: z.string()
 });
 
 export const zDeleteDatabasesMysqlInstancePath = z.object({
-    instanceId: z.int()
+    mysqlInstanceId: z.int()
 });
 
 /**
@@ -5120,7 +5602,7 @@ export const zDeleteDatabasesMysqlInstancePath = z.object({
 export const deleteDatabasesMysqlInstanceResponseSchema = z.record(z.string(), z.unknown());
 
 export const zGetDatabasesMysqlInstancePath = z.object({
-    instanceId: z.int()
+    mysqlInstanceId: z.int()
 });
 
 /**
@@ -5133,14 +5615,14 @@ export const getDatabasesMysqlInstanceResponseSchema = z.object({
         z.literal(2),
         z.literal(3)
     ]).default(1),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     encrypted: z.boolean().readonly().default(true),
     engine: z.string().readonly(),
     engine_config: z.object({
-        binlog_retention_period: z.int().gte(600).lte(86400),
+        binlog_retention_period: z.int().gte(600).lte(9007199254740991),
         mysql: z.object({
             connect_timeout: z.int().gte(2).lte(3600),
-            default_time_zone: z.string().min(2).max(100).regex(/^([-+][\\d:]*|[\\w\/]*)$/),
+            default_time_zone: z.string().min(2).max(100).regex(/^([-+][\d:]*|[\w\/]*)$/),
             group_concat_max_len: z.int().gte(4).lte(18446744073709552000),
             information_schema_stats_expiry: z.int().gte(900).lte(31536000),
             innodb_change_buffer_max_size: z.int().gte(0).lte(50).default(25),
@@ -5161,24 +5643,31 @@ export const getDatabasesMysqlInstanceResponseSchema = z.object({
             net_buffer_length: z.int().gte(1024).lte(1048576).default(16384),
             net_read_timeout: z.int().gte(1).lte(3600),
             net_write_timeout: z.int().gte(1).lte(3600),
-            sql_mode: z.string().max(1024).regex(/^[A-Z_]*(,[A-Z_]+)*$/),
-            sql_require_primary_key: z.boolean(),
+            sort_buffer_size: z.int().gte(32768).lte(1073741824).default(262144),
+            sql_mode: z.string().max(1024).regex(/^[A-Z_]*(,[A-Z_]+)*$/).default('ANSI,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,NO_ZERO_DATE,NO_ZERO_IN_DATE,STRICT_ALL_TABLES'),
+            sql_require_primary_key: z.boolean().default(true),
             tmp_table_size: z.int().gte(1048576).lte(1073741824).default(16777216),
             wait_timeout: z.int().gte(1).lte(2147483)
         })
     }),
     fork: z.object({
-        restore_time: z.iso.datetime(),
+        restore_time: z.string(),
         source: z.int()
     }),
     hosts: z.object({
+        endpoints: z.array(z.object({
+            address: z.string(),
+            port: z.int(),
+            public_access: z.boolean(),
+            role: z.enum(['primary', 'standby'])
+        })).readonly(),
         primary: z.string().nullable(),
-        secondary: z.string().nullable()
+        standby: z.string().nullable()
     }).readonly(),
     id: z.int().readonly(),
     label: z.string().min(3).max(32),
-    members: z.record(z.string(), z.unknown()).readonly(),
-    oldest_restore_time: z.iso.datetime().readonly(),
+    members: z.record(z.string(), z.enum(['primary', 'failover'])).readonly(),
+    oldest_restore_time: z.string().readonly().nullable(),
     platform: z.enum(['rdbms-legacy', 'rdbms-default']).readonly(),
     port: z.int().readonly(),
     private_network: z.object({
@@ -5194,26 +5683,24 @@ export const getDatabasesMysqlInstanceResponseSchema = z.object({
         'suspending',
         'suspended',
         'resuming',
-        'failed',
-        'degraded',
         'updating',
         'resizing'
     ]).readonly(),
     total_disk_size_gb: z.int().readonly(),
     type: z.string(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     updates: z.object({
         day_of_week: z.int().gte(1).lte(7),
-        duration: z.int().gte(1).lte(3),
+        duration: z.int().default(4),
         frequency: z.enum(['weekly']).default('weekly'),
         hour_of_day: z.int().gte(0).lte(23),
         pending: z.array(z.object({
-            deadline: z.iso.datetime().nullable(),
+            deadline: z.string().nullable(),
             description: z.string(),
-            planned_for: z.iso.datetime().nullable()
+            planned_for: z.string().nullable()
         })).min(0).readonly()
     }),
-    used_disk_size_gb: z.int().readonly(),
+    used_disk_size_gb: z.int().readonly().nullable(),
     version: z.string()
 });
 
@@ -5222,11 +5709,16 @@ export const getDatabasesMysqlInstanceResponseSchema = z.object({
  */
 export const zPutDatabasesMysqlInstanceBody = z.object({
     allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0).optional(),
+    cluster_size: z.union([
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional().default(1),
     engine_config: z.object({
-        binlog_retention_period: z.int().gte(600).lte(86400).optional(),
+        binlog_retention_period: z.int().gte(600).lte(9007199254740991).optional(),
         mysql: z.object({
             connect_timeout: z.int().gte(2).lte(3600).optional(),
-            default_time_zone: z.string().min(2).max(100).regex(/^([-+][\\d:]*|[\\w\/]*)$/).optional(),
+            default_time_zone: z.string().min(2).max(100).regex(/^([-+][\d:]*|[\w\/]*)$/).optional(),
             group_concat_max_len: z.int().gte(4).lte(18446744073709552000).optional(),
             information_schema_stats_expiry: z.int().gte(900).lte(31536000).optional(),
             innodb_change_buffer_max_size: z.int().gte(0).lte(50).optional().default(25),
@@ -5247,8 +5739,9 @@ export const zPutDatabasesMysqlInstanceBody = z.object({
             net_buffer_length: z.int().gte(1024).lte(1048576).optional().default(16384),
             net_read_timeout: z.int().gte(1).lte(3600).optional(),
             net_write_timeout: z.int().gte(1).lte(3600).optional(),
-            sql_mode: z.string().max(1024).regex(/^[A-Z_]*(,[A-Z_]+)*$/).optional(),
-            sql_require_primary_key: z.boolean().optional(),
+            sort_buffer_size: z.int().gte(32768).lte(1073741824).optional().default(262144),
+            sql_mode: z.string().max(1024).regex(/^[A-Z_]*(,[A-Z_]+)*$/).optional().default('ANSI,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,NO_ZERO_DATE,NO_ZERO_IN_DATE,STRICT_ALL_TABLES'),
+            sql_require_primary_key: z.boolean().optional().default(true),
             tmp_table_size: z.int().gte(1048576).lte(1073741824).optional().default(16777216),
             wait_timeout: z.int().gte(1).lte(2147483).optional()
         }).optional()
@@ -5262,20 +5755,20 @@ export const zPutDatabasesMysqlInstanceBody = z.object({
     type: z.string().optional(),
     updates: z.object({
         day_of_week: z.int().gte(1).lte(7).optional(),
-        duration: z.int().gte(1).lte(3).optional(),
+        duration: z.int().optional().default(4),
         frequency: z.enum(['weekly']).optional().default('weekly'),
         hour_of_day: z.int().gte(0).lte(23).optional(),
         pending: z.array(z.object({
-            deadline: z.iso.datetime().nullish(),
+            deadline: z.string().nullish(),
             description: z.string().optional(),
-            planned_for: z.iso.datetime().nullish()
+            planned_for: z.string().nullish()
         })).min(0).readonly().optional()
     }).optional(),
     version: z.string().optional()
 });
 
 export const zPutDatabasesMysqlInstancePath = z.object({
-    instanceId: z.int()
+    mysqlInstanceId: z.int()
 });
 
 /**
@@ -5288,14 +5781,14 @@ export const putDatabasesMysqlInstanceResponseSchema = z.object({
         z.literal(2),
         z.literal(3)
     ]).default(1),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     encrypted: z.boolean().readonly().default(true),
     engine: z.string().readonly(),
     engine_config: z.object({
-        binlog_retention_period: z.int().gte(600).lte(86400),
+        binlog_retention_period: z.int().gte(600).lte(9007199254740991),
         mysql: z.object({
             connect_timeout: z.int().gte(2).lte(3600),
-            default_time_zone: z.string().min(2).max(100).regex(/^([-+][\\d:]*|[\\w\/]*)$/),
+            default_time_zone: z.string().min(2).max(100).regex(/^([-+][\d:]*|[\w\/]*)$/),
             group_concat_max_len: z.int().gte(4).lte(18446744073709552000),
             information_schema_stats_expiry: z.int().gte(900).lte(31536000),
             innodb_change_buffer_max_size: z.int().gte(0).lte(50).default(25),
@@ -5316,24 +5809,31 @@ export const putDatabasesMysqlInstanceResponseSchema = z.object({
             net_buffer_length: z.int().gte(1024).lte(1048576).default(16384),
             net_read_timeout: z.int().gte(1).lte(3600),
             net_write_timeout: z.int().gte(1).lte(3600),
-            sql_mode: z.string().max(1024).regex(/^[A-Z_]*(,[A-Z_]+)*$/),
-            sql_require_primary_key: z.boolean(),
+            sort_buffer_size: z.int().gte(32768).lte(1073741824).default(262144),
+            sql_mode: z.string().max(1024).regex(/^[A-Z_]*(,[A-Z_]+)*$/).default('ANSI,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,NO_ZERO_DATE,NO_ZERO_IN_DATE,STRICT_ALL_TABLES'),
+            sql_require_primary_key: z.boolean().default(true),
             tmp_table_size: z.int().gte(1048576).lte(1073741824).default(16777216),
             wait_timeout: z.int().gte(1).lte(2147483)
         })
     }),
     fork: z.object({
-        restore_time: z.iso.datetime(),
+        restore_time: z.string(),
         source: z.int()
     }),
     hosts: z.object({
+        endpoints: z.array(z.object({
+            address: z.string(),
+            port: z.int(),
+            public_access: z.boolean(),
+            role: z.enum(['primary', 'standby'])
+        })).readonly(),
         primary: z.string().nullable(),
-        secondary: z.string().nullable()
+        standby: z.string().nullable()
     }).readonly(),
     id: z.int().readonly(),
     label: z.string().min(3).max(32),
-    members: z.record(z.string(), z.unknown()).readonly(),
-    oldest_restore_time: z.iso.datetime().readonly(),
+    members: z.record(z.string(), z.enum(['primary', 'failover'])).readonly(),
+    oldest_restore_time: z.string().readonly().nullable(),
     platform: z.enum(['rdbms-legacy', 'rdbms-default']).readonly(),
     port: z.int().readonly(),
     private_network: z.object({
@@ -5349,31 +5849,29 @@ export const putDatabasesMysqlInstanceResponseSchema = z.object({
         'suspending',
         'suspended',
         'resuming',
-        'failed',
-        'degraded',
         'updating',
         'resizing'
     ]).readonly(),
     total_disk_size_gb: z.int().readonly(),
     type: z.string(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     updates: z.object({
         day_of_week: z.int().gte(1).lte(7),
-        duration: z.int().gte(1).lte(3),
+        duration: z.int().default(4),
         frequency: z.enum(['weekly']).default('weekly'),
         hour_of_day: z.int().gte(0).lte(23),
         pending: z.array(z.object({
-            deadline: z.iso.datetime().nullable(),
+            deadline: z.string().nullable(),
             description: z.string(),
-            planned_for: z.iso.datetime().nullable()
+            planned_for: z.string().nullable()
         })).min(0).readonly()
     }),
-    used_disk_size_gb: z.int().readonly(),
+    used_disk_size_gb: z.int().readonly().nullable(),
     version: z.string()
 });
 
 export const zGetDatabasesMysqlInstanceCredentialsPath = z.object({
-    instanceId: z.int()
+    mysqlInstanceId: z.int()
 });
 
 /**
@@ -5385,7 +5883,7 @@ export const getDatabasesMysqlInstanceCredentialsResponseSchema = z.object({
 });
 
 export const zPostDatabasesMysqlInstanceCredentialsResetPath = z.object({
-    instanceId: z.int()
+    mysqlInstanceId: z.int()
 });
 
 /**
@@ -5394,7 +5892,7 @@ export const zPostDatabasesMysqlInstanceCredentialsResetPath = z.object({
 export const postDatabasesMysqlInstanceCredentialsResetResponseSchema = z.record(z.string(), z.unknown());
 
 export const zPostDatabasesMysqlInstancePatchPath = z.object({
-    instanceId: z.int()
+    mysqlInstanceId: z.int()
 });
 
 /**
@@ -5403,7 +5901,7 @@ export const zPostDatabasesMysqlInstancePatchPath = z.object({
 export const postDatabasesMysqlInstancePatchResponseSchema = z.record(z.string(), z.unknown());
 
 export const zResumeDatabasesMysqlInstancePath = z.object({
-    instanceId: z.int()
+    mysqlInstanceId: z.int()
 });
 
 /**
@@ -5412,7 +5910,7 @@ export const zResumeDatabasesMysqlInstancePath = z.object({
 export const resumeDatabasesMysqlInstanceResponseSchema = z.record(z.string(), z.unknown());
 
 export const zGetDatabasesMysqlInstanceSslPath = z.object({
-    instanceId: z.int()
+    mysqlInstanceId: z.int()
 });
 
 /**
@@ -5423,7 +5921,7 @@ export const getDatabasesMysqlInstanceSslResponseSchema = z.object({
 });
 
 export const zSuspendDatabasesMysqlInstancePath = z.object({
-    instanceId: z.int()
+    mysqlInstanceId: z.int()
 });
 
 /**
@@ -5542,7 +6040,7 @@ export const getDatabasesPostgresqlConfigResponseSchema = z.object({
         }),
         default_toast_compression: z.object({
             description: z.string(),
-            enum: z.string(),
+            enum: z.array(z.string()),
             example: z.string(),
             requires_restart: z.boolean(),
             type: z.string()
@@ -5557,7 +6055,7 @@ export const getDatabasesPostgresqlConfigResponseSchema = z.object({
         }),
         jit: z.object({
             description: z.string(),
-            example: z.string(),
+            example: z.boolean(),
             requires_restart: z.boolean(),
             type: z.string()
         }),
@@ -5667,7 +6165,7 @@ export const getDatabasesPostgresqlConfigResponseSchema = z.object({
         }),
         password_encryption: z.object({
             description: z.string(),
-            enum: z.string(),
+            enum: z.array(z.string()),
             example: z.string(),
             requires_restart: z.boolean(),
             type: z.string()
@@ -5690,7 +6188,7 @@ export const getDatabasesPostgresqlConfigResponseSchema = z.object({
         }),
         'pg_stat_monitor.pgsm_enable_query_plan': z.object({
             description: z.string(),
-            example: z.string(),
+            example: z.boolean(),
             requires_restart: z.boolean(),
             type: z.string()
         }),
@@ -5704,10 +6202,10 @@ export const getDatabasesPostgresqlConfigResponseSchema = z.object({
         }),
         'pg_stat_statements.track': z.object({
             description: z.string(),
-            enum: z.string(),
+            enum: z.array(z.string()),
             example: z.string(),
             requires_restart: z.boolean(),
-            type: z.array(z.int())
+            type: z.string()
         }),
         temp_file_limit: z.object({
             description: z.string(),
@@ -5735,21 +6233,21 @@ export const getDatabasesPostgresqlConfigResponseSchema = z.object({
         }),
         track_commit_timestamp: z.object({
             description: z.string(),
-            enum: z.string(),
+            enum: z.array(z.string()),
             example: z.string(),
             requires_restart: z.boolean(),
             type: z.string()
         }),
         track_functions: z.object({
             description: z.string(),
-            enum: z.string(),
+            enum: z.array(z.string()),
             example: z.string(),
             requires_restart: z.boolean(),
             type: z.string()
         }),
         track_io_timing: z.object({
             description: z.string(),
-            enum: z.string(),
+            enum: z.array(z.string()),
             example: z.string(),
             requires_restart: z.boolean(),
             type: z.string()
@@ -5770,14 +6268,16 @@ export const getDatabasesPostgresqlConfigResponseSchema = z.object({
         })
     }),
     pg_stat_monitor_enable: z.object({
+        default: z.boolean(),
         description: z.string(),
+        example: z.string(),
         requires_restart: z.boolean(),
         type: z.string()
     }),
     pglookout: z.object({
         max_failover_replication_time_lag: z.object({
+            default: z.int(),
             description: z.string(),
-            example: z.int(),
             maximum: z.int(),
             minimum: z.int(),
             requires_restart: z.boolean(),
@@ -5786,9 +6286,16 @@ export const getDatabasesPostgresqlConfigResponseSchema = z.object({
     }),
     shared_buffers_percentage: z.object({
         description: z.string(),
-        example: z.int(),
+        example: z.number(),
         maximum: z.int(),
         minimum: z.int(),
+        requires_restart: z.boolean(),
+        type: z.string()
+    }),
+    synchronous_replication: z.object({
+        description: z.string(),
+        enum: z.array(z.string()),
+        example: z.string(),
         requires_restart: z.boolean(),
         type: z.string()
     }),
@@ -5811,10 +6318,6 @@ export const zGetDatabasesPostgreSqlInstancesQuery = z.object({
  * Returns a paginated list of all accessible PostgreSQL Managed Databases on your account.
  */
 export const getDatabasesPostgreSqlInstancesResponseSchema = z.object({
-    page: z.int().readonly(),
-    pages: z.int().readonly(),
-    results: z.int().readonly()
-}).and(z.object({
     data: z.array(z.object({
         allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0),
         cluster_size: z.union([
@@ -5822,7 +6325,8 @@ export const getDatabasesPostgreSqlInstancesResponseSchema = z.object({
             z.literal(2),
             z.literal(3)
         ]).default(1),
-        created: z.iso.datetime().readonly(),
+        connection_pool_port: z.int(),
+        created: z.string().readonly(),
         encrypted: z.boolean().readonly().default(true),
         engine: z.string().readonly(),
         engine_config: z.object({
@@ -5856,7 +6360,7 @@ export const getDatabasesPostgreSqlInstancesResponseSchema = z.object({
                 max_standby_streaming_delay: z.int().gte(1).lte(43200000),
                 max_wal_senders: z.int().gte(20).lte(64),
                 max_worker_processes: z.int().gte(8).lte(96),
-                password_encryption: z.enum(['scram-sh-256', 'md5']).default('md5'),
+                password_encryption: z.enum(['scram-sha-256', 'md5']).default('scram-sha-256'),
                 'pg_partman_bgw.interval': z.int().gte(3600).lte(604800),
                 'pg_partman_bgw.role': z.string(),
                 'pg_stat_monitor.pgsm_enable_query_plan': z.boolean(),
@@ -5866,8 +6370,9 @@ export const getDatabasesPostgreSqlInstancesResponseSchema = z.object({
                     'top',
                     'none'
                 ]).default('top'),
+                synchronous_replication: z.enum(['quorum', 'off']),
                 temp_file_limit: z.int().gte(-1).lte(2147483647),
-                timezone: z.string().max(64).regex(/^[\\w\/]*$/),
+                timezone: z.string().max(64).regex(/^[\w\/]*$/),
                 track_activity_query_size: z.int().gte(1024).lte(10240),
                 track_commit_timestamp: z.enum(['on', 'off']),
                 track_functions: z.enum([
@@ -5879,25 +6384,32 @@ export const getDatabasesPostgreSqlInstancesResponseSchema = z.object({
                 wal_sender_timeout: z.int().gte(0).lte(60000),
                 wal_writer_delay: z.int().gte(10).lte(200).default(200)
             }),
-            pg_stat_monitor_enable: z.boolean(),
+            pg_stat_monitor_enable: z.boolean().default(false),
             pglookout: z.object({
-                max_failover_replication_time_lag: z.int().gte(10).lte(999999)
+                max_failover_replication_time_lag: z.int().gte(10).lte(999999).default(60)
             }),
             shared_buffers_percentage: z.number().gte(20).lte(60),
+            synchronous_replication: z.enum(['quorum', 'off']),
             work_mem: z.int().gte(1).lte(4)
         }),
         fork: z.object({
-            restore_time: z.iso.datetime(),
+            restore_time: z.string(),
             source: z.int()
         }),
         hosts: z.object({
+            endpoints: z.array(z.object({
+                address: z.string(),
+                port: z.int(),
+                public_access: z.boolean(),
+                role: z.enum(['primary', 'standby'])
+            })).readonly(),
             primary: z.string().nullable(),
-            secondary: z.string().nullable()
+            standby: z.string().nullable()
         }).readonly(),
         id: z.int().readonly(),
         label: z.string().min(3).max(32),
-        members: z.record(z.string(), z.unknown()).readonly(),
-        oldest_restore_time: z.iso.datetime().readonly(),
+        members: z.record(z.string(), z.enum(['primary', 'failover'])).readonly(),
+        oldest_restore_time: z.string().readonly().nullable(),
         platform: z.enum(['rdbms-legacy', 'rdbms-default']).readonly(),
         port: z.int().readonly(),
         private_network: z.object({
@@ -5913,116 +6425,201 @@ export const getDatabasesPostgreSqlInstancesResponseSchema = z.object({
             'suspending',
             'suspended',
             'resuming',
-            'failed',
-            'degraded',
             'updating',
             'resizing'
         ]).readonly(),
         total_disk_size_gb: z.int().readonly(),
         type: z.string(),
-        updated: z.iso.datetime().readonly(),
+        updated: z.string().readonly(),
         updates: z.object({
             day_of_week: z.int().gte(1).lte(7),
-            duration: z.int().gte(1).lte(3),
+            duration: z.int().default(4),
             frequency: z.enum(['weekly']).default('weekly'),
             hour_of_day: z.int().gte(0).lte(23),
             pending: z.array(z.object({
-                deadline: z.iso.datetime().nullable(),
+                deadline: z.string().nullable(),
                 description: z.string(),
-                planned_for: z.iso.datetime().nullable()
+                planned_for: z.string().nullable()
             })).min(0).readonly()
         }),
-        used_disk_size_gb: z.int().readonly(),
+        used_disk_size_gb: z.int().readonly().nullable(),
         version: z.string()
-    }))
-}));
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
 
 /**
  * Managed PostgreSQL Database request object.
  */
-export const zPostDatabasesPostgreSqlInstancesBody = z.object({
-    allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0).optional(),
-    cluster_size: z.union([
-        z.literal(1),
-        z.literal(2),
-        z.literal(3)
-    ]).optional().default(1),
-    engine: z.string(),
-    engine_config: z.object({
-        pg: z.object({
-            autovacuum_analyze_scale_factor: z.number().gte(0).lte(1).optional().default(0.2),
-            autovacuum_analyze_threshold: z.int().gte(0).lte(2147483647).optional().default(50),
-            autovacuum_max_workers: z.int().gte(1).lte(20).optional().default(3),
-            autovacuum_naptime: z.int().gte(1).lte(86400).optional().default(60),
-            autovacuum_vacuum_cost_delay: z.int().gte(-1).lte(100).optional().default(20),
-            autovacuum_vacuum_cost_limit: z.int().gte(-1).lte(10000).optional().default(-1),
-            autovacuum_vacuum_scale_factor: z.number().gte(0).lte(1).optional().default(0.2),
-            autovacuum_vacuum_threshold: z.int().gte(0).lte(2147483647).optional().default(50),
-            bgwriter_delay: z.int().gte(20).lte(10000).optional().default(200),
-            bgwriter_flush_after: z.int().gte(0).lte(2048).optional().default(512),
-            bgwriter_lru_maxpages: z.int().gte(0).lte(1073741823).optional().default(100),
-            bgwriter_lru_multiplier: z.number().gte(0).lte(10).optional().default(2.5),
-            deadlock_timeout: z.int().gte(500).lte(1800000).optional(),
-            default_toast_compression: z.enum(['lz4', 'pglz']).optional().default('lz4'),
-            idle_in_transaction_session_timeout: z.int().gte(0).lte(604800000).optional(),
-            jit: z.boolean().optional(),
-            max_files_per_process: z.int().gte(1000).lte(4096).optional(),
-            max_locks_per_transaction: z.int().gte(64).lte(6400).optional(),
-            max_logical_replication_workers: z.int().gte(4).lte(64).optional(),
-            max_parallel_workers: z.int().gte(0).lte(96).optional(),
-            max_parallel_workers_per_gather: z.int().gte(0).lte(96).optional(),
-            max_pred_locks_per_transaction: z.int().gte(64).lte(5120).optional(),
-            max_replication_slots: z.int().gte(8).lte(64).optional(),
-            max_slot_wal_keep_size: z.int().gte(-1).lte(2147483647).optional().default(-1),
-            max_stack_depth: z.int().gte(2097152).lte(6291456).optional(),
-            max_standby_archive_delay: z.int().gte(1).lte(43200000).optional(),
-            max_standby_streaming_delay: z.int().gte(1).lte(43200000).optional(),
-            max_wal_senders: z.int().gte(20).lte(64).optional(),
-            max_worker_processes: z.int().gte(8).lte(96).optional(),
-            password_encryption: z.enum(['scram-sh-256', 'md5']).optional().default('md5'),
-            'pg_partman_bgw.interval': z.int().gte(3600).lte(604800).optional(),
-            'pg_partman_bgw.role': z.string().optional(),
-            'pg_stat_monitor.pgsm_enable_query_plan': z.boolean().optional(),
-            'pg_stat_monitor.pgsm_max_buckets': z.int().gte(1).lte(10).optional(),
-            'pg_stat_statements.track': z.enum([
-                'all',
-                'top',
-                'none'
-            ]).optional().default('top'),
-            temp_file_limit: z.int().gte(-1).lte(2147483647).optional(),
-            timezone: z.string().max(64).regex(/^[\\w\/]*$/).optional(),
-            track_activity_query_size: z.int().gte(1024).lte(10240).optional(),
-            track_commit_timestamp: z.enum(['on', 'off']).optional(),
-            track_functions: z.enum([
-                'all',
-                'pl',
-                'none'
-            ]).optional().default('none'),
-            track_io_timing: z.enum(['on', 'off']).optional().default('off'),
-            wal_sender_timeout: z.int().gte(0).lte(60000).optional(),
-            wal_writer_delay: z.int().gte(10).lte(200).optional().default(200)
+export const zPostDatabasesPostgreSqlInstancesBody = z.union([
+    z.object({
+        allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0).optional(),
+        cluster_size: z.union([
+            z.literal(1),
+            z.literal(2),
+            z.literal(3)
+        ]).optional().default(1),
+        engine: z.string(),
+        engine_config: z.object({
+            pg: z.object({
+                autovacuum_analyze_scale_factor: z.number().gte(0).lte(1).optional().default(0.2),
+                autovacuum_analyze_threshold: z.int().gte(0).lte(2147483647).optional().default(50),
+                autovacuum_max_workers: z.int().gte(1).lte(20).optional().default(3),
+                autovacuum_naptime: z.int().gte(1).lte(86400).optional().default(60),
+                autovacuum_vacuum_cost_delay: z.int().gte(-1).lte(100).optional().default(20),
+                autovacuum_vacuum_cost_limit: z.int().gte(-1).lte(10000).optional().default(-1),
+                autovacuum_vacuum_scale_factor: z.number().gte(0).lte(1).optional().default(0.2),
+                autovacuum_vacuum_threshold: z.int().gte(0).lte(2147483647).optional().default(50),
+                bgwriter_delay: z.int().gte(20).lte(10000).optional().default(200),
+                bgwriter_flush_after: z.int().gte(0).lte(2048).optional().default(512),
+                bgwriter_lru_maxpages: z.int().gte(0).lte(1073741823).optional().default(100),
+                bgwriter_lru_multiplier: z.number().gte(0).lte(10).optional().default(2.5),
+                deadlock_timeout: z.int().gte(500).lte(1800000).optional(),
+                default_toast_compression: z.enum(['lz4', 'pglz']).optional().default('lz4'),
+                idle_in_transaction_session_timeout: z.int().gte(0).lte(604800000).optional(),
+                jit: z.boolean().optional(),
+                max_files_per_process: z.int().gte(1000).lte(4096).optional(),
+                max_locks_per_transaction: z.int().gte(64).lte(6400).optional(),
+                max_logical_replication_workers: z.int().gte(4).lte(64).optional(),
+                max_parallel_workers: z.int().gte(0).lte(96).optional(),
+                max_parallel_workers_per_gather: z.int().gte(0).lte(96).optional(),
+                max_pred_locks_per_transaction: z.int().gte(64).lte(5120).optional(),
+                max_replication_slots: z.int().gte(8).lte(64).optional(),
+                max_slot_wal_keep_size: z.int().gte(-1).lte(2147483647).optional().default(-1),
+                max_stack_depth: z.int().gte(2097152).lte(6291456).optional(),
+                max_standby_archive_delay: z.int().gte(1).lte(43200000).optional(),
+                max_standby_streaming_delay: z.int().gte(1).lte(43200000).optional(),
+                max_wal_senders: z.int().gte(20).lte(64).optional(),
+                max_worker_processes: z.int().gte(8).lte(96).optional(),
+                password_encryption: z.enum(['scram-sha-256', 'md5']).optional().default('scram-sha-256'),
+                'pg_partman_bgw.interval': z.int().gte(3600).lte(604800).optional(),
+                'pg_partman_bgw.role': z.string().optional(),
+                'pg_stat_monitor.pgsm_enable_query_plan': z.boolean().optional(),
+                'pg_stat_monitor.pgsm_max_buckets': z.int().gte(1).lte(10).optional(),
+                'pg_stat_statements.track': z.enum([
+                    'all',
+                    'top',
+                    'none'
+                ]).optional().default('top'),
+                synchronous_replication: z.enum(['quorum', 'off']).optional(),
+                temp_file_limit: z.int().gte(-1).lte(2147483647).optional(),
+                timezone: z.string().max(64).regex(/^[\w\/]*$/).optional(),
+                track_activity_query_size: z.int().gte(1024).lte(10240).optional(),
+                track_commit_timestamp: z.enum(['on', 'off']).optional(),
+                track_functions: z.enum([
+                    'all',
+                    'pl',
+                    'none'
+                ]).optional().default('none'),
+                track_io_timing: z.enum(['on', 'off']).optional().default('off'),
+                wal_sender_timeout: z.int().gte(0).lte(60000).optional(),
+                wal_writer_delay: z.int().gte(10).lte(200).optional().default(200)
+            }).optional(),
+            pg_stat_monitor_enable: z.boolean().optional().default(false),
+            pglookout: z.object({
+                max_failover_replication_time_lag: z.int().gte(10).lte(999999).optional().default(60)
+            }).optional(),
+            shared_buffers_percentage: z.number().gte(20).lte(60).optional(),
+            synchronous_replication: z.enum(['quorum', 'off']).optional(),
+            work_mem: z.int().gte(1).lte(4).optional()
         }).optional(),
-        pg_stat_monitor_enable: z.boolean().optional(),
-        pglookout: z.object({
-            max_failover_replication_time_lag: z.int().gte(10).lte(999999).optional()
+        label: z.string().min(3).max(32),
+        private_network: z.object({
+            public_access: z.boolean().optional().default(false),
+            subnet_id: z.int().optional(),
+            vpc_id: z.int().optional()
+        }).nullish(),
+        region: z.string(),
+        ssl_connection: z.boolean().optional().default(true),
+        type: z.string()
+    }),
+    z.object({
+        allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0).optional(),
+        cluster_size: z.union([
+            z.literal(1),
+            z.literal(2),
+            z.literal(3)
+        ]).optional().default(1),
+        engine_config: z.object({
+            pg: z.object({
+                autovacuum_analyze_scale_factor: z.number().gte(0).lte(1).optional().default(0.2),
+                autovacuum_analyze_threshold: z.int().gte(0).lte(2147483647).optional().default(50),
+                autovacuum_max_workers: z.int().gte(1).lte(20).optional().default(3),
+                autovacuum_naptime: z.int().gte(1).lte(86400).optional().default(60),
+                autovacuum_vacuum_cost_delay: z.int().gte(-1).lte(100).optional().default(20),
+                autovacuum_vacuum_cost_limit: z.int().gte(-1).lte(10000).optional().default(-1),
+                autovacuum_vacuum_scale_factor: z.number().gte(0).lte(1).optional().default(0.2),
+                autovacuum_vacuum_threshold: z.int().gte(0).lte(2147483647).optional().default(50),
+                bgwriter_delay: z.int().gte(20).lte(10000).optional().default(200),
+                bgwriter_flush_after: z.int().gte(0).lte(2048).optional().default(512),
+                bgwriter_lru_maxpages: z.int().gte(0).lte(1073741823).optional().default(100),
+                bgwriter_lru_multiplier: z.number().gte(0).lte(10).optional().default(2.5),
+                deadlock_timeout: z.int().gte(500).lte(1800000).optional(),
+                default_toast_compression: z.enum(['lz4', 'pglz']).optional().default('lz4'),
+                idle_in_transaction_session_timeout: z.int().gte(0).lte(604800000).optional(),
+                jit: z.boolean().optional(),
+                max_files_per_process: z.int().gte(1000).lte(4096).optional(),
+                max_locks_per_transaction: z.int().gte(64).lte(6400).optional(),
+                max_logical_replication_workers: z.int().gte(4).lte(64).optional(),
+                max_parallel_workers: z.int().gte(0).lte(96).optional(),
+                max_parallel_workers_per_gather: z.int().gte(0).lte(96).optional(),
+                max_pred_locks_per_transaction: z.int().gte(64).lte(5120).optional(),
+                max_replication_slots: z.int().gte(8).lte(64).optional(),
+                max_slot_wal_keep_size: z.int().gte(-1).lte(2147483647).optional().default(-1),
+                max_stack_depth: z.int().gte(2097152).lte(6291456).optional(),
+                max_standby_archive_delay: z.int().gte(1).lte(43200000).optional(),
+                max_standby_streaming_delay: z.int().gte(1).lte(43200000).optional(),
+                max_wal_senders: z.int().gte(20).lte(64).optional(),
+                max_worker_processes: z.int().gte(8).lte(96).optional(),
+                password_encryption: z.enum(['scram-sha-256', 'md5']).optional().default('scram-sha-256'),
+                'pg_partman_bgw.interval': z.int().gte(3600).lte(604800).optional(),
+                'pg_partman_bgw.role': z.string().optional(),
+                'pg_stat_monitor.pgsm_enable_query_plan': z.boolean().optional(),
+                'pg_stat_monitor.pgsm_max_buckets': z.int().gte(1).lte(10).optional(),
+                'pg_stat_statements.track': z.enum([
+                    'all',
+                    'top',
+                    'none'
+                ]).optional().default('top'),
+                synchronous_replication: z.enum(['quorum', 'off']).optional(),
+                temp_file_limit: z.int().gte(-1).lte(2147483647).optional(),
+                timezone: z.string().max(64).regex(/^[\w\/]*$/).optional(),
+                track_activity_query_size: z.int().gte(1024).lte(10240).optional(),
+                track_commit_timestamp: z.enum(['on', 'off']).optional(),
+                track_functions: z.enum([
+                    'all',
+                    'pl',
+                    'none'
+                ]).optional().default('none'),
+                track_io_timing: z.enum(['on', 'off']).optional().default('off'),
+                wal_sender_timeout: z.int().gte(0).lte(60000).optional(),
+                wal_writer_delay: z.int().gte(10).lte(200).optional().default(200)
+            }).optional(),
+            pg_stat_monitor_enable: z.boolean().optional().default(false),
+            pglookout: z.object({
+                max_failover_replication_time_lag: z.int().gte(10).lte(999999).optional().default(60)
+            }).optional(),
+            shared_buffers_percentage: z.number().gte(20).lte(60).optional(),
+            synchronous_replication: z.enum(['quorum', 'off']).optional(),
+            work_mem: z.int().gte(1).lte(4).optional()
         }).optional(),
-        shared_buffers_percentage: z.number().gte(20).lte(60).optional(),
-        work_mem: z.int().gte(1).lte(4).optional()
-    }).optional(),
-    fork: z.object({
-        restore_time: z.iso.datetime().optional(),
-        source: z.int()
-    }).optional(),
-    label: z.string().min(3).max(32),
-    private_network: z.object({
-        public_access: z.boolean().optional().default(false),
-        subnet_id: z.int().optional(),
-        vpc_id: z.int().optional()
-    }).nullish(),
-    region: z.string(),
-    ssl_connection: z.boolean().optional().default(true),
-    type: z.string()
-});
+        fork: z.object({
+            restore_time: z.string().optional(),
+            source: z.int()
+        }),
+        label: z.string().min(3).max(32).optional(),
+        private_network: z.object({
+            public_access: z.boolean().optional().default(false),
+            subnet_id: z.int().optional(),
+            vpc_id: z.int().optional()
+        }).nullish(),
+        region: z.string().optional(),
+        ssl_connection: z.boolean().optional().default(true),
+        type: z.string().optional()
+    })
+]);
 
 /**
  * Managed PostgreSQL Databases object.
@@ -6034,7 +6631,8 @@ export const postDatabasesPostgreSqlInstancesResponseSchema = z.object({
         z.literal(2),
         z.literal(3)
     ]).default(1),
-    created: z.iso.datetime().readonly(),
+    connection_pool_port: z.int().readonly(),
+    created: z.string().readonly(),
     encrypted: z.boolean().readonly().default(true),
     engine: z.string().readonly(),
     engine_config: z.object({
@@ -6068,7 +6666,7 @@ export const postDatabasesPostgreSqlInstancesResponseSchema = z.object({
             max_standby_streaming_delay: z.int().gte(1).lte(43200000),
             max_wal_senders: z.int().gte(20).lte(64),
             max_worker_processes: z.int().gte(8).lte(96),
-            password_encryption: z.enum(['scram-sh-256', 'md5']).default('md5'),
+            password_encryption: z.enum(['scram-sha-256', 'md5']).default('scram-sha-256'),
             'pg_partman_bgw.interval': z.int().gte(3600).lte(604800),
             'pg_partman_bgw.role': z.string(),
             'pg_stat_monitor.pgsm_enable_query_plan': z.boolean(),
@@ -6078,8 +6676,9 @@ export const postDatabasesPostgreSqlInstancesResponseSchema = z.object({
                 'top',
                 'none'
             ]).default('top'),
+            synchronous_replication: z.enum(['quorum', 'off']),
             temp_file_limit: z.int().gte(-1).lte(2147483647),
-            timezone: z.string().max(64).regex(/^[\\w\/]*$/),
+            timezone: z.string().max(64).regex(/^[\w\/]*$/),
             track_activity_query_size: z.int().gte(1024).lte(10240),
             track_commit_timestamp: z.enum(['on', 'off']),
             track_functions: z.enum([
@@ -6091,26 +6690,38 @@ export const postDatabasesPostgreSqlInstancesResponseSchema = z.object({
             wal_sender_timeout: z.int().gte(0).lte(60000),
             wal_writer_delay: z.int().gte(10).lte(200).default(200)
         }),
-        pg_stat_monitor_enable: z.boolean(),
+        pg_stat_monitor_enable: z.boolean().default(false),
         pglookout: z.object({
-            max_failover_replication_time_lag: z.int().gte(10).lte(999999)
+            max_failover_replication_time_lag: z.int().gte(10).lte(999999).default(60)
         }),
         shared_buffers_percentage: z.number().gte(20).lte(60),
+        synchronous_replication: z.enum(['quorum', 'off']),
         work_mem: z.int().gte(1).lte(4)
     }),
     fork: z.object({
-        restore_time: z.iso.datetime(),
+        restore_time: z.string(),
         source: z.int()
     }),
     hosts: z.object({
+        endpoints: z.array(z.object({
+            address: z.string(),
+            port: z.int(),
+            public_access: z.boolean(),
+            role: z.enum(['primary', 'standby'])
+        })).readonly(),
         primary: z.string().nullable(),
-        secondary: z.string().nullable()
+        standby: z.string().nullable()
     }).readonly(),
     id: z.int().readonly(),
     label: z.string().min(3).max(32),
-    members: z.record(z.string(), z.unknown()).readonly(),
+    members: z.record(z.string(), z.enum(['primary', 'failover'])).readonly(),
     platform: z.enum(['rdbms-legacy', 'rdbms-default']).readonly(),
     port: z.int().readonly(),
+    private_network: z.object({
+        public_access: z.boolean().default(false),
+        subnet_id: z.int(),
+        vpc_id: z.int()
+    }).nullable(),
     region: z.string(),
     ssl_connection: z.boolean().default(true),
     status: z.enum([
@@ -6119,31 +6730,29 @@ export const postDatabasesPostgreSqlInstancesResponseSchema = z.object({
         'suspending',
         'suspended',
         'resuming',
-        'failed',
-        'degraded',
         'updating',
         'resizing'
     ]).readonly(),
     total_disk_size_gb: z.int().readonly(),
     type: z.string(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     updates: z.object({
         day_of_week: z.int().gte(1).lte(7),
-        duration: z.int().gte(1).lte(3),
+        duration: z.int().default(4),
         frequency: z.enum(['weekly']).default('weekly'),
         hour_of_day: z.int().gte(0).lte(23),
         pending: z.array(z.object({
-            deadline: z.iso.datetime().nullable(),
+            deadline: z.string().nullable(),
             description: z.string(),
-            planned_for: z.iso.datetime().nullable()
+            planned_for: z.string().nullable()
         })).min(0).readonly()
     }),
-    used_disk_size_gb: z.int().readonly(),
+    used_disk_size_gb: z.int().readonly().nullable(),
     version: z.string()
 });
 
 export const zDeleteDatabasesPostgreSqlInstancePath = z.object({
-    instanceId: z.int()
+    postgresqlInstanceId: z.int()
 });
 
 /**
@@ -6152,7 +6761,7 @@ export const zDeleteDatabasesPostgreSqlInstancePath = z.object({
 export const deleteDatabasesPostgreSqlInstanceResponseSchema = z.record(z.string(), z.unknown());
 
 export const zGetDatabasesPostgreSqlInstancePath = z.object({
-    instanceId: z.int()
+    postgresqlInstanceId: z.int()
 });
 
 /**
@@ -6165,7 +6774,8 @@ export const getDatabasesPostgreSqlInstanceResponseSchema = z.object({
         z.literal(2),
         z.literal(3)
     ]).default(1),
-    created: z.iso.datetime().readonly(),
+    connection_pool_port: z.int(),
+    created: z.string().readonly(),
     encrypted: z.boolean().readonly().default(true),
     engine: z.string().readonly(),
     engine_config: z.object({
@@ -6199,7 +6809,7 @@ export const getDatabasesPostgreSqlInstanceResponseSchema = z.object({
             max_standby_streaming_delay: z.int().gte(1).lte(43200000),
             max_wal_senders: z.int().gte(20).lte(64),
             max_worker_processes: z.int().gte(8).lte(96),
-            password_encryption: z.enum(['scram-sh-256', 'md5']).default('md5'),
+            password_encryption: z.enum(['scram-sha-256', 'md5']).default('scram-sha-256'),
             'pg_partman_bgw.interval': z.int().gte(3600).lte(604800),
             'pg_partman_bgw.role': z.string(),
             'pg_stat_monitor.pgsm_enable_query_plan': z.boolean(),
@@ -6209,8 +6819,9 @@ export const getDatabasesPostgreSqlInstanceResponseSchema = z.object({
                 'top',
                 'none'
             ]).default('top'),
+            synchronous_replication: z.enum(['quorum', 'off']),
             temp_file_limit: z.int().gte(-1).lte(2147483647),
-            timezone: z.string().max(64).regex(/^[\\w\/]*$/),
+            timezone: z.string().max(64).regex(/^[\w\/]*$/),
             track_activity_query_size: z.int().gte(1024).lte(10240),
             track_commit_timestamp: z.enum(['on', 'off']),
             track_functions: z.enum([
@@ -6222,25 +6833,32 @@ export const getDatabasesPostgreSqlInstanceResponseSchema = z.object({
             wal_sender_timeout: z.int().gte(0).lte(60000),
             wal_writer_delay: z.int().gte(10).lte(200).default(200)
         }),
-        pg_stat_monitor_enable: z.boolean(),
+        pg_stat_monitor_enable: z.boolean().default(false),
         pglookout: z.object({
-            max_failover_replication_time_lag: z.int().gte(10).lte(999999)
+            max_failover_replication_time_lag: z.int().gte(10).lte(999999).default(60)
         }),
         shared_buffers_percentage: z.number().gte(20).lte(60),
+        synchronous_replication: z.enum(['quorum', 'off']),
         work_mem: z.int().gte(1).lte(4)
     }),
     fork: z.object({
-        restore_time: z.iso.datetime(),
+        restore_time: z.string(),
         source: z.int()
     }),
     hosts: z.object({
+        endpoints: z.array(z.object({
+            address: z.string(),
+            port: z.int(),
+            public_access: z.boolean(),
+            role: z.enum(['primary', 'standby'])
+        })).readonly(),
         primary: z.string().nullable(),
-        secondary: z.string().nullable()
+        standby: z.string().nullable()
     }).readonly(),
     id: z.int().readonly(),
     label: z.string().min(3).max(32),
-    members: z.record(z.string(), z.unknown()).readonly(),
-    oldest_restore_time: z.iso.datetime().readonly(),
+    members: z.record(z.string(), z.enum(['primary', 'failover'])).readonly(),
+    oldest_restore_time: z.string().readonly().nullable(),
     platform: z.enum(['rdbms-legacy', 'rdbms-default']).readonly(),
     port: z.int().readonly(),
     private_network: z.object({
@@ -6256,26 +6874,24 @@ export const getDatabasesPostgreSqlInstanceResponseSchema = z.object({
         'suspending',
         'suspended',
         'resuming',
-        'failed',
-        'degraded',
         'updating',
         'resizing'
     ]).readonly(),
     total_disk_size_gb: z.int().readonly(),
     type: z.string(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     updates: z.object({
         day_of_week: z.int().gte(1).lte(7),
-        duration: z.int().gte(1).lte(3),
+        duration: z.int().default(4),
         frequency: z.enum(['weekly']).default('weekly'),
         hour_of_day: z.int().gte(0).lte(23),
         pending: z.array(z.object({
-            deadline: z.iso.datetime().nullable(),
+            deadline: z.string().nullable(),
             description: z.string(),
-            planned_for: z.iso.datetime().nullable()
+            planned_for: z.string().nullable()
         })).min(0).readonly()
     }),
-    used_disk_size_gb: z.int().readonly(),
+    used_disk_size_gb: z.int().readonly().nullable(),
     version: z.string()
 });
 
@@ -6284,6 +6900,11 @@ export const getDatabasesPostgreSqlInstanceResponseSchema = z.object({
  */
 export const zPutDatabasesPostgreSqlInstanceBody = z.object({
     allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0).optional(),
+    cluster_size: z.union([
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional().default(1),
     engine_config: z.object({
         pg: z.object({
             autovacuum_analyze_scale_factor: z.number().gte(0).lte(1).optional().default(0.2),
@@ -6315,7 +6936,7 @@ export const zPutDatabasesPostgreSqlInstanceBody = z.object({
             max_standby_streaming_delay: z.int().gte(1).lte(43200000).optional(),
             max_wal_senders: z.int().gte(20).lte(64).optional(),
             max_worker_processes: z.int().gte(8).lte(96).optional(),
-            password_encryption: z.enum(['scram-sh-256', 'md5']).optional().default('md5'),
+            password_encryption: z.enum(['scram-sha-256', 'md5']).optional().default('scram-sha-256'),
             'pg_partman_bgw.interval': z.int().gte(3600).lte(604800).optional(),
             'pg_partman_bgw.role': z.string().optional(),
             'pg_stat_monitor.pgsm_enable_query_plan': z.boolean().optional(),
@@ -6325,8 +6946,9 @@ export const zPutDatabasesPostgreSqlInstanceBody = z.object({
                 'top',
                 'none'
             ]).optional().default('top'),
+            synchronous_replication: z.enum(['quorum', 'off']).optional(),
             temp_file_limit: z.int().gte(-1).lte(2147483647).optional(),
-            timezone: z.string().max(64).regex(/^[\\w\/]*$/).optional(),
+            timezone: z.string().max(64).regex(/^[\w\/]*$/).optional(),
             track_activity_query_size: z.int().gte(1024).lte(10240).optional(),
             track_commit_timestamp: z.enum(['on', 'off']).optional(),
             track_functions: z.enum([
@@ -6338,11 +6960,12 @@ export const zPutDatabasesPostgreSqlInstanceBody = z.object({
             wal_sender_timeout: z.int().gte(0).lte(60000).optional(),
             wal_writer_delay: z.int().gte(10).lte(200).optional().default(200)
         }).optional(),
-        pg_stat_monitor_enable: z.boolean().optional(),
+        pg_stat_monitor_enable: z.boolean().optional().default(false),
         pglookout: z.object({
-            max_failover_replication_time_lag: z.int().gte(10).lte(999999).optional()
+            max_failover_replication_time_lag: z.int().gte(10).lte(999999).optional().default(60)
         }).optional(),
         shared_buffers_percentage: z.number().gte(20).lte(60).optional(),
+        synchronous_replication: z.enum(['quorum', 'off']).optional(),
         work_mem: z.int().gte(1).lte(4).optional()
     }).optional(),
     label: z.string().min(3).max(32).optional(),
@@ -6354,20 +6977,20 @@ export const zPutDatabasesPostgreSqlInstanceBody = z.object({
     type: z.string().optional(),
     updates: z.object({
         day_of_week: z.int().gte(1).lte(7).optional(),
-        duration: z.int().gte(1).lte(3).optional(),
+        duration: z.int().optional().default(4),
         frequency: z.enum(['weekly']).optional().default('weekly'),
         hour_of_day: z.int().gte(0).lte(23).optional(),
         pending: z.array(z.object({
-            deadline: z.iso.datetime().nullish(),
+            deadline: z.string().nullish(),
             description: z.string().optional(),
-            planned_for: z.iso.datetime().nullish()
+            planned_for: z.string().nullish()
         })).min(0).readonly().optional()
     }).optional(),
     version: z.string().optional()
 });
 
 export const zPutDatabasesPostgreSqlInstancePath = z.object({
-    instanceId: z.int()
+    postgresqlInstanceId: z.int()
 });
 
 /**
@@ -6380,7 +7003,8 @@ export const putDatabasesPostgreSqlInstanceResponseSchema = z.object({
         z.literal(2),
         z.literal(3)
     ]).default(1),
-    created: z.iso.datetime().readonly(),
+    connection_pool_port: z.int(),
+    created: z.string().readonly(),
     encrypted: z.boolean().readonly().default(true),
     engine: z.string().readonly(),
     engine_config: z.object({
@@ -6414,7 +7038,7 @@ export const putDatabasesPostgreSqlInstanceResponseSchema = z.object({
             max_standby_streaming_delay: z.int().gte(1).lte(43200000),
             max_wal_senders: z.int().gte(20).lte(64),
             max_worker_processes: z.int().gte(8).lte(96),
-            password_encryption: z.enum(['scram-sh-256', 'md5']).default('md5'),
+            password_encryption: z.enum(['scram-sha-256', 'md5']).default('scram-sha-256'),
             'pg_partman_bgw.interval': z.int().gte(3600).lte(604800),
             'pg_partman_bgw.role': z.string(),
             'pg_stat_monitor.pgsm_enable_query_plan': z.boolean(),
@@ -6424,8 +7048,9 @@ export const putDatabasesPostgreSqlInstanceResponseSchema = z.object({
                 'top',
                 'none'
             ]).default('top'),
+            synchronous_replication: z.enum(['quorum', 'off']),
             temp_file_limit: z.int().gte(-1).lte(2147483647),
-            timezone: z.string().max(64).regex(/^[\\w\/]*$/),
+            timezone: z.string().max(64).regex(/^[\w\/]*$/),
             track_activity_query_size: z.int().gte(1024).lte(10240),
             track_commit_timestamp: z.enum(['on', 'off']),
             track_functions: z.enum([
@@ -6437,25 +7062,32 @@ export const putDatabasesPostgreSqlInstanceResponseSchema = z.object({
             wal_sender_timeout: z.int().gte(0).lte(60000),
             wal_writer_delay: z.int().gte(10).lte(200).default(200)
         }),
-        pg_stat_monitor_enable: z.boolean(),
+        pg_stat_monitor_enable: z.boolean().default(false),
         pglookout: z.object({
-            max_failover_replication_time_lag: z.int().gte(10).lte(999999)
+            max_failover_replication_time_lag: z.int().gte(10).lte(999999).default(60)
         }),
         shared_buffers_percentage: z.number().gte(20).lte(60),
+        synchronous_replication: z.enum(['quorum', 'off']),
         work_mem: z.int().gte(1).lte(4)
     }),
     fork: z.object({
-        restore_time: z.iso.datetime(),
+        restore_time: z.string(),
         source: z.int()
     }),
     hosts: z.object({
+        endpoints: z.array(z.object({
+            address: z.string(),
+            port: z.int(),
+            public_access: z.boolean(),
+            role: z.enum(['primary', 'standby'])
+        })).readonly(),
         primary: z.string().nullable(),
-        secondary: z.string().nullable()
+        standby: z.string().nullable()
     }).readonly(),
     id: z.int().readonly(),
     label: z.string().min(3).max(32),
-    members: z.record(z.string(), z.unknown()).readonly(),
-    oldest_restore_time: z.iso.datetime().readonly(),
+    members: z.record(z.string(), z.enum(['primary', 'failover'])).readonly(),
+    oldest_restore_time: z.string().readonly().nullable(),
     platform: z.enum(['rdbms-legacy', 'rdbms-default']).readonly(),
     port: z.int().readonly(),
     private_network: z.object({
@@ -6471,31 +7103,151 @@ export const putDatabasesPostgreSqlInstanceResponseSchema = z.object({
         'suspending',
         'suspended',
         'resuming',
-        'failed',
-        'degraded',
         'updating',
         'resizing'
     ]).readonly(),
     total_disk_size_gb: z.int().readonly(),
     type: z.string(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     updates: z.object({
         day_of_week: z.int().gte(1).lte(7),
-        duration: z.int().gte(1).lte(3),
+        duration: z.int().default(4),
         frequency: z.enum(['weekly']).default('weekly'),
         hour_of_day: z.int().gte(0).lte(23),
         pending: z.array(z.object({
-            deadline: z.iso.datetime().nullable(),
+            deadline: z.string().nullable(),
             description: z.string(),
-            planned_for: z.iso.datetime().nullable()
+            planned_for: z.string().nullable()
         })).min(0).readonly()
     }),
-    used_disk_size_gb: z.int().readonly(),
+    used_disk_size_gb: z.int().readonly().nullable(),
     version: z.string()
 });
 
+export const zGetDatabasesPostgreSqlConnPoolsPath = z.object({
+    postgresqlInstanceId: z.int()
+});
+
+/**
+ * Returns a paginated list of all connection pools for the target Managed Database.
+ */
+export const getDatabasesPostgreSqlConnPoolsResponseSchema = z.object({
+    data: z.array(z.object({
+        database: z.string().optional().default('defaultdb'),
+        label: z.string(),
+        mode: z.enum([
+            'session',
+            'statement',
+            'transaction'
+        ]).default('transaction'),
+        size: z.int().default(10),
+        username: z.string().nullable().default(null)
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+/**
+ * The PostgreSQL Managed Database connection pool request object.
+ */
+export const zPostDatabasesPostgreSqlConnPoolsBody = z.object({
+    database: z.string().optional().default('defaultdb'),
+    label: z.string(),
+    mode: z.enum([
+        'session',
+        'statement',
+        'transaction'
+    ]).default('transaction'),
+    size: z.int().default(10),
+    username: z.string().nullable().default(null)
+});
+
+export const zPostDatabasesPostgreSqlConnPoolsPath = z.object({
+    postgresqlInstanceId: z.int()
+});
+
+/**
+ * The PostgreSQL Managed Database connection pool request object.
+ */
+export const postDatabasesPostgreSqlConnPoolsResponseSchema = z.object({
+    database: z.string().optional().default('defaultdb'),
+    label: z.string(),
+    mode: z.enum([
+        'session',
+        'statement',
+        'transaction'
+    ]).default('transaction'),
+    size: z.int().default(10),
+    username: z.string().nullable().default(null)
+});
+
+export const zDeleteDatabasesPostgreSqlConnPoolPath = z.object({
+    postgresqlInstanceId: z.int(),
+    poolName: z.string()
+});
+
+/**
+ * The API responds with an empty object.
+ */
+export const deleteDatabasesPostgreSqlConnPoolResponseSchema = z.record(z.string(), z.unknown());
+
+export const zGetDatabasesPostgreSqlConnPoolPath = z.object({
+    postgresqlInstanceId: z.int(),
+    poolName: z.string()
+});
+
+/**
+ * The PostgreSQL Managed Database connection pool request object.
+ */
+export const getDatabasesPostgreSqlConnPoolResponseSchema = z.object({
+    database: z.string().optional().default('defaultdb'),
+    label: z.string(),
+    mode: z.enum([
+        'session',
+        'statement',
+        'transaction'
+    ]).default('transaction'),
+    size: z.int().default(10),
+    username: z.string().nullable().default(null)
+});
+
+/**
+ * The PostgreSQL Managed Database connection pool request object.
+ */
+export const zPutDatabasesPostgreSqlConnPoolBody = z.object({
+    database: z.string().optional().default('defaultdb'),
+    mode: z.enum([
+        'session',
+        'statement',
+        'transaction'
+    ]).optional().default('transaction'),
+    size: z.int().optional().default(10),
+    username: z.string().nullish().default(null)
+});
+
+export const zPutDatabasesPostgreSqlConnPoolPath = z.object({
+    postgresqlInstanceId: z.int(),
+    poolName: z.string()
+});
+
+/**
+ * The PostgreSQL Managed Database connection pool request object.
+ */
+export const putDatabasesPostgreSqlConnPoolResponseSchema = z.object({
+    database: z.string().optional().default('defaultdb'),
+    label: z.string(),
+    mode: z.enum([
+        'session',
+        'statement',
+        'transaction'
+    ]).default('transaction'),
+    size: z.int().default(10),
+    username: z.string().nullable().default(null)
+});
+
 export const zGetDatabasesPostgreSqlInstanceCredentialsPath = z.object({
-    instanceId: z.int()
+    postgresqlInstanceId: z.int()
 });
 
 /**
@@ -6507,7 +7259,7 @@ export const getDatabasesPostgreSqlInstanceCredentialsResponseSchema = z.object(
 });
 
 export const zPostDatabasesPostgreSqlInstanceCredentialsResetPath = z.object({
-    instanceId: z.int()
+    postgresqlInstanceId: z.int()
 });
 
 /**
@@ -6516,7 +7268,7 @@ export const zPostDatabasesPostgreSqlInstanceCredentialsResetPath = z.object({
 export const postDatabasesPostgreSqlInstanceCredentialsResetResponseSchema = z.record(z.string(), z.unknown());
 
 export const zPostDatabasesPostgreSqlInstancePatchPath = z.object({
-    instanceId: z.int()
+    postgresqlInstanceId: z.int()
 });
 
 /**
@@ -6525,7 +7277,7 @@ export const zPostDatabasesPostgreSqlInstancePatchPath = z.object({
 export const postDatabasesPostgreSqlInstancePatchResponseSchema = z.record(z.string(), z.unknown());
 
 export const zResumeDatabasesPostgreSqlInstancePath = z.object({
-    instanceId: z.int()
+    postgresqlInstanceId: z.int()
 });
 
 /**
@@ -6534,7 +7286,7 @@ export const zResumeDatabasesPostgreSqlInstancePath = z.object({
 export const resumeDatabasesPostgreSqlInstanceResponseSchema = z.record(z.string(), z.unknown());
 
 export const zGetDatabasesPostgresqlInstanceSslPath = z.object({
-    instanceId: z.int()
+    postgresqlInstanceId: z.int()
 });
 
 /**
@@ -6545,7 +7297,7 @@ export const getDatabasesPostgresqlInstanceSslResponseSchema = z.object({
 });
 
 export const zSuspendDatabasesPostgreSqlInstancePath = z.object({
-    instanceId: z.int()
+    postgresqlInstanceId: z.int()
 });
 
 /**
@@ -6562,19 +7314,20 @@ export const zGetDatabasesTypesQuery = z.object({
  * Returns a paginated list of all Managed Databases types.
  */
 export const getDatabasesTypesResponseSchema = z.object({
-    page: z.int().readonly(),
-    pages: z.int().readonly(),
-    results: z.int().readonly()
-}).and(z.object({
     data: z.array(z.object({
         class: z.enum([
             'dedicated',
             'shared',
-            'premium'
+            'premium',
+            'nanode',
+            'standard'
         ]),
         disk: z.int(),
         engines: z.object({
             mysql: z.array(z.object({
+                overrides: z.object({
+                    disk: z.int()
+                }),
                 price: z.object({
                     hourly: z.number(),
                     monthly: z.number()
@@ -6586,6 +7339,23 @@ export const getDatabasesTypesResponseSchema = z.object({
                 ])
             })),
             postgresql: z.array(z.object({
+                overrides: z.object({
+                    disk: z.int()
+                }),
+                price: z.object({
+                    hourly: z.number(),
+                    monthly: z.number()
+                }),
+                quantity: z.union([
+                    z.literal(1),
+                    z.literal(2),
+                    z.literal(3)
+                ])
+            })),
+            valkey: z.array(z.object({
+                overrides: z.object({
+                    disk: z.int()
+                }),
                 price: z.object({
                     hourly: z.number(),
                     monthly: z.number()
@@ -6601,8 +7371,11 @@ export const getDatabasesTypesResponseSchema = z.object({
         label: z.string().readonly(),
         memory: z.int(),
         vcpus: z.int()
-    }))
-}));
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
 
 export const zGetDatabasesTypePath = z.object({
     typeId: z.string()
@@ -6620,11 +7393,16 @@ export const getDatabasesTypeResponseSchema = z.object({
     class: z.enum([
         'dedicated',
         'shared',
-        'premium'
+        'premium',
+        'nanode',
+        'standard'
     ]),
     disk: z.int(),
     engines: z.object({
         mysql: z.array(z.object({
+            overrides: z.object({
+                disk: z.int()
+            }),
             price: z.object({
                 hourly: z.number(),
                 monthly: z.number()
@@ -6636,6 +7414,23 @@ export const getDatabasesTypeResponseSchema = z.object({
             ])
         })),
         postgresql: z.array(z.object({
+            overrides: z.object({
+                disk: z.int()
+            }),
+            price: z.object({
+                hourly: z.number(),
+                monthly: z.number()
+            }),
+            quantity: z.union([
+                z.literal(1),
+                z.literal(2),
+                z.literal(3)
+            ])
+        })),
+        valkey: z.array(z.object({
+            overrides: z.object({
+                disk: z.int()
+            }),
             price: z.object({
                 hourly: z.number(),
                 monthly: z.number()
@@ -6652,6 +7447,658 @@ export const getDatabasesTypeResponseSchema = z.object({
     memory: z.int(),
     vcpus: z.int()
 });
+
+/**
+ * Available [advanced parameters](https://aiven.io/docs/products/valkey/reference/advanced-params) for a Valkey Managed Database.
+ */
+export const getDatabasesValkeyConfigResponseSchema = z.object({
+    backup_hour: z.object({
+        description: z.string(),
+        example: z.int(),
+        maximum: z.int(),
+        minimum: z.int(),
+        requires_restart: z.boolean(),
+        type: z.array(z.string())
+    }),
+    backup_minute: z.object({
+        description: z.string(),
+        example: z.int(),
+        maximum: z.int(),
+        minimum: z.int(),
+        requires_restart: z.boolean(),
+        type: z.array(z.string())
+    }),
+    frequent_snapshots: z.object({
+        default: z.boolean(),
+        description: z.string(),
+        requires_restart: z.boolean(),
+        type: z.string()
+    }),
+    valkey_acl_channel_default: z.object({
+        description: z.string(),
+        enum: z.array(z.string()),
+        requires_restart: z.boolean(),
+        type: z.string()
+    }),
+    valkey_acl_channels_default: z.object({
+        description: z.string(),
+        enum: z.array(z.enum(['allchannels', 'resetchannels'])),
+        requires_restart: z.boolean(),
+        type: z.string()
+    }),
+    valkey_active_expire_effort: z.object({
+        default: z.int(),
+        description: z.string(),
+        maximum: z.int(),
+        minimum: z.int(),
+        requires_restart: z.boolean(),
+        type: z.string()
+    }),
+    valkey_activedefrag: z.object({
+        default: z.boolean(),
+        description: z.string(),
+        requires_restart: z.boolean(),
+        type: z.string()
+    }),
+    valkey_lfu_decay_time: z.object({
+        default: z.int(),
+        description: z.string(),
+        maximum: z.int(),
+        minimum: z.int(),
+        requires_restart: z.boolean(),
+        type: z.string()
+    }),
+    valkey_lfu_log_factor: z.object({
+        default: z.int(),
+        description: z.string(),
+        maximum: z.int(),
+        minimum: z.int(),
+        requires_restart: z.boolean(),
+        type: z.string()
+    }),
+    valkey_maxmemory_policy: z.object({
+        default: z.string(),
+        description: z.string(),
+        enum: z.array(z.enum([
+            'noeviction',
+            'allkeys-lru',
+            'allkeys-lfu',
+            'volatile-lru',
+            'volatile-lfu',
+            'volatile-ttl',
+            'allkeys-random',
+            'volatile-random'
+        ])),
+        requires_restart: z.boolean(),
+        type: z.array(z.string())
+    }),
+    valkey_number_of_databases: z.object({
+        description: z.string(),
+        example: z.int(),
+        maximum: z.int(),
+        minimum: z.int(),
+        requires_restart: z.boolean(),
+        type: z.string()
+    }),
+    valkey_persistence: z.object({
+        description: z.string(),
+        enum: z.array(z.enum(['rdb', 'off'])),
+        requires_restart: z.boolean(),
+        type: z.string()
+    }),
+    valkey_pubsub_client_output_buffer_limit: z.object({
+        description: z.string(),
+        example: z.int(),
+        maximum: z.int(),
+        minimum: z.int(),
+        requires_restart: z.boolean(),
+        type: z.string()
+    }),
+    valkey_timeout: z.object({
+        default: z.int(),
+        description: z.string(),
+        maximum: z.int(),
+        minimum: z.int(),
+        requires_restart: z.boolean(),
+        type: z.string()
+    })
+});
+
+export const zGetDatabasesValkeyInstancesQuery = z.object({
+    page: z.int().gte(1).optional().default(1),
+    page_size: z.int().gte(25).lte(500).optional().default(100)
+});
+
+/**
+ * Returns a paginated list of all accessible Valkey Managed Databases on your account.
+ */
+export const getDatabasesValkeyInstancesResponseSchema = z.object({
+    data: z.array(z.object({
+        allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0),
+        available_restore_times: z.array(z.string()).min(0).readonly(),
+        cluster_size: z.union([
+            z.literal(1),
+            z.literal(2),
+            z.literal(3)
+        ]).default(1),
+        created: z.string().readonly(),
+        encrypted: z.boolean().readonly().default(true),
+        engine: z.string().readonly(),
+        engine_config: z.object({
+            backup_hour: z.int().gte(0).lte(23),
+            backup_minute: z.int().gte(0).lte(23).nullable(),
+            frequent_snapshots: z.boolean(),
+            valkey_acl_channels_default: z.string(),
+            valkey_active_expire_effort: z.int().gte(1).lte(10).default(1),
+            valkey_activedefrag: z.boolean().default(false),
+            valkey_lfu_decay_time: z.int().gte(1).lte(120).default(1),
+            valkey_lfu_log_factor: z.int().lte(100).default(10),
+            valkey_maxmemory_policy: z.string().nullable().default('noeviction'),
+            valkey_number_of_databases: z.int().gte(1).lte(128),
+            valkey_persistence: z.enum(['off', 'rdb']).default('rdb'),
+            valkey_pubsub_client_output_buffer_limit: z.int().gte(32).lte(262144),
+            valkey_timeout: z.int().lte(2073600).default(300)
+        }),
+        fork: z.object({
+            restore_time: z.string(),
+            source: z.int()
+        }),
+        hosts: z.object({
+            endpoints: z.array(z.object({
+                address: z.string(),
+                port: z.int(),
+                public_access: z.boolean(),
+                role: z.enum(['primary', 'standby'])
+            })).readonly(),
+            primary: z.string().nullable(),
+            standby: z.string().nullable()
+        }).readonly(),
+        id: z.int().readonly(),
+        label: z.string().min(3).max(32),
+        members: z.record(z.string(), z.enum(['primary', 'failover'])).readonly(),
+        platform: z.enum(['rdbms-legacy', 'rdbms-default']).readonly(),
+        port: z.int().readonly(),
+        private_network: z.object({
+            public_access: z.boolean().default(false),
+            subnet_id: z.int(),
+            vpc_id: z.int()
+        }).nullable(),
+        region: z.string(),
+        ssl_connection: z.boolean().default(true),
+        status: z.enum([
+            'provisioning',
+            'active',
+            'suspending',
+            'suspended',
+            'resuming',
+            'updating',
+            'resizing'
+        ]).readonly(),
+        total_disk_size_gb: z.int().readonly(),
+        type: z.string(),
+        updated: z.string().readonly(),
+        updates: z.object({
+            day_of_week: z.int().gte(1).lte(7),
+            duration: z.int().default(4),
+            frequency: z.enum(['weekly']).default('weekly'),
+            hour_of_day: z.int().gte(0).lte(23),
+            pending: z.array(z.object({
+                deadline: z.string().nullable(),
+                description: z.string(),
+                planned_for: z.string().nullable()
+            })).min(0).readonly()
+        }),
+        used_disk_size_gb: z.int().readonly().nullable(),
+        version: z.string()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+/**
+ * Managed Valkey Database request object.
+ */
+export const zPostDatabasesValkeyInstancesBody = z.union([
+    z.object({
+        allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0).optional(),
+        cluster_size: z.union([
+            z.literal(1),
+            z.literal(2),
+            z.literal(3)
+        ]).optional().default(1),
+        engine: z.string(),
+        engine_config: z.object({
+            backup_hour: z.int().gte(0).lte(23).optional(),
+            backup_minute: z.int().gte(0).lte(23).nullish(),
+            frequent_snapshots: z.boolean().optional(),
+            valkey_acl_channels_default: z.string().optional(),
+            valkey_active_expire_effort: z.int().gte(1).lte(10).optional().default(1),
+            valkey_activedefrag: z.boolean().optional().default(false),
+            valkey_lfu_decay_time: z.int().gte(1).lte(120).optional().default(1),
+            valkey_lfu_log_factor: z.int().lte(100).optional().default(10),
+            valkey_maxmemory_policy: z.string().nullish().default('noeviction'),
+            valkey_number_of_databases: z.int().gte(1).lte(128).optional(),
+            valkey_persistence: z.enum(['off', 'rdb']).optional().default('rdb'),
+            valkey_pubsub_client_output_buffer_limit: z.int().gte(32).lte(262144).optional(),
+            valkey_timeout: z.int().lte(2073600).optional().default(300)
+        }).optional(),
+        label: z.string().min(3).max(32),
+        private_network: z.object({
+            public_access: z.boolean().optional().default(false),
+            subnet_id: z.int().optional(),
+            vpc_id: z.int().optional()
+        }).nullish(),
+        region: z.string(),
+        ssl_connection: z.boolean().optional().default(true),
+        type: z.string()
+    }),
+    z.object({
+        allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0).optional(),
+        cluster_size: z.union([
+            z.literal(1),
+            z.literal(2),
+            z.literal(3)
+        ]).optional().default(1),
+        engine_config: z.object({
+            backup_hour: z.int().gte(0).lte(23).optional(),
+            backup_minute: z.int().gte(0).lte(23).nullish(),
+            frequent_snapshots: z.boolean().optional(),
+            valkey_acl_channels_default: z.string().optional(),
+            valkey_active_expire_effort: z.int().gte(1).lte(10).optional().default(1),
+            valkey_activedefrag: z.boolean().optional().default(false),
+            valkey_lfu_decay_time: z.int().gte(1).lte(120).optional().default(1),
+            valkey_lfu_log_factor: z.int().lte(100).optional().default(10),
+            valkey_maxmemory_policy: z.string().nullish().default('noeviction'),
+            valkey_number_of_databases: z.int().gte(1).lte(128).optional(),
+            valkey_persistence: z.enum(['off', 'rdb']).optional().default('rdb'),
+            valkey_pubsub_client_output_buffer_limit: z.int().gte(32).lte(262144).optional(),
+            valkey_timeout: z.int().lte(2073600).optional().default(300)
+        }).optional(),
+        fork: z.object({
+            restore_time: z.string().optional(),
+            source: z.int()
+        }),
+        label: z.string().min(3).max(32).optional(),
+        private_network: z.object({
+            public_access: z.boolean().optional().default(false),
+            subnet_id: z.int().optional(),
+            vpc_id: z.int().optional()
+        }).nullish(),
+        region: z.string().optional(),
+        ssl_connection: z.boolean().optional().default(true),
+        type: z.string().optional()
+    })
+]);
+
+/**
+ * Managed PostgreSQL Databases object.
+ */
+export const postDatabasesValkeyInstancesResponseSchema = z.object({
+    allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0),
+    available_restore_times: z.array(z.string()).nullable(),
+    cluster_size: z.union([
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).default(1),
+    created: z.string().readonly(),
+    encrypted: z.boolean().readonly().default(true),
+    engine: z.string().readonly(),
+    engine_config: z.object({
+        backup_hour: z.int().gte(0).lte(23),
+        backup_minute: z.int().gte(0).lte(23).nullable(),
+        frequent_snapshots: z.boolean(),
+        valkey_acl_channels_default: z.string(),
+        valkey_active_expire_effort: z.int().gte(1).lte(10).default(1),
+        valkey_activedefrag: z.boolean().default(false),
+        valkey_lfu_decay_time: z.int().gte(1).lte(120).default(1),
+        valkey_lfu_log_factor: z.int().lte(100).default(10),
+        valkey_maxmemory_policy: z.string().nullable().default('noeviction'),
+        valkey_number_of_databases: z.int().gte(1).lte(128),
+        valkey_persistence: z.enum(['off', 'rdb']).default('rdb'),
+        valkey_pubsub_client_output_buffer_limit: z.int().gte(32).lte(262144),
+        valkey_timeout: z.int().lte(2073600).default(300)
+    }),
+    fork: z.object({
+        restore_time: z.string(),
+        source: z.int()
+    }),
+    hosts: z.object({
+        endpoints: z.array(z.object({
+            address: z.string(),
+            port: z.int(),
+            public_access: z.boolean(),
+            role: z.enum(['primary', 'standby'])
+        })).readonly(),
+        primary: z.string().nullable(),
+        standby: z.string().nullable()
+    }).readonly(),
+    id: z.int().readonly(),
+    label: z.string().min(3).max(32),
+    members: z.record(z.string(), z.enum(['primary', 'failover'])).readonly(),
+    platform: z.enum(['rdbms-legacy', 'rdbms-default']).readonly(),
+    port: z.int().readonly(),
+    private_network: z.object({
+        public_access: z.boolean().default(false),
+        subnet_id: z.int(),
+        vpc_id: z.int()
+    }).nullable(),
+    region: z.string(),
+    ssl_connection: z.boolean().default(true),
+    status: z.enum([
+        'provisioning',
+        'active',
+        'suspending',
+        'suspended',
+        'resuming',
+        'updating',
+        'resizing'
+    ]).readonly(),
+    total_disk_size_gb: z.int().readonly(),
+    type: z.string(),
+    updated: z.string().readonly(),
+    updates: z.object({
+        day_of_week: z.int().gte(1).lte(7),
+        duration: z.int().default(4),
+        frequency: z.enum(['weekly']).default('weekly'),
+        hour_of_day: z.int().gte(0).lte(23),
+        pending: z.array(z.object({
+            deadline: z.string().nullable(),
+            description: z.string(),
+            planned_for: z.string().nullable()
+        })).min(0).readonly()
+    }),
+    used_disk_size_gb: z.int().readonly().nullable(),
+    version: z.string()
+});
+
+export const zDeleteDatabasesValkeyInstancePath = z.object({
+    valkeyInstanceId: z.int()
+});
+
+/**
+ * The API responds with an empty object.
+ */
+export const deleteDatabasesValkeyInstanceResponseSchema = z.record(z.string(), z.unknown());
+
+export const zGetDatabasesValkeyInstancePath = z.object({
+    valkeyInstanceId: z.int()
+});
+
+/**
+ * Managed Valkey Databases object.
+ */
+export const getDatabasesValkeyInstanceResponseSchema = z.object({
+    allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0),
+    available_restore_times: z.array(z.string()).min(0).readonly(),
+    cluster_size: z.union([
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).default(1),
+    created: z.string().readonly(),
+    encrypted: z.boolean().readonly().default(true),
+    engine: z.string().readonly(),
+    engine_config: z.object({
+        backup_hour: z.int().gte(0).lte(23),
+        backup_minute: z.int().gte(0).lte(23).nullable(),
+        frequent_snapshots: z.boolean(),
+        valkey_acl_channels_default: z.string(),
+        valkey_active_expire_effort: z.int().gte(1).lte(10).default(1),
+        valkey_activedefrag: z.boolean().default(false),
+        valkey_lfu_decay_time: z.int().gte(1).lte(120).default(1),
+        valkey_lfu_log_factor: z.int().lte(100).default(10),
+        valkey_maxmemory_policy: z.string().nullable().default('noeviction'),
+        valkey_number_of_databases: z.int().gte(1).lte(128),
+        valkey_persistence: z.enum(['off', 'rdb']).default('rdb'),
+        valkey_pubsub_client_output_buffer_limit: z.int().gte(32).lte(262144),
+        valkey_timeout: z.int().lte(2073600).default(300)
+    }),
+    fork: z.object({
+        restore_time: z.string(),
+        source: z.int()
+    }),
+    hosts: z.object({
+        endpoints: z.array(z.object({
+            address: z.string(),
+            port: z.int(),
+            public_access: z.boolean(),
+            role: z.enum(['primary', 'standby'])
+        })).readonly(),
+        primary: z.string().nullable(),
+        standby: z.string().nullable()
+    }).readonly(),
+    id: z.int().readonly(),
+    label: z.string().min(3).max(32),
+    members: z.record(z.string(), z.enum(['primary', 'failover'])).readonly(),
+    platform: z.enum(['rdbms-legacy', 'rdbms-default']).readonly(),
+    port: z.int().readonly(),
+    private_network: z.object({
+        public_access: z.boolean().default(false),
+        subnet_id: z.int(),
+        vpc_id: z.int()
+    }).nullable(),
+    region: z.string(),
+    ssl_connection: z.boolean().default(true),
+    status: z.enum([
+        'provisioning',
+        'active',
+        'suspending',
+        'suspended',
+        'resuming',
+        'updating',
+        'resizing'
+    ]).readonly(),
+    total_disk_size_gb: z.int().readonly(),
+    type: z.string(),
+    updated: z.string().readonly(),
+    updates: z.object({
+        day_of_week: z.int().gte(1).lte(7),
+        duration: z.int().default(4),
+        frequency: z.enum(['weekly']).default('weekly'),
+        hour_of_day: z.int().gte(0).lte(23),
+        pending: z.array(z.object({
+            deadline: z.string().nullable(),
+            description: z.string(),
+            planned_for: z.string().nullable()
+        })).min(0).readonly()
+    }),
+    used_disk_size_gb: z.int().readonly().nullable(),
+    version: z.string()
+});
+
+/**
+ * Updated information for the Managed Valkey Database.
+ */
+export const zPutDatabasesValkeyInstanceBody = z.object({
+    allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0).optional(),
+    cluster_size: z.union([
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional().default(1),
+    engine_config: z.object({
+        backup_hour: z.int().gte(0).lte(23).optional(),
+        backup_minute: z.int().gte(0).lte(23).nullish(),
+        frequent_snapshots: z.boolean().optional(),
+        valkey_acl_channels_default: z.string().optional(),
+        valkey_active_expire_effort: z.int().gte(1).lte(10).optional().default(1),
+        valkey_activedefrag: z.boolean().optional().default(false),
+        valkey_lfu_decay_time: z.int().gte(1).lte(120).optional().default(1),
+        valkey_lfu_log_factor: z.int().lte(100).optional().default(10),
+        valkey_maxmemory_policy: z.string().nullish().default('noeviction'),
+        valkey_number_of_databases: z.int().gte(1).lte(128).optional(),
+        valkey_persistence: z.enum(['off', 'rdb']).optional().default('rdb'),
+        valkey_pubsub_client_output_buffer_limit: z.int().gte(32).lte(262144).optional(),
+        valkey_timeout: z.int().lte(2073600).optional().default(300)
+    }).optional(),
+    label: z.string().min(3).max(32).optional(),
+    private_network: z.object({
+        public_access: z.boolean().optional().default(false),
+        subnet_id: z.int().optional(),
+        vpc_id: z.int().optional()
+    }).nullish(),
+    region: z.string().optional(),
+    type: z.string().optional(),
+    updates: z.object({
+        day_of_week: z.int().gte(1).lte(7).optional(),
+        duration: z.int().optional().default(4),
+        frequency: z.enum(['weekly']).optional().default('weekly'),
+        hour_of_day: z.int().gte(0).lte(23).optional(),
+        pending: z.array(z.object({
+            deadline: z.string().nullish(),
+            description: z.string().optional(),
+            planned_for: z.string().nullish()
+        })).min(0).readonly().optional()
+    }).optional(),
+    version: z.string().optional()
+});
+
+export const zPutDatabasesValkeyInstancePath = z.object({
+    valkeyInstanceId: z.int()
+});
+
+/**
+ * Managed Valkey Databases object.
+ */
+export const putDatabasesValkeyInstanceResponseSchema = z.object({
+    allow_list: z.array(z.string().regex(/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?$/)).min(0),
+    available_restore_times: z.array(z.string()).min(0).readonly(),
+    cluster_size: z.union([
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).default(1),
+    created: z.string().readonly(),
+    encrypted: z.boolean().readonly().default(true),
+    engine: z.string().readonly(),
+    engine_config: z.object({
+        backup_hour: z.int().gte(0).lte(23),
+        backup_minute: z.int().gte(0).lte(23).nullable(),
+        frequent_snapshots: z.boolean(),
+        valkey_acl_channels_default: z.string(),
+        valkey_active_expire_effort: z.int().gte(1).lte(10).default(1),
+        valkey_activedefrag: z.boolean().default(false),
+        valkey_lfu_decay_time: z.int().gte(1).lte(120).default(1),
+        valkey_lfu_log_factor: z.int().lte(100).default(10),
+        valkey_maxmemory_policy: z.string().nullable().default('noeviction'),
+        valkey_number_of_databases: z.int().gte(1).lte(128),
+        valkey_persistence: z.enum(['off', 'rdb']).default('rdb'),
+        valkey_pubsub_client_output_buffer_limit: z.int().gte(32).lte(262144),
+        valkey_timeout: z.int().lte(2073600).default(300)
+    }),
+    fork: z.object({
+        restore_time: z.string(),
+        source: z.int()
+    }),
+    hosts: z.object({
+        endpoints: z.array(z.object({
+            address: z.string(),
+            port: z.int(),
+            public_access: z.boolean(),
+            role: z.enum(['primary', 'standby'])
+        })).readonly(),
+        primary: z.string().nullable(),
+        standby: z.string().nullable()
+    }).readonly(),
+    id: z.int().readonly(),
+    label: z.string().min(3).max(32),
+    members: z.record(z.string(), z.enum(['primary', 'failover'])).readonly(),
+    platform: z.enum(['rdbms-legacy', 'rdbms-default']).readonly(),
+    port: z.int().readonly(),
+    private_network: z.object({
+        public_access: z.boolean().default(false),
+        subnet_id: z.int(),
+        vpc_id: z.int()
+    }).nullable(),
+    region: z.string(),
+    ssl_connection: z.boolean().default(true),
+    status: z.enum([
+        'provisioning',
+        'active',
+        'suspending',
+        'suspended',
+        'resuming',
+        'updating',
+        'resizing'
+    ]).readonly(),
+    total_disk_size_gb: z.int().readonly(),
+    type: z.string(),
+    updated: z.string().readonly(),
+    updates: z.object({
+        day_of_week: z.int().gte(1).lte(7),
+        duration: z.int().default(4),
+        frequency: z.enum(['weekly']).default('weekly'),
+        hour_of_day: z.int().gte(0).lte(23),
+        pending: z.array(z.object({
+            deadline: z.string().nullable(),
+            description: z.string(),
+            planned_for: z.string().nullable()
+        })).min(0).readonly()
+    }),
+    used_disk_size_gb: z.int().readonly().nullable(),
+    version: z.string()
+});
+
+export const zGetDatabasesValkeyInstanceCredentialsPath = z.object({
+    valkeyInstanceId: z.int()
+});
+
+/**
+ * Managed Database object for database credentials.
+ */
+export const getDatabasesValkeyInstanceCredentialsResponseSchema = z.object({
+    password: z.string().readonly(),
+    username: z.string().readonly()
+});
+
+export const zPostDatabasesValkeyInstanceCredentialsResetPath = z.object({
+    valkeyInstanceId: z.int()
+});
+
+/**
+ * The API responds with an empty object.
+ */
+export const postDatabasesValkeyInstanceCredentialsResetResponseSchema = z.record(z.string(), z.unknown());
+
+export const zPostDatabasesValkeyInstancePatchPath = z.object({
+    valkeyInstanceId: z.int()
+});
+
+/**
+ * The API responds with an empty object.
+ */
+export const postDatabasesValkeyInstancePatchResponseSchema = z.record(z.string(), z.unknown());
+
+export const zResumeDatabasesValkeyInstancePath = z.object({
+    valkeyInstanceId: z.int()
+});
+
+/**
+ * The API responds with an empty object.
+ */
+export const resumeDatabasesValkeyInstanceResponseSchema = z.record(z.string(), z.unknown());
+
+export const zGetDatabasesValkeyInstanceSslPath = z.object({
+    valkeyInstanceId: z.int()
+});
+
+/**
+ * Managed Database SSL object.
+ */
+export const getDatabasesValkeyInstanceSslResponseSchema = z.object({
+    ca_certificate: z.string()
+});
+
+export const zSuspendDatabasesValkeyInstancePath = z.object({
+    valkeyInstanceId: z.int()
+});
+
+/**
+ * The API responds with an empty object.
+ */
+export const suspendDatabasesValkeyInstanceResponseSchema = z.record(z.string(), z.unknown());
 
 export const zGetDomainsQuery = z.object({
     page: z.int().gte(1).optional().default(1),
@@ -6727,9 +8174,6 @@ export const postDomainResponseSchema = z.object({
     type: z.enum(['master', 'slave'])
 });
 
-/**
- * Information about the Domain to import.
- */
 export const zPostImportDomainBody = z.object({
     domain: z.string(),
     remote_nameserver: z.string()
@@ -6840,15 +8284,12 @@ export const putDomainResponseSchema = z.object({
     type: z.enum(['master', 'slave'])
 });
 
-/**
- * Information about the Domain to clone.
- */
 export const zPostCloneDomainBody = z.object({
     domain: z.string().min(1).max(253).regex(/^(\*\.)?([a-zA-Z0-9-_]{1,63}\.)+([a-zA-Z]{2,3}\.)?([a-zA-Z]{2,16}|xn--[a-zA-Z0-9]+)$/)
 });
 
 export const zPostCloneDomainPath = z.object({
-    domainId: z.string()
+    domainId: z.int()
 });
 
 /**
@@ -7106,6 +8547,1498 @@ export const getDomainZoneResponseSchema = z.object({
     zone_file: z.array(z.string())
 });
 
+/**
+ * The entities you have access to.
+ */
+export const getEntitiesResponseSchema = z.object({
+    data: z.array(z.object({
+        id: z.int().gte(1).readonly(),
+        label: z.string().min(1).readonly(),
+        type: z.enum([
+            'database',
+            'linode',
+            'firewall',
+            'nodebalancer',
+            'longview',
+            'domain',
+            'stackscript',
+            'image',
+            'volume',
+            'vpc',
+            'lkecluster'
+        ])
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zGetIamDelegationAllChildAccountsQuery = z.object({
+    users: z.boolean().optional().default(false)
+});
+
+/**
+ * List of child accounts.
+ */
+export const getIamDelegationAllChildAccountsResponseSchema = z.object({
+    data: z.array(z.object({
+        company: z.string(),
+        euuid: z.string(),
+        users: z.array(z.string()).min(0)
+    })).min(0),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zGetIamDelegationChildAccountUsersPath = z.object({
+    euuid: z.string()
+});
+
+/**
+ * Users in the account delegation for the child account.
+ */
+export const getIamDelegationChildAccountUsersResponseSchema = z.object({
+    data: z.array(z.string()).min(0),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zPutIamDelegationChildAccountUsersBody = z.object({
+    users: z.array(z.string()).min(1).optional()
+});
+
+export const zPutIamDelegationChildAccountUsersPath = z.object({
+    euuid: z.string()
+});
+
+/**
+ * Users in the account delegation for the child account.
+ */
+export const putIamDelegationChildAccountUsersResponseSchema = z.object({
+    data: z.array(z.string()).min(0),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+/**
+ * The user's access level.
+ */
+export const getIamDelegationDefaultRolePermissionsResponseSchema = z.object({
+    account_access: z.array(z.enum([
+        'account_admin',
+        'account_idp_admin',
+        'account_idp_viewer',
+        'account_event_viewer',
+        'account_maintenance_viewer',
+        'account_notification_viewer',
+        'account_billing_viewer',
+        'account_billing_admin',
+        'account_billing_admin',
+        'account_linode_creator',
+        'account_oauth_client_viewer',
+        'account_oauth_client_admin',
+        'account_firewall_creator',
+        'account_firewall_admin',
+        'account_image_creator',
+        'account_image_admin',
+        'account_nodebalancer_creator',
+        'account_maintenance_viewer',
+        'account_volume_creator',
+        'account_volume_admin',
+        'volume_contributor',
+        'account_vpc_admin',
+        'account_vpc_viewer',
+        'account_vpc_creator',
+        'account_database_creator',
+        'account_domain_creator',
+        'account_longview_creator',
+        'account_lkecluster_creator',
+        'account_longview_subscription_admin',
+        'account_placement_group_creator',
+        'account_stackscript_creator',
+        'account_domain_creator',
+        'account_longview_creator'
+    ])).min(0),
+    entity_access: z.array(z.object({
+        id: z.int().gte(1),
+        roles: z.array(z.enum([
+            'linode_admin',
+            'linode_contributor',
+            'linode_viewer',
+            'firewall_admin',
+            'firewall_contributor',
+            'firewall_viewer',
+            'nodebalancer_admin',
+            'nodebalancer_viewer',
+            'vpc_admin',
+            'vpc_viewer',
+            'volume_admin',
+            'volume_viewer',
+            'image_admin',
+            'image_viewer',
+            'lkecluster_admin',
+            'lkecluster_viewer',
+            'domain_admin',
+            'domain_viewer',
+            'stackscript_admin',
+            'stackscript_viewer',
+            'database_admin',
+            'database_viewer',
+            'longview_admin',
+            'longview_viewer'
+        ])).min(0),
+        type: z.enum([
+            'linode',
+            'firewall',
+            'database',
+            'domain',
+            'image',
+            'longview',
+            'nodebalancer',
+            'stackscript',
+            'volume',
+            'vpc'
+        ])
+    })).min(0)
+});
+
+/**
+ * The user's access level.
+ */
+export const zPutIamDelegationDefaultRolePermissionsBody = z.object({
+    account_access: z.array(z.enum([
+        'account_admin',
+        'account_idp_admin',
+        'account_idp_viewer',
+        'account_event_viewer',
+        'account_maintenance_viewer',
+        'account_notification_viewer',
+        'account_billing_viewer',
+        'account_billing_admin',
+        'account_billing_admin',
+        'account_linode_creator',
+        'account_oauth_client_viewer',
+        'account_oauth_client_admin',
+        'account_firewall_creator',
+        'account_firewall_admin',
+        'account_image_creator',
+        'account_image_admin',
+        'account_nodebalancer_creator',
+        'account_maintenance_viewer',
+        'account_volume_creator',
+        'account_volume_admin',
+        'volume_contributor',
+        'account_vpc_admin',
+        'account_vpc_viewer',
+        'account_vpc_creator',
+        'account_database_creator',
+        'account_domain_creator',
+        'account_longview_creator',
+        'account_lkecluster_creator',
+        'account_longview_subscription_admin',
+        'account_placement_group_creator',
+        'account_stackscript_creator',
+        'account_domain_creator',
+        'account_longview_creator'
+    ])).min(0),
+    entity_access: z.array(z.object({
+        id: z.int().gte(1),
+        roles: z.array(z.enum([
+            'linode_admin',
+            'linode_contributor',
+            'linode_viewer',
+            'firewall_admin',
+            'firewall_contributor',
+            'firewall_viewer',
+            'nodebalancer_admin',
+            'nodebalancer_viewer',
+            'vpc_admin',
+            'vpc_viewer',
+            'volume_admin',
+            'volume_viewer',
+            'image_admin',
+            'image_viewer',
+            'lkecluster_admin',
+            'lkecluster_viewer',
+            'domain_admin',
+            'domain_viewer',
+            'stackscript_admin',
+            'stackscript_viewer',
+            'database_admin',
+            'database_viewer',
+            'longview_admin',
+            'longview_viewer'
+        ])).min(0),
+        type: z.enum([
+            'linode',
+            'firewall',
+            'database',
+            'domain',
+            'image',
+            'longview',
+            'nodebalancer',
+            'stackscript',
+            'volume',
+            'vpc'
+        ])
+    })).min(0)
+});
+
+/**
+ * The user's access level.
+ */
+export const putIamDelegationDefaultRolePermissionsResponseSchema = z.object({
+    account_access: z.array(z.enum([
+        'account_admin',
+        'account_idp_admin',
+        'account_idp_viewer',
+        'account_event_viewer',
+        'account_maintenance_viewer',
+        'account_notification_viewer',
+        'account_billing_viewer',
+        'account_billing_admin',
+        'account_billing_admin',
+        'account_linode_creator',
+        'account_oauth_client_viewer',
+        'account_oauth_client_admin',
+        'account_firewall_creator',
+        'account_firewall_admin',
+        'account_image_creator',
+        'account_image_admin',
+        'account_nodebalancer_creator',
+        'account_maintenance_viewer',
+        'account_volume_creator',
+        'account_volume_admin',
+        'volume_contributor',
+        'account_vpc_admin',
+        'account_vpc_viewer',
+        'account_vpc_creator',
+        'account_database_creator',
+        'account_domain_creator',
+        'account_longview_creator',
+        'account_lkecluster_creator',
+        'account_longview_subscription_admin',
+        'account_placement_group_creator',
+        'account_stackscript_creator',
+        'account_domain_creator',
+        'account_longview_creator'
+    ])).min(0),
+    entity_access: z.array(z.object({
+        id: z.int().gte(1),
+        roles: z.array(z.enum([
+            'linode_admin',
+            'linode_contributor',
+            'linode_viewer',
+            'firewall_admin',
+            'firewall_contributor',
+            'firewall_viewer',
+            'nodebalancer_admin',
+            'nodebalancer_viewer',
+            'vpc_admin',
+            'vpc_viewer',
+            'volume_admin',
+            'volume_viewer',
+            'image_admin',
+            'image_viewer',
+            'lkecluster_admin',
+            'lkecluster_viewer',
+            'domain_admin',
+            'domain_viewer',
+            'stackscript_admin',
+            'stackscript_viewer',
+            'database_admin',
+            'database_viewer',
+            'longview_admin',
+            'longview_viewer'
+        ])).min(0),
+        type: z.enum([
+            'linode',
+            'firewall',
+            'database',
+            'domain',
+            'image',
+            'longview',
+            'nodebalancer',
+            'stackscript',
+            'volume',
+            'vpc'
+        ])
+    })).min(0)
+});
+
+/**
+ * List of child accounts you are part of account delegation for.
+ */
+export const getIamDelegationProfileChildAccountResponseSchema = z.object({
+    data: z.array(z.object({
+        company: z.string().optional(),
+        euuid: z.string().optional()
+    })).min(0),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zGetDelegationProfileChildAccountPath = z.object({
+    euuid: z.string()
+});
+
+/**
+ * Details of the child account.
+ */
+export const getDelegationProfileChildAccountResponseSchema = z.object({
+    company: z.string(),
+    euuid: z.string()
+});
+
+export const zPostIamDelegationProfileChildAccountTokenPath = z.object({
+    euuid: z.string()
+});
+
+/**
+ * The token for a delegate user to manage a child account.
+ */
+export const postIamDelegationProfileChildAccountTokenResponseSchema = z.object({
+    created: z.string().readonly(),
+    expiry: z.string().readonly(),
+    id: z.int().readonly(),
+    label: z.string().min(1).max(100),
+    scopes: z.string().readonly().default('*'),
+    token: z.string().readonly()
+});
+
+export const zGetIamDelegationUserChildAccountsPath = z.object({
+    username: z.string()
+});
+
+/**
+ * List of child accounts for which the user is part of the account delegation.
+ */
+export const getIamDelegationUserChildAccountsResponseSchema = z.object({
+    data: z.array(z.object({
+        company: z.string().optional(),
+        euuid: z.string().optional()
+    })).min(0),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zGetIdpConfigsQuery = z.object({
+    page: z.int().gte(1).optional().default(1),
+    page_size: z.int().gte(25).lte(500).optional().default(100)
+});
+
+/**
+ * A paginated list of external identity provider configurations for the account.
+ */
+export const getIdpConfigsResponseSchema = z.object({
+    data: z.array(z.object({
+        created: z.string().readonly(),
+        created_by: z.string().readonly(),
+        enabled: z.boolean(),
+        enforce: z.boolean(),
+        excluded_users_count: z.int().readonly(),
+        id: z.uuid().readonly(),
+        included_users_count: z.int().readonly(),
+        label: z.string(),
+        saml: z.object({
+            entity_id: z.string(),
+            identity_element: z.enum(['NAME_ID', 'USER_ID_ATTRIBUTE']),
+            idp_url: z.url(),
+            public_certificates: z.array(z.object({
+                certificate: z.string(),
+                created: z.string().readonly(),
+                created_by: z.string().readonly(),
+                id: z.uuid().readonly(),
+                not_after: z.string().readonly(),
+                not_before: z.string().readonly()
+            })).min(1),
+            user_id_attribute: z.string().optional()
+        }),
+        updated: z.string().readonly().nullable(),
+        updated_by: z.string().readonly().nullable()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zPostIdpConfigBody = z.object({
+    enabled: z.boolean().optional().default(false),
+    enforce: z.boolean().optional().default(false),
+    label: z.string(),
+    saml: z.object({
+        entity_id: z.string(),
+        identity_element: z.enum(['NAME_ID', 'USER_ID_ATTRIBUTE']),
+        idp_url: z.url(),
+        public_certificates: z.array(z.object({
+            certificate: z.string()
+        })).min(1),
+        user_id_attribute: z.string().optional()
+    })
+});
+
+/**
+ * An external identity provider configuration for SAML-based SSO on the account.
+ */
+export const postIdpConfigResponseSchema = z.object({
+    created: z.string().readonly(),
+    created_by: z.string().readonly(),
+    enabled: z.boolean(),
+    enforce: z.boolean(),
+    excluded_users_count: z.int().readonly(),
+    id: z.uuid().readonly(),
+    included_users_count: z.int().readonly(),
+    label: z.string(),
+    saml: z.object({
+        entity_id: z.string(),
+        identity_element: z.enum(['NAME_ID', 'USER_ID_ATTRIBUTE']),
+        idp_url: z.url(),
+        public_certificates: z.array(z.object({
+            certificate: z.string(),
+            created: z.string().readonly(),
+            created_by: z.string().readonly(),
+            id: z.uuid().readonly(),
+            not_after: z.string().readonly(),
+            not_before: z.string().readonly()
+        })).min(1),
+        user_id_attribute: z.string().optional()
+    }),
+    updated: z.string().readonly().nullable(),
+    updated_by: z.string().readonly().nullable()
+});
+
+export const zDeleteIdpConfigPath = z.object({
+    idpConfigId: z.uuid()
+});
+
+/**
+ * The API responds with an empty object.
+ */
+export const deleteIdpConfigResponseSchema = z.record(z.string(), z.unknown());
+
+export const zGetIdpConfigPath = z.object({
+    idpConfigId: z.uuid()
+});
+
+/**
+ * An external identity provider configuration for SAML-based SSO on the account.
+ */
+export const getIdpConfigResponseSchema = z.object({
+    created: z.string().readonly(),
+    created_by: z.string().readonly(),
+    enabled: z.boolean(),
+    enforce: z.boolean(),
+    excluded_users_count: z.int().readonly(),
+    id: z.uuid().readonly(),
+    included_users_count: z.int().readonly(),
+    label: z.string(),
+    saml: z.object({
+        entity_id: z.string(),
+        identity_element: z.enum(['NAME_ID', 'USER_ID_ATTRIBUTE']),
+        idp_url: z.url(),
+        public_certificates: z.array(z.object({
+            certificate: z.string(),
+            created: z.string().readonly(),
+            created_by: z.string().readonly(),
+            id: z.uuid().readonly(),
+            not_after: z.string().readonly(),
+            not_before: z.string().readonly()
+        })).min(1),
+        user_id_attribute: z.string().optional()
+    }),
+    updated: z.string().readonly().nullable(),
+    updated_by: z.string().readonly().nullable()
+});
+
+export const zPutIdpConfigBody = z.object({
+    enabled: z.boolean().optional(),
+    enforce: z.boolean().optional(),
+    label: z.string().optional(),
+    saml: z.object({
+        entity_id: z.string(),
+        identity_element: z.enum(['NAME_ID', 'USER_ID_ATTRIBUTE']),
+        idp_url: z.url(),
+        public_certificates: z.array(z.object({
+            certificate: z.string()
+        })).min(1),
+        user_id_attribute: z.string().optional()
+    }).optional()
+});
+
+export const zPutIdpConfigPath = z.object({
+    idpConfigId: z.uuid()
+});
+
+/**
+ * An external identity provider configuration for SAML-based SSO on the account.
+ */
+export const putIdpConfigResponseSchema = z.object({
+    created: z.string().readonly(),
+    created_by: z.string().readonly(),
+    enabled: z.boolean(),
+    enforce: z.boolean(),
+    excluded_users_count: z.int().readonly(),
+    id: z.uuid().readonly(),
+    included_users_count: z.int().readonly(),
+    label: z.string(),
+    saml: z.object({
+        entity_id: z.string(),
+        identity_element: z.enum(['NAME_ID', 'USER_ID_ATTRIBUTE']),
+        idp_url: z.url(),
+        public_certificates: z.array(z.object({
+            certificate: z.string(),
+            created: z.string().readonly(),
+            created_by: z.string().readonly(),
+            id: z.uuid().readonly(),
+            not_after: z.string().readonly(),
+            not_before: z.string().readonly()
+        })).min(1),
+        user_id_attribute: z.string().optional()
+    }),
+    updated: z.string().readonly().nullable(),
+    updated_by: z.string().readonly().nullable()
+});
+
+export const zGetIdpConfigCertificatesPath = z.object({
+    idpConfigId: z.uuid()
+});
+
+export const zGetIdpConfigCertificatesQuery = z.object({
+    page: z.int().gte(1).optional().default(1),
+    page_size: z.int().gte(25).lte(500).optional().default(100)
+});
+
+/**
+ * A paginated list of certificates associated with an external identity provider configuration.
+ */
+export const getIdpConfigCertificatesResponseSchema = z.object({
+    data: z.array(z.object({
+        certificate: z.string(),
+        created: z.string().readonly(),
+        created_by: z.string().readonly(),
+        id: z.uuid().readonly(),
+        not_after: z.string().readonly(),
+        not_before: z.string().readonly()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zPostIdpConfigCertificateBody = z.object({
+    certificate: z.string()
+});
+
+export const zPostIdpConfigCertificatePath = z.object({
+    idpConfigId: z.uuid()
+});
+
+/**
+ * A SAML public certificate associated with an external identity provider configuration.
+ */
+export const postIdpConfigCertificateResponseSchema = z.object({
+    certificate: z.string(),
+    created: z.string().readonly(),
+    created_by: z.string().readonly(),
+    id: z.uuid().readonly(),
+    not_after: z.string().readonly(),
+    not_before: z.string().readonly()
+});
+
+export const zDeleteIdpConfigCertificatePath = z.object({
+    idpConfigId: z.uuid(),
+    certificateId: z.uuid()
+});
+
+/**
+ * The API responds with an empty object.
+ */
+export const deleteIdpConfigCertificateResponseSchema = z.record(z.string(), z.unknown());
+
+export const zGetIdpConfigUsersExcludedPath = z.object({
+    idpConfigId: z.uuid()
+});
+
+export const zGetIdpConfigUsersExcludedQuery = z.object({
+    page: z.int().gte(1).optional().default(1),
+    page_size: z.int().gte(25).lte(500).optional().default(100)
+});
+
+/**
+ * A paginated list of users determining SSO status.
+ */
+export const getIdpConfigUsersExcludedResponseSchema = z.object({
+    data: z.array(z.object({
+        id: z.string(),
+        label: z.string(),
+        type: z.string(),
+        url: z.string()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zPutIdpConfigUsersExcludedBody = z.object({
+    usernames: z.array(z.string())
+});
+
+export const zPutIdpConfigUsersExcludedPath = z.object({
+    idpConfigId: z.uuid()
+});
+
+/**
+ * A paginated list of users determining SSO status.
+ */
+export const putIdpConfigUsersExcludedResponseSchema = z.object({
+    data: z.array(z.object({
+        id: z.string(),
+        label: z.string(),
+        type: z.string(),
+        url: z.string()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zGetIdpConfigUsersIncludedPath = z.object({
+    idpConfigId: z.uuid()
+});
+
+export const zGetIdpConfigUsersIncludedQuery = z.object({
+    page: z.int().gte(1).optional().default(1),
+    page_size: z.int().gte(25).lte(500).optional().default(100)
+});
+
+/**
+ * A paginated list of users determining SSO status.
+ */
+export const getIdpConfigUsersIncludedResponseSchema = z.object({
+    data: z.array(z.object({
+        id: z.string(),
+        label: z.string(),
+        type: z.string(),
+        url: z.string()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zPutIdpConfigUsersIncludedBody = z.object({
+    usernames: z.array(z.string())
+});
+
+export const zPutIdpConfigUsersIncludedPath = z.object({
+    idpConfigId: z.uuid()
+});
+
+/**
+ * A paginated list of users determining SSO status.
+ */
+export const putIdpConfigUsersIncludedResponseSchema = z.object({
+    data: z.array(z.object({
+        id: z.string(),
+        label: z.string(),
+        type: z.string(),
+        url: z.string()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+/**
+ * Available roles and their details.
+ */
+export const getRolePermissionsResponseSchema = z.object({
+    account_access: z.array(z.object({
+        roles: z.array(z.object({
+            description: z.string().readonly(),
+            name: z.enum([
+                'account_admin',
+                'account_viewer',
+                'account_billing_admin',
+                'account_billing_viewer',
+                'account_event_viewer',
+                'account_notification_viewer',
+                'account_maintenance_viewer',
+                'account_oauth_client_admin',
+                'account_oauth_client_viewer',
+                'account_linode_creator',
+                'account_linode_admin',
+                'linode_admin',
+                'linode_contributor',
+                'linode_viewer',
+                'account_firewall_creator',
+                'account_firewall_admin',
+                'firewall_viewer',
+                'firewall_contributor',
+                'account_nodebalancer_creator',
+                'nodebalancer_admin',
+                'nodebalancer_viewer',
+                'account_vpc_creator',
+                'vpc_admin',
+                'vpc_viewer',
+                'account_volume_creator',
+                'volume_admin',
+                'volume_viewer',
+                'account_image_creator',
+                'image_admin',
+                'image_viewer',
+                'account_lkecluster_creator',
+                'lkecluster_admin',
+                'lkecluster_viewer',
+                'account_domain_creator',
+                'domain_admin',
+                'domain_viewer',
+                'account_stackscript_creator',
+                'stackscript_admin',
+                'stackscript_viewer',
+                'account_database_creator',
+                'database_admin',
+                'database_viewer',
+                'account_longview_creator',
+                'account_longview_subscription_admin',
+                'longview_admin',
+                'longview_viewer'
+            ]).readonly(),
+            permissions: z.array(z.enum([
+                'accept_service_transfer',
+                'acknowledge_account_agreement',
+                'allocate_ip',
+                'allocate_linode_ip_address',
+                'answer_profile_security_questions',
+                'apply_linode_firewalls',
+                'assign_ips',
+                'assign_ipv4',
+                'attach_volume',
+                'boot_linode',
+                'cancel_account',
+                'cancel_linode_backups',
+                'cancel_service_transfer',
+                'clone_linode_disk',
+                'clone_linode',
+                'clone_volume',
+                'create_firewall_device',
+                'create_firewall',
+                'create_image',
+                'create_ipv6_range',
+                'create_linode_backup_snapshot',
+                'create_linode_config_profile_interface',
+                'create_linode_config_profile',
+                'create_linode_disk',
+                'create_linode',
+                'create_nodebalancer_config_node',
+                'create_nodebalancer_config',
+                'create_nodebalancer',
+                'create_oauth_client',
+                'create_payment_method',
+                'create_profile_pat',
+                'create_profile_ssh_key',
+                'create_profile_tfa_secret',
+                'create_promo_code',
+                'create_service_transfer',
+                'create_user',
+                'create_volume',
+                'create_vpc_subnet',
+                'create_vpc',
+                'delete_firewall_device',
+                'delete_firewall',
+                'delete_image',
+                'delete_ipv6_range',
+                'delete_linode_config_profile_interface',
+                'delete_linode_config_profile',
+                'delete_linode_disk',
+                'delete_linode_ip_address',
+                'delete_linode',
+                'delete_nodebalancer_config_node',
+                'delete_nodebalancer_config',
+                'delete_nodebalancer',
+                'delete_oauth_client',
+                'delete_payment_method',
+                'delete_profile_pat',
+                'delete_profile_phone_number',
+                'delete_profile_ssh_key',
+                'delete_user',
+                'delete_vlan',
+                'delete_volume',
+                'delete_vpc_subnet',
+                'delete_vpc',
+                'detach_volume',
+                'disable_profile_tfa',
+                'enable_linode_backups',
+                'enable_managed',
+                'enable_profile_tfa',
+                'enroll_beta_program',
+                'is_account_admin',
+                'list_account_agreements',
+                'list_account_logins',
+                'list_available_services',
+                'list_billing_invoices',
+                'list_billing_payments',
+                'list_enrolled_beta_programs',
+                'list_events',
+                'list_firewall_devices',
+                'list_firewall_rule_versions',
+                'list_firewall_rules',
+                'list_invoice_items',
+                'list_ips',
+                'list_ipv6_pools',
+                'list_ipv6_ranges',
+                'list_linode_firewalls',
+                'list_linode_nodebalancers',
+                'list_linode_volumes',
+                'list_maintenances',
+                'list_nodebalancer_firewalls',
+                'list_notifications',
+                'list_oauth_clients',
+                'list_payment_methods',
+                'list_profile_apps',
+                'list_profile_devices',
+                'list_profile_grants',
+                'list_profile_logins',
+                'list_profile_pats',
+                'list_profile_security_questions',
+                'list_profile_ssh_keys',
+                'list_service_transfers',
+                'list_user_grants',
+                'list_vlans',
+                'list_vpc_ip_addresses',
+                'list_vpcs_ip_addresses',
+                'make_payment',
+                'mark_event_seen',
+                'migrate_linode',
+                'password_reset_linode',
+                'reboot_linode',
+                'rebuild_linode',
+                'rebuild_nodebalancer_config',
+                'reorder_linode_config_profile_interfaces',
+                'replicate_image',
+                'rescue_linode',
+                'reset_linode_disk_root_password',
+                'reset_oauth_client_secret',
+                'resize_linode_disk',
+                'resize_linode',
+                'resize_volume',
+                'restore_linode_backup',
+                'revoke_profile_app',
+                'revoke_profile_device',
+                'send_profile_phone_number_verification_code',
+                'set_default_payment_method',
+                'share_ips',
+                'share_ipv4',
+                'shutdown_linode',
+                'update_account_settings',
+                'update_account',
+                'update_firewall_rules',
+                'update_firewall',
+                'update_image',
+                'update_ip_rdns',
+                'update_linode_config_profile_interface',
+                'update_linode_config_profile',
+                'update_linode_disk',
+                'update_linode_firewalls',
+                'update_linode_ip_address',
+                'update_linode',
+                'update_nodebalancer_config_node',
+                'update_nodebalancer_config',
+                'update_nodebalancer_firewalls',
+                'update_nodebalancer',
+                'update_oauth_client_thumbnail',
+                'update_oauth_client',
+                'update_profile_pat',
+                'update_profile_ssh_key',
+                'update_profile',
+                'update_user_grants',
+                'update_user_preferences',
+                'update_user',
+                'update_volume',
+                'update_vpc_subnet',
+                'update_vpc',
+                'upgrade_linode',
+                'upload_image',
+                'verify_profile_phone_number',
+                'view_account_login',
+                'view_account_settings',
+                'view_account',
+                'view_billing_invoice',
+                'view_billing_payment',
+                'view_enrolled_beta_program',
+                'view_event',
+                'view_firewall_device',
+                'view_firewall_rule_version',
+                'view_firewall',
+                'view_image',
+                'view_ip',
+                'view_ipv6_range',
+                'view_linode_backup',
+                'view_linode_config_profile_interface',
+                'view_linode_config_profile',
+                'view_linode_disk',
+                'view_linode_ip_address',
+                'view_linode_monthly_network_transfer_stats',
+                'view_linode_monthly_stats',
+                'view_linode_network_transfer',
+                'view_linode_networking_info',
+                'view_linode_stats',
+                'view_linode',
+                'view_network_usage',
+                'view_nodebalancer_config_node',
+                'view_nodebalancer_config',
+                'view_nodebalancer_statistics',
+                'view_nodebalancer',
+                'view_oauth_client_thumbnail',
+                'view_oauth_client',
+                'view_payment_method',
+                'view_profile_app',
+                'view_profile_device',
+                'view_profile_login',
+                'view_profile_pat',
+                'view_profile_ssh_key',
+                'view_profile',
+                'view_region_available_service',
+                'view_service_transfer',
+                'view_user_preferences',
+                'view_user',
+                'view_volume',
+                'view_vpc_subnet',
+                'view_vpc'
+            ]))
+        })),
+        type: z.enum([
+            'account',
+            'linode',
+            'firewall',
+            'database',
+            'domain',
+            'image',
+            'longview',
+            'nodebalancer',
+            'stackscript',
+            'volume',
+            'vpc'
+        ])
+    })).min(0),
+    entity_access: z.array(z.object({
+        roles: z.array(z.object({
+            description: z.string().readonly(),
+            name: z.enum([
+                'linode_admin',
+                'linode_contributor',
+                'linode_viewer',
+                'account_firewall_creator',
+                'account_firewall_admin',
+                'firewall_admin',
+                'firewall_viewer',
+                'firewall_contributor',
+                'account_nodebalancer_creator',
+                'nodebalancer_admin',
+                'nodebalancer_viewer',
+                'account_vpc_creator',
+                'vpc_admin',
+                'vpc_viewer',
+                'account_volume_creator',
+                'volume_admin',
+                'volume_viewer',
+                'account_image_creator',
+                'image_admin',
+                'image_viewer',
+                'account_lkecluster_creator',
+                'lkecluster_admin',
+                'lkecluster_viewer',
+                'account_domain_creator',
+                'domain_admin',
+                'domain_viewer',
+                'account_stackscript_creator',
+                'stackscript_admin',
+                'stackscript_viewer',
+                'account_database_creator',
+                'database_admin',
+                'database_viewer',
+                'account_longview_creator',
+                'account_longview_subscription_admin',
+                'longview_admin',
+                'longview_viewer'
+            ]).readonly(),
+            permissions: z.array(z.enum([
+                'accept_service_transfer',
+                'acknowledge_account_agreement',
+                'allocate_ip',
+                'allocate_linode_ip_address',
+                'answer_profile_security_questions',
+                'apply_linode_firewalls',
+                'assign_ips',
+                'assign_ipv4',
+                'attach_volume',
+                'boot_linode',
+                'cancel_account',
+                'cancel_linode_backups',
+                'cancel_service_transfer',
+                'clone_linode_disk',
+                'clone_linode',
+                'clone_volume',
+                'create_firewall_device',
+                'create_firewall',
+                'create_image',
+                'create_ipv6_range',
+                'create_linode_backup_snapshot',
+                'create_linode_config_profile_interface',
+                'create_linode_config_profile',
+                'create_linode_disk',
+                'create_linode',
+                'create_nodebalancer_config_node',
+                'create_nodebalancer_config',
+                'create_nodebalancer',
+                'create_oauth_client',
+                'create_payment_method',
+                'create_profile_pat',
+                'create_profile_ssh_key',
+                'create_profile_tfa_secret',
+                'create_promo_code',
+                'create_service_transfer',
+                'create_user',
+                'create_volume',
+                'create_vpc_subnet',
+                'create_vpc',
+                'delete_firewall_device',
+                'delete_firewall',
+                'delete_image',
+                'delete_ipv6_range',
+                'delete_linode_config_profile_interface',
+                'delete_linode_config_profile',
+                'delete_linode_disk',
+                'delete_linode_ip_address',
+                'delete_linode',
+                'delete_nodebalancer_config_node',
+                'delete_nodebalancer_config',
+                'delete_nodebalancer',
+                'delete_oauth_client',
+                'delete_payment_method',
+                'delete_profile_pat',
+                'delete_profile_phone_number',
+                'delete_profile_ssh_key',
+                'delete_user',
+                'delete_vlan',
+                'delete_volume',
+                'delete_vpc_subnet',
+                'delete_vpc',
+                'detach_volume',
+                'disable_profile_tfa',
+                'enable_linode_backups',
+                'enable_managed',
+                'enable_profile_tfa',
+                'enroll_beta_program',
+                'is_account_admin',
+                'list_account_agreements',
+                'list_account_logins',
+                'list_available_services',
+                'list_billing_invoices',
+                'list_billing_payments',
+                'list_enrolled_beta_programs',
+                'list_events',
+                'list_firewall_devices',
+                'list_firewall_rule_versions',
+                'list_firewall_rules',
+                'list_invoice_items',
+                'list_ips',
+                'list_ipv6_pools',
+                'list_ipv6_ranges',
+                'list_linode_firewalls',
+                'list_linode_nodebalancers',
+                'list_linode_volumes',
+                'list_maintenances',
+                'list_nodebalancer_firewalls',
+                'list_notifications',
+                'list_oauth_clients',
+                'list_payment_methods',
+                'list_profile_apps',
+                'list_profile_devices',
+                'list_profile_grants',
+                'list_profile_logins',
+                'list_profile_pats',
+                'list_profile_security_questions',
+                'list_profile_ssh_keys',
+                'list_service_transfers',
+                'list_user_grants',
+                'list_vlans',
+                'list_vpc_ip_addresses',
+                'list_vpcs_ip_addresses',
+                'make_payment',
+                'mark_event_seen',
+                'migrate_linode',
+                'password_reset_linode',
+                'reboot_linode',
+                'rebuild_linode',
+                'rebuild_nodebalancer_config',
+                'reorder_linode_config_profile_interfaces',
+                'replicate_image',
+                'rescue_linode',
+                'reset_linode_disk_root_password',
+                'reset_oauth_client_secret',
+                'resize_linode_disk',
+                'resize_linode',
+                'resize_volume',
+                'restore_linode_backup',
+                'revoke_profile_app',
+                'revoke_profile_device',
+                'send_profile_phone_number_verification_code',
+                'set_default_payment_method',
+                'share_ips',
+                'share_ipv4',
+                'shutdown_linode',
+                'update_account_settings',
+                'update_account',
+                'update_firewall_rules',
+                'update_firewall',
+                'update_image',
+                'update_ip_rdns',
+                'update_linode_config_profile_interface',
+                'update_linode_config_profile',
+                'update_linode_disk',
+                'update_linode_firewalls',
+                'update_linode_ip_address',
+                'update_linode',
+                'update_nodebalancer_config_node',
+                'update_nodebalancer_config',
+                'update_nodebalancer_firewalls',
+                'update_nodebalancer',
+                'update_oauth_client_thumbnail',
+                'update_oauth_client',
+                'update_profile_pat',
+                'update_profile_ssh_key',
+                'update_profile',
+                'update_user_grants',
+                'update_user_preferences',
+                'update_user',
+                'update_volume',
+                'update_vpc_subnet',
+                'update_vpc',
+                'upgrade_linode',
+                'upload_image',
+                'verify_profile_phone_number',
+                'view_account_login',
+                'view_account_settings',
+                'view_account',
+                'view_billing_invoice',
+                'view_billing_payment',
+                'view_enrolled_beta_program',
+                'view_event',
+                'view_firewall_device',
+                'view_firewall_rule_version',
+                'view_firewall',
+                'view_image',
+                'view_ip',
+                'view_ipv6_range',
+                'view_linode_backup',
+                'view_linode_config_profile_interface',
+                'view_linode_config_profile',
+                'view_linode_disk',
+                'view_linode_ip_address',
+                'view_linode_monthly_network_transfer_stats',
+                'view_linode_monthly_stats',
+                'view_linode_network_transfer',
+                'view_linode_networking_info',
+                'view_linode_stats',
+                'view_linode',
+                'view_network_usage',
+                'view_nodebalancer_config_node',
+                'view_nodebalancer_config',
+                'view_nodebalancer_statistics',
+                'view_nodebalancer',
+                'view_oauth_client_thumbnail',
+                'view_oauth_client',
+                'view_payment_method',
+                'view_profile_app',
+                'view_profile_device',
+                'view_profile_login',
+                'view_profile_pat',
+                'view_profile_ssh_key',
+                'view_profile',
+                'view_region_available_service',
+                'view_service_transfer',
+                'view_user_preferences',
+                'view_user',
+                'view_volume',
+                'view_vpc_subnet',
+                'view_vpc'
+            ]))
+        })),
+        type: z.enum([
+            'linode',
+            'firewall',
+            'database',
+            'domain',
+            'image',
+            'longview',
+            'nodebalancer',
+            'stackscript',
+            'volume',
+            'vpc'
+        ])
+    })).min(0)
+});
+
+export const zGetIamUsersRolePermissionsPath = z.object({
+    username: z.string()
+});
+
+/**
+ * The user's access level.
+ */
+export const getIamUsersRolePermissionsResponseSchema = z.object({
+    account_access: z.array(z.enum([
+        'account_admin',
+        'account_idp_admin',
+        'account_idp_viewer',
+        'account_event_viewer',
+        'account_maintenance_viewer',
+        'account_notification_viewer',
+        'account_billing_viewer',
+        'account_billing_admin',
+        'account_billing_admin',
+        'account_linode_creator',
+        'account_oauth_client_viewer',
+        'account_oauth_client_admin',
+        'account_firewall_creator',
+        'account_firewall_admin',
+        'account_image_creator',
+        'account_image_admin',
+        'account_nodebalancer_creator',
+        'account_maintenance_viewer',
+        'account_volume_creator',
+        'account_volume_admin',
+        'volume_contributor',
+        'account_vpc_admin',
+        'account_vpc_viewer',
+        'account_vpc_creator',
+        'account_database_creator',
+        'account_domain_creator',
+        'account_longview_creator',
+        'account_lkecluster_creator',
+        'account_longview_subscription_admin',
+        'account_placement_group_creator',
+        'account_stackscript_creator',
+        'account_domain_creator',
+        'account_longview_creator'
+    ])).min(0),
+    entity_access: z.array(z.object({
+        id: z.int().gte(1),
+        roles: z.array(z.enum([
+            'linode_admin',
+            'linode_contributor',
+            'linode_viewer',
+            'firewall_admin',
+            'firewall_contributor',
+            'firewall_viewer',
+            'nodebalancer_admin',
+            'nodebalancer_viewer',
+            'vpc_admin',
+            'vpc_viewer',
+            'volume_admin',
+            'volume_viewer',
+            'image_admin',
+            'image_viewer',
+            'lkecluster_admin',
+            'lkecluster_viewer',
+            'domain_admin',
+            'domain_viewer',
+            'stackscript_admin',
+            'stackscript_viewer',
+            'database_admin',
+            'database_viewer',
+            'longview_admin',
+            'longview_viewer'
+        ])).min(0),
+        type: z.enum([
+            'linode',
+            'firewall',
+            'database',
+            'domain',
+            'image',
+            'longview',
+            'nodebalancer',
+            'stackscript',
+            'volume',
+            'vpc'
+        ])
+    })).min(0)
+});
+
+/**
+ * The user's access level.
+ */
+export const zPutIamUsersRolePermissionsBody = z.object({
+    account_access: z.array(z.enum([
+        'account_admin',
+        'account_idp_admin',
+        'account_idp_viewer',
+        'account_event_viewer',
+        'account_maintenance_viewer',
+        'account_notification_viewer',
+        'account_billing_viewer',
+        'account_billing_admin',
+        'account_billing_admin',
+        'account_linode_creator',
+        'account_oauth_client_viewer',
+        'account_oauth_client_admin',
+        'account_firewall_creator',
+        'account_firewall_admin',
+        'account_image_creator',
+        'account_image_admin',
+        'account_nodebalancer_creator',
+        'account_maintenance_viewer',
+        'account_volume_creator',
+        'account_volume_admin',
+        'volume_contributor',
+        'account_vpc_admin',
+        'account_vpc_viewer',
+        'account_vpc_creator',
+        'account_database_creator',
+        'account_domain_creator',
+        'account_longview_creator',
+        'account_lkecluster_creator',
+        'account_longview_subscription_admin',
+        'account_placement_group_creator',
+        'account_stackscript_creator',
+        'account_domain_creator',
+        'account_longview_creator'
+    ])).min(0),
+    entity_access: z.array(z.object({
+        id: z.int().gte(1),
+        roles: z.array(z.enum([
+            'linode_admin',
+            'linode_contributor',
+            'linode_viewer',
+            'firewall_admin',
+            'firewall_contributor',
+            'firewall_viewer',
+            'nodebalancer_admin',
+            'nodebalancer_viewer',
+            'vpc_admin',
+            'vpc_viewer',
+            'volume_admin',
+            'volume_viewer',
+            'image_admin',
+            'image_viewer',
+            'lkecluster_admin',
+            'lkecluster_viewer',
+            'domain_admin',
+            'domain_viewer',
+            'stackscript_admin',
+            'stackscript_viewer',
+            'database_admin',
+            'database_viewer',
+            'longview_admin',
+            'longview_viewer'
+        ])).min(0),
+        type: z.enum([
+            'linode',
+            'firewall',
+            'database',
+            'domain',
+            'image',
+            'longview',
+            'nodebalancer',
+            'stackscript',
+            'volume',
+            'vpc'
+        ])
+    })).min(0)
+});
+
+export const zPutIamUsersRolePermissionsPath = z.object({
+    username: z.string()
+});
+
+/**
+ * The user's access level.
+ */
+export const putIamUsersRolePermissionsResponseSchema = z.object({
+    account_access: z.array(z.enum([
+        'account_admin',
+        'account_idp_admin',
+        'account_idp_viewer',
+        'account_event_viewer',
+        'account_maintenance_viewer',
+        'account_notification_viewer',
+        'account_billing_viewer',
+        'account_billing_admin',
+        'account_billing_admin',
+        'account_linode_creator',
+        'account_oauth_client_viewer',
+        'account_oauth_client_admin',
+        'account_firewall_creator',
+        'account_firewall_admin',
+        'account_image_creator',
+        'account_image_admin',
+        'account_nodebalancer_creator',
+        'account_maintenance_viewer',
+        'account_volume_creator',
+        'account_volume_admin',
+        'volume_contributor',
+        'account_vpc_admin',
+        'account_vpc_viewer',
+        'account_vpc_creator',
+        'account_database_creator',
+        'account_domain_creator',
+        'account_longview_creator',
+        'account_lkecluster_creator',
+        'account_longview_subscription_admin',
+        'account_placement_group_creator',
+        'account_stackscript_creator',
+        'account_domain_creator',
+        'account_longview_creator'
+    ])).min(0),
+    entity_access: z.array(z.object({
+        id: z.int().gte(1),
+        roles: z.array(z.enum([
+            'linode_admin',
+            'linode_contributor',
+            'linode_viewer',
+            'firewall_admin',
+            'firewall_contributor',
+            'firewall_viewer',
+            'nodebalancer_admin',
+            'nodebalancer_viewer',
+            'vpc_admin',
+            'vpc_viewer',
+            'volume_admin',
+            'volume_viewer',
+            'image_admin',
+            'image_viewer',
+            'lkecluster_admin',
+            'lkecluster_viewer',
+            'domain_admin',
+            'domain_viewer',
+            'stackscript_admin',
+            'stackscript_viewer',
+            'database_admin',
+            'database_viewer',
+            'longview_admin',
+            'longview_viewer'
+        ])).min(0),
+        type: z.enum([
+            'linode',
+            'firewall',
+            'database',
+            'domain',
+            'image',
+            'longview',
+            'nodebalancer',
+            'stackscript',
+            'volume',
+            'vpc'
+        ])
+    })).min(0)
+});
+
 export const zGetImagesQuery = z.object({
     page: z.int().gte(1).optional().default(1),
     page_size: z.int().gte(25).lte(500).optional().default(100)
@@ -7117,12 +10050,12 @@ export const zGetImagesQuery = z.object({
 export const getImagesResponseSchema = z.object({
     data: z.array(z.object({
         capabilities: z.array(z.string()).readonly(),
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         created_by: z.string().readonly(),
         deprecated: z.boolean().readonly(),
         description: z.string().min(1).max(65000).nullable(),
-        eol: z.iso.datetime().readonly().nullable(),
-        expiry: z.iso.datetime().readonly().nullable(),
+        eol: z.string().readonly().nullable(),
+        expiry: z.string().readonly().nullable(),
         id: z.string().readonly(),
         image_sharing: z.union([
             z.object({
@@ -7137,17 +10070,17 @@ export const getImagesResponseSchema = z.object({
                     sharegroup_id: z.int(),
                     sharegroup_label: z.string(),
                     sharegroup_uuid: z.uuid(),
-                    source_image_id: z.string().nullable()
+                    source_image_id: z.string().nullable(),
+                    source_image_label: z.string().readonly().nullable()
                 }),
                 shared_with: z.record(z.string(), z.unknown()).nullable()
             })
         ]),
         is_public: z.boolean().readonly(),
         is_shared: z.union([
-            z.literal(true),
-            z.literal(false),
-            z.literal('none')
-        ]).readonly(),
+            z.boolean(),
+            z.enum(['none'])
+        ]),
         label: z.string(),
         regions: z.array(z.object({
             region: z.string(),
@@ -7173,7 +10106,7 @@ export const getImagesResponseSchema = z.object({
             'automatic',
             'shared'
         ]).readonly(),
-        updated: z.iso.datetime().readonly(),
+        updated: z.string().readonly(),
         vendor: z.string().readonly().nullable()
     })),
     page: z.int().readonly(),
@@ -7194,12 +10127,12 @@ export const zPostImageBody = z.object({
  */
 export const postImageResponseSchema = z.object({
     capabilities: z.array(z.string()).readonly(),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     created_by: z.string().readonly(),
     deprecated: z.boolean().readonly(),
     description: z.string().min(1).max(65000).nullable(),
-    eol: z.iso.datetime().readonly().nullable(),
-    expiry: z.iso.datetime().readonly().nullable(),
+    eol: z.string().readonly().nullable(),
+    expiry: z.string().readonly().nullable(),
     id: z.string().readonly(),
     image_sharing: z.union([
         z.object({
@@ -7214,17 +10147,17 @@ export const postImageResponseSchema = z.object({
                 sharegroup_id: z.int(),
                 sharegroup_label: z.string(),
                 sharegroup_uuid: z.uuid(),
-                source_image_id: z.string().nullable()
+                source_image_id: z.string().nullable(),
+                source_image_label: z.string().readonly().nullable()
             }),
             shared_with: z.record(z.string(), z.unknown()).nullable()
         })
     ]),
     is_public: z.boolean().readonly(),
     is_shared: z.union([
-        z.literal(true),
-        z.literal(false),
-        z.literal('none')
-    ]).readonly(),
+        z.boolean(),
+        z.enum(['none'])
+    ]),
     label: z.string(),
     regions: z.array(z.object({
         region: z.string(),
@@ -7250,7 +10183,7 @@ export const postImageResponseSchema = z.object({
         'automatic',
         'shared'
     ]).readonly(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     vendor: z.string().readonly().nullable()
 });
 
@@ -7264,15 +10197,15 @@ export const zGetSharegroupsQuery = z.object({
  */
 export const getSharegroupsResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         description: z.string().nullable(),
-        expiry: z.iso.datetime().readonly().nullable(),
+        expiry: z.string().readonly().nullable(),
         id: z.int(),
         images_count: z.int().readonly(),
         is_suspended: z.boolean().readonly(),
         label: z.string(),
         members_count: z.int().readonly(),
-        updated: z.iso.datetime().readonly().nullable(),
+        updated: z.string().readonly().nullable(),
         uuid: z.uuid()
     })),
     page: z.int().readonly(),
@@ -7294,15 +10227,15 @@ export const zPostSharegroupsBody = z.object({
  * The share group's details.
  */
 export const postSharegroupsResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     description: z.string().nullable(),
-    expiry: z.iso.datetime().readonly().nullable(),
+    expiry: z.string().readonly().nullable(),
     id: z.int().readonly(),
     images_count: z.int().readonly(),
     is_suspended: z.boolean().readonly(),
     label: z.string(),
     members_count: z.int().readonly(),
-    updated: z.iso.datetime().readonly().nullable(),
+    updated: z.string().readonly().nullable(),
     uuid: z.uuid().readonly()
 });
 
@@ -7311,8 +10244,8 @@ export const postSharegroupsResponseSchema = z.object({
  */
 export const getUserTokensResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
-        expiry: z.iso.datetime().readonly().nullable(),
+        created: z.string().readonly(),
+        expiry: z.string().readonly().nullable(),
         label: z.string(),
         sharegroup_label: z.string().readonly(),
         sharegroup_uuid: z.string().readonly(),
@@ -7323,7 +10256,7 @@ export const getUserTokensResponseSchema = z.object({
             'expired'
         ]).readonly(),
         token_uuid: z.string().readonly(),
-        updated: z.iso.datetime().readonly().nullable(),
+        updated: z.string().readonly().nullable(),
         valid_for_sharegroup_uuid: z.string().readonly()
     })),
     page: z.int().readonly(),
@@ -7340,8 +10273,8 @@ export const zPostSharegroupTokensBody = z.object({
  * The share group membership token's details.
  */
 export const postSharegroupTokensResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    expiry: z.iso.datetime().readonly().nullable(),
+    created: z.string().readonly(),
+    expiry: z.string().readonly().nullable(),
     label: z.string().nullable(),
     sharegroup_label: z.string().readonly(),
     sharegroup_uuid: z.string().readonly(),
@@ -7353,7 +10286,7 @@ export const postSharegroupTokensResponseSchema = z.object({
     ]).readonly(),
     token: z.string().readonly(),
     token_uuid: z.string().readonly(),
-    updated: z.iso.datetime().readonly().nullable(),
+    updated: z.string().readonly().nullable(),
     valid_for_sharegroup_uuid: z.string().readonly()
 });
 
@@ -7374,8 +10307,8 @@ export const zGetSharegroupTokenPath = z.object({
  * ImageShareGroupMemberTokens object.
  */
 export const getSharegroupTokenResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    expiry: z.iso.datetime().readonly().nullable(),
+    created: z.string().readonly(),
+    expiry: z.string().readonly().nullable(),
     label: z.string(),
     sharegroup_label: z.string().readonly(),
     sharegroup_uuid: z.string().readonly(),
@@ -7386,7 +10319,7 @@ export const getSharegroupTokenResponseSchema = z.object({
         'expired'
     ]).readonly(),
     token_uuid: z.string().readonly(),
-    updated: z.iso.datetime().readonly().nullable(),
+    updated: z.string().readonly().nullable(),
     valid_for_sharegroup_uuid: z.string().readonly()
 });
 
@@ -7405,8 +10338,8 @@ export const zPutSharegroupTokenPath = z.object({
  * ImageShareGroupMemberTokens object.
  */
 export const putSharegroupTokenResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    expiry: z.iso.datetime().readonly().nullable(),
+    created: z.string().readonly(),
+    expiry: z.string().readonly().nullable(),
     label: z.string(),
     sharegroup_label: z.string().readonly(),
     sharegroup_uuid: z.string().readonly(),
@@ -7417,7 +10350,7 @@ export const putSharegroupTokenResponseSchema = z.object({
         'expired'
     ]).readonly(),
     token_uuid: z.string().readonly(),
-    updated: z.iso.datetime().readonly().nullable(),
+    updated: z.string().readonly().nullable(),
     valid_for_sharegroup_uuid: z.string().readonly()
 });
 
@@ -7429,12 +10362,12 @@ export const zGetSharegroupByTokenPath = z.object({
  * The share group's details.
  */
 export const getSharegroupByTokenResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     description: z.string().nullable(),
     id: z.int().readonly(),
     is_suspended: z.boolean().readonly(),
     label: z.string(),
-    updated: z.iso.datetime().readonly().nullable(),
+    updated: z.string().readonly().nullable(),
     uuid: z.uuid().readonly()
 });
 
@@ -7448,28 +10381,28 @@ export const zGetSharegroupImagesByTokenPath = z.object({
 export const getSharegroupImagesByTokenResponseSchema = z.object({
     data: z.array(z.object({
         capabilities: z.array(z.string()).readonly(),
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         created_by: z.string().readonly().nullable(),
         deprecated: z.boolean().readonly(),
         description: z.string(),
-        eol: z.iso.datetime().readonly().nullable(),
-        expiry: z.iso.datetime().readonly().nullable(),
+        eol: z.string().readonly().nullable(),
+        expiry: z.string().readonly().nullable(),
         id: z.string().readonly(),
         image_sharing: z.object({
             shared_by: z.object({
                 sharegroup_id: z.int().readonly(),
                 sharegroup_label: z.string(),
                 sharegroup_uuid: z.uuid().readonly(),
-                source_image_id: z.string().readonly()
+                source_image_id: z.string().readonly(),
+                source_image_label: z.string().readonly()
             }),
             shared_with: z.record(z.string(), z.unknown()).nullable()
         }).readonly(),
         is_public: z.boolean().readonly(),
         is_shared: z.union([
-            z.literal(true),
-            z.literal(false),
-            z.literal('none')
-        ]).readonly(),
+            z.boolean(),
+            z.enum(['none'])
+        ]),
         label: z.string(),
         regions: z.array(z.object({
             region: z.string(),
@@ -7495,7 +10428,7 @@ export const getSharegroupImagesByTokenResponseSchema = z.object({
             'automatic',
             'shared'
         ]).readonly(),
-        updated: z.iso.datetime().readonly().nullable(),
+        updated: z.string().readonly().nullable(),
         vendor: z.string().readonly().nullable()
     })),
     page: z.int().readonly(),
@@ -7520,15 +10453,15 @@ export const zGetSharegroupPath = z.object({
  * The share group's details.
  */
 export const getSharegroupResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     description: z.string().nullable(),
-    expiry: z.iso.datetime().readonly().nullable(),
+    expiry: z.string().readonly().nullable(),
     id: z.int().readonly(),
     images_count: z.int().readonly(),
     is_suspended: z.boolean().readonly(),
     label: z.string(),
     members_count: z.int().readonly(),
-    updated: z.iso.datetime().readonly().nullable(),
+    updated: z.string().readonly().nullable(),
     uuid: z.uuid().readonly()
 });
 
@@ -7548,15 +10481,15 @@ export const zPutSharegroupPath = z.object({
  * The share group's details.
  */
 export const putSharegroupResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     description: z.string().nullable(),
-    expiry: z.iso.datetime().readonly().nullable(),
+    expiry: z.string().readonly().nullable(),
     id: z.int().readonly(),
     images_count: z.int().readonly(),
     is_suspended: z.boolean().readonly(),
     label: z.string(),
     members_count: z.int().readonly(),
-    updated: z.iso.datetime().readonly().nullable(),
+    updated: z.string().readonly().nullable(),
     uuid: z.uuid().readonly()
 });
 
@@ -7570,28 +10503,28 @@ export const zGetSharegroupImagesPath = z.object({
 export const getSharegroupImagesResponseSchema = z.object({
     data: z.array(z.object({
         capabilities: z.array(z.string()).readonly(),
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         created_by: z.string().readonly().nullable(),
         deprecated: z.boolean().readonly(),
         description: z.string(),
-        eol: z.iso.datetime().readonly().nullable(),
-        expiry: z.iso.datetime().readonly().nullable(),
+        eol: z.string().readonly().nullable(),
+        expiry: z.string().readonly().nullable(),
         id: z.string().readonly(),
         image_sharing: z.object({
             shared_by: z.object({
                 sharegroup_id: z.int().readonly(),
                 sharegroup_label: z.string(),
                 sharegroup_uuid: z.uuid().readonly(),
-                source_image_id: z.string().readonly()
+                source_image_id: z.string().readonly(),
+                source_image_label: z.string().readonly()
             }),
             shared_with: z.record(z.string(), z.unknown()).nullable()
         }).readonly(),
         is_public: z.boolean().readonly(),
         is_shared: z.union([
-            z.literal(true),
-            z.literal(false),
-            z.literal('none')
-        ]).readonly(),
+            z.boolean(),
+            z.enum(['none'])
+        ]),
         label: z.string(),
         regions: z.array(z.object({
             region: z.string(),
@@ -7617,7 +10550,7 @@ export const getSharegroupImagesResponseSchema = z.object({
             'automatic',
             'shared'
         ]).readonly(),
-        updated: z.iso.datetime().readonly().nullable(),
+        updated: z.string().readonly().nullable(),
         vendor: z.string().readonly().nullable()
     })),
     page: z.int().readonly(),
@@ -7642,28 +10575,28 @@ export const zPostSharegroupImagesPath = z.object({
  */
 export const postSharegroupImagesResponseSchema = z.object({
     capabilities: z.array(z.string()).readonly(),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     created_by: z.string().readonly().nullable(),
     deprecated: z.boolean().readonly(),
     description: z.string(),
-    eol: z.iso.datetime().readonly().nullable(),
-    expiry: z.iso.datetime().readonly().nullable(),
+    eol: z.string().readonly().nullable(),
+    expiry: z.string().readonly().nullable(),
     id: z.string().readonly(),
     image_sharing: z.object({
         shared_by: z.object({
             sharegroup_id: z.int().readonly(),
             sharegroup_label: z.string(),
             sharegroup_uuid: z.uuid().readonly(),
-            source_image_id: z.string().readonly()
+            source_image_id: z.string().readonly(),
+            source_image_label: z.string().readonly()
         }),
         shared_with: z.record(z.string(), z.unknown()).nullable()
     }).readonly(),
     is_public: z.boolean().readonly(),
     is_shared: z.union([
-        z.literal(true),
-        z.literal(false),
-        z.literal('none')
-    ]).readonly(),
+        z.boolean(),
+        z.enum(['none'])
+    ]),
     label: z.string(),
     regions: z.array(z.object({
         region: z.string(),
@@ -7689,7 +10622,7 @@ export const postSharegroupImagesResponseSchema = z.object({
         'automatic',
         'shared'
     ]).readonly(),
-    updated: z.iso.datetime().readonly().nullable(),
+    updated: z.string().readonly().nullable(),
     vendor: z.string().readonly().nullable()
 });
 
@@ -7721,28 +10654,28 @@ export const zPutSharegroupImagesharePath = z.object({
  */
 export const putSharegroupImageshareResponseSchema = z.object({
     capabilities: z.array(z.string()).readonly(),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     created_by: z.string().readonly().nullable(),
     deprecated: z.boolean().readonly(),
     description: z.string(),
-    eol: z.iso.datetime().readonly().nullable(),
-    expiry: z.iso.datetime().readonly().nullable(),
+    eol: z.string().readonly().nullable(),
+    expiry: z.string().readonly().nullable(),
     id: z.string().readonly(),
     image_sharing: z.object({
         shared_by: z.object({
             sharegroup_id: z.int().readonly(),
             sharegroup_label: z.string(),
             sharegroup_uuid: z.uuid().readonly(),
-            source_image_id: z.string().readonly()
+            source_image_id: z.string().readonly(),
+            source_image_label: z.string().readonly()
         }),
         shared_with: z.record(z.string(), z.unknown()).nullable()
     }).readonly(),
     is_public: z.boolean().readonly(),
     is_shared: z.union([
-        z.literal(true),
-        z.literal(false),
-        z.literal('none')
-    ]).readonly(),
+        z.boolean(),
+        z.enum(['none'])
+    ]),
     label: z.string(),
     regions: z.array(z.object({
         region: z.string(),
@@ -7768,7 +10701,7 @@ export const putSharegroupImageshareResponseSchema = z.object({
         'automatic',
         'shared'
     ]).readonly(),
-    updated: z.iso.datetime().readonly().nullable(),
+    updated: z.string().readonly().nullable(),
     vendor: z.string().readonly().nullable()
 });
 
@@ -7781,12 +10714,12 @@ export const zGetSharegroupMembersPath = z.object({
  */
 export const getSharegroupMembersResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
-        expiry: z.iso.datetime().readonly().nullable(),
+        created: z.string().readonly(),
+        expiry: z.string().readonly().nullable(),
         label: z.string(),
         status: z.enum(['active', 'revoked']).readonly(),
         token_uuid: z.string().readonly(),
-        updated: z.iso.datetime().readonly().nullable()
+        updated: z.string().readonly().nullable()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
@@ -7806,12 +10739,12 @@ export const zPostSharegroupMembersPath = z.object({
  * The shared group membership's details.
  */
 export const postSharegroupMembersResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    expiry: z.iso.datetime().readonly().nullable(),
+    created: z.string().readonly(),
+    expiry: z.string().readonly().nullable(),
     label: z.string(),
     status: z.enum(['active', 'revoked']).readonly(),
     token_uuid: z.string().readonly(),
-    updated: z.iso.datetime().readonly().nullable()
+    updated: z.string().readonly().nullable()
 });
 
 export const zDeleteSharegroupMemberTokenPath = z.object({
@@ -7833,12 +10766,12 @@ export const zGetSharegroupMemberTokenPath = z.object({
  * The shared group membership's details.
  */
 export const getSharegroupMemberTokenResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    expiry: z.iso.datetime().readonly().nullable(),
+    created: z.string().readonly(),
+    expiry: z.string().readonly().nullable(),
     label: z.string(),
     status: z.enum(['active', 'revoked']).readonly(),
     token_uuid: z.string().readonly(),
-    updated: z.iso.datetime().readonly().nullable()
+    updated: z.string().readonly().nullable()
 });
 
 /**
@@ -7857,17 +10790,14 @@ export const zPutSharegroupMemberTokenPath = z.object({
  * The shared group membership's details.
  */
 export const putSharegroupMemberTokenResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    expiry: z.iso.datetime().readonly().nullable(),
+    created: z.string().readonly(),
+    expiry: z.string().readonly().nullable(),
     label: z.string(),
     status: z.enum(['active', 'revoked']).readonly(),
     token_uuid: z.string().readonly(),
-    updated: z.iso.datetime().readonly().nullable()
+    updated: z.string().readonly().nullable()
 });
 
-/**
- * The uploaded image details.
- */
 export const zPostUploadImageBody = z.object({
     cloud_init: z.boolean().optional(),
     description: z.string().optional(),
@@ -7882,12 +10812,12 @@ export const zPostUploadImageBody = z.object({
 export const postUploadImageResponseSchema = z.object({
     image: z.object({
         capabilities: z.array(z.string()).readonly(),
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         created_by: z.string().readonly(),
         deprecated: z.boolean().readonly(),
         description: z.string().min(1).max(65000).nullable(),
-        eol: z.iso.datetime().readonly().nullable(),
-        expiry: z.iso.datetime().readonly().nullable(),
+        eol: z.string().readonly().nullable(),
+        expiry: z.string().readonly().nullable(),
         id: z.string().readonly(),
         image_sharing: z.union([
             z.object({
@@ -7902,17 +10832,17 @@ export const postUploadImageResponseSchema = z.object({
                     sharegroup_id: z.int(),
                     sharegroup_label: z.string(),
                     sharegroup_uuid: z.uuid(),
-                    source_image_id: z.string().nullable()
+                    source_image_id: z.string().nullable(),
+                    source_image_label: z.string().readonly().nullable()
                 }),
                 shared_with: z.record(z.string(), z.unknown()).nullable()
             })
         ]),
         is_public: z.boolean().readonly(),
         is_shared: z.union([
-            z.literal(true),
-            z.literal(false),
-            z.literal('none')
-        ]).readonly(),
+            z.boolean(),
+            z.enum(['none'])
+        ]),
         label: z.string(),
         regions: z.array(z.object({
             region: z.string(),
@@ -7938,7 +10868,7 @@ export const postUploadImageResponseSchema = z.object({
             'automatic',
             'shared'
         ]).readonly(),
-        updated: z.iso.datetime().readonly(),
+        updated: z.string().readonly(),
         vendor: z.string().readonly().nullable()
     }),
     upload_to: z.string()
@@ -7962,12 +10892,12 @@ export const zGetImagePath = z.object({
  */
 export const getImageResponseSchema = z.object({
     capabilities: z.array(z.string()).readonly(),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     created_by: z.string().readonly(),
     deprecated: z.boolean().readonly(),
     description: z.string().min(1).max(65000).nullable(),
-    eol: z.iso.datetime().readonly().nullable(),
-    expiry: z.iso.datetime().readonly().nullable(),
+    eol: z.string().readonly().nullable(),
+    expiry: z.string().readonly().nullable(),
     id: z.string().readonly(),
     image_sharing: z.union([
         z.object({
@@ -7982,17 +10912,17 @@ export const getImageResponseSchema = z.object({
                 sharegroup_id: z.int(),
                 sharegroup_label: z.string(),
                 sharegroup_uuid: z.uuid(),
-                source_image_id: z.string().nullable()
+                source_image_id: z.string().nullable(),
+                source_image_label: z.string().readonly().nullable()
             }),
             shared_with: z.record(z.string(), z.unknown()).nullable()
         })
     ]),
     is_public: z.boolean().readonly(),
     is_shared: z.union([
-        z.literal(true),
-        z.literal(false),
-        z.literal('none')
-    ]).readonly(),
+        z.boolean(),
+        z.enum(['none'])
+    ]),
     label: z.string(),
     regions: z.array(z.object({
         region: z.string(),
@@ -8018,25 +10948,24 @@ export const getImageResponseSchema = z.object({
         'automatic',
         'shared'
     ]).readonly(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     vendor: z.string().readonly().nullable()
 });
 
 export const zPutImageBody = z.object({
     capabilities: z.array(z.string()).readonly().optional(),
-    created: z.iso.datetime().readonly().optional(),
+    created: z.string().readonly().optional(),
     created_by: z.string().readonly().optional(),
     deprecated: z.boolean().readonly().optional(),
     description: z.string().min(1).max(65000).nullish(),
-    eol: z.iso.datetime().readonly().nullish(),
-    expiry: z.iso.datetime().readonly().nullish(),
+    eol: z.string().readonly().nullish(),
+    expiry: z.string().readonly().nullish(),
     id: z.string().readonly().optional(),
     is_public: z.boolean().readonly().optional(),
     is_shared: z.union([
-        z.literal(true),
-        z.literal(false),
-        z.literal('none')
-    ]).readonly().optional(),
+        z.boolean(),
+        z.enum(['none'])
+    ]).optional(),
     label: z.string().optional(),
     regions: z.array(z.object({
         region: z.string().optional(),
@@ -8058,7 +10987,7 @@ export const zPutImageBody = z.object({
     tags: z.array(z.string().min(3).max(100)).min(0).max(500).optional(),
     total_size: z.int().readonly().optional(),
     type: z.enum(['manual', 'automatic']).readonly().optional(),
-    updated: z.iso.datetime().readonly().optional(),
+    updated: z.string().readonly().optional(),
     vendor: z.string().readonly().nullish()
 });
 
@@ -8071,12 +11000,12 @@ export const zPutImagePath = z.object({
  */
 export const putImageResponseSchema = z.object({
     capabilities: z.array(z.string()).readonly(),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     created_by: z.string().readonly(),
     deprecated: z.boolean().readonly(),
     description: z.string().min(1).max(65000).nullable(),
-    eol: z.iso.datetime().readonly().nullable(),
-    expiry: z.iso.datetime().readonly().nullable(),
+    eol: z.string().readonly().nullable(),
+    expiry: z.string().readonly().nullable(),
     id: z.string().readonly(),
     image_sharing: z.union([
         z.object({
@@ -8091,17 +11020,17 @@ export const putImageResponseSchema = z.object({
                 sharegroup_id: z.int(),
                 sharegroup_label: z.string(),
                 sharegroup_uuid: z.uuid(),
-                source_image_id: z.string().nullable()
+                source_image_id: z.string().nullable(),
+                source_image_label: z.string().readonly().nullable()
             }),
             shared_with: z.record(z.string(), z.unknown()).nullable()
         })
     ]),
     is_public: z.boolean().readonly(),
     is_shared: z.union([
-        z.literal(true),
-        z.literal(false),
-        z.literal('none')
-    ]).readonly(),
+        z.boolean(),
+        z.enum(['none'])
+    ]),
     label: z.string(),
     regions: z.array(z.object({
         region: z.string(),
@@ -8127,7 +11056,7 @@ export const putImageResponseSchema = z.object({
         'automatic',
         'shared'
     ]).readonly(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     vendor: z.string().readonly().nullable()
 });
 
@@ -8147,12 +11076,12 @@ export const zPostReplicateImagePath = z.object({
  */
 export const postReplicateImageResponseSchema = z.object({
     capabilities: z.array(z.string()).readonly(),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     created_by: z.string().readonly(),
     deprecated: z.boolean().readonly(),
     description: z.string().min(1).max(65000).nullable(),
-    eol: z.iso.datetime().readonly().nullable(),
-    expiry: z.iso.datetime().readonly().nullable(),
+    eol: z.string().readonly().nullable(),
+    expiry: z.string().readonly().nullable(),
     id: z.string().readonly(),
     image_sharing: z.union([
         z.object({
@@ -8167,17 +11096,17 @@ export const postReplicateImageResponseSchema = z.object({
                 sharegroup_id: z.int(),
                 sharegroup_label: z.string(),
                 sharegroup_uuid: z.uuid(),
-                source_image_id: z.string().nullable()
+                source_image_id: z.string().nullable(),
+                source_image_label: z.string().readonly().nullable()
             }),
             shared_with: z.record(z.string(), z.unknown()).nullable()
         })
     ]),
     is_public: z.boolean().readonly(),
     is_shared: z.union([
-        z.literal(true),
-        z.literal(false),
-        z.literal('none')
-    ]).readonly(),
+        z.boolean(),
+        z.enum(['none'])
+    ]),
     label: z.string(),
     regions: z.array(z.object({
         region: z.string(),
@@ -8203,7 +11132,7 @@ export const postReplicateImageResponseSchema = z.object({
         'automatic',
         'shared'
     ]).readonly(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     vendor: z.string().readonly().nullable()
 });
 
@@ -8216,15 +11145,15 @@ export const zGetImagesSharegroupsImagePath = z.object({
  */
 export const getImagesSharegroupsImageResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         description: z.string().nullable(),
-        expiry: z.iso.datetime().readonly().nullable(),
+        expiry: z.string().readonly().nullable(),
         id: z.int(),
         images_count: z.int().readonly(),
         is_suspended: z.boolean().readonly(),
         label: z.string(),
         members_count: z.int().readonly(),
-        updated: z.iso.datetime().readonly().nullable(),
+        updated: z.string().readonly().nullable(),
         uuid: z.uuid()
     })),
     page: z.int().readonly(),
@@ -8234,16 +11163,16 @@ export const getImagesSharegroupsImageResponseSchema = z.object({
 
 export const zGetLinodeInstancesHeaders = z.object({
     'X-Filter': z.union([
-        z.record(z.string(), z.unknown()),
+        z.record(z.string(), z.string()),
         z.object({
-            '+and': z.array(z.record(z.string(), z.unknown())).optional(),
+            '+and': z.array(z.record(z.string(), z.string())).optional(),
             '+contains': z.string().optional(),
             '+gt': z.number().optional(),
             '+gte': z.number().optional(),
             '+lt': z.number().optional(),
             '+lte': z.number().optional(),
             '+neq': z.string().optional(),
-            '+or': z.array(z.record(z.string(), z.unknown())).optional(),
+            '+or': z.array(z.record(z.string(), z.string())).optional(),
             '+order': z.enum(['asc', 'desc']).optional().default('asc'),
             '+order_by': z.string().optional()
         })
@@ -8256,21 +11185,34 @@ export const zGetLinodeInstancesQuery = z.object({
 });
 
 /**
- * Returns an array of all Linodes on your Account.
+ * Returns all Linodes on your account.
  */
 export const getLinodeInstancesResponseSchema = z.object({
     data: z.array(z.object({
-        alerts: z.object({
-            cpu: z.int(),
-            io: z.int(),
-            network_in: z.int(),
-            network_out: z.int(),
-            transfer_quota: z.int()
-        }),
+        alerts: z.union([
+            z.object({
+                cpu: z.int(),
+                io: z.int(),
+                network_in: z.int(),
+                network_out: z.int(),
+                system_alerts: z.array(z.int()),
+                transfer_quota: z.int(),
+                user_alerts: z.array(z.int())
+            }),
+            z.object({
+                cpu: z.int(),
+                io: z.int(),
+                network_in: z.int(),
+                network_out: z.int(),
+                system_alerts: z.array(z.int()),
+                transfer_quota: z.int(),
+                user_alerts: z.array(z.int())
+            })
+        ]),
         backups: z.object({
             available: z.boolean().readonly(),
             enabled: z.boolean().readonly(),
-            last_successful: z.iso.datetime().readonly(),
+            last_successful: z.string().readonly().nullable(),
             schedule: z.object({
                 day: z.enum([
                     'Scheduling',
@@ -8300,19 +11242,20 @@ export const getLinodeInstancesResponseSchema = z.object({
             })
         }),
         capabilities: z.array(z.string()).readonly(),
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         disk_encryption: z.enum(['enabled', 'disabled']).readonly().default('enabled'),
         group: z.string(),
         has_user_data: z.boolean().readonly(),
-        host_uuid: z.uuid().readonly(),
+        host_uuid: z.string().readonly(),
         hypervisor: z.enum(['kvm']).readonly(),
         id: z.int().readonly(),
         image: z.string().nullable(),
-        interface_generation: z.enum(['legacy_config', 'linode']),
-        ipv4: z.array(z.string()).readonly(),
+        interface_generation: z.enum(['legacy_config', 'linode']).readonly(),
+        ipv4: z.array(z.ipv4()).readonly(),
         ipv6: z.string().readonly().nullable(),
         label: z.string().min(3).max(64).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
         lke_cluster_id: z.int().readonly().nullable(),
+        locks: z.array(z.enum(['cannot_delete', 'cannot_delete_with_subresources'])),
         maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']).readonly(),
         placement_group: z.object({
             id: z.int(),
@@ -8322,7 +11265,9 @@ export const getLinodeInstancesResponseSchema = z.object({
             placement_group_type: z.enum(['anti_affinity:local']).readonly()
         }).readonly().nullable(),
         region: z.string().readonly(),
+        site_type: z.enum(['core', 'distributed']).readonly(),
         specs: z.object({
+            accelerated_devices: z.int().readonly(),
             disk: z.int().readonly(),
             gpus: z.int().readonly(),
             memory: z.int().readonly(),
@@ -8347,7 +11292,7 @@ export const getLinodeInstancesResponseSchema = z.object({
         ]).readonly(),
         tags: z.array(z.string()),
         type: z.string().readonly(),
-        updated: z.iso.datetime().readonly(),
+        updated: z.string().readonly(),
         watchdog_enabled: z.boolean()
     })),
     page: z.int().readonly(),
@@ -8355,9 +11300,6 @@ export const getLinodeInstancesResponseSchema = z.object({
     results: z.int().readonly()
 });
 
-/**
- * The requested initial state of a new Linode.
- */
 export const zPostLinodeInstanceBody = z.object({
     authorized_keys: z.array(z.string()).optional(),
     authorized_users: z.array(z.string()).optional(),
@@ -8372,9 +11314,14 @@ export const zPostLinodeInstanceBody = z.object({
     stackscript_data: z.record(z.string(), z.unknown()).optional(),
     stackscript_id: z.int().optional()
 }).and(z.object({
+    alerts: z.object({
+        system_alerts: z.array(z.int()).optional(),
+        user_alerts: z.array(z.int()).optional()
+    }).optional(),
     backup_id: z.int().optional(),
     backups_enabled: z.boolean().optional(),
-    firewall_id: z.int().optional(),
+    boot_size: z.int().optional(),
+    firewall_id: z.int().gte(-1).nullish(),
     group: z.string().optional(),
     interface_generation: z.enum(['legacy_config', 'linode']).optional(),
     interfaces: z.array(z.union([
@@ -8383,14 +11330,14 @@ export const zPostLinodeInstanceBody = z.object({
                 ipv4: z.boolean().nullish(),
                 ipv6: z.boolean().nullish()
             }).optional(),
-            firewall_id: z.int().nullish(),
+            firewall_id: z.int().gte(-1).nullish(),
             public: z.object({
                 ipv4: z.object({
                     addresses: z.array(z.object({
                         address: z.union([
                             z.string().min(1),
                             z.enum(['auto']),
-                            z.string()
+                            z.array(z.string()).max(0)
                         ]).optional(),
                         primary: z.boolean().optional().default(false)
                     })).optional()
@@ -8398,7 +11345,7 @@ export const zPostLinodeInstanceBody = z.object({
                 ipv6: z.object({
                     ranges: z.array(z.object({
                         range: z.string()
-                    })).optional()
+                    })).optional().default([])
                 }).optional()
             }).nullish()
         }),
@@ -8412,7 +11359,7 @@ export const zPostLinodeInstanceBody = z.object({
             default_route: z.object({
                 ipv4: z.boolean().nullish()
             }).optional(),
-            firewall_id: z.int().nullish(),
+            firewall_id: z.int().gte(-1).nullish(),
             vpc: z.object({
                 ipv4: z.object({
                     addresses: z.array(z.object({
@@ -8428,34 +11375,66 @@ export const zPostLinodeInstanceBody = z.object({
                     })).optional(),
                     ranges: z.array(z.object({
                         range: z.string()
-                    })).optional()
+                    })).optional().default([])
                 }).optional(),
+                ipv6: z.object({
+                    is_public: z.boolean().optional().default(false),
+                    ranges: z.array(z.object({
+                        range: z.string().nullable().default('auto')
+                    })).optional().default([]),
+                    slaac: z.array(z.object({
+                        address: z.ipv6().readonly().optional(),
+                        range: z.string().default('auto')
+                    })).min(0).max(1).optional()
+                }).nullish(),
                 subnet_id: z.int()
             }).nullish()
         }),
         z.object({
-            active: z.boolean().readonly().optional(),
-            id: z.int().readonly().optional(),
-            ip_ranges: z.array(z.string()).nullish(),
-            ipam_address: z.string().nullish(),
-            ipv4: z.object({
-                nat_1_1: z.union([
-                    z.string().min(1),
-                    z.enum(['any'])
-                ]).nullish(),
-                vpc: z.string().nullish()
+            default_route: z.object({
+                ipv4: z.boolean().nullish(),
+                ipv6: z.boolean().nullish()
             }).optional(),
-            label: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/).nullish(),
-            primary: z.boolean().optional(),
-            purpose: z.enum([
-                'public',
-                'vlan',
-                'vpc'
-            ]),
-            subnet_id: z.int().nullish(),
-            vpc_id: z.int().readonly().nullish()
-        })
+            firewall_id: z.int().gte(-1).optional()
+        }),
+        z.record(z.string(), z.unknown()).and(z.union([
+            z.object({
+                primary: z.boolean().optional(),
+                purpose: z.enum(['public'])
+            }),
+            z.object({
+                ip_ranges: z.array(z.string()).nullish(),
+                ipv4: z.object({
+                    nat_1_1: z.union([
+                        z.string().min(1),
+                        z.enum(['any'])
+                    ]).nullish(),
+                    vpc: z.string().nullish()
+                }).optional(),
+                ipv6: z.object({
+                    is_public: z.boolean().optional().default(false),
+                    ranges: z.array(z.object({
+                        range: z.string().nullable().default('auto')
+                    })).optional().default([]),
+                    slaac: z.array(z.object({
+                        address: z.ipv6().readonly().optional(),
+                        range: z.string().default('auto')
+                    })).min(0).max(1).optional()
+                }).optional(),
+                primary: z.boolean().optional(),
+                purpose: z.enum(['vpc']),
+                subnet_id: z.int().nullish()
+            }),
+            z.object({
+                ipam_address: z.string().nullish(),
+                label: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/).nullable(),
+                primary: z.boolean().optional(),
+                purpose: z.enum(['vlan'])
+            })
+        ]))
     ])).optional().default([]),
+    ipv4: z.array(z.ipv4()).min(0).max(1).optional(),
+    kernel: z.string().min(1).max(100).optional(),
     label: z.string().min(3).max(64).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/).optional(),
     network_helper: z.boolean().nullish(),
     placement_group: z.object({
@@ -8474,17 +11453,30 @@ export const zPostLinodeInstanceBody = z.object({
  * A new Linode is being created.
  */
 export const postLinodeInstanceResponseSchema = z.object({
-    alerts: z.object({
-        cpu: z.int(),
-        io: z.int(),
-        network_in: z.int(),
-        network_out: z.int(),
-        transfer_quota: z.int()
-    }),
+    alerts: z.union([
+        z.object({
+            cpu: z.int(),
+            io: z.int(),
+            network_in: z.int(),
+            network_out: z.int(),
+            system_alerts: z.array(z.int()),
+            transfer_quota: z.int(),
+            user_alerts: z.array(z.int())
+        }),
+        z.object({
+            cpu: z.int(),
+            io: z.int(),
+            network_in: z.int(),
+            network_out: z.int(),
+            system_alerts: z.array(z.int()),
+            transfer_quota: z.int(),
+            user_alerts: z.array(z.int())
+        })
+    ]),
     backups: z.object({
         available: z.boolean().readonly(),
         enabled: z.boolean().readonly(),
-        last_successful: z.iso.datetime().readonly(),
+        last_successful: z.string().readonly().nullable(),
         schedule: z.object({
             day: z.enum([
                 'Scheduling',
@@ -8514,20 +11506,20 @@ export const postLinodeInstanceResponseSchema = z.object({
         })
     }),
     capabilities: z.array(z.string()).readonly(),
-    created: z.iso.datetime().readonly(),
-    disk_encryption: z.string().readonly().nullable().default('enabled'),
+    created: z.string().readonly(),
+    disk_encryption: z.enum(['enabled', 'disabled']).readonly().default('enabled'),
     group: z.string(),
     has_user_data: z.boolean().readonly(),
-    host_uuid: z.uuid().readonly(),
+    host_uuid: z.string().readonly(),
     hypervisor: z.enum(['kvm']).readonly(),
     id: z.int().readonly(),
     image: z.string().nullable(),
     interface_generation: z.enum(['legacy_config', 'linode']).readonly(),
-    ipv4: z.array(z.string()).readonly(),
+    ipv4: z.array(z.ipv4()).readonly(),
     ipv6: z.string().readonly().nullable(),
     label: z.string().min(3).max(64).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
     lke_cluster_id: z.int().readonly().nullable(),
-    maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']),
+    maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']).readonly(),
     placement_group: z.object({
         id: z.int(),
         label: z.string().min(1),
@@ -8535,7 +11527,9 @@ export const postLinodeInstanceResponseSchema = z.object({
         placement_group_type: z.enum(['anti_affinity:local']).readonly()
     }).readonly().nullable(),
     region: z.string().readonly(),
+    site_type: z.enum(['core', 'distributed']).readonly(),
     specs: z.object({
+        accelerated_devices: z.int().readonly(),
         disk: z.int().readonly(),
         gpus: z.int().readonly(),
         memory: z.int().readonly(),
@@ -8560,7 +11554,7 @@ export const postLinodeInstanceResponseSchema = z.object({
     ]).readonly(),
     tags: z.array(z.string()),
     type: z.string().readonly(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     watchdog_enabled: z.boolean()
 });
 
@@ -8583,17 +11577,30 @@ export const zGetLinodeInstancePath = z.object({
  * Returns a single Linode object.
  */
 export const getLinodeInstanceResponseSchema = z.object({
-    alerts: z.object({
-        cpu: z.int(),
-        io: z.int(),
-        network_in: z.int(),
-        network_out: z.int(),
-        transfer_quota: z.int()
-    }),
+    alerts: z.union([
+        z.object({
+            cpu: z.int(),
+            io: z.int(),
+            network_in: z.int(),
+            network_out: z.int(),
+            system_alerts: z.array(z.int()),
+            transfer_quota: z.int(),
+            user_alerts: z.array(z.int())
+        }),
+        z.object({
+            cpu: z.int(),
+            io: z.int(),
+            network_in: z.int(),
+            network_out: z.int(),
+            system_alerts: z.array(z.int()),
+            transfer_quota: z.int(),
+            user_alerts: z.array(z.int())
+        })
+    ]),
     backups: z.object({
         available: z.boolean().readonly(),
         enabled: z.boolean().readonly(),
-        last_successful: z.iso.datetime().readonly(),
+        last_successful: z.string().readonly().nullable(),
         schedule: z.object({
             day: z.enum([
                 'Scheduling',
@@ -8623,19 +11630,20 @@ export const getLinodeInstanceResponseSchema = z.object({
         })
     }),
     capabilities: z.array(z.string()).readonly(),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     disk_encryption: z.enum(['enabled', 'disabled']).readonly().default('enabled'),
     group: z.string(),
     has_user_data: z.boolean().readonly(),
-    host_uuid: z.uuid().readonly(),
+    host_uuid: z.string().readonly(),
     hypervisor: z.enum(['kvm']).readonly(),
     id: z.int().readonly(),
     image: z.string().nullable(),
-    interface_generation: z.enum(['legacy_config', 'linode']),
-    ipv4: z.array(z.string()).readonly(),
+    interface_generation: z.enum(['legacy_config', 'linode']).readonly(),
+    ipv4: z.array(z.ipv4()).readonly(),
     ipv6: z.string().readonly().nullable(),
     label: z.string().min(3).max(64).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
     lke_cluster_id: z.int().readonly().nullable(),
+    locks: z.array(z.enum(['cannot_delete', 'cannot_delete_with_subresources'])),
     maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']).readonly(),
     placement_group: z.object({
         id: z.int(),
@@ -8645,7 +11653,9 @@ export const getLinodeInstanceResponseSchema = z.object({
         placement_group_type: z.enum(['anti_affinity:local']).readonly()
     }).readonly().nullable(),
     region: z.string().readonly(),
+    site_type: z.enum(['core', 'distributed']).readonly(),
     specs: z.object({
+        accelerated_devices: z.int().readonly(),
         disk: z.int().readonly(),
         gpus: z.int().readonly(),
         memory: z.int().readonly(),
@@ -8670,27 +11680,31 @@ export const getLinodeInstanceResponseSchema = z.object({
     ]).readonly(),
     tags: z.array(z.string()),
     type: z.string().readonly(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     watchdog_enabled: z.boolean()
 });
 
 /**
  * Linode
- *
- * Any field that is not marked as `readOnly` may be updated. Fields that are marked `readOnly` will be ignored. If any updated field fails to pass validation, the Linode will not be updated.
  */
 export const zPutLinodeInstanceBody = z.object({
-    alerts: z.object({
-        cpu: z.int().optional(),
-        io: z.int().optional(),
-        network_in: z.int().optional(),
-        network_out: z.int().optional(),
-        transfer_quota: z.int().optional()
-    }).optional(),
+    alerts: z.union([
+        z.object({
+            cpu: z.int().optional(),
+            io: z.int().optional(),
+            network_in: z.int().optional(),
+            network_out: z.int().optional(),
+            transfer_quota: z.int().optional()
+        }),
+        z.object({
+            system_alerts: z.array(z.int()).optional(),
+            user_alerts: z.array(z.int()).optional()
+        })
+    ]).optional(),
     backups: z.object({
         available: z.boolean().readonly().optional(),
         enabled: z.boolean().readonly().optional(),
-        last_successful: z.iso.datetime().readonly().optional(),
+        last_successful: z.string().readonly().nullish(),
         schedule: z.object({
             day: z.enum([
                 'Scheduling',
@@ -8720,16 +11734,16 @@ export const zPutLinodeInstanceBody = z.object({
         }).optional()
     }).optional(),
     capabilities: z.array(z.string()).readonly().optional(),
-    created: z.iso.datetime().readonly().optional(),
-    disk_encryption: z.string().readonly().nullish().default('enabled'),
+    created: z.string().readonly().optional(),
+    disk_encryption: z.enum(['enabled', 'disabled']).readonly().optional().default('enabled'),
     group: z.string().optional(),
     has_user_data: z.boolean().readonly().optional(),
-    host_uuid: z.uuid().readonly().optional(),
+    host_uuid: z.string().readonly().optional(),
     hypervisor: z.enum(['kvm']).readonly().optional(),
     id: z.int().readonly().optional(),
     image: z.string().nullish(),
     interface_generation: z.enum(['legacy_config', 'linode']).readonly().optional(),
-    ipv4: z.array(z.string()).readonly().optional(),
+    ipv4: z.array(z.ipv4()).optional(),
     ipv6: z.string().readonly().nullish(),
     label: z.string().min(3).max(64).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/).optional(),
     lke_cluster_id: z.int().readonly().nullish(),
@@ -8741,7 +11755,9 @@ export const zPutLinodeInstanceBody = z.object({
         placement_group_type: z.enum(['anti_affinity:local']).readonly().optional()
     }).readonly().nullish(),
     region: z.string().readonly().optional(),
+    site_type: z.enum(['core', 'distributed']).readonly().optional(),
     specs: z.object({
+        accelerated_devices: z.int().readonly().optional(),
         disk: z.int().readonly().optional(),
         gpus: z.int().readonly().optional(),
         memory: z.int().readonly().optional(),
@@ -8766,7 +11782,7 @@ export const zPutLinodeInstanceBody = z.object({
     ]).readonly().optional(),
     tags: z.array(z.string()).optional(),
     type: z.string().readonly().optional(),
-    updated: z.iso.datetime().readonly().optional(),
+    updated: z.string().readonly().optional(),
     watchdog_enabled: z.boolean().optional()
 });
 
@@ -8780,17 +11796,30 @@ export const zPutLinodeInstancePath = z.object({
  * The updated Linode.
  */
 export const putLinodeInstanceResponseSchema = z.object({
-    alerts: z.object({
-        cpu: z.int(),
-        io: z.int(),
-        network_in: z.int(),
-        network_out: z.int(),
-        transfer_quota: z.int()
-    }),
+    alerts: z.union([
+        z.object({
+            cpu: z.int(),
+            io: z.int(),
+            network_in: z.int(),
+            network_out: z.int(),
+            system_alerts: z.array(z.int()),
+            transfer_quota: z.int(),
+            user_alerts: z.array(z.int())
+        }),
+        z.object({
+            cpu: z.int(),
+            io: z.int(),
+            network_in: z.int(),
+            network_out: z.int(),
+            system_alerts: z.array(z.int()),
+            transfer_quota: z.int(),
+            user_alerts: z.array(z.int())
+        })
+    ]),
     backups: z.object({
         available: z.boolean().readonly(),
         enabled: z.boolean().readonly(),
-        last_successful: z.iso.datetime().readonly(),
+        last_successful: z.string().readonly().nullable(),
         schedule: z.object({
             day: z.enum([
                 'Scheduling',
@@ -8820,20 +11849,21 @@ export const putLinodeInstanceResponseSchema = z.object({
         })
     }),
     capabilities: z.array(z.string()).readonly(),
-    created: z.iso.datetime().readonly(),
-    disk_encryption: z.string().readonly().nullable().default('enabled'),
+    created: z.string().readonly(),
+    disk_encryption: z.enum(['enabled', 'disabled']).readonly().default('enabled'),
     group: z.string(),
     has_user_data: z.boolean().readonly(),
-    host_uuid: z.uuid().readonly(),
+    host_uuid: z.string().readonly(),
     hypervisor: z.enum(['kvm']).readonly(),
     id: z.int().readonly(),
     image: z.string().nullable(),
     interface_generation: z.enum(['legacy_config', 'linode']).readonly(),
-    ipv4: z.array(z.string()).readonly(),
+    ipv4: z.array(z.ipv4()).readonly(),
     ipv6: z.string().readonly().nullable(),
     label: z.string().min(3).max(64).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
     lke_cluster_id: z.int().readonly().nullable(),
-    maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']),
+    locks: z.array(z.enum(['cannot_delete', 'cannot_delete_with_subresources'])),
+    maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']).readonly(),
     placement_group: z.object({
         id: z.int(),
         label: z.string().min(1),
@@ -8841,7 +11871,9 @@ export const putLinodeInstanceResponseSchema = z.object({
         placement_group_type: z.enum(['anti_affinity:local']).readonly()
     }).readonly().nullable(),
     region: z.string().readonly(),
+    site_type: z.enum(['core', 'distributed']).readonly(),
     specs: z.object({
+        accelerated_devices: z.int().readonly(),
         disk: z.int().readonly(),
         gpus: z.int().readonly(),
         memory: z.int().readonly(),
@@ -8866,7 +11898,7 @@ export const putLinodeInstanceResponseSchema = z.object({
     ]).readonly(),
     tags: z.array(z.string()),
     type: z.string().readonly(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     watchdog_enabled: z.boolean()
 });
 
@@ -8881,7 +11913,7 @@ export const getBackupsResponseSchema = z.object({
     automatic: z.array(z.object({
         available: z.boolean().readonly(),
         configs: z.array(z.string()).readonly(),
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         disks: z.array(z.object({
             filesystem: z.enum([
                 'raw',
@@ -8894,9 +11926,10 @@ export const getBackupsResponseSchema = z.object({
             label: z.string(),
             size: z.int()
         })).readonly(),
-        finished: z.iso.datetime().readonly(),
+        finished: z.string().readonly().nullable(),
         id: z.int().readonly(),
         label: z.string().nullable(),
+        region: z.string().readonly(),
         status: z.enum([
             'paused',
             'pending',
@@ -8907,15 +11940,13 @@ export const getBackupsResponseSchema = z.object({
             'userAborted'
         ]).readonly(),
         type: z.enum(['auto', 'snapshot']).readonly(),
-        updated: z.iso.datetime().readonly()
-    }).and(z.object({
-        type: z.string().optional()
-    }))),
+        updated: z.string().readonly()
+    }).nullable()),
     snapshot: z.object({
         current: z.object({
             available: z.boolean().readonly(),
             configs: z.array(z.string()).readonly(),
-            created: z.iso.datetime().readonly(),
+            created: z.string().readonly(),
             disks: z.array(z.object({
                 filesystem: z.enum([
                     'raw',
@@ -8928,9 +11959,10 @@ export const getBackupsResponseSchema = z.object({
                 label: z.string(),
                 size: z.int()
             })).readonly(),
-            finished: z.iso.datetime().readonly(),
+            finished: z.string().readonly().nullable(),
             id: z.int().readonly(),
             label: z.string().nullable(),
+            region: z.string().readonly(),
             status: z.enum([
                 'paused',
                 'pending',
@@ -8941,12 +11973,12 @@ export const getBackupsResponseSchema = z.object({
                 'userAborted'
             ]).readonly(),
             type: z.enum(['auto', 'snapshot']).readonly(),
-            updated: z.iso.datetime().readonly()
-        }),
+            updated: z.string().readonly()
+        }).nullable(),
         in_progress: z.object({
             available: z.boolean().readonly(),
             configs: z.array(z.string()).readonly(),
-            created: z.iso.datetime().readonly(),
+            created: z.string().readonly(),
             disks: z.array(z.object({
                 filesystem: z.enum([
                     'raw',
@@ -8959,9 +11991,10 @@ export const getBackupsResponseSchema = z.object({
                 label: z.string(),
                 size: z.int()
             })).readonly(),
-            finished: z.iso.datetime().readonly(),
+            finished: z.string().readonly().nullable(),
             id: z.int().readonly(),
             label: z.string().nullable(),
+            region: z.string().readonly(),
             status: z.enum([
                 'paused',
                 'pending',
@@ -8972,8 +12005,8 @@ export const getBackupsResponseSchema = z.object({
                 'userAborted'
             ]).readonly(),
             type: z.enum(['auto', 'snapshot']).readonly(),
-            updated: z.iso.datetime().readonly()
-        })
+            updated: z.string().readonly()
+        }).nullable()
     })
 });
 
@@ -8986,12 +12019,12 @@ export const zPostSnapshotPath = z.object({
 });
 
 /**
- * An object representing a Backup or snapshot for a Linode with Backup service enabled.
+ * A backup for a Linode that can be used as a restore point.
  */
 export const postSnapshotResponseSchema = z.object({
     available: z.boolean().readonly(),
     configs: z.array(z.string()).readonly(),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     disks: z.array(z.object({
         filesystem: z.enum([
             'raw',
@@ -9004,9 +12037,10 @@ export const postSnapshotResponseSchema = z.object({
         label: z.string(),
         size: z.int()
     })).readonly(),
-    finished: z.iso.datetime().readonly(),
+    finished: z.string().readonly().nullable(),
     id: z.int().readonly(),
     label: z.string().nullable(),
+    region: z.string().readonly(),
     status: z.enum([
         'paused',
         'pending',
@@ -9017,8 +12051,8 @@ export const postSnapshotResponseSchema = z.object({
         'userAborted'
     ]).readonly(),
     type: z.enum(['auto', 'snapshot']).readonly(),
-    updated: z.iso.datetime().readonly()
-});
+    updated: z.string().readonly()
+}).nullable();
 
 export const zPostCancelBackupsPath = z.object({
     linodeId: z.int()
@@ -9044,12 +12078,12 @@ export const zGetBackupPath = z.object({
 });
 
 /**
- * An object representing a Backup or snapshot for a Linode with Backup service enabled.
+ * A backup for a Linode that can be used as a restore point.
  */
 export const getBackupResponseSchema = z.object({
     available: z.boolean().readonly(),
     configs: z.array(z.string()).readonly(),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     disks: z.array(z.object({
         filesystem: z.enum([
             'raw',
@@ -9062,9 +12096,10 @@ export const getBackupResponseSchema = z.object({
         label: z.string(),
         size: z.int()
     })).readonly(),
-    finished: z.iso.datetime().readonly(),
+    finished: z.string().readonly().nullable(),
     id: z.int().readonly(),
     label: z.string().nullable(),
+    region: z.string().readonly(),
     status: z.enum([
         'paused',
         'pending',
@@ -9075,12 +12110,9 @@ export const getBackupResponseSchema = z.object({
         'userAborted'
     ]).readonly(),
     type: z.enum(['auto', 'snapshot']).readonly(),
-    updated: z.iso.datetime().readonly()
-});
+    updated: z.string().readonly()
+}).nullable();
 
-/**
- * Parameters to provide when restoring the Backup.
- */
 export const zPostRestoreBackupBody = z.object({
     linode_id: z.int(),
     overwrite: z.boolean().optional()
@@ -9096,9 +12128,6 @@ export const zPostRestoreBackupPath = z.object({
  */
 export const postRestoreBackupResponseSchema = z.record(z.string(), z.unknown());
 
-/**
- * Optional configuration to boot into (see above).
- */
 export const zPostBootLinodeInstanceBody = z.object({
     config_id: z.int().nullish()
 });
@@ -9112,10 +12141,11 @@ export const zPostBootLinodeInstancePath = z.object({
  */
 export const postBootLinodeInstanceResponseSchema = z.record(z.string(), z.unknown());
 
-/**
- * The requested state your Linode will be cloned into.
- */
 export const zPostCloneLinodeInstanceBody = z.object({
+    alerts: z.object({
+        system_alerts: z.array(z.int()).optional(),
+        user_alerts: z.array(z.int()).optional()
+    }).optional(),
     backups_enabled: z.boolean().optional(),
     configs: z.array(z.int()).optional(),
     disks: z.array(z.int()).optional(),
@@ -9131,7 +12161,7 @@ export const zPostCloneLinodeInstanceBody = z.object({
     }).optional(),
     private_ip: z.boolean().optional(),
     region: z.string().optional(),
-    type: z.string().optional()
+    type: z.string()
 });
 
 export const zPostCloneLinodeInstancePath = z.object({
@@ -9139,22 +12169,35 @@ export const zPostCloneLinodeInstancePath = z.object({
 });
 
 /**
- * Linode
+ * Clone Linode
  *
  * Clone started.
  */
 export const postCloneLinodeInstanceResponseSchema = z.object({
-    alerts: z.object({
-        cpu: z.int(),
-        io: z.int(),
-        network_in: z.int(),
-        network_out: z.int(),
-        transfer_quota: z.int()
-    }),
+    alerts: z.union([
+        z.object({
+            cpu: z.int(),
+            io: z.int(),
+            network_in: z.int(),
+            network_out: z.int(),
+            system_alerts: z.array(z.int()),
+            transfer_quota: z.int(),
+            user_alerts: z.array(z.int())
+        }),
+        z.object({
+            cpu: z.int(),
+            io: z.int(),
+            network_in: z.int(),
+            network_out: z.int(),
+            system_alerts: z.array(z.int()),
+            transfer_quota: z.int(),
+            user_alerts: z.array(z.int())
+        })
+    ]),
     backups: z.object({
         available: z.boolean().readonly(),
         enabled: z.boolean().readonly(),
-        last_successful: z.iso.datetime().readonly(),
+        last_successful: z.string().readonly().nullable(),
         schedule: z.object({
             day: z.enum([
                 'Scheduling',
@@ -9184,20 +12227,20 @@ export const postCloneLinodeInstanceResponseSchema = z.object({
         })
     }),
     capabilities: z.array(z.string()).readonly(),
-    created: z.iso.datetime().readonly(),
-    disk_encryption: z.string().readonly().nullable().default('enabled'),
+    created: z.string().readonly(),
+    disk_encryption: z.enum(['enabled', 'disabled']).readonly().default('enabled'),
     group: z.string(),
     has_user_data: z.boolean().readonly(),
-    host_uuid: z.uuid().readonly(),
+    host_uuid: z.string().readonly(),
     hypervisor: z.enum(['kvm']).readonly(),
     id: z.int().readonly(),
     image: z.string().nullable(),
     interface_generation: z.enum(['legacy_config', 'linode']).readonly(),
-    ipv4: z.array(z.string()).readonly(),
+    ipv4: z.array(z.ipv4()).readonly(),
     ipv6: z.string().readonly().nullable(),
     label: z.string().min(3).max(64).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
     lke_cluster_id: z.int().readonly().nullable(),
-    maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']),
+    maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']).readonly(),
     placement_group: z.object({
         id: z.int(),
         label: z.string().min(1),
@@ -9205,7 +12248,9 @@ export const postCloneLinodeInstanceResponseSchema = z.object({
         placement_group_type: z.enum(['anti_affinity:local']).readonly()
     }).readonly().nullable(),
     region: z.string().readonly(),
+    site_type: z.enum(['core', 'distributed']).readonly(),
     specs: z.object({
+        accelerated_devices: z.int().readonly(),
         disk: z.int().readonly(),
         gpus: z.int().readonly(),
         memory: z.int().readonly(),
@@ -9230,7 +12275,7 @@ export const postCloneLinodeInstanceResponseSchema = z.object({
     ]).readonly(),
     tags: z.array(z.string()),
     type: z.string().readonly(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     watchdog_enabled: z.boolean()
 });
 
@@ -9251,37 +12296,37 @@ export const getLinodeConfigsResponseSchema = z.object({
         comments: z.string().nullable(),
         devices: z.object({
             sda: z.object({
-                disk_id: z.int(),
+                disk_id: z.int().nullable(),
                 volume_id: z.int().nullable()
-            }),
+            }).nullable(),
             sdb: z.object({
-                disk_id: z.int(),
+                disk_id: z.int().nullable(),
                 volume_id: z.int().nullable()
-            }),
+            }).nullable(),
             sdc: z.object({
-                disk_id: z.int(),
+                disk_id: z.int().nullable(),
                 volume_id: z.int().nullable()
-            }),
+            }).nullable(),
             sdd: z.object({
-                disk_id: z.int(),
+                disk_id: z.int().nullable(),
                 volume_id: z.int().nullable()
-            }),
+            }).nullable(),
             sde: z.object({
-                disk_id: z.int(),
+                disk_id: z.int().nullable(),
                 volume_id: z.int().nullable()
-            }),
+            }).nullable(),
             sdf: z.object({
-                disk_id: z.int(),
+                disk_id: z.int().nullable(),
                 volume_id: z.int().nullable()
-            }),
+            }).nullable(),
             sdg: z.object({
-                disk_id: z.int(),
+                disk_id: z.int().nullable(),
                 volume_id: z.int().nullable()
-            }),
+            }).nullable(),
             sdh: z.object({
-                disk_id: z.int(),
+                disk_id: z.int().nullable(),
                 volume_id: z.int().nullable()
-            })
+            }).nullable()
         }),
         helpers: z.object({
             devtmpfs_automount: z.boolean().default(false),
@@ -9302,6 +12347,16 @@ export const getLinodeConfigsResponseSchema = z.object({
                     z.enum(['any'])
                 ]).nullable(),
                 vpc: z.string().nullable()
+            }).optional(),
+            ipv6: z.object({
+                is_public: z.boolean().default(false),
+                ranges: z.array(z.object({
+                    range: z.string().default('auto')
+                })).default([]),
+                slaac: z.array(z.object({
+                    address: z.ipv6().readonly().optional(),
+                    range: z.string().default('auto')
+                })).min(0).max(1)
             }).optional(),
             label: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/).nullish(),
             primary: z.boolean().optional(),
@@ -9329,45 +12384,43 @@ export const getLinodeConfigsResponseSchema = z.object({
     results: z.int().readonly()
 });
 
-/**
- * The parameters to set when creating the configuration profile. This determines things like the kernel, devices, and how much memory a Linode boots with.
- */
 export const zPostAddLinodeConfigBody = z.object({
     comments: z.string().nullish(),
+    created: z.string().readonly().optional(),
     devices: z.object({
         sda: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
-        }).optional(),
+        }).nullish(),
         sdb: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
-        }).optional(),
+        }).nullish(),
         sdc: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
-        }).optional(),
+        }).nullish(),
         sdd: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
-        }).optional(),
+        }).nullish(),
         sde: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
-        }).optional(),
+        }).nullish(),
         sdf: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
-        }).optional(),
+        }).nullish(),
         sdg: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
-        }).optional(),
+        }).nullish(),
         sdh: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
-        }).optional()
-    }),
+        }).nullish()
+    }).optional(),
     helpers: z.object({
         devtmpfs_automount: z.boolean().optional().default(false),
         distro: z.boolean().optional(),
@@ -9376,39 +12429,53 @@ export const zPostAddLinodeConfigBody = z.object({
         updatedb_disabled: z.boolean().optional()
     }).optional(),
     id: z.int().readonly().optional(),
-    interfaces: z.array(z.object({
-        active: z.boolean().readonly().optional(),
-        id: z.int().readonly().optional(),
-        ip_ranges: z.array(z.string()).nullish(),
-        ipam_address: z.string().nullish(),
-        ipv4: z.object({
-            nat_1_1: z.union([
-                z.string().min(1),
-                z.enum(['any'])
-            ]).nullish(),
-            vpc: z.string().nullish()
-        }).optional(),
-        label: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/).nullish(),
-        primary: z.boolean().optional(),
-        purpose: z.enum([
-            'public',
-            'vlan',
-            'vpc'
-        ]),
-        subnet_id: z.int().nullish(),
-        vpc_id: z.int().readonly().nullish()
-    })).min(1).max(3).optional(),
+    interfaces: z.array(z.union([
+        z.object({
+            primary: z.boolean().optional(),
+            purpose: z.enum(['public'])
+        }),
+        z.object({
+            ip_ranges: z.array(z.string()).nullish(),
+            ipv4: z.object({
+                nat_1_1: z.union([
+                    z.string().min(1),
+                    z.enum(['any'])
+                ]).nullish(),
+                vpc: z.string().nullish()
+            }).optional(),
+            ipv6: z.object({
+                is_public: z.boolean().optional().default(false),
+                ranges: z.array(z.object({
+                    range: z.string().nullable().default('auto')
+                })).optional().default([]),
+                slaac: z.array(z.object({
+                    address: z.ipv6().readonly().optional(),
+                    range: z.string().default('auto')
+                })).min(0).max(1).optional()
+            }).optional(),
+            primary: z.boolean().optional(),
+            purpose: z.enum(['vpc']),
+            subnet_id: z.int().nullish()
+        }),
+        z.object({
+            ipam_address: z.string().nullish(),
+            label: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/).nullable(),
+            primary: z.boolean().optional(),
+            purpose: z.enum(['vlan'])
+        })
+    ])).min(1).max(3).optional(),
     kernel: z.string().optional().default('linode/latest-64bit'),
-    label: z.string().min(1).max(48),
+    label: z.string().min(1).max(48).optional(),
     memory_limit: z.int().optional(),
-    root_device: z.string().regex(/a-z, A-Z, 0-9, \/, _, -/).optional(),
+    root_device: z.string().regex(/^[a-zA-Z0-9\/_-]+$/).optional(),
     run_level: z.enum([
         'default',
         'single',
         'binbash'
     ]).optional(),
+    updated: z.string().readonly().optional(),
     virt_mode: z.enum(['paravirt', 'fullvirt']).optional()
-});
+}).and(z.record(z.string(), z.unknown()));
 
 export const zPostAddLinodeConfigPath = z.object({
     linodeId: z.int()
@@ -9421,37 +12488,37 @@ export const postAddLinodeConfigResponseSchema = z.object({
     comments: z.string().nullable(),
     devices: z.object({
         sda: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdb: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdc: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdd: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sde: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdf: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdg: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdh: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        })
+        }).nullable()
     }),
     helpers: z.object({
         devtmpfs_automount: z.boolean().default(false),
@@ -9472,6 +12539,16 @@ export const postAddLinodeConfigResponseSchema = z.object({
                 z.enum(['any'])
             ]).nullable(),
             vpc: z.string().nullable()
+        }).optional(),
+        ipv6: z.object({
+            is_public: z.boolean().default(false),
+            ranges: z.array(z.object({
+                range: z.string().default('auto')
+            })).default([]),
+            slaac: z.array(z.object({
+                address: z.ipv6().readonly().optional(),
+                range: z.string().default('auto')
+            })).min(0).max(1)
         }).optional(),
         label: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/).nullish(),
         primary: z.boolean().optional(),
@@ -9517,37 +12594,37 @@ export const getLinodeConfigResponseSchema = z.object({
     comments: z.string().nullable(),
     devices: z.object({
         sda: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdb: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdc: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdd: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sde: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdf: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdg: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdh: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        })
+        }).nullable()
     }),
     helpers: z.object({
         devtmpfs_automount: z.boolean().default(false),
@@ -9568,6 +12645,16 @@ export const getLinodeConfigResponseSchema = z.object({
                 z.enum(['any'])
             ]).nullable(),
             vpc: z.string().nullable()
+        }).optional(),
+        ipv6: z.object({
+            is_public: z.boolean().default(false),
+            ranges: z.array(z.object({
+                range: z.string().default('auto')
+            })).default([]),
+            slaac: z.array(z.object({
+                address: z.ipv6().readonly().optional(),
+                range: z.string().default('auto')
+            })).min(0).max(1)
         }).optional(),
         label: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/).nullish(),
         primary: z.boolean().optional(),
@@ -9593,39 +12680,40 @@ export const getLinodeConfigResponseSchema = z.object({
 
 export const zPutLinodeConfigBody = z.object({
     comments: z.string().nullish(),
+    created: z.string().readonly().optional(),
     devices: z.object({
         sda: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
-        }).optional(),
+        }).nullish(),
         sdb: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
-        }).optional(),
+        }).nullish(),
         sdc: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
-        }).optional(),
+        }).nullish(),
         sdd: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
-        }).optional(),
+        }).nullish(),
         sde: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
-        }).optional(),
+        }).nullish(),
         sdf: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
-        }).optional(),
+        }).nullish(),
         sdg: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
-        }).optional(),
+        }).nullish(),
         sdh: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
-        }).optional()
+        }).nullish()
     }).optional(),
     helpers: z.object({
         devtmpfs_automount: z.boolean().optional().default(false),
@@ -9635,37 +12723,51 @@ export const zPutLinodeConfigBody = z.object({
         updatedb_disabled: z.boolean().optional()
     }).optional(),
     id: z.int().readonly().optional(),
-    interfaces: z.array(z.object({
-        active: z.boolean().readonly().optional(),
-        id: z.int().readonly().optional(),
-        ip_ranges: z.array(z.string()).nullish(),
-        ipam_address: z.string().nullish(),
-        ipv4: z.object({
-            nat_1_1: z.union([
-                z.string().min(1),
-                z.enum(['any'])
-            ]).nullish(),
-            vpc: z.string().nullish()
-        }).optional(),
-        label: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/).nullish(),
-        primary: z.boolean().optional(),
-        purpose: z.enum([
-            'public',
-            'vlan',
-            'vpc'
-        ]),
-        subnet_id: z.int().nullish(),
-        vpc_id: z.int().readonly().nullish()
-    })).min(1).max(3).optional(),
+    interfaces: z.array(z.union([
+        z.object({
+            primary: z.boolean().optional(),
+            purpose: z.enum(['public'])
+        }),
+        z.object({
+            ip_ranges: z.array(z.string()).nullish(),
+            ipv4: z.object({
+                nat_1_1: z.union([
+                    z.string().min(1),
+                    z.enum(['any'])
+                ]).nullish(),
+                vpc: z.string().nullish()
+            }).optional(),
+            ipv6: z.object({
+                is_public: z.boolean().optional().default(false),
+                ranges: z.array(z.object({
+                    range: z.string().nullable().default('auto')
+                })).optional().default([]),
+                slaac: z.array(z.object({
+                    address: z.ipv6().readonly().optional(),
+                    range: z.string().default('auto')
+                })).min(0).max(1).optional()
+            }).optional(),
+            primary: z.boolean().optional(),
+            purpose: z.enum(['vpc']),
+            subnet_id: z.int().nullish()
+        }),
+        z.object({
+            ipam_address: z.string().nullish(),
+            label: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/).nullable(),
+            primary: z.boolean().optional(),
+            purpose: z.enum(['vlan'])
+        })
+    ])).min(1).max(3).optional(),
     kernel: z.string().optional().default('linode/latest-64bit'),
     label: z.string().min(1).max(48).optional(),
     memory_limit: z.int().optional(),
-    root_device: z.string().regex(/a-z, A-Z, 0-9, \/, _, -/).optional(),
+    root_device: z.string().regex(/^[a-zA-Z0-9\/_-]+$/).optional(),
     run_level: z.enum([
         'default',
         'single',
         'binbash'
     ]).optional(),
+    updated: z.string().readonly().optional(),
     virt_mode: z.enum(['paravirt', 'fullvirt']).optional()
 });
 
@@ -9681,37 +12783,37 @@ export const putLinodeConfigResponseSchema = z.object({
     comments: z.string().nullable(),
     devices: z.object({
         sda: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdb: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdc: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdd: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sde: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdf: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdg: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        }),
+        }).nullable(),
         sdh: z.object({
-            disk_id: z.int(),
+            disk_id: z.int().nullable(),
             volume_id: z.int().nullable()
-        })
+        }).nullable()
     }),
     helpers: z.object({
         devtmpfs_automount: z.boolean().default(false),
@@ -9732,6 +12834,16 @@ export const putLinodeConfigResponseSchema = z.object({
                 z.enum(['any'])
             ]).nullable(),
             vpc: z.string().nullable()
+        }).optional(),
+        ipv6: z.object({
+            is_public: z.boolean().default(false),
+            ranges: z.array(z.object({
+                range: z.string().default('auto')
+            })).default([]),
+            slaac: z.array(z.object({
+                address: z.ipv6().readonly().optional(),
+                range: z.string().default('auto')
+            })).min(0).max(1)
         }).optional(),
         label: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/).nullish(),
         primary: z.boolean().optional(),
@@ -9761,32 +12873,9 @@ export const zGetLinodeConfigInterfacesPath = z.object({
 });
 
 /**
- * `interfaces` is applicable only to legacy configuration profiles and does not apply to [Linode interfaces](https://techdocs.akamai.com/linode-api/reference/post-linode-interface).
- *
- * From one to three network interfaces to add to this Linode's configuration profile. The position in the array determines which of the Linode's network interfaces is configured:
- *
- * - First [0]:  `eth0`
- * - Second [1]: `eth1`
- * - Third [2]:  `eth2`
- *
- * When updating a Linode's legacy interfaces, _each interface must be redefined_. An empty `interfaces` array results in a default `public` type interface configuration only.
- *
- * If no public Interface is configured, public IP addresses are still assigned to the Linode but will not be usable without manual configuration.
- *
- * > 📘
- * >
- * > Changes to Linode Interface configurations can be enabled by rebooting the Linode.
- *
- * `vpc` details
- *
- * See the [VPC documentation](https://www.linode.com/docs/products/networking/vpc/#technical-specifications) guide for its specifications and limitations.
- *
- * `vlan` details
- *
- * - Only Next Generation Network (NGN) data centers support VLANs. Run the [List regions](https://techdocs.akamai.com/linode-api/reference/get-regions) operation to view the capabilities of data center regions. If a VLAN is attached to your Linode and you attempt to migrate or clone it to a non-NGN data center, the migration or cloning will not initiate. If a Linode cannot be migrated or cloned because of an incompatibility, you will be prompted to select a different data center or contact support.
- * - See the [VLANs Overview](https://www.linode.com/docs/products/networking/vlans/#technical-specifications) guide to view additional specifications and limitations.
+ * The network interface to apply to this Linode's configuration profile.
  */
-export const getLinodeConfigInterfacesResponseSchema = z.array(z.object({
+export const getLinodeConfigInterfacesResponseSchema = z.object({
     active: z.boolean().readonly().optional(),
     id: z.int().readonly().optional(),
     ip_ranges: z.array(z.string()).nullish(),
@@ -9798,31 +12887,15 @@ export const getLinodeConfigInterfacesResponseSchema = z.array(z.object({
         ]).nullable(),
         vpc: z.string().nullable()
     }).optional(),
-    label: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/).nullish(),
-    primary: z.boolean().optional(),
-    purpose: z.enum([
-        'public',
-        'vlan',
-        'vpc'
-    ]),
-    subnet_id: z.int().nullish(),
-    vpc_id: z.int().readonly().nullish()
-})).min(1).max(3);
-
-/**
- * The network interface to apply to this Linode's configuration profile.
- */
-export const zPostLinodeConfigInterfaceBody = z.object({
-    active: z.boolean().readonly().optional(),
-    id: z.int().readonly().optional(),
-    ip_ranges: z.array(z.string()).nullish(),
-    ipam_address: z.string().nullish(),
-    ipv4: z.object({
-        nat_1_1: z.union([
-            z.string().min(1),
-            z.enum(['any'])
-        ]).nullish(),
-        vpc: z.string().nullish()
+    ipv6: z.object({
+        is_public: z.boolean().default(false),
+        ranges: z.array(z.object({
+            range: z.string().default('auto')
+        })).default([]),
+        slaac: z.array(z.object({
+            address: z.ipv6().readonly().optional(),
+            range: z.string().default('auto')
+        })).min(0).max(1)
     }).optional(),
     label: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/).nullish(),
     primary: z.boolean().optional(),
@@ -9834,6 +12907,42 @@ export const zPostLinodeConfigInterfaceBody = z.object({
     subnet_id: z.int().nullish(),
     vpc_id: z.int().readonly().nullish()
 });
+
+export const zPostLinodeConfigInterfaceBody = z.record(z.string(), z.unknown()).and(z.union([
+    z.object({
+        primary: z.boolean().optional(),
+        purpose: z.enum(['public'])
+    }),
+    z.object({
+        ip_ranges: z.array(z.string()).nullish(),
+        ipv4: z.object({
+            nat_1_1: z.union([
+                z.string().min(1),
+                z.enum(['any'])
+            ]).nullish(),
+            vpc: z.string().nullish()
+        }).optional(),
+        ipv6: z.object({
+            is_public: z.boolean().optional().default(false),
+            ranges: z.array(z.object({
+                range: z.string().nullable().default('auto')
+            })).optional().default([]),
+            slaac: z.array(z.object({
+                address: z.ipv6().readonly().optional(),
+                range: z.string().default('auto')
+            })).min(0).max(1).optional()
+        }).optional(),
+        primary: z.boolean().optional(),
+        purpose: z.enum(['vpc']),
+        subnet_id: z.int().nullish()
+    }),
+    z.object({
+        ipam_address: z.string().nullish(),
+        label: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/).nullable(),
+        primary: z.boolean().optional(),
+        purpose: z.enum(['vlan'])
+    })
+]));
 
 export const zPostLinodeConfigInterfacePath = z.object({
     linodeId: z.int(),
@@ -9855,6 +12964,16 @@ export const postLinodeConfigInterfaceResponseSchema = z.object({
         ]).nullable(),
         vpc: z.string().nullable()
     }).optional(),
+    ipv6: z.object({
+        is_public: z.boolean().default(false),
+        ranges: z.array(z.object({
+            range: z.string().default('auto')
+        })).default([]),
+        slaac: z.array(z.object({
+            address: z.ipv6().readonly().optional(),
+            range: z.string().default('auto')
+        })).min(0).max(1)
+    }).optional(),
     label: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/).nullish(),
     primary: z.boolean().optional(),
     purpose: z.enum([
@@ -9870,7 +12989,7 @@ export const postLinodeConfigInterfaceResponseSchema = z.object({
  * Linode Configuration Interfaces Order request object.
  */
 export const zPostLinodeConfigInterfacesBody = z.object({
-    ids: z.array(z.int().readonly())
+    ids: z.array(z.int())
 });
 
 export const zPostLinodeConfigInterfacesPath = z.object({
@@ -9915,6 +13034,16 @@ export const getLinodeConfigInterfaceResponseSchema = z.object({
         ]).nullable(),
         vpc: z.string().nullable()
     }).optional(),
+    ipv6: z.object({
+        is_public: z.boolean().default(false),
+        ranges: z.array(z.object({
+            range: z.string().default('auto')
+        })).default([]),
+        slaac: z.array(z.object({
+            address: z.ipv6().readonly().optional(),
+            range: z.string().default('auto')
+        })).min(0).max(1)
+    }).optional(),
     label: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/).nullish(),
     primary: z.boolean().optional(),
     purpose: z.enum([
@@ -9938,6 +13067,16 @@ export const zPutLinodeConfigInterfaceBody = z.object({
         ]).nullish(),
         vpc: z.string().nullish()
     }).optional(),
+    ipv6: z.object({
+        is_public: z.boolean().optional().default(false),
+        ranges: z.array(z.object({
+            range: z.string().optional().default('auto')
+        })).optional().default([]),
+        slaac: z.array(z.object({
+            address: z.ipv6().readonly().optional(),
+            range: z.string().default('auto')
+        })).min(0).max(1).optional()
+    }).optional(),
     primary: z.boolean().optional()
 });
 
@@ -9959,6 +13098,16 @@ export const putLinodeConfigInterfaceResponseSchema = z.object({
         nat_1_1: z.string().nullable(),
         vpc: z.string().nullable()
     }).optional(),
+    ipv6: z.object({
+        is_public: z.boolean().default(false),
+        ranges: z.array(z.object({
+            range: z.string().default('auto')
+        })),
+        slaac: z.array(z.object({
+            address: z.ipv6().readonly().optional().default('auto'),
+            range: z.string().default('auto')
+        })).min(0).max(1)
+    }).nullish(),
     label: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/).nullish(),
     primary: z.boolean().optional(),
     purpose: z.enum([
@@ -9984,8 +13133,8 @@ export const zGetLinodeDisksQuery = z.object({
  */
 export const getLinodeDisksResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
-        disk_encryption: z.string().readonly().default('enabled'),
+        created: z.string().readonly(),
+        disk_encryption: z.enum(['enabled', 'disabled']).readonly(),
         filesystem: z.enum([
             'raw',
             'swap',
@@ -10002,16 +13151,13 @@ export const getLinodeDisksResponseSchema = z.object({
             'not ready',
             'deleting'
         ]).readonly(),
-        updated: z.iso.datetime().readonly()
+        updated: z.string().readonly()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
 });
 
-/**
- * Disk object request.
- */
 export const zPostAddLinodeDiskBody = z.object({
     authorized_keys: z.array(z.string()).optional(),
     authorized_users: z.array(z.string()).optional(),
@@ -10026,10 +13172,10 @@ export const zPostAddLinodeDiskBody = z.object({
     image: z.string().nullish(),
     label: z.string().min(1).max(48).optional(),
     root_pass: z.string().min(7).max(128).optional(),
-    size: z.int(),
+    size: z.int().optional(),
     stackscript_data: z.record(z.string(), z.unknown()).optional(),
     stackscript_id: z.int().optional()
-});
+}).and(z.record(z.string(), z.unknown()));
 
 export const zPostAddLinodeDiskPath = z.object({
     linodeId: z.int()
@@ -10039,8 +13185,8 @@ export const zPostAddLinodeDiskPath = z.object({
  * Disk created.
  */
 export const postAddLinodeDiskResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    disk_encryption: z.string().readonly().default('enabled'),
+    created: z.string().readonly(),
+    disk_encryption: z.enum(['enabled', 'disabled']).readonly(),
     filesystem: z.enum([
         'raw',
         'swap',
@@ -10057,7 +13203,7 @@ export const postAddLinodeDiskResponseSchema = z.object({
         'not ready',
         'deleting'
     ]).readonly(),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 export const zDeleteDiskPath = z.object({
@@ -10079,8 +13225,8 @@ export const zGetLinodeDiskPath = z.object({
  * Returns a single Disk object.
  */
 export const getLinodeDiskResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    disk_encryption: z.string().readonly().default('enabled'),
+    created: z.string().readonly(),
+    disk_encryption: z.enum(['enabled', 'disabled']).readonly(),
     filesystem: z.enum([
         'raw',
         'swap',
@@ -10097,12 +13243,9 @@ export const getLinodeDiskResponseSchema = z.object({
         'not ready',
         'deleting'
     ]).readonly(),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
-/**
- * Updates the parameters of a single Disk.
- */
 export const zPutDiskBody = z.object({
     label: z.string().min(1).max(48).optional()
 });
@@ -10116,8 +13259,8 @@ export const zPutDiskPath = z.object({
  * The updated Disk.
  */
 export const putDiskResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    disk_encryption: z.string().readonly().default('enabled'),
+    created: z.string().readonly(),
+    disk_encryption: z.enum(['enabled', 'disabled']).readonly(),
     filesystem: z.enum([
         'raw',
         'swap',
@@ -10134,7 +13277,7 @@ export const putDiskResponseSchema = z.object({
         'not ready',
         'deleting'
     ]).readonly(),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 export const zPostCloneLinodeDiskPath = z.object({
@@ -10146,8 +13289,8 @@ export const zPostCloneLinodeDiskPath = z.object({
  * Disk clone initiated.
  */
 export const postCloneLinodeDiskResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    disk_encryption: z.string().readonly().default('enabled'),
+    created: z.string().readonly(),
+    disk_encryption: z.enum(['enabled', 'disabled']).readonly(),
     filesystem: z.enum([
         'raw',
         'swap',
@@ -10164,12 +13307,9 @@ export const postCloneLinodeDiskResponseSchema = z.object({
         'not ready',
         'deleting'
     ]).readonly(),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
-/**
- * The new password.
- */
 export const zPostResetDiskPasswordBody = z.object({
     password: z.string()
 });
@@ -10184,9 +13324,6 @@ export const zPostResetDiskPasswordPath = z.object({
  */
 export const postResetDiskPasswordResponseSchema = z.record(z.string(), z.unknown());
 
-/**
- * The new size of the Disk.
- */
 export const zPostResizeDiskBody = z.object({
     size: z.int().gte(1)
 });
@@ -10215,10 +13352,10 @@ export const zGetLinodeFirewallsQuery = z.object({
  */
 export const getLinodeFirewallsResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         entities: z.array(z.object({
             id: z.int(),
-            label: z.string().readonly(),
+            label: z.string().readonly().nullable(),
             parent_entity: z.object({
                 id: z.int(),
                 label: z.string(),
@@ -10236,42 +13373,50 @@ export const getLinodeFirewallsResponseSchema = z.object({
         id: z.int().readonly(),
         label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
         rules: z.object({
-            fingerprint: z.string().readonly(),
-            inbound: z.array(z.object({
-                action: z.enum(['ACCEPT', 'DROP']),
-                addresses: z.object({
-                    ipv4: z.array(z.string()),
-                    ipv6: z.array(z.string())
-                }),
-                description: z.string().min(1).max(100),
-                label: z.string().min(3).max(32),
-                ports: z.string().nullable(),
-                protocol: z.enum([
-                    'TCP',
-                    'UDP',
-                    'ICMP',
-                    'IPENCAP'
-                ])
-            })),
+            fingerprint: z.string().readonly().optional(),
+            inbound: z.array(z.union([z.object({
+                    action: z.enum(['ACCEPT', 'DROP']),
+                    addresses: z.object({
+                        ipv4: z.array(z.string()),
+                        ipv6: z.array(z.string())
+                    }),
+                    description: z.string().min(1).max(100).optional(),
+                    label: z.string().min(3).max(32).optional(),
+                    ports: z.string().nullish(),
+                    protocol: z.union([
+                        z.literal('TCP'),
+                        z.literal('UDP'),
+                        z.literal('ICMP'),
+                        z.literal('IPENCAP'),
+                        z.literal('ALL'),
+                        z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                    ])
+                }), z.object({
+                    ruleset: z.int()
+                })])).optional(),
             inbound_policy: z.enum(['ACCEPT', 'DROP']),
-            outbound: z.array(z.object({
-                action: z.enum(['ACCEPT', 'DROP']),
-                addresses: z.object({
-                    ipv4: z.array(z.string()),
-                    ipv6: z.array(z.string())
-                }),
-                description: z.string().min(1).max(100),
-                label: z.string().min(3).max(32),
-                ports: z.string().nullable(),
-                protocol: z.enum([
-                    'TCP',
-                    'UDP',
-                    'ICMP',
-                    'IPENCAP'
-                ])
-            })),
+            outbound: z.array(z.union([z.object({
+                    action: z.enum(['ACCEPT', 'DROP']),
+                    addresses: z.object({
+                        ipv4: z.array(z.string()),
+                        ipv6: z.array(z.string())
+                    }),
+                    description: z.string().min(1).max(100).optional(),
+                    label: z.string().min(3).max(32).optional(),
+                    ports: z.string().nullish(),
+                    protocol: z.union([
+                        z.literal('TCP'),
+                        z.literal('UDP'),
+                        z.literal('ICMP'),
+                        z.literal('IPENCAP'),
+                        z.literal('ALL'),
+                        z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                    ])
+                }), z.object({
+                    ruleset: z.int()
+                })])).optional(),
             outbound_policy: z.enum(['ACCEPT', 'DROP']),
-            version: z.int().readonly()
+            version: z.int().readonly().optional()
         }),
         status: z.enum([
             'enabled',
@@ -10279,7 +13424,7 @@ export const getLinodeFirewallsResponseSchema = z.object({
             'deleted'
         ]).readonly(),
         tags: z.array(z.string()),
-        updated: z.iso.datetime().readonly()
+        updated: z.string().readonly()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
@@ -10307,10 +13452,10 @@ export const zPutLinodeFirewallsQuery = z.object({
  */
 export const putLinodeFirewallsResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         entities: z.array(z.object({
             id: z.int(),
-            label: z.string().readonly(),
+            label: z.string().readonly().nullable(),
             parent_entity: z.object({
                 id: z.int(),
                 label: z.string(),
@@ -10328,42 +13473,50 @@ export const putLinodeFirewallsResponseSchema = z.object({
         id: z.int().readonly(),
         label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
         rules: z.object({
-            fingerprint: z.string().readonly(),
-            inbound: z.array(z.object({
-                action: z.enum(['ACCEPT', 'DROP']),
-                addresses: z.object({
-                    ipv4: z.array(z.string()),
-                    ipv6: z.array(z.string())
-                }),
-                description: z.string().min(1).max(100),
-                label: z.string().min(3).max(32),
-                ports: z.string().nullable(),
-                protocol: z.enum([
-                    'TCP',
-                    'UDP',
-                    'ICMP',
-                    'IPENCAP'
-                ])
-            })),
+            fingerprint: z.string().readonly().optional(),
+            inbound: z.array(z.union([z.object({
+                    action: z.enum(['ACCEPT', 'DROP']),
+                    addresses: z.object({
+                        ipv4: z.array(z.string()),
+                        ipv6: z.array(z.string())
+                    }),
+                    description: z.string().min(1).max(100).optional(),
+                    label: z.string().min(3).max(32).optional(),
+                    ports: z.string().nullish(),
+                    protocol: z.union([
+                        z.literal('TCP'),
+                        z.literal('UDP'),
+                        z.literal('ICMP'),
+                        z.literal('IPENCAP'),
+                        z.literal('ALL'),
+                        z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                    ])
+                }), z.object({
+                    ruleset: z.int()
+                })])).optional(),
             inbound_policy: z.enum(['ACCEPT', 'DROP']),
-            outbound: z.array(z.object({
-                action: z.enum(['ACCEPT', 'DROP']),
-                addresses: z.object({
-                    ipv4: z.array(z.string()),
-                    ipv6: z.array(z.string())
-                }),
-                description: z.string().min(1).max(100),
-                label: z.string().min(3).max(32),
-                ports: z.string().nullable(),
-                protocol: z.enum([
-                    'TCP',
-                    'UDP',
-                    'ICMP',
-                    'IPENCAP'
-                ])
-            })),
+            outbound: z.array(z.union([z.object({
+                    action: z.enum(['ACCEPT', 'DROP']),
+                    addresses: z.object({
+                        ipv4: z.array(z.string()),
+                        ipv6: z.array(z.string())
+                    }),
+                    description: z.string().min(1).max(100).optional(),
+                    label: z.string().min(3).max(32).optional(),
+                    ports: z.string().nullish(),
+                    protocol: z.union([
+                        z.literal('TCP'),
+                        z.literal('UDP'),
+                        z.literal('ICMP'),
+                        z.literal('IPENCAP'),
+                        z.literal('ALL'),
+                        z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                    ])
+                }), z.object({
+                    ruleset: z.int()
+                })])).optional(),
             outbound_policy: z.enum(['ACCEPT', 'DROP']),
-            version: z.int().readonly()
+            version: z.int().readonly().optional()
         }),
         status: z.enum([
             'enabled',
@@ -10371,7 +13524,7 @@ export const putLinodeFirewallsResponseSchema = z.object({
             'deleted'
         ]).readonly(),
         tags: z.array(z.string()),
-        updated: z.iso.datetime().readonly()
+        updated: z.string().readonly()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
@@ -10392,93 +13545,126 @@ export const zGetLinodeInterfacesPath = z.object({
 });
 
 /**
- * A list of all the interfaces available for a Linode.
+ * One of the following interface types: VPC, public, or VLAN.
  */
-export const getLinodeInterfacesResponseSchema = z.object({
-    interfaces: z.array(z.union([
-        z.object({
-            created: z.iso.datetime(),
-            default_route: z.object({
-                ipv4: z.boolean().default(false),
-                ipv6: z.boolean().default(false)
-            }).nullable(),
-            id: z.int().readonly(),
-            mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
-            public: z.object({
-                ipv4: z.object({
-                    addresses: z.array(z.object({
-                        address: z.string(),
-                        primary: z.boolean()
-                    })),
-                    shared: z.array(z.object({
-                        address: z.string(),
-                        linode_id: z.string()
-                    }))
-                }),
-                ipv6: z.object({
-                    ranges: z.array(z.object({
-                        range: z.string(),
-                        route_target: z.string()
-                    })),
-                    shared: z.array(z.object({
-                        range: z.string(),
-                        route_target: z.string()
-                    })),
-                    slaac: z.array(z.object({
-                        address: z.string(),
-                        prefix: z.int()
-                    }))
-                })
+export const getLinodeInterfacesResponseSchema = z.union([
+    z.object({
+        created: z.string(),
+        default_route: z.object({
+            ipv4: z.boolean().default(false),
+            ipv6: z.boolean().default(false)
+        }).nullable(),
+        id: z.int().readonly(),
+        mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
+        public: z.object({
+            ipv4: z.object({
+                addresses: z.array(z.object({
+                    address: z.string(),
+                    primary: z.boolean()
+                })),
+                shared: z.array(z.object({
+                    address: z.string(),
+                    linode_id: z.int()
+                }))
             }),
-            updated: z.iso.datetime(),
-            version: z.int(),
-            vlan: z.record(z.string(), z.unknown()).nullable(),
-            vpc: z.record(z.string(), z.never()).nullable()
-        }),
-        z.object({
-            created: z.iso.datetime(),
-            id: z.int().readonly(),
-            mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
-            public: z.record(z.string(), z.unknown()).nullable(),
-            updated: z.iso.datetime(),
-            version: z.int(),
-            vlan: z.object({
-                ipam_address: z.string().nullable(),
-                vlan_label: z.string()
-            }),
-            vpc: z.record(z.string(), z.unknown()).nullable()
-        }),
-        z.object({
-            created: z.iso.datetime(),
-            default_route: z.object({
-                ipv4: z.boolean().default(false)
-            }),
-            id: z.int().readonly(),
-            mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
-            public: z.record(z.string(), z.never()).nullable(),
-            updated: z.iso.datetime(),
-            version: z.int(),
-            vlan: z.record(z.string(), z.never()).nullable(),
-            vpc: z.object({
-                ipv4: z.object({
-                    addresses: z.array(z.object({
-                        address: z.string(),
-                        nat_1_1_address: z.string().nullable(),
-                        primary: z.boolean()
-                    })),
-                    ranges: z.array(z.object({
-                        range: z.string()
-                    }))
-                }),
-                subnet_id: z.int(),
-                vpc_id: z.int()
+            ipv6: z.object({
+                ranges: z.array(z.object({
+                    range: z.string(),
+                    route_target: z.string()
+                })),
+                shared: z.array(z.object({
+                    range: z.string(),
+                    route_target: z.string().nullable()
+                })),
+                slaac: z.array(z.object({
+                    address: z.string(),
+                    prefix: z.int()
+                }))
             })
+        }),
+        rdma_vpc: z.record(z.string(), z.unknown()).nullable(),
+        updated: z.string(),
+        version: z.int(),
+        vlan: z.record(z.string(), z.unknown()).nullable(),
+        vpc: z.record(z.string(), z.unknown()).nullable()
+    }),
+    z.object({
+        created: z.string(),
+        default_route: z.object({
+            ipv4: z.boolean().default(false),
+            ipv6: z.boolean().default(false)
+        }).nullable(),
+        id: z.int().readonly(),
+        mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
+        public: z.record(z.string(), z.unknown()).nullable(),
+        rdma_vpc: z.record(z.string(), z.unknown()).nullable(),
+        updated: z.string(),
+        version: z.int(),
+        vlan: z.object({
+            ipam_address: z.string().nullable(),
+            vlan_label: z.string()
+        }),
+        vpc: z.record(z.string(), z.unknown()).nullable()
+    }),
+    z.object({
+        created: z.string(),
+        default_route: z.object({
+            ipv4: z.boolean().default(false)
+        }),
+        id: z.int().readonly(),
+        mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
+        public: z.record(z.string(), z.unknown()).nullable(),
+        rdma_vpc: z.record(z.string(), z.unknown()).nullable(),
+        updated: z.string(),
+        version: z.int(),
+        vlan: z.record(z.string(), z.unknown()).nullable(),
+        vpc: z.object({
+            ipv4: z.object({
+                addresses: z.array(z.object({
+                    address: z.string(),
+                    nat_1_1_address: z.string().nullable(),
+                    primary: z.boolean()
+                })),
+                natgateway: z.object({
+                    addresses: z.array(z.ipv4()),
+                    id: z.int(),
+                    label: z.string()
+                }).nullable(),
+                ranges: z.array(z.object({
+                    range: z.string()
+                }))
+            }),
+            ipv6: z.object({
+                is_public: z.boolean().default(false),
+                ranges: z.array(z.object({
+                    range: z.string().default('auto')
+                })).default([]),
+                slaac: z.array(z.object({
+                    address: z.ipv6().readonly(),
+                    range: z.string().default('auto')
+                })).min(0).max(1)
+            }).nullable(),
+            subnet_id: z.int(),
+            vpc_id: z.int()
         })
-    ]))
-});
+    }),
+    z.object({
+        created: z.string(),
+        default_route: z.object({
+            ipv4: z.literal(false).default(false)
+        }),
+        id: z.int().readonly(),
+        mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
+        public: z.record(z.string(), z.unknown()).nullable(),
+        updated: z.string(),
+        version: z.int(),
+        vlan: z.record(z.string(), z.unknown()).nullable(),
+        vpc: z.record(z.string(), z.unknown()).nullable()
+    })
+]);
 
 /**
- * Defines Linode interfaces. You can configure interfaces for one of the following types: `vpc`, `public`, or `vlan`. Any other type must either be omitted or set to `null`.
+ * Defines Linode interfaces. You can configure interfaces for one of the following types: `vpc`, `public`, or `vlan`.
  */
 export const zPostLinodeInterfaceBody = z.union([
     z.object({
@@ -10486,14 +13672,14 @@ export const zPostLinodeInterfaceBody = z.union([
             ipv4: z.boolean().nullish(),
             ipv6: z.boolean().nullish()
         }).optional(),
-        firewall_id: z.int().nullish(),
+        firewall_id: z.int().gte(-1).nullish(),
         public: z.object({
             ipv4: z.object({
                 addresses: z.array(z.object({
                     address: z.union([
                         z.string().min(1),
                         z.enum(['auto']),
-                        z.string()
+                        z.array(z.string()).max(0)
                     ]).optional(),
                     primary: z.boolean().optional().default(false)
                 })).optional()
@@ -10501,7 +13687,7 @@ export const zPostLinodeInterfaceBody = z.union([
             ipv6: z.object({
                 ranges: z.array(z.object({
                     range: z.string()
-                })).optional()
+                })).optional().default([])
             }).optional()
         }).nullish()
     }),
@@ -10515,7 +13701,7 @@ export const zPostLinodeInterfaceBody = z.union([
         default_route: z.object({
             ipv4: z.boolean().nullish()
         }).optional(),
-        firewall_id: z.int().nullish(),
+        firewall_id: z.int().gte(-1).nullish(),
         vpc: z.object({
             ipv4: z.object({
                 addresses: z.array(z.object({
@@ -10531,8 +13717,18 @@ export const zPostLinodeInterfaceBody = z.union([
                 })).optional(),
                 ranges: z.array(z.object({
                     range: z.string()
-                })).optional()
+                })).optional().default([])
             }).optional(),
+            ipv6: z.object({
+                is_public: z.boolean().optional().default(false),
+                ranges: z.array(z.object({
+                    range: z.string().nullable().default('auto')
+                })).optional().default([]),
+                slaac: z.array(z.object({
+                    address: z.ipv6().readonly().optional(),
+                    range: z.string().default('auto')
+                })).min(0).max(1).optional()
+            }).nullish(),
             subnet_id: z.int()
         }).nullish()
     })
@@ -10543,88 +13739,112 @@ export const zPostLinodeInterfacePath = z.object({
 });
 
 /**
- * One of the following interface types: VPC, public, or VLAN.
+ * The Linode interface was successfully added.
  */
-export const postLinodeInterfaceResponseSchema = z.union([
-    z.object({
-        created: z.iso.datetime(),
-        default_route: z.object({
-            ipv4: z.boolean().default(false),
-            ipv6: z.boolean().default(false)
-        }).nullable(),
-        id: z.int().readonly(),
-        mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
-        public: z.object({
-            ipv4: z.object({
-                addresses: z.array(z.object({
-                    address: z.string(),
-                    primary: z.boolean()
-                })),
-                shared: z.array(z.object({
-                    address: z.string(),
-                    linode_id: z.string()
-                }))
+export const postLinodeInterfaceResponseSchema = z.object({
+    interfaces: z.array(z.union([
+        z.object({
+            created: z.string(),
+            default_route: z.object({
+                ipv4: z.boolean().default(false),
+                ipv6: z.boolean().default(false)
+            }).nullable(),
+            id: z.int().readonly(),
+            mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
+            public: z.object({
+                ipv4: z.object({
+                    addresses: z.array(z.object({
+                        address: z.string(),
+                        primary: z.boolean()
+                    })),
+                    shared: z.array(z.object({
+                        address: z.string(),
+                        linode_id: z.int()
+                    }))
+                }),
+                ipv6: z.object({
+                    ranges: z.array(z.object({
+                        range: z.string(),
+                        route_target: z.string()
+                    })),
+                    shared: z.array(z.object({
+                        range: z.string(),
+                        route_target: z.string().nullable()
+                    })),
+                    slaac: z.array(z.object({
+                        address: z.string(),
+                        prefix: z.int()
+                    }))
+                })
             }),
-            ipv6: z.object({
-                ranges: z.array(z.object({
-                    range: z.string(),
-                    route_target: z.string()
-                })),
-                shared: z.array(z.object({
-                    range: z.string(),
-                    route_target: z.string()
-                })),
-                slaac: z.array(z.object({
-                    address: z.string(),
-                    prefix: z.int()
-                }))
+            rdma_vpc: z.record(z.string(), z.unknown()).nullable(),
+            updated: z.string(),
+            version: z.int(),
+            vlan: z.record(z.string(), z.unknown()).nullable(),
+            vpc: z.record(z.string(), z.unknown()).nullable()
+        }),
+        z.object({
+            created: z.string(),
+            default_route: z.object({
+                ipv4: z.boolean().default(false),
+                ipv6: z.boolean().default(false)
+            }).nullable(),
+            id: z.int().readonly(),
+            mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
+            public: z.record(z.string(), z.unknown()).nullable(),
+            rdma_vpc: z.record(z.string(), z.unknown()).nullable(),
+            updated: z.string(),
+            version: z.int(),
+            vlan: z.object({
+                ipam_address: z.string().nullable(),
+                vlan_label: z.string()
+            }),
+            vpc: z.record(z.string(), z.unknown()).nullable()
+        }),
+        z.object({
+            created: z.string(),
+            default_route: z.object({
+                ipv4: z.boolean().default(false)
+            }),
+            id: z.int().readonly(),
+            mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
+            public: z.record(z.string(), z.unknown()).nullable(),
+            rdma_vpc: z.record(z.string(), z.unknown()).nullable(),
+            updated: z.string(),
+            version: z.int(),
+            vlan: z.record(z.string(), z.unknown()).nullable(),
+            vpc: z.object({
+                ipv4: z.object({
+                    addresses: z.array(z.object({
+                        address: z.string(),
+                        nat_1_1_address: z.string().nullable(),
+                        primary: z.boolean()
+                    })),
+                    natgateway: z.object({
+                        addresses: z.array(z.ipv4()),
+                        id: z.int(),
+                        label: z.string()
+                    }).nullable(),
+                    ranges: z.array(z.object({
+                        range: z.string()
+                    }))
+                }),
+                ipv6: z.object({
+                    is_public: z.boolean().default(false),
+                    ranges: z.array(z.object({
+                        range: z.string().default('auto')
+                    })).default([]),
+                    slaac: z.array(z.object({
+                        address: z.ipv6().readonly(),
+                        range: z.string().default('auto')
+                    })).min(0).max(1)
+                }).nullable(),
+                subnet_id: z.int(),
+                vpc_id: z.int()
             })
-        }),
-        updated: z.iso.datetime(),
-        version: z.int(),
-        vlan: z.record(z.string(), z.unknown()).nullable(),
-        vpc: z.record(z.string(), z.never()).nullable()
-    }),
-    z.object({
-        created: z.iso.datetime(),
-        id: z.int().readonly(),
-        mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
-        public: z.record(z.string(), z.unknown()).nullable(),
-        updated: z.iso.datetime(),
-        version: z.int(),
-        vlan: z.object({
-            ipam_address: z.string().nullable(),
-            vlan_label: z.string()
-        }),
-        vpc: z.record(z.string(), z.unknown()).nullable()
-    }),
-    z.object({
-        created: z.iso.datetime(),
-        default_route: z.object({
-            ipv4: z.boolean().default(false)
-        }),
-        id: z.int().readonly(),
-        mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
-        public: z.record(z.string(), z.never()).nullable(),
-        updated: z.iso.datetime(),
-        version: z.int(),
-        vlan: z.record(z.string(), z.never()).nullable(),
-        vpc: z.object({
-            ipv4: z.object({
-                addresses: z.array(z.object({
-                    address: z.string(),
-                    nat_1_1_address: z.string().nullable(),
-                    primary: z.boolean()
-                })),
-                ranges: z.array(z.object({
-                    range: z.string()
-                }))
-            }),
-            subnet_id: z.int(),
-            vpc_id: z.int()
         })
-    })
-]);
+    ]))
+});
 
 export const zGetLinodeInterfaceHistoryPath = z.object({
     linodeId: z.int()
@@ -10635,7 +13855,7 @@ export const zGetLinodeInterfaceHistoryPath = z.object({
  */
 export const getLinodeInterfaceHistoryResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         interface_data: z.string(),
         interface_history_id: z.int().readonly(),
         interface_id: z.int().readonly(),
@@ -10655,10 +13875,11 @@ export const zGetLinodeInterfaceSettingsPath = z.object({
  * Linode interface settings.
  */
 export const getLinodeInterfaceSettingsResponseSchema = z.object({
+    allow_disruptive_networking_changes: z.union([z.literal('default'), z.literal(true)]).default('default'),
     default_route: z.object({
-        ipv4_eligible_interface_ids: z.array(z.int().readonly()),
+        ipv4_eligible_interface_ids: z.array(z.int()).readonly(),
         ipv4_interface_id: z.int().nullable().default(null),
-        ipv6_eligible_interface_ids: z.array(z.int().readonly()),
+        ipv6_eligible_interface_ids: z.array(z.int()).readonly(),
         ipv6_interface_id: z.int().nullable().default(null)
     }),
     network_helper: z.boolean()
@@ -10668,10 +13889,11 @@ export const getLinodeInterfaceSettingsResponseSchema = z.object({
  * Linode interface settings.
  */
 export const zPutLinodeInterfaceSettingsBody = z.object({
+    allow_disruptive_networking_changes: z.union([z.literal('default'), z.literal(true)]).optional().default('default'),
     default_route: z.object({
-        ipv4_eligible_interface_ids: z.array(z.int().readonly()).optional(),
+        ipv4_eligible_interface_ids: z.array(z.int()).readonly().optional(),
         ipv4_interface_id: z.int().nullish().default(null),
-        ipv6_eligible_interface_ids: z.array(z.int().readonly()).optional(),
+        ipv6_eligible_interface_ids: z.array(z.int()).readonly().optional(),
         ipv6_interface_id: z.int().nullish().default(null)
     }).optional(),
     network_helper: z.boolean().optional()
@@ -10685,10 +13907,11 @@ export const zPutLinodeInterfaceSettingsPath = z.object({
  * Linode interface settings.
  */
 export const putLinodeInterfaceSettingsResponseSchema = z.object({
+    allow_disruptive_networking_changes: z.union([z.literal('default'), z.literal(true)]).default('default'),
     default_route: z.object({
-        ipv4_eligible_interface_ids: z.array(z.int().readonly()),
+        ipv4_eligible_interface_ids: z.array(z.int()).readonly(),
         ipv4_interface_id: z.int().nullable().default(null),
-        ipv6_eligible_interface_ids: z.array(z.int().readonly()),
+        ipv6_eligible_interface_ids: z.array(z.int()).readonly(),
         ipv6_interface_id: z.int().nullable().default(null)
     }),
     network_helper: z.boolean()
@@ -10714,7 +13937,7 @@ export const zGetLinodeInterfacePath = z.object({
  */
 export const getLinodeInterfaceResponseSchema = z.union([
     z.object({
-        created: z.iso.datetime(),
+        created: z.string(),
         default_route: z.object({
             ipv4: z.boolean().default(false),
             ipv6: z.boolean().default(false)
@@ -10729,7 +13952,7 @@ export const getLinodeInterfaceResponseSchema = z.union([
                 })),
                 shared: z.array(z.object({
                     address: z.string(),
-                    linode_id: z.string()
+                    linode_id: z.int()
                 }))
             }),
             ipv6: z.object({
@@ -10739,7 +13962,7 @@ export const getLinodeInterfaceResponseSchema = z.union([
                 })),
                 shared: z.array(z.object({
                     range: z.string(),
-                    route_target: z.string()
+                    route_target: z.string().nullable()
                 })),
                 slaac: z.array(z.object({
                     address: z.string(),
@@ -10747,17 +13970,23 @@ export const getLinodeInterfaceResponseSchema = z.union([
                 }))
             })
         }),
-        updated: z.iso.datetime(),
+        rdma_vpc: z.record(z.string(), z.unknown()).nullable(),
+        updated: z.string(),
         version: z.int(),
         vlan: z.record(z.string(), z.unknown()).nullable(),
-        vpc: z.record(z.string(), z.never()).nullable()
+        vpc: z.record(z.string(), z.unknown()).nullable()
     }),
     z.object({
-        created: z.iso.datetime(),
+        created: z.string(),
+        default_route: z.object({
+            ipv4: z.boolean().default(false),
+            ipv6: z.boolean().default(false)
+        }).nullable(),
         id: z.int().readonly(),
         mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
         public: z.record(z.string(), z.unknown()).nullable(),
-        updated: z.iso.datetime(),
+        rdma_vpc: z.record(z.string(), z.unknown()).nullable(),
+        updated: z.string(),
         version: z.int(),
         vlan: z.object({
             ipam_address: z.string().nullable(),
@@ -10766,16 +13995,17 @@ export const getLinodeInterfaceResponseSchema = z.union([
         vpc: z.record(z.string(), z.unknown()).nullable()
     }),
     z.object({
-        created: z.iso.datetime(),
+        created: z.string(),
         default_route: z.object({
             ipv4: z.boolean().default(false)
         }),
         id: z.int().readonly(),
         mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
-        public: z.record(z.string(), z.never()).nullable(),
-        updated: z.iso.datetime(),
+        public: z.record(z.string(), z.unknown()).nullable(),
+        rdma_vpc: z.record(z.string(), z.unknown()).nullable(),
+        updated: z.string(),
         version: z.int(),
-        vlan: z.record(z.string(), z.never()).nullable(),
+        vlan: z.record(z.string(), z.unknown()).nullable(),
         vpc: z.object({
             ipv4: z.object({
                 addresses: z.array(z.object({
@@ -10783,13 +14013,41 @@ export const getLinodeInterfaceResponseSchema = z.union([
                     nat_1_1_address: z.string().nullable(),
                     primary: z.boolean()
                 })),
+                natgateway: z.object({
+                    addresses: z.array(z.ipv4()),
+                    id: z.int(),
+                    label: z.string()
+                }).nullable(),
                 ranges: z.array(z.object({
                     range: z.string()
                 }))
             }),
+            ipv6: z.object({
+                is_public: z.boolean().default(false),
+                ranges: z.array(z.object({
+                    range: z.string().default('auto')
+                })).default([]),
+                slaac: z.array(z.object({
+                    address: z.ipv6().readonly(),
+                    range: z.string().default('auto')
+                })).min(0).max(1)
+            }).nullable(),
             subnet_id: z.int(),
             vpc_id: z.int()
         })
+    }),
+    z.object({
+        created: z.string(),
+        default_route: z.object({
+            ipv4: z.literal(false).default(false)
+        }),
+        id: z.int().readonly(),
+        mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
+        public: z.record(z.string(), z.unknown()).nullable(),
+        updated: z.string(),
+        version: z.int(),
+        vlan: z.record(z.string(), z.unknown()).nullable(),
+        vpc: z.record(z.string(), z.unknown()).nullable()
     })
 ]);
 
@@ -10801,18 +14059,18 @@ export const zPutLinodeInterfaceBody = z.union([
         default_route: z.object({
             ipv4: z.boolean().nullish(),
             ipv6: z.boolean().nullish()
-        }).optional(),
+        }).nullish(),
         public: z.object({
             ipv4: z.object({
                 addresses: z.array(z.object({
                     address: z.string().optional().default('auto'),
                     primary: z.boolean().nullish()
-                })).optional()
+                })).nullish()
             }).optional(),
             ipv6: z.object({
                 ranges: z.array(z.object({
                     range: z.string().nullable().default(null)
-                })).optional()
+                })).nullish()
             }).optional()
         }).nullish()
     }),
@@ -10829,16 +14087,31 @@ export const zPutLinodeInterfaceBody = z.union([
         vpc: z.object({
             ipv4: z.object({
                 addresses: z.array(z.object({
-                    address: z.string().default('auto'),
+                    address: z.string().optional().default('auto'),
                     nat_1_1_address: z.string().nullish().default(null),
                     primary: z.boolean().nullish()
                 })).optional(),
                 ranges: z.array(z.object({
                     range: z.string().nullish().default(null)
-                })).optional()
-            }).optional(),
-            subnet_id: z.int()
+                })).optional().default([])
+            }).nullish(),
+            ipv6: z.object({
+                is_public: z.boolean().optional().default(false),
+                ranges: z.array(z.object({
+                    range: z.string().optional().default('auto')
+                })).optional().default([]),
+                slaac: z.array(z.object({
+                    range: z.string().optional().default('auto')
+                })).min(0).max(1).optional()
+            }).nullish(),
+            subnet_id: z.int().nullish()
         }).nullish()
+    }),
+    z.object({
+        default_route: z.object({
+            ipv4: z.boolean().nullish(),
+            ipv6: z.boolean().nullish()
+        }).optional()
     })
 ]);
 
@@ -10852,7 +14125,7 @@ export const zPutLinodeInterfacePath = z.object({
  */
 export const putLinodeInterfaceResponseSchema = z.union([
     z.object({
-        created: z.iso.datetime(),
+        created: z.string(),
         default_route: z.object({
             ipv4: z.boolean().default(false),
             ipv6: z.boolean().default(false)
@@ -10867,7 +14140,7 @@ export const putLinodeInterfaceResponseSchema = z.union([
                 })),
                 shared: z.array(z.object({
                     address: z.string(),
-                    linode_id: z.string()
+                    linode_id: z.int()
                 }))
             }),
             ipv6: z.object({
@@ -10877,7 +14150,7 @@ export const putLinodeInterfaceResponseSchema = z.union([
                 })),
                 shared: z.array(z.object({
                     range: z.string(),
-                    route_target: z.string()
+                    route_target: z.string().nullable()
                 })),
                 slaac: z.array(z.object({
                     address: z.string(),
@@ -10885,17 +14158,23 @@ export const putLinodeInterfaceResponseSchema = z.union([
                 }))
             })
         }),
-        updated: z.iso.datetime(),
+        rdma_vpc: z.record(z.string(), z.unknown()).nullable(),
+        updated: z.string(),
         version: z.int(),
         vlan: z.record(z.string(), z.unknown()).nullable(),
-        vpc: z.record(z.string(), z.never()).nullable()
+        vpc: z.record(z.string(), z.unknown()).nullable()
     }),
     z.object({
-        created: z.iso.datetime(),
+        created: z.string(),
+        default_route: z.object({
+            ipv4: z.boolean().default(false),
+            ipv6: z.boolean().default(false)
+        }).nullable(),
         id: z.int().readonly(),
         mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
         public: z.record(z.string(), z.unknown()).nullable(),
-        updated: z.iso.datetime(),
+        rdma_vpc: z.record(z.string(), z.unknown()).nullable(),
+        updated: z.string(),
         version: z.int(),
         vlan: z.object({
             ipam_address: z.string().nullable(),
@@ -10904,16 +14183,17 @@ export const putLinodeInterfaceResponseSchema = z.union([
         vpc: z.record(z.string(), z.unknown()).nullable()
     }),
     z.object({
-        created: z.iso.datetime(),
+        created: z.string(),
         default_route: z.object({
             ipv4: z.boolean().default(false)
         }),
         id: z.int().readonly(),
         mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
-        public: z.record(z.string(), z.never()).nullable(),
-        updated: z.iso.datetime(),
+        public: z.record(z.string(), z.unknown()).nullable(),
+        rdma_vpc: z.record(z.string(), z.unknown()).nullable(),
+        updated: z.string(),
         version: z.int(),
-        vlan: z.record(z.string(), z.never()).nullable(),
+        vlan: z.record(z.string(), z.unknown()).nullable(),
         vpc: z.object({
             ipv4: z.object({
                 addresses: z.array(z.object({
@@ -10921,13 +14201,41 @@ export const putLinodeInterfaceResponseSchema = z.union([
                     nat_1_1_address: z.string().nullable(),
                     primary: z.boolean()
                 })),
+                natgateway: z.object({
+                    addresses: z.array(z.ipv4()),
+                    id: z.int(),
+                    label: z.string()
+                }).nullable(),
                 ranges: z.array(z.object({
                     range: z.string()
                 }))
             }),
+            ipv6: z.object({
+                is_public: z.boolean().default(false),
+                ranges: z.array(z.object({
+                    range: z.string().default('auto')
+                })).default([]),
+                slaac: z.array(z.object({
+                    address: z.ipv6().readonly(),
+                    range: z.string().default('auto')
+                })).min(0).max(1)
+            }).nullable(),
             subnet_id: z.int(),
             vpc_id: z.int()
         })
+    }),
+    z.object({
+        created: z.string(),
+        default_route: z.object({
+            ipv4: z.literal(false).default(false)
+        }),
+        id: z.int().readonly(),
+        mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
+        public: z.record(z.string(), z.unknown()).nullable(),
+        updated: z.string(),
+        version: z.int(),
+        vlan: z.record(z.string(), z.unknown()).nullable(),
+        vpc: z.record(z.string(), z.unknown()).nullable()
     })
 ]);
 
@@ -10940,15 +14248,11 @@ export const zGetLinodeInterfaceFirewallsPath = z.object({
  * Returns a paginated list of firewalls assigned to an interface.
  */
 export const getLinodeInterfaceFirewallsResponseSchema = z.object({
-    page: z.int().readonly(),
-    pages: z.int().readonly(),
-    results: z.int().readonly()
-}).and(z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         entities: z.array(z.object({
             id: z.int(),
-            label: z.string().readonly(),
+            label: z.string().readonly().nullable(),
             parent_entity: z.object({
                 id: z.int(),
                 label: z.string(),
@@ -10966,42 +14270,50 @@ export const getLinodeInterfaceFirewallsResponseSchema = z.object({
         id: z.int().readonly(),
         label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
         rules: z.object({
-            fingerprint: z.string().readonly(),
-            inbound: z.array(z.object({
-                action: z.enum(['ACCEPT', 'DROP']),
-                addresses: z.object({
-                    ipv4: z.array(z.string()),
-                    ipv6: z.array(z.string())
-                }),
-                description: z.string().min(1).max(100),
-                label: z.string().min(3).max(32),
-                ports: z.string().nullable(),
-                protocol: z.enum([
-                    'TCP',
-                    'UDP',
-                    'ICMP',
-                    'IPENCAP'
-                ])
-            })),
+            fingerprint: z.string().readonly().optional(),
+            inbound: z.array(z.union([z.object({
+                    action: z.enum(['ACCEPT', 'DROP']),
+                    addresses: z.object({
+                        ipv4: z.array(z.string()),
+                        ipv6: z.array(z.string())
+                    }),
+                    description: z.string().min(1).max(100).optional(),
+                    label: z.string().min(3).max(32).optional(),
+                    ports: z.string().nullish(),
+                    protocol: z.union([
+                        z.literal('TCP'),
+                        z.literal('UDP'),
+                        z.literal('ICMP'),
+                        z.literal('IPENCAP'),
+                        z.literal('ALL'),
+                        z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                    ])
+                }), z.object({
+                    ruleset: z.int()
+                })])).optional(),
             inbound_policy: z.enum(['ACCEPT', 'DROP']),
-            outbound: z.array(z.object({
-                action: z.enum(['ACCEPT', 'DROP']),
-                addresses: z.object({
-                    ipv4: z.array(z.string()),
-                    ipv6: z.array(z.string())
-                }),
-                description: z.string().min(1).max(100),
-                label: z.string().min(3).max(32),
-                ports: z.string().nullable(),
-                protocol: z.enum([
-                    'TCP',
-                    'UDP',
-                    'ICMP',
-                    'IPENCAP'
-                ])
-            })),
+            outbound: z.array(z.union([z.object({
+                    action: z.enum(['ACCEPT', 'DROP']),
+                    addresses: z.object({
+                        ipv4: z.array(z.string()),
+                        ipv6: z.array(z.string())
+                    }),
+                    description: z.string().min(1).max(100).optional(),
+                    label: z.string().min(3).max(32).optional(),
+                    ports: z.string().nullish(),
+                    protocol: z.union([
+                        z.literal('TCP'),
+                        z.literal('UDP'),
+                        z.literal('ICMP'),
+                        z.literal('IPENCAP'),
+                        z.literal('ALL'),
+                        z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                    ])
+                }), z.object({
+                    ruleset: z.int()
+                })])).optional(),
             outbound_policy: z.enum(['ACCEPT', 'DROP']),
-            version: z.int().readonly()
+            version: z.int().readonly().optional()
         }),
         status: z.enum([
             'enabled',
@@ -11009,9 +14321,12 @@ export const getLinodeInterfaceFirewallsResponseSchema = z.object({
             'deleted'
         ]).readonly(),
         tags: z.array(z.string()),
-        updated: z.iso.datetime().readonly()
-    }))
-}));
+        updated: z.string().readonly()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
 
 export const zGetLinodeIpsPath = z.object({
     linodeId: z.int()
@@ -11035,6 +14350,16 @@ export const getLinodeIpsResponseSchema = z.object({
         })).readonly(),
         public: z.array(z.object({
             address: z.string().readonly(),
+            assigned_entity: z.object({
+                id: z.int(),
+                label: z.string(),
+                type: z.enum([
+                    'linode',
+                    'nodebalancer',
+                    'natgateway'
+                ]),
+                url: z.string()
+            }).readonly().nullable(),
             gateway: z.string().readonly().nullable(),
             interface_id: z.int().readonly().nullable(),
             linode_id: z.int().readonly(),
@@ -11042,6 +14367,7 @@ export const getLinodeIpsResponseSchema = z.object({
             public: z.boolean().readonly(),
             rdns: z.string().nullable(),
             region: z.string().readonly(),
+            reserved: z.boolean().readonly(),
             subnet_mask: z.string().readonly(),
             type: z.enum([
                 'ipv4',
@@ -11053,10 +14379,20 @@ export const getLinodeIpsResponseSchema = z.object({
                 address: z.ipv4(),
                 subnet_id: z.int(),
                 vpc_id: z.int().readonly()
-            })
+            }).nullable()
         })).readonly(),
         reserved: z.array(z.object({
             address: z.string().readonly(),
+            assigned_entity: z.object({
+                id: z.int(),
+                label: z.string(),
+                type: z.enum([
+                    'linode',
+                    'nodebalancer',
+                    'natgateway'
+                ]),
+                url: z.string()
+            }).readonly().nullable(),
             gateway: z.string().readonly().nullable(),
             interface_id: z.int().readonly().nullable(),
             linode_id: z.int().readonly(),
@@ -11064,7 +14400,9 @@ export const getLinodeIpsResponseSchema = z.object({
             public: z.boolean().readonly(),
             rdns: z.string().nullable(),
             region: z.string().readonly(),
+            reserved: z.boolean().readonly(),
             subnet_mask: z.string().readonly(),
+            tags: z.array(z.string()).readonly(),
             type: z.enum([
                 'ipv4',
                 'ipv6',
@@ -11079,6 +14417,16 @@ export const getLinodeIpsResponseSchema = z.object({
         })).readonly(),
         shared: z.array(z.object({
             address: z.string().readonly(),
+            assigned_entity: z.object({
+                id: z.int(),
+                label: z.string(),
+                type: z.enum([
+                    'linode',
+                    'nodebalancer',
+                    'natgateway'
+                ]),
+                url: z.string()
+            }).readonly().nullable(),
             gateway: z.string().readonly().nullable(),
             interface_id: z.int().readonly().nullable(),
             linode_id: z.int().readonly(),
@@ -11086,7 +14434,9 @@ export const getLinodeIpsResponseSchema = z.object({
             public: z.boolean().readonly(),
             rdns: z.string().nullable(),
             region: z.string().readonly(),
+            reserved: z.boolean().readonly(),
             subnet_mask: z.string().readonly(),
+            tags: z.array(z.string()).readonly(),
             type: z.enum([
                 'ipv4',
                 'ipv6',
@@ -11099,21 +14449,48 @@ export const getLinodeIpsResponseSchema = z.object({
                 vpc_id: z.int().readonly()
             })
         })).readonly(),
-        vpc: z.array(z.object({
-            active: z.boolean().readonly(),
-            address: z.string().readonly().nullable(),
-            address_range: z.string().readonly().nullable(),
-            config_id: z.int().readonly().nullable(),
-            gateway: z.string().readonly().nullable(),
-            interface_id: z.int().readonly(),
-            linode_id: z.int().readonly(),
-            nat_1_1: z.string().readonly(),
-            prefix: z.int().readonly().nullable(),
-            region: z.string().readonly(),
-            subnet_id: z.int(),
-            subnet_mask: z.string().readonly(),
-            vpc_id: z.int().readonly()
-        })).readonly()
+        vpc: z.array(z.union([z.object({
+                active: z.boolean().readonly(),
+                address: z.string().readonly().nullable(),
+                address_range: z.string().readonly().nullable(),
+                config_id: z.int().readonly().nullable(),
+                database_id: z.int().readonly().nullable(),
+                gateway: z.string().readonly().nullable(),
+                interface_id: z.int().readonly().nullable(),
+                linode_id: z.int().readonly().nullable(),
+                nat_1_1: z.string().min(0).readonly().nullable(),
+                natgateway: z.object({
+                    addresses: z.array(z.ipv4()),
+                    id: z.int()
+                }).nullable(),
+                nodebalancer_id: z.int().readonly().nullable(),
+                prefix: z.int().readonly().nullable(),
+                region: z.string().readonly(),
+                subnet_id: z.int(),
+                subnet_mask: z.string().readonly(),
+                vpc_id: z.int().readonly()
+            }), z.object({
+                active: z.boolean().readonly(),
+                address: z.string().readonly().nullable(),
+                address_range: z.string().readonly().nullable(),
+                config_id: z.int().readonly().nullable(),
+                database_id: z.int().readonly(),
+                gateway: z.string().readonly().nullable(),
+                interface_id: z.int().readonly(),
+                ipv6_addresses: z.array(z.object({
+                    slaac_address: z.ipv6().readonly()
+                })).readonly(),
+                ipv6_is_public: z.boolean().readonly(),
+                ipv6_range: z.string().readonly(),
+                linode_id: z.int().readonly(),
+                nat_1_1: z.string().min(0).readonly(),
+                nodebalancer_id: z.int().readonly(),
+                prefix: z.int().readonly().nullable(),
+                region: z.string().readonly(),
+                subnet_id: z.int(),
+                subnet_mask: z.string().min(0).readonly(),
+                vpc_id: z.int().readonly()
+            })])).readonly()
     }).readonly(),
     ipv6: z.object({
         global: z.array(z.object({
@@ -11147,10 +14524,8 @@ export const getLinodeIpsResponseSchema = z.object({
     }).readonly()
 });
 
-/**
- * Information about the address you are creating.
- */
 export const zPostAddLinodeIpBody = z.object({
+    address: z.ipv4().optional(),
     public: z.boolean(),
     type: z.enum(['ipv4'])
 });
@@ -11164,6 +14539,16 @@ export const zPostAddLinodeIpPath = z.object({
  */
 export const postAddLinodeIpResponseSchema = z.object({
     address: z.string().readonly(),
+    assigned_entity: z.object({
+        id: z.int(),
+        label: z.string(),
+        type: z.enum([
+            'linode',
+            'nodebalancer',
+            'natgateway'
+        ]),
+        url: z.string()
+    }).readonly().nullable(),
     gateway: z.string().readonly().nullable(),
     interface_id: z.int().readonly().nullable(),
     linode_id: z.int().readonly(),
@@ -11171,7 +14556,9 @@ export const postAddLinodeIpResponseSchema = z.object({
     public: z.boolean().readonly(),
     rdns: z.string().nullable(),
     region: z.string().readonly(),
+    reserved: z.boolean().readonly(),
     subnet_mask: z.string().readonly(),
+    tags: z.array(z.string()).readonly(),
     type: z.enum([
         'ipv4',
         'ipv6',
@@ -11205,6 +14592,16 @@ export const zGetLinodeIpPath = z.object({
  */
 export const getLinodeIpResponseSchema = z.object({
     address: z.string().readonly(),
+    assigned_entity: z.object({
+        id: z.int(),
+        label: z.string(),
+        type: z.enum([
+            'linode',
+            'nodebalancer',
+            'natgateway'
+        ]),
+        url: z.string()
+    }).readonly().nullable(),
     gateway: z.string().readonly().nullable(),
     interface_id: z.int().readonly().nullable(),
     linode_id: z.int().readonly(),
@@ -11212,6 +14609,7 @@ export const getLinodeIpResponseSchema = z.object({
     public: z.boolean().readonly(),
     rdns: z.string().nullable(),
     region: z.string().readonly(),
+    reserved: z.boolean().readonly(),
     subnet_mask: z.string().readonly(),
     type: z.enum([
         'ipv4',
@@ -11223,12 +14621,9 @@ export const getLinodeIpResponseSchema = z.object({
         address: z.ipv4(),
         subnet_id: z.int(),
         vpc_id: z.int().readonly()
-    })
+    }).nullable()
 });
 
-/**
- * The information to update for the IP address.
- */
 export const zPutLinodeIpBody = z.object({
     rdns: z.string().nullable()
 });
@@ -11243,6 +14638,16 @@ export const zPutLinodeIpPath = z.object({
  */
 export const putLinodeIpResponseSchema = z.object({
     address: z.string().readonly(),
+    assigned_entity: z.object({
+        id: z.int(),
+        label: z.string(),
+        type: z.enum([
+            'linode',
+            'nodebalancer',
+            'natgateway'
+        ]),
+        url: z.string()
+    }).readonly().nullable(),
     gateway: z.string().readonly().nullable(),
     interface_id: z.int().readonly().nullable(),
     linode_id: z.int().readonly(),
@@ -11250,6 +14655,7 @@ export const putLinodeIpResponseSchema = z.object({
     public: z.boolean().readonly(),
     rdns: z.string().nullable(),
     region: z.string().readonly(),
+    reserved: z.boolean().readonly(),
     subnet_mask: z.string().readonly(),
     type: z.enum([
         'ipv4',
@@ -11261,7 +14667,7 @@ export const putLinodeIpResponseSchema = z.object({
         address: z.ipv4(),
         subnet_id: z.int(),
         vpc_id: z.int().readonly()
-    })
+    }).nullable()
 });
 
 export const zPostMigrateLinodeInstanceBody = z.object({
@@ -11282,9 +14688,6 @@ export const zPostMigrateLinodeInstancePath = z.object({
  */
 export const postMigrateLinodeInstanceResponseSchema = z.record(z.string(), z.unknown());
 
-/**
- * Whether to automatically resize disks or not.
- */
 export const zPostMutateLinodeInstanceBody = z.object({
     allow_auto_disk_resize: z.boolean().optional().default(true)
 });
@@ -11307,19 +14710,22 @@ export const zGetLinodeNodeBalancersPath = z.object({
  */
 export const getLinodeNodeBalancersResponseSchema = z.object({
     data: z.array(z.object({
+        backend_connectivity: z.string().readonly(),
+        backend_ipv6_prefix: z.string().readonly().nullable(),
         client_conn_throttle: z.int().gte(0).lte(20),
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         hostname: z.string().readonly(),
         id: z.int().readonly(),
         ipv4: z.string().readonly(),
         ipv6: z.string().readonly().nullable(),
         label: z.string().min(3).max(32).regex(/[a-zA-Z0-9-_]{3,32}/),
         lke_cluster: z.object({
-            id: z.string(),
+            id: z.int(),
             label: z.string(),
             type: z.string().readonly(),
             url: z.string()
         }).readonly().nullable(),
+        locks: z.array(z.enum(['cannot_delete_with_subresources', 'cannot_delete'])).readonly().nullable(),
         region: z.string().readonly(),
         tags: z.array(z.string()),
         transfer: z.object({
@@ -11328,16 +14734,13 @@ export const getLinodeNodeBalancersResponseSchema = z.object({
             total: z.number().readonly().nullable()
         }).readonly(),
         type: z.enum(['common', 'premium']).readonly(),
-        updated: z.iso.datetime().readonly()
+        updated: z.string().readonly()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
 });
 
-/**
- * This Linode's new root password.
- */
 export const zPostResetLinodePasswordBody = z.object({
     root_pass: z.string()
 });
@@ -11351,9 +14754,6 @@ export const zPostResetLinodePasswordPath = z.object({
  */
 export const postResetLinodePasswordResponseSchema = z.record(z.string(), z.unknown());
 
-/**
- * Optional reboot parameters.
- */
 export const zPostRebootLinodeInstanceBody = z.object({
     config_id: z.int().nullish()
 });
@@ -11367,9 +14767,6 @@ export const zPostRebootLinodeInstancePath = z.object({
  */
 export const postRebootLinodeInstanceResponseSchema = z.record(z.string(), z.unknown());
 
-/**
- * The requested state your Linode will be rebuilt into.
- */
 export const zPostRebuildLinodeInstanceBody = z.object({
     authorized_keys: z.array(z.string()).optional(),
     authorized_users: z.array(z.string()).optional(),
@@ -11384,6 +14781,10 @@ export const zPostRebuildLinodeInstanceBody = z.object({
     stackscript_data: z.record(z.string(), z.unknown()).optional(),
     stackscript_id: z.int().optional()
 }).and(z.object({
+    alerts: z.object({
+        system_alerts: z.array(z.int()).optional(),
+        user_alerts: z.array(z.int()).optional()
+    }).optional(),
     type: z.string().optional()
 }));
 
@@ -11392,22 +14793,35 @@ export const zPostRebuildLinodeInstancePath = z.object({
 });
 
 /**
- * Linode
+ * Rebuild Linode
  *
  * Rebuild started.
  */
 export const postRebuildLinodeInstanceResponseSchema = z.object({
-    alerts: z.object({
-        cpu: z.int(),
-        io: z.int(),
-        network_in: z.int(),
-        network_out: z.int(),
-        transfer_quota: z.int()
-    }),
+    alerts: z.union([
+        z.object({
+            cpu: z.int(),
+            io: z.int(),
+            network_in: z.int(),
+            network_out: z.int(),
+            system_alerts: z.array(z.int()),
+            transfer_quota: z.int(),
+            user_alerts: z.array(z.int())
+        }),
+        z.object({
+            cpu: z.int(),
+            io: z.int(),
+            network_in: z.int(),
+            network_out: z.int(),
+            system_alerts: z.array(z.int()),
+            transfer_quota: z.int(),
+            user_alerts: z.array(z.int())
+        })
+    ]),
     backups: z.object({
         available: z.boolean().readonly(),
         enabled: z.boolean().readonly(),
-        last_successful: z.iso.datetime().readonly(),
+        last_successful: z.string().readonly().nullable(),
         schedule: z.object({
             day: z.enum([
                 'Scheduling',
@@ -11437,20 +14851,20 @@ export const postRebuildLinodeInstanceResponseSchema = z.object({
         })
     }),
     capabilities: z.array(z.string()).readonly(),
-    created: z.iso.datetime().readonly(),
-    disk_encryption: z.string().readonly().nullable().default('enabled'),
+    created: z.string().readonly(),
+    disk_encryption: z.enum(['enabled', 'disabled']).readonly().default('enabled'),
     group: z.string(),
     has_user_data: z.boolean().readonly(),
-    host_uuid: z.uuid().readonly(),
+    host_uuid: z.string().readonly(),
     hypervisor: z.enum(['kvm']).readonly(),
     id: z.int().readonly(),
     image: z.string().nullable(),
     interface_generation: z.enum(['legacy_config', 'linode']).readonly(),
-    ipv4: z.array(z.string()).readonly(),
+    ipv4: z.array(z.ipv4()).readonly(),
     ipv6: z.string().readonly().nullable(),
     label: z.string().min(3).max(64).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
     lke_cluster_id: z.int().readonly().nullable(),
-    maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']),
+    maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']).readonly(),
     placement_group: z.object({
         id: z.int(),
         label: z.string().min(1),
@@ -11458,7 +14872,9 @@ export const postRebuildLinodeInstanceResponseSchema = z.object({
         placement_group_type: z.enum(['anti_affinity:local']).readonly()
     }).readonly().nullable(),
     region: z.string().readonly(),
+    site_type: z.enum(['core', 'distributed']).readonly(),
     specs: z.object({
+        accelerated_devices: z.int().readonly(),
         disk: z.int().readonly(),
         gpus: z.int().readonly(),
         memory: z.int().readonly(),
@@ -11483,41 +14899,38 @@ export const postRebuildLinodeInstanceResponseSchema = z.object({
     ]).readonly(),
     tags: z.array(z.string()),
     type: z.string().readonly(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     watchdog_enabled: z.boolean()
 });
 
-/**
- * Optional object of devices to be mounted.
- */
 export const zPostRescueLinodeInstanceBody = z.object({
     devices: z.object({
         sda: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
         }).optional(),
         sdb: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
         }).optional(),
         sdc: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
         }).optional(),
         sdd: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
         }).optional(),
         sde: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
         }).optional(),
         sdf: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
         }).optional(),
         sdg: z.object({
-            disk_id: z.int().optional(),
+            disk_id: z.int().nullish(),
             volume_id: z.int().nullish()
         }).optional()
     }).optional()
@@ -11532,9 +14945,6 @@ export const zPostRescueLinodeInstancePath = z.object({
  */
 export const postRescueLinodeInstanceResponseSchema = z.record(z.string(), z.unknown());
 
-/**
- * The Type your current Linode will resize to, and whether to attempt to automatically resize the Linode's disks.
- */
 export const zPostResizeLinodeInstanceBody = z.object({
     allow_auto_disk_resize: z.boolean().optional().default(true),
     migration_type: z.enum(['warm', 'cold']).optional().default('cold'),
@@ -11555,7 +14965,7 @@ export const zPostShutdownLinodeInstancePath = z.object({
 });
 
 /**
- * Shutdown started.
+ * The API responds with an empty object.
  */
 export const postShutdownLinodeInstanceResponseSchema = z.record(z.string(), z.unknown());
 
@@ -11564,28 +14974,30 @@ export const zGetLinodeStatsPath = z.object({
 });
 
 /**
- * __Read-only__ CPU, IO, IPv4, and IPv6 statistics. Graph data, if available, is in `[timestamp, reading]` array format. Timestamp is a UNIX timestamp in EST.
+ * CPU, IO, IPv4, and IPv6 statistics. Graph data, if available, is in `[timestamp, reading]` array format. Timestamp is a UNIX timestamp in EST.
  */
 export const getLinodeStatsResponseSchema = z.object({
-    cpu: z.array(z.array(z.number())),
-    io: z.object({
-        io: z.array(z.array(z.number())),
-        swap: z.array(z.array(z.number()))
-    }),
-    netv4: z.object({
-        in: z.array(z.array(z.number())),
-        out: z.array(z.array(z.number())),
-        private_in: z.array(z.array(z.number())),
-        private_out: z.array(z.array(z.number()))
-    }),
-    netv6: z.object({
-        in: z.array(z.array(z.number())),
-        out: z.array(z.array(z.number())),
-        private_in: z.array(z.array(z.number())),
-        private_out: z.array(z.array(z.number()))
+    data: z.object({
+        cpu: z.array(z.array(z.number())),
+        io: z.object({
+            io: z.array(z.array(z.number())),
+            swap: z.array(z.array(z.number()))
+        }),
+        netv4: z.object({
+            in: z.array(z.array(z.number())),
+            out: z.array(z.array(z.number())),
+            private_in: z.array(z.array(z.number())),
+            private_out: z.array(z.array(z.number()))
+        }),
+        netv6: z.object({
+            in: z.array(z.array(z.number())),
+            out: z.array(z.array(z.number())),
+            private_in: z.array(z.array(z.number())),
+            private_out: z.array(z.array(z.number()))
+        })
     }),
     title: z.string()
-}).readonly();
+});
 
 export const zGetLinodeStatsByYearMonthPath = z.object({
     linodeId: z.int(),
@@ -11594,28 +15006,30 @@ export const zGetLinodeStatsByYearMonthPath = z.object({
 });
 
 /**
- * __Read-only__ CPU, IO, IPv4, and IPv6 statistics. Graph data, if available, is in `[timestamp, reading]` array format. Timestamp is a UNIX timestamp in EST.
+ * CPU, IO, IPv4, and IPv6 statistics. Graph data, if available, is in `[timestamp, reading]` array format. Timestamp is a UNIX timestamp in EST.
  */
 export const getLinodeStatsByYearMonthResponseSchema = z.object({
-    cpu: z.array(z.array(z.number())),
-    io: z.object({
-        io: z.array(z.array(z.number())),
-        swap: z.array(z.array(z.number()))
-    }),
-    netv4: z.object({
-        in: z.array(z.array(z.number())),
-        out: z.array(z.array(z.number())),
-        private_in: z.array(z.array(z.number())),
-        private_out: z.array(z.array(z.number()))
-    }),
-    netv6: z.object({
-        in: z.array(z.array(z.number())),
-        out: z.array(z.array(z.number())),
-        private_in: z.array(z.array(z.number())),
-        private_out: z.array(z.array(z.number()))
+    data: z.object({
+        cpu: z.array(z.array(z.number())),
+        io: z.object({
+            io: z.array(z.array(z.number())),
+            swap: z.array(z.array(z.number()))
+        }),
+        netv4: z.object({
+            in: z.array(z.array(z.number())),
+            out: z.array(z.array(z.number())),
+            private_in: z.array(z.array(z.number())),
+            private_out: z.array(z.array(z.number()))
+        }),
+        netv6: z.object({
+            in: z.array(z.array(z.number())),
+            out: z.array(z.array(z.number())),
+            private_in: z.array(z.array(z.number())),
+            private_out: z.array(z.array(z.number()))
+        })
     }),
     title: z.string()
-}).readonly();
+});
 
 export const zGetLinodeTransferPath = z.object({
     linodeId: z.int()
@@ -11665,7 +15079,7 @@ export const postUpgradeLinodeInterfacesResponseSchema = z.object({
     dry_run: z.boolean(),
     interfaces: z.array(z.union([
         z.object({
-            created: z.iso.datetime(),
+            created: z.string(),
             default_route: z.object({
                 ipv4: z.boolean().default(false),
                 ipv6: z.boolean().default(false)
@@ -11680,7 +15094,7 @@ export const postUpgradeLinodeInterfacesResponseSchema = z.object({
                     })),
                     shared: z.array(z.object({
                         address: z.string(),
-                        linode_id: z.string()
+                        linode_id: z.int()
                     }))
                 }),
                 ipv6: z.object({
@@ -11690,7 +15104,7 @@ export const postUpgradeLinodeInterfacesResponseSchema = z.object({
                     })),
                     shared: z.array(z.object({
                         range: z.string(),
-                        route_target: z.string()
+                        route_target: z.string().nullable()
                     })),
                     slaac: z.array(z.object({
                         address: z.string(),
@@ -11698,17 +15112,23 @@ export const postUpgradeLinodeInterfacesResponseSchema = z.object({
                     }))
                 })
             }),
-            updated: z.iso.datetime(),
+            rdma_vpc: z.record(z.string(), z.unknown()).nullable(),
+            updated: z.string(),
             version: z.int(),
             vlan: z.record(z.string(), z.unknown()).nullable(),
-            vpc: z.record(z.string(), z.never()).nullable()
+            vpc: z.record(z.string(), z.unknown()).nullable()
         }),
         z.object({
-            created: z.iso.datetime(),
+            created: z.string(),
+            default_route: z.object({
+                ipv4: z.boolean().default(false),
+                ipv6: z.boolean().default(false)
+            }).nullable(),
             id: z.int().readonly(),
             mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
             public: z.record(z.string(), z.unknown()).nullable(),
-            updated: z.iso.datetime(),
+            rdma_vpc: z.record(z.string(), z.unknown()).nullable(),
+            updated: z.string(),
             version: z.int(),
             vlan: z.object({
                 ipam_address: z.string().nullable(),
@@ -11717,16 +15137,17 @@ export const postUpgradeLinodeInterfacesResponseSchema = z.object({
             vpc: z.record(z.string(), z.unknown()).nullable()
         }),
         z.object({
-            created: z.iso.datetime(),
+            created: z.string(),
             default_route: z.object({
                 ipv4: z.boolean().default(false)
             }),
             id: z.int().readonly(),
             mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
-            public: z.record(z.string(), z.never()).nullable(),
-            updated: z.iso.datetime(),
+            public: z.record(z.string(), z.unknown()).nullable(),
+            rdma_vpc: z.record(z.string(), z.unknown()).nullable(),
+            updated: z.string(),
             version: z.int(),
-            vlan: z.record(z.string(), z.never()).nullable(),
+            vlan: z.record(z.string(), z.unknown()).nullable(),
             vpc: z.object({
                 ipv4: z.object({
                     addresses: z.array(z.object({
@@ -11734,13 +15155,41 @@ export const postUpgradeLinodeInterfacesResponseSchema = z.object({
                         nat_1_1_address: z.string().nullable(),
                         primary: z.boolean()
                     })),
+                    natgateway: z.object({
+                        addresses: z.array(z.ipv4()),
+                        id: z.int(),
+                        label: z.string()
+                    }).nullable(),
                     ranges: z.array(z.object({
                         range: z.string()
                     }))
                 }),
+                ipv6: z.object({
+                    is_public: z.boolean().default(false),
+                    ranges: z.array(z.object({
+                        range: z.string().default('auto')
+                    })).default([]),
+                    slaac: z.array(z.object({
+                        address: z.ipv6().readonly(),
+                        range: z.string().default('auto')
+                    })).min(0).max(1)
+                }).nullable(),
                 subnet_id: z.int(),
                 vpc_id: z.int()
             })
+        }),
+        z.object({
+            created: z.string(),
+            default_route: z.object({
+                ipv4: z.literal(false).default(false)
+            }),
+            id: z.int().readonly(),
+            mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
+            public: z.record(z.string(), z.unknown()).nullable(),
+            updated: z.string(),
+            version: z.int(),
+            vlan: z.record(z.string(), z.unknown()).nullable(),
+            vpc: z.record(z.string(), z.unknown()).nullable()
         })
     ]))
 });
@@ -11759,7 +15208,7 @@ export const zGetLinodeVolumesQuery = z.object({
  */
 export const getLinodeVolumesResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         encryption: z.enum(['enabled', 'disabled']).readonly(),
         filesystem_path: z.string().readonly(),
         hardware_type: z.enum(['hdd', 'nvme']).readonly(),
@@ -11768,6 +15217,7 @@ export const getLinodeVolumesResponseSchema = z.object({
         label: z.string().min(1).max(32).regex(/^[a-zA-Z]((?!--|__)[a-zA-Z0-9-_])+$/),
         linode_id: z.int().nullable(),
         linode_label: z.string().readonly().nullable(),
+        locks: z.array(z.enum(['cannot_delete', 'cannot_delete_with_subresources'])),
         region: z.string(),
         size: z.int().lte(10240),
         status: z.enum([
@@ -11777,7 +15227,7 @@ export const getLinodeVolumesResponseSchema = z.object({
             'key_rotating'
         ]).readonly(),
         tags: z.array(z.string()),
-        updated: z.iso.datetime().readonly()
+        updated: z.string().readonly()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
@@ -11790,12 +15240,12 @@ export const zGetKernelsQuery = z.object({
 });
 
 /**
- * Returns an array of Kernels.
+ * Returns an array of kernels.
  */
 export const getKernelsResponseSchema = z.object({
     data: z.array(z.object({
         architecture: z.enum(['x86_64', 'i386']).readonly(),
-        built: z.iso.datetime().readonly(),
+        built: z.string().readonly(),
         deprecated: z.boolean().readonly(),
         id: z.string().readonly(),
         kvm: z.boolean().readonly(),
@@ -11817,7 +15267,7 @@ export const zGetKernelPath = z.object({
  */
 export const getKernelResponseSchema = z.object({
     architecture: z.enum(['x86_64', 'i386']).readonly(),
-    built: z.iso.datetime().readonly(),
+    built: z.string().readonly(),
     deprecated: z.boolean().readonly(),
     id: z.string().readonly(),
     kvm: z.boolean().readonly(),
@@ -11865,7 +15315,7 @@ export const getStackScriptsResponseSchema = z.object({
 });
 
 /**
- * A StackScript enables you to quickly deploy a fully configured application in an automated manner.
+ * A StackScript on your account, which you can use to automatically deploy a fully configured application.
  */
 export const zPostAddStackScriptBody = z.object({
     created: z.iso.datetime().readonly().optional(),
@@ -11893,7 +15343,7 @@ export const zPostAddStackScriptBody = z.object({
 });
 
 /**
- * A StackScript enables you to quickly deploy a fully configured application in an automated manner.
+ * A StackScript on your account, which you can use to automatically deploy a fully configured application.
  */
 export const postAddStackScriptResponseSchema = z.object({
     created: z.iso.datetime().readonly(),
@@ -11934,7 +15384,7 @@ export const zGetStackScriptPath = z.object({
 });
 
 /**
- * A StackScript enables you to quickly deploy a fully configured application in an automated manner.
+ * A StackScript on your account, which you can use to automatically deploy a fully configured application.
  */
 export const getStackScriptResponseSchema = z.object({
     created: z.iso.datetime().readonly(),
@@ -11962,7 +15412,7 @@ export const getStackScriptResponseSchema = z.object({
 });
 
 /**
- * A StackScript enables you to quickly deploy a fully configured application in an automated manner.
+ * A StackScript on your account, which you can use to automatically deploy a fully configured application.
  */
 export const zPutStackScriptBody = z.object({
     created: z.iso.datetime().readonly().optional(),
@@ -11994,7 +15444,7 @@ export const zPutStackScriptPath = z.object({
 });
 
 /**
- * A StackScript enables you to quickly deploy a fully configured application in an automated manner.
+ * A StackScript on your account, which you can use to automatically deploy a fully configured application.
  */
 export const putStackScriptResponseSchema = z.object({
     created: z.iso.datetime().readonly(),
@@ -12021,21 +15471,27 @@ export const putStackScriptResponseSchema = z.object({
     username: z.string().readonly()
 });
 
+export const zGetLinodeTypesQuery = z.object({
+    page: z.int().gte(1).optional().default(1),
+    page_size: z.int().gte(25).lte(500).optional().default(100)
+});
+
 /**
- * A collection of Linode Types.
+ * A collection of Linode types.
  */
 export const getLinodeTypesResponseSchema = z.object({
     data: z.array(z.object({
+        accelerated_devices: z.int().readonly(),
         addons: z.object({
             backups: z.object({
                 price: z.object({
                     hourly: z.number(),
-                    monthly: z.number()
+                    monthly: z.number().nullable()
                 }),
                 region_prices: z.array(z.object({
                     hourly: z.number(),
                     id: z.string(),
-                    monthly: z.number()
+                    monthly: z.number().nullable()
                 }))
             }).readonly()
         }).readonly(),
@@ -12056,12 +15512,12 @@ export const getLinodeTypesResponseSchema = z.object({
         network_out: z.int().readonly(),
         price: z.object({
             hourly: z.number(),
-            monthly: z.number()
+            monthly: z.number().nullable()
         }).readonly(),
         region_prices: z.array(z.object({
             hourly: z.number(),
             id: z.string(),
-            monthly: z.number()
+            monthly: z.number().nullable()
         })),
         successor: z.string().readonly().nullable(),
         transfer: z.int().readonly(),
@@ -12080,16 +15536,17 @@ export const zGetLinodeTypePath = z.object({
  * The available Linode types, including pricing and specifications for each. Use them when [creating](https://techdocs.akamai.com/linode-api/reference/post-linode-instance) or [resizing](https://techdocs.akamai.com/linode-api/reference/post-resize-linode-instance) Linodes.
  */
 export const getLinodeTypeResponseSchema = z.object({
+    accelerated_devices: z.int().readonly(),
     addons: z.object({
         backups: z.object({
             price: z.object({
                 hourly: z.number(),
-                monthly: z.number()
+                monthly: z.number().nullable()
             }),
             region_prices: z.array(z.object({
                 hourly: z.number(),
                 id: z.string(),
-                monthly: z.number()
+                monthly: z.number().nullable()
             }))
         }).readonly()
     }).readonly(),
@@ -12110,12 +15567,12 @@ export const getLinodeTypeResponseSchema = z.object({
     network_out: z.int().readonly(),
     price: z.object({
         hourly: z.number(),
-        monthly: z.number()
+        monthly: z.number().nullable()
     }).readonly(),
     region_prices: z.array(z.object({
         hourly: z.number(),
         id: z.string(),
-        monthly: z.number()
+        monthly: z.number().nullable()
     })),
     successor: z.string().readonly().nullable(),
     transfer: z.int().readonly(),
@@ -12127,21 +15584,24 @@ export const getLinodeTypeResponseSchema = z.object({
  */
 export const getLkeClustersResponseSchema = z.object({
     data: z.array(z.object({
-        apl_enabled: z.boolean(),
+        apl_enabled: z.boolean().default(false),
         control_plane: z.object({
             audit_logs_enabled: z.boolean().default(false),
-            high_availability: z.boolean().default(false)
+            high_availability: z.boolean().default(false),
+            metrics_enabled: z.boolean().default(false)
         }),
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         id: z.int().readonly(),
         k8s_version: z.string(),
         label: z.string().min(1).max(32),
+        locks: z.array(z.enum(['cannot_delete'])).readonly(),
         region: z.string(),
         stack_type: z.enum(['ipv4', 'ipv4-ipv6']).default('ipv4'),
+        status: z.enum(['ready']).readonly(),
         subnet_id: z.int(),
         tags: z.array(z.string()),
         tier: z.enum(['standard', 'enterprise']),
-        updated: z.iso.datetime().readonly(),
+        updated: z.string().readonly(),
         vpc_id: z.int()
     })),
     page: z.int().readonly(),
@@ -12149,22 +15609,20 @@ export const getLkeClustersResponseSchema = z.object({
     results: z.int().readonly()
 });
 
-/**
- * Configuration for the Kubernetes cluster.
- */
 export const zPostLkeClusterBody = z.object({
-    apl_enabled: z.boolean().optional(),
+    apl_enabled: z.boolean().optional().default(false),
     control_plane: z.object({
         acl: z.object({
             addresses: z.object({
                 ipv4: z.array(z.string()).optional(),
                 ipv6: z.array(z.string()).optional()
-            }).optional(),
-            enabled: z.boolean().optional(),
+            }).optional().default({}),
+            enabled: z.boolean().optional().default(true),
             'revision-id': z.string().optional()
         }).optional(),
         audit_logs_enabled: z.boolean().optional().default(false),
-        high_availability: z.boolean().optional().default(false)
+        high_availability: z.boolean().optional().default(false),
+        metrics_enabled: z.boolean().optional().default(false)
     }).optional(),
     k8s_version: z.string(),
     label: z.string().min(1).max(32),
@@ -12180,6 +15638,7 @@ export const zPostLkeClusterBody = z.object({
             size: z.int().optional(),
             type: z.enum(['raw', 'ext4']).optional()
         })).optional(),
+        firewall_id: z.int().optional(),
         k8s_version: z.string().optional(),
         label: z.string().min(1).max(32).regex(/^[a-z0-9]([-a-z0-9]*[a-z0-9])$/).optional(),
         labels: z.record(z.string(), z.string().min(0).max(63).regex(/^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?/)).optional(),
@@ -12208,21 +15667,24 @@ export const zPostLkeClusterBody = z.object({
  * A Kubernetes cluster.
  */
 export const postLkeClusterResponseSchema = z.object({
-    apl_enabled: z.boolean(),
+    apl_enabled: z.boolean().default(false),
     control_plane: z.object({
         audit_logs_enabled: z.boolean().default(false),
-        high_availability: z.boolean().default(false)
+        high_availability: z.boolean().default(false),
+        metrics_enabled: z.boolean().default(false)
     }),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     id: z.int().readonly(),
     k8s_version: z.string(),
     label: z.string().min(1).max(32),
+    locks: z.array(z.enum(['cannot_delete'])).readonly(),
     region: z.string(),
     stack_type: z.enum(['ipv4', 'ipv4-ipv6']).default('ipv4'),
+    status: z.enum(['ready']).readonly(),
     subnet_id: z.int(),
     tags: z.array(z.string()),
     tier: z.enum(['standard', 'enterprise']),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     vpc_id: z.int()
 });
 
@@ -12243,39 +15705,40 @@ export const zGetLkeClusterPath = z.object({
  * A Kubernetes cluster.
  */
 export const getLkeClusterResponseSchema = z.object({
-    apl_enabled: z.boolean(),
+    apl_enabled: z.boolean().default(false),
     control_plane: z.object({
         audit_logs_enabled: z.boolean().default(false),
-        high_availability: z.boolean().default(false)
+        high_availability: z.boolean().default(false),
+        metrics_enabled: z.boolean().default(false)
     }),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     id: z.int().readonly(),
     k8s_version: z.string(),
     label: z.string().min(1).max(32),
+    locks: z.array(z.enum(['cannot_delete'])).readonly(),
     region: z.string(),
     stack_type: z.enum(['ipv4', 'ipv4-ipv6']).default('ipv4'),
+    status: z.enum(['ready']).readonly(),
     subnet_id: z.int(),
     tags: z.array(z.string()),
     tier: z.enum(['standard', 'enterprise']),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     vpc_id: z.int()
 });
 
-/**
- * The fields to update the Kubernetes cluster.
- */
 export const zPutLkeClusterBody = z.object({
     control_plane: z.object({
         acl: z.object({
             addresses: z.object({
                 ipv4: z.array(z.string()).optional(),
                 ipv6: z.array(z.string()).optional()
-            }).optional(),
-            enabled: z.boolean().optional(),
+            }).optional().default({}),
+            enabled: z.boolean().optional().default(true),
             'revision-id': z.string().optional()
         }).optional(),
         audit_logs_enabled: z.boolean().optional().default(false),
-        high_availability: z.boolean().optional().default(false)
+        high_availability: z.boolean().optional().default(false),
+        metrics_enabled: z.boolean().optional().default(false)
     }).optional(),
     k8s_version: z.string().optional(),
     label: z.string().min(1).max(32).optional(),
@@ -12290,21 +15753,24 @@ export const zPutLkeClusterPath = z.object({
  * A Kubernetes cluster.
  */
 export const putLkeClusterResponseSchema = z.object({
-    apl_enabled: z.boolean(),
+    apl_enabled: z.boolean().default(false),
     control_plane: z.object({
         audit_logs_enabled: z.boolean().default(false),
-        high_availability: z.boolean().default(false)
+        high_availability: z.boolean().default(false),
+        metrics_enabled: z.boolean().default(false)
     }),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     id: z.int().readonly(),
     k8s_version: z.string(),
     label: z.string().min(1).max(32),
+    locks: z.array(z.enum(['cannot_delete'])).readonly(),
     region: z.string(),
     stack_type: z.enum(['ipv4', 'ipv4-ipv6']).default('ipv4'),
+    status: z.enum(['ready']).readonly(),
     subnet_id: z.int(),
     tags: z.array(z.string()),
     tier: z.enum(['standard', 'enterprise']),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     vpc_id: z.int()
 });
 
@@ -12343,21 +15809,13 @@ export const zGetLkeClusterAclPath = z.object({
 export const getLkeClusterAclResponseSchema = z.object({
     acl: z.object({
         addresses: z.object({
-            ipv4: z.array(z.string()),
-            ipv6: z.array(z.string())
-        }),
-        enabled: z.boolean(),
+            ipv4: z.array(z.string()).default([]),
+            ipv6: z.array(z.string()).default([])
+        }).default({}),
+        enabled: z.boolean().default(true),
         'revision-id': z.string()
-    }).optional()
-}).and(z.object({
-    acl: z.object({
-        addresses: z.object({
-            ipv4: z.unknown(),
-            ipv6: z.unknown()
-        }),
-        'revision-id': z.unknown()
     })
-}));
+});
 
 /**
  * Defines settings for the Kubernetes control plane, including an IP-based Access Control List (ACL) for the control plane components.
@@ -12367,8 +15825,8 @@ export const zPutLkeClusterAclBody = z.object({
         addresses: z.object({
             ipv4: z.array(z.string()).optional(),
             ipv6: z.array(z.string()).optional()
-        }).optional(),
-        enabled: z.boolean().optional(),
+        }).optional().default({}),
+        enabled: z.boolean().optional().default(true),
         'revision-id': z.string().optional()
     }).optional()
 });
@@ -12383,21 +15841,13 @@ export const zPutLkeClusterAclPath = z.object({
 export const putLkeClusterAclResponseSchema = z.object({
     acl: z.object({
         addresses: z.object({
-            ipv4: z.array(z.string()),
-            ipv6: z.array(z.string())
-        }),
-        enabled: z.boolean(),
+            ipv4: z.array(z.string()).default([]),
+            ipv6: z.array(z.string()).default([])
+        }).default({}),
+        enabled: z.boolean().default(true),
         'revision-id': z.string()
-    }).optional()
-}).and(z.object({
-    acl: z.object({
-        addresses: z.object({
-            ipv4: z.unknown(),
-            ipv6: z.unknown()
-        }),
-        'revision-id': z.unknown()
     })
-}));
+});
 
 export const zGetLkeClusterDashboardPath = z.object({
     clusterId: z.int()
@@ -12436,7 +15886,7 @@ export const zDeleteLkeClusterNodePath = z.object({
 });
 
 /**
- * Delete successful.
+ * The API responds with an empty object.
  */
 export const deleteLkeClusterNodeResponseSchema = z.record(z.string(), z.unknown());
 
@@ -12446,13 +15896,14 @@ export const zGetLkeClusterNodePath = z.object({
 });
 
 /**
- * __Read-only__ Status information for a Node which is a member of a Kubernetes cluster.
+ * Status for a node which is a member of a Kubernetes cluster.
  */
 export const getLkeClusterNodeResponseSchema = z.object({
     id: z.string(),
     instance_id: z.int().nullable(),
+    pool_id: z.int(),
     status: z.enum(['ready', 'not_ready'])
-}).readonly();
+});
 
 export const zPostLkeClusterNodeRecyclePath = z.object({
     clusterId: z.int(),
@@ -12484,15 +15935,18 @@ export const getLkeClusterPoolsResponseSchema = z.object({
             size: z.int(),
             type: z.enum(['raw', 'ext4'])
         })),
+        firewall_id: z.int(),
         id: z.int(),
         k8s_version: z.string(),
         label: z.string().min(1).max(32),
         labels: z.record(z.string(), z.string().min(0).max(63).regex(/^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?/)),
+        locks: z.array(z.enum(['cannot_delete'])).readonly(),
         nodes: z.array(z.object({
             id: z.string(),
             instance_id: z.int().nullable(),
+            pool_id: z.int(),
             status: z.enum(['ready', 'not_ready'])
-        }).readonly()),
+        })).readonly(),
         tags: z.array(z.string()),
         taints: z.array(z.object({
             effect: z.enum([
@@ -12504,16 +15958,13 @@ export const getLkeClusterPoolsResponseSchema = z.object({
             value: z.string().min(0).max(63).regex(/^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?/).optional()
         })),
         type: z.string(),
-        update_strategy: z.enum(['rolling_update', 'on_recycle'])
+        update_strategy: z.enum(['rolling_update', 'on_recycle']).default('on_recycle')
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
 });
 
-/**
- * Specifies a collection of Linodes to serve as members of a Kubernetes cluster.
- */
 export const zPostLkeClusterPoolsBody = z.object({
     autoscaler: z.object({
         enabled: z.boolean().optional(),
@@ -12526,6 +15977,7 @@ export const zPostLkeClusterPoolsBody = z.object({
         size: z.int().optional(),
         type: z.enum(['raw', 'ext4']).optional()
     })).optional(),
+    firewall_id: z.int().optional(),
     k8s_version: z.string().optional(),
     label: z.string().min(1).max(32).regex(/^[a-z0-9]([-a-z0-9]*[a-z0-9])$/).optional(),
     labels: z.record(z.string(), z.string().min(0).max(63).regex(/^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?/)).optional(),
@@ -12541,14 +15993,14 @@ export const zPostLkeClusterPoolsBody = z.object({
     })).min(0).optional(),
     type: z.string(),
     update_strategy: z.enum(['rolling_update', 'on_recycle']).optional()
-});
+}).and(z.record(z.string(), z.unknown()));
 
 export const zPostLkeClusterPoolsPath = z.object({
     clusterId: z.int()
 });
 
 /**
- * The set of node pools that are members of the Kubernetes cluster. Node pools consist of a Linode type, the number of Linodes to deploy of that type, and additional status information.
+ * Node pool has been created.
  */
 export const postLkeClusterPoolsResponseSchema = z.object({
     autoscaler: z.object({
@@ -12562,15 +16014,18 @@ export const postLkeClusterPoolsResponseSchema = z.object({
         size: z.int(),
         type: z.enum(['raw', 'ext4'])
     })),
+    firewall_id: z.int(),
     id: z.int(),
     k8s_version: z.string(),
     label: z.string().min(1).max(32),
     labels: z.record(z.string(), z.string().min(0).max(63).regex(/^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?/)),
+    locks: z.array(z.enum(['cannot_delete'])).readonly(),
     nodes: z.array(z.object({
         id: z.string(),
         instance_id: z.int().nullable(),
+        pool_id: z.int(),
         status: z.enum(['ready', 'not_ready'])
-    }).readonly()),
+    })).readonly(),
     tags: z.array(z.string()),
     taints: z.array(z.object({
         effect: z.enum([
@@ -12582,7 +16037,7 @@ export const postLkeClusterPoolsResponseSchema = z.object({
         value: z.string().min(0).max(63).regex(/^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?/).optional()
     })),
     type: z.string(),
-    update_strategy: z.enum(['rolling_update', 'on_recycle'])
+    update_strategy: z.enum(['rolling_update', 'on_recycle']).default('on_recycle')
 });
 
 export const zDeleteLkeNodePoolPath = z.object({
@@ -12601,7 +16056,7 @@ export const zGetLkeNodePoolPath = z.object({
 });
 
 /**
- * The set of node pools that are members of the Kubernetes cluster. Node pools consist of a Linode type, the number of Linodes to deploy of that type, and additional status information.
+ * Returns the requested node pool.
  */
 export const getLkeNodePoolResponseSchema = z.object({
     autoscaler: z.object({
@@ -12615,15 +16070,18 @@ export const getLkeNodePoolResponseSchema = z.object({
         size: z.int(),
         type: z.enum(['raw', 'ext4'])
     })),
+    firewall_id: z.int(),
     id: z.int(),
     k8s_version: z.string(),
     label: z.string().min(1).max(32),
     labels: z.record(z.string(), z.string().min(0).max(63).regex(/^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?/)),
+    locks: z.array(z.enum(['cannot_delete'])).readonly(),
     nodes: z.array(z.object({
         id: z.string(),
         instance_id: z.int().nullable(),
+        pool_id: z.int(),
         status: z.enum(['ready', 'not_ready'])
-    }).readonly()),
+    })).readonly(),
     tags: z.array(z.string()),
     taints: z.array(z.object({
         effect: z.enum([
@@ -12635,12 +16093,9 @@ export const getLkeNodePoolResponseSchema = z.object({
         value: z.string().min(0).max(63).regex(/^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?/).optional()
     })),
     type: z.string(),
-    update_strategy: z.enum(['rolling_update', 'on_recycle'])
+    update_strategy: z.enum(['rolling_update', 'on_recycle']).default('on_recycle')
 });
 
-/**
- * The fields to update.
- */
 export const zPutLkeNodePoolBody = z.object({
     autoscaler: z.object({
         enabled: z.boolean().optional(),
@@ -12648,6 +16103,7 @@ export const zPutLkeNodePoolBody = z.object({
         min: z.int().gte(1).lte(100).optional()
     }).optional(),
     count: z.int().gte(1).lte(100).optional(),
+    firewall_id: z.int().optional(),
     labels: z.record(z.string(), z.string().min(0).max(63).regex(/^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?/)).optional(),
     tags: z.array(z.string()).optional(),
     taints: z.array(z.object({
@@ -12667,7 +16123,7 @@ export const zPutLkeNodePoolPath = z.object({
 });
 
 /**
- * The set of node pools that are members of the Kubernetes cluster. Node pools consist of a Linode type, the number of Linodes to deploy of that type, and additional status information.
+ * Node pool was successfully modified.
  */
 export const putLkeNodePoolResponseSchema = z.object({
     autoscaler: z.object({
@@ -12681,15 +16137,18 @@ export const putLkeNodePoolResponseSchema = z.object({
         size: z.int(),
         type: z.enum(['raw', 'ext4'])
     })),
+    firewall_id: z.int(),
     id: z.int(),
     k8s_version: z.string(),
     label: z.string().min(1).max(32),
     labels: z.record(z.string(), z.string().min(0).max(63).regex(/^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?/)),
+    locks: z.array(z.enum(['cannot_delete'])).readonly(),
     nodes: z.array(z.object({
         id: z.string(),
         instance_id: z.int().nullable(),
+        pool_id: z.int(),
         status: z.enum(['ready', 'not_ready'])
-    }).readonly()),
+    })).readonly(),
     tags: z.array(z.string()),
     taints: z.array(z.object({
         effect: z.enum([
@@ -12701,7 +16160,7 @@ export const putLkeNodePoolResponseSchema = z.object({
         value: z.string().min(0).max(63).regex(/^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?/).optional()
     })),
     type: z.string(),
-    update_strategy: z.enum(['rolling_update', 'on_recycle'])
+    update_strategy: z.enum(['rolling_update', 'on_recycle']).default('on_recycle')
 });
 
 export const zPostLkeClusterPoolRecyclePath = z.object({
@@ -12723,9 +16182,6 @@ export const zPostLkeClusterRecyclePath = z.object({
  */
 export const postLkeClusterRecycleResponseSchema = z.record(z.string(), z.unknown());
 
-/**
- * The Kubernetes Cluster Regenerate request object.
- */
 export const zPostLkeClusterRegenerateBody = z.object({
     kubeconfig: z.boolean().optional().default(false),
     servicetoken: z.boolean().optional().default(false)
@@ -12754,17 +16210,17 @@ export const zGetLkeTiersVersionsPath = z.object({
 });
 
 /**
- * __Read-only__ LKE versions for a tier.
+ * Returns a list of LKE Kubernetes versions available for deployment to a Kubernetes cluster (any tier).
  */
 export const getLkeTiersVersionsResponseSchema = z.object({
     data: z.array(z.object({
-        id: z.string().min(1).readonly(),
-        tier: z.enum(['standard', 'enterprise']).readonly()
-    }).readonly()).min(1).readonly(),
+        id: z.string().min(1),
+        tier: z.enum(['standard', 'enterprise'])
+    })).min(1),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
-}).readonly();
+});
 
 export const zGetLkeTiersVersionPath = z.object({
     tier: z.enum(['standard', 'enterprise']),
@@ -12772,12 +16228,12 @@ export const zGetLkeTiersVersionPath = z.object({
 });
 
 /**
- * __Read-only__ LKE version for a tier.
+ * LKE version for a tier.
  */
 export const getLkeTiersVersionResponseSchema = z.object({
-    id: z.string().min(1).readonly(),
-    tier: z.enum(['standard', 'enterprise']).readonly()
-}).readonly();
+    id: z.string().min(1),
+    tier: z.enum(['standard', 'enterprise'])
+});
 
 /**
  * A collection of Kubernetes types.
@@ -12794,7 +16250,7 @@ export const getLkeTypesResponseSchema = z.object({
             hourly: z.number(),
             id: z.string(),
             monthly: z.number()
-        })),
+        })).readonly(),
         transfer: z.int().gte(0).readonly()
     })),
     page: z.int().readonly(),
@@ -12803,7 +16259,7 @@ export const getLkeTypesResponseSchema = z.object({
 });
 
 /**
- * LKE versions for standard tier.
+ * LKE versions for the standard tier.
  */
 export const getLkeVersionsResponseSchema = z.object({
     data: z.array(z.object({
@@ -12823,6 +16279,104 @@ export const zGetLkeVersionPath = z.object({
  */
 export const getLkeVersionResponseSchema = z.object({
     id: z.string().min(1).readonly()
+});
+
+/**
+ * Returns a paginated list of resource locks.
+ */
+export const getResourceLocksResponseSchema = z.object({
+    data: z.array(z.object({
+        entity: z.object({
+            id: z.int(),
+            label: z.string(),
+            type: z.enum([
+                'linode',
+                'lkecluster',
+                'lkenodepool',
+                'nodebalancer',
+                'volume'
+            ]),
+            url: z.string()
+        }),
+        id: z.int(),
+        lock_type: z.enum(['cannot_delete', 'cannot_delete_with_subresources'])
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+/**
+ * Resource lock settings to apply to a specific `entity_type` resource--a Linode Kubernetes Engine-related resource, such as an `lkecluster` or `lkenodepool`, or all other supported resources, including a `linode`, `nodebalancer`, or Block Storage `volume`.
+ */
+export const zPostResourceLockBody = z.union([
+    z.object({
+        entity_id: z.int(),
+        entity_type: z.enum([
+            'linode',
+            'nodebalancer',
+            'volume'
+        ]),
+        lock_type: z.enum(['cannot_delete', 'cannot_delete_with_subresources'])
+    }),
+    z.object({
+        entity_id: z.int(),
+        entity_type: z.enum(['lkecluster', 'lkenodepool']),
+        lock_type: z.enum(['cannot_delete'])
+    })
+]);
+
+/**
+ * The resource lock was created.
+ */
+export const postResourceLockResponseSchema = z.object({
+    entity: z.object({
+        id: z.int(),
+        label: z.string(),
+        type: z.enum([
+            'linode',
+            'lkecluster',
+            'lkenodepool',
+            'nodebalancer',
+            'volume'
+        ]),
+        url: z.string()
+    }),
+    id: z.int(),
+    lock_type: z.enum(['cannot_delete', 'cannot_delete_with_subresources'])
+});
+
+export const zDeleteResourceLockPath = z.object({
+    resourceLockId: z.int()
+});
+
+/**
+ * The API responds with an empty object.
+ */
+export const deleteResourceLockResponseSchema = z.record(z.string(), z.unknown());
+
+export const zGetResourceLockPath = z.object({
+    resourceLockId: z.int()
+});
+
+/**
+ * Returns the specified resource lock.
+ */
+export const getResourceLockResponseSchema = z.object({
+    entity: z.object({
+        id: z.int(),
+        label: z.string(),
+        type: z.enum([
+            'linode',
+            'lkecluster',
+            'lkenodepool',
+            'nodebalancer',
+            'volume'
+        ]),
+        url: z.string()
+    }),
+    id: z.int(),
+    lock_type: z.enum(['cannot_delete', 'cannot_delete_with_subresources'])
 });
 
 export const zGetLongviewClientsQuery = z.object({
@@ -12853,7 +16407,7 @@ export const getLongviewClientsResponseSchema = z.object({
 });
 
 /**
- * A LongviewClient is a single monitor set up to track statistics about one of your servers.
+ * A Longview client is a single monitor set up to track statistics for one of your servers.
  */
 export const zPostLongviewClientBody = z.object({
     api_key: z.string().readonly().optional(),
@@ -12870,7 +16424,7 @@ export const zPostLongviewClientBody = z.object({
 });
 
 /**
- * A LongviewClient is a single monitor set up to track statistics about one of your servers.
+ * A Longview client is a single monitor set up to track statistics for one of your servers.
  */
 export const postLongviewClientResponseSchema = z.object({
     api_key: z.string().readonly(),
@@ -12900,7 +16454,7 @@ export const zGetLongviewClientPath = z.object({
 });
 
 /**
- * A LongviewClient is a single monitor set up to track statistics about one of your servers.
+ * A Longview client is a single monitor set up to track statistics for one of your servers.
  */
 export const getLongviewClientResponseSchema = z.object({
     api_key: z.string().readonly(),
@@ -12917,7 +16471,7 @@ export const getLongviewClientResponseSchema = z.object({
 });
 
 /**
- * A LongviewClient is a single monitor set up to track statistics about one of your servers.
+ * A Longview client is a single monitor set up to track statistics for one of your servers.
  */
 export const zPutLongviewClientBody = z.object({
     api_key: z.string().readonly().optional(),
@@ -12938,7 +16492,7 @@ export const zPutLongviewClientPath = z.object({
 });
 
 /**
- * A LongviewClient is a single monitor set up to track statistics about one of your servers.
+ * A Longview client is a single monitor set up to track statistics for one of your servers.
  */
 export const putLongviewClientResponseSchema = z.object({
     api_key: z.string().readonly(),
@@ -13031,7 +16585,12 @@ export const getLongviewSubscriptionsResponseSchema = z.object({
 });
 
 export const zGetLongviewSubscriptionPath = z.object({
-    subscriptionId: z.string()
+    subscriptionId: z.enum([
+        'longview-3',
+        'longview-10',
+        'longview-40',
+        'longview-100'
+    ])
 });
 
 /**
@@ -13110,7 +16669,7 @@ export const getManagedContactsResponseSchema = z.object({
             primary: z.string().nullable(),
             secondary: z.string().nullable()
         }),
-        updated: z.iso.datetime().readonly()
+        updated: z.string().readonly()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
@@ -13129,7 +16688,7 @@ export const zPostManagedContactBody = z.object({
         primary: z.string().nullish(),
         secondary: z.string().nullish()
     }).optional(),
-    updated: z.iso.datetime().readonly().optional()
+    updated: z.string().readonly().optional()
 });
 
 /**
@@ -13144,7 +16703,7 @@ export const postManagedContactResponseSchema = z.object({
         primary: z.string().nullable(),
         secondary: z.string().nullable()
     }),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 export const zDeleteManagedContactPath = z.object({
@@ -13172,7 +16731,7 @@ export const getManagedContactResponseSchema = z.object({
         primary: z.string().nullable(),
         secondary: z.string().nullable()
     }),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 /**
@@ -13187,7 +16746,7 @@ export const zPutManagedContactBody = z.object({
         primary: z.string().nullish(),
         secondary: z.string().nullish()
     }).optional(),
-    updated: z.iso.datetime().readonly().optional()
+    updated: z.string().readonly().optional()
 });
 
 export const zPutManagedContactPath = z.object({
@@ -13206,7 +16765,7 @@ export const putManagedContactResponseSchema = z.object({
         primary: z.string().nullable(),
         secondary: z.string().nullable()
     }),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 export const zGetManagedCredentialsQuery = z.object({
@@ -13221,24 +16780,18 @@ export const getManagedCredentialsResponseSchema = z.object({
     data: z.array(z.object({
         id: z.int().readonly(),
         label: z.string().min(2).max(75).regex(/[a-zA-Z0-9-_ \.]{2,75}/),
-        last_decrypted: z.iso.datetime().readonly()
+        last_decrypted: z.string().readonly()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
 });
 
-/**
- * Information about the Credential to create.
- */
 export const zPostManagedCredentialBody = z.object({
-    id: z.int().readonly().optional(),
     label: z.string().min(2).max(75).regex(/[a-zA-Z0-9-_ \.]{2,75}/),
-    last_decrypted: z.iso.datetime().readonly().optional()
-}).and(z.object({
     password: z.string(),
-    username: z.string().min(0).max(5000).optional()
-}));
+    username: z.string().max(5000).optional()
+});
 
 /**
  * A securely stored Credential that allows Linode's special forces to access a Managed server to respond to Issues.
@@ -13246,7 +16799,7 @@ export const zPostManagedCredentialBody = z.object({
 export const postManagedCredentialResponseSchema = z.object({
     id: z.int().readonly(),
     label: z.string().min(2).max(75).regex(/[a-zA-Z0-9-_ \.]{2,75}/),
-    last_decrypted: z.iso.datetime().readonly()
+    last_decrypted: z.string().readonly()
 });
 
 /**
@@ -13266,7 +16819,7 @@ export const zGetManagedCredentialPath = z.object({
 export const getManagedCredentialResponseSchema = z.object({
     id: z.int().readonly(),
     label: z.string().min(2).max(75).regex(/[a-zA-Z0-9-_ \.]{2,75}/),
-    last_decrypted: z.iso.datetime().readonly()
+    last_decrypted: z.string().readonly()
 });
 
 /**
@@ -13275,7 +16828,7 @@ export const getManagedCredentialResponseSchema = z.object({
 export const zPutManagedCredentialBody = z.object({
     id: z.int().readonly().optional(),
     label: z.string().min(2).max(75).regex(/[a-zA-Z0-9-_ \.]{2,75}/).optional(),
-    last_decrypted: z.iso.datetime().readonly().optional()
+    last_decrypted: z.string().readonly().optional()
 });
 
 export const zPutManagedCredentialPath = z.object({
@@ -13288,7 +16841,7 @@ export const zPutManagedCredentialPath = z.object({
 export const putManagedCredentialResponseSchema = z.object({
     id: z.int().readonly(),
     label: z.string().min(2).max(75).regex(/[a-zA-Z0-9-_ \.]{2,75}/),
-    last_decrypted: z.iso.datetime().readonly()
+    last_decrypted: z.string().readonly()
 });
 
 export const zPostManagedCredentialRevokePath = z.object({
@@ -13300,9 +16853,6 @@ export const zPostManagedCredentialRevokePath = z.object({
  */
 export const postManagedCredentialRevokeResponseSchema = z.record(z.string(), z.unknown());
 
-/**
- * The new username and password to assign to the Managed Credential.
- */
 export const zPostManagedCredentialUsernamePasswordBody = z.object({
     password: z.string(),
     username: z.string().min(0).max(5000).optional()
@@ -13327,7 +16877,7 @@ export const zGetManagedIssuesQuery = z.object({
  */
 export const getManagedIssuesResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         entity: z.object({
             id: z.int().readonly(),
             label: z.string().readonly(),
@@ -13350,7 +16900,7 @@ export const zGetManagedIssuePath = z.object({
  * An Issue that was detected with a service Linode is managing.
  */
 export const getManagedIssueResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     entity: z.object({
         id: z.int().readonly(),
         label: z.string().readonly(),
@@ -13447,7 +16997,7 @@ export const getManagedServicesResponseSchema = z.object({
         address: z.string().min(3).max(100),
         body: z.string().min(0).max(100).nullable(),
         consultation_group: z.string().min(0).max(50),
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         credentials: z.array(z.int()),
         id: z.int().readonly(),
         label: z.string().min(3).max(64).regex(/[a-zA-Z0-9-_ \.]{3,64}/),
@@ -13461,36 +17011,33 @@ export const getManagedServicesResponseSchema = z.object({
             'problem'
         ]).readonly(),
         timeout: z.int().gte(1).lte(255),
-        updated: z.iso.datetime().readonly()
+        updated: z.string().readonly()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
 });
 
-/**
- * A service that Linode is monitoring as part of your Managed services. If issues are detected with this service, a ManagedIssue will be opened and, optionally, Linode special forces will attempt to resolve the Issue.
- */
 export const zPostManagedServiceBody = z.object({
-    address: z.string().min(3).max(100),
+    address: z.string().min(3).max(100).optional(),
     body: z.string().min(0).max(100).nullish(),
     consultation_group: z.string().min(0).max(50).optional(),
-    created: z.iso.datetime().readonly().optional(),
+    created: z.string().readonly().optional(),
     credentials: z.array(z.int()).optional(),
     id: z.int().readonly().optional(),
-    label: z.string().min(3).max(64).regex(/[a-zA-Z0-9-_ \.]{3,64}/),
+    label: z.string().min(3).max(64).regex(/[a-zA-Z0-9-_ \.]{3,64}/).optional(),
     notes: z.string().nullish(),
     region: z.string().nullish(),
-    service_type: z.enum(['url', 'tcp']),
+    service_type: z.enum(['url', 'tcp']).optional(),
     status: z.enum([
         'disabled',
         'pending',
         'ok',
         'problem'
     ]).readonly().optional(),
-    timeout: z.int().gte(1).lte(255),
-    updated: z.iso.datetime().readonly().optional()
-});
+    timeout: z.int().gte(1).lte(255).optional(),
+    updated: z.string().readonly().optional()
+}).and(z.record(z.string(), z.unknown()));
 
 /**
  * A service that Linode is monitoring as part of your Managed services. If issues are detected with this service, a ManagedIssue will be opened and, optionally, Linode special forces will attempt to resolve the Issue.
@@ -13499,7 +17046,7 @@ export const postManagedServiceResponseSchema = z.object({
     address: z.string().min(3).max(100),
     body: z.string().min(0).max(100).nullable(),
     consultation_group: z.string().min(0).max(50),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     credentials: z.array(z.int()),
     id: z.int().readonly(),
     label: z.string().min(3).max(64).regex(/[a-zA-Z0-9-_ \.]{3,64}/),
@@ -13513,7 +17060,7 @@ export const postManagedServiceResponseSchema = z.object({
         'problem'
     ]).readonly(),
     timeout: z.int().gte(1).lte(255),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 export const zDeleteManagedServicePath = z.object({
@@ -13536,7 +17083,7 @@ export const getManagedServiceResponseSchema = z.object({
     address: z.string().min(3).max(100),
     body: z.string().min(0).max(100).nullable(),
     consultation_group: z.string().min(0).max(50),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     credentials: z.array(z.int()),
     id: z.int().readonly(),
     label: z.string().min(3).max(64).regex(/[a-zA-Z0-9-_ \.]{3,64}/),
@@ -13550,7 +17097,7 @@ export const getManagedServiceResponseSchema = z.object({
         'problem'
     ]).readonly(),
     timeout: z.int().gte(1).lte(255),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 /**
@@ -13560,7 +17107,7 @@ export const zPutManagedServiceBody = z.object({
     address: z.string().min(3).max(100).optional(),
     body: z.string().min(0).max(100).nullish(),
     consultation_group: z.string().min(0).max(50).optional(),
-    created: z.iso.datetime().readonly().optional(),
+    created: z.string().readonly().optional(),
     credentials: z.array(z.int()).optional(),
     id: z.int().readonly().optional(),
     label: z.string().min(3).max(64).regex(/[a-zA-Z0-9-_ \.]{3,64}/).optional(),
@@ -13574,7 +17121,7 @@ export const zPutManagedServiceBody = z.object({
         'problem'
     ]).readonly().optional(),
     timeout: z.int().gte(1).lte(255).optional(),
-    updated: z.iso.datetime().readonly().optional()
+    updated: z.string().readonly().optional()
 });
 
 export const zPutManagedServicePath = z.object({
@@ -13588,7 +17135,7 @@ export const putManagedServiceResponseSchema = z.object({
     address: z.string().min(3).max(100),
     body: z.string().min(0).max(100).nullable(),
     consultation_group: z.string().min(0).max(50),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     credentials: z.array(z.int()),
     id: z.int().readonly(),
     label: z.string().min(3).max(64).regex(/[a-zA-Z0-9-_ \.]{3,64}/),
@@ -13602,7 +17149,7 @@ export const putManagedServiceResponseSchema = z.object({
         'problem'
     ]).readonly(),
     timeout: z.int().gte(1).lte(255),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 export const zPostDisableManagedServicePath = z.object({
@@ -13616,7 +17163,7 @@ export const postDisableManagedServiceResponseSchema = z.object({
     address: z.string().min(3).max(100),
     body: z.string().min(0).max(100).nullable(),
     consultation_group: z.string().min(0).max(50),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     credentials: z.array(z.int()),
     id: z.int().readonly(),
     label: z.string().min(3).max(64).regex(/[a-zA-Z0-9-_ \.]{3,64}/),
@@ -13630,7 +17177,7 @@ export const postDisableManagedServiceResponseSchema = z.object({
         'problem'
     ]).readonly(),
     timeout: z.int().gte(1).lte(255),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 export const zPostEnableManagedServicePath = z.object({
@@ -13644,7 +17191,7 @@ export const postEnableManagedServiceResponseSchema = z.object({
     address: z.string().min(3).max(100),
     body: z.string().min(0).max(100).nullable(),
     consultation_group: z.string().min(0).max(50),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     credentials: z.array(z.int()),
     id: z.int().readonly(),
     label: z.string().min(3).max(64).regex(/[a-zA-Z0-9-_ \.]{3,64}/),
@@ -13658,7 +17205,7 @@ export const postEnableManagedServiceResponseSchema = z.object({
         'problem'
     ]).readonly(),
     timeout: z.int().gte(1).lte(255),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 /**
@@ -13669,23 +17216,23 @@ export const getManagedStatsResponseSchema = z.object({
         z.object({
             cpu: z.array(z.object({
                 x: z.int().readonly(),
-                y: z.int().readonly()
+                y: z.number().readonly()
             })),
             disk: z.array(z.object({
                 x: z.int().readonly(),
-                y: z.int().readonly()
+                y: z.number().readonly()
             })),
             net_in: z.array(z.object({
                 x: z.int().readonly(),
-                y: z.int().readonly()
+                y: z.number().readonly()
             })),
             net_out: z.array(z.object({
                 x: z.int().readonly(),
-                y: z.int().readonly()
+                y: z.number().readonly()
             })),
             swap: z.array(z.object({
                 x: z.int().readonly(),
-                y: z.int().readonly()
+                y: z.number().readonly()
             }))
         }),
         z.array(z.string())
@@ -13693,29 +17240,370 @@ export const getManagedStatsResponseSchema = z.object({
 });
 
 /**
- * Returns a paginated list of alerts channels.
+ * Returns a paginated list of monitoring alerts notification channels.
  */
-export const getAlertChannelsResponseSchema = z.object({
+export const getNotificationChannelsResponseSchema = z.object({
     data: z.array(z.object({
-        alerts: z.array(z.object({
-            id: z.int(),
-            label: z.string(),
-            type: z.string(),
+        alerts: z.object({
+            alert_count: z.int(),
+            type: z.enum(['alert-definitions']),
             url: z.string()
-        })),
-        channel_type: z.enum(['email']),
-        content: z.object({
-            email: z.object({
-                email_addresses: z.array(z.string())
-            })
         }),
+        channel_type: z.enum(['email', 'webhook']),
         created: z.iso.datetime(),
         created_by: z.string(),
+        details: z.union([
+            z.object({
+                email: z.object({
+                    recipient_type: z.enum([
+                        'user',
+                        'read_write_users',
+                        'read_users'
+                    ]).readonly(),
+                    usernames: z.array(z.string()).min(1).max(10)
+                })
+            }),
+            z.object({
+                webhook: z.object({
+                    authentication: z.object({
+                        details: z.object({
+                            basic_authentication_password: z.string(),
+                            basic_authentication_user: z.string()
+                        }).nullish(),
+                        type: z.enum(['none', 'basic'])
+                    }),
+                    client_certificate_details: z.object({
+                        client_ca_certificate: z.string(),
+                        client_certificate: z.string(),
+                        client_private_key: z.string(),
+                        tls_hostname: z.string().optional()
+                    }).optional(),
+                    custom_headers: z.array(z.object({
+                        name: z.string(),
+                        value: z.string()
+                    })).optional(),
+                    data_compression: z.enum(['gzip', 'none']).optional(),
+                    endpoint_url: z.string()
+                })
+            })
+        ]),
         id: z.int(),
-        label: z.string(),
+        label: z.string().readonly(),
         type: z.enum(['system', 'user']),
         updated: z.iso.datetime(),
         updated_by: z.string()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zPostNotificationChannelBody = z.object({
+    channel_type: z.enum(['email', 'webhook']),
+    details: z.union([
+        z.object({
+            email: z.object({
+                recipient_type: z.enum([
+                    'user',
+                    'read_write_users',
+                    'read_users'
+                ]).readonly().optional(),
+                usernames: z.array(z.string()).min(1).max(10).optional()
+            }).optional()
+        }),
+        z.object({
+            webhook: z.object({
+                authentication: z.object({
+                    details: z.object({
+                        basic_authentication_password: z.string(),
+                        basic_authentication_user: z.string()
+                    }).nullish(),
+                    type: z.enum(['none', 'basic'])
+                }),
+                client_certificate_details: z.object({
+                    client_ca_certificate: z.string(),
+                    client_certificate: z.string(),
+                    client_private_key: z.string(),
+                    tls_hostname: z.string().optional()
+                }).optional(),
+                custom_headers: z.array(z.object({
+                    name: z.string(),
+                    value: z.string()
+                })).optional(),
+                data_compression: z.enum(['gzip', 'none']).optional(),
+                endpoint_url: z.string()
+            }).optional()
+        })
+    ]),
+    label: z.string().optional()
+});
+
+/**
+ * A notification channel was created.
+ */
+export const postNotificationChannelResponseSchema = z.object({
+    alerts: z.object({
+        alert_count: z.int(),
+        type: z.enum(['alert-definitions']),
+        url: z.string()
+    }),
+    channel_type: z.enum(['email', 'webhook']),
+    created: z.iso.datetime(),
+    created_by: z.string(),
+    details: z.union([
+        z.object({
+            email: z.object({
+                recipient_type: z.enum([
+                    'user',
+                    'read_write_users',
+                    'read_users'
+                ]).readonly(),
+                usernames: z.array(z.string()).min(1).max(10)
+            })
+        }),
+        z.object({
+            webhook: z.object({
+                authentication: z.object({
+                    details: z.object({
+                        basic_authentication_password: z.string(),
+                        basic_authentication_user: z.string()
+                    }).nullish(),
+                    type: z.enum(['none', 'basic'])
+                }),
+                client_certificate_details: z.object({
+                    client_ca_certificate: z.string(),
+                    client_certificate: z.string(),
+                    client_private_key: z.string(),
+                    tls_hostname: z.string().optional()
+                }).optional(),
+                custom_headers: z.array(z.object({
+                    name: z.string(),
+                    value: z.string()
+                })).optional(),
+                data_compression: z.enum(['gzip', 'none']).optional(),
+                endpoint_url: z.string()
+            })
+        })
+    ]),
+    id: z.int(),
+    label: z.string(),
+    type: z.enum(['system', 'user']),
+    updated: z.iso.datetime(),
+    updated_by: z.string()
+});
+
+export const zVerifyNotificationChannelBody = z.object({
+    webhook: z.object({
+        authentication: z.object({
+            details: z.object({
+                basic_authentication_password: z.string(),
+                basic_authentication_user: z.string()
+            }).nullish(),
+            type: z.enum(['none', 'basic'])
+        }),
+        client_certification_details: z.object({
+            client_ca_certificate: z.string(),
+            client_certificate: z.string(),
+            client_private_key: z.string(),
+            tls_hostname: z.string().optional()
+        }).optional(),
+        custom_headers: z.array(z.object({
+            name: z.string(),
+            value: z.string()
+        })).optional(),
+        data_compression: z.enum(['gzip', 'none']).optional(),
+        endpoint_url: z.string()
+    })
+});
+
+/**
+ * A notification channel was created.
+ */
+export const verifyNotificationChannelResponseSchema = z.object({
+    webhook: z.object({
+        http_status: z.int(),
+        response: z.string()
+    })
+});
+
+export const zDeleteNotificationChannelPath = z.object({
+    channelId: z.int()
+});
+
+/**
+ * The API responds with an empty object.
+ */
+export const deleteNotificationChannelResponseSchema = z.record(z.string(), z.unknown());
+
+export const zGetNotificationChannelPath = z.object({
+    channelId: z.int()
+});
+
+/**
+ * Returns a specific notification channels.
+ */
+export const getNotificationChannelResponseSchema = z.object({
+    alerts: z.object({
+        alert_count: z.int(),
+        type: z.enum(['alert-definitions']),
+        url: z.string()
+    }),
+    channel_type: z.enum(['email', 'webhook']),
+    created: z.iso.datetime(),
+    created_by: z.string(),
+    details: z.union([
+        z.object({
+            email: z.object({
+                recipient_type: z.enum([
+                    'user',
+                    'read_write_users',
+                    'read_users'
+                ]).readonly(),
+                usernames: z.array(z.string()).min(1).max(10)
+            })
+        }),
+        z.object({
+            webhook: z.object({
+                authentication: z.object({
+                    details: z.object({
+                        basic_authentication_password: z.string(),
+                        basic_authentication_user: z.string()
+                    }).nullish(),
+                    type: z.enum(['none', 'basic'])
+                }),
+                client_certificate_details: z.object({
+                    client_ca_certificate: z.string(),
+                    client_certificate: z.string(),
+                    client_private_key: z.string(),
+                    tls_hostname: z.string().optional()
+                }).optional(),
+                custom_headers: z.array(z.object({
+                    name: z.string(),
+                    value: z.string()
+                })).optional(),
+                data_compression: z.enum(['gzip', 'none']).optional(),
+                endpoint_url: z.string()
+            })
+        })
+    ]),
+    id: z.int(),
+    label: z.string().readonly(),
+    type: z.enum(['system', 'user']),
+    updated: z.iso.datetime(),
+    updated_by: z.string()
+});
+
+export const zPutNotificationChannelBody = z.object({
+    details: z.union([
+        z.object({
+            email: z.object({
+                recipient_type: z.enum([
+                    'user',
+                    'read_write_users',
+                    'read_users'
+                ]).readonly().optional(),
+                usernames: z.array(z.string()).min(1).max(10).optional()
+            }).optional()
+        }),
+        z.object({
+            webhook: z.object({
+                authentication: z.object({
+                    details: z.object({
+                        basic_authentication_password: z.string(),
+                        basic_authentication_user: z.string()
+                    }).nullish(),
+                    type: z.enum(['none', 'basic'])
+                }),
+                client_certificate_details: z.object({
+                    client_ca_certificate: z.string(),
+                    client_certificate: z.string(),
+                    client_private_key: z.string(),
+                    tls_hostname: z.string().optional()
+                }).optional(),
+                custom_headers: z.array(z.object({
+                    name: z.string(),
+                    value: z.string()
+                })).optional(),
+                data_compression: z.enum(['gzip', 'none']).optional(),
+                endpoint_url: z.string()
+            }).optional()
+        })
+    ]).optional(),
+    label: z.string().optional()
+});
+
+export const zPutNotificationChannelPath = z.object({
+    channelId: z.int()
+});
+
+/**
+ * The notification channel was updated.
+ */
+export const putNotificationChannelResponseSchema = z.object({
+    alerts: z.object({
+        alert_count: z.int(),
+        type: z.enum(['alert-definitions']),
+        url: z.string()
+    }),
+    channel_type: z.enum(['email', 'webhook']),
+    created: z.iso.datetime(),
+    created_by: z.string(),
+    details: z.union([
+        z.object({
+            email: z.object({
+                recipient_type: z.enum([
+                    'user',
+                    'read_write_users',
+                    'read_users'
+                ]).readonly(),
+                usernames: z.array(z.string()).min(1).max(10)
+            })
+        }),
+        z.object({
+            webhook: z.object({
+                authentication: z.object({
+                    details: z.object({
+                        basic_authentication_password: z.string(),
+                        basic_authentication_user: z.string()
+                    }).nullish(),
+                    type: z.enum(['none', 'basic'])
+                }),
+                client_certificate_details: z.object({
+                    client_ca_certificate: z.string(),
+                    client_certificate: z.string(),
+                    client_private_key: z.string(),
+                    tls_hostname: z.string().optional()
+                }).optional(),
+                custom_headers: z.array(z.object({
+                    name: z.string(),
+                    value: z.string()
+                })).optional(),
+                data_compression: z.enum(['gzip', 'none']).optional(),
+                endpoint_url: z.string()
+            })
+        })
+    ]),
+    id: z.int(),
+    label: z.string(),
+    type: z.enum(['system', 'user']),
+    updated: z.iso.datetime(),
+    updated_by: z.string()
+});
+
+export const zGetNotificationChannelAlertsPath = z.object({
+    channelId: z.int()
+});
+
+/**
+ * Returns a paginated list of the alerts definitions that use the target `channelId`.
+ */
+export const getNotificationChannelAlertsResponseSchema = z.object({
+    data: z.array(z.object({
+        id: z.int(),
+        label: z.string(),
+        service_type: z.string(),
+        type: z.enum(['system', 'user']),
+        url: z.string()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
@@ -13732,15 +17620,20 @@ export const getAlertDefinitionsResponseSchema = z.object({
             label: z.string(),
             type: z.enum(['email']),
             url: z.string()
-        })),
-        class: z.enum(['shared', 'dedicated']),
-        created: z.iso.datetime(),
-        created_by: z.string(),
+        })).readonly(),
+        class: z.enum(['shared', 'dedicated']).readonly(),
+        created: z.iso.datetime().readonly(),
+        created_by: z.string().readonly(),
         description: z.string(),
-        entity_ids: z.array(z.string()),
-        has_more_resources: z.boolean(),
+        entities: z.object({
+            count: z.int().readonly(),
+            has_more_resources: z.boolean().readonly(),
+            url: z.string().readonly()
+        }),
+        group_by: z.array(z.string()),
         id: z.int(),
         label: z.string(),
+        regions: z.array(z.string()),
         rule_criteria: z.object({
             rules: z.array(z.object({
                 aggregate_function: z.enum([
@@ -13756,7 +17649,8 @@ export const getAlertDefinitionsResponseSchema = z.object({
                         'eq',
                         'neq',
                         'startswith',
-                        'endswith'
+                        'endswith',
+                        'in'
                     ]),
                     value: z.string()
                 })),
@@ -13767,7 +17661,7 @@ export const getAlertDefinitionsResponseSchema = z.object({
                     'gt',
                     'lt',
                     'gte',
-                    'lte'
+                    'lt'
                 ]),
                 threshold: z.number(),
                 unit: z.enum([
@@ -13780,10 +17674,15 @@ export const getAlertDefinitionsResponseSchema = z.object({
                     'KB',
                     'MB',
                     'GB'
-                ])
+                ]).readonly()
             }))
         }),
-        service_type: z.string(),
+        scope: z.enum([
+            'account',
+            'entity',
+            'region'
+        ]),
+        service_type: z.string().readonly(),
         severity: z.union([
             z.literal(0),
             z.literal(1),
@@ -13791,20 +17690,32 @@ export const getAlertDefinitionsResponseSchema = z.object({
             z.literal(3)
         ]),
         status: z.enum([
+            'enabling',
             'enabled',
+            'disabling',
             'disabled',
-            'in progress',
-            'failed'
-        ]),
+            'failed',
+            'provisioning'
+        ]).readonly(),
         trigger_conditions: z.object({
             criteria_condition: z.enum(['ALL']),
-            evaluation_period_seconds: z.int(),
-            polling_interval_seconds: z.int(),
+            evaluation_period_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]),
+            polling_interval_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]),
             trigger_occurrences: z.int()
         }),
-        type: z.enum(['user', 'system']),
-        updated: z.iso.datetime(),
-        updated_by: z.string()
+        type: z.enum(['user', 'system']).readonly(),
+        updated: z.iso.datetime().readonly(),
+        updated_by: z.string().readonly()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
@@ -13816,12 +17727,25 @@ export const getAlertDefinitionsResponseSchema = z.object({
  */
 export const getDashboardsAllResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime(),
+        created: z.iso.datetime().readonly(),
+        description: z.string().optional(),
+        group_by: z.array(z.string()).readonly().optional(),
         id: z.int(),
         label: z.string(),
         service_type: z.string(),
         type: z.enum(['standard']),
-        updated: z.iso.datetime(),
+        updated: z.iso.datetime().readonly(),
+        widget_groups: z.array(z.object({
+            options: z.object({
+                toggles: z.array(z.object({
+                    dimension: z.string(),
+                    is_checked: z.boolean(),
+                    name: z.string()
+                }))
+            }),
+            group_by_type: z.enum(['toggles']),
+            name: z.string()
+        })).optional(),
         widgets: z.array(z.object({
             aggregate_function: z.enum([
                 'min',
@@ -13829,12 +17753,42 @@ export const getDashboardsAllResponseSchema = z.object({
                 'avg',
                 'sum',
                 'rate'
-            ]),
+            ]).default('avg'),
             chart_type: z.enum(['line', 'area']),
             color: z.string(),
+            description: z.string(),
+            group_by: z.array(z.string()).readonly(),
             label: z.string(),
+            legacy_legend: z.boolean().default(false),
             metric: z.string(),
+            metrics: z.array(z.object({
+                metric: z.string(),
+                unit: z.enum([
+                    '%',
+                    'Bytes',
+                    'sec',
+                    'bps',
+                    'msec',
+                    'Bps',
+                    'KB',
+                    'MB',
+                    'GB',
+                    'rate',
+                    'percentile',
+                    'ratio',
+                    'OPS',
+                    'IOPS'
+                ]),
+                y_label: z.string()
+            })),
             size: z.enum(['6', '12']),
+            summary_level_aggregate_function: z.enum([
+                'min',
+                'max',
+                'avg',
+                'sum'
+            ]),
+            topN: z.int(),
             unit: z.enum([
                 '%',
                 'Bytes',
@@ -13851,6 +17805,8 @@ export const getDashboardsAllResponseSchema = z.object({
                 'OPS',
                 'IOPS'
             ]),
+            widget_grouping: z.string(),
+            widget_order: z.int(),
             y_label: z.string()
         }))
     }))
@@ -13868,12 +17824,25 @@ export const zGetDashboardsByIdPath = z.object({
  * Returns a dashboard.
  */
 export const getDashboardsByIdResponseSchema = z.object({
-    created: z.iso.datetime(),
+    created: z.iso.datetime().readonly(),
+    description: z.string().optional(),
+    group_by: z.array(z.string()).readonly().optional(),
     id: z.int(),
     label: z.string(),
     service_type: z.string(),
     type: z.enum(['standard']),
-    updated: z.iso.datetime(),
+    updated: z.iso.datetime().readonly(),
+    widget_groups: z.array(z.object({
+        options: z.object({
+            toggles: z.array(z.object({
+                dimension: z.string(),
+                is_checked: z.boolean(),
+                name: z.string()
+            }))
+        }),
+        group_by_type: z.enum(['toggles']),
+        name: z.string()
+    })).optional(),
     widgets: z.array(z.object({
         aggregate_function: z.enum([
             'min',
@@ -13881,12 +17850,42 @@ export const getDashboardsByIdResponseSchema = z.object({
             'avg',
             'sum',
             'rate'
-        ]),
+        ]).default('avg'),
         chart_type: z.enum(['line', 'area']),
         color: z.string(),
+        description: z.string(),
+        group_by: z.array(z.string()).readonly(),
         label: z.string(),
+        legacy_legend: z.boolean().default(false),
         metric: z.string(),
+        metrics: z.array(z.object({
+            metric: z.string(),
+            unit: z.enum([
+                '%',
+                'Bytes',
+                'sec',
+                'bps',
+                'msec',
+                'Bps',
+                'KB',
+                'MB',
+                'GB',
+                'rate',
+                'percentile',
+                'ratio',
+                'OPS',
+                'IOPS'
+            ]),
+            y_label: z.string()
+        })),
         size: z.enum(['6', '12']),
+        summary_level_aggregate_function: z.enum([
+            'min',
+            'max',
+            'avg',
+            'sum'
+        ]),
+        topN: z.int(),
         unit: z.enum([
             '%',
             'Bytes',
@@ -13903,6 +17902,8 @@ export const getDashboardsByIdResponseSchema = z.object({
             'OPS',
             'IOPS'
         ]),
+        widget_grouping: z.string(),
+        widget_order: z.int(),
         y_label: z.string()
     }))
 });
@@ -13951,15 +17952,20 @@ export const getAlertDefinitionsForServiceTypeResponseSchema = z.object({
             label: z.string(),
             type: z.enum(['email']),
             url: z.string()
-        })),
-        class: z.enum(['shared', 'dedicated']),
-        created: z.iso.datetime(),
-        created_by: z.string(),
+        })).readonly(),
+        class: z.enum(['shared', 'dedicated']).readonly(),
+        created: z.iso.datetime().readonly(),
+        created_by: z.string().readonly(),
         description: z.string(),
-        entity_ids: z.array(z.string()),
-        has_more_resources: z.boolean(),
+        entities: z.object({
+            count: z.int().readonly(),
+            has_more_resources: z.boolean().readonly(),
+            url: z.string().readonly()
+        }),
+        group_by: z.array(z.string()),
         id: z.int(),
         label: z.string(),
+        regions: z.array(z.string()),
         rule_criteria: z.object({
             rules: z.array(z.object({
                 aggregate_function: z.enum([
@@ -13975,7 +17981,8 @@ export const getAlertDefinitionsForServiceTypeResponseSchema = z.object({
                         'eq',
                         'neq',
                         'startswith',
-                        'endswith'
+                        'endswith',
+                        'in'
                     ]),
                     value: z.string()
                 })),
@@ -13986,7 +17993,7 @@ export const getAlertDefinitionsForServiceTypeResponseSchema = z.object({
                     'gt',
                     'lt',
                     'gte',
-                    'lte'
+                    'lt'
                 ]),
                 threshold: z.number(),
                 unit: z.enum([
@@ -13999,10 +18006,15 @@ export const getAlertDefinitionsForServiceTypeResponseSchema = z.object({
                     'KB',
                     'MB',
                     'GB'
-                ])
+                ]).readonly()
             }))
         }),
-        service_type: z.string(),
+        scope: z.enum([
+            'account',
+            'entity',
+            'region'
+        ]),
+        service_type: z.string().readonly(),
         severity: z.union([
             z.literal(0),
             z.literal(1),
@@ -14010,73 +18022,222 @@ export const getAlertDefinitionsForServiceTypeResponseSchema = z.object({
             z.literal(3)
         ]),
         status: z.enum([
+            'enabling',
             'enabled',
+            'disabling',
             'disabled',
-            'in progress',
-            'failed'
-        ]),
+            'failed',
+            'provisioning'
+        ]).readonly(),
         trigger_conditions: z.object({
             criteria_condition: z.enum(['ALL']),
-            evaluation_period_seconds: z.int(),
-            polling_interval_seconds: z.int(),
+            evaluation_period_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]),
+            polling_interval_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]),
             trigger_occurrences: z.int()
         }),
-        type: z.enum(['user', 'system']),
-        updated: z.iso.datetime(),
-        updated_by: z.string()
+        type: z.enum(['user', 'system']).readonly(),
+        updated: z.iso.datetime().readonly(),
+        updated_by: z.string().readonly()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
 });
 
-export const zPostAlertDefinitionForServiceTypeBody = z.object({
-    channel_ids: z.array(z.int()),
-    description: z.string().optional(),
-    entity_ids: z.array(z.string()).optional(),
-    label: z.string(),
-    rule_criteria: z.object({
-        rules: z.array(z.object({
-            aggregate_function: z.enum([
-                'avg',
-                'sum',
-                'min',
-                'max'
-            ]).optional(),
-            dimension_filters: z.array(z.object({
-                dimension_label: z.string().optional(),
+/**
+ * Settings used to set up the alert definition to use a specific `scope` classification--`account`, `entity`, or `region`.
+ */
+export const zPostAlertDefinitionForServiceTypeBody = z.union([
+    z.object({
+        channel_ids: z.array(z.int()),
+        description: z.string().optional(),
+        group_by: z.array(z.string()).optional(),
+        label: z.string(),
+        rule_criteria: z.object({
+            rules: z.array(z.object({
+                aggregate_function: z.enum([
+                    'avg',
+                    'sum',
+                    'min',
+                    'max'
+                ]).optional(),
+                dimension_filters: z.array(z.object({
+                    dimension_label: z.string().optional(),
+                    operator: z.enum([
+                        'eq',
+                        'neq',
+                        'startswith',
+                        'endswith',
+                        'in'
+                    ]).optional(),
+                    value: z.string().optional()
+                })).optional(),
+                metric: z.string().optional(),
                 operator: z.enum([
                     'eq',
-                    'neq',
-                    'startswith',
-                    'endswith'
+                    'gt',
+                    'lt',
+                    'gte',
+                    'lte'
                 ]).optional(),
-                value: z.string().optional()
-            })).optional(),
-            metric: z.string().optional(),
-            operator: z.enum([
-                'eq',
-                'gt',
-                'lt',
-                'gte',
-                'lte'
+                threshold: z.number().optional()
+            })).optional()
+        }),
+        scope: z.enum(['account']),
+        severity: z.union([
+            z.literal(0),
+            z.literal(1),
+            z.literal(2),
+            z.literal(3)
+        ]),
+        trigger_conditions: z.object({
+            criteria_condition: z.enum(['ALL']).optional(),
+            evaluation_period_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
             ]).optional(),
-            threshold: z.number().optional()
-        })).optional()
+            polling_interval_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]).optional(),
+            trigger_occurrences: z.int().optional()
+        })
     }),
-    severity: z.union([
-        z.literal(0),
-        z.literal(1),
-        z.literal(2),
-        z.literal(3)
-    ]),
-    trigger_conditions: z.object({
-        criteria_condition: z.enum(['ALL']).optional(),
-        evaluation_period_seconds: z.int().optional(),
-        polling_interval_seconds: z.int().optional(),
-        trigger_occurrences: z.int().optional()
+    z.object({
+        channel_ids: z.array(z.int()),
+        description: z.string().optional(),
+        entity_ids: z.array(z.string()),
+        group_by: z.array(z.string()).optional(),
+        label: z.string(),
+        rule_criteria: z.object({
+            rules: z.array(z.object({
+                aggregate_function: z.enum([
+                    'avg',
+                    'sum',
+                    'min',
+                    'max'
+                ]).optional(),
+                dimension_filters: z.array(z.object({
+                    dimension_label: z.string().optional(),
+                    operator: z.enum([
+                        'eq',
+                        'neq',
+                        'startswith',
+                        'endswith',
+                        'in'
+                    ]).optional(),
+                    value: z.string().optional()
+                })).optional(),
+                metric: z.string().optional(),
+                operator: z.enum([
+                    'eq',
+                    'gt',
+                    'lt',
+                    'gte',
+                    'lte'
+                ]).optional(),
+                threshold: z.number().optional()
+            })).optional()
+        }),
+        scope: z.enum(['entity']).optional().default('entity'),
+        severity: z.union([
+            z.literal(0),
+            z.literal(1),
+            z.literal(2),
+            z.literal(3)
+        ]),
+        trigger_conditions: z.object({
+            criteria_condition: z.enum(['ALL']).optional(),
+            evaluation_period_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]).optional(),
+            polling_interval_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]).optional(),
+            trigger_occurrences: z.int().optional()
+        })
+    }),
+    z.object({
+        channel_ids: z.array(z.int()),
+        description: z.string().optional(),
+        group_by: z.array(z.string()).optional(),
+        label: z.string(),
+        regions: z.array(z.string()),
+        rule_criteria: z.object({
+            rules: z.array(z.object({
+                aggregate_function: z.enum([
+                    'avg',
+                    'sum',
+                    'min',
+                    'max'
+                ]).optional(),
+                dimension_filters: z.array(z.object({
+                    dimension_label: z.string().optional(),
+                    operator: z.enum([
+                        'eq',
+                        'neq',
+                        'startswith',
+                        'endswith',
+                        'in'
+                    ]).optional(),
+                    value: z.string().optional()
+                })).optional(),
+                metric: z.string().optional(),
+                operator: z.enum([
+                    'eq',
+                    'gt',
+                    'lt',
+                    'gte',
+                    'lte'
+                ]).optional(),
+                threshold: z.number().optional()
+            })).optional()
+        }),
+        scope: z.enum(['region']),
+        severity: z.union([
+            z.literal(0),
+            z.literal(1),
+            z.literal(2),
+            z.literal(3)
+        ]),
+        trigger_conditions: z.object({
+            criteria_condition: z.enum(['ALL']).optional(),
+            evaluation_period_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]).optional(),
+            polling_interval_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]).optional(),
+            trigger_occurrences: z.int().optional()
+        })
     })
-});
+]);
 
 export const zPostAlertDefinitionForServiceTypePath = z.object({
     serviceType: z.string()
@@ -14091,15 +18252,20 @@ export const postAlertDefinitionForServiceTypeResponseSchema = z.object({
         label: z.string(),
         type: z.enum(['email']),
         url: z.string()
-    })),
-    class: z.enum(['shared', 'dedicated']),
-    created: z.iso.datetime(),
-    created_by: z.string(),
+    })).readonly(),
+    class: z.enum(['shared', 'dedicated']).readonly(),
+    created: z.iso.datetime().readonly(),
+    created_by: z.string().readonly(),
     description: z.string(),
-    entity_ids: z.array(z.string()),
-    has_more_resources: z.boolean(),
+    entities: z.object({
+        count: z.int().readonly(),
+        has_more_resources: z.boolean().readonly(),
+        url: z.string().readonly()
+    }),
+    group_by: z.array(z.string()),
     id: z.int(),
     label: z.string(),
+    regions: z.array(z.string()),
     rule_criteria: z.object({
         rules: z.array(z.object({
             aggregate_function: z.enum([
@@ -14115,7 +18281,8 @@ export const postAlertDefinitionForServiceTypeResponseSchema = z.object({
                     'eq',
                     'neq',
                     'startswith',
-                    'endswith'
+                    'endswith',
+                    'in'
                 ]),
                 value: z.string()
             })),
@@ -14126,7 +18293,7 @@ export const postAlertDefinitionForServiceTypeResponseSchema = z.object({
                 'gt',
                 'lt',
                 'gte',
-                'lte'
+                'lt'
             ]),
             threshold: z.number(),
             unit: z.enum([
@@ -14139,10 +18306,15 @@ export const postAlertDefinitionForServiceTypeResponseSchema = z.object({
                 'KB',
                 'MB',
                 'GB'
-            ])
+            ]).readonly()
         }))
     }),
-    service_type: z.string(),
+    scope: z.enum([
+        'account',
+        'entity',
+        'region'
+    ]),
+    service_type: z.string().readonly(),
     severity: z.union([
         z.literal(0),
         z.literal(1),
@@ -14150,20 +18322,32 @@ export const postAlertDefinitionForServiceTypeResponseSchema = z.object({
         z.literal(3)
     ]),
     status: z.enum([
+        'enabling',
         'enabled',
+        'disabling',
         'disabled',
-        'in progress',
-        'failed'
-    ]),
+        'failed',
+        'provisioning'
+    ]).readonly(),
     trigger_conditions: z.object({
         criteria_condition: z.enum(['ALL']),
-        evaluation_period_seconds: z.int(),
-        polling_interval_seconds: z.int(),
+        evaluation_period_seconds: z.union([
+            z.literal(300),
+            z.literal(900),
+            z.literal(1800),
+            z.literal(3600)
+        ]),
+        polling_interval_seconds: z.union([
+            z.literal(300),
+            z.literal(900),
+            z.literal(1800),
+            z.literal(3600)
+        ]),
         trigger_occurrences: z.int()
     }),
-    type: z.enum(['user', 'system']),
-    updated: z.iso.datetime(),
-    updated_by: z.string()
+    type: z.enum(['user', 'system']).readonly(),
+    updated: z.iso.datetime().readonly(),
+    updated_by: z.string().readonly()
 });
 
 export const zDeleteAlertDefinitionPath = z.object({
@@ -14190,15 +18374,20 @@ export const getAlertDefinitionResponseSchema = z.object({
         label: z.string(),
         type: z.enum(['email']),
         url: z.string()
-    })),
-    class: z.enum(['shared', 'dedicated']),
-    created: z.iso.datetime(),
-    created_by: z.string(),
+    })).readonly(),
+    class: z.enum(['shared', 'dedicated']).readonly(),
+    created: z.iso.datetime().readonly(),
+    created_by: z.string().readonly(),
     description: z.string(),
-    entity_ids: z.array(z.string()),
-    has_more_resources: z.boolean(),
+    entities: z.object({
+        count: z.int().readonly(),
+        has_more_resources: z.boolean().readonly(),
+        url: z.string().readonly()
+    }),
+    group_by: z.array(z.string()),
     id: z.int(),
     label: z.string(),
+    regions: z.array(z.string()),
     rule_criteria: z.object({
         rules: z.array(z.object({
             aggregate_function: z.enum([
@@ -14214,7 +18403,8 @@ export const getAlertDefinitionResponseSchema = z.object({
                     'eq',
                     'neq',
                     'startswith',
-                    'endswith'
+                    'endswith',
+                    'in'
                 ]),
                 value: z.string()
             })),
@@ -14225,7 +18415,7 @@ export const getAlertDefinitionResponseSchema = z.object({
                 'gt',
                 'lt',
                 'gte',
-                'lte'
+                'lt'
             ]),
             threshold: z.number(),
             unit: z.enum([
@@ -14238,10 +18428,15 @@ export const getAlertDefinitionResponseSchema = z.object({
                 'KB',
                 'MB',
                 'GB'
-            ])
+            ]).readonly()
         }))
     }),
-    service_type: z.string(),
+    scope: z.enum([
+        'account',
+        'entity',
+        'region'
+    ]),
+    service_type: z.string().readonly(),
     severity: z.union([
         z.literal(0),
         z.literal(1),
@@ -14249,70 +18444,218 @@ export const getAlertDefinitionResponseSchema = z.object({
         z.literal(3)
     ]),
     status: z.enum([
+        'enabling',
         'enabled',
+        'disabling',
         'disabled',
-        'in progress',
-        'failed'
-    ]),
+        'failed',
+        'provisioning'
+    ]).readonly(),
     trigger_conditions: z.object({
         criteria_condition: z.enum(['ALL']),
-        evaluation_period_seconds: z.int(),
-        polling_interval_seconds: z.int(),
+        evaluation_period_seconds: z.union([
+            z.literal(300),
+            z.literal(900),
+            z.literal(1800),
+            z.literal(3600)
+        ]),
+        polling_interval_seconds: z.union([
+            z.literal(300),
+            z.literal(900),
+            z.literal(1800),
+            z.literal(3600)
+        ]),
         trigger_occurrences: z.int()
     }),
-    type: z.enum(['user', 'system']),
-    updated: z.iso.datetime(),
-    updated_by: z.string()
+    type: z.enum(['user', 'system']).readonly(),
+    updated: z.iso.datetime().readonly(),
+    updated_by: z.string().readonly()
 });
 
-export const zPutAlertDefinitionBody = z.object({
-    channel_ids: z.array(z.int()).optional(),
-    description: z.string().optional(),
-    entity_ids: z.array(z.string()).optional(),
-    label: z.string().optional(),
-    rule_criteria: z.object({
-        rules: z.array(z.object({
-            aggregate_function: z.enum([
-                'avg',
-                'sum',
-                'min',
-                'max'
-            ]).optional(),
-            dimension_filters: z.array(z.object({
-                dimension_label: z.string().optional(),
+/**
+ * Settings used to update an existing alert definition for a specific `scope` classification--`account`, `entity`, or `region`.
+ */
+export const zPutAlertDefinitionBody = z.union([
+    z.object({
+        channel_ids: z.array(z.int()).optional(),
+        description: z.string().optional(),
+        group_by: z.array(z.string()).optional(),
+        label: z.string().optional(),
+        rule_criteria: z.object({
+            rules: z.array(z.object({
+                aggregate_function: z.enum([
+                    'avg',
+                    'sum',
+                    'min',
+                    'max'
+                ]).optional(),
+                dimension_filters: z.array(z.object({
+                    dimension_label: z.string().optional(),
+                    operator: z.enum([
+                        'eq',
+                        'neq',
+                        'startswith',
+                        'endswith',
+                        'in'
+                    ]).optional(),
+                    value: z.string().optional()
+                })).optional(),
+                metric: z.string().optional(),
                 operator: z.enum([
                     'eq',
-                    'neq',
-                    'startswith',
-                    'endswith'
+                    'gt',
+                    'lt',
+                    'gte',
+                    'lte'
                 ]).optional(),
-                value: z.string().optional()
-            })).optional(),
-            metric: z.string().optional(),
-            operator: z.enum([
-                'eq',
-                'gt',
-                'lt',
-                'gte',
-                'lte'
+                threshold: z.number().optional()
+            })).optional()
+        }).optional(),
+        severity: z.union([
+            z.literal(0),
+            z.literal(1),
+            z.literal(2),
+            z.literal(3)
+        ]).optional(),
+        status: z.enum(['enabled', 'disabled']).optional(),
+        trigger_conditions: z.object({
+            criteria_condition: z.enum(['ALL']).optional(),
+            evaluation_period_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
             ]).optional(),
-            threshold: z.number().optional()
-        })).optional()
-    }).optional(),
-    severity: z.union([
-        z.literal(0),
-        z.literal(1),
-        z.literal(2),
-        z.literal(3)
-    ]).optional(),
-    status: z.enum(['enabled', 'disabled']).optional(),
-    trigger_conditions: z.object({
-        criteria_condition: z.enum(['ALL']).optional(),
-        evaluation_period_seconds: z.int().optional(),
-        polling_interval_seconds: z.int().optional(),
-        trigger_occurrences: z.int().optional()
-    }).optional()
-});
+            polling_interval_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]).optional(),
+            trigger_occurrences: z.int().optional()
+        }).optional()
+    }),
+    z.object({
+        channel_ids: z.array(z.int()).optional(),
+        description: z.string().optional(),
+        entity_ids: z.array(z.string()).optional(),
+        group_by: z.array(z.string()).optional(),
+        label: z.string().optional(),
+        rule_criteria: z.object({
+            rules: z.array(z.object({
+                aggregate_function: z.enum([
+                    'avg',
+                    'sum',
+                    'min',
+                    'max'
+                ]).optional(),
+                dimension_filters: z.array(z.object({
+                    dimension_label: z.string().optional(),
+                    operator: z.enum([
+                        'eq',
+                        'neq',
+                        'startswith',
+                        'endswith',
+                        'in'
+                    ]).optional(),
+                    value: z.string().optional()
+                })).optional(),
+                metric: z.string().optional(),
+                operator: z.enum([
+                    'eq',
+                    'gt',
+                    'lt',
+                    'gte',
+                    'lte'
+                ]).optional(),
+                threshold: z.number().optional()
+            })).optional()
+        }).optional(),
+        severity: z.union([
+            z.literal(0),
+            z.literal(1),
+            z.literal(2),
+            z.literal(3)
+        ]).optional(),
+        status: z.enum(['enabled', 'disabled']).optional(),
+        trigger_conditions: z.object({
+            criteria_condition: z.enum(['ALL']).optional(),
+            evaluation_period_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]).optional(),
+            polling_interval_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]).optional(),
+            trigger_occurrences: z.int().optional()
+        }).optional()
+    }),
+    z.object({
+        channel_ids: z.array(z.int()).optional(),
+        description: z.string().optional(),
+        group_by: z.array(z.string()).optional(),
+        label: z.string().optional(),
+        regions: z.array(z.string()).optional(),
+        rule_criteria: z.object({
+            rules: z.array(z.object({
+                aggregate_function: z.enum([
+                    'avg',
+                    'sum',
+                    'min',
+                    'max'
+                ]).optional(),
+                dimension_filters: z.array(z.object({
+                    dimension_label: z.string().optional(),
+                    operator: z.enum([
+                        'eq',
+                        'neq',
+                        'startswith',
+                        'endswith',
+                        'in'
+                    ]).optional(),
+                    value: z.string().optional()
+                })).optional(),
+                metric: z.string().optional(),
+                operator: z.enum([
+                    'eq',
+                    'gt',
+                    'lt',
+                    'gte',
+                    'lte'
+                ]).optional(),
+                threshold: z.number().optional()
+            })).optional()
+        }).optional(),
+        severity: z.union([
+            z.literal(0),
+            z.literal(1),
+            z.literal(2),
+            z.literal(3)
+        ]).optional(),
+        status: z.enum(['enabled', 'disabled']).optional(),
+        trigger_conditions: z.object({
+            criteria_condition: z.enum(['ALL']).optional(),
+            evaluation_period_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]).optional(),
+            polling_interval_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]).optional(),
+            trigger_occurrences: z.int().optional()
+        }).optional()
+    })
+]);
 
 export const zPutAlertDefinitionPath = z.object({
     serviceType: z.string(),
@@ -14328,15 +18671,20 @@ export const putAlertDefinitionResponseSchema = z.object({
         label: z.string(),
         type: z.enum(['email']),
         url: z.string()
-    })),
-    class: z.enum(['shared', 'dedicated']),
-    created: z.iso.datetime(),
-    created_by: z.string(),
+    })).readonly(),
+    class: z.enum(['shared', 'dedicated']).readonly(),
+    created: z.iso.datetime().readonly(),
+    created_by: z.string().readonly(),
     description: z.string(),
-    entity_ids: z.array(z.string()),
-    has_more_resources: z.boolean(),
+    entities: z.object({
+        count: z.int().readonly(),
+        has_more_resources: z.boolean().readonly(),
+        url: z.string().readonly()
+    }),
+    group_by: z.array(z.string()),
     id: z.int(),
     label: z.string(),
+    regions: z.array(z.string()),
     rule_criteria: z.object({
         rules: z.array(z.object({
             aggregate_function: z.enum([
@@ -14352,7 +18700,8 @@ export const putAlertDefinitionResponseSchema = z.object({
                     'eq',
                     'neq',
                     'startswith',
-                    'endswith'
+                    'endswith',
+                    'in'
                 ]),
                 value: z.string()
             })),
@@ -14363,7 +18712,7 @@ export const putAlertDefinitionResponseSchema = z.object({
                 'gt',
                 'lt',
                 'gte',
-                'lte'
+                'lt'
             ]),
             threshold: z.number(),
             unit: z.enum([
@@ -14376,10 +18725,15 @@ export const putAlertDefinitionResponseSchema = z.object({
                 'KB',
                 'MB',
                 'GB'
-            ])
+            ]).readonly()
         }))
     }),
-    service_type: z.string(),
+    scope: z.enum([
+        'account',
+        'entity',
+        'region'
+    ]),
+    service_type: z.string().readonly(),
     severity: z.union([
         z.literal(0),
         z.literal(1),
@@ -14387,20 +18741,349 @@ export const putAlertDefinitionResponseSchema = z.object({
         z.literal(3)
     ]),
     status: z.enum([
+        'enabling',
         'enabled',
+        'disabling',
         'disabled',
-        'in progress',
-        'failed'
-    ]),
+        'failed',
+        'provisioning'
+    ]).readonly(),
     trigger_conditions: z.object({
         criteria_condition: z.enum(['ALL']),
-        evaluation_period_seconds: z.int(),
-        polling_interval_seconds: z.int(),
+        evaluation_period_seconds: z.union([
+            z.literal(300),
+            z.literal(900),
+            z.literal(1800),
+            z.literal(3600)
+        ]),
+        polling_interval_seconds: z.union([
+            z.literal(300),
+            z.literal(900),
+            z.literal(1800),
+            z.literal(3600)
+        ]),
         trigger_occurrences: z.int()
     }),
-    type: z.enum(['user', 'system']),
-    updated: z.iso.datetime(),
-    updated_by: z.string()
+    type: z.enum(['user', 'system']).readonly(),
+    updated: z.iso.datetime().readonly(),
+    updated_by: z.string().readonly()
+});
+
+/**
+ * Settings used to clone an existing alert definition.
+ */
+export const zPostCloneAlertDefinitionBody = z.union([
+    z.object({
+        channel_ids: z.array(z.int()).optional(),
+        description: z.string().optional(),
+        group_by: z.array(z.string()).optional(),
+        label: z.string(),
+        rule_criteria: z.object({
+            rules: z.array(z.object({
+                aggregate_function: z.enum([
+                    'avg',
+                    'sum',
+                    'min',
+                    'max'
+                ]).optional(),
+                dimension_filters: z.array(z.object({
+                    dimension_label: z.string().optional(),
+                    operator: z.enum([
+                        'eq',
+                        'neq',
+                        'startswith',
+                        'endswith',
+                        'in'
+                    ]).optional(),
+                    value: z.string().optional()
+                })).optional(),
+                metric: z.string().optional(),
+                operator: z.enum([
+                    'eq',
+                    'gt',
+                    'lt',
+                    'gte',
+                    'lte'
+                ]).optional(),
+                threshold: z.number().optional()
+            })).optional()
+        }).optional(),
+        severity: z.union([
+            z.literal(0),
+            z.literal(1),
+            z.literal(2),
+            z.literal(3)
+        ]).optional(),
+        trigger_conditions: z.object({
+            criteria_condition: z.enum(['ALL']).optional(),
+            evaluation_period_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]).optional(),
+            polling_interval_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]).optional(),
+            trigger_occurrences: z.int().optional()
+        }).optional()
+    }),
+    z.object({
+        channel_ids: z.array(z.int()).optional(),
+        description: z.string().optional(),
+        entity_ids: z.array(z.string()).optional(),
+        group_by: z.array(z.string()).optional(),
+        label: z.string(),
+        rule_criteria: z.object({
+            rules: z.array(z.object({
+                aggregate_function: z.enum([
+                    'avg',
+                    'sum',
+                    'min',
+                    'max'
+                ]).optional(),
+                dimension_filters: z.array(z.object({
+                    dimension_label: z.string().optional(),
+                    operator: z.enum([
+                        'eq',
+                        'neq',
+                        'startswith',
+                        'endswith',
+                        'in'
+                    ]).optional(),
+                    value: z.string().optional()
+                })).optional(),
+                metric: z.string().optional(),
+                operator: z.enum([
+                    'eq',
+                    'gt',
+                    'lt',
+                    'gte',
+                    'lte'
+                ]).optional(),
+                threshold: z.number().optional()
+            })).optional()
+        }).optional(),
+        severity: z.union([
+            z.literal(0),
+            z.literal(1),
+            z.literal(2),
+            z.literal(3)
+        ]).optional(),
+        trigger_conditions: z.object({
+            criteria_condition: z.enum(['ALL']).optional(),
+            evaluation_period_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]).optional(),
+            polling_interval_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]).optional(),
+            trigger_occurrences: z.int().optional()
+        }).optional()
+    }),
+    z.object({
+        channel_ids: z.array(z.int()).optional(),
+        description: z.string().optional(),
+        group_by: z.array(z.string()).optional(),
+        label: z.string(),
+        regions: z.array(z.string()).optional(),
+        rule_criteria: z.object({
+            rules: z.array(z.object({
+                aggregate_function: z.enum([
+                    'avg',
+                    'sum',
+                    'min',
+                    'max'
+                ]).optional(),
+                dimension_filters: z.array(z.object({
+                    dimension_label: z.string().optional(),
+                    operator: z.enum([
+                        'eq',
+                        'neq',
+                        'startswith',
+                        'endswith',
+                        'in'
+                    ]).optional(),
+                    value: z.string().optional()
+                })).optional(),
+                metric: z.string().optional(),
+                operator: z.enum([
+                    'eq',
+                    'gt',
+                    'lt',
+                    'gte',
+                    'lte'
+                ]).optional(),
+                threshold: z.number().optional()
+            })).optional()
+        }).optional(),
+        severity: z.union([
+            z.literal(0),
+            z.literal(1),
+            z.literal(2),
+            z.literal(3)
+        ]).optional(),
+        trigger_conditions: z.object({
+            criteria_condition: z.enum(['ALL']).optional(),
+            evaluation_period_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]).optional(),
+            polling_interval_seconds: z.union([
+                z.literal(300),
+                z.literal(900),
+                z.literal(1800),
+                z.literal(3600)
+            ]).optional(),
+            trigger_occurrences: z.int().optional()
+        }).optional()
+    })
+]);
+
+export const zPostCloneAlertDefinitionPath = z.object({
+    serviceType: z.string(),
+    alertId: z.int()
+});
+
+/**
+ * A new alert definition, based on a clone source.
+ */
+export const postCloneAlertDefinitionResponseSchema = z.object({
+    alert_channels: z.array(z.object({
+        id: z.int(),
+        label: z.string(),
+        type: z.enum(['email']),
+        url: z.string()
+    })).readonly(),
+    class: z.enum(['shared', 'dedicated']).readonly(),
+    created: z.iso.datetime().readonly(),
+    created_by: z.string().readonly(),
+    description: z.string(),
+    entities: z.object({
+        count: z.int().readonly(),
+        has_more_resources: z.boolean().readonly(),
+        url: z.string().readonly()
+    }),
+    group_by: z.array(z.string()),
+    id: z.int(),
+    label: z.string(),
+    regions: z.array(z.string()),
+    rule_criteria: z.object({
+        rules: z.array(z.object({
+            aggregate_function: z.enum([
+                'avg',
+                'sum',
+                'min',
+                'max'
+            ]),
+            dimension_filters: z.array(z.object({
+                dimension_label: z.string(),
+                label: z.string(),
+                operator: z.enum([
+                    'eq',
+                    'neq',
+                    'startswith',
+                    'endswith',
+                    'in'
+                ]),
+                value: z.string()
+            })),
+            label: z.string(),
+            metric: z.string(),
+            operator: z.enum([
+                'eq',
+                'gt',
+                'lt',
+                'gte',
+                'lt'
+            ]),
+            threshold: z.number(),
+            unit: z.enum([
+                'number',
+                'byte',
+                'second',
+                'percent',
+                'bit_per_second',
+                'millisecond',
+                'KB',
+                'MB',
+                'GB'
+            ]).readonly()
+        }))
+    }),
+    scope: z.enum([
+        'account',
+        'entity',
+        'region'
+    ]),
+    service_type: z.string().readonly(),
+    severity: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]),
+    status: z.enum([
+        'enabling',
+        'enabled',
+        'disabling',
+        'disabled',
+        'failed',
+        'provisioning'
+    ]).readonly(),
+    trigger_conditions: z.object({
+        criteria_condition: z.enum(['ALL']),
+        evaluation_period_seconds: z.union([
+            z.literal(300),
+            z.literal(900),
+            z.literal(1800),
+            z.literal(3600)
+        ]),
+        polling_interval_seconds: z.union([
+            z.literal(300),
+            z.literal(900),
+            z.literal(1800),
+            z.literal(3600)
+        ]),
+        trigger_occurrences: z.int()
+    }),
+    type: z.enum(['user', 'system']).readonly(),
+    updated: z.iso.datetime().readonly(),
+    updated_by: z.string().readonly()
+});
+
+export const zGetAlertDefinitionEntitiesPath = z.object({
+    serviceType: z.string(),
+    alertId: z.int()
+});
+
+/**
+ * Returns entities for the specified alert definition.
+ */
+export const getAlertDefinitionEntitiesResponseSchema = z.object({
+    data: z.array(z.object({
+        id: z.union([
+            z.int(),
+            z.string()
+        ]),
+        label: z.string().readonly(),
+        type: z.string().readonly(),
+        url: z.string().readonly()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 export const zGetDashboardsPath = z.object({
@@ -14412,26 +19095,68 @@ export const zGetDashboardsPath = z.object({
  */
 export const getDashboardsResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime(),
+        created: z.iso.datetime().readonly(),
+        description: z.string().optional(),
+        group_by: z.array(z.string()).readonly().optional(),
         id: z.int(),
         label: z.string(),
         service_type: z.string(),
         type: z.enum(['standard']),
-        updated: z.iso.datetime(),
+        updated: z.iso.datetime().readonly(),
+        widget_groups: z.array(z.object({
+            options: z.object({
+                toggles: z.array(z.object({
+                    dimension: z.string(),
+                    is_checked: z.boolean(),
+                    name: z.string()
+                }))
+            }),
+            group_by_type: z.enum(['toggles']),
+            name: z.string()
+        })).optional(),
         widgets: z.array(z.object({
             aggregate_function: z.enum([
                 'min',
                 'max',
                 'avg',
                 'sum',
-                'rate',
-                'increase'
+                'rate'
             ]).default('avg'),
             chart_type: z.enum(['line', 'area']),
             color: z.string(),
+            description: z.string(),
+            group_by: z.array(z.string()).readonly(),
             label: z.string(),
+            legacy_legend: z.boolean().default(false),
             metric: z.string(),
+            metrics: z.array(z.object({
+                metric: z.string(),
+                unit: z.enum([
+                    '%',
+                    'Bytes',
+                    'sec',
+                    'bps',
+                    'msec',
+                    'Bps',
+                    'KB',
+                    'MB',
+                    'GB',
+                    'rate',
+                    'percentile',
+                    'ratio',
+                    'OPS',
+                    'IOPS'
+                ]),
+                y_label: z.string()
+            })),
             size: z.enum(['6', '12']),
+            summary_level_aggregate_function: z.enum([
+                'min',
+                'max',
+                'avg',
+                'sum'
+            ]),
+            topN: z.int(),
             unit: z.enum([
                 '%',
                 'Bytes',
@@ -14448,50 +19173,45 @@ export const getDashboardsResponseSchema = z.object({
                 'OPS',
                 'IOPS'
             ]),
+            widget_grouping: z.string(),
+            widget_order: z.int(),
             y_label: z.string()
         }))
-    })),
+    }))
+}).and(z.object({
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
-});
+}));
 
 export const zGetMonitorInformationHeaders = z.object({
-    'X-Filter': z.union([
-        z.object({
-            is_alertable: z.boolean().optional()
-        }),
-        z.object({
+    'X-Filter': z.object({
+        '+and': z.array(z.object({
+            is_alertable: z.boolean().optional(),
             metric_type: z.enum([
                 'counter',
                 'histogram',
                 'gauge',
                 'summary'
             ]).optional()
-        }),
-        z.object({
-            '+and': z.array(z.object({
-                is_alertable: z.boolean().optional(),
-                metric_type: z.enum([
-                    'counter',
-                    'histogram',
-                    'gauge',
-                    'summary'
-                ]).optional()
-            })).optional()
-        }),
-        z.object({
-            '+or': z.array(z.object({
-                is_alertable: z.boolean().optional(),
-                metric_type: z.enum([
-                    'counter',
-                    'histogram',
-                    'gauge',
-                    'summary'
-                ]).optional()
-            })).optional()
-        })
-    ]).optional()
+        })).optional(),
+        '+or': z.array(z.object({
+            is_alertable: z.boolean().optional(),
+            metric_type: z.enum([
+                'counter',
+                'histogram',
+                'gauge',
+                'summary'
+            ]).optional()
+        })).optional(),
+        is_alertable: z.boolean().optional(),
+        metric_type: z.enum([
+            'counter',
+            'histogram',
+            'gauge',
+            'summary'
+        ]).optional()
+    }).optional()
 });
 
 export const zGetMonitorInformationPath = z.object({
@@ -14552,6 +19272,85 @@ export const getMonitorInformationResponseSchema = z.object({
  * Settings used for data queries.
  */
 export const zPostReadMetricBody = z.union([
+    z.object({
+        entity_region: z.string(),
+        filters: z.array(z.object({
+            dimension_label: z.string().optional(),
+            operator: z.enum([
+                'eq',
+                'neq',
+                'startswith',
+                'endswith'
+            ]).optional(),
+            value: z.string().optional()
+        })).optional(),
+        group_by: z.array(z.string()).optional(),
+        metrics: z.array(z.object({
+            aggregate_function: z.enum([
+                'min',
+                'max',
+                'avg',
+                'sum'
+            ]).optional(),
+            name: z.string().optional()
+        })).min(1),
+        time_granularity: z.object({
+            unit: z.enum([
+                'sec',
+                'min',
+                'hr',
+                'days'
+            ]).optional(),
+            value: z.int().optional()
+        }).optional()
+    }).and(z.object({
+        relative_time_duration: z.object({
+            unit: z.enum([
+                'sec',
+                'min',
+                'hr',
+                'days'
+            ]).optional(),
+            value: z.int().optional()
+        })
+    })),
+    z.object({
+        entity_region: z.string(),
+        filters: z.array(z.object({
+            dimension_label: z.string().optional(),
+            operator: z.enum([
+                'eq',
+                'neq',
+                'startswith',
+                'endswith'
+            ]).optional(),
+            value: z.string().optional()
+        })).optional(),
+        group_by: z.array(z.string()).optional(),
+        metrics: z.array(z.object({
+            aggregate_function: z.enum([
+                'min',
+                'max',
+                'avg',
+                'sum'
+            ]).optional(),
+            name: z.string().optional()
+        })).min(1),
+        time_granularity: z.object({
+            unit: z.enum([
+                'sec',
+                'min',
+                'hr',
+                'days'
+            ]).optional(),
+            value: z.int().optional()
+        }).optional()
+    }).and(z.object({
+        absolute_time_duration: z.object({
+            end: z.iso.datetime().optional(),
+            start: z.iso.datetime().optional()
+        })
+    })),
     z.object({
         entity_ids: z.array(z.int()).min(1),
         filters: z.array(z.object({
@@ -14656,9 +19455,17 @@ export const postReadMetricResponseSchema = z.object({
     status: z.string()
 });
 
-export const zPostGetTokenBody = z.object({
-    entity_ids: z.array(z.int()).min(1).max(100)
-});
+/**
+ * Name the specific entities you want to include in this token.
+ */
+export const zPostGetTokenBody = z.union([
+    z.object({
+        entity_ids: z.array(z.string()).min(1).max(100).optional()
+    }),
+    z.object({
+        entity_ids: z.array(z.int()).min(1).max(100)
+    })
+]);
 
 export const zPostGetTokenPath = z.object({
     serviceType: z.string()
@@ -14670,6 +19477,547 @@ export const zPostGetTokenPath = z.object({
 export const postGetTokenResponseSchema = z.object({
     token: z.string()
 });
+
+/**
+ * Returns a paginated list of logs streams.
+ */
+export const getStreamsResponseSchema = z.object({
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+}).and(z.object({
+    data: z.array(z.object({
+        created: z.iso.datetime().readonly().optional(),
+        created_by: z.string().readonly().optional(),
+        destinations: z.array(z.object({
+            details: z.object({
+                access_key_id: z.int(),
+                bucket_name: z.string(),
+                host: z.string(),
+                path: z.string().optional()
+            }),
+            id: z.int(),
+            label: z.string(),
+            type: z.enum(['akamai_object_storage'])
+        })),
+        details: z.object({
+            cluster_ids: z.array(z.int()),
+            is_auto_add_all_clusters_enabled: z.boolean().default(false)
+        }).optional(),
+        id: z.int().readonly().optional(),
+        label: z.string(),
+        status: z.enum(['active', 'inactive']).optional().default('active'),
+        type: z.enum(['audit_logs', 'lke_audit_logs']).readonly(),
+        updated: z.iso.datetime().readonly().optional(),
+        updated_by: z.string().readonly().optional(),
+        version: z.int().readonly().optional()
+    }))
+}));
+
+export const zPostStreamBody = z.object({
+    destinations: z.array(z.int()).max(1),
+    details: z.object({
+        cluster_ids: z.array(z.int()).optional(),
+        is_auto_add_all_clusters_enabled: z.boolean().optional().default(false)
+    }).optional(),
+    label: z.string(),
+    status: z.enum(['active', 'inactive']).optional().default('active'),
+    type: z.enum(['audit_logs', 'lke_audit_logs'])
+});
+
+/**
+ * The logs stream was created.
+ */
+export const postStreamResponseSchema = z.object({
+    created: z.iso.datetime().readonly().optional(),
+    created_by: z.string().readonly().optional(),
+    destinations: z.array(z.object({
+        details: z.object({
+            access_key_id: z.int(),
+            bucket_name: z.string(),
+            host: z.string(),
+            path: z.string().optional()
+        }),
+        id: z.int(),
+        label: z.string(),
+        type: z.enum(['akamai_object_storage'])
+    })),
+    details: z.object({
+        cluster_ids: z.array(z.int()),
+        is_auto_add_all_clusters_enabled: z.boolean().default(false)
+    }).optional(),
+    id: z.int().readonly().optional(),
+    label: z.string(),
+    status: z.enum(['active', 'inactive']).optional().default('active'),
+    type: z.enum(['audit_logs', 'lke_audit_logs']).readonly(),
+    updated: z.iso.datetime().readonly().optional(),
+    updated_by: z.string().readonly().optional(),
+    version: z.int().readonly().optional()
+});
+
+/**
+ * Returns a paginated list of logs destinations.
+ */
+export const getDestinationsResponseSchema = z.object({
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+}).and(z.object({
+    data: z.array(z.object({
+        created: z.iso.datetime().readonly().optional(),
+        created_by: z.string().readonly().optional(),
+        details: z.union([
+            z.object({
+                access_key_id: z.int(),
+                bucket_name: z.string(),
+                host: z.string(),
+                path: z.string().optional()
+            }),
+            z.object({
+                authentication: z.object({
+                    details: z.object({
+                        basic_authentication_password: z.string(),
+                        basic_authentication_user: z.string()
+                    }).optional(),
+                    type: z.enum(['none', 'basic'])
+                }),
+                client_certificate_details: z.object({
+                    client_ca_certificate: z.string(),
+                    client_certificate: z.string(),
+                    client_private_key: z.string(),
+                    tls_hostname: z.string()
+                }).optional(),
+                content_type: z.enum(['application/json', 'application/json; charset=utf-8']),
+                custom_headers: z.array(z.object({
+                    name: z.string(),
+                    value: z.string()
+                })).optional(),
+                data_compression: z.enum(['gzip', 'none']),
+                endpoint_url: z.string()
+            })
+        ]),
+        id: z.int().readonly().optional(),
+        label: z.string(),
+        status: z.enum(['active', 'inactive']).optional(),
+        type: z.enum(['akamai_object_storage', 'custom_https']),
+        updated: z.iso.datetime().readonly().optional(),
+        updated_by: z.string().readonly().optional(),
+        version: z.int().readonly().optional()
+    }))
+}));
+
+export const zPostDestinationBody = z.object({
+    details: z.union([
+        z.object({
+            access_key_id: z.string(),
+            access_key_secret: z.string(),
+            bucket_name: z.string(),
+            host: z.string(),
+            path: z.string().optional()
+        }),
+        z.object({
+            authentication: z.object({
+                details: z.object({
+                    basic_authentication_password: z.string(),
+                    basic_authentication_user: z.string()
+                }).optional(),
+                type: z.enum(['none', 'basic'])
+            }),
+            client_certificate_details: z.object({
+                client_ca_certificate: z.string(),
+                client_certificate: z.string(),
+                client_private_key: z.string(),
+                tls_hostname: z.string()
+            }).optional(),
+            content_type: z.enum(['application/json', 'application/json; charset=utf-8']),
+            custom_headers: z.array(z.object({
+                name: z.string(),
+                value: z.string()
+            })).optional(),
+            data_compression: z.enum(['gzip', 'none']),
+            endpoint_url: z.string()
+        })
+    ]),
+    id: z.int().readonly().optional(),
+    label: z.string(),
+    type: z.enum(['akamai_object_storage', 'custom_https'])
+});
+
+/**
+ * The Logs destination is created.
+ */
+export const postDestinationResponseSchema = z.object({
+    created: z.iso.datetime().readonly().optional(),
+    created_by: z.string().readonly().optional(),
+    details: z.union([
+        z.object({
+            access_key_id: z.int(),
+            bucket_name: z.string(),
+            host: z.string(),
+            path: z.string().optional()
+        }),
+        z.object({
+            authentication: z.object({
+                details: z.object({
+                    basic_authentication_password: z.string(),
+                    basic_authentication_user: z.string()
+                }).optional(),
+                type: z.enum(['none', 'basic'])
+            }),
+            client_certificate_details: z.object({
+                client_ca_certificate: z.string(),
+                client_certificate: z.string(),
+                client_private_key: z.string(),
+                tls_hostname: z.string()
+            }).optional(),
+            content_type: z.enum(['application/json', 'application/json; charset=utf-8']),
+            custom_headers: z.array(z.object({
+                name: z.string(),
+                value: z.string()
+            })).optional(),
+            data_compression: z.enum(['gzip', 'none']),
+            endpoint_url: z.string()
+        })
+    ]),
+    id: z.int().readonly().optional(),
+    label: z.string(),
+    status: z.enum(['active', 'inactive']).optional(),
+    type: z.enum(['akamai_object_storage', 'custom_https']),
+    updated: z.iso.datetime().readonly().optional(),
+    updated_by: z.string().readonly().optional(),
+    version: z.int().readonly().optional()
+});
+
+export const zDeleteDestinationPath = z.object({
+    destinationId: z.int()
+});
+
+/**
+ * The API responds with an empty object.
+ */
+export const deleteDestinationResponseSchema = z.record(z.string(), z.unknown());
+
+export const zGetDestinationPath = z.object({
+    destinationId: z.int()
+});
+
+/**
+ * Returns the requested logs destination.
+ */
+export const getDestinationResponseSchema = z.object({
+    created: z.iso.datetime().readonly().optional(),
+    created_by: z.string().readonly().optional(),
+    details: z.union([
+        z.object({
+            access_key_id: z.int(),
+            bucket_name: z.string(),
+            host: z.string(),
+            path: z.string().optional()
+        }),
+        z.object({
+            authentication: z.object({
+                details: z.object({
+                    basic_authentication_password: z.string(),
+                    basic_authentication_user: z.string()
+                }).optional(),
+                type: z.enum(['none', 'basic'])
+            }),
+            client_certificate_details: z.object({
+                client_ca_certificate: z.string(),
+                client_certificate: z.string(),
+                client_private_key: z.string(),
+                tls_hostname: z.string()
+            }).optional(),
+            content_type: z.enum(['application/json', 'application/json; charset=utf-8']),
+            custom_headers: z.array(z.object({
+                name: z.string(),
+                value: z.string()
+            })).optional(),
+            data_compression: z.enum(['gzip', 'none']),
+            endpoint_url: z.string()
+        })
+    ]),
+    id: z.int().readonly().optional(),
+    label: z.string(),
+    status: z.enum(['active', 'inactive']).optional(),
+    type: z.enum(['akamai_object_storage', 'custom_https']),
+    updated: z.iso.datetime().readonly().optional(),
+    updated_by: z.string().readonly().optional(),
+    version: z.int().readonly().optional()
+});
+
+export const zPutDestinationBody = z.object({
+    created: z.iso.datetime().readonly().optional(),
+    created_by: z.string().readonly().optional(),
+    details: z.union([
+        z.object({
+            access_key_id: z.string(),
+            access_key_secret: z.string(),
+            bucket_name: z.string(),
+            host: z.string(),
+            path: z.string().optional()
+        }),
+        z.object({
+            authentication: z.object({
+                details: z.object({
+                    basic_authentication_password: z.string(),
+                    basic_authentication_user: z.string()
+                }).optional(),
+                type: z.enum(['none', 'basic'])
+            }),
+            client_certificate_details: z.object({
+                client_ca_certificate: z.string(),
+                client_certificate: z.string(),
+                client_private_key: z.string(),
+                tls_hostname: z.string()
+            }).optional(),
+            content_type: z.enum(['application/json', 'application/json; charset=utf-8']),
+            custom_headers: z.array(z.object({
+                name: z.string(),
+                value: z.string()
+            })).optional(),
+            data_compression: z.enum(['gzip', 'none']),
+            endpoint_url: z.string()
+        })
+    ]).optional(),
+    id: z.int().readonly().optional(),
+    label: z.string().optional(),
+    type: z.enum(['akamai_object_storage', 'custom_https']).optional(),
+    updated: z.iso.datetime().readonly().optional(),
+    updated_by: z.string().readonly().optional(),
+    version: z.int().readonly().optional()
+});
+
+export const zPutDestinationPath = z.object({
+    destinationId: z.int()
+});
+
+/**
+ * The logs destination is updated.
+ */
+export const putDestinationResponseSchema = z.object({
+    created: z.iso.datetime().readonly().optional(),
+    created_by: z.string().readonly().optional(),
+    details: z.union([
+        z.object({
+            access_key_id: z.int(),
+            bucket_name: z.string(),
+            host: z.string(),
+            path: z.string().optional()
+        }),
+        z.object({
+            authentication: z.object({
+                details: z.object({
+                    basic_authentication_password: z.string(),
+                    basic_authentication_user: z.string()
+                }).optional(),
+                type: z.enum(['none', 'basic'])
+            }),
+            client_certificate_details: z.object({
+                client_ca_certificate: z.string(),
+                client_certificate: z.string(),
+                client_private_key: z.string(),
+                tls_hostname: z.string()
+            }).optional(),
+            content_type: z.enum(['application/json', 'application/json; charset=utf-8']),
+            custom_headers: z.array(z.object({
+                name: z.string(),
+                value: z.string()
+            })).optional(),
+            data_compression: z.enum(['gzip', 'none']),
+            endpoint_url: z.string()
+        })
+    ]),
+    id: z.int().readonly().optional(),
+    label: z.string(),
+    status: z.enum(['active', 'inactive']).optional(),
+    type: z.enum(['akamai_object_storage', 'custom_https']),
+    updated: z.iso.datetime().readonly().optional(),
+    updated_by: z.string().readonly().optional(),
+    version: z.int().readonly().optional()
+});
+
+export const zGetDestinationHistoryPath = z.object({
+    destinationId: z.int()
+});
+
+/**
+ * Returns all versions of the requested logs destination.
+ */
+export const getDestinationHistoryResponseSchema = z.object({
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+}).and(z.object({
+    data: z.array(z.object({
+        created: z.iso.datetime().readonly().optional(),
+        created_by: z.string().readonly().optional(),
+        details: z.union([
+            z.object({
+                access_key_id: z.int(),
+                bucket_name: z.string(),
+                host: z.string(),
+                path: z.string().optional()
+            }),
+            z.object({
+                authentication: z.object({
+                    details: z.object({
+                        basic_authentication_password: z.string(),
+                        basic_authentication_user: z.string()
+                    }).optional(),
+                    type: z.enum(['none', 'basic'])
+                }),
+                client_certificate_details: z.object({
+                    client_ca_certificate: z.string(),
+                    client_certificate: z.string(),
+                    client_private_key: z.string(),
+                    tls_hostname: z.string()
+                }).optional(),
+                content_type: z.enum(['application/json', 'application/json; charset=utf-8']),
+                custom_headers: z.array(z.object({
+                    name: z.string(),
+                    value: z.string()
+                })).optional(),
+                data_compression: z.enum(['gzip', 'none']),
+                endpoint_url: z.string()
+            })
+        ]),
+        id: z.int().readonly().optional(),
+        label: z.string(),
+        status: z.enum(['active', 'inactive']).optional(),
+        type: z.enum(['akamai_object_storage', 'custom_https']),
+        updated: z.iso.datetime().readonly().optional(),
+        updated_by: z.string().readonly().optional(),
+        version: z.int().readonly().optional()
+    }))
+}));
+
+export const zDeleteStreamPath = z.object({
+    streamId: z.int()
+});
+
+/**
+ * The API responds with an empty object.
+ */
+export const deleteStreamResponseSchema = z.record(z.string(), z.unknown());
+
+export const zGetStreamPath = z.object({
+    streamId: z.int()
+});
+
+/**
+ * Returns the specified logs stream.
+ */
+export const getStreamResponseSchema = z.object({
+    created: z.iso.datetime().readonly().optional(),
+    created_by: z.string().readonly().optional(),
+    destinations: z.array(z.object({
+        details: z.object({
+            access_key_id: z.int(),
+            bucket_name: z.string(),
+            host: z.string(),
+            path: z.string().optional()
+        }),
+        id: z.int(),
+        label: z.string(),
+        type: z.enum(['akamai_object_storage'])
+    })),
+    details: z.object({
+        cluster_ids: z.array(z.int()),
+        is_auto_add_all_clusters_enabled: z.boolean().default(false)
+    }).optional(),
+    id: z.int().readonly().optional(),
+    label: z.string(),
+    status: z.enum(['active', 'inactive']).optional().default('active'),
+    type: z.enum(['audit_logs', 'lke_audit_logs']).readonly(),
+    updated: z.iso.datetime().readonly().optional(),
+    updated_by: z.string().readonly().optional(),
+    version: z.int().readonly().optional()
+});
+
+export const zPutStreamBody = z.object({
+    destinations: z.array(z.int()).max(1).optional(),
+    details: z.object({
+        cluster_ids: z.array(z.int()).optional(),
+        is_auto_add_all_clusters_enabled: z.boolean().optional().default(false)
+    }).optional(),
+    label: z.string().optional(),
+    status: z.enum(['active', 'inactive']).optional().default('active')
+});
+
+export const zPutStreamPath = z.object({
+    streamId: z.int()
+});
+
+/**
+ * The logs stream was updated.
+ */
+export const putStreamResponseSchema = z.object({
+    created: z.iso.datetime().readonly().optional(),
+    created_by: z.string().readonly().optional(),
+    destinations: z.array(z.object({
+        details: z.object({
+            access_key_id: z.int(),
+            bucket_name: z.string(),
+            host: z.string(),
+            path: z.string().optional()
+        }),
+        id: z.int(),
+        label: z.string(),
+        type: z.enum(['akamai_object_storage'])
+    })),
+    details: z.object({
+        cluster_ids: z.array(z.int()),
+        is_auto_add_all_clusters_enabled: z.boolean().default(false)
+    }).optional(),
+    id: z.int().readonly().optional(),
+    label: z.string(),
+    status: z.enum(['active', 'inactive']).optional().default('active'),
+    type: z.enum(['audit_logs', 'lke_audit_logs']).readonly(),
+    updated: z.iso.datetime().readonly().optional(),
+    updated_by: z.string().readonly().optional(),
+    version: z.int().readonly().optional()
+});
+
+export const zGetStreamHistoryPath = z.object({
+    streamId: z.int()
+});
+
+/**
+ * Returns all versions of the requested logs stream.
+ */
+export const getStreamHistoryResponseSchema = z.object({
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+}).and(z.object({
+    data: z.array(z.object({
+        created: z.iso.datetime().readonly().optional(),
+        created_by: z.string().readonly().optional(),
+        destinations: z.array(z.object({
+            details: z.object({
+                access_key_id: z.int(),
+                bucket_name: z.string(),
+                host: z.string(),
+                path: z.string().optional()
+            }),
+            id: z.int(),
+            label: z.string(),
+            type: z.enum(['akamai_object_storage'])
+        })),
+        details: z.object({
+            cluster_ids: z.array(z.int()),
+            is_auto_add_all_clusters_enabled: z.boolean().default(false)
+        }).optional(),
+        id: z.int().readonly().optional(),
+        label: z.string(),
+        status: z.enum(['active', 'inactive']).optional().default('active'),
+        type: z.enum(['audit_logs', 'lke_audit_logs']).readonly(),
+        updated: z.iso.datetime().readonly().optional(),
+        updated_by: z.string().readonly().optional(),
+        version: z.int().readonly().optional()
+    }))
+}));
 
 /**
  * A collection of network transfer prices.
@@ -14704,10 +20052,10 @@ export const zGetFirewallsQuery = z.object({
  */
 export const getFirewallsResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         entities: z.array(z.object({
             id: z.int(),
-            label: z.string().readonly(),
+            label: z.string().readonly().nullable(),
             parent_entity: z.object({
                 id: z.int(),
                 label: z.string(),
@@ -14725,42 +20073,50 @@ export const getFirewallsResponseSchema = z.object({
         id: z.int().readonly(),
         label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
         rules: z.object({
-            fingerprint: z.string().readonly(),
-            inbound: z.array(z.object({
-                action: z.enum(['ACCEPT', 'DROP']),
-                addresses: z.object({
-                    ipv4: z.array(z.string()),
-                    ipv6: z.array(z.string())
-                }),
-                description: z.string().min(1).max(100),
-                label: z.string().min(3).max(32),
-                ports: z.string().nullable(),
-                protocol: z.enum([
-                    'TCP',
-                    'UDP',
-                    'ICMP',
-                    'IPENCAP'
-                ])
-            })),
+            fingerprint: z.string().readonly().optional(),
+            inbound: z.array(z.union([z.object({
+                    action: z.enum(['ACCEPT', 'DROP']),
+                    addresses: z.object({
+                        ipv4: z.array(z.string()),
+                        ipv6: z.array(z.string())
+                    }),
+                    description: z.string().min(1).max(100).optional(),
+                    label: z.string().min(3).max(32).optional(),
+                    ports: z.string().nullish(),
+                    protocol: z.union([
+                        z.literal('TCP'),
+                        z.literal('UDP'),
+                        z.literal('ICMP'),
+                        z.literal('IPENCAP'),
+                        z.literal('ALL'),
+                        z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                    ])
+                }), z.object({
+                    ruleset: z.int()
+                })])).optional(),
             inbound_policy: z.enum(['ACCEPT', 'DROP']),
-            outbound: z.array(z.object({
-                action: z.enum(['ACCEPT', 'DROP']),
-                addresses: z.object({
-                    ipv4: z.array(z.string()),
-                    ipv6: z.array(z.string())
-                }),
-                description: z.string().min(1).max(100),
-                label: z.string().min(3).max(32),
-                ports: z.string().nullable(),
-                protocol: z.enum([
-                    'TCP',
-                    'UDP',
-                    'ICMP',
-                    'IPENCAP'
-                ])
-            })),
+            outbound: z.array(z.union([z.object({
+                    action: z.enum(['ACCEPT', 'DROP']),
+                    addresses: z.object({
+                        ipv4: z.array(z.string()),
+                        ipv6: z.array(z.string())
+                    }),
+                    description: z.string().min(1).max(100).optional(),
+                    label: z.string().min(3).max(32).optional(),
+                    ports: z.string().nullish(),
+                    protocol: z.union([
+                        z.literal('TCP'),
+                        z.literal('UDP'),
+                        z.literal('ICMP'),
+                        z.literal('IPENCAP'),
+                        z.literal('ALL'),
+                        z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                    ])
+                }), z.object({
+                    ruleset: z.int()
+                })])).optional(),
             outbound_policy: z.enum(['ACCEPT', 'DROP']),
-            version: z.int().readonly()
+            version: z.int().readonly().optional()
         }),
         status: z.enum([
             'enabled',
@@ -14768,21 +20124,18 @@ export const getFirewallsResponseSchema = z.object({
             'deleted'
         ]).readonly(),
         tags: z.array(z.string()),
-        updated: z.iso.datetime().readonly()
+        updated: z.string().readonly()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
 });
 
-/**
- * Creates a firewall object that can be applied to a service to filter the service's network traffic.
- */
 export const zPostFirewallsBody = z.object({
-    created: z.iso.datetime().readonly().optional(),
+    created: z.string().readonly().optional(),
     entities: z.array(z.object({
         id: z.int().optional(),
-        label: z.string().readonly().optional(),
+        label: z.string().readonly().nullish(),
         parent_entity: z.object({
             id: z.int().optional(),
             label: z.string().optional(),
@@ -14801,40 +20154,48 @@ export const zPostFirewallsBody = z.object({
     label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
     rules: z.object({
         fingerprint: z.string().readonly().optional(),
-        inbound: z.array(z.object({
-            action: z.enum(['ACCEPT', 'DROP']).optional(),
-            addresses: z.object({
-                ipv4: z.array(z.string()).optional(),
-                ipv6: z.array(z.string()).optional()
-            }).optional(),
-            description: z.string().min(1).max(100).optional(),
-            label: z.string().min(3).max(32).optional(),
-            ports: z.string().nullish(),
-            protocol: z.enum([
-                'TCP',
-                'UDP',
-                'ICMP',
-                'IPENCAP'
-            ]).optional()
-        })).optional(),
-        inbound_policy: z.enum(['ACCEPT', 'DROP']).optional(),
-        outbound: z.array(z.object({
-            action: z.enum(['ACCEPT', 'DROP']).optional(),
-            addresses: z.object({
-                ipv4: z.array(z.string()).optional(),
-                ipv6: z.array(z.string()).optional()
-            }).optional(),
-            description: z.string().min(1).max(100).optional(),
-            label: z.string().min(3).max(32).optional(),
-            ports: z.string().nullish(),
-            protocol: z.enum([
-                'TCP',
-                'UDP',
-                'ICMP',
-                'IPENCAP'
-            ]).optional()
-        })).optional(),
-        outbound_policy: z.enum(['ACCEPT', 'DROP']).optional(),
+        inbound: z.array(z.union([z.object({
+                action: z.enum(['ACCEPT', 'DROP']),
+                addresses: z.object({
+                    ipv4: z.array(z.string()).optional(),
+                    ipv6: z.array(z.string()).optional()
+                }),
+                description: z.string().min(1).max(100).optional(),
+                label: z.string().min(3).max(32).optional(),
+                ports: z.string().nullish(),
+                protocol: z.union([
+                    z.literal('TCP'),
+                    z.literal('UDP'),
+                    z.literal('ICMP'),
+                    z.literal('IPENCAP'),
+                    z.literal('ALL'),
+                    z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                ])
+            }), z.object({
+                ruleset: z.int().optional()
+            })])).optional(),
+        inbound_policy: z.enum(['ACCEPT', 'DROP']),
+        outbound: z.array(z.union([z.object({
+                action: z.enum(['ACCEPT', 'DROP']),
+                addresses: z.object({
+                    ipv4: z.array(z.string()).optional(),
+                    ipv6: z.array(z.string()).optional()
+                }),
+                description: z.string().min(1).max(100).optional(),
+                label: z.string().min(3).max(32).optional(),
+                ports: z.string().nullish(),
+                protocol: z.union([
+                    z.literal('TCP'),
+                    z.literal('UDP'),
+                    z.literal('ICMP'),
+                    z.literal('IPENCAP'),
+                    z.literal('ALL'),
+                    z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                ])
+            }), z.object({
+                ruleset: z.int().optional()
+            })])).optional(),
+        outbound_policy: z.enum(['ACCEPT', 'DROP']),
         version: z.int().readonly().optional()
     }),
     status: z.enum([
@@ -14843,7 +20204,7 @@ export const zPostFirewallsBody = z.object({
         'deleted'
     ]).readonly().optional(),
     tags: z.array(z.string()).optional(),
-    updated: z.iso.datetime().readonly().optional()
+    updated: z.string().readonly().optional()
 }).and(z.object({
     devices: z.object({
         linode_interfaces: z.array(z.int()).optional(),
@@ -14861,10 +20222,10 @@ export const zPostFirewallsBody = z.object({
  * A resource that controls incoming and outgoing network traffic to a compute service. Only one enabled Firewall can be attached to a particular service at any given time. [Create a firewall device](https://techdocs.akamai.com/linode-api/reference/post-firewall-device) to assign a Firewall to a service. Currently, Firewalls can assigned to Linode compute instances and NodeBalancers.
  */
 export const postFirewallsResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     entities: z.array(z.object({
         id: z.int(),
-        label: z.string().readonly(),
+        label: z.string().readonly().nullable(),
         parent_entity: z.object({
             id: z.int(),
             label: z.string(),
@@ -14882,42 +20243,50 @@ export const postFirewallsResponseSchema = z.object({
     id: z.int().readonly(),
     label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
     rules: z.object({
-        fingerprint: z.string().readonly(),
-        inbound: z.array(z.object({
-            action: z.enum(['ACCEPT', 'DROP']),
-            addresses: z.object({
-                ipv4: z.array(z.string()),
-                ipv6: z.array(z.string())
-            }),
-            description: z.string().min(1).max(100),
-            label: z.string().min(3).max(32),
-            ports: z.string().nullable(),
-            protocol: z.enum([
-                'TCP',
-                'UDP',
-                'ICMP',
-                'IPENCAP'
-            ])
-        })),
+        fingerprint: z.string().readonly().optional(),
+        inbound: z.array(z.union([z.object({
+                action: z.enum(['ACCEPT', 'DROP']),
+                addresses: z.object({
+                    ipv4: z.array(z.string()),
+                    ipv6: z.array(z.string())
+                }),
+                description: z.string().min(1).max(100).optional(),
+                label: z.string().min(3).max(32).optional(),
+                ports: z.string().nullish(),
+                protocol: z.union([
+                    z.literal('TCP'),
+                    z.literal('UDP'),
+                    z.literal('ICMP'),
+                    z.literal('IPENCAP'),
+                    z.literal('ALL'),
+                    z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                ])
+            }), z.object({
+                ruleset: z.int()
+            })])).optional(),
         inbound_policy: z.enum(['ACCEPT', 'DROP']),
-        outbound: z.array(z.object({
-            action: z.enum(['ACCEPT', 'DROP']),
-            addresses: z.object({
-                ipv4: z.array(z.string()),
-                ipv6: z.array(z.string())
-            }),
-            description: z.string().min(1).max(100),
-            label: z.string().min(3).max(32),
-            ports: z.string().nullable(),
-            protocol: z.enum([
-                'TCP',
-                'UDP',
-                'ICMP',
-                'IPENCAP'
-            ])
-        })),
+        outbound: z.array(z.union([z.object({
+                action: z.enum(['ACCEPT', 'DROP']),
+                addresses: z.object({
+                    ipv4: z.array(z.string()),
+                    ipv6: z.array(z.string())
+                }),
+                description: z.string().min(1).max(100).optional(),
+                label: z.string().min(3).max(32).optional(),
+                ports: z.string().nullish(),
+                protocol: z.union([
+                    z.literal('TCP'),
+                    z.literal('UDP'),
+                    z.literal('ICMP'),
+                    z.literal('IPENCAP'),
+                    z.literal('ALL'),
+                    z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                ])
+            }), z.object({
+                ruleset: z.int()
+            })])).optional(),
         outbound_policy: z.enum(['ACCEPT', 'DROP']),
-        version: z.int().readonly()
+        version: z.int().readonly().optional()
     }),
     status: z.enum([
         'enabled',
@@ -14925,7 +20294,210 @@ export const postFirewallsResponseSchema = z.object({
         'deleted'
     ]).readonly(),
     tags: z.array(z.string()),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
+});
+
+export const zGetRulesetsQuery = z.object({
+    page: z.int().gte(1).optional().default(1),
+    page_size: z.int().gte(25).lte(500).optional().default(100)
+});
+
+/**
+ * A paginated list of your Rule Sets.
+ */
+export const getRulesetsResponseSchema = z.object({
+    data: z.array(z.object({
+        created: z.iso.datetime().readonly(),
+        deleted: z.iso.datetime().readonly().nullable(),
+        description: z.string().min(1).max(255),
+        id: z.int().readonly(),
+        is_service_defined: z.boolean().readonly(),
+        label: z.string().min(2).max(32).nullable(),
+        rules: z.array(z.object({
+            action: z.enum(['ACCEPT', 'DROP']),
+            addresses: z.object({
+                ipv4: z.array(z.string()),
+                ipv6: z.array(z.string())
+            }),
+            description: z.string().min(1).max(100),
+            label: z.string().min(3).max(32),
+            ports: z.string().nullable(),
+            protocol: z.enum([
+                'TCP',
+                'UDP',
+                'ICMP',
+                'IPENCAP'
+            ])
+        })),
+        type: z.enum(['inbound', 'outbound']),
+        updated: z.iso.datetime().readonly(),
+        version: z.int().readonly()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+/**
+ * Rule Set
+ */
+export const zPostRulesetBody = z.object({
+    created: z.iso.datetime().readonly().optional(),
+    deleted: z.iso.datetime().readonly().nullish(),
+    description: z.string().min(1).max(255).optional(),
+    id: z.int().readonly().optional(),
+    is_service_defined: z.boolean().readonly().optional(),
+    label: z.string().min(2).max(32).nullish(),
+    rules: z.array(z.object({
+        action: z.enum(['ACCEPT', 'DROP']).optional(),
+        addresses: z.object({
+            ipv4: z.array(z.string()).optional(),
+            ipv6: z.array(z.string()).optional()
+        }).optional(),
+        description: z.string().min(1).max(100).optional(),
+        label: z.string().min(3).max(32).optional(),
+        ports: z.string().nullish(),
+        protocol: z.enum([
+            'TCP',
+            'UDP',
+            'ICMP',
+            'IPENCAP'
+        ]).optional()
+    })).optional(),
+    type: z.enum(['inbound', 'outbound']).optional(),
+    updated: z.iso.datetime().readonly().optional(),
+    version: z.int().readonly().optional()
+});
+
+/**
+ * Rule Set
+ */
+export const postRulesetResponseSchema = z.object({
+    created: z.iso.datetime().readonly(),
+    deleted: z.iso.datetime().readonly().nullable(),
+    description: z.string().min(1).max(255),
+    id: z.int().readonly(),
+    is_service_defined: z.boolean().readonly(),
+    label: z.string().min(2).max(32).nullable(),
+    rules: z.array(z.object({
+        action: z.enum(['ACCEPT', 'DROP']),
+        addresses: z.object({
+            ipv4: z.array(z.string()),
+            ipv6: z.array(z.string())
+        }),
+        description: z.string().min(1).max(100),
+        label: z.string().min(3).max(32),
+        ports: z.string().nullable(),
+        protocol: z.enum([
+            'TCP',
+            'UDP',
+            'ICMP',
+            'IPENCAP'
+        ])
+    })),
+    type: z.enum(['inbound', 'outbound']),
+    updated: z.iso.datetime().readonly(),
+    version: z.int().readonly()
+});
+
+export const zDeleteRulesetPath = z.object({
+    ruleSetId: z.int()
+});
+
+/**
+ * The API responds with an empty object.
+ */
+export const deleteRulesetResponseSchema = z.record(z.string(), z.unknown());
+
+export const zGetRulesetPath = z.object({
+    ruleSetId: z.int()
+});
+
+/**
+ * Rule Set
+ */
+export const getRulesetResponseSchema = z.object({
+    created: z.iso.datetime().readonly(),
+    deleted: z.iso.datetime().readonly().nullable(),
+    description: z.string().min(1).max(255),
+    id: z.int().readonly(),
+    is_service_defined: z.boolean().readonly(),
+    label: z.string().min(2).max(32).nullable(),
+    rules: z.array(z.object({
+        action: z.enum(['ACCEPT', 'DROP']),
+        addresses: z.object({
+            ipv4: z.array(z.string()),
+            ipv6: z.array(z.string())
+        }),
+        description: z.string().min(1).max(100),
+        label: z.string().min(3).max(32),
+        ports: z.string().nullable(),
+        protocol: z.enum([
+            'TCP',
+            'UDP',
+            'ICMP',
+            'IPENCAP'
+        ])
+    })),
+    type: z.enum(['inbound', 'outbound']),
+    updated: z.iso.datetime().readonly(),
+    version: z.int().readonly()
+});
+
+export const zPutRulesetBody = z.object({
+    description: z.string().min(1).max(255).optional(),
+    label: z.string().min(2).max(32).nullish(),
+    rules: z.array(z.object({
+        action: z.enum(['ACCEPT', 'DROP']).optional(),
+        addresses: z.object({
+            ipv4: z.array(z.string()).optional(),
+            ipv6: z.array(z.string()).optional()
+        }).optional(),
+        description: z.string().min(1).max(100).optional(),
+        label: z.string().min(3).max(32).optional(),
+        ports: z.string().nullish(),
+        protocol: z.enum([
+            'TCP',
+            'UDP',
+            'ICMP',
+            'IPENCAP'
+        ]).optional()
+    })).optional()
+});
+
+export const zPutRulesetPath = z.object({
+    ruleSetId: z.int()
+});
+
+/**
+ * Rule Set
+ */
+export const putRulesetResponseSchema = z.object({
+    created: z.iso.datetime().readonly(),
+    deleted: z.iso.datetime().readonly().nullable(),
+    description: z.string().min(1).max(255),
+    id: z.int().readonly(),
+    is_service_defined: z.boolean().readonly(),
+    label: z.string().min(2).max(32).nullable(),
+    rules: z.array(z.object({
+        action: z.enum(['ACCEPT', 'DROP']),
+        addresses: z.object({
+            ipv4: z.array(z.string()),
+            ipv6: z.array(z.string())
+        }),
+        description: z.string().min(1).max(100),
+        label: z.string().min(3).max(32),
+        ports: z.string().nullable(),
+        protocol: z.enum([
+            'TCP',
+            'UDP',
+            'ICMP',
+            'IPENCAP'
+        ])
+    })),
+    type: z.enum(['inbound', 'outbound']),
+    updated: z.iso.datetime().readonly(),
+    version: z.int().readonly()
 });
 
 export const zGetFirewallSettingsQuery = z.object({
@@ -14986,14 +20558,16 @@ export const getFirewallTemplatesResponseSchema = z.object({
                     ipv4: z.array(z.string()),
                     ipv6: z.array(z.string())
                 }),
-                description: z.string().min(1).max(100),
-                label: z.string().min(3).max(32),
-                ports: z.string().nullable(),
-                protocol: z.enum([
-                    'TCP',
-                    'UDP',
-                    'ICMP',
-                    'IPENCAP'
+                description: z.string().min(1).max(100).optional(),
+                label: z.string().min(3).max(32).optional(),
+                ports: z.string().nullish(),
+                protocol: z.union([
+                    z.literal('TCP'),
+                    z.literal('UDP'),
+                    z.literal('ICMP'),
+                    z.literal('IPENCAP'),
+                    z.literal('ALL'),
+                    z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
                 ])
             })),
             inbound_policy: z.enum(['ACCEPT', 'DROP']),
@@ -15003,14 +20577,16 @@ export const getFirewallTemplatesResponseSchema = z.object({
                     ipv4: z.array(z.string()),
                     ipv6: z.array(z.string())
                 }),
-                description: z.string().min(1).max(100),
-                label: z.string().min(3).max(32),
-                ports: z.string().nullable(),
-                protocol: z.enum([
-                    'TCP',
-                    'UDP',
-                    'ICMP',
-                    'IPENCAP'
+                description: z.string().min(1).max(100).optional(),
+                label: z.string().min(3).max(32).optional(),
+                ports: z.string().nullish(),
+                protocol: z.union([
+                    z.literal('TCP'),
+                    z.literal('UDP'),
+                    z.literal('ICMP'),
+                    z.literal('IPENCAP'),
+                    z.literal('ALL'),
+                    z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
                 ])
             })),
             outbound_policy: z.enum(['ACCEPT', 'DROP'])
@@ -15042,14 +20618,16 @@ export const getFirewallTemplateResponseSchema = z.object({
                 ipv4: z.array(z.string()),
                 ipv6: z.array(z.string())
             }),
-            description: z.string().min(1).max(100),
-            label: z.string().min(3).max(32),
-            ports: z.string().nullable(),
-            protocol: z.enum([
-                'TCP',
-                'UDP',
-                'ICMP',
-                'IPENCAP'
+            description: z.string().min(1).max(100).optional(),
+            label: z.string().min(3).max(32).optional(),
+            ports: z.string().nullish(),
+            protocol: z.union([
+                z.literal('TCP'),
+                z.literal('UDP'),
+                z.literal('ICMP'),
+                z.literal('IPENCAP'),
+                z.literal('ALL'),
+                z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
             ])
         })),
         inbound_policy: z.enum(['ACCEPT', 'DROP']),
@@ -15059,14 +20637,16 @@ export const getFirewallTemplateResponseSchema = z.object({
                 ipv4: z.array(z.string()),
                 ipv6: z.array(z.string())
             }),
-            description: z.string().min(1).max(100),
-            label: z.string().min(3).max(32),
-            ports: z.string().nullable(),
-            protocol: z.enum([
-                'TCP',
-                'UDP',
-                'ICMP',
-                'IPENCAP'
+            description: z.string().min(1).max(100).optional(),
+            label: z.string().min(3).max(32).optional(),
+            ports: z.string().nullish(),
+            protocol: z.union([
+                z.literal('TCP'),
+                z.literal('UDP'),
+                z.literal('ICMP'),
+                z.literal('IPENCAP'),
+                z.literal('ALL'),
+                z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
             ])
         })),
         outbound_policy: z.enum(['ACCEPT', 'DROP'])
@@ -15091,10 +20671,10 @@ export const zGetFirewallPath = z.object({
  * A resource that controls incoming and outgoing network traffic to a compute service. Only one enabled Firewall can be attached to a particular service at any given time. [Create a firewall device](https://techdocs.akamai.com/linode-api/reference/post-firewall-device) to assign a Firewall to a service. Currently, Firewalls can assigned to Linode compute instances and NodeBalancers.
  */
 export const getFirewallResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     entities: z.array(z.object({
         id: z.int(),
-        label: z.string().readonly(),
+        label: z.string().readonly().nullable(),
         parent_entity: z.object({
             id: z.int(),
             label: z.string(),
@@ -15112,42 +20692,50 @@ export const getFirewallResponseSchema = z.object({
     id: z.int().readonly(),
     label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
     rules: z.object({
-        fingerprint: z.string().readonly(),
-        inbound: z.array(z.object({
-            action: z.enum(['ACCEPT', 'DROP']),
-            addresses: z.object({
-                ipv4: z.array(z.string()),
-                ipv6: z.array(z.string())
-            }),
-            description: z.string().min(1).max(100),
-            label: z.string().min(3).max(32),
-            ports: z.string().nullable(),
-            protocol: z.enum([
-                'TCP',
-                'UDP',
-                'ICMP',
-                'IPENCAP'
-            ])
-        })),
+        fingerprint: z.string().readonly().optional(),
+        inbound: z.array(z.union([z.object({
+                action: z.enum(['ACCEPT', 'DROP']),
+                addresses: z.object({
+                    ipv4: z.array(z.string()),
+                    ipv6: z.array(z.string())
+                }),
+                description: z.string().min(1).max(100).optional(),
+                label: z.string().min(3).max(32).optional(),
+                ports: z.string().nullish(),
+                protocol: z.union([
+                    z.literal('TCP'),
+                    z.literal('UDP'),
+                    z.literal('ICMP'),
+                    z.literal('IPENCAP'),
+                    z.literal('ALL'),
+                    z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                ])
+            }), z.object({
+                ruleset: z.int()
+            })])).optional(),
         inbound_policy: z.enum(['ACCEPT', 'DROP']),
-        outbound: z.array(z.object({
-            action: z.enum(['ACCEPT', 'DROP']),
-            addresses: z.object({
-                ipv4: z.array(z.string()),
-                ipv6: z.array(z.string())
-            }),
-            description: z.string().min(1).max(100),
-            label: z.string().min(3).max(32),
-            ports: z.string().nullable(),
-            protocol: z.enum([
-                'TCP',
-                'UDP',
-                'ICMP',
-                'IPENCAP'
-            ])
-        })),
+        outbound: z.array(z.union([z.object({
+                action: z.enum(['ACCEPT', 'DROP']),
+                addresses: z.object({
+                    ipv4: z.array(z.string()),
+                    ipv6: z.array(z.string())
+                }),
+                description: z.string().min(1).max(100).optional(),
+                label: z.string().min(3).max(32).optional(),
+                ports: z.string().nullish(),
+                protocol: z.union([
+                    z.literal('TCP'),
+                    z.literal('UDP'),
+                    z.literal('ICMP'),
+                    z.literal('IPENCAP'),
+                    z.literal('ALL'),
+                    z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                ])
+            }), z.object({
+                ruleset: z.int()
+            })])).optional(),
         outbound_policy: z.enum(['ACCEPT', 'DROP']),
-        version: z.int().readonly()
+        version: z.int().readonly().optional()
     }),
     status: z.enum([
         'enabled',
@@ -15155,7 +20743,7 @@ export const getFirewallResponseSchema = z.object({
         'deleted'
     ]).readonly(),
     tags: z.array(z.string()),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 export const zPutFirewallBody = z.object({
@@ -15172,10 +20760,10 @@ export const zPutFirewallPath = z.object({
  * A resource that controls incoming and outgoing network traffic to a compute service. Only one enabled Firewall can be attached to a particular service at any given time. [Create a firewall device](https://techdocs.akamai.com/linode-api/reference/post-firewall-device) to assign a Firewall to a service. Currently, Firewalls can assigned to Linode compute instances and NodeBalancers.
  */
 export const putFirewallResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     entities: z.array(z.object({
         id: z.int(),
-        label: z.string().readonly(),
+        label: z.string().readonly().nullable(),
         parent_entity: z.object({
             id: z.int(),
             label: z.string(),
@@ -15193,42 +20781,50 @@ export const putFirewallResponseSchema = z.object({
     id: z.int().readonly(),
     label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
     rules: z.object({
-        fingerprint: z.string().readonly(),
-        inbound: z.array(z.object({
-            action: z.enum(['ACCEPT', 'DROP']),
-            addresses: z.object({
-                ipv4: z.array(z.string()),
-                ipv6: z.array(z.string())
-            }),
-            description: z.string().min(1).max(100),
-            label: z.string().min(3).max(32),
-            ports: z.string().nullable(),
-            protocol: z.enum([
-                'TCP',
-                'UDP',
-                'ICMP',
-                'IPENCAP'
-            ])
-        })),
+        fingerprint: z.string().readonly().optional(),
+        inbound: z.array(z.union([z.object({
+                action: z.enum(['ACCEPT', 'DROP']),
+                addresses: z.object({
+                    ipv4: z.array(z.string()),
+                    ipv6: z.array(z.string())
+                }),
+                description: z.string().min(1).max(100).optional(),
+                label: z.string().min(3).max(32).optional(),
+                ports: z.string().nullish(),
+                protocol: z.union([
+                    z.literal('TCP'),
+                    z.literal('UDP'),
+                    z.literal('ICMP'),
+                    z.literal('IPENCAP'),
+                    z.literal('ALL'),
+                    z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                ])
+            }), z.object({
+                ruleset: z.int()
+            })])).optional(),
         inbound_policy: z.enum(['ACCEPT', 'DROP']),
-        outbound: z.array(z.object({
-            action: z.enum(['ACCEPT', 'DROP']),
-            addresses: z.object({
-                ipv4: z.array(z.string()),
-                ipv6: z.array(z.string())
-            }),
-            description: z.string().min(1).max(100),
-            label: z.string().min(3).max(32),
-            ports: z.string().nullable(),
-            protocol: z.enum([
-                'TCP',
-                'UDP',
-                'ICMP',
-                'IPENCAP'
-            ])
-        })),
+        outbound: z.array(z.union([z.object({
+                action: z.enum(['ACCEPT', 'DROP']),
+                addresses: z.object({
+                    ipv4: z.array(z.string()),
+                    ipv6: z.array(z.string())
+                }),
+                description: z.string().min(1).max(100).optional(),
+                label: z.string().min(3).max(32).optional(),
+                ports: z.string().nullish(),
+                protocol: z.union([
+                    z.literal('TCP'),
+                    z.literal('UDP'),
+                    z.literal('ICMP'),
+                    z.literal('IPENCAP'),
+                    z.literal('ALL'),
+                    z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                ])
+            }), z.object({
+                ruleset: z.int()
+            })])).optional(),
         outbound_policy: z.enum(['ACCEPT', 'DROP']),
-        version: z.int().readonly()
+        version: z.int().readonly().optional()
     }),
     status: z.enum([
         'enabled',
@@ -15236,7 +20832,7 @@ export const putFirewallResponseSchema = z.object({
         'deleted'
     ]).readonly(),
     tags: z.array(z.string()),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 export const zGetFirewallDevicesPath = z.object({
@@ -15256,7 +20852,7 @@ export const getFirewallDevicesResponseSchema = z.object({
         created: z.iso.datetime().readonly(),
         entity: z.object({
             id: z.int(),
-            label: z.string().readonly(),
+            label: z.string().readonly().nullable(),
             parent_entity: z.object({
                 id: z.int(),
                 label: z.string(),
@@ -15284,7 +20880,7 @@ export const getFirewallDevicesResponseSchema = z.object({
  */
 export const zPostFirewallDeviceBody = z.object({
     id: z.int(),
-    label: z.string().readonly().optional(),
+    label: z.string().readonly().nullish(),
     parent_entity: z.object({
         id: z.int().optional(),
         label: z.string().optional(),
@@ -15311,7 +20907,7 @@ export const postFirewallDeviceResponseSchema = z.object({
     created: z.iso.datetime().readonly(),
     entity: z.object({
         id: z.int(),
-        label: z.string().readonly(),
+        label: z.string().readonly().nullable(),
         parent_entity: z.object({
             id: z.int(),
             label: z.string(),
@@ -15352,7 +20948,7 @@ export const getFirewallDeviceResponseSchema = z.object({
     created: z.iso.datetime().readonly(),
     entity: z.object({
         id: z.int(),
-        label: z.string().readonly(),
+        label: z.string().readonly().nullable(),
         parent_entity: z.object({
             id: z.int(),
             label: z.string(),
@@ -15379,10 +20975,10 @@ export const zGetFirewallRuleVersionsPath = z.object({
  * A resource that controls incoming and outgoing network traffic to a compute service. Only one enabled Firewall can be attached to a particular service at any given time. [Create a firewall device](https://techdocs.akamai.com/linode-api/reference/post-firewall-device) to assign a Firewall to a service. Currently, Firewalls can assigned to Linode compute instances and NodeBalancers.
  */
 export const getFirewallRuleVersionsResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     entities: z.array(z.object({
         id: z.int(),
-        label: z.string().readonly(),
+        label: z.string().readonly().nullable(),
         parent_entity: z.object({
             id: z.int(),
             label: z.string(),
@@ -15400,42 +20996,50 @@ export const getFirewallRuleVersionsResponseSchema = z.object({
     id: z.int().readonly(),
     label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
     rules: z.object({
-        fingerprint: z.string().readonly(),
-        inbound: z.array(z.object({
-            action: z.enum(['ACCEPT', 'DROP']),
-            addresses: z.object({
-                ipv4: z.array(z.string()),
-                ipv6: z.array(z.string())
-            }),
-            description: z.string().min(1).max(100),
-            label: z.string().min(3).max(32),
-            ports: z.string().nullable(),
-            protocol: z.enum([
-                'TCP',
-                'UDP',
-                'ICMP',
-                'IPENCAP'
-            ])
-        })),
+        fingerprint: z.string().readonly().optional(),
+        inbound: z.array(z.union([z.object({
+                action: z.enum(['ACCEPT', 'DROP']),
+                addresses: z.object({
+                    ipv4: z.array(z.string()),
+                    ipv6: z.array(z.string())
+                }),
+                description: z.string().min(1).max(100).optional(),
+                label: z.string().min(3).max(32).optional(),
+                ports: z.string().nullish(),
+                protocol: z.union([
+                    z.literal('TCP'),
+                    z.literal('UDP'),
+                    z.literal('ICMP'),
+                    z.literal('IPENCAP'),
+                    z.literal('ALL'),
+                    z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                ])
+            }), z.object({
+                ruleset: z.int()
+            })])).optional(),
         inbound_policy: z.enum(['ACCEPT', 'DROP']),
-        outbound: z.array(z.object({
-            action: z.enum(['ACCEPT', 'DROP']),
-            addresses: z.object({
-                ipv4: z.array(z.string()),
-                ipv6: z.array(z.string())
-            }),
-            description: z.string().min(1).max(100),
-            label: z.string().min(3).max(32),
-            ports: z.string().nullable(),
-            protocol: z.enum([
-                'TCP',
-                'UDP',
-                'ICMP',
-                'IPENCAP'
-            ])
-        })),
+        outbound: z.array(z.union([z.object({
+                action: z.enum(['ACCEPT', 'DROP']),
+                addresses: z.object({
+                    ipv4: z.array(z.string()),
+                    ipv6: z.array(z.string())
+                }),
+                description: z.string().min(1).max(100).optional(),
+                label: z.string().min(3).max(32).optional(),
+                ports: z.string().nullish(),
+                protocol: z.union([
+                    z.literal('TCP'),
+                    z.literal('UDP'),
+                    z.literal('ICMP'),
+                    z.literal('IPENCAP'),
+                    z.literal('ALL'),
+                    z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                ])
+            }), z.object({
+                ruleset: z.int()
+            })])).optional(),
         outbound_policy: z.enum(['ACCEPT', 'DROP']),
-        version: z.int().readonly()
+        version: z.int().readonly().optional()
     }),
     status: z.enum([
         'enabled',
@@ -15443,7 +21047,7 @@ export const getFirewallRuleVersionsResponseSchema = z.object({
         'deleted'
     ]).readonly(),
     tags: z.array(z.string()),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 export const zGetFirewallRuleVersionPath = z.object({
@@ -15455,10 +21059,10 @@ export const zGetFirewallRuleVersionPath = z.object({
  * A resource that controls incoming and outgoing network traffic to a compute service. Only one enabled Firewall can be attached to a particular service at any given time. [Create a firewall device](https://techdocs.akamai.com/linode-api/reference/post-firewall-device) to assign a Firewall to a service. Currently, Firewalls can assigned to Linode compute instances and NodeBalancers.
  */
 export const getFirewallRuleVersionResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     entities: z.array(z.object({
         id: z.int(),
-        label: z.string().readonly(),
+        label: z.string().readonly().nullable(),
         parent_entity: z.object({
             id: z.int(),
             label: z.string(),
@@ -15476,42 +21080,50 @@ export const getFirewallRuleVersionResponseSchema = z.object({
     id: z.int().readonly(),
     label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
     rules: z.object({
-        fingerprint: z.string().readonly(),
-        inbound: z.array(z.object({
-            action: z.enum(['ACCEPT', 'DROP']),
-            addresses: z.object({
-                ipv4: z.array(z.string()),
-                ipv6: z.array(z.string())
-            }),
-            description: z.string().min(1).max(100),
-            label: z.string().min(3).max(32),
-            ports: z.string().nullable(),
-            protocol: z.enum([
-                'TCP',
-                'UDP',
-                'ICMP',
-                'IPENCAP'
-            ])
-        })),
+        fingerprint: z.string().readonly().optional(),
+        inbound: z.array(z.union([z.object({
+                action: z.enum(['ACCEPT', 'DROP']),
+                addresses: z.object({
+                    ipv4: z.array(z.string()),
+                    ipv6: z.array(z.string())
+                }),
+                description: z.string().min(1).max(100).optional(),
+                label: z.string().min(3).max(32).optional(),
+                ports: z.string().nullish(),
+                protocol: z.union([
+                    z.literal('TCP'),
+                    z.literal('UDP'),
+                    z.literal('ICMP'),
+                    z.literal('IPENCAP'),
+                    z.literal('ALL'),
+                    z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                ])
+            }), z.object({
+                ruleset: z.int()
+            })])).optional(),
         inbound_policy: z.enum(['ACCEPT', 'DROP']),
-        outbound: z.array(z.object({
-            action: z.enum(['ACCEPT', 'DROP']),
-            addresses: z.object({
-                ipv4: z.array(z.string()),
-                ipv6: z.array(z.string())
-            }),
-            description: z.string().min(1).max(100),
-            label: z.string().min(3).max(32),
-            ports: z.string().nullable(),
-            protocol: z.enum([
-                'TCP',
-                'UDP',
-                'ICMP',
-                'IPENCAP'
-            ])
-        })),
+        outbound: z.array(z.union([z.object({
+                action: z.enum(['ACCEPT', 'DROP']),
+                addresses: z.object({
+                    ipv4: z.array(z.string()),
+                    ipv6: z.array(z.string())
+                }),
+                description: z.string().min(1).max(100).optional(),
+                label: z.string().min(3).max(32).optional(),
+                ports: z.string().nullish(),
+                protocol: z.union([
+                    z.literal('TCP'),
+                    z.literal('UDP'),
+                    z.literal('ICMP'),
+                    z.literal('IPENCAP'),
+                    z.literal('ALL'),
+                    z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                ])
+            }), z.object({
+                ruleset: z.int()
+            })])).optional(),
         outbound_policy: z.enum(['ACCEPT', 'DROP']),
-        version: z.int().readonly()
+        version: z.int().readonly().optional()
     }),
     status: z.enum([
         'enabled',
@@ -15519,7 +21131,7 @@ export const getFirewallRuleVersionResponseSchema = z.object({
         'deleted'
     ]).readonly(),
     tags: z.array(z.string()),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 export const zGetFirewallRulesPath = z.object({
@@ -15527,90 +21139,105 @@ export const zGetFirewallRulesPath = z.object({
 });
 
 /**
- * The inbound and outbound access rules to apply to the Firewall.
+ * The inbound and outbound access rules to apply to the firewall.
  *
- * A Firewall may have up to 25 rules across its inbound and outbound rulesets.
+ * A firewall can have up to 25 rules for both inbound and outbound traffic.
+ *
+ * A firewall can reference a Rule Set only once.
  *
  * Multiple rules are applied in order. If two rules conflict, the first rule takes precedence. For example, if the first rule accepts inbound traffic from an address, and the second rule drops inbound traffic the same address, the first rule applies and inbound traffic from that address is accepted.
  */
 export const getFirewallRulesResponseSchema = z.object({
-    fingerprint: z.string().readonly(),
-    inbound: z.array(z.object({
-        action: z.enum(['ACCEPT', 'DROP']),
-        addresses: z.object({
-            ipv4: z.array(z.string()),
-            ipv6: z.array(z.string())
-        }),
-        description: z.string().min(1).max(100),
-        label: z.string().min(3).max(32),
-        ports: z.string().nullable(),
-        protocol: z.enum([
-            'TCP',
-            'UDP',
-            'ICMP',
-            'IPENCAP'
-        ])
-    })),
+    fingerprint: z.string().readonly().optional(),
+    inbound: z.array(z.union([z.object({
+            action: z.enum(['ACCEPT', 'DROP']),
+            addresses: z.object({
+                ipv4: z.array(z.string()),
+                ipv6: z.array(z.string())
+            }),
+            description: z.string().min(1).max(100).optional(),
+            label: z.string().min(3).max(32).optional(),
+            ports: z.string().nullish(),
+            protocol: z.union([
+                z.literal('TCP'),
+                z.literal('UDP'),
+                z.literal('ICMP'),
+                z.literal('IPENCAP'),
+                z.literal('ALL'),
+                z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+            ])
+        }), z.object({
+            ruleset: z.int()
+        })])).optional(),
     inbound_policy: z.enum(['ACCEPT', 'DROP']),
-    outbound: z.array(z.object({
-        action: z.enum(['ACCEPT', 'DROP']),
-        addresses: z.object({
-            ipv4: z.array(z.string()),
-            ipv6: z.array(z.string())
-        }),
-        description: z.string().min(1).max(100),
-        label: z.string().min(3).max(32),
-        ports: z.string().nullable(),
-        protocol: z.enum([
-            'TCP',
-            'UDP',
-            'ICMP',
-            'IPENCAP'
-        ])
-    })),
+    outbound: z.array(z.union([z.object({
+            action: z.enum(['ACCEPT', 'DROP']),
+            addresses: z.object({
+                ipv4: z.array(z.string()),
+                ipv6: z.array(z.string())
+            }),
+            description: z.string().min(1).max(100).optional(),
+            label: z.string().min(3).max(32).optional(),
+            ports: z.string().nullish(),
+            protocol: z.union([
+                z.literal('TCP'),
+                z.literal('UDP'),
+                z.literal('ICMP'),
+                z.literal('IPENCAP'),
+                z.literal('ALL'),
+                z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+            ])
+        }), z.object({
+            ruleset: z.int()
+        })])).optional(),
     outbound_policy: z.enum(['ACCEPT', 'DROP']),
-    version: z.int().readonly()
+    version: z.int().readonly().optional()
 });
 
-/**
- * The Firewall Rules information to update.
- */
 export const zPutFirewallRulesBody = z.object({
     fingerprint: z.string().readonly().optional(),
-    inbound: z.array(z.object({
-        action: z.enum(['ACCEPT', 'DROP']).optional(),
-        addresses: z.object({
-            ipv4: z.array(z.string()).optional(),
-            ipv6: z.array(z.string()).optional()
-        }).optional(),
-        description: z.string().min(1).max(100).optional(),
-        label: z.string().min(3).max(32).optional(),
-        ports: z.string().nullish(),
-        protocol: z.enum([
-            'TCP',
-            'UDP',
-            'ICMP',
-            'IPENCAP'
-        ]).optional()
-    })).optional(),
-    inbound_policy: z.enum(['ACCEPT', 'DROP']).optional(),
-    outbound: z.array(z.object({
-        action: z.enum(['ACCEPT', 'DROP']).optional(),
-        addresses: z.object({
-            ipv4: z.array(z.string()).optional(),
-            ipv6: z.array(z.string()).optional()
-        }).optional(),
-        description: z.string().min(1).max(100).optional(),
-        label: z.string().min(3).max(32).optional(),
-        ports: z.string().nullish(),
-        protocol: z.enum([
-            'TCP',
-            'UDP',
-            'ICMP',
-            'IPENCAP'
-        ]).optional()
-    })).optional(),
-    outbound_policy: z.enum(['ACCEPT', 'DROP']).optional(),
+    inbound: z.array(z.union([z.object({
+            action: z.enum(['ACCEPT', 'DROP']),
+            addresses: z.object({
+                ipv4: z.array(z.string()).optional(),
+                ipv6: z.array(z.string()).optional()
+            }),
+            description: z.string().min(1).max(100).optional(),
+            label: z.string().min(3).max(32).optional(),
+            ports: z.string().nullish(),
+            protocol: z.union([
+                z.literal('TCP'),
+                z.literal('UDP'),
+                z.literal('ICMP'),
+                z.literal('IPENCAP'),
+                z.literal('ALL'),
+                z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+            ])
+        }), z.object({
+            ruleset: z.int().optional()
+        })])).optional(),
+    inbound_policy: z.enum(['ACCEPT', 'DROP']),
+    outbound: z.array(z.union([z.object({
+            action: z.enum(['ACCEPT', 'DROP']),
+            addresses: z.object({
+                ipv4: z.array(z.string()).optional(),
+                ipv6: z.array(z.string()).optional()
+            }),
+            description: z.string().min(1).max(100).optional(),
+            label: z.string().min(3).max(32).optional(),
+            ports: z.string().nullish(),
+            protocol: z.union([
+                z.literal('TCP'),
+                z.literal('UDP'),
+                z.literal('ICMP'),
+                z.literal('IPENCAP'),
+                z.literal('ALL'),
+                z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+            ])
+        }), z.object({
+            ruleset: z.int().optional()
+        })])).optional(),
+    outbound_policy: z.enum(['ACCEPT', 'DROP']),
     version: z.int().readonly().optional()
 }).and(z.object({
     inbound: z.unknown().optional(),
@@ -15622,18 +21249,78 @@ export const zPutFirewallRulesPath = z.object({
 });
 
 /**
- * The inbound and outbound access rules to apply to the Firewall.
+ * The inbound and outbound access rules to apply to the firewall.
  *
- * A Firewall may have up to 25 rules across its inbound and outbound rulesets.
+ * A firewall can have up to 25 rules for both inbound and outbound traffic.
+ *
+ * A firewall can reference a Rule Set only once.
  *
  * Multiple rules are applied in order. If two rules conflict, the first rule takes precedence. For example, if the first rule accepts inbound traffic from an address, and the second rule drops inbound traffic the same address, the first rule applies and inbound traffic from that address is accepted.
  */
 export const putFirewallRulesResponseSchema = z.object({
+    fingerprint: z.string().readonly().optional(),
+    inbound: z.array(z.union([z.object({
+            action: z.enum(['ACCEPT', 'DROP']),
+            addresses: z.object({
+                ipv4: z.array(z.string()),
+                ipv6: z.array(z.string())
+            }),
+            description: z.string().min(1).max(100).optional(),
+            label: z.string().min(3).max(32).optional(),
+            ports: z.string().nullish(),
+            protocol: z.union([
+                z.literal('TCP'),
+                z.literal('UDP'),
+                z.literal('ICMP'),
+                z.literal('IPENCAP'),
+                z.literal('ALL'),
+                z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+            ])
+        }), z.object({
+            ruleset: z.int()
+        })])).optional(),
+    inbound_policy: z.enum(['ACCEPT', 'DROP']),
+    outbound: z.array(z.union([z.object({
+            action: z.enum(['ACCEPT', 'DROP']),
+            addresses: z.object({
+                ipv4: z.array(z.string()),
+                ipv6: z.array(z.string())
+            }),
+            description: z.string().min(1).max(100).optional(),
+            label: z.string().min(3).max(32).optional(),
+            ports: z.string().nullish(),
+            protocol: z.union([
+                z.literal('TCP'),
+                z.literal('UDP'),
+                z.literal('ICMP'),
+                z.literal('IPENCAP'),
+                z.literal('ALL'),
+                z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+            ])
+        }), z.object({
+            ruleset: z.int()
+        })])).optional(),
+    outbound_policy: z.enum(['ACCEPT', 'DROP']),
+    version: z.int().readonly().optional()
+});
+
+export const zGetExpandedFirewallRulesPath = z.object({
+    firewallId: z.int()
+});
+
+/**
+ * The inbound and outbound access rules to apply to the firewall. A firewall can contain up to 25 effective rules. This limit includes:
+ * - Rules defined directly under inbound and outbound.
+ * - All rules contained in any referenced Rule Sets, unless the Rule Set was created by a service account. Referenced Rule Sets may contain one or more rules, and those rules contribute to the firewall’s total rule count.
+ *
+ * Multiple rules are applied in order. If two rules conflict, the first rule takes precedence. For example, if the first rule accepts inbound traffic from an address, and the second rule drops inbound traffic the same address, the first rule applies and inbound traffic from that address is accepted.
+ */
+export const getExpandedFirewallRulesResponseSchema = z.object({
     fingerprint: z.string().readonly(),
     inbound: z.array(z.object({
         action: z.enum(['ACCEPT', 'DROP']),
         addresses: z.object({
-            ipv4: z.array(z.string()),
+            ipv4: z.array(z.string()).min(1),
             ipv6: z.array(z.string())
         }),
         description: z.string().min(1).max(100),
@@ -15650,7 +21337,7 @@ export const putFirewallRulesResponseSchema = z.object({
     outbound: z.array(z.object({
         action: z.enum(['ACCEPT', 'DROP']),
         addresses: z.object({
-            ipv4: z.array(z.string()),
+            ipv4: z.array(z.string()).min(1),
             ipv6: z.array(z.string())
         }),
         description: z.string().min(1).max(100),
@@ -15681,6 +21368,16 @@ export const getIpsResponseSchema = z.object({
 }).and(z.object({
     data: z.array(z.object({
         address: z.string().readonly(),
+        assigned_entity: z.object({
+            id: z.int(),
+            label: z.string(),
+            type: z.enum([
+                'linode',
+                'nodebalancer',
+                'natgateway'
+            ]),
+            url: z.string()
+        }).readonly().nullable(),
         gateway: z.string().readonly().nullable(),
         interface_id: z.int().readonly().nullable(),
         linode_id: z.int().readonly(),
@@ -15688,6 +21385,7 @@ export const getIpsResponseSchema = z.object({
         public: z.boolean().readonly(),
         rdns: z.string().nullable(),
         region: z.string().readonly(),
+        reserved: z.boolean().readonly(),
         subnet_mask: z.string().readonly(),
         type: z.enum([
             'ipv4',
@@ -15703,20 +21401,35 @@ export const getIpsResponseSchema = z.object({
     }))
 }));
 
-/**
- * Information about the address you are creating.
- */
-export const zPostAllocateIpBody = z.object({
-    linode_id: z.int(),
+export const zPostAllocateIpBody = z.intersection(z.union([
+    z.object({
+        linode_id: z.int()
+    }),
+    z.object({
+        linode_id: z.int().optional(),
+        region: z.string().optional(),
+        reserved: z.boolean()
+    })
+]), z.object({
     public: z.boolean(),
     type: z.enum(['ipv4'])
-});
+}));
 
 /**
  * An IP address that exists in Linode's system, either IPv4 or IPv6.
  */
 export const postAllocateIpResponseSchema = z.object({
     address: z.string().readonly(),
+    assigned_entity: z.object({
+        id: z.int(),
+        label: z.string(),
+        type: z.enum([
+            'linode',
+            'nodebalancer',
+            'natgateway'
+        ]),
+        url: z.string()
+    }).readonly().nullable(),
     gateway: z.string().readonly().nullable(),
     interface_id: z.int().readonly().nullable(),
     linode_id: z.int().readonly(),
@@ -15724,7 +21437,9 @@ export const postAllocateIpResponseSchema = z.object({
     public: z.boolean().readonly(),
     rdns: z.string().nullable(),
     region: z.string().readonly(),
+    reserved: z.boolean().readonly(),
     subnet_mask: z.string().readonly(),
+    tags: z.array(z.string()).readonly(),
     type: z.enum([
         'ipv4',
         'ipv6',
@@ -15776,6 +21491,16 @@ export const zGetIpPath = z.object({
  */
 export const getIpResponseSchema = z.object({
     address: z.string().readonly(),
+    assigned_entity: z.object({
+        id: z.int(),
+        label: z.string(),
+        type: z.enum([
+            'linode',
+            'nodebalancer',
+            'natgateway'
+        ]),
+        url: z.string()
+    }).readonly().nullable(),
     gateway: z.string().readonly().nullable(),
     interface_id: z.int().readonly().nullable(),
     linode_id: z.int().readonly(),
@@ -15783,7 +21508,9 @@ export const getIpResponseSchema = z.object({
     public: z.boolean().readonly(),
     rdns: z.string().nullable(),
     region: z.string().readonly(),
+    reserved: z.boolean().readonly(),
     subnet_mask: z.string().readonly(),
+    tags: z.array(z.string()).readonly(),
     type: z.enum([
         'ipv4',
         'ipv6',
@@ -15797,11 +21524,9 @@ export const getIpResponseSchema = z.object({
     })
 });
 
-/**
- * The information to update.
- */
 export const zPutIpBody = z.object({
-    rdns: z.string().nullable()
+    rdns: z.string().nullish(),
+    reserved: z.boolean().nullish()
 });
 
 export const zPutIpPath = z.object({
@@ -15813,6 +21538,16 @@ export const zPutIpPath = z.object({
  */
 export const putIpResponseSchema = z.object({
     address: z.string().readonly(),
+    assigned_entity: z.object({
+        id: z.int(),
+        label: z.string(),
+        type: z.enum([
+            'linode',
+            'nodebalancer',
+            'natgateway'
+        ]),
+        url: z.string()
+    }).readonly().nullable(),
     gateway: z.string().readonly().nullable(),
     interface_id: z.int().readonly().nullable(),
     linode_id: z.int().readonly(),
@@ -15820,7 +21555,9 @@ export const putIpResponseSchema = z.object({
     public: z.boolean().readonly(),
     rdns: z.string().nullable(),
     region: z.string().readonly(),
+    reserved: z.boolean().readonly(),
     subnet_mask: z.string().readonly(),
+    tags: z.array(z.string()).readonly(),
     type: z.enum([
         'ipv4',
         'ipv6',
@@ -15903,9 +21640,6 @@ export const getIpv6RangesResponseSchema = z.object({
     results: z.int().readonly()
 });
 
-/**
- * Information about the IPv6 range to create.
- */
 export const zPostIpv6RangeBody = z.object({
     linode_id: z.int().optional(),
     prefix_length: z.union([z.literal(56), z.literal(64)]),
@@ -15942,6 +21676,600 @@ export const getIpv6RangeResponseSchema = z.object({
     prefix: z.int(),
     range: z.string().readonly(),
     region: z.string().readonly()
+});
+
+/**
+ * A paginated list of NAT Gateways.
+ */
+export const getNatgatewaysResponseSchema = z.object({
+    data: z.array(z.object({
+        address_autoscale_max: z.int().readonly(),
+        addresses: z.array(z.object({
+            address: z.ipv4(),
+            in_use: z.boolean().readonly().optional(),
+            interface_count: z.int().readonly().optional(),
+            portset_assignments: z.int().readonly().optional(),
+            portset_capacity: z.int().readonly().optional()
+        })),
+        default_ports_per_interface: z.union([
+            z.literal(64),
+            z.literal(128),
+            z.literal(256),
+            z.literal(512),
+            z.literal(1024),
+            z.literal(2048),
+            z.literal(4096),
+            z.literal(8192),
+            z.literal(16384)
+        ]),
+        id: z.int().readonly(),
+        label: z.string().min(1).max(64),
+        portset_assignments: z.int().readonly(),
+        portset_capacity: z.int().readonly(),
+        region: z.string(),
+        use_autoscaling: z.boolean(),
+        vpc_subnet: z.object({
+            id: z.int().readonly(),
+            label: z.string().readonly(),
+            vpc_id: z.int().readonly(),
+            vpc_label: z.string().readonly()
+        }).readonly().nullable(),
+        vpc_subnet_id: z.int()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+/**
+ * An object describing a NAT Gateway belonging to the account.
+ */
+export const zPostNatgatewaysBody = z.object({
+    address_autoscale_max: z.int().readonly().optional(),
+    addresses: z.array(z.object({
+        address: z.ipv4(),
+        in_use: z.boolean().readonly().optional(),
+        interface_count: z.int().readonly().optional(),
+        portset_assignments: z.int().readonly().optional(),
+        portset_capacity: z.int().readonly().optional()
+    })).optional(),
+    default_ports_per_interface: z.union([
+        z.literal(64),
+        z.literal(128),
+        z.literal(256),
+        z.literal(512),
+        z.literal(1024),
+        z.literal(2048),
+        z.literal(4096),
+        z.literal(8192),
+        z.literal(16384)
+    ]).optional(),
+    id: z.int().readonly().optional(),
+    label: z.string().min(1).max(64),
+    portset_assignments: z.int().readonly().optional(),
+    portset_capacity: z.int().readonly().optional(),
+    region: z.string(),
+    use_autoscaling: z.boolean().optional(),
+    vpc_subnet: z.object({
+        id: z.int().readonly().optional(),
+        label: z.string().readonly().optional(),
+        vpc_id: z.int().readonly().optional(),
+        vpc_label: z.string().readonly().optional()
+    }).readonly().nullish(),
+    vpc_subnet_id: z.int().optional()
+});
+
+/**
+ * An object describing a NAT Gateway belonging to the account.
+ */
+export const postNatgatewaysResponseSchema = z.object({
+    address_autoscale_max: z.int().readonly(),
+    addresses: z.array(z.object({
+        address: z.ipv4(),
+        in_use: z.boolean().readonly().optional(),
+        interface_count: z.int().readonly().optional(),
+        portset_assignments: z.int().readonly().optional(),
+        portset_capacity: z.int().readonly().optional()
+    })),
+    default_ports_per_interface: z.union([
+        z.literal(64),
+        z.literal(128),
+        z.literal(256),
+        z.literal(512),
+        z.literal(1024),
+        z.literal(2048),
+        z.literal(4096),
+        z.literal(8192),
+        z.literal(16384)
+    ]),
+    id: z.int().readonly(),
+    label: z.string().min(1).max(64),
+    portset_assignments: z.int().readonly(),
+    portset_capacity: z.int().readonly(),
+    region: z.string(),
+    use_autoscaling: z.boolean(),
+    vpc_subnet: z.object({
+        id: z.int().readonly(),
+        label: z.string().readonly(),
+        vpc_id: z.int().readonly(),
+        vpc_label: z.string().readonly()
+    }).readonly().nullable(),
+    vpc_subnet_id: z.int()
+});
+
+/**
+ * Account-wide limits and rules for your NAT Gateways, including allowed port ranges and address limits.
+ */
+export const getNatgatewaySettingsResponseSchema = z.object({
+    allowed_ports_per_interface: z.array(z.int()),
+    maximum_autoscaling_addresses_per_natgateway: z.int(),
+    maximum_reserved_addresses_per_natgateway: z.int()
+});
+
+/**
+ * Returns NAT Gateway product types and pricing.
+ */
+export const getNatgatewayTypesResponseSchema = z.object({
+    data: z.array(z.object({
+        id: z.string(),
+        label: z.string(),
+        price: z.object({
+            hourly: z.number()
+        }),
+        region_prices: z.array(z.record(z.string(), z.unknown())),
+        transfer: z.int()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zDeleteNatgatewayPath = z.object({
+    natgatewayId: z.int()
+});
+
+/**
+ * The API responds with an empty object.
+ */
+export const deleteNatgatewayResponseSchema = z.record(z.string(), z.unknown());
+
+export const zGetNatgatewayPath = z.object({
+    natgatewayId: z.int()
+});
+
+/**
+ * An object describing a NAT Gateway belonging to the account.
+ */
+export const getNatgatewayResponseSchema = z.object({
+    address_autoscale_max: z.int().readonly(),
+    addresses: z.array(z.object({
+        address: z.ipv4(),
+        in_use: z.boolean().readonly().optional(),
+        interface_count: z.int().readonly().optional(),
+        portset_assignments: z.int().readonly().optional(),
+        portset_capacity: z.int().readonly().optional()
+    })),
+    default_ports_per_interface: z.union([
+        z.literal(64),
+        z.literal(128),
+        z.literal(256),
+        z.literal(512),
+        z.literal(1024),
+        z.literal(2048),
+        z.literal(4096),
+        z.literal(8192),
+        z.literal(16384)
+    ]),
+    id: z.int().readonly(),
+    label: z.string().min(1).max(64),
+    portset_assignments: z.int().readonly(),
+    portset_capacity: z.int().readonly(),
+    region: z.string(),
+    use_autoscaling: z.boolean(),
+    vpc_subnet: z.object({
+        id: z.int().readonly(),
+        label: z.string().readonly(),
+        vpc_id: z.int().readonly(),
+        vpc_label: z.string().readonly()
+    }).readonly().nullable(),
+    vpc_subnet_id: z.int()
+});
+
+export const zPutNatgatewayBody = z.object({
+    label: z.string().min(1).max(64)
+});
+
+export const zPutNatgatewayPath = z.object({
+    natgatewayId: z.int()
+});
+
+/**
+ * An object describing a NAT Gateway belonging to the account.
+ */
+export const putNatgatewayResponseSchema = z.object({
+    address_autoscale_max: z.int().readonly(),
+    addresses: z.array(z.object({
+        address: z.ipv4(),
+        in_use: z.boolean().readonly().optional(),
+        interface_count: z.int().readonly().optional(),
+        portset_assignments: z.int().readonly().optional(),
+        portset_capacity: z.int().readonly().optional()
+    })),
+    default_ports_per_interface: z.union([
+        z.literal(64),
+        z.literal(128),
+        z.literal(256),
+        z.literal(512),
+        z.literal(1024),
+        z.literal(2048),
+        z.literal(4096),
+        z.literal(8192),
+        z.literal(16384)
+    ]),
+    id: z.int().readonly(),
+    label: z.string().min(1).max(64),
+    portset_assignments: z.int().readonly(),
+    portset_capacity: z.int().readonly(),
+    region: z.string(),
+    use_autoscaling: z.boolean(),
+    vpc_subnet: z.object({
+        id: z.int().readonly(),
+        label: z.string().readonly(),
+        vpc_id: z.int().readonly(),
+        vpc_label: z.string().readonly()
+    }).readonly().nullable(),
+    vpc_subnet_id: z.int()
+});
+
+export const zGetNatgatewayAddressesPath = z.object({
+    natgatewayId: z.int()
+});
+
+/**
+ * A paginated list of NAT Gateway IP addresses.
+ */
+export const getNatgatewayAddressesResponseSchema = z.object({
+    data: z.array(z.object({
+        address: z.ipv4(),
+        in_use: z.boolean().readonly().optional(),
+        interface_count: z.int().readonly().optional(),
+        portset_assignments: z.int().readonly().optional(),
+        portset_capacity: z.int().readonly().optional()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+/**
+ * The public IPv4 address assigned to the NAT Gateway.
+ */
+export const zPostNatgatewayAddressBody = z.object({
+    address: z.ipv4(),
+    in_use: z.boolean().readonly().optional(),
+    interface_count: z.int().readonly().optional(),
+    portset_assignments: z.int().readonly().optional(),
+    portset_capacity: z.int().readonly().optional()
+});
+
+export const zPostNatgatewayAddressPath = z.object({
+    natgatewayId: z.int()
+});
+
+/**
+ * The public IPv4 address assigned to the NAT Gateway.
+ */
+export const postNatgatewayAddressResponseSchema = z.object({
+    address: z.ipv4(),
+    in_use: z.boolean().readonly().optional(),
+    interface_count: z.int().readonly().optional(),
+    portset_assignments: z.int().readonly().optional(),
+    portset_capacity: z.int().readonly().optional()
+});
+
+export const zDeleteNatgatewayAddressPath = z.object({
+    natgatewayId: z.int(),
+    natgatewayAddress: z.string()
+});
+
+/**
+ * The API responds with an empty object.
+ */
+export const deleteNatgatewayAddressResponseSchema = z.record(z.string(), z.unknown());
+
+export const zGetNatgatewayAddressPath = z.object({
+    natgatewayId: z.int(),
+    natgatewayAddress: z.string()
+});
+
+/**
+ * The public IPv4 address assigned to the NAT Gateway.
+ */
+export const getNatgatewayAddressResponseSchema = z.object({
+    address: z.ipv4(),
+    in_use: z.boolean().readonly().optional(),
+    interface_count: z.int().readonly().optional(),
+    portset_assignments: z.int().readonly().optional(),
+    portset_capacity: z.int().readonly().optional()
+});
+
+export const zGetNatgatewayAddressInterfacesPath = z.object({
+    natgatewayId: z.int(),
+    natgatewayAddress: z.string()
+});
+
+/**
+ * Returns the active interfaces list.
+ */
+export const getNatgatewayAddressInterfacesResponseSchema = z.object({
+    data: z.array(z.object({
+        id: z.int(),
+        linode: z.object({
+            id: z.int(),
+            label: z.string(),
+            type: z.string(),
+            url: z.string()
+        })
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zGetNatgatewayInterfacesPath = z.object({
+    natgatewayId: z.int()
+});
+
+/**
+ * A list of Linodes and Linode interfaces using the NAT Gateway.
+ */
+export const getNatgatewayInterfacesResponseSchema = z.object({
+    data: z.array(z.object({
+        addresses: z.array(z.ipv4()).optional(),
+        id: z.int(),
+        linode: z.object({
+            id: z.int(),
+            label: z.string(),
+            type: z.string(),
+            url: z.string()
+        })
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zGetPrefixlistsQuery = z.object({
+    page: z.int().gte(1).optional().default(1),
+    page_size: z.int().gte(25).lte(500).optional().default(100)
+});
+
+/**
+ * A paginated list of Prefix Lists.
+ */
+export const getPrefixlistsResponseSchema = z.object({
+    data: z.array(z.object({
+        created: z.iso.datetime().readonly().optional(),
+        deleted: z.iso.datetime().readonly().nullish(),
+        description: z.string().min(0).max(255).optional(),
+        id: z.int().readonly().optional(),
+        ipv4: z.array(z.string()).nullish(),
+        ipv6: z.array(z.string()).nullish(),
+        name: z.string().min(1).max(150).regex(/^pl:(system)?:[A-Za-z0-9-:]+$/),
+        updated: z.iso.datetime().readonly().optional(),
+        version: z.int().readonly().optional(),
+        visibility: z.enum(['private', 'public']).default('private')
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zGetPrefixlistPath = z.object({
+    prefixListId: z.int()
+});
+
+/**
+ * A Prefix List that can be referenced in firewall rules.
+ */
+export const getPrefixlistResponseSchema = z.object({
+    created: z.iso.datetime().readonly().optional(),
+    deleted: z.iso.datetime().readonly().nullish(),
+    description: z.string().min(0).max(255).optional(),
+    id: z.int().readonly().optional(),
+    ipv4: z.array(z.string()).nullish(),
+    ipv6: z.array(z.string()).nullish(),
+    name: z.string().min(1).max(150).regex(/^pl:(system)?:[A-Za-z0-9-:]+$/),
+    updated: z.iso.datetime().readonly().optional(),
+    version: z.int().readonly().optional(),
+    visibility: z.enum(['private', 'public']).default('private')
+});
+
+/**
+ * The response data for the [List reserved IP addresses](https://techdocs.akamai.com/linode-api/reference/get-reserved-ips) operation.
+ */
+export const getReservedIpsResponseSchema = z.object({
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+}).and(z.object({
+    data: z.array(z.object({
+        address: z.string().readonly(),
+        assigned_entity: z.object({
+            id: z.int(),
+            label: z.string(),
+            type: z.enum([
+                'linode',
+                'nodebalancer',
+                'natgateway'
+            ]),
+            url: z.string()
+        }).readonly().nullable(),
+        gateway: z.string().readonly().nullable(),
+        interface_id: z.int().readonly().nullable(),
+        linode_id: z.int().readonly().nullable(),
+        prefix: z.int().readonly(),
+        public: z.boolean().readonly(),
+        rdns: z.string().nullable(),
+        region: z.string().readonly(),
+        reserved: z.boolean().readonly(),
+        subnet_mask: z.string().readonly(),
+        tags: z.array(z.string()).readonly(),
+        type: z.enum(['ipv4']).readonly(),
+        vpc_nat_1_1: z.object({
+            address: z.ipv4(),
+            subnet_id: z.int(),
+            vpc_id: z.int().readonly()
+        }).readonly().nullable()
+    }))
+}));
+
+export const zPostReservedIpBody = z.object({
+    region: z.string(),
+    tags: z.array(z.string()).optional()
+});
+
+/**
+ * A reserved public IPv4 address that can be assigned to any Linode or NodeBalancer in the same region.
+ */
+export const postReservedIpResponseSchema = z.object({
+    address: z.string().readonly(),
+    assigned_entity: z.object({
+        id: z.int(),
+        label: z.string(),
+        type: z.enum([
+            'linode',
+            'nodebalancer',
+            'natgateway'
+        ]),
+        url: z.string()
+    }).readonly().nullable(),
+    gateway: z.string().readonly().nullable(),
+    interface_id: z.int().readonly().nullable(),
+    linode_id: z.int().readonly().nullable(),
+    prefix: z.int().readonly(),
+    public: z.boolean().readonly(),
+    rdns: z.string().nullable(),
+    region: z.string().readonly(),
+    reserved: z.boolean().readonly(),
+    subnet_mask: z.string().readonly(),
+    tags: z.array(z.string()).readonly(),
+    type: z.enum(['ipv4']).readonly(),
+    vpc_nat_1_1: z.object({
+        address: z.ipv4(),
+        subnet_id: z.int(),
+        vpc_id: z.int().readonly()
+    }).readonly().nullable()
+});
+
+/**
+ * Pricing information for reserved IPs.
+ */
+export const getReservedIpTypesResponseSchema = z.object({
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+}).and(z.object({
+    data: z.array(z.object({
+        id: z.string(),
+        label: z.string(),
+        price: z.object({
+            hourly: z.number(),
+            monthly: z.number()
+        }).readonly(),
+        region_prices: z.array(z.object({
+            hourly: z.number(),
+            id: z.string(),
+            monthly: z.number()
+        }))
+    }))
+}));
+
+export const zDeleteReservedIpPath = z.object({
+    address: z.string()
+});
+
+/**
+ * The API responds with an empty object.
+ */
+export const deleteReservedIpResponseSchema = z.record(z.string(), z.unknown());
+
+export const zGetReservedIpPath = z.object({
+    address: z.string()
+});
+
+/**
+ * A reserved public IPv4 address that can be assigned to any Linode or NodeBalancer in the same region.
+ */
+export const getReservedIpResponseSchema = z.object({
+    address: z.string().readonly(),
+    assigned_entity: z.object({
+        id: z.int(),
+        label: z.string(),
+        type: z.enum([
+            'linode',
+            'nodebalancer',
+            'natgateway'
+        ]),
+        url: z.string()
+    }).readonly().nullable(),
+    gateway: z.string().readonly().nullable(),
+    interface_id: z.int().readonly().nullable(),
+    linode_id: z.int().readonly().nullable(),
+    prefix: z.int().readonly(),
+    public: z.boolean().readonly(),
+    rdns: z.string().nullable(),
+    region: z.string().readonly(),
+    reserved: z.boolean().readonly(),
+    subnet_mask: z.string().readonly(),
+    tags: z.array(z.string()).readonly(),
+    type: z.enum(['ipv4']).readonly(),
+    vpc_nat_1_1: z.object({
+        address: z.ipv4(),
+        subnet_id: z.int(),
+        vpc_id: z.int().readonly()
+    }).readonly().nullable()
+});
+
+export const zPutReservedIpBody = z.object({
+    tags: z.array(z.string())
+});
+
+export const zPutReservedIpPath = z.object({
+    address: z.string()
+});
+
+/**
+ * A reserved public IPv4 address that can be assigned to any Linode or NodeBalancer in the same region.
+ */
+export const putReservedIpResponseSchema = z.object({
+    address: z.string().readonly(),
+    assigned_entity: z.object({
+        id: z.int(),
+        label: z.string(),
+        type: z.enum([
+            'linode',
+            'nodebalancer',
+            'natgateway'
+        ]),
+        url: z.string()
+    }).readonly().nullable(),
+    gateway: z.string().readonly().nullable(),
+    interface_id: z.int().readonly().nullable(),
+    linode_id: z.int().readonly().nullable(),
+    prefix: z.int().readonly(),
+    public: z.boolean().readonly(),
+    rdns: z.string().nullable(),
+    region: z.string().readonly(),
+    reserved: z.boolean().readonly(),
+    subnet_mask: z.string().readonly(),
+    tags: z.array(z.string()).readonly(),
+    type: z.enum(['ipv4']).readonly(),
+    vpc_nat_1_1: z.object({
+        address: z.ipv4(),
+        subnet_id: z.int(),
+        vpc_id: z.int().readonly()
+    }).readonly().nullable()
 });
 
 export const zGetVlansQuery = z.object({
@@ -15984,19 +22312,22 @@ export const zGetNodeBalancersQuery = z.object({
  */
 export const getNodeBalancersResponseSchema = z.object({
     data: z.array(z.object({
+        backend_connectivity: z.string().readonly(),
+        backend_ipv6_prefix: z.string().readonly().nullable(),
         client_conn_throttle: z.int().gte(0).lte(20),
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         hostname: z.string().readonly(),
         id: z.int().readonly(),
         ipv4: z.string().readonly(),
         ipv6: z.string().readonly().nullable(),
         label: z.string().min(3).max(32).regex(/[a-zA-Z0-9-_]{3,32}/),
         lke_cluster: z.object({
-            id: z.string(),
+            id: z.int(),
             label: z.string(),
             type: z.string().readonly(),
             url: z.string()
         }).readonly().nullable(),
+        locks: z.array(z.enum(['cannot_delete_with_subresources', 'cannot_delete'])).readonly().nullable(),
         region: z.string().readonly(),
         tags: z.array(z.string()),
         transfer: z.object({
@@ -16005,17 +22336,19 @@ export const getNodeBalancersResponseSchema = z.object({
             total: z.number().readonly().nullable()
         }).readonly(),
         type: z.enum(['common', 'premium']).readonly(),
-        updated: z.iso.datetime().readonly()
+        updated: z.string().readonly()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
 });
 
-/**
- * Information about the NodeBalancer to create.
- */
 export const zPostNodeBalancerBody = z.object({
+    backend_connectivity: z.enum([
+        'legacy',
+        'ipv6',
+        'vpc'
+    ]).optional().default('ipv6'),
     client_conn_throttle: z.int().gte(0).lte(20).optional(),
     configs: z.array(z.union([
         z.object({
@@ -16249,9 +22582,11 @@ export const zPostNodeBalancerBody = z.object({
         })
     ])).optional(),
     firewall_id: z.int().optional(),
+    ipv4: z.string().optional(),
     label: z.string().min(3).max(32).regex(/[a-zA-Z0-9-_]{3,32}/).optional(),
     region: z.string(),
     tags: z.array(z.string()).optional(),
+    type: z.enum(['common', 'premium']).optional(),
     vpcs: z.array(z.object({
         id: z.int().readonly().optional(),
         ipv4_range: z.string().optional(),
@@ -16268,6 +22603,8 @@ export const zPostNodeBalancerBody = z.object({
  * Linode's load balancing solution. Can handle multiple ports, SSL termination, and any number of backends. NodeBalancer ports are configured with NodeBalancer configs, and each config is given one or more NodeBalancer nodes that accepts traffic.  The traffic should be routed to the NodeBalancer's IP address, for the NodeBalancer to handle routing individual requests to backends.
  */
 export const postNodeBalancerResponseSchema = z.object({
+    backend_connectivity: z.string().readonly(),
+    backend_ipv6_prefix: z.string().readonly().nullable(),
     client_conn_throttle: z.int().gte(0).lte(20),
     created: z.iso.datetime().readonly(),
     hostname: z.string().readonly(),
@@ -16288,7 +22625,7 @@ export const postNodeBalancerResponseSchema = z.object({
         out: z.number().readonly().nullable(),
         total: z.number().readonly().nullable()
     }).readonly(),
-    type: z.enum(['common', 'premium']).readonly(),
+    type: z.enum(['common', 'premium']),
     updated: z.iso.datetime().readonly()
 });
 
@@ -16334,19 +22671,22 @@ export const zGetNodeBalancerPath = z.object({
  * Linode's load balancing solution. Can handle multiple ports, SSL termination, and any number of backends. NodeBalancer ports are configured with NodeBalancer configs, and each config is given one or more NodeBalancer nodes that accepts traffic.  The traffic should be routed to the NodeBalancer's IP address, for the NodeBalancer to handle routing individual requests to backends.
  */
 export const getNodeBalancerResponseSchema = z.object({
+    backend_connectivity: z.string().readonly(),
+    backend_ipv6_prefix: z.string().readonly().nullable(),
     client_conn_throttle: z.int().gte(0).lte(20),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     hostname: z.string().readonly(),
     id: z.int().readonly(),
     ipv4: z.string().readonly(),
     ipv6: z.string().readonly().nullable(),
     label: z.string().min(3).max(32).regex(/[a-zA-Z0-9-_]{3,32}/),
     lke_cluster: z.object({
-        id: z.string(),
+        id: z.int(),
         label: z.string(),
         type: z.string().readonly(),
         url: z.string()
     }).readonly().nullable(),
+    locks: z.array(z.enum(['cannot_delete_with_subresources', 'cannot_delete'])).readonly().nullable(),
     region: z.string().readonly(),
     tags: z.array(z.string()),
     transfer: z.object({
@@ -16355,7 +22695,7 @@ export const getNodeBalancerResponseSchema = z.object({
         total: z.number().readonly().nullable()
     }).readonly(),
     type: z.enum(['common', 'premium']).readonly(),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 /**
@@ -16364,19 +22704,22 @@ export const getNodeBalancerResponseSchema = z.object({
  * Linode's load balancing solution. Can handle multiple ports, SSL termination, and any number of backends. NodeBalancer ports are configured with NodeBalancer configs, and each config is given one or more NodeBalancer nodes that accepts traffic.  The traffic should be routed to the NodeBalancer's IP address, for the NodeBalancer to handle routing individual requests to backends.
  */
 export const zPutNodeBalancerBody = z.object({
+    backend_connectivity: z.string().readonly().optional(),
+    backend_ipv6_prefix: z.string().readonly().nullish(),
     client_conn_throttle: z.int().gte(0).lte(20).optional(),
-    created: z.iso.datetime().readonly().optional(),
+    created: z.string().readonly().optional(),
     hostname: z.string().readonly().optional(),
     id: z.int().readonly().optional(),
     ipv4: z.string().readonly().optional(),
     ipv6: z.string().readonly().nullish(),
     label: z.string().min(3).max(32).regex(/[a-zA-Z0-9-_]{3,32}/).optional(),
     lke_cluster: z.object({
-        id: z.string().optional(),
+        id: z.int().optional(),
         label: z.string().optional(),
         type: z.string().readonly().optional(),
         url: z.string().optional()
     }).readonly().nullish(),
+    locks: z.array(z.enum(['cannot_delete_with_subresources', 'cannot_delete'])).readonly().nullish(),
     region: z.string().readonly().optional(),
     tags: z.array(z.string()).optional(),
     transfer: z.object({
@@ -16385,7 +22728,7 @@ export const zPutNodeBalancerBody = z.object({
         total: z.number().readonly().nullish()
     }).readonly().optional(),
     type: z.enum(['common', 'premium']).readonly().optional(),
-    updated: z.iso.datetime().readonly().optional()
+    updated: z.string().readonly().optional()
 });
 
 export const zPutNodeBalancerPath = z.object({
@@ -16398,19 +22741,22 @@ export const zPutNodeBalancerPath = z.object({
  * Linode's load balancing solution. Can handle multiple ports, SSL termination, and any number of backends. NodeBalancer ports are configured with NodeBalancer configs, and each config is given one or more NodeBalancer nodes that accepts traffic.  The traffic should be routed to the NodeBalancer's IP address, for the NodeBalancer to handle routing individual requests to backends.
  */
 export const putNodeBalancerResponseSchema = z.object({
+    backend_connectivity: z.string().readonly(),
+    backend_ipv6_prefix: z.string().readonly().nullable(),
     client_conn_throttle: z.int().gte(0).lte(20),
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     hostname: z.string().readonly(),
     id: z.int().readonly(),
     ipv4: z.string().readonly(),
     ipv6: z.string().readonly().nullable(),
     label: z.string().min(3).max(32).regex(/[a-zA-Z0-9-_]{3,32}/),
     lke_cluster: z.object({
-        id: z.string(),
+        id: z.int(),
         label: z.string(),
         type: z.string().readonly(),
         url: z.string()
     }).readonly().nullable(),
+    locks: z.array(z.enum(['cannot_delete_with_subresources', 'cannot_delete'])).readonly().nullable(),
     region: z.string().readonly(),
     tags: z.array(z.string()),
     transfer: z.object({
@@ -16419,7 +22765,18 @@ export const putNodeBalancerResponseSchema = z.object({
         total: z.number().readonly().nullable()
     }).readonly(),
     type: z.enum(['common', 'premium']).readonly(),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
+});
+
+export const zGetNodeBalancerBackendAclPath = z.object({
+    nodeBalancerId: z.int()
+});
+
+/**
+ * Returns the backend IPv6 prefix allocated to this NodeBalancer.
+ */
+export const getNodeBalancerBackendAclResponseSchema = z.object({
+    backend_ipv6_prefix: z.string().readonly().nullable()
 });
 
 export const zGetNodeBalancerConfigsPath = z.object({
@@ -16440,164 +22797,161 @@ export const getNodeBalancerConfigsResponseSchema = z.union([
             'roundrobin',
             'leastconn',
             'ring_hash'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().readonly().optional(),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(30),
-        cipher_suite: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean(),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(30),
+        cipher_suite: z.string(),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['udp']).optional().default('http'),
-        proxy_protocol: z.string().readonly().optional(),
-        ssl_cert: z.string().readonly().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().readonly().nullish(),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['udp']),
+        proxy_protocol: z.string(),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'session',
             'source_ip'
-        ]).optional().default('session'),
-        udp_check_port: z.int().gte(1).lte(65535).optional().default(80),
-        udp_session_timeout: z.int().gte(1).lte(300).readonly().optional().default(16)
+        ]).default('session'),
+        udp_check_port: z.int().gte(1).lte(65535).default(80),
+        udp_session_timeout: z.int().gte(1).lte(300).default(16)
     }),
     z.object({
         algorithm: z.enum([
             'roundrobin',
             'leastconn',
             'source'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().optional().default(true),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(30),
-        cipher_suite: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean().default(true),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(30),
+        cipher_suite: z.string(),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['tcp']).optional().default('http'),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['tcp']),
         proxy_protocol: z.enum([
             'none',
             'v1',
             'v2'
-        ]).optional().default('none'),
-        ssl_cert: z.string().readonly().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().readonly().nullish(),
+        ]).default('none'),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'table',
             'http_cookie'
-        ]).readonly().optional().default('none')
+        ]).default('none')
     }),
     z.object({
         algorithm: z.enum([
             'roundrobin',
             'leastconn',
             'source'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().optional().default(true),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(3),
-        cipher_suite: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean().default(true),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(3),
+        cipher_suite: z.string(),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['http']).optional().default('http'),
-        proxy_protocol: z.string().readonly().optional().default('none'),
-        ssl_cert: z.string().readonly().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().readonly().nullish(),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['http']).default('http'),
+        proxy_protocol: z.string().default('none'),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'table',
             'http_cookie'
-        ]).optional().default('table')
+        ]).default('table')
     }),
     z.object({
         algorithm: z.enum([
             'roundrobin',
             'leastconn',
             'source'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().optional().default(true),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(3),
-        cipher_suite: z.enum(['recommended', 'legacy']).optional().default('recommended'),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean().default(true),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(3),
+        cipher_suite: z.enum(['recommended', 'legacy']).default('recommended'),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['https']).optional().default('http'),
-        proxy_protocol: z.string().readonly().optional().default('none'),
-        ssl_cert: z.string().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().nullish(),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['https']),
+        proxy_protocol: z.string().default('none'),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'table',
             'http_cookie'
-        ]).optional().default('table')
+        ]).default('table')
     })
 ]);
 
-/**
- * NodeBalancer configuration details for the port based on the routing protocol.
- */
 export const zPostNodeBalancerConfigBody = z.intersection(z.union([
     z.object({
         algorithm: z.enum([
@@ -16857,158 +23211,158 @@ export const postNodeBalancerConfigResponseSchema = z.union([
             'roundrobin',
             'leastconn',
             'ring_hash'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().readonly().optional(),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(30),
-        cipher_suite: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean(),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(30),
+        cipher_suite: z.string(),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['udp']).optional().default('http'),
-        proxy_protocol: z.string().readonly().optional(),
-        ssl_cert: z.string().readonly().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().readonly().nullish(),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['udp']),
+        proxy_protocol: z.string(),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'session',
             'source_ip'
-        ]).optional().default('session'),
-        udp_check_port: z.int().gte(1).lte(65535).optional().default(80),
-        udp_session_timeout: z.int().gte(1).lte(300).readonly().optional().default(16)
+        ]).default('session'),
+        udp_check_port: z.int().gte(1).lte(65535).default(80),
+        udp_session_timeout: z.int().gte(1).lte(300).default(16)
     }),
     z.object({
         algorithm: z.enum([
             'roundrobin',
             'leastconn',
             'source'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().optional().default(true),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(30),
-        cipher_suite: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean().default(true),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(30),
+        cipher_suite: z.string(),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['tcp']).optional().default('http'),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['tcp']),
         proxy_protocol: z.enum([
             'none',
             'v1',
             'v2'
-        ]).optional().default('none'),
-        ssl_cert: z.string().readonly().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().readonly().nullish(),
+        ]).default('none'),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'table',
             'http_cookie'
-        ]).readonly().optional().default('none')
+        ]).default('none')
     }),
     z.object({
         algorithm: z.enum([
             'roundrobin',
             'leastconn',
             'source'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().optional().default(true),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(3),
-        cipher_suite: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean().default(true),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(3),
+        cipher_suite: z.string(),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['http']).optional().default('http'),
-        proxy_protocol: z.string().readonly().optional().default('none'),
-        ssl_cert: z.string().readonly().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().readonly().nullish(),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['http']).default('http'),
+        proxy_protocol: z.string().default('none'),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'table',
             'http_cookie'
-        ]).optional().default('table')
+        ]).default('table')
     }),
     z.object({
         algorithm: z.enum([
             'roundrobin',
             'leastconn',
             'source'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().optional().default(true),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(3),
-        cipher_suite: z.enum(['recommended', 'legacy']).optional().default('recommended'),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean().default(true),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(3),
+        cipher_suite: z.enum(['recommended', 'legacy']).default('recommended'),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['https']).optional().default('http'),
-        proxy_protocol: z.string().readonly().optional().default('none'),
-        ssl_cert: z.string().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().nullish(),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['https']),
+        proxy_protocol: z.string().default('none'),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'table',
             'http_cookie'
-        ]).optional().default('table')
+        ]).default('table')
     })
 ]);
 
@@ -17036,158 +23390,158 @@ export const getNodeBalancerConfigResponseSchema = z.union([
             'roundrobin',
             'leastconn',
             'ring_hash'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().readonly().optional(),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(30),
-        cipher_suite: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean(),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(30),
+        cipher_suite: z.string(),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['udp']).optional().default('http'),
-        proxy_protocol: z.string().readonly().optional(),
-        ssl_cert: z.string().readonly().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().readonly().nullish(),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['udp']),
+        proxy_protocol: z.string(),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'session',
             'source_ip'
-        ]).optional().default('session'),
-        udp_check_port: z.int().gte(1).lte(65535).optional().default(80),
-        udp_session_timeout: z.int().gte(1).lte(300).readonly().optional().default(16)
+        ]).default('session'),
+        udp_check_port: z.int().gte(1).lte(65535).default(80),
+        udp_session_timeout: z.int().gte(1).lte(300).default(16)
     }),
     z.object({
         algorithm: z.enum([
             'roundrobin',
             'leastconn',
             'source'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().optional().default(true),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(30),
-        cipher_suite: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean().default(true),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(30),
+        cipher_suite: z.string(),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['tcp']).optional().default('http'),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['tcp']),
         proxy_protocol: z.enum([
             'none',
             'v1',
             'v2'
-        ]).optional().default('none'),
-        ssl_cert: z.string().readonly().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().readonly().nullish(),
+        ]).default('none'),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'table',
             'http_cookie'
-        ]).readonly().optional().default('none')
+        ]).default('none')
     }),
     z.object({
         algorithm: z.enum([
             'roundrobin',
             'leastconn',
             'source'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().optional().default(true),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(3),
-        cipher_suite: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean().default(true),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(3),
+        cipher_suite: z.string(),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['http']).optional().default('http'),
-        proxy_protocol: z.string().readonly().optional().default('none'),
-        ssl_cert: z.string().readonly().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().readonly().nullish(),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['http']).default('http'),
+        proxy_protocol: z.string().default('none'),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'table',
             'http_cookie'
-        ]).optional().default('table')
+        ]).default('table')
     }),
     z.object({
         algorithm: z.enum([
             'roundrobin',
             'leastconn',
             'source'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().optional().default(true),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(3),
-        cipher_suite: z.enum(['recommended', 'legacy']).optional().default('recommended'),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean().default(true),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(3),
+        cipher_suite: z.enum(['recommended', 'legacy']).default('recommended'),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['https']).optional().default('http'),
-        proxy_protocol: z.string().readonly().optional().default('none'),
-        ssl_cert: z.string().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().nullish(),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['https']),
+        proxy_protocol: z.string().default('none'),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'table',
             'http_cookie'
-        ]).optional().default('table')
+        ]).default('table')
     })
 ]);
 
@@ -17365,158 +23719,158 @@ export const putNodeBalancerConfigResponseSchema = z.union([
             'roundrobin',
             'leastconn',
             'ring_hash'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().readonly().optional(),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(30),
-        cipher_suite: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean(),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(30),
+        cipher_suite: z.string(),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['udp']).optional().default('http'),
-        proxy_protocol: z.string().readonly().optional(),
-        ssl_cert: z.string().readonly().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().readonly().nullish(),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['udp']),
+        proxy_protocol: z.string(),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'session',
             'source_ip'
-        ]).optional().default('session'),
-        udp_check_port: z.int().gte(1).lte(65535).optional().default(80),
-        udp_session_timeout: z.int().gte(1).lte(300).readonly().optional().default(16)
+        ]).default('session'),
+        udp_check_port: z.int().gte(1).lte(65535).default(80),
+        udp_session_timeout: z.int().gte(1).lte(300).default(16)
     }),
     z.object({
         algorithm: z.enum([
             'roundrobin',
             'leastconn',
             'source'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().optional().default(true),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(30),
-        cipher_suite: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean().default(true),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(30),
+        cipher_suite: z.string(),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['tcp']).optional().default('http'),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['tcp']),
         proxy_protocol: z.enum([
             'none',
             'v1',
             'v2'
-        ]).optional().default('none'),
-        ssl_cert: z.string().readonly().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().readonly().nullish(),
+        ]).default('none'),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'table',
             'http_cookie'
-        ]).readonly().optional().default('none')
+        ]).default('none')
     }),
     z.object({
         algorithm: z.enum([
             'roundrobin',
             'leastconn',
             'source'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().optional().default(true),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(3),
-        cipher_suite: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean().default(true),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(3),
+        cipher_suite: z.string(),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['http']).optional().default('http'),
-        proxy_protocol: z.string().readonly().optional().default('none'),
-        ssl_cert: z.string().readonly().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().readonly().nullish(),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['http']).default('http'),
+        proxy_protocol: z.string().default('none'),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'table',
             'http_cookie'
-        ]).optional().default('table')
+        ]).default('table')
     }),
     z.object({
         algorithm: z.enum([
             'roundrobin',
             'leastconn',
             'source'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().optional().default(true),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(3),
-        cipher_suite: z.enum(['recommended', 'legacy']).optional().default('recommended'),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean().default(true),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(3),
+        cipher_suite: z.enum(['recommended', 'legacy']).default('recommended'),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['https']).optional().default('http'),
-        proxy_protocol: z.string().readonly().optional().default('none'),
-        ssl_cert: z.string().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().nullish(),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['https']),
+        proxy_protocol: z.string().default('none'),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'table',
             'http_cookie'
-        ]).optional().default('table')
+        ]).default('table')
     })
 ]);
 
@@ -17806,9 +24160,6 @@ export const putNodeBalancerNodeResponseSchema = z.union([
     })
 ]);
 
-/**
- * Information about the NodeBalancer configuration to rebuild.
- */
 export const zPostRebuildNodeBalancerConfigBody = z.intersection(z.union([
     z.object({
         algorithm: z.enum([
@@ -18069,158 +24420,158 @@ export const postRebuildNodeBalancerConfigResponseSchema = z.union([
             'roundrobin',
             'leastconn',
             'ring_hash'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().readonly().optional(),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(30),
-        cipher_suite: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean(),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(30),
+        cipher_suite: z.string(),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['udp']).optional().default('http'),
-        proxy_protocol: z.string().readonly().optional(),
-        ssl_cert: z.string().readonly().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().readonly().nullish(),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['udp']),
+        proxy_protocol: z.string(),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'session',
             'source_ip'
-        ]).optional().default('session'),
-        udp_check_port: z.int().gte(1).lte(65535).optional().default(80),
-        udp_session_timeout: z.int().gte(1).lte(300).readonly().optional().default(16)
+        ]).default('session'),
+        udp_check_port: z.int().gte(1).lte(65535).default(80),
+        udp_session_timeout: z.int().gte(1).lte(300).default(16)
     }),
     z.object({
         algorithm: z.enum([
             'roundrobin',
             'leastconn',
             'source'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().optional().default(true),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(30),
-        cipher_suite: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean().default(true),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(30),
+        cipher_suite: z.string(),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['tcp']).optional().default('http'),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['tcp']),
         proxy_protocol: z.enum([
             'none',
             'v1',
             'v2'
-        ]).optional().default('none'),
-        ssl_cert: z.string().readonly().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().readonly().nullish(),
+        ]).default('none'),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'table',
             'http_cookie'
-        ]).readonly().optional().default('none')
+        ]).default('none')
     }),
     z.object({
         algorithm: z.enum([
             'roundrobin',
             'leastconn',
             'source'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().optional().default(true),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(3),
-        cipher_suite: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean().default(true),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(3),
+        cipher_suite: z.string(),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['http']).optional().default('http'),
-        proxy_protocol: z.string().readonly().optional().default('none'),
-        ssl_cert: z.string().readonly().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().readonly().nullish(),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['http']).default('http'),
+        proxy_protocol: z.string().default('none'),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'table',
             'http_cookie'
-        ]).optional().default('table')
+        ]).default('table')
     }),
     z.object({
         algorithm: z.enum([
             'roundrobin',
             'leastconn',
             'source'
-        ]).optional().default('roundrobin'),
+        ]).default('roundrobin'),
         check: z.enum([
             'none',
             'connection',
             'http',
             'http_body'
-        ]).optional().default('none'),
-        check_attempts: z.int().gte(1).lte(30).optional().default(3),
-        check_body: z.string().optional(),
-        check_interval: z.int().gte(2).lte(3600).optional().default(5),
-        check_passive: z.boolean().optional().default(true),
-        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/).optional(),
-        check_timeout: z.int().gte(1).lte(30).optional().default(3),
-        cipher_suite: z.enum(['recommended', 'legacy']).optional().default('recommended'),
-        id: z.int().readonly().optional(),
-        nodebalancer_id: z.int().readonly().optional(),
+        ]).default('none'),
+        check_attempts: z.int().gte(1).lte(30).default(3),
+        check_body: z.string(),
+        check_interval: z.int().gte(2).lte(3600).default(5),
+        check_passive: z.boolean().default(true),
+        check_path: z.string().regex(/^[a-zA-Z0-9\/\-%?&=.]*$/),
+        check_timeout: z.int().gte(1).lte(30).default(3),
+        cipher_suite: z.enum(['recommended', 'legacy']).default('recommended'),
+        id: z.int(),
+        nodebalancer_id: z.int(),
         nodes_status: z.object({
-            down: z.int().readonly(),
-            up: z.int().readonly()
-        }).readonly().optional(),
-        port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['https']).optional().default('http'),
-        proxy_protocol: z.string().readonly().optional().default('none'),
-        ssl_cert: z.string().nullish(),
-        ssl_commonname: z.string().readonly().optional(),
-        ssl_fingerprint: z.string().readonly().optional(),
-        ssl_key: z.string().nullish(),
+            down: z.int(),
+            up: z.int()
+        }),
+        port: z.int().gte(1).lte(65535).default(80),
+        protocol: z.enum(['https']),
+        proxy_protocol: z.string().default('none'),
+        ssl_cert: z.string().nullable(),
+        ssl_commonname: z.string(),
+        ssl_fingerprint: z.string(),
+        ssl_key: z.string().nullable(),
         stickiness: z.enum([
             'none',
             'table',
             'http_cookie'
-        ]).optional().default('table')
+        ]).default('table')
     })
 ]);
 
@@ -18237,10 +24588,10 @@ export const getNodeBalancerFirewallsResponseSchema = z.object({
     results: z.int().readonly()
 }).and(z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         entities: z.array(z.object({
             id: z.int(),
-            label: z.string().readonly(),
+            label: z.string().readonly().nullable(),
             parent_entity: z.object({
                 id: z.int(),
                 label: z.string(),
@@ -18258,42 +24609,50 @@ export const getNodeBalancerFirewallsResponseSchema = z.object({
         id: z.int().readonly(),
         label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
         rules: z.object({
-            fingerprint: z.string().readonly(),
-            inbound: z.array(z.object({
-                action: z.enum(['ACCEPT', 'DROP']),
-                addresses: z.object({
-                    ipv4: z.array(z.string()),
-                    ipv6: z.array(z.string())
-                }),
-                description: z.string().min(1).max(100),
-                label: z.string().min(3).max(32),
-                ports: z.string().nullable(),
-                protocol: z.enum([
-                    'TCP',
-                    'UDP',
-                    'ICMP',
-                    'IPENCAP'
-                ])
-            })),
+            fingerprint: z.string().readonly().optional(),
+            inbound: z.array(z.union([z.object({
+                    action: z.enum(['ACCEPT', 'DROP']),
+                    addresses: z.object({
+                        ipv4: z.array(z.string()),
+                        ipv6: z.array(z.string())
+                    }),
+                    description: z.string().min(1).max(100).optional(),
+                    label: z.string().min(3).max(32).optional(),
+                    ports: z.string().nullish(),
+                    protocol: z.union([
+                        z.literal('TCP'),
+                        z.literal('UDP'),
+                        z.literal('ICMP'),
+                        z.literal('IPENCAP'),
+                        z.literal('ALL'),
+                        z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                    ])
+                }), z.object({
+                    ruleset: z.int()
+                })])).optional(),
             inbound_policy: z.enum(['ACCEPT', 'DROP']),
-            outbound: z.array(z.object({
-                action: z.enum(['ACCEPT', 'DROP']),
-                addresses: z.object({
-                    ipv4: z.array(z.string()),
-                    ipv6: z.array(z.string())
-                }),
-                description: z.string().min(1).max(100),
-                label: z.string().min(3).max(32),
-                ports: z.string().nullable(),
-                protocol: z.enum([
-                    'TCP',
-                    'UDP',
-                    'ICMP',
-                    'IPENCAP'
-                ])
-            })),
+            outbound: z.array(z.union([z.object({
+                    action: z.enum(['ACCEPT', 'DROP']),
+                    addresses: z.object({
+                        ipv4: z.array(z.string()),
+                        ipv6: z.array(z.string())
+                    }),
+                    description: z.string().min(1).max(100).optional(),
+                    label: z.string().min(3).max(32).optional(),
+                    ports: z.string().nullish(),
+                    protocol: z.union([
+                        z.literal('TCP'),
+                        z.literal('UDP'),
+                        z.literal('ICMP'),
+                        z.literal('IPENCAP'),
+                        z.literal('ALL'),
+                        z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                    ])
+                }), z.object({
+                    ruleset: z.int()
+                })])).optional(),
             outbound_policy: z.enum(['ACCEPT', 'DROP']),
-            version: z.int().readonly()
+            version: z.int().readonly().optional()
         }),
         status: z.enum([
             'enabled',
@@ -18301,7 +24660,7 @@ export const getNodeBalancerFirewallsResponseSchema = z.object({
             'deleted'
         ]).readonly(),
         tags: z.array(z.string()),
-        updated: z.iso.datetime().readonly()
+        updated: z.string().readonly()
     }))
 }));
 
@@ -18330,10 +24689,10 @@ export const putNodeBalancerFirewallsResponseSchema = z.object({
     results: z.int().readonly()
 }).and(z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         entities: z.array(z.object({
             id: z.int(),
-            label: z.string().readonly(),
+            label: z.string().readonly().nullable(),
             parent_entity: z.object({
                 id: z.int(),
                 label: z.string(),
@@ -18351,42 +24710,50 @@ export const putNodeBalancerFirewallsResponseSchema = z.object({
         id: z.int().readonly(),
         label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
         rules: z.object({
-            fingerprint: z.string().readonly(),
-            inbound: z.array(z.object({
-                action: z.enum(['ACCEPT', 'DROP']),
-                addresses: z.object({
-                    ipv4: z.array(z.string()),
-                    ipv6: z.array(z.string())
-                }),
-                description: z.string().min(1).max(100),
-                label: z.string().min(3).max(32),
-                ports: z.string().nullable(),
-                protocol: z.enum([
-                    'TCP',
-                    'UDP',
-                    'ICMP',
-                    'IPENCAP'
-                ])
-            })),
+            fingerprint: z.string().readonly().optional(),
+            inbound: z.array(z.union([z.object({
+                    action: z.enum(['ACCEPT', 'DROP']),
+                    addresses: z.object({
+                        ipv4: z.array(z.string()),
+                        ipv6: z.array(z.string())
+                    }),
+                    description: z.string().min(1).max(100).optional(),
+                    label: z.string().min(3).max(32).optional(),
+                    ports: z.string().nullish(),
+                    protocol: z.union([
+                        z.literal('TCP'),
+                        z.literal('UDP'),
+                        z.literal('ICMP'),
+                        z.literal('IPENCAP'),
+                        z.literal('ALL'),
+                        z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                    ])
+                }), z.object({
+                    ruleset: z.int()
+                })])).optional(),
             inbound_policy: z.enum(['ACCEPT', 'DROP']),
-            outbound: z.array(z.object({
-                action: z.enum(['ACCEPT', 'DROP']),
-                addresses: z.object({
-                    ipv4: z.array(z.string()),
-                    ipv6: z.array(z.string())
-                }),
-                description: z.string().min(1).max(100),
-                label: z.string().min(3).max(32),
-                ports: z.string().nullable(),
-                protocol: z.enum([
-                    'TCP',
-                    'UDP',
-                    'ICMP',
-                    'IPENCAP'
-                ])
-            })),
+            outbound: z.array(z.union([z.object({
+                    action: z.enum(['ACCEPT', 'DROP']),
+                    addresses: z.object({
+                        ipv4: z.array(z.string()),
+                        ipv6: z.array(z.string())
+                    }),
+                    description: z.string().min(1).max(100).optional(),
+                    label: z.string().min(3).max(32).optional(),
+                    ports: z.string().nullish(),
+                    protocol: z.union([
+                        z.literal('TCP'),
+                        z.literal('UDP'),
+                        z.literal('ICMP'),
+                        z.literal('IPENCAP'),
+                        z.literal('ALL'),
+                        z.string().regex(/^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/)
+                    ])
+                }), z.object({
+                    ruleset: z.int()
+                })])).optional(),
             outbound_policy: z.enum(['ACCEPT', 'DROP']),
-            version: z.int().readonly()
+            version: z.int().readonly().optional()
         }),
         status: z.enum([
             'enabled',
@@ -18394,7 +24761,7 @@ export const putNodeBalancerFirewallsResponseSchema = z.object({
             'deleted'
         ]).readonly(),
         tags: z.array(z.string()),
-        updated: z.iso.datetime().readonly()
+        updated: z.string().readonly()
     }))
 }));
 
@@ -18448,7 +24815,7 @@ export const zGetNodeBalancerVpcConfigPath = z.object({
 });
 
 /**
- * You can have only one VPC in a NodeBalancer configuration. If any of your backend nodes are VPC Linodes, specify the VPC subnet and CIDR range. NodeBalancer routes traffic to backend VPC nodes through this subnet. Once the NodeBalancer is created, its VPC cannot be changed.
+ * You can have only one `vpcs` in a NodeBalancer configuration. If your backend nodes are in a VPC, specify the VPC subnet and CIDR range. NodeBalancer routes traffic to backend VPC nodes through this subnet. The specified VPC subnet must exist within the same data center as the NodeBalancer, and the provided IP range must be contained within the subnet's CIDR block. All IP addresses within the specified range must be free and available for assignment. Once the NodeBalancer is created, its VPC can't be changed. Also, `backend_connectivity` must be set to `vpc`.
  */
 export const getNodeBalancerVpcConfigResponseSchema = z.object({
     id: z.int().readonly().optional(),
@@ -18465,7 +24832,7 @@ export const getNodeBalancerVpcConfigResponseSchema = z.object({
 export const getObjectStorageBucketsResponseSchema = z.object({
     data: z.array(z.object({
         cluster: z.string(),
-        created: z.iso.datetime(),
+        created: z.string(),
         endpoint_type: z.enum([
             'E0',
             'E1',
@@ -18484,9 +24851,6 @@ export const getObjectStorageBucketsResponseSchema = z.object({
     results: z.int().readonly()
 });
 
-/**
- * Information about the bucket you want to create.
- */
 export const zPostObjectStorageBucketBody = z.object({
     acl: z.enum([
         'private',
@@ -18502,7 +24866,7 @@ export const zPostObjectStorageBucketBody = z.object({
         'E3'
     ]).optional(),
     label: z.string().regex(/^(?=.{3,63}$)[a-z0-9]+(?:-[a-z0-9]+)*(?:[.][a-z0-9]+(?:-[a-z0-9]+)*)*$/),
-    region: z.string().optional(),
+    region: z.string(),
     s3_endpoint: z.string().optional()
 });
 
@@ -18511,7 +24875,7 @@ export const zPostObjectStorageBucketBody = z.object({
  */
 export const postObjectStorageBucketResponseSchema = z.object({
     cluster: z.string(),
-    created: z.iso.datetime(),
+    created: z.string(),
     endpoint_type: z.enum([
         'E0',
         'E1',
@@ -18536,7 +24900,7 @@ export const zGetObjectStorageBucketinClusterPath = z.object({
 export const getObjectStorageBucketinClusterResponseSchema = z.object({
     data: z.array(z.object({
         cluster: z.string(),
-        created: z.iso.datetime(),
+        created: z.string(),
         endpoint_type: z.enum([
             'E0',
             'E1',
@@ -18575,7 +24939,7 @@ export const zGetObjectStorageBucketPath = z.object({
  */
 export const getObjectStorageBucketResponseSchema = z.object({
     cluster: z.string(),
-    created: z.iso.datetime(),
+    created: z.string(),
     endpoint_type: z.enum([
         'E0',
         'E1',
@@ -18619,7 +24983,7 @@ export const zPostObjectStorageBucketAccessBody = z.object({
         'public-read-write',
         'custom'
     ]).optional(),
-    cors_enabled: z.boolean().optional()
+    cors_enabled: z.boolean().nullish()
 });
 
 export const zPostObjectStorageBucketAccessPath = z.object({
@@ -18640,7 +25004,7 @@ export const zPutStorageBucketAccessBody = z.object({
         'public-read-write',
         'custom'
     ]).optional(),
-    cors_enabled: z.boolean().optional()
+    cors_enabled: z.boolean().nullish()
 });
 
 export const zPutStorageBucketAccessPath = z.object({
@@ -18715,7 +25079,7 @@ export const zGetObjectStorageBucketContentQuery = z.object({
 export const getObjectStorageBucketContentResponseSchema = z.object({
     data: z.array(z.object({
         etag: z.string(),
-        last_modified: z.iso.datetime(),
+        last_modified: z.string(),
         name: z.string(),
         owner: z.string(),
         size: z.int()
@@ -18724,12 +25088,9 @@ export const getObjectStorageBucketContentResponseSchema = z.object({
     next_marker: z.string().nullable()
 });
 
-/**
- * Information about the request to sign.
- */
 export const zPostObjectStorageObjectUrlBody = z.object({
     content_type: z.string().nullish(),
-    expires_in: z.int().gte(360).lte(86400).nullish().default(3600),
+    expires_in: z.int().gte(360).lte(3600).nullish().default(3600),
     method: z.string().default('GET'),
     name: z.string()
 });
@@ -18743,6 +25104,7 @@ export const zPostObjectStorageObjectUrlPath = z.object({
  * The URL with which to access your object.
  */
 export const postObjectStorageObjectUrlResponseSchema = z.object({
+    exists: z.boolean(),
     url: z.string()
 });
 
@@ -18765,7 +25127,7 @@ export const zGetObjectStorageSslPath = z.object({
  * If this Object Storage bucket has a corresponding TLS/SSL Certificate.
  */
 export const getObjectStorageSslResponseSchema = z.object({
-    ssl: z.boolean().readonly()
+    ssl: z.boolean().readonly().nullable()
 });
 
 /**
@@ -18785,7 +25147,7 @@ export const zPostObjectStorageSslPath = z.object({
  * If this Object Storage bucket has a corresponding TLS/SSL Certificate.
  */
 export const postObjectStorageSslResponseSchema = z.object({
-    ssl: z.boolean().readonly()
+    ssl: z.boolean().readonly().nullable()
 });
 
 /**
@@ -18837,12 +25199,58 @@ export const getObjectStorageEndpointsResponseSchema = z.object({
         ]),
         region: z.string(),
         s3_endpoint: z.string().nullable()
-    }))
-}).and(z.object({
+    })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
-}));
+});
+
+/**
+ * A paginated list of Object Storage-related global quotas applied to your account.
+ */
+export const getObjectStorageGlobalQuotasResponseSchema = z.object({
+    data: z.array(z.object({
+        description: z.string(),
+        has_usage: z.boolean(),
+        quota_id: z.string(),
+        quota_limit: z.int(),
+        quota_name: z.enum(['Number of Access Keys']),
+        quota_type: z.enum(['keys']),
+        resource_metric: z.enum(['key'])
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zGetObjectStorageGlobalQuotaPath = z.object({
+    objGlobalQuotaId: z.enum(['keys'])
+});
+
+/**
+ * The current Object Storage-related quotas on your account.
+ */
+export const getObjectStorageGlobalQuotaResponseSchema = z.object({
+    description: z.string(),
+    has_usage: z.boolean(),
+    quota_id: z.string(),
+    quota_limit: z.int(),
+    quota_name: z.enum(['Number of Access Keys']),
+    quota_type: z.enum(['keys']),
+    resource_metric: z.enum(['key'])
+});
+
+export const zGetObjectStorageGlobalQuotaUsagePath = z.object({
+    objGlobalQuotaId: z.enum(['keys'])
+});
+
+/**
+ * Usage data for a specific Object Storage-related global quota on your account.
+ */
+export const getObjectStorageGlobalQuotaUsageResponseSchema = z.object({
+    quota_limit: z.int(),
+    usage: z.int().gte(1).nullable()
+});
 
 /**
  * A paginated list of Object Storage Keys.
@@ -18908,7 +25316,7 @@ export const postObjectStorageKeysResponseSchema = z.object({
         cluster: z.string(),
         permissions: z.enum(['read_write', 'read_only']),
         region: z.string()
-    })),
+    })).nullable(),
     id: z.int().readonly(),
     label: z.string(),
     limited: z.boolean().readonly(),
@@ -18965,9 +25373,6 @@ export const getObjectStorageKeyResponseSchema = z.object({
     secret_key: z.string()
 });
 
-/**
- * The fields to update.
- */
 export const zPutObjectStorageKeyBody = z.object({
     label: z.string().optional(),
     regions: z.array(z.string()).optional()
@@ -19010,32 +25415,46 @@ export const getObjectStorageQuotasResponseSchema = z.object({
             'E2',
             'E3'
         ]),
+        has_usage: z.boolean(),
         quota_id: z.string(),
         quota_limit: z.int(),
         quota_name: z.enum([
             'Number of Objects',
             'Number of Buckets',
-            'Total Capacity'
+            'Total Capacity',
+            'Ingress Throughput (per endpoint)',
+            'Egress Throughput (per endpoint)',
+            'Ingress Throughput (per IP)',
+            'Egress Throughput (per IP)'
+        ]),
+        quota_type: z.enum([
+            'obj-buckets',
+            'obj-objects',
+            'obj-bytes',
+            'obj-total-ingress-throughput',
+            'obj-total-egress-throughput',
+            'obj-per-ip-ingress-throughput',
+            'obj-per-ip-egress-throughput'
         ]),
         resource_metric: z.enum([
             'bucket',
             'object',
-            'byte'
+            'byte',
+            'byte_per_second'
         ]),
         s3_endpoint: z.string()
-    }))
-}).and(z.object({
+    })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
-}));
+});
 
 export const zGetObjectStorageQuotaPath = z.object({
     objQuotaId: z.string()
 });
 
 /**
- * The current Object Storage-related quotas on your account.
+ * An Object Storage-related quota on your account.
  */
 export const getObjectStorageQuotaResponseSchema = z.object({
     description: z.string(),
@@ -19045,17 +25464,32 @@ export const getObjectStorageQuotaResponseSchema = z.object({
         'E2',
         'E3'
     ]),
+    has_usage: z.boolean(),
     quota_id: z.string(),
     quota_limit: z.int(),
     quota_name: z.enum([
         'Number of Objects',
         'Number of Buckets',
-        'Total Capacity'
+        'Total Capacity',
+        'Ingress Throughput (per endpoint)',
+        'Egress Throughput (per endpoint)',
+        'Ingress Throughput (per IP)',
+        'Egress Throughput (per IP)'
+    ]),
+    quota_type: z.enum([
+        'obj-buckets',
+        'obj-objects',
+        'obj-bytes',
+        'obj-total-ingress-throughput',
+        'obj-total-egress-throughput',
+        'obj-per-ip-ingress-throughput',
+        'obj-per-ip-egress-throughput'
     ]),
     resource_metric: z.enum([
         'bucket',
         'object',
-        'byte'
+        'byte',
+        'byte_per_second'
     ]),
     s3_endpoint: z.string()
 });
@@ -19069,13 +25503,19 @@ export const zGetObjectStorageQuotaUsagePath = z.object({
  */
 export const getObjectStorageQuotaUsageResponseSchema = z.object({
     quota_limit: z.int(),
-    usage: z.int().nullable()
+    usage: z.int().gte(1).nullable()
 });
 
 /**
  * Returns the amount of outbound data transfer used by your account's Object Storage buckets.
  */
 export const getObjectStorageTransferResponseSchema = z.object({
+    region_transfers: z.array(z.object({
+        billable: z.int().readonly(),
+        id: z.string(),
+        quota: z.int().readonly(),
+        used: z.int().readonly()
+    }).nullable()),
     used: z.int().readonly()
 });
 
@@ -19088,12 +25528,12 @@ export const getObjectStorageTypesResponseSchema = z.object({
         label: z.string().readonly(),
         price: z.object({
             hourly: z.number(),
-            monthly: z.number()
+            monthly: z.number().nullable()
         }).readonly(),
         region_prices: z.array(z.object({
             hourly: z.number(),
             id: z.string(),
-            monthly: z.number()
+            monthly: z.number().nullable()
         })),
         transfer: z.int().gte(0).readonly()
     })),
@@ -19136,15 +25576,12 @@ export const getPlacementGroupsResponseSchema = z.object({
     results: z.int().readonly()
 });
 
-/**
- * Common properties for creating and rebuilding placement groups.
- */
 export const zPostPlacementGroupBody = z.object({
-    label: z.string().min(1),
-    placement_group_policy: z.enum(['strict', 'flexible']),
-    placement_group_type: z.enum(['anti_affinity:local']),
-    region: z.string()
-});
+    label: z.string().min(1).optional(),
+    placement_group_policy: z.enum(['strict', 'flexible']).optional(),
+    placement_group_type: z.enum(['anti_affinity:local']).optional(),
+    region: z.string().optional()
+}).and(z.record(z.string(), z.unknown()));
 
 /**
  * A new placement group is being created.
@@ -19157,6 +25594,14 @@ export const postPlacementGroupResponseSchema = z.object({
         is_compliant: z.boolean(),
         linode_id: z.int().readonly()
     })),
+    migrations: z.object({
+        inbound: z.array(z.object({
+            linode_id: z.int().readonly()
+        })),
+        outbound: z.array(z.object({
+            linode_id: z.int().readonly()
+        }))
+    }).nullable(),
     placement_group_policy: z.enum(['strict', 'flexible']),
     placement_group_type: z.enum(['anti_affinity:local']).readonly(),
     region: z.string().readonly()
@@ -19218,13 +25663,21 @@ export const putPlacementGroupResponseSchema = z.object({
         is_compliant: z.boolean(),
         linode_id: z.int().readonly()
     })),
+    migrations: z.object({
+        inbound: z.array(z.object({
+            linode_id: z.int().readonly()
+        })),
+        outbound: z.array(z.object({
+            linode_id: z.int().readonly()
+        }))
+    }).nullable(),
     placement_group_policy: z.enum(['strict', 'flexible']),
     placement_group_type: z.enum(['anti_affinity:local']).readonly(),
     region: z.string().readonly()
 });
 
 /**
- * The compute instances included in a placement group.
+ * The Linodes included in a placement group.
  */
 export const zPostGroupAddLinodeBody = z.object({
     linodes: z.array(z.int()).optional()
@@ -19251,7 +25704,7 @@ export const postGroupAddLinodeResponseSchema = z.object({
 });
 
 /**
- * The compute instances included in a placement group.
+ * The Linodes included in a placement group.
  */
 export const zPostGroupUnassignBody = z.object({
     linodes: z.array(z.int()).optional()
@@ -19300,6 +25753,7 @@ export const getProfileResponseSchema = z.object({
         url: z.string().readonly()
     }).readonly(),
     restricted: z.boolean(),
+    tfa_enforced: z.boolean().readonly(),
     timezone: z.string(),
     two_factor_auth: z.boolean(),
     uid: z.int().readonly(),
@@ -19330,6 +25784,7 @@ export const zPutProfileBody = z.object({
         url: z.string().readonly().optional()
     }).readonly().optional(),
     restricted: z.boolean().optional(),
+    tfa_enforced: z.boolean().readonly().optional(),
     timezone: z.string().optional(),
     two_factor_auth: z.boolean().optional(),
     uid: z.int().readonly().optional(),
@@ -19360,6 +25815,7 @@ export const putProfileResponseSchema = z.object({
         url: z.string().readonly()
     }).readonly(),
     restricted: z.boolean(),
+    tfa_enforced: z.boolean().readonly(),
     timezone: z.string(),
     two_factor_auth: z.boolean(),
     uid: z.int().readonly(),
@@ -19377,8 +25833,8 @@ export const zGetProfileAppsQuery = z.object({
  */
 export const getProfileAppsResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
-        expiry: z.iso.datetime().readonly().nullable(),
+        created: z.string().readonly(),
+        expiry: z.string().readonly().nullable(),
         id: z.int().readonly(),
         label: z.string().readonly(),
         scopes: z.string().readonly(),
@@ -19404,11 +25860,11 @@ export const zGetProfileAppPath = z.object({
 });
 
 /**
- * An application you have authorized access to your Account through OAuth.
+ * An application that's authorized to access your account through OAuth.
  */
 export const getProfileAppResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    expiry: z.iso.datetime().readonly().nullable(),
+    created: z.string().readonly(),
+    expiry: z.string().readonly().nullable(),
     id: z.int().readonly(),
     label: z.string().readonly(),
     scopes: z.string().readonly(),
@@ -19421,10 +25877,10 @@ export const getProfileAppResponseSchema = z.object({
  */
 export const getDevicesResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
-        expiry: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
+        expiry: z.string().readonly(),
         id: z.int().readonly(),
-        last_authenticated: z.iso.datetime().readonly(),
+        last_authenticated: z.string().readonly(),
         last_remote_addr: z.string().readonly(),
         user_agent: z.string().readonly()
     })),
@@ -19450,10 +25906,10 @@ export const zGetTrustedDevicePath = z.object({
  * A trusted device object represents an active Remember Me session with [login.linode.com](https://login.linode.com).
  */
 export const getTrustedDeviceResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    expiry: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
+    expiry: z.string().readonly(),
     id: z.int().readonly(),
-    last_authenticated: z.iso.datetime().readonly(),
+    last_authenticated: z.string().readonly(),
     last_remote_addr: z.string().readonly(),
     user_agent: z.string().readonly()
 });
@@ -19535,7 +25991,7 @@ export const getProfileGrantsResponseSchema = z.union([
  */
 export const getProfileLoginsResponseSchema = z.object({
     data: z.array(z.object({
-        datetime: z.iso.datetime().readonly(),
+        datetime: z.string().readonly(),
         id: z.int().readonly(),
         ip: z.string().readonly(),
         restricted: z.boolean().readonly(),
@@ -19552,10 +26008,10 @@ export const zGetProfileLoginPath = z.object({
 });
 
 /**
- * An object representing a previous successful login for a User.
+ * A previous successful login for a user.
  */
 export const getProfileLoginResponseSchema = z.object({
-    datetime: z.iso.datetime().readonly(),
+    datetime: z.string().readonly(),
     id: z.int().readonly(),
     ip: z.string().readonly(),
     restricted: z.boolean().readonly(),
@@ -19568,9 +26024,6 @@ export const getProfileLoginResponseSchema = z.object({
  */
 export const deleteProfilePhoneNumberResponseSchema = z.record(z.string(), z.unknown());
 
-/**
- * Enter a phone number and country code for verification.
- */
 export const zPostProfilePhoneNumberBody = z.object({
     iso_code: z.string(),
     phone_number: z.string()
@@ -19581,9 +26034,6 @@ export const zPostProfilePhoneNumberBody = z.object({
  */
 export const postProfilePhoneNumberResponseSchema = z.record(z.string(), z.unknown());
 
-/**
- * Enter a phone verification code for confirmation.
- */
 export const zPostProfilePhoneNumberVerifyBody = z.object({
     otp_code: z.string()
 });
@@ -19596,19 +26046,17 @@ export const postProfilePhoneNumberVerifyResponseSchema = z.record(z.string(), z
 /**
  * A dictionary of user preferences.
  */
-export const getUserPreferencesResponseSchema = z.record(z.string(), z.unknown());
+export const getUserPreferencesResponseSchema = z.record(z.string(), z.string());
 
 /**
- * Arbitrary JSON of your choosing. Overwrites any existing preferences for this user.
- *
- * Total length cannot exceed 65,535 characters.
+ * Arbitrary JSON of your choosing. The total length can't exceed 65,535 characters. Overwrites any existing preferences for this user.
  */
 export const zPutUserPreferencesBody = z.record(z.string(), z.unknown());
 
 /**
  * An object of user preferences.
  */
-export const putUserPreferencesResponseSchema = z.record(z.string(), z.unknown());
+export const putUserPreferencesResponseSchema = z.record(z.string(), z.string());
 
 /**
  * Security questions and responses object for GET operation.
@@ -19653,7 +26101,7 @@ export const zGetSshKeysQuery = z.object({
  */
 export const getSshKeysResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         id: z.int().readonly(),
         label: z.string().min(0).max(64),
         ssh_key: z.string()
@@ -19664,20 +26112,20 @@ export const getSshKeysResponseSchema = z.object({
 });
 
 /**
- * A credential object for authenticating a User's secure shell connection to a Linode.
+ * An SSH key that serves as a credential to authenticate a user's secure shell connection to a Linode.
  */
 export const zPostAddSshKeyBody = z.object({
-    created: z.iso.datetime().readonly().optional(),
+    created: z.string().readonly().optional(),
     id: z.int().readonly().optional(),
     label: z.string().min(0).max(64).optional(),
     ssh_key: z.string().optional()
 });
 
 /**
- * A credential object for authenticating a User's secure shell connection to a Linode.
+ * An SSH key that serves as a credential to authenticate a user's secure shell connection to a Linode.
  */
 export const postAddSshKeyResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     id: z.int().readonly(),
     label: z.string().min(0).max(64),
     ssh_key: z.string()
@@ -19697,18 +26145,15 @@ export const zGetSshKeyPath = z.object({
 });
 
 /**
- * A credential object for authenticating a User's secure shell connection to a Linode.
+ * An SSH key that serves as a credential to authenticate a user's secure shell connection to a Linode.
  */
 export const getSshKeyResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     id: z.int().readonly(),
     label: z.string().min(0).max(64),
     ssh_key: z.string()
 });
 
-/**
- * The fields to update.
- */
 export const zPutSshKeyBody = z.object({
     label: z.string().min(0).max(64).optional()
 });
@@ -19718,10 +26163,10 @@ export const zPutSshKeyPath = z.object({
 });
 
 /**
- * A credential object for authenticating a User's secure shell connection to a Linode.
+ * An SSH key that serves as a credential to authenticate a user's secure shell connection to a Linode.
  */
 export const putSshKeyResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     id: z.int().readonly(),
     label: z.string().min(0).max(64),
     ssh_key: z.string()
@@ -19736,13 +26181,10 @@ export const postTfaDisableResponseSchema = z.record(z.string(), z.unknown());
  * Secret key generated.
  */
 export const postTfaEnableResponseSchema = z.object({
-    expiry: z.iso.datetime(),
+    expiry: z.string(),
     secret: z.string()
 });
 
-/**
- * The one-time code you generated with your 2FA secret key.
- */
 export const zPostTfaConfirmBody = z.object({
     tfa_code: z.string().optional()
 });
@@ -19759,8 +26201,8 @@ export const postTfaConfirmResponseSchema = z.object({
  */
 export const getPersonalAccessTokensResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
-        expiry: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
+        expiry: z.string().readonly(),
         id: z.int().readonly(),
         label: z.string().min(1).max(100),
         scopes: z.string().readonly(),
@@ -19771,11 +26213,8 @@ export const getPersonalAccessTokensResponseSchema = z.object({
     results: z.int().readonly()
 });
 
-/**
- * Information about the requested token.
- */
 export const zPostPersonalAccessTokenBody = z.object({
-    expiry: z.iso.datetime().nullish(),
+    expiry: z.string().nullish(),
     label: z.string().min(1).max(100).optional(),
     scopes: z.string().optional()
 });
@@ -19784,8 +26223,8 @@ export const zPostPersonalAccessTokenBody = z.object({
  * A Personal Access Token is a token generated manually to access the API without going through an OAuth login.  Personal Access Tokens can have scopes just like OAuth tokens do, and are commonly used to give access to command-line tools like the Linode CLI, or when writing your own integrations.
  */
 export const postPersonalAccessTokenResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    expiry: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
+    expiry: z.string().readonly(),
     id: z.int().readonly(),
     label: z.string().min(1).max(100),
     scopes: z.string().readonly(),
@@ -19809,8 +26248,8 @@ export const zGetPersonalAccessTokenPath = z.object({
  * A Personal Access Token is a token generated manually to access the API without going through an OAuth login.  Personal Access Tokens can have scopes just like OAuth tokens do, and are commonly used to give access to command-line tools like the Linode CLI, or when writing your own integrations.
  */
 export const getPersonalAccessTokenResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    expiry: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
+    expiry: z.string().readonly(),
     id: z.int().readonly(),
     label: z.string().min(1).max(100),
     scopes: z.string().readonly(),
@@ -19821,8 +26260,8 @@ export const getPersonalAccessTokenResponseSchema = z.object({
  * A Personal Access Token is a token generated manually to access the API without going through an OAuth login.  Personal Access Tokens can have scopes just like OAuth tokens do, and are commonly used to give access to command-line tools like the Linode CLI, or when writing your own integrations.
  */
 export const zPutPersonalAccessTokenBody = z.object({
-    created: z.iso.datetime().readonly().optional(),
-    expiry: z.iso.datetime().readonly().optional(),
+    created: z.string().readonly().optional(),
+    expiry: z.string().readonly().optional(),
     id: z.int().readonly().optional(),
     label: z.string().min(1).max(100).optional(),
     scopes: z.string().readonly().optional(),
@@ -19837,8 +26276,8 @@ export const zPutPersonalAccessTokenPath = z.object({
  * A Personal Access Token is a token generated manually to access the API without going through an OAuth login.  Personal Access Tokens can have scopes just like OAuth tokens do, and are commonly used to give access to command-line tools like the Linode CLI, or when writing your own integrations.
  */
 export const putPersonalAccessTokenResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    expiry: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
+    expiry: z.string().readonly(),
     id: z.int().readonly(),
     label: z.string().min(1).max(100),
     scopes: z.string().readonly(),
@@ -19879,13 +26318,33 @@ export const getRegionsResponseSchema = z.object({
  * Returns a Region Availability object.
  */
 export const getRegionsAvailabilityResponseSchema = z.object({
+    data: z.array(z.object({
+        available: z.boolean(),
+        plan: z.string(),
+        region: z.string()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+/**
+ * Returns a region availability object.
+ */
+export const getRegionsVpcAvailabilityResponseSchema = z.object({
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
 }).and(z.object({
     data: z.array(z.object({
         available: z.boolean(),
-        plan: z.string(),
+        available_ipv6_prefix_lengths: z.array(z.union([
+            z.literal(40),
+            z.literal(44),
+            z.literal(48),
+            z.literal(52),
+            z.literal(60)
+        ])),
         region: z.string()
     })).optional()
 }));
@@ -19924,13 +26383,17 @@ export const zGetRegionAvailabilityPath = z.object({
 });
 
 /**
- * The availability data for a single Region.
+ * A list of objects returned for a response.
  */
 export const getRegionAvailabilityResponseSchema = z.array(z.object({
     available: z.boolean(),
     plan: z.string(),
     region: z.string()
 }));
+
+export const zGetRegionVpcAvailabilityPath = z.object({
+    regionId: z.string()
+});
 
 export const zGetTicketsQuery = z.object({
     page: z.int().gte(1).optional().default(1),
@@ -19944,11 +26407,17 @@ export const getTicketsResponseSchema = z.object({
     data: z.array(z.object({
         attachments: z.array(z.string()).readonly(),
         closable: z.boolean(),
-        closed: z.iso.datetime().readonly().nullable(),
-        description: z.string().min(1).max(65000).readonly(),
+        closed: z.string().readonly().nullable(),
+        description: z.string().max(65000).readonly(),
+        details: z.object({
+            failure_category: z.string().readonly().nullable(),
+            repair_action: z.string().readonly().nullable()
+        }).readonly().nullable(),
         entity: z.object({
+            created: z.string().readonly().nullable(),
             id: z.int().readonly(),
             label: z.string().readonly(),
+            plan_type: z.string().readonly().nullable(),
             type: z.enum([
                 'database',
                 'domain',
@@ -19965,12 +26434,19 @@ export const getTicketsResponseSchema = z.object({
         }).readonly().nullable(),
         gravatar_id: z.string().readonly(),
         id: z.int().readonly(),
-        opened: z.iso.datetime().readonly(),
+        opened: z.string().readonly(),
         opened_by: z.string().readonly(),
-        severity: z.enum([
-            'low',
-            'moderate',
-            'major'
+        request_type: z.enum([
+            'service_issue',
+            'information_request',
+            'account_request',
+            'feature_request'
+        ]).readonly(),
+        severity: z.union([
+            z.literal(1),
+            z.literal(2),
+            z.literal(3),
+            z.literal(4)
         ]).readonly(),
         status: z.enum([
             'closed',
@@ -19978,7 +26454,7 @@ export const getTicketsResponseSchema = z.object({
             'open'
         ]).readonly(),
         summary: z.string().min(1).max(64).readonly(),
-        updated: z.iso.datetime().readonly(),
+        updated: z.string().readonly(),
         updated_by: z.string().readonly().nullable()
     })),
     page: z.int().readonly(),
@@ -20001,10 +26477,17 @@ export const zPostTicketBody = z.object({
     managed_issue: z.boolean().optional().default(false),
     nodebalancer_id: z.int().nullish(),
     region: z.string().nullish(),
+    request_type: z.enum([
+        'service_issue',
+        'information_request',
+        'account_request',
+        'feature_request'
+    ]).optional(),
     severity: z.union([
         z.literal(1),
         z.literal(2),
-        z.literal(3)
+        z.literal(3),
+        z.literal(4)
     ]).optional().default(null),
     summary: z.string().min(1).max(64),
     vlan: z.string().nullish(),
@@ -20018,8 +26501,8 @@ export const zPostTicketBody = z.object({
 export const postTicketResponseSchema = z.object({
     attachments: z.array(z.string()).readonly(),
     closable: z.boolean(),
-    closed: z.iso.datetime().readonly().nullable(),
-    description: z.string().min(1).max(65000).readonly(),
+    closed: z.string().readonly().nullable(),
+    description: z.string().max(65000).readonly(),
     entity: z.object({
         id: z.int().readonly(),
         label: z.string().readonly(),
@@ -20039,12 +26522,19 @@ export const postTicketResponseSchema = z.object({
     }).readonly().nullable(),
     gravatar_id: z.string().readonly(),
     id: z.int().readonly(),
-    opened: z.iso.datetime().readonly(),
+    opened: z.string().readonly(),
     opened_by: z.string().readonly(),
-    severity: z.enum([
-        'low',
-        'moderate',
-        'major'
+    request_type: z.enum([
+        'service_issue',
+        'information_request',
+        'account_request',
+        'feature_request'
+    ]).readonly(),
+    severity: z.union([
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4)
     ]).readonly(),
     status: z.enum([
         'closed',
@@ -20052,7 +26542,7 @@ export const postTicketResponseSchema = z.object({
         'open'
     ]).readonly(),
     summary: z.string().min(1).max(64).readonly(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     updated_by: z.string().readonly().nullable()
 });
 
@@ -20066,11 +26556,17 @@ export const zGetTicketPath = z.object({
 export const getTicketResponseSchema = z.object({
     attachments: z.array(z.string()).readonly(),
     closable: z.boolean(),
-    closed: z.iso.datetime().readonly().nullable(),
-    description: z.string().min(1).max(65000).readonly(),
+    closed: z.string().readonly().nullable(),
+    description: z.string().max(65000).readonly(),
+    details: z.object({
+        failure_category: z.string().readonly().nullable(),
+        repair_action: z.string().readonly().nullable()
+    }).readonly().nullable(),
     entity: z.object({
+        created: z.string().readonly().nullable(),
         id: z.int().readonly(),
         label: z.string().readonly(),
+        plan_type: z.string().readonly().nullable(),
         type: z.enum([
             'database',
             'domain',
@@ -20087,12 +26583,19 @@ export const getTicketResponseSchema = z.object({
     }).readonly().nullable(),
     gravatar_id: z.string().readonly(),
     id: z.int().readonly(),
-    opened: z.iso.datetime().readonly(),
+    opened: z.string().readonly(),
     opened_by: z.string().readonly(),
-    severity: z.enum([
-        'low',
-        'moderate',
-        'major'
+    request_type: z.enum([
+        'service_issue',
+        'information_request',
+        'account_request',
+        'feature_request'
+    ]).readonly(),
+    severity: z.union([
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4)
     ]).readonly(),
     status: z.enum([
         'closed',
@@ -20100,7 +26603,7 @@ export const getTicketResponseSchema = z.object({
         'open'
     ]).readonly(),
     summary: z.string().min(1).max(64).readonly(),
-    updated: z.iso.datetime().readonly(),
+    updated: z.string().readonly(),
     updated_by: z.string().readonly().nullable()
 });
 
@@ -20140,7 +26643,7 @@ export const zGetTicketRepliesQuery = z.object({
  */
 export const getTicketRepliesResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         created_by: z.string().readonly(),
         description: z.string().readonly(),
         from_linode: z.boolean().readonly(),
@@ -20164,7 +26667,7 @@ export const zPostTicketReplyPath = z.object({
  * An object representing a reply to a support ticket.
  */
 export const postTicketReplyResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     created_by: z.string().readonly(),
     description: z.string().readonly(),
     from_linode: z.boolean().readonly(),
@@ -20194,6 +26697,7 @@ export const zPostTagBody = z.object({
     label: z.string().min(3).max(50),
     linodes: z.array(z.int()).optional(),
     nodebalancers: z.array(z.int()).optional(),
+    reserved_ipv4_addresses: z.array(z.ipv4()).optional(),
     volumes: z.array(z.int()).optional()
 });
 
@@ -20229,17 +26733,30 @@ export const getTaggedObjectsResponseSchema = z.object({
     data: z.array(z.object({
         data: z.union([
             z.object({
-                alerts: z.object({
-                    cpu: z.int(),
-                    io: z.int(),
-                    network_in: z.int(),
-                    network_out: z.int(),
-                    transfer_quota: z.int()
-                }),
+                alerts: z.union([
+                    z.object({
+                        cpu: z.int(),
+                        io: z.int(),
+                        network_in: z.int(),
+                        network_out: z.int(),
+                        system_alerts: z.array(z.int()),
+                        transfer_quota: z.int(),
+                        user_alerts: z.array(z.int())
+                    }),
+                    z.object({
+                        cpu: z.int(),
+                        io: z.int(),
+                        network_in: z.int(),
+                        network_out: z.int(),
+                        system_alerts: z.array(z.int()),
+                        transfer_quota: z.int(),
+                        user_alerts: z.array(z.int())
+                    })
+                ]),
                 backups: z.object({
                     available: z.boolean().readonly(),
                     enabled: z.boolean().readonly(),
-                    last_successful: z.iso.datetime().readonly(),
+                    last_successful: z.string().readonly().nullable(),
                     schedule: z.object({
                         day: z.enum([
                             'Scheduling',
@@ -20269,28 +26786,32 @@ export const getTaggedObjectsResponseSchema = z.object({
                     })
                 }),
                 capabilities: z.array(z.string()).readonly(),
-                created: z.iso.datetime().readonly(),
-                disk_encryption: z.string().readonly().nullable().default('enabled'),
+                created: z.string().readonly(),
+                disk_encryption: z.enum(['enabled', 'disabled']).readonly().default('enabled'),
                 group: z.string(),
                 has_user_data: z.boolean().readonly(),
-                host_uuid: z.uuid().readonly(),
+                host_uuid: z.string().readonly(),
                 hypervisor: z.enum(['kvm']).readonly(),
                 id: z.int().readonly(),
                 image: z.string().nullable(),
                 interface_generation: z.enum(['legacy_config', 'linode']).readonly(),
-                ipv4: z.array(z.string()).readonly(),
+                ipv4: z.array(z.ipv4()).readonly(),
                 ipv6: z.string().readonly().nullable(),
                 label: z.string().min(3).max(64).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
                 lke_cluster_id: z.int().readonly().nullable(),
-                maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']),
+                locks: z.array(z.enum(['cannot_delete', 'cannot_delete_with_subresources'])),
+                maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']).readonly(),
                 placement_group: z.object({
                     id: z.int(),
                     label: z.string().min(1),
+                    migrating_to: z.int().readonly().nullable(),
                     placement_group_policy: z.enum(['strict', 'flexible']),
                     placement_group_type: z.enum(['anti_affinity:local']).readonly()
                 }).readonly().nullable(),
                 region: z.string().readonly(),
+                site_type: z.enum(['core', 'distributed']).readonly(),
                 specs: z.object({
+                    accelerated_devices: z.int().readonly(),
                     disk: z.int().readonly(),
                     gpus: z.int().readonly(),
                     memory: z.int().readonly(),
@@ -20315,7 +26836,7 @@ export const getTaggedObjectsResponseSchema = z.object({
                 ]).readonly(),
                 tags: z.array(z.string()),
                 type: z.string().readonly(),
-                updated: z.iso.datetime().readonly(),
+                updated: z.string().readonly(),
                 watchdog_enabled: z.boolean()
             }),
             z.object({
@@ -20335,7 +26856,7 @@ export const getTaggedObjectsResponseSchema = z.object({
                 type: z.enum(['master', 'slave'])
             }),
             z.object({
-                created: z.iso.datetime().readonly(),
+                created: z.string().readonly(),
                 encryption: z.enum(['enabled', 'disabled']).readonly(),
                 filesystem_path: z.string().readonly(),
                 hardware_type: z.enum(['hdd', 'nvme']).readonly(),
@@ -20344,6 +26865,7 @@ export const getTaggedObjectsResponseSchema = z.object({
                 label: z.string().min(1).max(32).regex(/^[a-zA-Z]((?!--|__)[a-zA-Z0-9-_])+$/),
                 linode_id: z.int().nullable(),
                 linode_label: z.string().readonly().nullable(),
+                locks: z.array(z.enum(['cannot_delete', 'cannot_delete_with_subresources'])),
                 region: z.string(),
                 size: z.int().lte(10240),
                 status: z.enum([
@@ -20353,22 +26875,25 @@ export const getTaggedObjectsResponseSchema = z.object({
                     'key_rotating'
                 ]).readonly(),
                 tags: z.array(z.string()),
-                updated: z.iso.datetime().readonly()
+                updated: z.string().readonly()
             }),
             z.object({
+                backend_connectivity: z.string().readonly(),
+                backend_ipv6_prefix: z.string().readonly().nullable(),
                 client_conn_throttle: z.int().gte(0).lte(20),
-                created: z.iso.datetime().readonly(),
+                created: z.string().readonly(),
                 hostname: z.string().readonly(),
                 id: z.int().readonly(),
                 ipv4: z.string().readonly(),
                 ipv6: z.string().readonly().nullable(),
                 label: z.string().min(3).max(32).regex(/[a-zA-Z0-9-_]{3,32}/),
                 lke_cluster: z.object({
-                    id: z.string(),
+                    id: z.int(),
                     label: z.string(),
                     type: z.string().readonly(),
                     url: z.string()
                 }).readonly().nullable(),
+                locks: z.array(z.enum(['cannot_delete_with_subresources', 'cannot_delete'])).readonly().nullable(),
                 region: z.string().readonly(),
                 tags: z.array(z.string()),
                 transfer: z.object({
@@ -20377,19 +26902,67 @@ export const getTaggedObjectsResponseSchema = z.object({
                     total: z.number().readonly().nullable()
                 }).readonly(),
                 type: z.enum(['common', 'premium']).readonly(),
-                updated: z.iso.datetime().readonly()
+                updated: z.string().readonly()
+            }),
+            z.object({
+                address: z.string().readonly(),
+                assigned_entity: z.object({
+                    id: z.int(),
+                    label: z.string(),
+                    type: z.enum([
+                        'linode',
+                        'nodebalancer',
+                        'natgateway'
+                    ]),
+                    url: z.string()
+                }).readonly().nullable(),
+                gateway: z.string().readonly().nullable(),
+                interface_id: z.int().readonly().nullable(),
+                linode_id: z.int().readonly().nullable(),
+                prefix: z.int().readonly(),
+                public: z.boolean().readonly(),
+                rdns: z.string().nullable(),
+                region: z.string().readonly(),
+                reserved: z.boolean().readonly(),
+                subnet_mask: z.string().readonly(),
+                tags: z.array(z.string()).readonly(),
+                type: z.enum(['ipv4']).readonly(),
+                vpc_nat_1_1: z.object({
+                    address: z.ipv4(),
+                    subnet_id: z.int(),
+                    vpc_id: z.int().readonly()
+                }).readonly().nullable()
             })
         ]),
         type: z.enum([
             'domain',
             'linode',
             'nodebalancer',
-            'volume'
+            'volume',
+            'reserved_ipv4_address'
         ])
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
     results: z.int().readonly()
+});
+
+export const zGetVolumesHeaders = z.object({
+    'X-Filter': z.union([
+        z.record(z.string(), z.string()),
+        z.object({
+            '+and': z.array(z.record(z.string(), z.string())).optional(),
+            '+contains': z.string().optional(),
+            '+gt': z.number().optional(),
+            '+gte': z.number().optional(),
+            '+lt': z.number().optional(),
+            '+lte': z.number().optional(),
+            '+neq': z.string().optional(),
+            '+or': z.array(z.record(z.string(), z.string())).optional(),
+            '+order': z.enum(['asc', 'desc']).optional().default('asc'),
+            '+order_by': z.string().optional()
+        })
+    ]).optional()
 });
 
 export const zGetVolumesQuery = z.object({
@@ -20402,7 +26975,7 @@ export const zGetVolumesQuery = z.object({
  */
 export const getVolumesResponseSchema = z.object({
     data: z.array(z.object({
-        created: z.iso.datetime().readonly(),
+        created: z.string().readonly(),
         encryption: z.enum(['enabled', 'disabled']).readonly(),
         filesystem_path: z.string().readonly(),
         hardware_type: z.enum(['hdd', 'nvme']).readonly(),
@@ -20411,6 +26984,7 @@ export const getVolumesResponseSchema = z.object({
         label: z.string().min(1).max(32).regex(/^[a-zA-Z]((?!--|__)[a-zA-Z0-9-_])+$/),
         linode_id: z.int().nullable(),
         linode_label: z.string().readonly().nullable(),
+        locks: z.array(z.enum(['cannot_delete', 'cannot_delete_with_subresources'])),
         region: z.string(),
         size: z.int().lte(10240),
         status: z.enum([
@@ -20420,7 +26994,7 @@ export const getVolumesResponseSchema = z.object({
             'key_rotating'
         ]).readonly(),
         tags: z.array(z.string()),
-        updated: z.iso.datetime().readonly()
+        updated: z.string().readonly()
     })),
     page: z.int().readonly(),
     pages: z.int().readonly(),
@@ -20429,7 +27003,7 @@ export const getVolumesResponseSchema = z.object({
 
 export const zPostVolumeBody = z.object({
     config_id: z.int().optional(),
-    encryption: z.enum(['enabled', 'disabled']).optional().default('disabled'),
+    encryption: z.enum(['enabled', 'disabled']).optional().default('enabled'),
     label: z.string().min(1).max(32).regex(/^[a-zA-Z]((?!--|__)[a-zA-Z0-9-_])+$/),
     linode_id: z.int().optional(),
     region: z.string().nullish(),
@@ -20440,10 +27014,10 @@ export const zPostVolumeBody = z.object({
 /**
  * Volume
  *
- * A Block Storage volume on your account.
+ * A newly created Block Storage volume on your account.
  */
 export const postVolumeResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     encryption: z.enum(['enabled', 'disabled']).readonly(),
     filesystem_path: z.string().readonly(),
     hardware_type: z.enum(['hdd', 'nvme']).readonly(),
@@ -20461,7 +27035,82 @@ export const postVolumeResponseSchema = z.object({
         'key_rotating'
     ]).readonly(),
     tags: z.array(z.string()),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
+});
+
+/**
+ * A paginated list of Block Storage volume quotas applied to your account.
+ */
+export const getVolumeQuotasResponseSchema = z.object({
+    data: z.array(z.object({
+        description: z.string(),
+        has_usage: z.boolean(),
+        quota_id: z.string(),
+        quota_limit: z.int().gte(0),
+        quota_name: z.enum([
+            'Block Storage Capacity',
+            'Block Storage Volume Count',
+            'Block Storage Attachment Count'
+        ]),
+        quota_type: z.enum([
+            'vol-capacity',
+            'vol-volumes',
+            'vol-attachments'
+        ]),
+        region: z.string().regex(/^[a-z0-9-]+$/).nullable(),
+        resource_metric: z.enum([
+            'gigabyte',
+            'volume',
+            'attachment'
+        ]),
+        scope: z.enum(['global', 'region'])
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+});
+
+export const zGetVolumeQuotaPath = z.object({
+    quotaId: z.string().regex(/^vol-(capacity|volumes|attachments)-(global|[a-z0-9-]+)$/)
+});
+
+/**
+ * A volume quota on your account.
+ */
+export const getVolumeQuotaResponseSchema = z.object({
+    description: z.string(),
+    has_usage: z.boolean(),
+    quota_id: z.string(),
+    quota_limit: z.int().gte(0),
+    quota_name: z.enum([
+        'Block Storage Capacity',
+        'Block Storage Volume Count',
+        'Block Storage Attachment Count'
+    ]),
+    quota_type: z.enum([
+        'vol-capacity',
+        'vol-volumes',
+        'vol-attachments'
+    ]),
+    region: z.string().regex(/^[a-z0-9-]+$/).nullable(),
+    resource_metric: z.enum([
+        'gigabyte',
+        'volume',
+        'attachment'
+    ]),
+    scope: z.enum(['global', 'region'])
+});
+
+export const zGetVolumeQuotaUsagePath = z.object({
+    quotaId: z.string().regex(/^vol-(capacity|volumes|attachments)-(global|[a-z0-9-]+)$/)
+});
+
+/**
+ * Usage data for a specific Block Storage volume quota on your account.
+ */
+export const getVolumeQuotaUsageResponseSchema = z.object({
+    quota_limit: z.int().gte(0),
+    usage: z.int().gte(0)
 });
 
 /**
@@ -20496,6 +27145,24 @@ export const zDeleteVolumePath = z.object({
  */
 export const deleteVolumeResponseSchema = z.record(z.string(), z.unknown());
 
+export const zGetVolumeHeaders = z.object({
+    'X-Filter': z.union([
+        z.record(z.string(), z.string()),
+        z.object({
+            '+and': z.array(z.record(z.string(), z.string())).optional(),
+            '+contains': z.string().optional(),
+            '+gt': z.number().optional(),
+            '+gte': z.number().optional(),
+            '+lt': z.number().optional(),
+            '+lte': z.number().optional(),
+            '+neq': z.string().optional(),
+            '+or': z.array(z.record(z.string(), z.string())).optional(),
+            '+order': z.enum(['asc', 'desc']).optional().default('asc'),
+            '+order_by': z.string().optional()
+        })
+    ]).optional()
+});
+
 export const zGetVolumePath = z.object({
     volumeId: z.int()
 });
@@ -20511,7 +27178,7 @@ export const zGetVolumeQuery = z.object({
  * A Block Storage volume on your account.
  */
 export const getVolumeResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     encryption: z.enum(['enabled', 'disabled']).readonly(),
     filesystem_path: z.string().readonly(),
     hardware_type: z.enum(['hdd', 'nvme']).readonly(),
@@ -20520,6 +27187,7 @@ export const getVolumeResponseSchema = z.object({
     label: z.string().min(1).max(32).regex(/^[a-zA-Z]((?!--|__)[a-zA-Z0-9-_])+$/),
     linode_id: z.int().nullable(),
     linode_label: z.string().readonly().nullable(),
+    locks: z.array(z.enum(['cannot_delete', 'cannot_delete_with_subresources'])),
     region: z.string(),
     size: z.int().lte(10240),
     status: z.enum([
@@ -20529,33 +27197,13 @@ export const getVolumeResponseSchema = z.object({
         'key_rotating'
     ]).readonly(),
     tags: z.array(z.string()),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 export const zPutVolumeBody = z.object({
-    created: z.iso.datetime().readonly().optional(),
-    encryption: z.enum(['enabled', 'disabled']).readonly().optional(),
-    filesystem_path: z.string().readonly().optional(),
-    hardware_type: z.enum(['hdd', 'nvme']).readonly().optional(),
-    id: z.int().readonly().optional(),
-    io_ready: z.boolean().readonly().optional(),
     label: z.string().min(1).max(32).regex(/^[a-zA-Z]((?!--|__)[a-zA-Z0-9-_])+$/).optional(),
-    linode_id: z.int().nullish(),
-    linode_label: z.string().readonly().nullish(),
-    region: z.string().optional(),
-    size: z.int().lte(10240).optional(),
-    status: z.enum([
-        'creating',
-        'active',
-        'resizing',
-        'key_rotating'
-    ]).readonly().optional(),
-    tags: z.array(z.string()).optional(),
-    updated: z.iso.datetime().readonly().optional()
-}).and(z.object({
-    linode_id: z.unknown().optional(),
-    size: z.unknown().optional()
-}));
+    tags: z.array(z.string()).optional()
+});
 
 export const zPutVolumePath = z.object({
     volumeId: z.int()
@@ -20567,7 +27215,7 @@ export const zPutVolumePath = z.object({
  * A Block Storage volume on your account.
  */
 export const putVolumeResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     encryption: z.enum(['enabled', 'disabled']).readonly(),
     filesystem_path: z.string().readonly(),
     hardware_type: z.enum(['hdd', 'nvme']).readonly(),
@@ -20576,6 +27224,7 @@ export const putVolumeResponseSchema = z.object({
     label: z.string().min(1).max(32).regex(/^[a-zA-Z]((?!--|__)[a-zA-Z0-9-_])+$/),
     linode_id: z.int().nullable(),
     linode_label: z.string().readonly().nullable(),
+    locks: z.array(z.enum(['cannot_delete', 'cannot_delete_with_subresources'])),
     region: z.string(),
     size: z.int().lte(10240),
     status: z.enum([
@@ -20585,7 +27234,7 @@ export const putVolumeResponseSchema = z.object({
         'key_rotating'
     ]).readonly(),
     tags: z.array(z.string()),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 export const zPostAttachVolumeBody = z.object({
@@ -20604,7 +27253,7 @@ export const zPostAttachVolumePath = z.object({
  * A Block Storage volume on your account.
  */
 export const postAttachVolumeResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     encryption: z.enum(['enabled', 'disabled']).readonly(),
     filesystem_path: z.string().readonly(),
     hardware_type: z.enum(['hdd', 'nvme']).readonly(),
@@ -20613,6 +27262,7 @@ export const postAttachVolumeResponseSchema = z.object({
     label: z.string().min(1).max(32).regex(/^[a-zA-Z]((?!--|__)[a-zA-Z0-9-_])+$/),
     linode_id: z.int().nullable(),
     linode_label: z.string().readonly().nullable(),
+    locks: z.array(z.enum(['cannot_delete', 'cannot_delete_with_subresources'])),
     region: z.string(),
     size: z.int().lte(10240),
     status: z.enum([
@@ -20622,7 +27272,7 @@ export const postAttachVolumeResponseSchema = z.object({
         'key_rotating'
     ]).readonly(),
     tags: z.array(z.string()),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 export const zPostCloneVolumeBody = z.object({
@@ -20639,7 +27289,7 @@ export const zPostCloneVolumePath = z.object({
  * A Block Storage volume on your account.
  */
 export const postCloneVolumeResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     encryption: z.enum(['enabled', 'disabled']).readonly(),
     filesystem_path: z.string().readonly(),
     hardware_type: z.enum(['hdd', 'nvme']).readonly(),
@@ -20648,6 +27298,7 @@ export const postCloneVolumeResponseSchema = z.object({
     label: z.string().min(1).max(32).regex(/^[a-zA-Z]((?!--|__)[a-zA-Z0-9-_])+$/),
     linode_id: z.int().nullable(),
     linode_label: z.string().readonly().nullable(),
+    locks: z.array(z.enum(['cannot_delete', 'cannot_delete_with_subresources'])),
     region: z.string(),
     size: z.int().lte(10240),
     status: z.enum([
@@ -20657,7 +27308,7 @@ export const postCloneVolumeResponseSchema = z.object({
         'key_rotating'
     ]).readonly(),
     tags: z.array(z.string()),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 export const zPostDetachVolumePath = z.object({
@@ -20669,9 +27320,6 @@ export const zPostDetachVolumePath = z.object({
  */
 export const postDetachVolumeResponseSchema = z.record(z.string(), z.unknown());
 
-/**
- * The requested size to increase your Volume to.
- */
 export const zPostResizeVolumeBody = z.object({
     size: z.int().lte(10240)
 });
@@ -20686,7 +27334,7 @@ export const zPostResizeVolumePath = z.object({
  * A Block Storage volume on your account.
  */
 export const postResizeVolumeResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
+    created: z.string().readonly(),
     encryption: z.enum(['enabled', 'disabled']).readonly(),
     filesystem_path: z.string().readonly(),
     hardware_type: z.enum(['hdd', 'nvme']).readonly(),
@@ -20695,6 +27343,7 @@ export const postResizeVolumeResponseSchema = z.object({
     label: z.string().min(1).max(32).regex(/^[a-zA-Z]((?!--|__)[a-zA-Z0-9-_])+$/),
     linode_id: z.int().nullable(),
     linode_label: z.string().readonly().nullable(),
+    locks: z.array(z.enum(['cannot_delete', 'cannot_delete_with_subresources'])),
     region: z.string(),
     size: z.int().lte(10240),
     status: z.enum([
@@ -20704,7 +27353,7 @@ export const postResizeVolumeResponseSchema = z.object({
         'key_rotating'
     ]).readonly(),
     tags: z.array(z.string()),
-    updated: z.iso.datetime().readonly()
+    updated: z.string().readonly()
 });
 
 export const zGetVpcsQuery = z.object({
@@ -20724,10 +27373,325 @@ export const getVpcsResponseSchema = z.object({
         created: z.iso.datetime().readonly(),
         description: z.string().max(255).default(''),
         id: z.int().readonly(),
+        ipv4: z.array(z.object({
+            range: z.string()
+        })).min(1).max(30).nullable(),
+        ipv6: z.array(z.object({
+            allocation_range: z.string().nullable().default(null),
+            range: z.string().default('/52')
+        })).min(0).max(1),
         label: z.string().min(1).max(64),
         region: z.string(),
-        subnets: z.array(z.object({
+        subnets: z.array(z.union([
+            z.object({
+                created: z.iso.datetime().readonly(),
+                databases: z.array(z.object({
+                    id: z.int(),
+                    ipv4_range: z.string(),
+                    ipv6_ranges: z.array(z.object({
+                        range: z.string()
+                    })).readonly()
+                })).readonly(),
+                id: z.int().readonly(),
+                ipv4: z.string(),
+                label: z.string().min(1).max(64),
+                linodes: z.array(z.object({
+                    id: z.int(),
+                    interfaces: z.array(z.object({
+                        active: z.boolean(),
+                        config_id: z.int().nullable(),
+                        id: z.int()
+                    }))
+                })).readonly(),
+                natgateway: z.object({
+                    addresses: z.array(z.ipv4()).readonly().optional(),
+                    id: z.int(),
+                    label: z.string().readonly().optional()
+                }).nullable(),
+                nodebalancers: z.array(z.object({
+                    id: z.int(),
+                    ipv4_range: z.string(),
+                    ipv6_ranges: z.array(z.object({
+                        range: z.string()
+                    })).readonly().nullable()
+                })).readonly(),
+                updated: z.iso.datetime().readonly().nullable(),
+                vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+            }),
+            z.object({
+                created: z.iso.datetime().readonly(),
+                databases: z.array(z.object({
+                    id: z.int(),
+                    ipv4_range: z.string(),
+                    ipv6_ranges: z.array(z.object({
+                        range: z.string()
+                    })).readonly().nullable()
+                })).readonly(),
+                id: z.int().readonly(),
+                ipv6: z.array(z.object({
+                    allocation_range: z.string(),
+                    range: z.enum([
+                        'auto',
+                        '/56',
+                        '/52',
+                        '/53',
+                        '/54',
+                        '/55',
+                        '/57',
+                        '/58',
+                        '/59',
+                        '/60',
+                        '/61',
+                        '/62'
+                    ]).default('auto')
+                })).max(1),
+                label: z.string().min(1).max(64),
+                linodes: z.array(z.object({
+                    id: z.int(),
+                    interfaces: z.array(z.object({
+                        active: z.boolean(),
+                        config_id: z.int().nullable(),
+                        id: z.int()
+                    }))
+                })).readonly(),
+                nodebalancers: z.array(z.object({
+                    id: z.int(),
+                    ipv4_range: z.string(),
+                    ipv6_ranges: z.array(z.object({
+                        range: z.string()
+                    })).readonly().nullable()
+                })).readonly(),
+                updated: z.iso.datetime().readonly().nullable(),
+                vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+            }),
+            z.object({
+                created: z.iso.datetime().readonly(),
+                databases: z.array(z.object({
+                    id: z.int(),
+                    ipv4_range: z.string(),
+                    ipv6_ranges: z.array(z.object({
+                        range: z.string()
+                    }).nullable()).readonly()
+                })).readonly(),
+                id: z.int().readonly(),
+                ipv4: z.string(),
+                ipv6: z.array(z.object({
+                    allocation_range: z.string(),
+                    range: z.enum([
+                        'auto',
+                        '/56',
+                        '/52',
+                        '/53',
+                        '/54',
+                        '/55',
+                        '/57',
+                        '/58',
+                        '/59',
+                        '/60',
+                        '/61',
+                        '/62'
+                    ]).default('auto')
+                })).max(1),
+                label: z.string().min(1).max(64),
+                linodes: z.array(z.object({
+                    id: z.int(),
+                    interfaces: z.array(z.object({
+                        active: z.boolean(),
+                        config_id: z.int().nullable(),
+                        id: z.int()
+                    }))
+                })).readonly(),
+                nodebalancers: z.array(z.object({
+                    id: z.int(),
+                    ipv4_range: z.string(),
+                    ipv6_ranges: z.array(z.object({
+                        range: z.string()
+                    })).readonly().nullable()
+                })).readonly(),
+                updated: z.iso.datetime().readonly().nullable(),
+                vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+            })
+        ])),
+        updated: z.iso.datetime().readonly().nullable(),
+        vpc_type: z.enum(['regular', 'rdma']).default('regular')
+    })).optional()
+}));
+
+export const zPostVpcBody = z.object({
+    subnets: z.record(z.string(), z.unknown()).optional()
+}).and(z.object({
+    created: z.iso.datetime().readonly().optional(),
+    description: z.string().max(255).optional().default(''),
+    id: z.int().readonly().optional(),
+    ipv4: z.array(z.object({
+        range: z.string().optional()
+    })).min(1).max(30).nullish(),
+    ipv6: z.array(z.object({
+        allocation_range: z.string().nullish().default(null),
+        range: z.string().optional().default('/52')
+    })).min(0).max(1).optional(),
+    label: z.string().min(1).max(64).optional(),
+    region: z.string().optional(),
+    subnets: z.array(z.union([
+        z.object({
+            created: z.iso.datetime().readonly().optional(),
+            databases: z.array(z.object({
+                id: z.int().optional(),
+                ipv4_range: z.string().optional(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string().optional()
+                })).readonly().optional()
+            })).readonly().optional(),
+            id: z.int().readonly().optional(),
+            ipv4: z.string().optional(),
+            label: z.string().min(1).max(64).optional(),
+            linodes: z.array(z.object({
+                id: z.int().optional(),
+                interfaces: z.array(z.object({
+                    active: z.boolean().optional(),
+                    config_id: z.int().nullish(),
+                    id: z.int().optional()
+                })).optional()
+            })).readonly().optional(),
+            natgateway: z.object({
+                addresses: z.array(z.ipv4()).readonly().optional(),
+                id: z.int(),
+                label: z.string().readonly().optional()
+            }).nullish(),
+            nodebalancers: z.array(z.object({
+                id: z.int().optional(),
+                ipv4_range: z.string().optional(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string().optional()
+                })).readonly().nullish()
+            })).readonly().optional(),
+            updated: z.iso.datetime().readonly().nullish(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().optional().default('regular')
+        }),
+        z.object({
+            created: z.iso.datetime().readonly().optional(),
+            databases: z.array(z.object({
+                id: z.int().optional(),
+                ipv4_range: z.string().optional(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string().optional()
+                })).readonly().nullish()
+            })).readonly().optional(),
+            id: z.int().readonly().optional(),
+            ipv6: z.array(z.object({
+                allocation_range: z.string().optional(),
+                range: z.enum([
+                    'auto',
+                    '/56',
+                    '/52',
+                    '/53',
+                    '/54',
+                    '/55',
+                    '/57',
+                    '/58',
+                    '/59',
+                    '/60',
+                    '/61',
+                    '/62'
+                ]).optional().default('auto')
+            })).max(1).optional(),
+            label: z.string().min(1).max(64).optional(),
+            linodes: z.array(z.object({
+                id: z.int().optional(),
+                interfaces: z.array(z.object({
+                    active: z.boolean().optional(),
+                    config_id: z.int().nullish(),
+                    id: z.int().optional()
+                })).optional()
+            })).readonly().optional(),
+            nodebalancers: z.array(z.object({
+                id: z.int().optional(),
+                ipv4_range: z.string().optional(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string().optional()
+                })).readonly().nullish()
+            })).readonly().optional(),
+            updated: z.iso.datetime().readonly().nullish(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().optional().default('regular')
+        }),
+        z.object({
+            created: z.iso.datetime().readonly().optional(),
+            databases: z.array(z.object({
+                id: z.int().optional(),
+                ipv4_range: z.string().optional(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string().optional()
+                }).nullable()).readonly().optional()
+            })).readonly().optional(),
+            id: z.int().readonly().optional(),
+            ipv4: z.string().optional(),
+            ipv6: z.array(z.object({
+                allocation_range: z.string().optional(),
+                range: z.enum([
+                    'auto',
+                    '/56',
+                    '/52',
+                    '/53',
+                    '/54',
+                    '/55',
+                    '/57',
+                    '/58',
+                    '/59',
+                    '/60',
+                    '/61',
+                    '/62'
+                ]).optional().default('auto')
+            })).max(1).optional(),
+            label: z.string().min(1).max(64).optional(),
+            linodes: z.array(z.object({
+                id: z.int().optional(),
+                interfaces: z.array(z.object({
+                    active: z.boolean().optional(),
+                    config_id: z.int().nullish(),
+                    id: z.int().optional()
+                })).optional()
+            })).readonly().optional(),
+            nodebalancers: z.array(z.object({
+                id: z.int().optional(),
+                ipv4_range: z.string().optional(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string().optional()
+                })).readonly().nullish()
+            })).readonly().optional(),
+            updated: z.iso.datetime().readonly().nullish(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().optional().default('regular')
+        })
+    ])).optional(),
+    updated: z.iso.datetime().readonly().nullish(),
+    vpc_type: z.enum(['regular', 'rdma']).optional().default('regular')
+}));
+
+/**
+ * An object describing a VPC belonging to the Account.
+ */
+export const postVpcResponseSchema = z.object({
+    created: z.iso.datetime().readonly(),
+    description: z.string().max(255).default(''),
+    id: z.int().readonly(),
+    ipv4: z.array(z.object({
+        range: z.string()
+    })).min(1).max(30).nullable(),
+    ipv6: z.array(z.object({
+        allocation_range: z.string().nullable().default(null),
+        range: z.string().default('/52')
+    })).min(0).max(1),
+    label: z.string().min(1).max(64),
+    region: z.string(),
+    subnets: z.array(z.union([
+        z.object({
             created: z.iso.datetime().readonly(),
+            databases: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly()
+            })).readonly(),
             id: z.int().readonly(),
             ipv4: z.string(),
             label: z.string().min(1).max(64),
@@ -20739,66 +27703,125 @@ export const getVpcsResponseSchema = z.object({
                     id: z.int()
                 }))
             })).readonly(),
-            updated: z.iso.datetime().readonly().nullable()
-        })),
-        updated: z.iso.datetime().readonly().nullable()
-    })).optional()
-}));
+            natgateway: z.object({
+                addresses: z.array(z.ipv4()).readonly().optional(),
+                id: z.int(),
+                label: z.string().readonly().optional()
+            }).nullable(),
+            nodebalancers: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly().nullable()
+            })).readonly(),
+            updated: z.iso.datetime().readonly().nullable(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+        }),
+        z.object({
+            created: z.iso.datetime().readonly(),
+            databases: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly().nullable()
+            })).readonly(),
+            id: z.int().readonly(),
+            ipv6: z.array(z.object({
+                allocation_range: z.string(),
+                range: z.enum([
+                    'auto',
+                    '/56',
+                    '/52',
+                    '/53',
+                    '/54',
+                    '/55',
+                    '/57',
+                    '/58',
+                    '/59',
+                    '/60',
+                    '/61',
+                    '/62'
+                ]).default('auto')
+            })).max(1),
+            label: z.string().min(1).max(64),
+            linodes: z.array(z.object({
+                id: z.int(),
+                interfaces: z.array(z.object({
+                    active: z.boolean(),
+                    config_id: z.int().nullable(),
+                    id: z.int()
+                }))
+            })).readonly(),
+            nodebalancers: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly().nullable()
+            })).readonly(),
+            updated: z.iso.datetime().readonly().nullable(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+        }),
+        z.object({
+            created: z.iso.datetime().readonly(),
+            databases: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                }).nullable()).readonly()
+            })).readonly(),
+            id: z.int().readonly(),
+            ipv4: z.string(),
+            ipv6: z.array(z.object({
+                allocation_range: z.string(),
+                range: z.enum([
+                    'auto',
+                    '/56',
+                    '/52',
+                    '/53',
+                    '/54',
+                    '/55',
+                    '/57',
+                    '/58',
+                    '/59',
+                    '/60',
+                    '/61',
+                    '/62'
+                ]).default('auto')
+            })).max(1),
+            label: z.string().min(1).max(64),
+            linodes: z.array(z.object({
+                id: z.int(),
+                interfaces: z.array(z.object({
+                    active: z.boolean(),
+                    config_id: z.int().nullable(),
+                    id: z.int()
+                }))
+            })).readonly(),
+            nodebalancers: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly().nullable()
+            })).readonly(),
+            updated: z.iso.datetime().readonly().nullable(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+        })
+    ])),
+    updated: z.iso.datetime().readonly().nullable(),
+    vpc_type: z.enum(['regular', 'rdma']).default('regular')
+});
 
 /**
- * VPC Create request object.
+ * Default and restricted IPv4 networking configurations for the environment.
  */
-export const zPostVpcBody = z.object({
-    subnets: z.unknown().optional()
-}).and(z.object({
-    created: z.iso.datetime().readonly().optional(),
-    description: z.string().max(255).optional().default(''),
-    id: z.int().readonly().optional(),
-    label: z.string().min(1).max(64).optional(),
-    region: z.string().optional(),
-    subnets: z.array(z.object({
-        created: z.iso.datetime().readonly().optional(),
-        id: z.int().readonly().optional(),
-        ipv4: z.string().optional(),
-        label: z.string().min(1).max(64).optional(),
-        linodes: z.array(z.object({
-            id: z.int().optional(),
-            interfaces: z.array(z.object({
-                active: z.boolean().optional(),
-                config_id: z.int().nullish(),
-                id: z.int().optional()
-            })).optional()
-        })).readonly().optional(),
-        updated: z.iso.datetime().readonly().nullish()
-    })).optional(),
-    updated: z.iso.datetime().readonly().nullish()
-}));
-
-/**
- * An object describing a VPC belonging to the Account.
- */
-export const postVpcResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    description: z.string().max(255).default(''),
-    id: z.int().readonly(),
-    label: z.string().min(1).max(64),
-    region: z.string(),
-    subnets: z.array(z.object({
-        created: z.iso.datetime().readonly(),
-        id: z.int().readonly(),
-        ipv4: z.string(),
-        label: z.string().min(1).max(64),
-        linodes: z.array(z.object({
-            id: z.int(),
-            interfaces: z.array(z.object({
-                active: z.boolean(),
-                config_id: z.int().nullable(),
-                id: z.int()
-            }))
-        })).readonly(),
-        updated: z.iso.datetime().readonly().nullable()
-    })),
-    updated: z.iso.datetime().readonly().nullable()
+export const getVpcsDefaultRangesResponseSchema = z.object({
+    default_ipv4_ranges: z.array(z.string()),
+    forbidden_ipv4_ranges: z.array(z.string())
 });
 
 export const zGetVpcsIpsQuery = z.object({
@@ -20819,14 +27842,57 @@ export const getVpcsIpsResponseSchema = z.object({
         address: z.string().readonly().nullable(),
         address_range: z.string().readonly().nullable(),
         config_id: z.int().readonly().nullable(),
+        database_id: z.int().readonly().nullable(),
         gateway: z.string().readonly().nullable(),
-        interface_id: z.int().readonly(),
-        linode_id: z.int().readonly(),
-        nat_1_1: z.string().readonly(),
+        interface_id: z.int().readonly().nullable(),
+        linode_id: z.int().readonly().nullable(),
+        nat_1_1: z.string().min(0).readonly().nullable(),
+        natgateway: z.object({
+            addresses: z.array(z.ipv4()),
+            id: z.int()
+        }).nullable(),
+        nodebalancer_id: z.int().readonly().nullable(),
         prefix: z.int().readonly().nullable(),
         region: z.string().readonly(),
         subnet_id: z.int(),
         subnet_mask: z.string().readonly(),
+        vpc_id: z.int().readonly()
+    })).optional()
+}));
+
+export const zGetVpcsIpv6sQuery = z.object({
+    page: z.int().gte(1).optional().default(1),
+    page_size: z.int().gte(25).lte(500).optional().default(100)
+});
+
+/**
+ * A paginated list of VPC interface IPv6 addresses.
+ */
+export const getVpcsIpv6sResponseSchema = z.object({
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+}).and(z.object({
+    data: z.array(z.object({
+        active: z.boolean().readonly(),
+        address: z.string().readonly().nullable(),
+        address_range: z.string().readonly().nullable(),
+        config_id: z.int().readonly().nullable(),
+        database_id: z.int().readonly(),
+        gateway: z.string().readonly().nullable(),
+        interface_id: z.int().readonly(),
+        ipv6_addresses: z.array(z.object({
+            slaac_address: z.ipv6().readonly()
+        })).readonly(),
+        ipv6_is_public: z.boolean().readonly(),
+        ipv6_range: z.string().readonly(),
+        linode_id: z.int().readonly(),
+        nat_1_1: z.string().min(0).readonly(),
+        nodebalancer_id: z.int().readonly(),
+        prefix: z.int().readonly().nullable(),
+        region: z.string().readonly(),
+        subnet_id: z.int(),
+        subnet_mask: z.string().min(0).readonly(),
         vpc_id: z.int().readonly()
     })).optional()
 }));
@@ -20851,24 +27917,147 @@ export const getVpcResponseSchema = z.object({
     created: z.iso.datetime().readonly(),
     description: z.string().max(255).default(''),
     id: z.int().readonly(),
+    ipv4: z.array(z.object({
+        range: z.string()
+    })).min(1).max(30).nullable(),
+    ipv6: z.array(z.object({
+        allocation_range: z.string().nullable().default(null),
+        range: z.string().default('/52')
+    })).min(0).max(1),
     label: z.string().min(1).max(64),
     region: z.string(),
-    subnets: z.array(z.object({
-        created: z.iso.datetime().readonly(),
-        id: z.int().readonly(),
-        ipv4: z.string(),
-        label: z.string().min(1).max(64),
-        linodes: z.array(z.object({
-            id: z.int(),
-            interfaces: z.array(z.object({
-                active: z.boolean(),
-                config_id: z.int().nullable(),
-                id: z.int()
-            }))
-        })).readonly(),
-        updated: z.iso.datetime().readonly().nullable()
-    })),
-    updated: z.iso.datetime().readonly().nullable()
+    subnets: z.array(z.union([
+        z.object({
+            created: z.iso.datetime().readonly(),
+            databases: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly()
+            })).readonly(),
+            id: z.int().readonly(),
+            ipv4: z.string(),
+            label: z.string().min(1).max(64),
+            linodes: z.array(z.object({
+                id: z.int(),
+                interfaces: z.array(z.object({
+                    active: z.boolean(),
+                    config_id: z.int().nullable(),
+                    id: z.int()
+                }))
+            })).readonly(),
+            natgateway: z.object({
+                addresses: z.array(z.ipv4()).readonly().optional(),
+                id: z.int(),
+                label: z.string().readonly().optional()
+            }).nullable(),
+            nodebalancers: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly().nullable()
+            })).readonly(),
+            updated: z.iso.datetime().readonly().nullable(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+        }),
+        z.object({
+            created: z.iso.datetime().readonly(),
+            databases: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly().nullable()
+            })).readonly(),
+            id: z.int().readonly(),
+            ipv6: z.array(z.object({
+                allocation_range: z.string(),
+                range: z.enum([
+                    'auto',
+                    '/56',
+                    '/52',
+                    '/53',
+                    '/54',
+                    '/55',
+                    '/57',
+                    '/58',
+                    '/59',
+                    '/60',
+                    '/61',
+                    '/62'
+                ]).default('auto')
+            })).max(1),
+            label: z.string().min(1).max(64),
+            linodes: z.array(z.object({
+                id: z.int(),
+                interfaces: z.array(z.object({
+                    active: z.boolean(),
+                    config_id: z.int().nullable(),
+                    id: z.int()
+                }))
+            })).readonly(),
+            nodebalancers: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly().nullable()
+            })).readonly(),
+            updated: z.iso.datetime().readonly().nullable(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+        }),
+        z.object({
+            created: z.iso.datetime().readonly(),
+            databases: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                }).nullable()).readonly()
+            })).readonly(),
+            id: z.int().readonly(),
+            ipv4: z.string(),
+            ipv6: z.array(z.object({
+                allocation_range: z.string(),
+                range: z.enum([
+                    'auto',
+                    '/56',
+                    '/52',
+                    '/53',
+                    '/54',
+                    '/55',
+                    '/57',
+                    '/58',
+                    '/59',
+                    '/60',
+                    '/61',
+                    '/62'
+                ]).default('auto')
+            })).max(1),
+            label: z.string().min(1).max(64),
+            linodes: z.array(z.object({
+                id: z.int(),
+                interfaces: z.array(z.object({
+                    active: z.boolean(),
+                    config_id: z.int().nullable(),
+                    id: z.int()
+                }))
+            })).readonly(),
+            nodebalancers: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly().nullable()
+            })).readonly(),
+            updated: z.iso.datetime().readonly().nullable(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+        })
+    ])),
+    updated: z.iso.datetime().readonly().nullable(),
+    vpc_type: z.enum(['regular', 'rdma']).default('regular')
 });
 
 /**
@@ -20876,6 +28065,9 @@ export const getVpcResponseSchema = z.object({
  */
 export const zPutVpcBody = z.object({
     description: z.string().max(255).optional().default(''),
+    ipv4: z.array(z.object({
+        range: z.string().optional()
+    })).min(1).max(30).nullish(),
     label: z.string().min(1).max(64).optional()
 });
 
@@ -20890,24 +28082,147 @@ export const putVpcResponseSchema = z.object({
     created: z.iso.datetime().readonly(),
     description: z.string().max(255).default(''),
     id: z.int().readonly(),
+    ipv4: z.array(z.object({
+        range: z.string()
+    })).min(1).max(30).nullable(),
+    ipv6: z.array(z.object({
+        allocation_range: z.string().nullable().default(null),
+        range: z.string().default('/52')
+    })).min(0).max(1),
     label: z.string().min(1).max(64),
     region: z.string(),
-    subnets: z.array(z.object({
-        created: z.iso.datetime().readonly(),
-        id: z.int().readonly(),
-        ipv4: z.string(),
-        label: z.string().min(1).max(64),
-        linodes: z.array(z.object({
-            id: z.int(),
-            interfaces: z.array(z.object({
-                active: z.boolean(),
-                config_id: z.int().nullable(),
-                id: z.int()
-            }))
-        })).readonly(),
-        updated: z.iso.datetime().readonly().nullable()
-    })),
-    updated: z.iso.datetime().readonly().nullable()
+    subnets: z.array(z.union([
+        z.object({
+            created: z.iso.datetime().readonly(),
+            databases: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly()
+            })).readonly(),
+            id: z.int().readonly(),
+            ipv4: z.string(),
+            label: z.string().min(1).max(64),
+            linodes: z.array(z.object({
+                id: z.int(),
+                interfaces: z.array(z.object({
+                    active: z.boolean(),
+                    config_id: z.int().nullable(),
+                    id: z.int()
+                }))
+            })).readonly(),
+            natgateway: z.object({
+                addresses: z.array(z.ipv4()).readonly().optional(),
+                id: z.int(),
+                label: z.string().readonly().optional()
+            }).nullable(),
+            nodebalancers: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly().nullable()
+            })).readonly(),
+            updated: z.iso.datetime().readonly().nullable(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+        }),
+        z.object({
+            created: z.iso.datetime().readonly(),
+            databases: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly().nullable()
+            })).readonly(),
+            id: z.int().readonly(),
+            ipv6: z.array(z.object({
+                allocation_range: z.string(),
+                range: z.enum([
+                    'auto',
+                    '/56',
+                    '/52',
+                    '/53',
+                    '/54',
+                    '/55',
+                    '/57',
+                    '/58',
+                    '/59',
+                    '/60',
+                    '/61',
+                    '/62'
+                ]).default('auto')
+            })).max(1),
+            label: z.string().min(1).max(64),
+            linodes: z.array(z.object({
+                id: z.int(),
+                interfaces: z.array(z.object({
+                    active: z.boolean(),
+                    config_id: z.int().nullable(),
+                    id: z.int()
+                }))
+            })).readonly(),
+            nodebalancers: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly().nullable()
+            })).readonly(),
+            updated: z.iso.datetime().readonly().nullable(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+        }),
+        z.object({
+            created: z.iso.datetime().readonly(),
+            databases: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                }).nullable()).readonly()
+            })).readonly(),
+            id: z.int().readonly(),
+            ipv4: z.string(),
+            ipv6: z.array(z.object({
+                allocation_range: z.string(),
+                range: z.enum([
+                    'auto',
+                    '/56',
+                    '/52',
+                    '/53',
+                    '/54',
+                    '/55',
+                    '/57',
+                    '/58',
+                    '/59',
+                    '/60',
+                    '/61',
+                    '/62'
+                ]).default('auto')
+            })).max(1),
+            label: z.string().min(1).max(64),
+            linodes: z.array(z.object({
+                id: z.int(),
+                interfaces: z.array(z.object({
+                    active: z.boolean(),
+                    config_id: z.int().nullable(),
+                    id: z.int()
+                }))
+            })).readonly(),
+            nodebalancers: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly().nullable()
+            })).readonly(),
+            updated: z.iso.datetime().readonly().nullable(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+        })
+    ])),
+    updated: z.iso.datetime().readonly().nullable(),
+    vpc_type: z.enum(['regular', 'rdma']).default('regular')
 });
 
 export const zGetVpcIpsPath = z.object({
@@ -20932,14 +28247,61 @@ export const getVpcIpsResponseSchema = z.object({
         address: z.string().readonly().nullable(),
         address_range: z.string().readonly().nullable(),
         config_id: z.int().readonly().nullable(),
+        database_id: z.int().readonly().nullable(),
         gateway: z.string().readonly().nullable(),
-        interface_id: z.int().readonly(),
-        linode_id: z.int().readonly(),
-        nat_1_1: z.string().readonly(),
+        interface_id: z.int().readonly().nullable(),
+        linode_id: z.int().readonly().nullable(),
+        nat_1_1: z.string().min(0).readonly().nullable(),
+        natgateway: z.object({
+            addresses: z.array(z.ipv4()),
+            id: z.int()
+        }).nullable(),
+        nodebalancer_id: z.int().readonly().nullable(),
         prefix: z.int().readonly().nullable(),
         region: z.string().readonly(),
         subnet_id: z.int(),
         subnet_mask: z.string().readonly(),
+        vpc_id: z.int().readonly()
+    })).optional()
+}));
+
+export const zGetVpcIpv6sPath = z.object({
+    vpcId: z.int()
+});
+
+export const zGetVpcIpv6sQuery = z.object({
+    page: z.int().gte(1).optional().default(1),
+    page_size: z.int().gte(25).lte(500).optional().default(100)
+});
+
+/**
+ * The IP addresses for the requested VPC.
+ */
+export const getVpcIpv6sResponseSchema = z.object({
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+}).and(z.object({
+    data: z.array(z.object({
+        active: z.boolean().readonly(),
+        address: z.string().readonly().nullable(),
+        address_range: z.string().readonly().nullable(),
+        config_id: z.int().readonly().nullable(),
+        database_id: z.int().readonly(),
+        gateway: z.string().readonly().nullable(),
+        interface_id: z.int().readonly(),
+        ipv6_addresses: z.array(z.object({
+            slaac_address: z.ipv6().readonly()
+        })).readonly(),
+        ipv6_is_public: z.boolean().readonly(),
+        ipv6_range: z.string().readonly(),
+        linode_id: z.int().readonly(),
+        nat_1_1: z.string().min(0).readonly(),
+        nodebalancer_id: z.int().readonly(),
+        prefix: z.int().readonly().nullable(),
+        region: z.string().readonly(),
+        subnet_id: z.int(),
+        subnet_mask: z.string().min(0).readonly(),
         vpc_id: z.int().readonly()
     })).optional()
 }));
@@ -20961,8 +28323,207 @@ export const getVpcSubnetsResponseSchema = z.object({
     pages: z.int().readonly(),
     results: z.int().readonly()
 }).and(z.object({
-    data: z.array(z.object({
+    data: z.array(z.union([
+        z.object({
+            created: z.iso.datetime().readonly(),
+            databases: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly()
+            })).readonly(),
+            id: z.int().readonly(),
+            ipv4: z.string(),
+            label: z.string().min(1).max(64),
+            linodes: z.array(z.object({
+                id: z.int(),
+                interfaces: z.array(z.object({
+                    active: z.boolean(),
+                    config_id: z.int().nullable(),
+                    id: z.int()
+                }))
+            })).readonly(),
+            natgateway: z.object({
+                addresses: z.array(z.ipv4()).readonly().optional(),
+                id: z.int(),
+                label: z.string().readonly().optional()
+            }).nullable(),
+            nodebalancers: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly().nullable()
+            })).readonly(),
+            updated: z.iso.datetime().readonly().nullable(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+        }),
+        z.object({
+            created: z.iso.datetime().readonly(),
+            databases: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly().nullable()
+            })).readonly(),
+            id: z.int().readonly(),
+            ipv6: z.array(z.object({
+                allocation_range: z.string(),
+                range: z.enum([
+                    'auto',
+                    '/56',
+                    '/52',
+                    '/53',
+                    '/54',
+                    '/55',
+                    '/57',
+                    '/58',
+                    '/59',
+                    '/60',
+                    '/61',
+                    '/62'
+                ]).default('auto')
+            })).max(1),
+            label: z.string().min(1).max(64),
+            linodes: z.array(z.object({
+                id: z.int(),
+                interfaces: z.array(z.object({
+                    active: z.boolean(),
+                    config_id: z.int().nullable(),
+                    id: z.int()
+                }))
+            })).readonly(),
+            nodebalancers: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly().nullable()
+            })).readonly(),
+            updated: z.iso.datetime().readonly().nullable(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+        }),
+        z.object({
+            created: z.iso.datetime().readonly(),
+            databases: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                }).nullable()).readonly()
+            })).readonly(),
+            id: z.int().readonly(),
+            ipv4: z.string(),
+            ipv6: z.array(z.object({
+                allocation_range: z.string(),
+                range: z.enum([
+                    'auto',
+                    '/56',
+                    '/52',
+                    '/53',
+                    '/54',
+                    '/55',
+                    '/57',
+                    '/58',
+                    '/59',
+                    '/60',
+                    '/61',
+                    '/62'
+                ]).default('auto')
+            })).max(1),
+            label: z.string().min(1).max(64),
+            linodes: z.array(z.object({
+                id: z.int(),
+                interfaces: z.array(z.object({
+                    active: z.boolean(),
+                    config_id: z.int().nullable(),
+                    id: z.int()
+                }))
+            })).readonly(),
+            nodebalancers: z.array(z.object({
+                id: z.int(),
+                ipv4_range: z.string(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string()
+                })).readonly().nullable()
+            })).readonly(),
+            updated: z.iso.datetime().readonly().nullable(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+        })
+    ])).optional()
+}));
+
+/**
+ * The VPC subnet's IPv4 or IPv6 or dual stack.
+ */
+export const zPostVpcSubnetBody = z.union([
+    z.object({
+        ipv4: z.string(),
+        label: z.string().min(1).max(64),
+        natgateway: z.int().optional()
+    }),
+    z.object({
+        ipv6: z.array(z.object({
+            allocation_range: z.string().optional(),
+            range: z.enum([
+                'auto',
+                '/56',
+                '/52',
+                '/53',
+                '/54',
+                '/55',
+                '/57',
+                '/58',
+                '/59',
+                '/60',
+                '/61',
+                '/62'
+            ]).optional().default('auto')
+        })).max(1),
+        label: z.string().min(1).max(64)
+    }),
+    z.object({
+        ipv4: z.string(),
+        ipv6: z.array(z.object({
+            allocation_range: z.string().optional(),
+            range: z.enum([
+                'auto',
+                '/56',
+                '/52',
+                '/53',
+                '/54',
+                '/55',
+                '/57',
+                '/58',
+                '/59',
+                '/60',
+                '/61',
+                '/62'
+            ]).optional().default('auto')
+        })).max(1),
+        label: z.string().min(1).max(64)
+    })
+]);
+
+export const zPostVpcSubnetPath = z.object({
+    vpcId: z.int()
+});
+
+/**
+ * The VPC subnet's IPv4 or IPv6 or dual stack.
+ */
+export const postVpcSubnetResponseSchema = z.union([
+    z.object({
         created: z.iso.datetime().readonly(),
+        databases: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            })).readonly()
+        })).readonly(),
         id: z.int().readonly(),
         ipv4: z.string(),
         label: z.string().min(1).max(64),
@@ -20974,40 +28535,115 @@ export const getVpcSubnetsResponseSchema = z.object({
                 id: z.int()
             }))
         })).readonly(),
-        updated: z.iso.datetime().readonly().nullable()
-    })).optional()
-}));
-
-/**
- * VPC Subnet Create request object.
- */
-export const zPostVpcSubnetBody = z.object({
-    ipv4: z.string(),
-    label: z.string().min(1).max(64)
-});
-
-export const zPostVpcSubnetPath = z.object({
-    vpcId: z.int()
-});
-
-/**
- * An object describing a VPC Subnet.
- */
-export const postVpcSubnetResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    id: z.int().readonly(),
-    ipv4: z.string(),
-    label: z.string().min(1).max(64),
-    linodes: z.array(z.object({
-        id: z.int(),
-        interfaces: z.array(z.object({
-            active: z.boolean(),
-            config_id: z.int().nullable(),
-            id: z.int()
-        }))
-    })).readonly(),
-    updated: z.iso.datetime().readonly().nullable()
-});
+        natgateway: z.object({
+            addresses: z.array(z.ipv4()).readonly().optional(),
+            id: z.int(),
+            label: z.string().readonly().optional()
+        }).nullable(),
+        nodebalancers: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            })).readonly().nullable()
+        })).readonly(),
+        updated: z.iso.datetime().readonly().nullable(),
+        vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+    }),
+    z.object({
+        created: z.iso.datetime().readonly(),
+        databases: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            })).readonly().nullable()
+        })).readonly(),
+        id: z.int().readonly(),
+        ipv6: z.array(z.object({
+            allocation_range: z.string(),
+            range: z.enum([
+                'auto',
+                '/56',
+                '/52',
+                '/53',
+                '/54',
+                '/55',
+                '/57',
+                '/58',
+                '/59',
+                '/60',
+                '/61',
+                '/62'
+            ]).default('auto')
+        })).max(1),
+        label: z.string().min(1).max(64),
+        linodes: z.array(z.object({
+            id: z.int(),
+            interfaces: z.array(z.object({
+                active: z.boolean(),
+                config_id: z.int().nullable(),
+                id: z.int()
+            }))
+        })).readonly(),
+        nodebalancers: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            })).readonly().nullable()
+        })).readonly(),
+        updated: z.iso.datetime().readonly().nullable(),
+        vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+    }),
+    z.object({
+        created: z.iso.datetime().readonly(),
+        databases: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            }).nullable()).readonly()
+        })).readonly(),
+        id: z.int().readonly(),
+        ipv4: z.string(),
+        ipv6: z.array(z.object({
+            allocation_range: z.string(),
+            range: z.enum([
+                'auto',
+                '/56',
+                '/52',
+                '/53',
+                '/54',
+                '/55',
+                '/57',
+                '/58',
+                '/59',
+                '/60',
+                '/61',
+                '/62'
+            ]).default('auto')
+        })).max(1),
+        label: z.string().min(1).max(64),
+        linodes: z.array(z.object({
+            id: z.int(),
+            interfaces: z.array(z.object({
+                active: z.boolean(),
+                config_id: z.int().nullable(),
+                id: z.int()
+            }))
+        })).readonly(),
+        nodebalancers: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            })).readonly().nullable()
+        })).readonly(),
+        updated: z.iso.datetime().readonly().nullable(),
+        vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+    })
+]);
 
 export const zDeleteVpcSubnetPath = z.object({
     vpcId: z.int(),
@@ -21025,29 +28661,145 @@ export const zGetVpcSubnetPath = z.object({
 });
 
 /**
- * An object describing a VPC Subnet.
+ * The VPC subnet's IPv4 or IPv6 or dual stack.
  */
-export const getVpcSubnetResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    id: z.int().readonly(),
-    ipv4: z.string(),
-    label: z.string().min(1).max(64),
-    linodes: z.array(z.object({
-        id: z.int(),
-        interfaces: z.array(z.object({
-            active: z.boolean(),
-            config_id: z.int().nullable(),
-            id: z.int()
-        }))
-    })).readonly(),
-    updated: z.iso.datetime().readonly().nullable()
-});
+export const getVpcSubnetResponseSchema = z.union([
+    z.object({
+        created: z.iso.datetime().readonly(),
+        databases: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            })).readonly()
+        })).readonly(),
+        id: z.int().readonly(),
+        ipv4: z.string(),
+        label: z.string().min(1).max(64),
+        linodes: z.array(z.object({
+            id: z.int(),
+            interfaces: z.array(z.object({
+                active: z.boolean(),
+                config_id: z.int().nullable(),
+                id: z.int()
+            }))
+        })).readonly(),
+        natgateway: z.object({
+            addresses: z.array(z.ipv4()).readonly().optional(),
+            id: z.int(),
+            label: z.string().readonly().optional()
+        }).nullable(),
+        nodebalancers: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            })).readonly().nullable()
+        })).readonly(),
+        updated: z.iso.datetime().readonly().nullable(),
+        vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+    }),
+    z.object({
+        created: z.iso.datetime().readonly(),
+        databases: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            })).readonly().nullable()
+        })).readonly(),
+        id: z.int().readonly(),
+        ipv6: z.array(z.object({
+            allocation_range: z.string(),
+            range: z.enum([
+                'auto',
+                '/56',
+                '/52',
+                '/53',
+                '/54',
+                '/55',
+                '/57',
+                '/58',
+                '/59',
+                '/60',
+                '/61',
+                '/62'
+            ]).default('auto')
+        })).max(1),
+        label: z.string().min(1).max(64),
+        linodes: z.array(z.object({
+            id: z.int(),
+            interfaces: z.array(z.object({
+                active: z.boolean(),
+                config_id: z.int().nullable(),
+                id: z.int()
+            }))
+        })).readonly(),
+        nodebalancers: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            })).readonly().nullable()
+        })).readonly(),
+        updated: z.iso.datetime().readonly().nullable(),
+        vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+    }),
+    z.object({
+        created: z.iso.datetime().readonly(),
+        databases: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            }).nullable()).readonly()
+        })).readonly(),
+        id: z.int().readonly(),
+        ipv4: z.string(),
+        ipv6: z.array(z.object({
+            allocation_range: z.string(),
+            range: z.enum([
+                'auto',
+                '/56',
+                '/52',
+                '/53',
+                '/54',
+                '/55',
+                '/57',
+                '/58',
+                '/59',
+                '/60',
+                '/61',
+                '/62'
+            ]).default('auto')
+        })).max(1),
+        label: z.string().min(1).max(64),
+        linodes: z.array(z.object({
+            id: z.int(),
+            interfaces: z.array(z.object({
+                active: z.boolean(),
+                config_id: z.int().nullable(),
+                id: z.int()
+            }))
+        })).readonly(),
+        nodebalancers: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            })).readonly().nullable()
+        })).readonly(),
+        updated: z.iso.datetime().readonly().nullable(),
+        vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+    })
+]);
 
 /**
  * A VPC Subnet Update request object.
  */
 export const zPutVpcSubnetBody = z.object({
-    label: z.string().min(1).max(64).optional()
+    label: z.string().min(1).max(64).optional(),
+    natgateway: z.int().optional()
 });
 
 export const zPutVpcSubnetPath = z.object({
@@ -21056,20 +28808,135 @@ export const zPutVpcSubnetPath = z.object({
 });
 
 /**
- * An object describing a VPC Subnet.
+ * The VPC subnet's IPv4 or IPv6 or dual stack.
  */
-export const putVpcSubnetResponseSchema = z.object({
-    created: z.iso.datetime().readonly(),
-    id: z.int().readonly(),
-    ipv4: z.string(),
-    label: z.string().min(1).max(64),
-    linodes: z.array(z.object({
-        id: z.int(),
-        interfaces: z.array(z.object({
-            active: z.boolean(),
-            config_id: z.int().nullable(),
-            id: z.int()
-        }))
-    })).readonly(),
-    updated: z.iso.datetime().readonly().nullable()
-});
+export const putVpcSubnetResponseSchema = z.union([
+    z.object({
+        created: z.iso.datetime().readonly(),
+        databases: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            })).readonly()
+        })).readonly(),
+        id: z.int().readonly(),
+        ipv4: z.string(),
+        label: z.string().min(1).max(64),
+        linodes: z.array(z.object({
+            id: z.int(),
+            interfaces: z.array(z.object({
+                active: z.boolean(),
+                config_id: z.int().nullable(),
+                id: z.int()
+            }))
+        })).readonly(),
+        natgateway: z.object({
+            addresses: z.array(z.ipv4()).readonly().optional(),
+            id: z.int(),
+            label: z.string().readonly().optional()
+        }).nullable(),
+        nodebalancers: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            })).readonly().nullable()
+        })).readonly(),
+        updated: z.iso.datetime().readonly().nullable(),
+        vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+    }),
+    z.object({
+        created: z.iso.datetime().readonly(),
+        databases: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            })).readonly().nullable()
+        })).readonly(),
+        id: z.int().readonly(),
+        ipv6: z.array(z.object({
+            allocation_range: z.string(),
+            range: z.enum([
+                'auto',
+                '/56',
+                '/52',
+                '/53',
+                '/54',
+                '/55',
+                '/57',
+                '/58',
+                '/59',
+                '/60',
+                '/61',
+                '/62'
+            ]).default('auto')
+        })).max(1),
+        label: z.string().min(1).max(64),
+        linodes: z.array(z.object({
+            id: z.int(),
+            interfaces: z.array(z.object({
+                active: z.boolean(),
+                config_id: z.int().nullable(),
+                id: z.int()
+            }))
+        })).readonly(),
+        nodebalancers: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            })).readonly().nullable()
+        })).readonly(),
+        updated: z.iso.datetime().readonly().nullable(),
+        vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+    }),
+    z.object({
+        created: z.iso.datetime().readonly(),
+        databases: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            }).nullable()).readonly()
+        })).readonly(),
+        id: z.int().readonly(),
+        ipv4: z.string(),
+        ipv6: z.array(z.object({
+            allocation_range: z.string(),
+            range: z.enum([
+                'auto',
+                '/56',
+                '/52',
+                '/53',
+                '/54',
+                '/55',
+                '/57',
+                '/58',
+                '/59',
+                '/60',
+                '/61',
+                '/62'
+            ]).default('auto')
+        })).max(1),
+        label: z.string().min(1).max(64),
+        linodes: z.array(z.object({
+            id: z.int(),
+            interfaces: z.array(z.object({
+                active: z.boolean(),
+                config_id: z.int().nullable(),
+                id: z.int()
+            }))
+        })).readonly(),
+        nodebalancers: z.array(z.object({
+            id: z.int(),
+            ipv4_range: z.string(),
+            ipv6_ranges: z.array(z.object({
+                range: z.string()
+            })).readonly().nullable()
+        })).readonly(),
+        updated: z.iso.datetime().readonly().nullable(),
+        vpc_type: z.enum(['regular', 'rdma']).readonly().default('regular')
+    })
+]);
