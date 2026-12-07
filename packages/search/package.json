@@ -3,10 +3,10 @@
   "version": "0.0.1",
   "description": "Search query parser for Linode API filtering",
   "type": "module",
-  "main": "src/search.ts",
-  "module": "src/search.ts",
-  "types": "src/search.ts",
+  "module": "./dist/search.mjs",
+  "types": "./dist/search.d.mts",
   "license": "Apache-2.0",
+  "files": ["dist"],
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
@@ -22,8 +22,5 @@
     "@bnussman/linode-api": "workspace:*",
     "tsdown": "0.22.0",
     "typescript": "6.0.3"
-  },
-  "peerDependencies": {
-    "vite": "*"
   }
 }
