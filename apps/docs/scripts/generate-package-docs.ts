@@ -9,15 +9,17 @@ interface PackageDocsConfig {
 }
 
 interface CategoryConfig {
-  slug: 'api' | 'tanstack-query' | 'schemas' | 'types';
+  slug: 'client' | 'tanstack-query' | 'schemas' | 'types';
   title: string;
   description: string;
+  example?: string;
 }
 
 interface TanStackQueryCategoryConfig {
   slug: 'query-keys' | 'query-options' | 'mutation-options';
   title: string;
   description: string;
+  example: string;
 }
 
 interface SymbolSource {
@@ -30,9 +32,16 @@ const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
 
 const categories: CategoryConfig[] = [
   {
-    slug: 'api',
+    slug: 'client',
     title: 'Client',
     description: 'SDK functions and runtime client exports.',
+    example: `import { client, getAccount } from '@bnussman/linode-api';
+
+client.setConfig({
+  auth: () => process.env.LINODE_API_TOKEN,
+});
+
+const account = await getAccount();`,
   },
   {
     slug: 'tanstack-query',
@@ -43,11 +52,21 @@ const categories: CategoryConfig[] = [
     slug: 'schemas',
     title: 'Schemas',
     description: 'Zod schemas for API data and requests.',
+    example: `import { zPostLinodeInstanceBody } from '@bnussman/linode-api';
+
+const payload = { type: 'g6-standard-1', region: 'us-mia', label: 'my-linode-1' };
+
+const { error } = zPostLinodeInstanceBody.safeParse(payload);
+
+console.log(error);`,
   },
   {
     slug: 'types',
     title: 'Types',
     description: 'TypeScript interfaces and type aliases.',
+    example: `import { getAccount, type Account } from '@bnussman/linode-api';
+
+const account: Account = await getAccount();`,
   },
 ];
 
@@ -56,16 +75,38 @@ const tanstackQueryCategories: TanStackQueryCategoryConfig[] = [
     slug: 'query-keys',
     title: 'Query Keys',
     description: 'Query key factories for identifying API queries.',
+    example: `import { QueryClient } from '@tanstack/react-query';
+import { getAccountQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+await queryClient.invalidateQueries({
+  queryKey: getAccountQueryKey(),
+});`,
   },
   {
     slug: 'query-options',
     title: 'Query Options',
     description: 'Query options for use with TanStack Query.',
+    example: `import { useQuery } from '@tanstack/react-query';
+import { getAccountOptions } from '@bnussman/linode-api';
+
+const accountQuery = useQuery(getAccountOptions());`,
   },
   {
     slug: 'mutation-options',
     title: 'Mutation Options',
     description: 'Mutation options for API operations.',
+    example: `import { useMutation } from '@tanstack/react-query';
+import { putAccountMutation } from '@bnussman/linode-api';
+
+const accountMutation = useMutation(putAccountMutation());
+
+accountMutation.mutate({
+  body: {
+    company: 'Acme',
+  },
+});`,
   },
 ];
 
@@ -159,7 +200,7 @@ function getCategory(
     source?.file.endsWith('/sdk.gen.ts') ||
     source?.file.endsWith('/client.gen.ts')
   ) {
-    return 'api';
+    return 'client';
   }
 
   if (source?.file.endsWith('/@tanstack/react-query.gen.ts')) {
@@ -266,7 +307,7 @@ async function generateSymbolSection(
     ? `\n\n_Source: [${source.file}:${source.line}](https://github.com/bnussman/linode/blob/main/${source.file}#L${source.line})_`
     : '';
 
-  return `## \`${symbol.name}\`
+  return `### \`${symbol.name}\`
 
 **${getSymbolKind(symbol)}**
 
@@ -295,6 +336,14 @@ description: ${category.description}
 ---
 
 ${category.description}
+
+## Example
+
+\`\`\`ts
+${category.example}
+\`\`\`
+
+## Reference
 
 ${sections.join('\n\n')}
 `;
@@ -363,6 +412,10 @@ for (const config of packages) {
     await mkdir(config.outputDirectory, { recursive: true });
 
     for (const category of categories) {
+      if (category.slug === 'client') {
+        await rm(join(config.outputDirectory, 'api.mdx'), { force: true });
+      }
+
       if (category.slug === 'tanstack-query') {
         const tanstackQueryDirectory = join(
           config.outputDirectory,
