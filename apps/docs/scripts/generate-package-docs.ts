@@ -9,7 +9,7 @@ interface PackageDocsConfig {
 }
 
 interface CategoryConfig {
-  slug: 'api' | 'schemas' | 'types';
+  slug: 'api' | 'tanstack-query' | 'schemas' | 'types';
   title: string;
   description: string;
 }
@@ -27,6 +27,11 @@ const categories: CategoryConfig[] = [
     slug: 'api',
     title: 'Client',
     description: 'SDK functions and runtime client exports.',
+  },
+  {
+    slug: 'tanstack-query',
+    title: 'TanStack Query Options',
+    description: 'TanStack Query options and query keys for API operations.',
   },
   {
     slug: 'schemas',
@@ -122,10 +127,13 @@ function getCategory(
 
   if (
     source?.file.endsWith('/sdk.gen.ts') ||
-    source?.file.endsWith('/@tanstack/react-query.gen.ts') ||
     source?.file.endsWith('/client.gen.ts')
   ) {
     return 'api';
+  }
+
+  if (source?.file.endsWith('/@tanstack/react-query.gen.ts')) {
+    return 'tanstack-query';
   }
 
   return 'types';
