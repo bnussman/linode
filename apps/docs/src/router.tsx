@@ -6,7 +6,7 @@ export function getRouter() {
     routeTree,
     defaultPreload: 'intent',
     scrollRestoration: true,
-    trailingSlash: 'always',
+    basepath: import.meta.env.BASE_URL,
     // most visits never render it
     defaultNotFoundComponent: lazyRouteComponent(
       () => import('@/components/not-found'),
