@@ -165,7 +165,7 @@ const fetchItem = async ({
 
   const basePath = process.env.TSS_ROUTER_BASEPATH ?? "/";
 
-  result = await fetch(urlJoin("/", basePath, url), {
+  result = await fetch(import.meta.env.BASE_URL.replace(/\/$/, "") + url, {
     method: "GET",
   })
     .then((r) => r.json())
