@@ -14,7 +14,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - uses: actions/setup-node@v6
         with:
-          node-version: "latest"
+          node-version: "lts/*"
       - run: bun install --frozen-lockfile
       - run: bun run build
   test:
@@ -24,6 +24,6 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - uses: actions/setup-node@v6
         with:
-          node-version: "latest"
+          node-version: "lts/*"
       - run: bun install --frozen-lockfile
       - run: bun run test

@@ -3,10 +3,9 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import { defineConfig, runnerImport } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import { fumadocsMdx } from 'fumadocs-mdx/vite';
-import { nitro } from 'nitro/vite';
 import { glob } from 'node:fs/promises';
 import { getSlugs } from 'fumadocs-core/source';
-import { getPageImageUrl } from './src/lib/shared';
+import { getPageImageUrl } from './src/lib/shared.ts';
 
 // TanStack Start prerenders responses as text, which breaks images, and requests files with a trailing slash
 const nitroRoutes: string[] = [];
