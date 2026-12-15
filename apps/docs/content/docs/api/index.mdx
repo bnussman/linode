@@ -1,0 +1,92 @@
+---
+title: API
+description: Features and usage of @bnussman/linode-api.
+---
+
+`@bnussman/linode-api` is a generated, type-safe TypeScript SDK for the Linode API v4. It includes the API client, typed operation functions, TanStack Query options, and Zod schemas.
+
+## API client
+
+### Example
+
+Typed operation functions are also exported for each API endpoint. They use the shared client and return typed response data:
+
+```ts
+import { getProfile } from '@bnussman/linode-api';
+
+const profile = await getProfile();
+
+console.log(profile.username);
+```
+
+### Configure request and response interceptors
+
+Use `client.interceptors` to inspect or modify requests and responses. Request interceptors receive the `Request` before it is sent, while response interceptors receive the `Response`.
+
+```ts
+import { client } from '@bnussman/linode-api';
+
+client.interceptors.request.use((request) => {
+  request.headers.set('Authorization', `Bearer ${token}`);
+  return request;
+});
+
+client.interceptors.response.use((response) => {
+  if (response.status === 401) {
+    // Handle an expired or invalid token.
+  }
+
+  return response;
+});
+```
+
+Interceptors can also be asynchronous. Each interceptor must return the request or response so the client can continue processing it.
+
+### Set the base URL
+
+The client defaults to `https://api.linode.com/v4/`. Use `client.setConfig()` to replace it, for example when targeting a proxy or another API endpoint:
+
+```ts
+import { client } from '@bnussman/linode-api';
+
+client.setConfig({
+  baseUrl: 'https://example.com/api/v4',
+});
+```
+
+Configuration is shared by the direct client methods and generated operation functions.
+
+## TanStack Query
+
+The package exports TanStack Query options for generated API operations. Pass one to `useQuery` or another TanStack Query API:
+
+```tsx
+import { getProfileOptions } from '@bnussman/linode-api';
+import { useQuery } from '@tanstack/react-query';
+
+function Profile() {
+  const profile = useQuery(getProfileOptions());
+
+  if (profile.isPending) return <p>Loading...</p>;
+  if (profile.isError) return <p>Unable to load profile.</p>;
+
+  return <p>{profile.data.username}</p>;
+}
+```
+
+The generated options include the operation's query key and query function, so you can use them with TanStack Query without rebuilding that setup.
+
+For the complete generated reference, see [TanStack Query](/docs/api/tanstack-query).
+
+## Zod
+
+Generated Zod schemas are exported alongside the SDK types and operation functions. Use them to validate unknown data at runtime:
+
+```ts
+import { getProfileResponseSchema } from '@bnussman/linode-api';
+
+const profile = getProfileResponseSchema.parse(unknownProfile);
+console.log(profile.username);
+```
+
+`parse()` throws when the value does not match the schema. Use `safeParse()` when you need to handle validation failures without throwing.

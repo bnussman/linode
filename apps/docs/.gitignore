@@ -14,7 +14,4 @@ node_modules
 /blob-report/
 /playwright/.cache/
 .tanstack
-
-/content/docs/api/
-
 .source
