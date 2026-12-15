@@ -30,28 +30,19 @@ export default defineConfig({
     fumadocsMdx(),
     tailwindcss(),
     tanstackStart({
-      spa: {
+      // spa: {
+      //   enabled: true,
+      //   prerender: {
+      //     enabled: true,
+      //     crawlLinks: true,
+      //   },
+      // },
+      prerender: {
         enabled: true,
-        prerender: {
-          enabled: true,
-          crawlLinks: true,
-        },
+        crawlLinks: true,
       },
-
-      pages: [
-        {
-          path: '/docs',
-        },
-        {
-          path: '/api/search',
-        },
-      ],
     }),
     react(),
-    // please see https://tanstack.com/start/latest/docs/framework/react/guide/hosting#nitro for guides on hosting
-    nitro({
-      prerender: { routes: nitroRoutes },
-    }),
   ],
   resolve: {
     tsconfigPaths: true,
