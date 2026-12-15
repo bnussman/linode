@@ -27,7 +27,7 @@ const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
 const categories: CategoryConfig[] = [
   {
     slug: 'api',
-    title: 'API',
+    title: 'Client',
     description: 'SDK functions and runtime client exports.',
   },
   {
@@ -88,6 +88,24 @@ function getSymbolSource(symbol: ts.Symbol): SymbolSource | undefined {
     file: relative(repositoryRoot, sourceFile.fileName),
     line,
   };
+}
+
+function formatTypeSignature(signature: string): string {
+  const sourceFile = ts.createSourceFile(
+    'api-reference.ts',
+    `type __Doc = ${signature};`,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TS,
+  );
+  const formatted = ts
+    .createPrinter({ newLine: ts.NewLineKind.LineFeed })
+    .printFile(sourceFile)
+    .replace(/^type __Doc =\s*/, '')
+    .replace(/;\s*$/, '')
+    .trim();
+
+  return formatted.replaceAll('```', '~~~');
 }
 
 function getCategory(
@@ -179,15 +197,15 @@ function generateSymbolSection(
       : declaration
         ? checker.getTypeOfSymbolAtLocation(symbol, declaration)
         : checker.getTypeOfSymbol(symbol);
-  const signature = checker
-    .typeToString(
+  const signature = formatTypeSignature(
+    checker.typeToString(
       type,
       declaration,
       ts.TypeFormatFlags.NoTruncation |
         ts.TypeFormatFlags.InTypeAlias |
         ts.TypeFormatFlags.UseFullyQualifiedType,
-    )
-    .replaceAll('```', '~~~');
+    ),
+  );
   const description = getSymbolDescription(symbol, checker);
   const source = getSymbolSource(symbol);
   const sourceLink = source
@@ -238,7 +256,7 @@ function generateCategoryPage(
   );
 
   return `---
-title: ${config.title} - ${category.title}
+title: ${category.title}
 description: ${category.description}
 ---
 
