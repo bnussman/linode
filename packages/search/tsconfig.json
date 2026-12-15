@@ -1,4 +1,7 @@
 {
   "extends": ["@bnussman/linode-tsconfig/package"],
-  "include": ["src"]
+  "include": ["src"],
+  "compilerOptions": {
+    "types": ["@types/bun", "./src/search.d.ts"]
+  }
 }
