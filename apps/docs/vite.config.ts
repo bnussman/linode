@@ -39,6 +39,9 @@ export default defineConfig({
       prerender: {
         enabled: true,
         crawlLinks: true,
+        concurrency: 1,
+        retryCount: 3,
+        retryDelay: 1000,
       },
     }),
     react(),
