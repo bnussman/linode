@@ -13,10 +13,10 @@ import {
   ViewOptionsPopover,
 } from 'fumadocs-ui/layouts/docs/page';
 import { getPageImageUrl, gitConfig } from '@/lib/shared';
-import { staticFunctionMiddleware } from '@tanstack/start-static-server-functions';
 import { Suspense, use } from 'react';
 import { useMDXComponents } from '@/components/mdx';
 import type { Document } from 'fumadocs-openapi';
+import { staticFunctionMiddleware } from '@/lib/staticMiddlewareFunction';
 
 const documents = new Map<string, Document>();
 
