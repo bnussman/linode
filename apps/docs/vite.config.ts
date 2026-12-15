@@ -21,7 +21,8 @@ const { docsLlms } = (
 ).module;
 nitroRoutes.push(...(await docsLlms.files()));
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/linode/' : '/',
   server: {
     port: 3000,
   },
@@ -41,7 +42,7 @@ export default defineConfig({
         crawlLinks: true,
         concurrency: 1,
         retryCount: 3,
-        retryDelay: 1000,
+        retryDelay: 10_000,
       },
     }),
     react(),
@@ -52,4 +53,4 @@ export default defineConfig({
       tslib: 'tslib/tslib.es6.js',
     },
   },
-});
+}));
