@@ -1,13 +1,13 @@
 import { createGetUrl } from 'fumadocs-core/source';
 
-export const appName = 'Tanstack Start';
+export const appName = 'Typescript Toolkit for Linode';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 
 // fill this with your actual GitHub info, for example:
 export const gitConfig = {
-  user: 'fuma-nama',
-  repo: 'fumadocs',
+  user: 'bnussman',
+  repo: 'linode',
   branch: 'main',
 };
 
