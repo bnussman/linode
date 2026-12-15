@@ -1,7 +1,7 @@
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import ts from '../../../packages/api/node_modules/typescript/lib/typescript.js';
+import * as ts from 'typescript/async';
 
 interface PackageDocsConfig {
   entryPoint: string;
@@ -86,13 +86,11 @@ function getSymbolKind(symbol: ts.Symbol): string {
   return 'Export';
 }
 
-function getSymbolDescription(
+async function getSymbolDescription(
   symbol: ts.Symbol,
-  checker: ts.TypeChecker,
-): string {
-  const description = ts.displayPartsToString(
-    symbol.getDocumentationComment(checker),
-  );
+  checker: ts.Checker,
+): Promise<string> {
+  const description = await symbol.getDocumentationComment(checker);
 
   return description
     .replaceAll('&', '&amp;')
@@ -102,8 +100,11 @@ function getSymbolDescription(
     .replaceAll('}', '&#125;');
 }
 
-function getSymbolSource(symbol: ts.Symbol): SymbolSource | undefined {
-  const declaration = symbol.declarations?.[0];
+async function getSymbolSource(
+  symbol: ts.Symbol,
+  project: ts.Project,
+): Promise<SymbolSource | undefined> {
+  const declaration = await symbol.declarations[0]?.resolve(project);
   if (!declaration) return undefined;
 
   const sourceFile = declaration.getSourceFile();
@@ -115,20 +116,25 @@ function getSymbolSource(symbol: ts.Symbol): SymbolSource | undefined {
   };
 }
 
-function formatTypeSignature(signature: string): string {
-  const sourceFile = ts.createSourceFile(
+async function formatTypeSignature(
+  api: ts.API,
+  signature: string,
+): Promise<string> {
+  const retainedSourceFile = await api.createSourceFile(
     'api-reference.ts',
     `type __Doc = ${signature};`,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TS,
+    { scriptKind: ts.ScriptKind.TS },
   );
-  const formatted = ts
-    .createPrinter({ newLine: ts.NewLineKind.LineFeed })
-    .printFile(sourceFile)
-    .replace(/^type __Doc =\s*/, '')
-    .replace(/;\s*$/, '')
-    .trim();
+  let formatted: string;
+
+  try {
+    formatted = (await api.printer.printFile(retainedSourceFile.sourceFile))
+      .replace(/^type __Doc =\s*/, '')
+      .replace(/;\s*$/, '')
+      .trim();
+  } finally {
+    await retainedSourceFile.dispose();
+  }
 
   return formatted.replaceAll('```', '~~~');
 }
@@ -163,13 +169,16 @@ function getCategory(
   return 'types';
 }
 
-function getPackageExports(
+async function getPackageExports(
   config: PackageDocsConfig,
-): {
-  checker: ts.TypeChecker;
+): Promise<{
+  api: ts.API;
+  checker: ts.Checker;
   exports: ts.Symbol[];
-} {
-  const compilerOptions: ts.CompilerOptions = {
+  program: ts.Program;
+  project: ts.Project;
+}> {
+  const compilerOptions: ts.RawCompilerOptions = {
     allowJs: true,
     module: ts.ModuleKind.ESNext,
     moduleResolution: ts.ModuleResolutionKind.Bundler,
@@ -177,56 +186,73 @@ function getPackageExports(
     skipLibCheck: true,
     target: ts.ScriptTarget.ES2022,
   };
-  const program = ts.createProgram({
-    rootNames: [config.entryPoint],
-    options: compilerOptions,
-  });
-  const checker = program.getTypeChecker();
-  const sourceFile = program.getSourceFile(config.entryPoint);
+  const api = new ts.API();
+  try {
+    const program = await api.createProgram(
+      [config.entryPoint],
+      compilerOptions,
+    );
+    const project = program.getProject();
+    const checker = project.checker;
+    const sourceFile = await program.getSourceFile(config.entryPoint);
 
-  if (!sourceFile) {
-    throw new Error(`Unable to load package entry point: ${config.entryPoint}`);
-  }
+    if (!sourceFile) {
+      throw new Error(
+        `Unable to load package entry point: ${config.entryPoint}`,
+      );
+    }
 
-  const moduleSymbol = checker.getSymbolAtLocation(sourceFile);
-  if (!moduleSymbol) {
-    throw new Error(`Unable to inspect package entry point: ${config.entryPoint}`);
-  }
+    const moduleSymbol = await checker.getSymbolAtLocation(sourceFile);
+    if (!moduleSymbol) {
+      throw new Error(
+        `Unable to inspect package entry point: ${config.entryPoint}`,
+      );
+    }
 
-  const exports = checker
-    .getExportsOfModule(moduleSymbol)
-    .map((symbol) =>
-      symbol.flags & ts.SymbolFlags.Alias
-        ? checker.getAliasedSymbol(symbol)
-        : symbol,
+    const moduleExports = await checker.getExportsOfModule(moduleSymbol);
+    const exports = (
+      await Promise.all(
+        moduleExports.map((symbol) =>
+          symbol.flags & ts.SymbolFlags.Alias
+            ? checker.getAliasedSymbol(symbol)
+            : symbol,
+        ),
+      )
     )
-    .filter(
-      (symbol, index, symbols) =>
-        symbols.findIndex((candidate) => candidate.name === symbol.name) ===
-        index,
-    )
-    .sort((left, right) => left.name.localeCompare(right.name));
+      .filter(
+        (symbol, index, symbols) =>
+          symbols.findIndex((candidate) => candidate.name === symbol.name) ===
+          index,
+      )
+      .sort((left, right) => left.name.localeCompare(right.name));
 
-  return { checker, exports };
+    return { api, checker, exports, program, project };
+  } catch (error) {
+    await api.close();
+    throw error;
+  }
 }
 
-function generateSymbolSection(
+async function generateSymbolSection(
   symbol: ts.Symbol,
-  checker: ts.TypeChecker,
-): string {
-  const declaration = symbol.declarations?.[0];
+  checker: ts.Checker,
+  project: ts.Project,
+  api: ts.API,
+): Promise<string> {
+  const declaration = await symbol.declarations[0]?.resolve(project);
   const type =
     symbol.flags &
     (ts.SymbolFlags.Class |
       ts.SymbolFlags.Enum |
       ts.SymbolFlags.Interface |
       ts.SymbolFlags.TypeAlias)
-      ? checker.getDeclaredTypeOfSymbol(symbol)
+      ? await checker.getDeclaredTypeOfSymbol(symbol)
       : declaration
-        ? checker.getTypeOfSymbolAtLocation(symbol, declaration)
-        : checker.getTypeOfSymbol(symbol);
-  const signature = formatTypeSignature(
-    checker.typeToString(
+        ? await checker.getTypeOfSymbolAtLocation(symbol, declaration)
+        : await checker.getTypeOfSymbol(symbol);
+  const signature = await formatTypeSignature(
+    api,
+    await checker.typeToString(
       type,
       declaration,
       ts.TypeFormatFlags.NoTruncation |
@@ -234,8 +260,8 @@ function generateSymbolSection(
         ts.TypeFormatFlags.UseFullyQualifiedType,
     ),
   );
-  const description = getSymbolDescription(symbol, checker);
-  const source = getSymbolSource(symbol);
+  const description = await getSymbolDescription(symbol, checker);
+  const source = await getSymbolSource(symbol, project);
   const sourceLink = source
     ? `\n\n_Source: [${source.file}:${source.line}](https://github.com/bnussman/linode/blob/main/${source.file}#L${source.line})_`
     : '';
@@ -249,14 +275,18 @@ ${signature}
 \`\`\`${sourceLink}`;
 }
 
-function generateCategoryPage(
+async function generateCategoryPage(
   config: PackageDocsConfig,
   category: CategoryConfig | TanStackQueryCategoryConfig,
   symbols: ts.Symbol[],
-  checker: ts.TypeChecker,
-): string {
-  const sections = symbols.map((symbol) =>
-    generateSymbolSection(symbol, checker),
+  checker: ts.Checker,
+  project: ts.Project,
+  api: ts.API,
+): Promise<string> {
+  const sections = await Promise.all(
+    symbols.map((symbol) =>
+      generateSymbolSection(symbol, checker, project, api),
+    ),
   );
 
   return `---
@@ -314,75 +344,92 @@ function getTanStackQueryCategory(
 }
 
 for (const config of packages) {
-  const { checker, exports } = getPackageExports(config);
-  const groupedExports = new Map<CategoryConfig['slug'], ts.Symbol[]>(
-    categories.map((category) => [category.slug, []]),
-  );
+  const { api, checker, exports, program, project } =
+    await getPackageExports(config);
 
-  for (const symbol of exports) {
-    const category = getCategory(symbol, getSymbolSource(symbol));
-    groupedExports.get(category)?.push(symbol);
-  }
+  try {
+    const groupedExports = new Map<CategoryConfig['slug'], ts.Symbol[]>(
+      categories.map((category) => [category.slug, []]),
+    );
 
-  await mkdir(config.outputDirectory, { recursive: true });
-
-  for (const category of categories) {
-    if (category.slug === 'tanstack-query') {
-      const tanstackQueryDirectory = join(
-        config.outputDirectory,
-        'tanstack-query',
+    for (const symbol of exports) {
+      const category = getCategory(
+        symbol,
+        await getSymbolSource(symbol, project),
       );
-      const tanstackQueryExports =
-        groupedExports.get(category.slug) ?? [];
-      const groupedTanStackQueryExports = new Map<
-        TanStackQueryCategoryConfig['slug'],
-        ts.Symbol[]
-      >(tanstackQueryCategories.map((item) => [item.slug, []]));
-
-      for (const symbol of tanstackQueryExports) {
-        const subcategory = getTanStackQueryCategory(symbol);
-        if (subcategory) {
-          groupedTanStackQueryExports.get(subcategory)?.push(symbol);
-        }
-      }
-
-      await rm(join(config.outputDirectory, 'tanstack-query.mdx'), {
-        force: true,
-      });
-      await mkdir(tanstackQueryDirectory, { recursive: true });
-      await writeFile(
-        join(tanstackQueryDirectory, 'index.mdx'),
-        generateTanStackQueryIndexPage(),
-        'utf8',
-      );
-
-      for (const subcategory of tanstackQueryCategories) {
-        await writeFile(
-          join(tanstackQueryDirectory, `${subcategory.slug}.mdx`),
-          generateCategoryPage(
-            config,
-            subcategory,
-            groupedTanStackQueryExports.get(subcategory.slug) ?? [],
-            checker,
-          ),
-          'utf8',
-        );
-      }
-
-      continue;
+      groupedExports.get(category)?.push(symbol);
     }
 
-    await writeFile(
-      join(config.outputDirectory, `${category.slug}.mdx`),
-      generateCategoryPage(
-        config,
-        category,
-        groupedExports.get(category.slug) ?? [],
-        checker,
-      ),
-      'utf8',
-    );
-  }
+    await mkdir(config.outputDirectory, { recursive: true });
 
-  console.log(`Generated ${relative(docsRoot, config.outputDirectory)}`);
+    for (const category of categories) {
+      if (category.slug === 'tanstack-query') {
+        const tanstackQueryDirectory = join(
+          config.outputDirectory,
+          'tanstack-query',
+        );
+        const tanstackQueryExports =
+          groupedExports.get(category.slug) ?? [];
+        const groupedTanStackQueryExports = new Map<
+          TanStackQueryCategoryConfig['slug'],
+          ts.Symbol[]
+        >(tanstackQueryCategories.map((item) => [item.slug, []]));
+
+        for (const symbol of tanstackQueryExports) {
+          const subcategory = getTanStackQueryCategory(symbol);
+          if (subcategory) {
+            groupedTanStackQueryExports.get(subcategory)?.push(symbol);
+          }
+        }
+
+        await rm(join(config.outputDirectory, 'tanstack-query.mdx'), {
+          force: true,
+        });
+        await mkdir(tanstackQueryDirectory, { recursive: true });
+        await writeFile(
+          join(tanstackQueryDirectory, 'index.mdx'),
+          generateTanStackQueryIndexPage(),
+          'utf8',
+        );
+
+        for (const subcategory of tanstackQueryCategories) {
+          await writeFile(
+            join(tanstackQueryDirectory, `${subcategory.slug}.mdx`),
+            await generateCategoryPage(
+              config,
+              subcategory,
+              groupedTanStackQueryExports.get(subcategory.slug) ?? [],
+              checker,
+              project,
+              api,
+            ),
+            'utf8',
+          );
+        }
+
+        continue;
+      }
+
+      await writeFile(
+        join(config.outputDirectory, `${category.slug}.mdx`),
+        await generateCategoryPage(
+          config,
+          category,
+          groupedExports.get(category.slug) ?? [],
+          checker,
+          project,
+          api,
+        ),
+        'utf8',
+      );
+    }
+
+    console.log(`Generated ${relative(docsRoot, config.outputDirectory)}`);
+  } finally {
+    try {
+      await program.dispose();
+    } finally {
+      await api.close();
+    }
+  }
 }
