@@ -11,113 +11,113 @@ export type Account = {
     /**
      * __Read-only__ Promotions generally offer a set amount of credit that can be used toward your Linode services, and the promotion expires after a specified date.
      */
-    readonly active_promotions?: Array<{
+    readonly active_promotions: Array<{
         /**
          * The amount available to spend per month.
          */
-        credit_monthly_cap?: string;
+        credit_monthly_cap: string;
         /**
          * The total amount of credit left for this promotion.
          */
-        credit_remaining?: string;
+        credit_remaining: string;
         /**
          * A detailed description of this promotion.
          */
-        description?: string;
+        description: string;
         /**
          * When this promotion's credits expire.
          */
-        expire_dt?: string;
+        expire_dt: string;
         /**
          * The location of an image for this promotion.
          */
-        image_url?: string;
+        image_url: string;
         /**
          * The service to which this promotion applies, either a specific service or `all` for any service. Specific services include `linode`, `longview`, `nodebalancer`, `objectstorage`, `blockstorage`, `backup`, `db_mysql`, `ip_v4`, `linode_disk`, `linode_memory`, `managed`, `placement_group`, and `transfer_tx`.
          */
-        service_type?: 'all' | 'backup' | 'blockstorage' | 'db_mysql' | 'ip_v4' | 'linode' | 'linode_disk' | 'linode_memory' | 'longview' | 'managed' | 'nodebalancer' | 'objectstorage' | 'placement_group' | 'transfer_tx';
+        service_type: 'all' | 'backup' | 'blockstorage' | 'db_mysql' | 'ip_v4' | 'linode' | 'linode_disk' | 'linode_memory' | 'longview' | 'managed' | 'nodebalancer' | 'objectstorage' | 'placement_group' | 'transfer_tx';
         /**
          * Short details of this promotion.
          */
-        summary?: string;
+        summary: string;
         /**
          * The amount of credit left for this month for this promotion.
          */
-        this_month_credit_remaining?: string;
+        this_month_credit_remaining: string;
     }>;
     /**
      * __Read-only__ The date and time the account was activated.
      */
-    readonly active_since?: string;
+    readonly active_since: string;
     /**
      * The first line of this account's billing address.
      */
-    address_1?: string;
+    address_1: string;
     /**
      * The second line of this account's billing address.
      */
-    address_2?: string;
+    address_2: string;
     /**
      * __Read-only__ This account's balance, in US dollars.
      */
-    readonly balance?: number;
+    readonly balance: number;
     /**
      * __Read-only__ This account's current estimated invoice in US dollars. This is not your final invoice balance. Transfer charges are not included in the estimate.
      */
-    readonly balance_uninvoiced?: number;
+    readonly balance_uninvoiced: number;
     /**
      * __Read-only__ The source of service charges for this account. Accounts that are associated with Akamai-specific customers return a value of `akamai`. All other accounts return a value of `linode`.
      */
-    readonly billing_source?: 'akamai' | 'linode';
+    readonly billing_source: 'akamai' | 'linode';
     /**
      * __Read-only__ The Akamai Cloud Computing services your account supports.
      */
-    readonly capabilities?: Array<string>;
+    readonly capabilities: Array<string>;
     /**
      * The city for this account's `address`.
      */
-    city?: string;
+    city: string;
     /**
      * The company name assigned to this account. This value can't include the characters, `<` `>` `(` `)` `"` `=`.
      */
-    company?: string;
+    company: string;
     /**
      * The two-letter ISO 3166 country code for this account's `address`.
      */
-    country?: string;
+    country: string;
     /**
      * __Read-only__ The credit card information assigned to this account.
      */
-    readonly credit_card?: {
+    readonly credit_card: {
         /**
          * The expiration month and year of the `credit_card`.
          */
-        expiry?: string | null;
+        expiry: string | null;
         /**
          * The last four digits of the `credit_card` assigned to this account.
          */
-        last_four?: string | null;
+        last_four: string | null;
     };
     /**
      * The email address of the person assigned to this account.
      */
-    email?: string;
+    email: string;
     /**
      * __Read-only__ An external unique identifier for this account.
      */
-    readonly euuid?: string;
+    readonly euuid: string;
     /**
      * The first name of the person assigned to this account. This value can't include the characters, `<` `>` `(` `)` `"` `=`.
      */
-    first_name?: string;
+    first_name: string;
     /**
      * The last name of the person assigned to this account. This value can't include the characters, `<` `>` `(` `)` `"` `=`.
      */
-    last_name?: string;
+    last_name: string;
     /**
      * The phone number assigned to this account.
      */
-    phone?: string;
+    phone: string;
     /**
      * The state or province for the `address` set for your account, if applicable.
      *
@@ -127,7 +127,7 @@ export type Account = {
      *
      * - If outside the US or CA, this is the province associated with the account's `address`.
      */
-    state?: string;
+    state: string;
     /**
      * The tax identification number (TIN) assigned to this account, used for tax calculations. A TIN is set by the national authorities in your `country`, based on your `address_1`, and it may be named differently between countries. Set to an empty string (`""`) if a TIN doesn't apply or for countries that don't collect tax.
      *
@@ -135,7 +135,7 @@ export type Account = {
      * >
      * > This value is externally validated. If the validation is successful, a `tax_id_valid` [event](https://techdocs.akamai.com/linode-api/reference/get-events) is triggered. If unsuccessful, a `tax_id_invalid` event is triggered and an error response is issued for an operation that included it.
      */
-    tax_id?: string;
+    tax_id: string;
     /**
      * The zip code for this account's `address`.
      *
@@ -143,7 +143,7 @@ export type Account = {
      *
      * - It can't contain more than nine letter or number characters.
      */
-    zip?: string;
+    zip: string;
 };
 
 /**
@@ -153,15 +153,15 @@ export type AccountAvailability = {
     /**
      * __Read-only__ A list of services _available_ to your account in the `region`.
      */
-    readonly available?: Array<string>;
+    readonly available: Array<string>;
     /**
      * __Read-only__ The Akamai cloud computing data center (region), represented by a slug value. You can view a full list of regions and their associated slugs with the [List regions](https://techdocs.akamai.com/linode-api/reference/get-regions) operation.
      */
-    readonly region?: string;
+    readonly region: string;
     /**
      * __Read-only__ A list of services _unavailable_ to your account in the `region`.
      */
-    readonly unavailable?: Array<string>;
+    readonly unavailable: Array<string>;
 };
 
 /**
@@ -171,7 +171,7 @@ export type AccountSettings = {
     /**
      * Account-wide backups default.  If `true`, all Linodes created will automatically be enrolled in the Backups service.  If `false`, Linodes will not be enrolled by default, but may still be enrolled on creation or later.
      */
-    backups_enabled?: boolean;
+    backups_enabled: boolean;
     /**
      * Defines if new Linodes can use legacy configuration interfaces:
      * - `legacy_config_only`. All new Linodes need to use legacy configuration interfaces. Previously created Linodes with Linode Interfaces can still exist. Linodes using legacy configuration interfaces can't be upgraded to use Linode Interfaces.
@@ -179,31 +179,31 @@ export type AccountSettings = {
      * - `linode_default_but_legacy_config_allowed`. New Linodes can use legacy configuration interfaces or Linode Interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use Linode Interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for new accounts.
      * - `linode_only`. All new Linodes need to use Linode Interfaces. Previously created Linodes with legacy configuration profile interfaces can still exist if they were created under a previous setting. Linodes using legacy configuration interfaces can be upgraded to Linode Interfaces.
      */
-    interfaces_for_new_linodes?: 'legacy_config_only' | 'legacy_config_default_but_linode_allowed' | 'linode_default_but_legacy_config_allowed' | 'linode_only';
+    interfaces_for_new_linodes: 'legacy_config_only' | 'legacy_config_default_but_linode_allowed' | 'linode_default_but_legacy_config_allowed' | 'linode_only';
     /**
      * __Read-only__ The Longview Pro tier you are currently subscribed to. The value must be a [Longview subscription](https://techdocs.akamai.com/linode-api/reference/get-longview-subscriptions) ID or `null` for Longview Free.
      */
-    readonly longview_subscription?: string | null;
+    readonly longview_subscription: string | null;
     /**
      * Defines the default maintenance policy for new Linodes created on this account. Review [maintenance policy](https://techdocs.akamai.com/cloud-computing/docs/host-maintenance-policy) documentation for more details.
      */
-    maintenance_policy?: 'linode/migrate' | 'linode/power_off_on';
+    maintenance_policy: 'linode/migrate' | 'linode/power_off_on';
     /**
      * __Read-only__ Our 24/7 incident response service. This robust, multi-homed monitoring system distributes monitoring checks to ensure that your servers remain online and available at all times. Linode Managed can monitor any service or software stack reachable over TCP or HTTP. Once you add a service to Linode Managed, we'll monitor it for connectivity, response, and total request time.
      */
-    readonly managed?: boolean;
+    readonly managed: boolean;
     /**
      * Enables network helper across all users by default for new Linodes and Linode Configs.
      */
-    network_helper?: boolean;
+    network_helper: boolean;
     /**
      * __Read-only__ The status of this account's Object Storage service enrollment, either `active`, `disabled`, `suspended`. If the status is `suspended`, contact Support for more information.
      */
-    readonly object_storage?: 'disabled' | 'suspended' | 'active';
+    readonly object_storage: 'disabled' | 'suspended' | 'active';
     /**
      * When `true`, all users on the account must log in with two-factor authentication (2FA), except those exempted in [List 2FA optional users](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users). When `false`, 2FA is optional for all users. Defaults to `false`.
      */
-    tfa_enforced?: boolean;
+    tfa_enforced: boolean;
 };
 
 /**
@@ -217,156 +217,156 @@ export type AddedGetAccountLogins200 = {
     /**
      * A previous successful login for a user.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * __Read-only__ When the login was initiated.
          */
-        readonly datetime?: string;
+        readonly datetime: string;
         /**
          * __Read-only__ The unique ID of this login object.
          */
-        readonly id?: number;
+        readonly id: number;
         /**
          * __Read-only__ The remote IP address that requested the login.
          */
-        readonly ip?: string;
+        readonly ip: string;
         /**
          * __Read-only__ True if the User that attempted the login was a restricted User, false otherwise.
          */
-        readonly restricted?: boolean;
+        readonly restricted: boolean;
         /**
          * __Read-only__ Whether the login attempt was `successful` or if it `failed`.
          */
-        readonly status?: 'successful' | 'failed';
+        readonly status: 'successful' | 'failed';
         /**
          * __Read-only__ The username of the User that attempted the login.
          */
-        readonly username?: string;
+        readonly username: string;
     }>;
     /**
      * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly page?: number;
+    readonly page: number;
     /**
      * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly pages?: number;
+    readonly pages: number;
     /**
      * __Read-only__ The total number of results.
      */
-    readonly results?: number;
+    readonly results: number;
 };
 
 export type AddedGetAvailability200 = {
     /**
      * A list of objects returned for a response.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * __Read-only__ A list of services _available_ to your account in the `region`.
          */
-        readonly available?: Array<string>;
+        readonly available: Array<string>;
         /**
          * __Read-only__ The Akamai cloud computing data center (region), represented by a slug value. You can view a full list of regions and their associated slugs with the [List regions](https://techdocs.akamai.com/linode-api/reference/get-regions) operation.
          */
-        readonly region?: string;
+        readonly region: string;
         /**
          * __Read-only__ A list of services _unavailable_ to your account in the `region`.
          */
-        readonly unavailable?: Array<string>;
+        readonly unavailable: Array<string>;
     }>;
     /**
      * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly page?: number;
+    readonly page: number;
     /**
      * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly pages?: number;
+    readonly pages: number;
     /**
      * __Read-only__ The total number of results.
      */
-    readonly results?: number;
+    readonly results: number;
 };
 
 export type AddedGetChildAccounts200 = {
     /**
      * Child account object.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * __Read-only__ The activation date and time for the child account.
          */
-        readonly active_since?: string;
+        readonly active_since: string;
         /**
          * __Filterable__ First line of this child account's billing address.
          */
-        address_1?: string;
+        address_1: string;
         /**
          * __Filterable__ Second line of this child account's billing address, if applicable.
          */
-        address_2?: string;
+        address_2: string;
         /**
          * __Read-only__ This child account's balance, in US dollars.
          */
-        readonly balance?: number;
+        readonly balance: number;
         /**
          * __Read-only__ This child account's current estimated invoice in US dollars. This is not your final invoice balance. Transfer charges are not included in the estimate.
          */
-        readonly balance_uninvoiced?: number;
+        readonly balance_uninvoiced: number;
         /**
          * __Read-only__ The source of service charges for this account, as determined by its relationship with Akamai. The API returns a value of `external` to describe a child account in a parent-child account environment.
          */
-        readonly billing_source?: 'external';
+        readonly billing_source: 'external';
         /**
          * __Read-only__ A list of the capabilities the child account supports.
          */
-        readonly capabilities?: Array<string>;
+        readonly capabilities: Array<string>;
         /**
          * __Filterable__ The city for this child account's billing address.
          */
-        city?: string;
+        city: string;
         /**
          * __Filterable__ The company name for the owner of this child account. It can't include any of these characters: `<` `>` `(` `)` `"` `=`. You can't change this value yourself. We use it to create the proxy users that a parent account uses to access a child account. Talk to your account team if you need to change this value.
          */
-        company?: string;
+        company: string;
         /**
          * __Filterable__ The two-letter ISO 3166 country code for this child account's billing address.
          */
-        country?: string;
+        country: string;
         /**
          * __Read-only__ Information for the credit card you've assigned to this child account.
          */
-        readonly credit_card?: {
+        readonly credit_card: {
             /**
              * The expiration month and year of the credit card.
              */
-            expiry?: string;
+            expiry: string;
             /**
              * The last four digits of the credit card.
              */
-            last_four?: string;
+            last_four: string;
         };
         /**
          * __Filterable__ The email address of the owner of this child account.
          */
-        email?: string;
+        email: string;
         /**
          * __Read-only__ An external, unique identifier that Akamai assigned to the child account.
          */
-        readonly euuid?: string;
+        readonly euuid: string;
         /**
          * __Filterable__ The first name of the owner of this child account. It can't include any of these characters: `<` `>` `(` `)` `"` `=`.
          */
-        first_name?: string;
+        first_name: string;
         /**
          * __Filterable__ The last name of the owner of this child account. It can't include any of these characters: `<` `>` `(` `)` `"` `=`.
          */
-        last_name?: string;
+        last_name: string;
         /**
          * __Filterable__ The phone number for the owner of this child account.
          */
-        phone?: string;
+        phone: string;
         /**
          * __Filterable__ The state or province for the billing address (`address_1` and `address_2, if applicable`). If in the United States (US) or Canada (CA), this is the two-letter ISO 3166 State or Province code.
          *
@@ -374,151 +374,151 @@ export type AddedGetChildAccounts200 = {
          * >
          * > If this is a US military address, use state abbreviations (AA, AE, AP).
          */
-        state?: string;
+        state: string;
         /**
          * The tax identification number for this child account. Use this for tax calculations in some countries. If you live in a country that doesn't collect taxes, ensure this is an empty string (`""`).
          */
-        tax_id?: string;
+        tax_id: string;
         /**
          * __Filterable__ The postal code of this account's billing address. The following restrictions apply:
          *
          * - Can only contain ASCII letters, numbers, and dashes (`-`).
          * - Can't contain more than 10 letter or number characters.
          */
-        zip?: string;
+        zip: string;
     }>;
     /**
      * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly page?: number;
+    readonly page: number;
     /**
      * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly pages?: number;
+    readonly pages: number;
     /**
      * __Read-only__ The total number of results.
      */
-    readonly results?: number;
+    readonly results: number;
 };
 
 export type AddedGetClients200 = {
     /**
      * A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * __Read-only__ The OAuth Client ID.  This is used to identify the client, and is a publicly known value (it is not a secret).
          */
-        readonly id?: string;
+        readonly id: string;
         /**
          * __Filterable__ The name of this application.  This will be presented to users when they are asked to grant it access to their Account.
          */
-        label?: string;
+        label: string;
         /**
          * __Filterable__ If this is a public or private OAuth Client.  Public clients have a slightly different authentication workflow than private clients.  See the [OAuth spec](https://oauth.net/2/) for more details.
          */
-        public?: boolean;
+        public: boolean;
         /**
          * The location a successful log in from [login.linode.com](https://login.linode.com) should be redirected to for this client.  The receiver of this redirect should be ready to accept an OAuth exchange code and finish the OAuth exchange.
          */
-        redirect_uri?: string;
+        redirect_uri: string;
         /**
          * __Read-only__ The OAuth Client secret, used in the OAuth exchange.  This is returned as `<REDACTED>` except when an OAuth Client is created or its secret is reset.  This is a secret, and should not be shared or disclosed publicly.
          */
-        readonly secret?: string;
+        readonly secret: string;
         /**
          * __Read-only__ The status of this application, either `active` (default), `disabled`, or `suspended`.
          */
-        readonly status?: 'active' | 'disabled' | 'suspended';
+        readonly status: 'active' | 'disabled' | 'suspended';
         /**
          * __Read-only__ The URL where this client's thumbnail may be viewed, or `null` if this client does not have a thumbnail set.
          */
-        readonly thumbnail_url?: string | null;
+        readonly thumbnail_url: string | null;
     }>;
     /**
      * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly page?: number;
+    readonly page: number;
     /**
      * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly pages?: number;
+    readonly pages: number;
     /**
      * __Read-only__ The total number of results.
      */
-    readonly results?: number;
+    readonly results: number;
 };
 
 export type AddedGetEnrolledBetaPrograms200 = {
     /**
      * A list of objects returned for a response.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * __Read-only__ Additional details regarding the Beta program.
          */
-        readonly description?: string | null;
+        readonly description: string | null;
         /**
          * __Filterable__, __Read-only__ The date-time that the Beta program ended. A value of `null` indicates that the Beta program is ongoing.
          */
-        readonly ended?: string | null;
+        readonly ended: string | null;
         /**
          * __Filterable__, __Read-only__ The date-time of account enrollment to the Beta program.
          */
-        readonly enrolled?: string;
+        readonly enrolled: string;
         /**
          * The unique identifier for the Beta program.
          */
-        id?: string;
+        id: string;
         /**
          * __Filterable__, __Read-only__ The name of the Beta program.
          */
-        readonly label?: string;
+        readonly label: string;
         /**
          * __Filterable__, __Read-only__ The start date-time of the Beta program.
          */
-        readonly started?: string;
+        readonly started: string;
     }>;
     /**
      * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly page?: number;
+    readonly page: number;
     /**
      * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly pages?: number;
+    readonly pages: number;
     /**
      * __Read-only__ The total number of results.
      */
-    readonly results?: number;
+    readonly results: number;
 };
 
 export type AddedGetEntityTransfers200 = {
     /**
      * A list of objects returned for a response.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * When this transfer was created.
          */
-        created?: string;
+        created: string;
         /**
          * A collection of the entities to include in this transfer request, separated by type.
          */
-        entities?: {
+        entities: {
             /**
              * An array containing the IDs of each of the Linodes included in this transfer.
              */
-            linodes?: Array<number>;
+            linodes: Array<number>;
         };
         /**
          * When this transfer expires. Transfers will automatically expire 24 hours after creation.
          */
-        expiry?: string;
+        expiry: string;
         /**
          * __Filterable__ If the requesting account created this transfer.
          */
-        is_sender?: boolean;
+        is_sender: boolean;
         /**
          * __Filterable__ The status of the transfer request.
          *
@@ -534,170 +534,170 @@ export type AddedGetEntityTransfers200 = {
          *
          * - `stale`. The transfer has exceeded its expiration date. It can no longer be accepted or canceled.
          */
-        status?: 'accepted' | 'canceled' | 'completed' | 'failed' | 'pending' | 'stale';
+        status: 'accepted' | 'canceled' | 'completed' | 'failed' | 'pending' | 'stale';
         /**
          * The token used to identify and accept or cancel this transfer.
          */
-        token?: string;
+        token: string;
         /**
          * When this transfer was last updated.
          */
-        updated?: string;
+        updated: string;
     }>;
     /**
      * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly page?: number;
+    readonly page: number;
     /**
      * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly pages?: number;
+    readonly pages: number;
     /**
      * __Read-only__ The total number of results.
      */
-    readonly results?: number;
+    readonly results: number;
 };
 
 export type AddedGetInvoiceItems200 = {
     /**
      * The invoice details.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * __Read-only__ The price, in US dollars, of the Invoice Item. Equal to the unit price multiplied by quantity.
          */
-        readonly amount?: number;
+        readonly amount: number;
         /**
          * __Read-only__ The date the Invoice Item started, based on month.
          */
-        readonly from?: string;
+        readonly from: string;
         /**
          * __Read-only__ The Invoice Item's display label.
          */
-        readonly label?: string;
+        readonly label: string;
         /**
          * __Read-only__ The quantity of this Item for the specified Invoice.
          */
-        readonly quantity?: number;
+        readonly quantity: number;
         /**
          * __Read-only__ The ID of the applicable Region associated with this Invoice Item.
          *
          * `null` if there is no applicable Region.
          */
-        readonly region?: string | null;
+        readonly region: string | null;
         /**
          * __Read-only__ The amount of tax levied on this Item in US Dollars.
          */
-        readonly tax?: number;
+        readonly tax: number;
         /**
          * __Read-only__ The date the Invoice Item ended, based on month.
          */
-        readonly to?: string;
+        readonly to: string;
         /**
          * __Read-only__ The price of this Item after taxes in US Dollars.
          */
-        readonly total?: number;
+        readonly total: number;
         /**
          * __Read-only__ The type of service, ether `hourly` or `misc`.
          */
-        readonly type?: 'hourly' | 'misc';
+        readonly type: 'hourly' | 'misc';
         /**
          * __Read-only__ The monthly service fee in US dollars for this item.
          */
-        readonly unit_price?: string;
+        readonly unit_price: string;
     }>;
     /**
      * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly page?: number;
+    readonly page: number;
     /**
      * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly pages?: number;
+    readonly pages: number;
     /**
      * __Read-only__ The total number of results.
      */
-    readonly results?: number;
+    readonly results: number;
 };
 
 export type AddedGetInvoices200 = {
     /**
      * Account invoice details.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * __Filterable__, __Read-only__ The source of service charges for this invoice. A value of `akamai` indicates an invoice generated according to the terms of an agreement between the customer and Akamai. A value of `linode` indicates an invoice was generated according to the default terms, prices, and discounts.
          */
-        readonly billing_source?: 'akamai' | 'linode';
+        readonly billing_source: 'akamai' | 'linode';
         /**
          * __Filterable__, __Read-only__ When this Invoice was generated.
          */
-        readonly date?: string;
+        readonly date: string;
         /**
          * __Read-only__ The Invoice's unique ID.
          */
-        readonly id?: number;
+        readonly id: number;
         /**
          * __Filterable__, __Read-only__ The Invoice's display label.
          */
-        readonly label?: string;
+        readonly label: string;
         /**
          * __Read-only__ The amount of the Invoice before taxes in US Dollars.
          */
-        readonly subtotal?: number;
+        readonly subtotal: number;
         /**
          * __Read-only__ The amount of tax levied on the Invoice in US Dollars.
          */
-        readonly tax?: number;
+        readonly tax: number;
         /**
          * __Read-only__ The amount of tax broken down into subtotals by source.
          */
-        readonly tax_summary?: Array<{
+        readonly tax_summary: Array<{
             /**
              * The source of this tax subtotal.
              */
-            name?: string;
+            name: string;
             /**
              * The amount of tax subtotal attributable to this source.
              */
-            tax?: number;
+            tax: number;
         }>;
         /**
          * __Filterable__, __Read-only__ The amount of the Invoice after taxes in US Dollars.
          */
-        readonly total?: number;
+        readonly total: number;
     }>;
     /**
      * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly page?: number;
+    readonly page: number;
     /**
      * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly pages?: number;
+    readonly pages: number;
     /**
      * __Read-only__ The total number of results.
      */
-    readonly results?: number;
+    readonly results: number;
 };
 
 export type AddedGetNotifications200 = {
     /**
      * A list of objects returned for a response.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * A full description of this notification, in markdown format. Not all notifications include a `body`. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
          */
-        body?: string | null;
+        body: string | null;
         /**
          * Detailed information about the notification. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
          */
-        entity?: {
+        entity: {
             /**
              * The unique ID of the notification's entity, based on the entity type. Returns `null` for an `account` or `promotion` entity.
              */
-            id?: number | null;
+            id: number | null;
             /**
              * The current name of this notification's entity. Returns `null` for the following `entity` types:
              *
@@ -707,28 +707,28 @@ export type AddedGetNotifications200 = {
              *
              * - `region`
              */
-            label?: string | null;
+            label: string | null;
             /**
              * __Filterable__ The type of entity this notification relates to. An entity can be product or service-specific, such as a `linode`, `loadbalancers`, or `nodebalancer`. It can apply to a specific component, such as your `account`, a specific `promotion` your participating in, a data center (`region`) where you're using services, a transfer from one component to another (an `entity_transfer`), a support `ticket` you've opened, or a `volume` on a specific Linode.
              */
-            type?: 'account' | 'entity_transfer' | 'linode' | 'loadbalancers' | 'nodebalancer' | 'promotion' | 'region' | 'ticket' | 'volume';
+            type: 'account' | 'entity_transfer' | 'linode' | 'loadbalancers' | 'nodebalancer' | 'promotion' | 'region' | 'ticket' | 'volume';
             /**
              * The URL where you can access the notification's object. The URL is relative to the domain where you retrieved the notification. This value is `null` for the `promotion` entity type.
              */
-            url?: string | null;
+            url: string | null;
         } | null;
         /**
          * A short description of this notification.
          */
-        label?: string;
+        label: string;
         /**
          * A human-readable description of the notification.
          */
-        message?: string;
+        message: string;
         /**
          * The severity of this notification, either `minor`, `major`, or `critical`. This field determines how prominently the notification is displayed and the color of the display text.
          */
-        severity?: 'minor' | 'major' | 'critical';
+        severity: 'minor' | 'major' | 'critical';
         /**
          * __Filterable__ The type of notification, either `migration_scheduled`, `migration_imminent`, `migration_pending`, `reboot_scheduled`, `outage`, `payment_due`, `ticket_important`, `ticket_abuse`, `notice`, `maintenance`, `maintenance_scheduled`, `promotion`, `security_reboot_maintenance_scheduled`, or `tax_id_verifying`.
          *
@@ -736,211 +736,211 @@ export type AddedGetNotifications200 = {
          * >
          * > A `security_reboot_maintenance_scheduled` event is a global notice that a Linode needs to be rebooted for QEMU upgrade maintenance. Have a look at [this workflow](https://techdocs.akamai.com/linode-api/reference/reboot-your-linodes-for-qemu-maintenance) for guidance on reboooting your Linodes for this maintenance.
          */
-        type?: 'migration_scheduled' | 'migration_imminent' | 'migration_pending' | 'reboot_scheduled' | 'outage' | 'payment_due' | 'ticket_important' | 'ticket_abuse' | 'notice' | 'maintenance' | 'maintenance_scheduled' | 'promotion' | 'security_reboot_maintenance_scheduled' | 'tax_id_verifying';
+        type: 'migration_scheduled' | 'migration_imminent' | 'migration_pending' | 'reboot_scheduled' | 'outage' | 'payment_due' | 'ticket_important' | 'ticket_abuse' | 'notice' | 'maintenance' | 'maintenance_scheduled' | 'promotion' | 'security_reboot_maintenance_scheduled' | 'tax_id_verifying';
         /**
          * If this notification has a duration, this is when the event or action will complete. For example, if there's scheduled maintenance for one of our systems, `until` represents the end of the maintenance window. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
          */
-        until?: string | null;
+        until: string | null;
         /**
          * If this notification is for an event in the future, this specifies when the action occurs. For example, if a compute instance needs to migrate in response to a security advisory, this field sets the approximate time the compute instance will be taken offline for migration. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
          */
-        when?: string | null;
+        when: string | null;
     }>;
     /**
      * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly page?: number;
+    readonly page: number;
     /**
      * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly pages?: number;
+    readonly pages: number;
     /**
      * __Read-only__ The total number of results.
      */
-    readonly results?: number;
+    readonly results: number;
 };
 
 export type AddedGetPaymentMethods200 = {
     /**
      * Payment Method Response Object.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * __Read-only__ When the payment method was added to the account.
          */
-        readonly created?: string;
+        readonly created: string;
         /**
          * Credit card
          *
          * Credit card information.
          */
-        data?: {
+        data: {
             /**
              * __Read-only__ The type of credit card.
              */
-            readonly card_type?: string;
+            readonly card_type: string;
             /**
              * __Read-only__ The expiration month and year of the credit card.
              */
-            readonly expiry?: string;
+            readonly expiry: string;
             /**
              * __Read-only__ The last four digits of the credit card number.
              */
-            readonly last_four?: string;
+            readonly last_four: string;
         };
         /**
          * The unique ID of this payment method.
          */
-        id?: number;
+        id: number;
         /**
          * Whether this payment method is the default method for automatically processing service charges.
          */
-        is_default?: boolean;
+        is_default: boolean;
         /**
          * The type of payment method. In this case, it's `credit_card`.
          */
-        type?: 'credit_card';
+        type: 'credit_card';
     } | {
         /**
          * __Read-only__ When the payment method was added to the account.
          */
-        readonly created?: string;
+        readonly created: string;
         /**
          * Google Pay
          *
          * Google Pay information.
          */
-        data?: {
+        data: {
             /**
              * __Read-only__ The type of credit card.
              */
-            readonly card_type?: string;
+            readonly card_type: string;
             /**
              * __Read-only__ The expiration month and year of the credit card.
              */
-            readonly expiry?: string;
+            readonly expiry: string;
             /**
              * __Read-only__ The last four digits of the credit card number.
              */
-            readonly last_four?: string;
+            readonly last_four: string;
         };
         /**
          * The unique ID of this payment method.
          */
-        id?: number;
+        id: number;
         /**
          * Whether this payment method is the default method for automatically processing service charges.
          */
-        is_default?: boolean;
+        is_default: boolean;
         /**
          * The type of payment method. In this case, it's `google_pay`.
          */
-        type?: 'google_pay';
+        type: 'google_pay';
     } | {
         /**
          * __Read-only__ When the payment method was added to the account.
          */
-        readonly created?: string;
+        readonly created: string;
         /**
          * Paypal
          *
          * PayPal information.
          */
-        data?: {
+        data: {
             /**
              * __Read-only__ The email address associated with your PayPal account.
              */
-            readonly email?: string;
+            readonly email: string;
             /**
              * __Read-only__ PayPal Merchant ID associated with your PayPal account.
              */
-            readonly paypal_id?: string;
+            readonly paypal_id: string;
         };
         /**
          * The unique ID of this payment method.
          */
-        id?: number;
+        id: number;
         /**
          * Whether this payment method is the default method for automatically processing service charges.
          */
-        is_default?: boolean;
+        is_default: boolean;
         /**
          * The type of payment method. In this case, it's `paypal`.
          */
-        type?: 'paypal';
+        type: 'paypal';
     }>;
     /**
      * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly page?: number;
+    readonly page: number;
     /**
      * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly pages?: number;
+    readonly pages: number;
     /**
      * __Read-only__ The total number of results.
      */
-    readonly results?: number;
+    readonly results: number;
 };
 
 export type AddedGetPayments200 = {
     /**
      * Payments that have been posted to this account.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * __Filterable__, __Read-only__ When the payment was made.
          */
-        readonly date?: string;
+        readonly date: string;
         /**
          * __Read-only__ The unique ID of the payment.
          */
-        readonly id?: number;
+        readonly id: number;
         /**
          * __Filterable__, __Read-only__ The amount, in US dollars, of the payment.
          */
-        readonly usd?: number;
+        readonly usd: number;
     }>;
     /**
      * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly page?: number;
+    readonly page: number;
     /**
      * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly pages?: number;
+    readonly pages: number;
     /**
      * __Read-only__ The total number of results.
      */
-    readonly results?: number;
+    readonly results: number;
 };
 
 export type AddedGetServiceTransfers200 = {
     /**
      * A list of objects returned for a response.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * When this transfer was created.
          */
-        created?: string;
+        created: string;
         /**
          * A collection of the services to include in this transfer request, separated by type.
          */
-        entities?: {
+        entities: {
             /**
              * An array containing the IDs of each of the Linodes included in this transfer.
              */
-            linodes?: Array<number>;
+            linodes: Array<number>;
         };
         /**
          * When this transfer expires. Transfers will automatically expire 24 hours after creation.
          */
-        expiry?: string;
+        expiry: string;
         /**
          * __Filterable__ If the requesting account created this transfer.
          */
-        is_sender?: boolean;
+        is_sender: boolean;
         /**
          * __Filterable__ The status of the transfer request.
          *
@@ -957,60 +957,60 @@ export type AddedGetServiceTransfers200 = {
          * - `stale`. The transfer has exceeded its expiration date. It can no longer be accepted or
          * canceled.
          */
-        status?: 'accepted' | 'canceled' | 'completed' | 'failed' | 'pending' | 'stale';
+        status: 'accepted' | 'canceled' | 'completed' | 'failed' | 'pending' | 'stale';
         /**
          * The token used to identify and accept or cancel this transfer.
          */
-        token?: string;
+        token: string;
         /**
          * When this transfer was last updated.
          */
-        updated?: string;
+        updated: string;
     }>;
     /**
      * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly page?: number;
+    readonly page: number;
     /**
      * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly pages?: number;
+    readonly pages: number;
     /**
      * __Read-only__ The total number of results.
      */
-    readonly results?: number;
+    readonly results: number;
 };
 
 export type AddedGetUsers200 = {
     /**
      * A list of objects returned for a response.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * This user's email address. Akamai uses this address for account management communications.
          */
-        email?: string;
+        email: string;
         /**
          * __Read-only__ Details on this user's last login attempt. Returned as `null` if this user hasn't attempted a login since it was created. You can run the [List user logins](https://techdocs.akamai.com/linode-api/reference/get-account-logins) operation for additional login information.
          */
-        readonly last_login?: {
+        readonly last_login: {
             /**
              * __Read-only__ The date and time of this user's most recent login attempt.
              */
-            readonly login_datetime?: string;
+            readonly login_datetime: string;
             /**
              * __Read-only__ The result of this user's most recent login attempt, either `successful` or `failed`.
              */
-            readonly status?: 'successful' | 'failed';
+            readonly status: 'successful' | 'failed';
         } | null;
         /**
          * __Read-only__ When this user's current password was created. You initially create a password during the account sign-up process, and you can update it using the [Reset Password](https://login.linode.com/forgot/password) webpage. Returned as `null` if this user doesn't have a password set.
          */
-        readonly password_created?: string | null;
+        readonly password_created: string | null;
         /**
          * Defines user access to account. If `false`, the user is assigned the `account_admin` role. If `true`, the user's access is limited to selected roles.
          */
-        restricted?: boolean;
+        restricted: boolean;
         /**
          * __Read-only__ A list of the labels for SSH keys added by this user. Users can add keys with the [Add an SSH key](https://techdocs.akamai.com/linode-api/reference/post-add-ssh-key) operation. These keys are deployed when this user is included in the `authorized_users` field of the following requests:
          *
@@ -1020,15 +1020,15 @@ export type AddedGetUsers200 = {
          *
          * - [Create a disk](https://techdocs.akamai.com/linode-api/reference/post-add-linode-disk)
          */
-        readonly ssh_keys?: Array<string>;
+        readonly ssh_keys: Array<string>;
         /**
          * __Read-only__ Whether this user has Two Factor Authentication (TFA) enabled. Run the [Create a two factor secret](https://techdocs.akamai.com/linode-api/reference/post-tfa-enable) operation to enable TFA.
          */
-        readonly tfa_enabled?: boolean;
+        readonly tfa_enabled: boolean;
         /**
          * When `true`, all users on the account must log in with two-factor authentication (2FA), except those exempted in [List TFA optional users](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users). When `false`, 2FA is optional for all users. Defaults to `false`.
          */
-        tfa_enforced?: boolean;
+        tfa_enforced: boolean;
         /**
          * __Read-only__ If the user belongs to a [parent or child account](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) relationship, this defines the user type in the respective account. Possible values include:
          *
@@ -1040,15 +1040,15 @@ export type AddedGetUsers200 = {
          *
          * - `default`. This applies to all regular, non-parent-child account users.
          */
-        readonly user_type?: 'parent' | 'child' | 'delegate' | 'default';
+        readonly user_type: 'parent' | 'child' | 'delegate' | 'default';
         /**
          * __Filterable__ The name of this user. This user needs to use this value to log in. It may also display alongside actions this user performs, including events or public StackScripts.
          */
-        username?: string;
+        username: string;
         /**
          * __Read-only__ The [verified](https://techdocs.akamai.com/linode-api/reference/post-profile-phone-number-verify) phone number for this user profile. Returned as `null` if the user doesn't have a verified phone number.
          */
-        readonly verified_phone_number?: string | null;
+        readonly verified_phone_number: string | null;
     } & {
         /**
          * __Read-only__ If the user belongs to a [parent or child account](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) relationship, this defines the user type in the respective account. Possible values include:
@@ -1061,20 +1061,20 @@ export type AddedGetUsers200 = {
          *
          * - `default`. This applies to all regular, non-parent-child account users.
          */
-        readonly user_type?: 'parent' | 'child' | 'delegate' | 'default';
+        readonly user_type: 'parent' | 'child' | 'delegate' | 'default';
     }>;
     /**
      * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly page?: number;
+    readonly page: number;
     /**
      * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly pages?: number;
+    readonly pages: number;
     /**
      * __Read-only__ The total number of results.
      */
-    readonly results?: number;
+    readonly results: number;
 };
 
 /**
@@ -1091,14 +1091,14 @@ export type AddedPostCancelAccount = {
     /**
      * Share the reason for cancelling your account along with any other feedback or comments about your experience.
      */
-    comments?: string;
+    comments: string;
 };
 
 export type AddedPostCancelAccount200 = {
     /**
      * A link to Linode's exit survey.
      */
-    survey_link?: string;
+    survey_link: string;
 };
 
 /**
@@ -1143,7 +1143,7 @@ export type AddedPostEntityTransfer = {
         /**
          * An array containing the IDs of each of the Linodes included in this transfer.
          */
-        linodes?: Array<number>;
+        linodes: Array<number>;
     };
 };
 
@@ -1151,18 +1151,18 @@ export type AddedPostPayPalPayment200 = {
     /**
      * __Read-only__ The checkout token generated for this Payment.
      */
-    readonly checkout_token?: string;
+    readonly checkout_token: string;
     /**
      * The paypal-generated ID for this Payment. Used when authorizing the Payment in PayPal's interface.
      */
-    payment_id?: string;
+    payment_id: string;
 };
 
 export type AddedPostPayment = {
     /**
      * The ID of the Payment Method to apply to the Payment.
      */
-    payment_method_id?: number;
+    payment_method_id: number;
     /**
      * The amount in US Dollars of the Payment.
      *
@@ -1172,7 +1172,7 @@ export type AddedPostPayment = {
      * - Minimum: `$5.00` or the Account balance, whichever is lower.
      * - Maximum: `$2000.00` or the Account balance up to `$50000.00`, whichever is greater.
      */
-    usd?: string;
+    usd: string;
 };
 
 /**
@@ -1225,7 +1225,7 @@ export type AddedPostServiceTransfer = {
         /**
          * An array containing the IDs of each of the Linodes included in this transfer.
          */
-        linodes?: Array<number>;
+        linodes: Array<number>;
     };
 };
 
@@ -1244,11 +1244,11 @@ export type AddedPostUser = {
         /**
          * __Read-only__ The date and time of this user's most recent login attempt.
          */
-        readonly login_datetime?: string;
+        readonly login_datetime: string;
         /**
          * __Read-only__ The result of this user's most recent login attempt, either `successful` or `failed`.
          */
-        readonly status?: 'successful' | 'failed';
+        readonly status: 'successful' | 'failed';
     } | null;
     /**
      * __Read-only__ When this user's current password was created. You initially create a password during the account sign-up process, and you can update it using the [Reset Password](https://login.linode.com/forgot/password) webpage. Returned as `null` if this user doesn't have a password set.
@@ -1289,19 +1289,19 @@ export type Agreements = {
     /**
      * Certain regions require that you share your tax identification number (TIN) with Akamai. When you do, you need to acknowledge Akamai's [privacy statement](https://www.akamai.com/legal/privacy-statement) agreement, in regards to its protection. When set to `true`, you've acknowledged this agreement.
      */
-    billing_agreement?: boolean;
+    billing_agreement: boolean;
     /**
      * The acknowledgement status for the [cross-border data transfer](https://www.akamai.com/legal/compliance/privacy-trust-center/cross-border-data-transfer-statement) agreement.
      */
-    eu_model?: boolean;
+    eu_model: boolean;
     /**
      * The acknowledgement status for Akamai's [master service agreement](https://www.linode.com/legal-msa/).
      */
-    master_service_agreement?: boolean;
+    master_service_agreement: boolean;
     /**
      * The acknowledgement status for Akamai's [privacy statement](https://www.akamai.com/legal/privacy-statement).
      */
-    privacy_policy?: boolean;
+    privacy_policy: boolean;
 };
 
 /**
@@ -1311,27 +1311,27 @@ export type BetaProgramEnrolled = {
     /**
      * __Read-only__ Additional details regarding the Beta program.
      */
-    readonly description?: string | null;
+    readonly description: string | null;
     /**
      * __Filterable__, __Read-only__ The date-time that the Beta program ended. A value of `null` indicates that the Beta program is ongoing.
      */
-    readonly ended?: string | null;
+    readonly ended: string | null;
     /**
      * __Filterable__, __Read-only__ The date-time of account enrollment to the Beta program.
      */
-    readonly enrolled?: string;
+    readonly enrolled: string;
     /**
      * The unique identifier for the Beta program.
      */
-    id?: string;
+    id: string;
     /**
      * __Filterable__, __Read-only__ The name of the Beta program.
      */
-    readonly label?: string;
+    readonly label: string;
     /**
      * __Filterable__, __Read-only__ The start date-time of the Beta program.
      */
-    readonly started?: string;
+    readonly started: string;
 };
 
 /**
@@ -1341,76 +1341,76 @@ export type ChildAccount = {
     /**
      * __Read-only__ The activation date and time for the child account.
      */
-    readonly active_since?: string;
+    readonly active_since: string;
     /**
      * __Filterable__ First line of this child account's billing address.
      */
-    address_1?: string;
+    address_1: string;
     /**
      * __Filterable__ Second line of this child account's billing address, if applicable.
      */
-    address_2?: string;
+    address_2: string;
     /**
      * __Read-only__ This child account's balance, in US dollars.
      */
-    readonly balance?: number;
+    readonly balance: number;
     /**
      * __Read-only__ This child account's current estimated invoice in US dollars. This is not your final invoice balance. Transfer charges are not included in the estimate.
      */
-    readonly balance_uninvoiced?: number;
+    readonly balance_uninvoiced: number;
     /**
      * __Read-only__ The source of service charges for this account, as determined by its relationship with Akamai. The API returns a value of `external` to describe a child account in a parent-child account environment.
      */
-    readonly billing_source?: 'external';
+    readonly billing_source: 'external';
     /**
      * __Read-only__ A list of the capabilities the child account supports.
      */
-    readonly capabilities?: Array<string>;
+    readonly capabilities: Array<string>;
     /**
      * __Filterable__ The city for this child account's billing address.
      */
-    city?: string;
+    city: string;
     /**
      * __Filterable__ The company name for the owner of this child account. It can't include any of these characters: `<` `>` `(` `)` `"` `=`. You can't change this value yourself. We use it to create the proxy users that a parent account uses to access a child account. Talk to your account team if you need to change this value.
      */
-    company?: string;
+    company: string;
     /**
      * __Filterable__ The two-letter ISO 3166 country code for this child account's billing address.
      */
-    country?: string;
+    country: string;
     /**
      * __Read-only__ Information for the credit card you've assigned to this child account.
      */
-    readonly credit_card?: {
+    readonly credit_card: {
         /**
          * The expiration month and year of the credit card.
          */
-        expiry?: string;
+        expiry: string;
         /**
          * The last four digits of the credit card.
          */
-        last_four?: string;
+        last_four: string;
     };
     /**
      * __Filterable__ The email address of the owner of this child account.
      */
-    email?: string;
+    email: string;
     /**
      * __Read-only__ An external, unique identifier that Akamai assigned to the child account.
      */
-    readonly euuid?: string;
+    readonly euuid: string;
     /**
      * __Filterable__ The first name of the owner of this child account. It can't include any of these characters: `<` `>` `(` `)` `"` `=`.
      */
-    first_name?: string;
+    first_name: string;
     /**
      * __Filterable__ The last name of the owner of this child account. It can't include any of these characters: `<` `>` `(` `)` `"` `=`.
      */
-    last_name?: string;
+    last_name: string;
     /**
      * __Filterable__ The phone number for the owner of this child account.
      */
-    phone?: string;
+    phone: string;
     /**
      * __Filterable__ The state or province for the billing address (`address_1` and `address_2, if applicable`). If in the United States (US) or Canada (CA), this is the two-letter ISO 3166 State or Province code.
      *
@@ -1418,18 +1418,18 @@ export type ChildAccount = {
      * >
      * > If this is a US military address, use state abbreviations (AA, AE, AP).
      */
-    state?: string;
+    state: string;
     /**
      * The tax identification number for this child account. Use this for tax calculations in some countries. If you live in a country that doesn't collect taxes, ensure this is an empty string (`""`).
      */
-    tax_id?: string;
+    tax_id: string;
     /**
      * __Filterable__ The postal code of this account's billing address. The following restrictions apply:
      *
      * - Can only contain ASCII letters, numbers, and dashes (`-`).
      * - Can't contain more than 10 letter or number characters.
      */
-    zip?: string;
+    zip: string;
 };
 
 /**
@@ -1463,15 +1463,15 @@ export type CreditCardData = {
     /**
      * __Read-only__ The type of credit card.
      */
-    readonly card_type?: string;
+    readonly card_type: string;
     /**
      * __Read-only__ The expiration month and year of the credit card.
      */
-    readonly expiry?: string;
+    readonly expiry: string;
     /**
      * __Read-only__ The last four digits of the credit card number.
      */
-    readonly last_four?: string;
+    readonly last_four: string;
 };
 
 /**
@@ -1496,7 +1496,7 @@ export type Entities = {
     /**
      * An array containing the IDs of each of the Linodes included in this transfer.
      */
-    linodes?: Array<number>;
+    linodes: Array<number>;
 };
 
 /**
@@ -1506,24 +1506,24 @@ export type EntityTransfer = {
     /**
      * When this transfer was created.
      */
-    created?: string;
+    created: string;
     /**
      * A collection of the entities to include in this transfer request, separated by type.
      */
-    entities?: {
+    entities: {
         /**
          * An array containing the IDs of each of the Linodes included in this transfer.
          */
-        linodes?: Array<number>;
+        linodes: Array<number>;
     };
     /**
      * When this transfer expires. Transfers will automatically expire 24 hours after creation.
      */
-    expiry?: string;
+    expiry: string;
     /**
      * __Filterable__ If the requesting account created this transfer.
      */
-    is_sender?: boolean;
+    is_sender: boolean;
     /**
      * __Filterable__ The status of the transfer request.
      *
@@ -1539,15 +1539,15 @@ export type EntityTransfer = {
      *
      * - `stale`. The transfer has exceeded its expiration date. It can no longer be accepted or canceled.
      */
-    status?: 'accepted' | 'canceled' | 'completed' | 'failed' | 'pending' | 'stale';
+    status: 'accepted' | 'canceled' | 'completed' | 'failed' | 'pending' | 'stale';
     /**
      * The token used to identify and accept or cancel this transfer.
      */
-    token?: string;
+    token: string;
     /**
      * When this transfer was last updated.
      */
-    updated?: string;
+    updated: string;
 };
 
 /**
@@ -1557,11 +1557,11 @@ export type ErrorObject = {
     /**
      * The field in the request that caused this error. This may be a path, separated by periods in the case of nested fields. In some cases this may come back as `null` if the error is not specific to any single element of the request.
      */
-    field?: string;
+    field: string;
     /**
      * What happened to cause this error. In most cases, this can be fixed immediately by changing the data you sent in the request, but in some cases you will be instructed to [Open a support ticket](https://techdocs.akamai.com/linode-api/reference/post-ticket) or perform some other action before you can complete the request successfully.
      */
-    reason?: string;
+    reason: string;
 };
 
 /**
@@ -1571,15 +1571,15 @@ export type Event = {
     /**
      * __Filterable__, __Read-only__ The action that caused this event. New actions may be added in the future. The values are self-explanatory.
      */
-    readonly action?: 'account_agreement_eu_model' | 'account_promo_apply' | 'account_update' | 'account_settings_update' | 'backups_enable' | 'backups_cancel' | 'backups_restore' | 'community_question_reply' | 'community_like' | 'community_mention' | 'credit_card_updated' | 'database_create' | 'database_delete' | 'database_update' | 'database_create_failed' | 'database_update_failed' | 'database_backup_create' | 'database_backup_restore' | 'database_backup_delete' | 'database_credentials_reset' | 'database_low_disk_space' | 'database_scale' | 'database_resize' | 'database_resize_create' | 'database_migrate' | 'database_upgrade' | 'database_suspend' | 'database_resume' | 'disk_create' | 'disk_delete' | 'disk_update' | 'disk_duplicate' | 'disk_imagize' | 'disk_resize' | 'dns_record_create' | 'dns_record_delete' | 'dns_record_update' | 'dns_zone_create' | 'dns_zone_delete' | 'dns_zone_import' | 'dns_zone_update' | 'entity_transfer_accept' | 'entity_transfer_accept_recipient' | 'entity_transfer_cancel' | 'entity_transfer_create' | 'entity_transfer_fail' | 'entity_transfer_stale' | 'firewall_apply' | 'firewall_create' | 'firewall_delete' | 'firewall_disable' | 'firewall_enable' | 'firewall_update' | 'firewall_device_add' | 'firewall_device_remove' | 'firewall_rules_update' | 'firewall_ruleset_create' | 'firewall_ruleset_firewall_update' | 'firewall_ruleset_update' | 'firewall_ruleset_delete' | 'host_reboot' | 'image_delete' | 'image_update' | 'image_upload' | 'interface_create' | 'interface_delete' | 'interface_update' | 'ipaddress_update' | 'ipv6pool_add' | 'ipv6pool_delete' | 'lassie_reboot' | 'lish_boot' | 'linode_addip' | 'linode_boot' | 'linode_clone' | 'linode_create' | 'linode_delete' | 'linode_update' | 'linode_deleteip' | 'linode_kvmify' | 'linode_migrate' | 'linode_migrate_datacenter' | 'linode_migrate_datacenter_create' | 'linode_mutate' | 'linode_mutate_create' | 'linode_poweroff_on' | 'linode_reboot' | 'linode_rebuild' | 'linode_resize' | 'linode_resize_create' | 'linode_resize_warm_create' | 'linode_shutdown' | 'linode_snapshot' | 'linode_config_create' | 'linode_config_delete' | 'linode_config_update' | 'lke_cluster_create' | 'lke_cluster_update' | 'lke_cluster_delete' | 'lke_cluster_recycle' | 'lke_cluster_regenerate' | 'lke_control_plane_acl_create' | 'lke_control_plane_acl_update' | 'lke_control_plane_acl_delete' | 'lke_node_create' | 'lke_node_delete' | 'lke_node_recycle' | 'lke_pool_create' | 'lke_pool_delete' | 'lke_pool_recycle' | 'lke_kubeconfig_regenerate' | 'lke_token_rotate' | 'longviewclient_create' | 'longviewclient_delete' | 'longviewclient_update' | 'managed_disabled' | 'managed_enabled' | 'managed_service_create' | 'managed_service_delete' | 'natgateway_create' | 'natgateway_delete' | 'natgateway_update' | 'natgateway_add_address' | 'natgateway_remove_address' | 'nodebalancer_create' | 'nodebalancer_delete' | 'nodebalancer_update' | 'nodebalancer_config_create' | 'nodebalancer_config_delete' | 'nodebalancer_config_update' | 'nodebalancer_node_create' | 'nodebalancer_node_delete' | 'nodebalancer_node_update' | 'oauth_client_create' | 'oauth_client_delete' | 'oauth_client_secret_reset' | 'oauth_client_update' | 'obj_access_key_create' | 'obj_access_key_delete' | 'obj_access_key_update' | 'password_reset' | 'payment_method_add' | 'payment_submitted' | 'placement_group_assign' | 'placement_group_became_compliant' | 'placement_group_became_non_compliant' | 'placement_group_create' | 'placement_group_delete' | 'placement_group_unassign' | 'placement_group_update' | 'profile_update' | 'reserved_ip_assign' | 'reserved_ip_create' | 'reserved_ip_delete' | 'reserved_ip_unassign' | 'reserved_ip_update' | 'stackscript_create' | 'stackscript_delete' | 'stackscript_update' | 'stackscript_publicize' | 'stackscript_revise' | 'subnet_create' | 'subnet_delete' | 'subnet_update' | 'tag_create' | 'tag_delete' | 'tag_update' | 'tax_id_valid' | 'tax_id_invalid' | 'tfa_disabled' | 'tfa_enabled' | 'ticket_attachment_upload' | 'ticket_create' | 'ticket_update' | 'token_create' | 'token_delete' | 'token_update' | 'user_create' | 'user_update' | 'user_delete' | 'user_ssh_key_add' | 'user_ssh_key_delete' | 'user_ssh_key_update' | 'vlan_attach' | 'vlan_detach' | 'volume_attach' | 'volume_clone' | 'volume_create' | 'volume_delete' | 'volume_update' | 'volume_detach' | 'volume_resize' | 'volume_migrate' | 'volume_migrate_scheduled' | 'vpc_create' | 'vpc_delete' | 'vpc_update';
+    readonly action: 'account_agreement_eu_model' | 'account_promo_apply' | 'account_update' | 'account_settings_update' | 'backups_enable' | 'backups_cancel' | 'backups_restore' | 'community_question_reply' | 'community_like' | 'community_mention' | 'credit_card_updated' | 'database_create' | 'database_delete' | 'database_update' | 'database_create_failed' | 'database_update_failed' | 'database_backup_create' | 'database_backup_restore' | 'database_backup_delete' | 'database_credentials_reset' | 'database_low_disk_space' | 'database_scale' | 'database_resize' | 'database_resize_create' | 'database_migrate' | 'database_upgrade' | 'database_suspend' | 'database_resume' | 'disk_create' | 'disk_delete' | 'disk_update' | 'disk_duplicate' | 'disk_imagize' | 'disk_resize' | 'dns_record_create' | 'dns_record_delete' | 'dns_record_update' | 'dns_zone_create' | 'dns_zone_delete' | 'dns_zone_import' | 'dns_zone_update' | 'entity_transfer_accept' | 'entity_transfer_accept_recipient' | 'entity_transfer_cancel' | 'entity_transfer_create' | 'entity_transfer_fail' | 'entity_transfer_stale' | 'firewall_apply' | 'firewall_create' | 'firewall_delete' | 'firewall_disable' | 'firewall_enable' | 'firewall_update' | 'firewall_device_add' | 'firewall_device_remove' | 'firewall_rules_update' | 'firewall_ruleset_create' | 'firewall_ruleset_firewall_update' | 'firewall_ruleset_update' | 'firewall_ruleset_delete' | 'host_reboot' | 'image_delete' | 'image_update' | 'image_upload' | 'interface_create' | 'interface_delete' | 'interface_update' | 'ipaddress_update' | 'ipv6pool_add' | 'ipv6pool_delete' | 'lassie_reboot' | 'lish_boot' | 'linode_addip' | 'linode_boot' | 'linode_clone' | 'linode_create' | 'linode_delete' | 'linode_update' | 'linode_deleteip' | 'linode_kvmify' | 'linode_migrate' | 'linode_migrate_datacenter' | 'linode_migrate_datacenter_create' | 'linode_mutate' | 'linode_mutate_create' | 'linode_poweroff_on' | 'linode_reboot' | 'linode_rebuild' | 'linode_resize' | 'linode_resize_create' | 'linode_resize_warm_create' | 'linode_shutdown' | 'linode_snapshot' | 'linode_config_create' | 'linode_config_delete' | 'linode_config_update' | 'lke_cluster_create' | 'lke_cluster_update' | 'lke_cluster_delete' | 'lke_cluster_recycle' | 'lke_cluster_regenerate' | 'lke_control_plane_acl_create' | 'lke_control_plane_acl_update' | 'lke_control_plane_acl_delete' | 'lke_node_create' | 'lke_node_delete' | 'lke_node_recycle' | 'lke_pool_create' | 'lke_pool_delete' | 'lke_pool_recycle' | 'lke_kubeconfig_regenerate' | 'lke_token_rotate' | 'longviewclient_create' | 'longviewclient_delete' | 'longviewclient_update' | 'managed_disabled' | 'managed_enabled' | 'managed_service_create' | 'managed_service_delete' | 'natgateway_create' | 'natgateway_delete' | 'natgateway_update' | 'natgateway_add_address' | 'natgateway_remove_address' | 'nodebalancer_create' | 'nodebalancer_delete' | 'nodebalancer_update' | 'nodebalancer_config_create' | 'nodebalancer_config_delete' | 'nodebalancer_config_update' | 'nodebalancer_node_create' | 'nodebalancer_node_delete' | 'nodebalancer_node_update' | 'oauth_client_create' | 'oauth_client_delete' | 'oauth_client_secret_reset' | 'oauth_client_update' | 'obj_access_key_create' | 'obj_access_key_delete' | 'obj_access_key_update' | 'password_reset' | 'payment_method_add' | 'payment_submitted' | 'placement_group_assign' | 'placement_group_became_compliant' | 'placement_group_became_non_compliant' | 'placement_group_create' | 'placement_group_delete' | 'placement_group_unassign' | 'placement_group_update' | 'profile_update' | 'reserved_ip_assign' | 'reserved_ip_create' | 'reserved_ip_delete' | 'reserved_ip_unassign' | 'reserved_ip_update' | 'stackscript_create' | 'stackscript_delete' | 'stackscript_update' | 'stackscript_publicize' | 'stackscript_revise' | 'subnet_create' | 'subnet_delete' | 'subnet_update' | 'tag_create' | 'tag_delete' | 'tag_update' | 'tax_id_valid' | 'tax_id_invalid' | 'tfa_disabled' | 'tfa_enabled' | 'ticket_attachment_upload' | 'ticket_create' | 'ticket_update' | 'token_create' | 'token_delete' | 'token_update' | 'user_create' | 'user_update' | 'user_delete' | 'user_ssh_key_add' | 'user_ssh_key_delete' | 'user_ssh_key_update' | 'vlan_attach' | 'vlan_detach' | 'volume_attach' | 'volume_clone' | 'volume_create' | 'volume_delete' | 'volume_update' | 'volume_detach' | 'volume_resize' | 'volume_migrate' | 'volume_migrate_scheduled' | 'vpc_create' | 'vpc_delete' | 'vpc_update';
     /**
      * __Filterable__, __Read-only__ When the system created this event.
      */
-    readonly created?: string;
+    readonly created: string;
     /**
      * __Beta__, __Read-only__ Maintenance details for this event, if any.
      */
-    readonly details?: {
+    readonly details: {
         /**
          * __Filterable__ The time the maintenance completed. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
          *
@@ -1587,15 +1587,15 @@ export type Event = {
          *
          * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and individual ISO 8601 timestamps. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
          */
-        complete_time?: string;
+        complete_time: string;
         /**
          * __Filterable__ Indicates either `scheduled` maintenance events or `emergency` maintenance.
          */
-        description?: 'scheduled' | 'emergency';
+        description: 'scheduled' | 'emergency';
         /**
          * __Filterable__ The maintenance policy the user configures for this event.
          */
-        maintenance_policy_set?: string;
+        maintenance_policy_set: string;
         /**
          * __Filterable__ The scheduled start time for the event. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
          *
@@ -1603,11 +1603,11 @@ export type Event = {
          *
          * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and individual ISO 8601 timestamps. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
          */
-        not_before?: string;
+        not_before: string;
         /**
          * __Filterable__ The origin of the event. A `platform` source indicates that the event was initiated by Akamai. A `user` source indicates that the event was initiated by the user.
          */
-        source?: 'platform' | 'user';
+        source: 'platform' | 'user';
         /**
          * __Filterable__ The actual start time for the event. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
          *
@@ -1615,22 +1615,22 @@ export type Event = {
          *
          * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and individual ISO 8601 timestamps. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
          */
-        start_time?: string;
+        start_time: string;
     };
     /**
      * __Read-only__ The number of seconds that it takes for the event to complete. Displayed as `null` for an event that doesn't have a duration.
      */
-    readonly duration?: number | null;
+    readonly duration: number | null;
     /**
      * __Read-only__ Detailed information about the entity that triggered this event.
      */
-    readonly entity?: {
+    readonly entity: {
         /**
          * __Deprecated__ This field is deprecated.
          *
          * @deprecated
          */
-        cpc?: number | null;
+        cpc: number | null;
         /**
          * __Filterable__ The unique identifier assigned to the entity.
          *
@@ -1644,106 +1644,106 @@ export type Event = {
          * >
          * > - The `tag` entity uses the tag's name as its `id`. Set this value to the tag's name to filter.
          */
-        id?: number;
+        id: number;
         /**
          * The name of the entity. The label may reflect changes that occur with this event.
          */
-        label?: string;
+        label: string;
         /**
          * The ID of the node referenced by the event. This field is only returned for events with an entity type of `lkecluster`.
          */
-        node?: string | null;
+        node: string | null;
         /**
          * The ID of the node pool referenced by the event. This field is only returned for events with an entity type of `lkecluster`.
          */
-        pool?: number | null;
+        pool: number | null;
         /**
          * __Filterable__, __Read-only__ The type of entity that is being referenced by the event. Values include `account`, `backups`, `community`, `database`, `disks`, `domain`, `entity_transfer`, `firewall`, `image`, `ipaddress`, `linode`, `lkecluster`, `longview`, `loadbalancer`, `managed_service`, `nodebalancer`, `oauth_client`, `placement_group`, `profile`, `stackscript`, `subnet`, `tag`, `ticket`, `token`, `user`, `user_ssh_key`, `volume`, and `vpc`. New entity types may be added in the future.
          */
-        readonly type?: 'account' | 'backups' | 'community' | 'database' | 'disks' | 'domain' | 'entity_transfer' | 'firewall' | 'image' | 'ipaddress' | 'linode' | 'lkecluster' | 'longview' | 'loadbalancer' | 'managed_service' | 'nodebalancer' | 'oauth_client' | 'placement_group' | 'profile' | 'stackscript' | 'subnet' | 'tag' | 'ticket' | 'token' | 'user' | 'user_ssh_key' | 'volume' | 'vpc';
+        readonly type: 'account' | 'backups' | 'community' | 'database' | 'disks' | 'domain' | 'entity_transfer' | 'firewall' | 'image' | 'ipaddress' | 'linode' | 'lkecluster' | 'longview' | 'loadbalancer' | 'managed_service' | 'nodebalancer' | 'oauth_client' | 'placement_group' | 'profile' | 'stackscript' | 'subnet' | 'tag' | 'ticket' | 'token' | 'user' | 'user_ssh_key' | 'volume' | 'vpc';
         /**
          * The URL where you can access this event's entity. If it's a relative URL, it's relative to the domain where you retrieved the event.
          */
-        url?: string;
+        url: string;
     };
     /**
      * __Filterable__, __Read-only__ The unique ID of this event.
      */
-    readonly id?: number;
+    readonly id: number;
     /**
      * Additional information about the event. This can be a more detailed representation of an event that can help you diagnose non-obvious failures.
      */
-    message?: string | null;
+    message: string | null;
     /**
      * __Read-only__ A percentage estimating the amount of time remaining for an event. Returned as `null` for notification events.
      */
-    readonly percent_complete?: number | null;
+    readonly percent_complete: number | null;
     /**
      * __Read-only__ The rate of completion of the event. Only some events return a `rate`, such as the `migration` and `resize` events.
      */
-    readonly rate?: string | null;
+    readonly rate: string | null;
     /**
      * __Deprecated__ The operation that applied to this field has been decommissioned. It's always displayed as `false` in responses.
      *
      * @deprecated
      */
-    read?: boolean;
+    read: boolean;
     /**
      * __Read-only__ Detailed information about the event's secondary entity, if applicable.
      */
-    readonly secondary_entity?: {
+    readonly secondary_entity: {
         /**
          * The identifier for the secondary entity object.
          */
-        id?: string;
+        id: string;
         /**
          * The name of the secondary entity object.
          */
-        label?: string;
+        label: string;
         /**
          * __Read-only__ The type of secondary entity object that's being referenced by the event.
          */
-        readonly type?: string;
+        readonly type: string;
         /**
          * The URL where you can access this event's secondary entity object. If it's a relative URL, it's relative to the domain where you retrieved the event.
          */
-        url?: string;
+        url: string;
     };
     /**
      * __Read-only__ If a user on your account has [marked an event as seen](https://techdocs.akamai.com/linode-api/reference/post-event-seen).
      */
-    readonly seen?: boolean;
+    readonly seen: boolean;
     /**
      * __Read-only__ The current status of this event, either `scheduled`, `notification`, `started`, `in_progress`, `completed`, `finished`, or `failed`.
      */
-    readonly status?: 'scheduled' | 'notification' | 'started' | 'in_progress' | 'completed' | 'finished' | 'failed';
+    readonly status: 'scheduled' | 'notification' | 'started' | 'in_progress' | 'completed' | 'finished' | 'failed';
     /**
      * __Read-only__ The estimated time remaining until the event completes. This is only returned for some in-progress migration events. Otherwise, `percent_complete` indicates how long until completion.
      */
-    readonly time_remaining?: string | null;
+    readonly time_remaining: string | null;
     /**
      * __Read-only__ The name of the user whose action caused the event.
      */
-    readonly username?: string | null;
+    readonly username: string | null;
 };
 
 export type Events = {
     /**
      * A specific event object.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * __Filterable__, __Read-only__ The action that caused this event. New actions may be added in the future. The values are self-explanatory.
          */
-        readonly action?: 'account_agreement_eu_model' | 'account_promo_apply' | 'account_update' | 'account_settings_update' | 'backups_enable' | 'backups_cancel' | 'backups_restore' | 'community_question_reply' | 'community_like' | 'community_mention' | 'credit_card_updated' | 'database_create' | 'database_delete' | 'database_update' | 'database_create_failed' | 'database_update_failed' | 'database_backup_create' | 'database_backup_restore' | 'database_backup_delete' | 'database_credentials_reset' | 'database_low_disk_space' | 'database_scale' | 'database_resize' | 'database_resize_create' | 'database_migrate' | 'database_upgrade' | 'database_suspend' | 'database_resume' | 'disk_create' | 'disk_delete' | 'disk_update' | 'disk_duplicate' | 'disk_imagize' | 'disk_resize' | 'dns_record_create' | 'dns_record_delete' | 'dns_record_update' | 'dns_zone_create' | 'dns_zone_delete' | 'dns_zone_import' | 'dns_zone_update' | 'entity_transfer_accept' | 'entity_transfer_accept_recipient' | 'entity_transfer_cancel' | 'entity_transfer_create' | 'entity_transfer_fail' | 'entity_transfer_stale' | 'firewall_apply' | 'firewall_create' | 'firewall_delete' | 'firewall_disable' | 'firewall_enable' | 'firewall_update' | 'firewall_device_add' | 'firewall_device_remove' | 'firewall_rules_update' | 'firewall_ruleset_create' | 'firewall_ruleset_firewall_update' | 'firewall_ruleset_update' | 'firewall_ruleset_delete' | 'host_reboot' | 'image_delete' | 'image_update' | 'image_upload' | 'interface_create' | 'interface_delete' | 'interface_update' | 'ipaddress_update' | 'ipv6pool_add' | 'ipv6pool_delete' | 'lassie_reboot' | 'lish_boot' | 'linode_addip' | 'linode_boot' | 'linode_clone' | 'linode_create' | 'linode_delete' | 'linode_update' | 'linode_deleteip' | 'linode_kvmify' | 'linode_migrate' | 'linode_migrate_datacenter' | 'linode_migrate_datacenter_create' | 'linode_mutate' | 'linode_mutate_create' | 'linode_poweroff_on' | 'linode_reboot' | 'linode_rebuild' | 'linode_resize' | 'linode_resize_create' | 'linode_resize_warm_create' | 'linode_shutdown' | 'linode_snapshot' | 'linode_config_create' | 'linode_config_delete' | 'linode_config_update' | 'lke_cluster_create' | 'lke_cluster_update' | 'lke_cluster_delete' | 'lke_cluster_recycle' | 'lke_cluster_regenerate' | 'lke_control_plane_acl_create' | 'lke_control_plane_acl_update' | 'lke_control_plane_acl_delete' | 'lke_node_create' | 'lke_node_delete' | 'lke_node_recycle' | 'lke_pool_create' | 'lke_pool_delete' | 'lke_pool_recycle' | 'lke_kubeconfig_regenerate' | 'lke_token_rotate' | 'longviewclient_create' | 'longviewclient_delete' | 'longviewclient_update' | 'managed_disabled' | 'managed_enabled' | 'managed_service_create' | 'managed_service_delete' | 'natgateway_create' | 'natgateway_delete' | 'natgateway_update' | 'natgateway_add_address' | 'natgateway_remove_address' | 'nodebalancer_create' | 'nodebalancer_delete' | 'nodebalancer_update' | 'nodebalancer_config_create' | 'nodebalancer_config_delete' | 'nodebalancer_config_update' | 'nodebalancer_node_create' | 'nodebalancer_node_delete' | 'nodebalancer_node_update' | 'oauth_client_create' | 'oauth_client_delete' | 'oauth_client_secret_reset' | 'oauth_client_update' | 'obj_access_key_create' | 'obj_access_key_delete' | 'obj_access_key_update' | 'password_reset' | 'payment_method_add' | 'payment_submitted' | 'placement_group_assign' | 'placement_group_became_compliant' | 'placement_group_became_non_compliant' | 'placement_group_create' | 'placement_group_delete' | 'placement_group_unassign' | 'placement_group_update' | 'profile_update' | 'reserved_ip_assign' | 'reserved_ip_create' | 'reserved_ip_delete' | 'reserved_ip_unassign' | 'reserved_ip_update' | 'stackscript_create' | 'stackscript_delete' | 'stackscript_update' | 'stackscript_publicize' | 'stackscript_revise' | 'subnet_create' | 'subnet_delete' | 'subnet_update' | 'tag_create' | 'tag_delete' | 'tag_update' | 'tax_id_valid' | 'tax_id_invalid' | 'tfa_disabled' | 'tfa_enabled' | 'ticket_attachment_upload' | 'ticket_create' | 'ticket_update' | 'token_create' | 'token_delete' | 'token_update' | 'user_create' | 'user_update' | 'user_delete' | 'user_ssh_key_add' | 'user_ssh_key_delete' | 'user_ssh_key_update' | 'vlan_attach' | 'vlan_detach' | 'volume_attach' | 'volume_clone' | 'volume_create' | 'volume_delete' | 'volume_update' | 'volume_detach' | 'volume_resize' | 'volume_migrate' | 'volume_migrate_scheduled' | 'vpc_create' | 'vpc_delete' | 'vpc_update';
+        readonly action: 'account_agreement_eu_model' | 'account_promo_apply' | 'account_update' | 'account_settings_update' | 'backups_enable' | 'backups_cancel' | 'backups_restore' | 'community_question_reply' | 'community_like' | 'community_mention' | 'credit_card_updated' | 'database_create' | 'database_delete' | 'database_update' | 'database_create_failed' | 'database_update_failed' | 'database_backup_create' | 'database_backup_restore' | 'database_backup_delete' | 'database_credentials_reset' | 'database_low_disk_space' | 'database_scale' | 'database_resize' | 'database_resize_create' | 'database_migrate' | 'database_upgrade' | 'database_suspend' | 'database_resume' | 'disk_create' | 'disk_delete' | 'disk_update' | 'disk_duplicate' | 'disk_imagize' | 'disk_resize' | 'dns_record_create' | 'dns_record_delete' | 'dns_record_update' | 'dns_zone_create' | 'dns_zone_delete' | 'dns_zone_import' | 'dns_zone_update' | 'entity_transfer_accept' | 'entity_transfer_accept_recipient' | 'entity_transfer_cancel' | 'entity_transfer_create' | 'entity_transfer_fail' | 'entity_transfer_stale' | 'firewall_apply' | 'firewall_create' | 'firewall_delete' | 'firewall_disable' | 'firewall_enable' | 'firewall_update' | 'firewall_device_add' | 'firewall_device_remove' | 'firewall_rules_update' | 'firewall_ruleset_create' | 'firewall_ruleset_firewall_update' | 'firewall_ruleset_update' | 'firewall_ruleset_delete' | 'host_reboot' | 'image_delete' | 'image_update' | 'image_upload' | 'interface_create' | 'interface_delete' | 'interface_update' | 'ipaddress_update' | 'ipv6pool_add' | 'ipv6pool_delete' | 'lassie_reboot' | 'lish_boot' | 'linode_addip' | 'linode_boot' | 'linode_clone' | 'linode_create' | 'linode_delete' | 'linode_update' | 'linode_deleteip' | 'linode_kvmify' | 'linode_migrate' | 'linode_migrate_datacenter' | 'linode_migrate_datacenter_create' | 'linode_mutate' | 'linode_mutate_create' | 'linode_poweroff_on' | 'linode_reboot' | 'linode_rebuild' | 'linode_resize' | 'linode_resize_create' | 'linode_resize_warm_create' | 'linode_shutdown' | 'linode_snapshot' | 'linode_config_create' | 'linode_config_delete' | 'linode_config_update' | 'lke_cluster_create' | 'lke_cluster_update' | 'lke_cluster_delete' | 'lke_cluster_recycle' | 'lke_cluster_regenerate' | 'lke_control_plane_acl_create' | 'lke_control_plane_acl_update' | 'lke_control_plane_acl_delete' | 'lke_node_create' | 'lke_node_delete' | 'lke_node_recycle' | 'lke_pool_create' | 'lke_pool_delete' | 'lke_pool_recycle' | 'lke_kubeconfig_regenerate' | 'lke_token_rotate' | 'longviewclient_create' | 'longviewclient_delete' | 'longviewclient_update' | 'managed_disabled' | 'managed_enabled' | 'managed_service_create' | 'managed_service_delete' | 'natgateway_create' | 'natgateway_delete' | 'natgateway_update' | 'natgateway_add_address' | 'natgateway_remove_address' | 'nodebalancer_create' | 'nodebalancer_delete' | 'nodebalancer_update' | 'nodebalancer_config_create' | 'nodebalancer_config_delete' | 'nodebalancer_config_update' | 'nodebalancer_node_create' | 'nodebalancer_node_delete' | 'nodebalancer_node_update' | 'oauth_client_create' | 'oauth_client_delete' | 'oauth_client_secret_reset' | 'oauth_client_update' | 'obj_access_key_create' | 'obj_access_key_delete' | 'obj_access_key_update' | 'password_reset' | 'payment_method_add' | 'payment_submitted' | 'placement_group_assign' | 'placement_group_became_compliant' | 'placement_group_became_non_compliant' | 'placement_group_create' | 'placement_group_delete' | 'placement_group_unassign' | 'placement_group_update' | 'profile_update' | 'reserved_ip_assign' | 'reserved_ip_create' | 'reserved_ip_delete' | 'reserved_ip_unassign' | 'reserved_ip_update' | 'stackscript_create' | 'stackscript_delete' | 'stackscript_update' | 'stackscript_publicize' | 'stackscript_revise' | 'subnet_create' | 'subnet_delete' | 'subnet_update' | 'tag_create' | 'tag_delete' | 'tag_update' | 'tax_id_valid' | 'tax_id_invalid' | 'tfa_disabled' | 'tfa_enabled' | 'ticket_attachment_upload' | 'ticket_create' | 'ticket_update' | 'token_create' | 'token_delete' | 'token_update' | 'user_create' | 'user_update' | 'user_delete' | 'user_ssh_key_add' | 'user_ssh_key_delete' | 'user_ssh_key_update' | 'vlan_attach' | 'vlan_detach' | 'volume_attach' | 'volume_clone' | 'volume_create' | 'volume_delete' | 'volume_update' | 'volume_detach' | 'volume_resize' | 'volume_migrate' | 'volume_migrate_scheduled' | 'vpc_create' | 'vpc_delete' | 'vpc_update';
         /**
          * __Filterable__, __Read-only__ When the system created this event.
          */
-        readonly created?: string;
+        readonly created: string;
         /**
          * __Beta__, __Read-only__ Maintenance details for this event, if any.
          */
-        readonly details?: {
+        readonly details: {
             /**
              * __Filterable__ The time the maintenance completed. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
              *
@@ -1751,15 +1751,15 @@ export type Events = {
              *
              * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and individual ISO 8601 timestamps. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
              */
-            complete_time?: string;
+            complete_time: string;
             /**
              * __Filterable__ Indicates either `scheduled` maintenance events or `emergency` maintenance.
              */
-            description?: 'scheduled' | 'emergency';
+            description: 'scheduled' | 'emergency';
             /**
              * __Filterable__ The maintenance policy the user configures for this event.
              */
-            maintenance_policy_set?: string;
+            maintenance_policy_set: string;
             /**
              * __Filterable__ The scheduled start time for the event. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
              *
@@ -1767,11 +1767,11 @@ export type Events = {
              *
              * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and individual ISO 8601 timestamps. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
              */
-            not_before?: string;
+            not_before: string;
             /**
              * __Filterable__ The origin of the event. A `platform` source indicates that the event was initiated by Akamai. A `user` source indicates that the event was initiated by the user.
              */
-            source?: 'platform' | 'user';
+            source: 'platform' | 'user';
             /**
              * __Filterable__ The actual start time for the event. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
              *
@@ -1779,22 +1779,22 @@ export type Events = {
              *
              * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and individual ISO 8601 timestamps. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
              */
-            start_time?: string;
+            start_time: string;
         };
         /**
          * __Read-only__ The number of seconds that it takes for the event to complete. Displayed as `null` for an event that doesn't have a duration.
          */
-        readonly duration?: number | null;
+        readonly duration: number | null;
         /**
          * __Read-only__ Detailed information about the entity that triggered this event.
          */
-        readonly entity?: {
+        readonly entity: {
             /**
              * __Deprecated__ This field is deprecated.
              *
              * @deprecated
              */
-            cpc?: number | null;
+            cpc: number | null;
             /**
              * __Filterable__ The unique identifier assigned to the entity.
              *
@@ -1808,107 +1808,107 @@ export type Events = {
              * >
              * > - The `tag` entity uses the tag's name as its `id`. Set this value to the tag's name to filter.
              */
-            id?: number;
+            id: number;
             /**
              * The name of the entity. The label may reflect changes that occur with this event.
              */
-            label?: string;
+            label: string;
             /**
              * The ID of the node referenced by the event. This field is only returned for events with an entity type of `lkecluster`.
              */
-            node?: string | null;
+            node: string | null;
             /**
              * The ID of the node pool referenced by the event. This field is only returned for events with an entity type of `lkecluster`.
              */
-            pool?: number | null;
+            pool: number | null;
             /**
              * __Filterable__, __Read-only__ The type of entity that is being referenced by the event. Values include `account`, `backups`, `community`, `database`, `disks`, `domain`, `entity_transfer`, `firewall`, `image`, `ipaddress`, `linode`, `lkecluster`, `longview`, `loadbalancer`, `managed_service`, `nodebalancer`, `oauth_client`, `placement_group`, `profile`, `stackscript`, `subnet`, `tag`, `ticket`, `token`, `user`, `user_ssh_key`, `volume`, and `vpc`. New entity types may be added in the future.
              */
-            readonly type?: 'account' | 'backups' | 'community' | 'database' | 'disks' | 'domain' | 'entity_transfer' | 'firewall' | 'image' | 'ipaddress' | 'linode' | 'lkecluster' | 'longview' | 'loadbalancer' | 'managed_service' | 'nodebalancer' | 'oauth_client' | 'placement_group' | 'profile' | 'stackscript' | 'subnet' | 'tag' | 'ticket' | 'token' | 'user' | 'user_ssh_key' | 'volume' | 'vpc';
+            readonly type: 'account' | 'backups' | 'community' | 'database' | 'disks' | 'domain' | 'entity_transfer' | 'firewall' | 'image' | 'ipaddress' | 'linode' | 'lkecluster' | 'longview' | 'loadbalancer' | 'managed_service' | 'nodebalancer' | 'oauth_client' | 'placement_group' | 'profile' | 'stackscript' | 'subnet' | 'tag' | 'ticket' | 'token' | 'user' | 'user_ssh_key' | 'volume' | 'vpc';
             /**
              * The URL where you can access this event's entity. If it's a relative URL, it's relative to the domain where you retrieved the event.
              */
-            url?: string;
+            url: string;
         };
         /**
          * __Filterable__, __Read-only__ The unique ID of this event.
          */
-        readonly id?: number;
+        readonly id: number;
         /**
          * Additional information about the event. This can be a more detailed representation of an event that can help you diagnose non-obvious failures.
          */
-        message?: string | null;
+        message: string | null;
         /**
          * __Read-only__ A percentage estimating the amount of time remaining for an event. Returned as `null` for notification events.
          */
-        readonly percent_complete?: number | null;
+        readonly percent_complete: number | null;
         /**
          * __Read-only__ The rate of completion of the event. Only some events return a `rate`, such as the `migration` and `resize` events.
          */
-        readonly rate?: string | null;
+        readonly rate: string | null;
         /**
          * __Deprecated__ The operation that applied to this field has been decommissioned. It's always displayed as `false` in responses.
          *
          * @deprecated
          */
-        read?: boolean;
+        read: boolean;
         /**
          * __Read-only__ Detailed information about the event's secondary entity, if applicable.
          */
-        readonly secondary_entity?: {
+        readonly secondary_entity: {
             /**
              * The identifier for the secondary entity object.
              */
-            id?: string;
+            id: string;
             /**
              * The name of the secondary entity object.
              */
-            label?: string;
+            label: string;
             /**
              * __Read-only__ The type of secondary entity object that's being referenced by the event.
              */
-            readonly type?: string;
+            readonly type: string;
             /**
              * The URL where you can access this event's secondary entity object. If it's a relative URL, it's relative to the domain where you retrieved the event.
              */
-            url?: string;
+            url: string;
         };
         /**
          * __Read-only__ If a user on your account has [marked an event as seen](https://techdocs.akamai.com/linode-api/reference/post-event-seen).
          */
-        readonly seen?: boolean;
+        readonly seen: boolean;
         /**
          * __Read-only__ The current status of this event, either `scheduled`, `notification`, `started`, `in_progress`, `completed`, `finished`, or `failed`.
          */
-        readonly status?: 'scheduled' | 'notification' | 'started' | 'in_progress' | 'completed' | 'finished' | 'failed';
+        readonly status: 'scheduled' | 'notification' | 'started' | 'in_progress' | 'completed' | 'finished' | 'failed';
         /**
          * __Read-only__ The estimated time remaining until the event completes. This is only returned for some in-progress migration events. Otherwise, `percent_complete` indicates how long until completion.
          */
-        readonly time_remaining?: string | null;
+        readonly time_remaining: string | null;
         /**
          * __Read-only__ The name of the user whose action caused the event.
          */
-        readonly username?: string | null;
+        readonly username: string | null;
     }>;
     /**
      * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly page?: number;
+    readonly page: number;
     /**
      * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly pages?: number;
+    readonly pages: number;
     /**
      * __Read-only__ The total number of results.
      */
-    readonly results?: number;
+    readonly results: number;
 };
 
 export type GetMaintenance200 = {
     /**
      * Maintenance events for Linodes on this account.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * __Filterable__ The time the maintenance completed. This will be `null` if the maintenance has not yet been completed. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
          *
@@ -1916,36 +1916,36 @@ export type GetMaintenance200 = {
          *
          * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and single ISO 8601 timestamp. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
          */
-        complete_time?: string | null;
+        complete_time: string | null;
         /**
          * Indicates either `scheduled` maintenance events or `emergency` maintenance.
          */
-        description?: 'scheduled' | 'emergency';
+        description: 'scheduled' | 'emergency';
         /**
          * The entity affected by the maintenance.
          */
-        entity?: {
+        entity: {
             /**
              * The unique identifier of the entity targeted by the maintenance.
              */
-            id?: number;
+            id: number;
             /**
              * The name of the entity targeted by the maintenance.
              */
-            label?: string;
+            label: string;
             /**
              * The type of entity.
              */
-            type?: string;
+            type: string;
             /**
              * A combination of the API operation prefix and the entity's `id` that can be used to review the entity.
              */
-            url?: string;
+            url: string;
         };
         /**
          * __Filterable__ The policy (such as `linode/migrate` or `linode/power_off_on`) applied to this maintenance.
          */
-        maintenance_policy_set?: string;
+        maintenance_policy_set: string;
         /**
          * __Filterable__ The earliest time when the maintenance can start. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
          *
@@ -1953,15 +1953,15 @@ export type GetMaintenance200 = {
          *
          * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and single ISO 8601 timestamp. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
          */
-        not_before?: string;
+        not_before: string;
         /**
          * The reason maintenance is being performed.
          */
-        reason?: string;
+        reason: string;
         /**
          * The origin of the maintenance. A `platform` source indicates that the maintenance was initiated by Akamai. A `user` source indicates that the maintenance was initiated by the user.
          */
-        source?: 'platform' | 'user';
+        source: 'platform' | 'user';
         /**
          * __Filterable__ The time the maintenance started. This will be `null` if the maintenance has not yet started. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
          *
@@ -1969,15 +1969,15 @@ export type GetMaintenance200 = {
          *
          * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and single ISO 8601 timestamp. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
          */
-        start_time?: string | null;
+        start_time: string | null;
         /**
          * __Filterable__ The maintenance status. Maintenance progress follows the sequence `pending`, `scheduled`, `started`, `in_progress`, and `completed`. If the maintenance was canceled, the status will be `canceled`. A `scheduled` status is unique to Linodes that require a reboot for [QEMU maintenance](https://techdocs.akamai.com/linode-api/reference/reboot-your-linodes-for-qemu-maintenance).
          */
-        status?: 'pending' | 'scheduled' | 'started' | 'in_progress' | 'completed' | 'canceled';
+        status: 'pending' | 'scheduled' | 'started' | 'in_progress' | 'completed' | 'canceled';
         /**
          * __Filterable__ The type of maintenance. For most maintenances, this is set to `auto`. A value of `reboot` indicates only a reboot is performed as part of this maintenance. Other values include `cold_migration`, `live_migration`, `warm_migration`, and `volume_migration`, though these are typically not used.
          */
-        type?: 'reboot' | 'cold_migration' | 'live_migration' | 'warm_migration' | 'volume_migration' | 'auto';
+        type: 'reboot' | 'cold_migration' | 'live_migration' | 'warm_migration' | 'volume_migration' | 'auto';
         /**
          * __Filterable__ The start time for the maintenance. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
          *
@@ -1985,20 +1985,20 @@ export type GetMaintenance200 = {
          *
          * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and single ISO 8601 timestamp. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
          */
-        when?: string;
+        when: string;
     }>;
     /**
      * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly page?: number;
+    readonly page: number;
     /**
      * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
      */
-    readonly pages?: number;
+    readonly pages: number;
     /**
      * __Read-only__ The total number of results.
      */
-    readonly results?: number;
+    readonly results: number;
 };
 
 export type GetProfileTfaOptionalUsersResponse = {
@@ -2038,15 +2038,15 @@ export type GooglePayData = {
     /**
      * __Read-only__ The type of credit card.
      */
-    readonly card_type?: string;
+    readonly card_type: string;
     /**
      * __Read-only__ The expiration month and year of the credit card.
      */
-    readonly expiry?: string;
+    readonly expiry: string;
     /**
      * __Read-only__ The last four digits of the credit card number.
      */
-    readonly last_four?: string;
+    readonly last_four: string;
 };
 
 /**
@@ -2056,73 +2056,73 @@ export type Grant = {
     /**
      * The unique identifier of the resource this grant applies to.
      */
-    id?: number;
+    id: number;
     /**
      * __Read-only__ The name of the entity this grant applies to. This is only for display purposes.
      */
-    readonly label?: string;
+    readonly label: string;
     /**
      * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
      */
-    permissions?: 'read_only' | 'read_write';
+    permissions: 'read_only' | 'read_write';
 };
 
 export type GrantsResponse = {
     /**
      * The grants this user has for individual Managed Databases on this account.
      */
-    database?: Array<{
+    database: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * __Read-only__ The name of the entity this grant applies to. This is only for display purposes.
          */
-        readonly label?: string;
+        readonly label: string;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants this user has for individual domains on this account.
      */
-    domain?: Array<{
+    domain: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * __Read-only__ The name of the entity this grant applies to. This is only for display purposes.
          */
-        readonly label?: string;
+        readonly label: string;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants this user has for individual firewalls on this account.
      */
-    firewall?: Array<{
+    firewall: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * __Read-only__ The name of the entity this grant applies to. This is only for display purposes.
          */
-        readonly label?: string;
+        readonly label: string;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants the user has to all resources on your account.
      */
-    global?: {
+    global: {
         /**
          * The level of access this user has to account-level actions, like billing information and user management.
          *
@@ -2134,180 +2134,180 @@ export type GrantsResponse = {
          *
          * In the context of the [parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) feature, use the [Update a user's access level](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions) to manage delegate user's access.
          */
-        account_access?: 'read_only' | 'read_write';
+        account_access: 'read_only' | 'read_write';
         /**
          * Whether this user can add Managed Databases on the account.
          */
-        add_databases?: boolean;
+        add_databases: boolean;
         /**
          * Whether this user can add domains on the account.
          */
-        add_domains?: boolean;
+        add_domains: boolean;
         /**
          * Whether this user can add Firewalls on the account.
          */
-        add_firewalls?: boolean;
+        add_firewalls: boolean;
         /**
          * Whether this user can create images from disks on your Linodes, on the account.
          */
-        add_images?: boolean;
+        add_images: boolean;
         /**
          * Whether this user can create Linodes.
          */
-        add_linodes?: boolean;
+        add_linodes: boolean;
         /**
          * Whether this user can create Longview clients and view the current plan.
          */
-        add_longview?: boolean;
+        add_longview: boolean;
         /**
          * Whether this user can add NodeBalancers on the account.
          */
-        add_nodebalancers?: boolean;
+        add_nodebalancers: boolean;
         /**
          * Whether this user can add StackScripts on the account.
          */
-        add_stackscripts?: boolean;
+        add_stackscripts: boolean;
         /**
          * Whether this user can add volumes on the account.
          */
-        add_volumes?: boolean;
+        add_volumes: boolean;
         /**
          * Whether this user can add Virtual Private Clouds (VPCs) on the account.
          */
-        add_vpcs?: boolean;
+        add_vpcs: boolean;
         /**
          * Whether this user can cancel the entire account.
          */
-        cancel_account?: boolean;
+        cancel_account: boolean;
         /**
          * __Deprecated__ In order to provide a parent account user access to a child account, [add them to an account delegation](https://techdocs.akamai.com/linode-api/reference/put-iam-delegation-child-account-users). This is `null` for all non-parent accounts.
          *
          * @deprecated
          */
-        child_account_access?: boolean | null;
+        child_account_access: boolean | null;
         /**
          * Whether this user can manage your account's Longview subscription.
          */
-        longview_subscription?: boolean;
+        longview_subscription: boolean;
     };
     /**
      * The grants this user has for individual images on this account.
      */
-    image?: Array<{
+    image: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * __Read-only__ The name of the entity this grant applies to. This is only for display purposes.
          */
-        readonly label?: string;
+        readonly label: string;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants this user has for individual Linodes on this account.
      */
-    linode?: Array<{
+    linode: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * __Read-only__ The name of the entity this grant applies to. This is only for display purposes.
          */
-        readonly label?: string;
+        readonly label: string;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants this user has for individual Longview Clients on this account.
      */
-    longview?: Array<{
+    longview: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * __Read-only__ The name of the entity this grant applies to. This is only for display purposes.
          */
-        readonly label?: string;
+        readonly label: string;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants this user has for individual NodeBalancers on this account.
      */
-    nodebalancer?: Array<{
+    nodebalancer: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * __Read-only__ The name of the entity this grant applies to. This is only for display purposes.
          */
-        readonly label?: string;
+        readonly label: string;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants this User has for individual StackScripts on this account.
      */
-    stackscript?: Array<{
+    stackscript: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * __Read-only__ The name of the entity this grant applies to. This is only for display purposes.
          */
-        readonly label?: string;
+        readonly label: string;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants this user has individual Block Storage Volumes on this account.
      */
-    volume?: Array<{
+    volume: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * __Read-only__ The name of the entity this grant applies to. This is only for display purposes.
          */
-        readonly label?: string;
+        readonly label: string;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants this user has individual Virtual Private Clouds (VPCs) on this account.
      */
-    vpc?: Array<{
+    vpc: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * __Read-only__ The name of the entity this grant applies to. This is only for display purposes.
          */
-        readonly label?: string;
+        readonly label: string;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
 };
 
@@ -2323,44 +2323,44 @@ export type Invoice = {
     /**
      * __Filterable__, __Read-only__ The source of service charges for this invoice. A value of `akamai` indicates an invoice generated according to the terms of an agreement between the customer and Akamai. A value of `linode` indicates an invoice was generated according to the default terms, prices, and discounts.
      */
-    readonly billing_source?: 'akamai' | 'linode';
+    readonly billing_source: 'akamai' | 'linode';
     /**
      * __Filterable__, __Read-only__ When this Invoice was generated.
      */
-    readonly date?: string;
+    readonly date: string;
     /**
      * __Read-only__ The Invoice's unique ID.
      */
-    readonly id?: number;
+    readonly id: number;
     /**
      * __Filterable__, __Read-only__ The Invoice's display label.
      */
-    readonly label?: string;
+    readonly label: string;
     /**
      * __Read-only__ The amount of the Invoice before taxes in US Dollars.
      */
-    readonly subtotal?: number;
+    readonly subtotal: number;
     /**
      * __Read-only__ The amount of tax levied on the Invoice in US Dollars.
      */
-    readonly tax?: number;
+    readonly tax: number;
     /**
      * __Read-only__ The amount of tax broken down into subtotals by source.
      */
-    readonly tax_summary?: Array<{
+    readonly tax_summary: Array<{
         /**
          * The source of this tax subtotal.
          */
-        name?: string;
+        name: string;
         /**
          * The amount of tax subtotal attributable to this source.
          */
-        tax?: number;
+        tax: number;
     }>;
     /**
      * __Filterable__, __Read-only__ The amount of the Invoice after taxes in US Dollars.
      */
-    readonly total?: number;
+    readonly total: number;
 };
 
 /**
@@ -2370,45 +2370,45 @@ export type InvoiceItem = {
     /**
      * __Read-only__ The price, in US dollars, of the Invoice Item. Equal to the unit price multiplied by quantity.
      */
-    readonly amount?: number;
+    readonly amount: number;
     /**
      * __Read-only__ The date the Invoice Item started, based on month.
      */
-    readonly from?: string;
+    readonly from: string;
     /**
      * __Read-only__ The Invoice Item's display label.
      */
-    readonly label?: string;
+    readonly label: string;
     /**
      * __Read-only__ The quantity of this Item for the specified Invoice.
      */
-    readonly quantity?: number;
+    readonly quantity: number;
     /**
      * __Read-only__ The ID of the applicable Region associated with this Invoice Item.
      *
      * `null` if there is no applicable Region.
      */
-    readonly region?: string | null;
+    readonly region: string | null;
     /**
      * __Read-only__ The amount of tax levied on this Item in US Dollars.
      */
-    readonly tax?: number;
+    readonly tax: number;
     /**
      * __Read-only__ The date the Invoice Item ended, based on month.
      */
-    readonly to?: string;
+    readonly to: string;
     /**
      * __Read-only__ The price of this Item after taxes in US Dollars.
      */
-    readonly total?: number;
+    readonly total: number;
     /**
      * __Read-only__ The type of service, ether `hourly` or `misc`.
      */
-    readonly type?: 'hourly' | 'misc';
+    readonly type: 'hourly' | 'misc';
     /**
      * __Read-only__ The monthly service fee in US dollars for this item.
      */
-    readonly unit_price?: string;
+    readonly unit_price: string;
 };
 
 /**
@@ -2423,11 +2423,11 @@ export type LastLogin = {
     /**
      * __Read-only__ The date and time of this user's most recent login attempt.
      */
-    readonly login_datetime?: string;
+    readonly login_datetime: string;
     /**
      * __Read-only__ The result of this user's most recent login attempt, either `successful` or `failed`.
      */
-    readonly status?: 'successful' | 'failed';
+    readonly status: 'successful' | 'failed';
 } | null;
 
 /**
@@ -2437,27 +2437,27 @@ export type Login = {
     /**
      * __Read-only__ When the login was initiated.
      */
-    readonly datetime?: string;
+    readonly datetime: string;
     /**
      * __Read-only__ The unique ID of this login object.
      */
-    readonly id?: number;
+    readonly id: number;
     /**
      * __Read-only__ The remote IP address that requested the login.
      */
-    readonly ip?: string;
+    readonly ip: string;
     /**
      * __Read-only__ True if the User that attempted the login was a restricted User, false otherwise.
      */
-    readonly restricted?: boolean;
+    readonly restricted: boolean;
     /**
      * __Read-only__ Whether the login attempt was `successful` or if it `failed`.
      */
-    readonly status?: 'successful' | 'failed';
+    readonly status: 'successful' | 'failed';
     /**
      * __Read-only__ The username of the User that attempted the login.
      */
-    readonly username?: string;
+    readonly username: string;
 };
 
 /**
@@ -2471,36 +2471,36 @@ export type Maintenance = {
      *
      * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and single ISO 8601 timestamp. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
      */
-    complete_time?: string | null;
+    complete_time: string | null;
     /**
      * Indicates either `scheduled` maintenance events or `emergency` maintenance.
      */
-    description?: 'scheduled' | 'emergency';
+    description: 'scheduled' | 'emergency';
     /**
      * The entity affected by the maintenance.
      */
-    entity?: {
+    entity: {
         /**
          * The unique identifier of the entity targeted by the maintenance.
          */
-        id?: number;
+        id: number;
         /**
          * The name of the entity targeted by the maintenance.
          */
-        label?: string;
+        label: string;
         /**
          * The type of entity.
          */
-        type?: string;
+        type: string;
         /**
          * A combination of the API operation prefix and the entity's `id` that can be used to review the entity.
          */
-        url?: string;
+        url: string;
     };
     /**
      * __Filterable__ The policy (such as `linode/migrate` or `linode/power_off_on`) applied to this maintenance.
      */
-    maintenance_policy_set?: string;
+    maintenance_policy_set: string;
     /**
      * __Filterable__ The earliest time when the maintenance can start. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
      *
@@ -2508,15 +2508,15 @@ export type Maintenance = {
      *
      * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and single ISO 8601 timestamp. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
      */
-    not_before?: string;
+    not_before: string;
     /**
      * The reason maintenance is being performed.
      */
-    reason?: string;
+    reason: string;
     /**
      * The origin of the maintenance. A `platform` source indicates that the maintenance was initiated by Akamai. A `user` source indicates that the maintenance was initiated by the user.
      */
-    source?: 'platform' | 'user';
+    source: 'platform' | 'user';
     /**
      * __Filterable__ The time the maintenance started. This will be `null` if the maintenance has not yet started. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
      *
@@ -2524,15 +2524,15 @@ export type Maintenance = {
      *
      * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and single ISO 8601 timestamp. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
      */
-    start_time?: string | null;
+    start_time: string | null;
     /**
      * __Filterable__ The maintenance status. Maintenance progress follows the sequence `pending`, `scheduled`, `started`, `in_progress`, and `completed`. If the maintenance was canceled, the status will be `canceled`. A `scheduled` status is unique to Linodes that require a reboot for [QEMU maintenance](https://techdocs.akamai.com/linode-api/reference/reboot-your-linodes-for-qemu-maintenance).
      */
-    status?: 'pending' | 'scheduled' | 'started' | 'in_progress' | 'completed' | 'canceled';
+    status: 'pending' | 'scheduled' | 'started' | 'in_progress' | 'completed' | 'canceled';
     /**
      * __Filterable__ The type of maintenance. For most maintenances, this is set to `auto`. A value of `reboot` indicates only a reboot is performed as part of this maintenance. Other values include `cold_migration`, `live_migration`, `warm_migration`, and `volume_migration`, though these are typically not used.
      */
-    type?: 'reboot' | 'cold_migration' | 'live_migration' | 'warm_migration' | 'volume_migration' | 'auto';
+    type: 'reboot' | 'cold_migration' | 'live_migration' | 'warm_migration' | 'volume_migration' | 'auto';
     /**
      * __Filterable__ The start time for the maintenance. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
      *
@@ -2540,7 +2540,7 @@ export type Maintenance = {
      *
      * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and single ISO 8601 timestamp. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
      */
-    when?: string;
+    when: string;
 };
 
 /**
@@ -2550,15 +2550,15 @@ export type Notification = {
     /**
      * A full description of this notification, in markdown format. Not all notifications include a `body`. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
      */
-    body?: string | null;
+    body: string | null;
     /**
      * Detailed information about the notification. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
      */
-    entity?: {
+    entity: {
         /**
          * The unique ID of the notification's entity, based on the entity type. Returns `null` for an `account` or `promotion` entity.
          */
-        id?: number | null;
+        id: number | null;
         /**
          * The current name of this notification's entity. Returns `null` for the following `entity` types:
          *
@@ -2568,28 +2568,28 @@ export type Notification = {
          *
          * - `region`
          */
-        label?: string | null;
+        label: string | null;
         /**
          * __Filterable__ The type of entity this notification relates to. An entity can be product or service-specific, such as a `linode`, `loadbalancers`, or `nodebalancer`. It can apply to a specific component, such as your `account`, a specific `promotion` your participating in, a data center (`region`) where you're using services, a transfer from one component to another (an `entity_transfer`), a support `ticket` you've opened, or a `volume` on a specific Linode.
          */
-        type?: 'account' | 'entity_transfer' | 'linode' | 'loadbalancers' | 'nodebalancer' | 'promotion' | 'region' | 'ticket' | 'volume';
+        type: 'account' | 'entity_transfer' | 'linode' | 'loadbalancers' | 'nodebalancer' | 'promotion' | 'region' | 'ticket' | 'volume';
         /**
          * The URL where you can access the notification's object. The URL is relative to the domain where you retrieved the notification. This value is `null` for the `promotion` entity type.
          */
-        url?: string | null;
+        url: string | null;
     } | null;
     /**
      * A short description of this notification.
      */
-    label?: string;
+    label: string;
     /**
      * A human-readable description of the notification.
      */
-    message?: string;
+    message: string;
     /**
      * The severity of this notification, either `minor`, `major`, or `critical`. This field determines how prominently the notification is displayed and the color of the display text.
      */
-    severity?: 'minor' | 'major' | 'critical';
+    severity: 'minor' | 'major' | 'critical';
     /**
      * __Filterable__ The type of notification, either `migration_scheduled`, `migration_imminent`, `migration_pending`, `reboot_scheduled`, `outage`, `payment_due`, `ticket_important`, `ticket_abuse`, `notice`, `maintenance`, `maintenance_scheduled`, `promotion`, `security_reboot_maintenance_scheduled`, or `tax_id_verifying`.
      *
@@ -2597,15 +2597,15 @@ export type Notification = {
      * >
      * > A `security_reboot_maintenance_scheduled` event is a global notice that a Linode needs to be rebooted for QEMU upgrade maintenance. Have a look at [this workflow](https://techdocs.akamai.com/linode-api/reference/reboot-your-linodes-for-qemu-maintenance) for guidance on reboooting your Linodes for this maintenance.
      */
-    type?: 'migration_scheduled' | 'migration_imminent' | 'migration_pending' | 'reboot_scheduled' | 'outage' | 'payment_due' | 'ticket_important' | 'ticket_abuse' | 'notice' | 'maintenance' | 'maintenance_scheduled' | 'promotion' | 'security_reboot_maintenance_scheduled' | 'tax_id_verifying';
+    type: 'migration_scheduled' | 'migration_imminent' | 'migration_pending' | 'reboot_scheduled' | 'outage' | 'payment_due' | 'ticket_important' | 'ticket_abuse' | 'notice' | 'maintenance' | 'maintenance_scheduled' | 'promotion' | 'security_reboot_maintenance_scheduled' | 'tax_id_verifying';
     /**
      * If this notification has a duration, this is when the event or action will complete. For example, if there's scheduled maintenance for one of our systems, `until` represents the end of the maintenance window. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
      */
-    until?: string | null;
+    until: string | null;
     /**
      * If this notification is for an event in the future, this specifies when the action occurs. For example, if a compute instance needs to migrate in response to a security advisory, this field sets the approximate time the compute instance will be taken offline for migration. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
      */
-    when?: string | null;
+    when: string | null;
 };
 
 /**
@@ -2615,31 +2615,31 @@ export type OauthClient = {
     /**
      * __Read-only__ The OAuth Client ID.  This is used to identify the client, and is a publicly known value (it is not a secret).
      */
-    readonly id?: string;
+    readonly id: string;
     /**
      * __Filterable__ The name of this application.  This will be presented to users when they are asked to grant it access to their Account.
      */
-    label?: string;
+    label: string;
     /**
      * __Filterable__ If this is a public or private OAuth Client.  Public clients have a slightly different authentication workflow than private clients.  See the [OAuth spec](https://oauth.net/2/) for more details.
      */
-    public?: boolean;
+    public: boolean;
     /**
      * The location a successful log in from [login.linode.com](https://login.linode.com) should be redirected to for this client.  The receiver of this redirect should be ready to accept an OAuth exchange code and finish the OAuth exchange.
      */
-    redirect_uri?: string;
+    redirect_uri: string;
     /**
      * __Read-only__ The OAuth Client secret, used in the OAuth exchange.  This is returned as `<REDACTED>` except when an OAuth Client is created or its secret is reset.  This is a secret, and should not be shared or disclosed publicly.
      */
-    readonly secret?: string;
+    readonly secret: string;
     /**
      * __Read-only__ The status of this application, either `active` (default), `disabled`, or `suspended`.
      */
-    readonly status?: 'active' | 'disabled' | 'suspended';
+    readonly status: 'active' | 'disabled' | 'suspended';
     /**
      * __Read-only__ The URL where this client's thumbnail may be viewed, or `null` if this client does not have a thumbnail set.
      */
-    readonly thumbnail_url?: string | null;
+    readonly thumbnail_url: string | null;
 };
 
 /**
@@ -2664,15 +2664,15 @@ export type Payment = {
     /**
      * __Filterable__, __Read-only__ When the payment was made.
      */
-    readonly date?: string;
+    readonly date: string;
     /**
      * __Read-only__ The unique ID of the payment.
      */
-    readonly id?: number;
+    readonly id: number;
     /**
      * __Filterable__, __Read-only__ The amount, in US dollars, of the payment.
      */
-    readonly usd?: number;
+    readonly usd: number;
 };
 
 /**
@@ -2682,106 +2682,106 @@ export type PaymentMethod = {
     /**
      * __Read-only__ When the payment method was added to the account.
      */
-    readonly created?: string;
+    readonly created: string;
     /**
      * Credit card
      *
      * Credit card information.
      */
-    data?: {
+    data: {
         /**
          * __Read-only__ The type of credit card.
          */
-        readonly card_type?: string;
+        readonly card_type: string;
         /**
          * __Read-only__ The expiration month and year of the credit card.
          */
-        readonly expiry?: string;
+        readonly expiry: string;
         /**
          * __Read-only__ The last four digits of the credit card number.
          */
-        readonly last_four?: string;
+        readonly last_four: string;
     };
     /**
      * The unique ID of this payment method.
      */
-    id?: number;
+    id: number;
     /**
      * Whether this payment method is the default method for automatically processing service charges.
      */
-    is_default?: boolean;
+    is_default: boolean;
     /**
      * The type of payment method. In this case, it's `credit_card`.
      */
-    type?: 'credit_card';
+    type: 'credit_card';
 } | {
     /**
      * __Read-only__ When the payment method was added to the account.
      */
-    readonly created?: string;
+    readonly created: string;
     /**
      * Google Pay
      *
      * Google Pay information.
      */
-    data?: {
+    data: {
         /**
          * __Read-only__ The type of credit card.
          */
-        readonly card_type?: string;
+        readonly card_type: string;
         /**
          * __Read-only__ The expiration month and year of the credit card.
          */
-        readonly expiry?: string;
+        readonly expiry: string;
         /**
          * __Read-only__ The last four digits of the credit card number.
          */
-        readonly last_four?: string;
+        readonly last_four: string;
     };
     /**
      * The unique ID of this payment method.
      */
-    id?: number;
+    id: number;
     /**
      * Whether this payment method is the default method for automatically processing service charges.
      */
-    is_default?: boolean;
+    is_default: boolean;
     /**
      * The type of payment method. In this case, it's `google_pay`.
      */
-    type?: 'google_pay';
+    type: 'google_pay';
 } | {
     /**
      * __Read-only__ When the payment method was added to the account.
      */
-    readonly created?: string;
+    readonly created: string;
     /**
      * Paypal
      *
      * PayPal information.
      */
-    data?: {
+    data: {
         /**
          * __Read-only__ The email address associated with your PayPal account.
          */
-        readonly email?: string;
+        readonly email: string;
         /**
          * __Read-only__ PayPal Merchant ID associated with your PayPal account.
          */
-        readonly paypal_id?: string;
+        readonly paypal_id: string;
     };
     /**
      * The unique ID of this payment method.
      */
-    id?: number;
+    id: number;
     /**
      * Whether this payment method is the default method for automatically processing service charges.
      */
-    is_default?: boolean;
+    is_default: boolean;
     /**
      * The type of payment method. In this case, it's `paypal`.
      */
-    type?: 'paypal';
+    type: 'paypal';
 };
 
 /**
@@ -2793,38 +2793,38 @@ export type PaymentMethodCreditCard = {
     /**
      * __Read-only__ When the payment method was added to the account.
      */
-    readonly created?: string;
+    readonly created: string;
     /**
      * Credit card
      *
      * Credit card information.
      */
-    data?: {
+    data: {
         /**
          * __Read-only__ The type of credit card.
          */
-        readonly card_type?: string;
+        readonly card_type: string;
         /**
          * __Read-only__ The expiration month and year of the credit card.
          */
-        readonly expiry?: string;
+        readonly expiry: string;
         /**
          * __Read-only__ The last four digits of the credit card number.
          */
-        readonly last_four?: string;
+        readonly last_four: string;
     };
     /**
      * The unique ID of this payment method.
      */
-    id?: number;
+    id: number;
     /**
      * Whether this payment method is the default method for automatically processing service charges.
      */
-    is_default?: boolean;
+    is_default: boolean;
     /**
      * The type of payment method. In this case, it's `credit_card`.
      */
-    type?: 'credit_card';
+    type: 'credit_card';
 };
 
 /**
@@ -2836,38 +2836,38 @@ export type PaymentMethodGooglePay = {
     /**
      * __Read-only__ When the payment method was added to the account.
      */
-    readonly created?: string;
+    readonly created: string;
     /**
      * Google Pay
      *
      * Google Pay information.
      */
-    data?: {
+    data: {
         /**
          * __Read-only__ The type of credit card.
          */
-        readonly card_type?: string;
+        readonly card_type: string;
         /**
          * __Read-only__ The expiration month and year of the credit card.
          */
-        readonly expiry?: string;
+        readonly expiry: string;
         /**
          * __Read-only__ The last four digits of the credit card number.
          */
-        readonly last_four?: string;
+        readonly last_four: string;
     };
     /**
      * The unique ID of this payment method.
      */
-    id?: number;
+    id: number;
     /**
      * Whether this payment method is the default method for automatically processing service charges.
      */
-    is_default?: boolean;
+    is_default: boolean;
     /**
      * The type of payment method. In this case, it's `google_pay`.
      */
-    type?: 'google_pay';
+    type: 'google_pay';
 };
 
 /**
@@ -2879,34 +2879,34 @@ export type PaymentMethodPaypal = {
     /**
      * __Read-only__ When the payment method was added to the account.
      */
-    readonly created?: string;
+    readonly created: string;
     /**
      * Paypal
      *
      * PayPal information.
      */
-    data?: {
+    data: {
         /**
          * __Read-only__ The email address associated with your PayPal account.
          */
-        readonly email?: string;
+        readonly email: string;
         /**
          * __Read-only__ PayPal Merchant ID associated with your PayPal account.
          */
-        readonly paypal_id?: string;
+        readonly paypal_id: string;
     };
     /**
      * The unique ID of this payment method.
      */
-    id?: number;
+    id: number;
     /**
      * Whether this payment method is the default method for automatically processing service charges.
      */
-    is_default?: boolean;
+    is_default: boolean;
     /**
      * The type of payment method. In this case, it's `paypal`.
      */
-    type?: 'paypal';
+    type: 'paypal';
 };
 
 /**
@@ -2936,11 +2936,11 @@ export type PaypalData = {
     /**
      * __Read-only__ The email address associated with your PayPal account.
      */
-    readonly email?: string;
+    readonly email: string;
     /**
      * __Read-only__ PayPal Merchant ID associated with your PayPal account.
      */
-    readonly paypal_id?: string;
+    readonly paypal_id: string;
 };
 
 /**
@@ -2961,11 +2961,11 @@ export type PostCancelAccount409 = {
     /**
      * Error details.
      */
-    errors?: Array<{
+    errors: Array<{
         /**
          * A string explaining that the account could not be canceled because there is an outstanding balance on the account that must be paid first.
          */
-        reason?: string;
+        reason: string;
     }>;
 };
 
@@ -2973,11 +2973,11 @@ export type PostCancelAccount504 = {
     /**
      * Error details.
      */
-    errors?: Array<{
+    errors: Array<{
         /**
          * A string explaining that the account is taking longer to close than expected.
          */
-        reason?: string;
+        reason: string;
     }>;
 };
 
@@ -2990,35 +2990,35 @@ export type Promotion = {
     /**
      * The amount available to spend per month.
      */
-    credit_monthly_cap?: string;
+    credit_monthly_cap: string;
     /**
      * The total amount of credit left for this promotion.
      */
-    credit_remaining?: string;
+    credit_remaining: string;
     /**
      * A detailed description of this promotion.
      */
-    description?: string;
+    description: string;
     /**
      * When this promotion's credits expire.
      */
-    expire_dt?: string;
+    expire_dt: string;
     /**
      * The location of an image for this promotion.
      */
-    image_url?: string;
+    image_url: string;
     /**
      * The service to which this promotion applies, either a specific service or `all` for any service. Specific services include `linode`, `longview`, `nodebalancer`, `objectstorage`, `blockstorage`, `backup`, `db_mysql`, `ip_v4`, `linode_disk`, `linode_memory`, `managed`, `placement_group`, and `transfer_tx`.
      */
-    service_type?: 'all' | 'backup' | 'blockstorage' | 'db_mysql' | 'ip_v4' | 'linode' | 'linode_disk' | 'linode_memory' | 'longview' | 'managed' | 'nodebalancer' | 'objectstorage' | 'placement_group' | 'transfer_tx';
+    service_type: 'all' | 'backup' | 'blockstorage' | 'db_mysql' | 'ip_v4' | 'linode' | 'linode_disk' | 'linode_memory' | 'longview' | 'managed' | 'nodebalancer' | 'objectstorage' | 'placement_group' | 'transfer_tx';
     /**
      * Short details of this promotion.
      */
-    summary?: string;
+    summary: string;
     /**
      * The amount of credit left for this month for this promotion.
      */
-    this_month_credit_remaining?: string;
+    this_month_credit_remaining: string;
 };
 
 /**
@@ -3028,7 +3028,7 @@ export type PropertiesEntities = {
     /**
      * An array containing the IDs of each of the Linodes included in this transfer.
      */
-    linodes?: Array<number>;
+    linodes: Array<number>;
 };
 
 /**
@@ -3048,27 +3048,27 @@ export type ProxyUserToken = {
     /**
      * __Filterable__, __Read-only__ The date and time this token was created.
      */
-    readonly created?: string;
+    readonly created: string;
     /**
      * __Read-only__ When this token expires, which is 15 minutes from the time of creation. Proxy user tokens can't be renewed. After this time, Akamai revokes the token and you need to generate a new one.
      */
-    readonly expiry?: string;
+    readonly expiry: string;
     /**
      * __Read-only__ The proxy user token's unique ID, which can be used to revoke it.
      */
-    readonly id?: number;
+    readonly id: number;
     /**
      * __Filterable__ The name of the token. The API automatically sets this to `<username>_<uid>_<time>`. It's composed of the `username` for your parent account user, the unique `uid` Akamai assigned to identify your user, and the `time` the API generated the token. This is for display purposes only, but you can use it to help track how you're using each proxy user token.
      */
-    label?: string;
+    label: string;
     /**
      * __Read-only__ The scopes this token was created with. Defaults to `*`. Proxy user tokens automatically inherit all the permissions of the proxy user.
      */
-    readonly scopes?: string;
+    readonly scopes: string;
     /**
      * __Read-only__ The proxy user token that can be used to access the API and CLI. After you [create](https://techdocs.akamai.com/linode-api/reference/post-child-account-token) a token, you can see the full token in the response. All other operations that contain this token only show the first 16 characters in their response.
      */
-    readonly token?: string;
+    readonly token: string;
 };
 
 /**
@@ -3124,24 +3124,24 @@ export type ServiceTransfer = {
     /**
      * When this transfer was created.
      */
-    created?: string;
+    created: string;
     /**
      * A collection of the services to include in this transfer request, separated by type.
      */
-    entities?: {
+    entities: {
         /**
          * An array containing the IDs of each of the Linodes included in this transfer.
          */
-        linodes?: Array<number>;
+        linodes: Array<number>;
     };
     /**
      * When this transfer expires. Transfers will automatically expire 24 hours after creation.
      */
-    expiry?: string;
+    expiry: string;
     /**
      * __Filterable__ If the requesting account created this transfer.
      */
-    is_sender?: boolean;
+    is_sender: boolean;
     /**
      * __Filterable__ The status of the transfer request.
      *
@@ -3158,15 +3158,15 @@ export type ServiceTransfer = {
      * - `stale`. The transfer has exceeded its expiration date. It can no longer be accepted or
      * canceled.
      */
-    status?: 'accepted' | 'canceled' | 'completed' | 'failed' | 'pending' | 'stale';
+    status: 'accepted' | 'canceled' | 'completed' | 'failed' | 'pending' | 'stale';
     /**
      * The token used to identify and accept or cancel this transfer.
      */
-    token?: string;
+    token: string;
     /**
      * When this transfer was last updated.
      */
-    updated?: string;
+    updated: string;
 };
 
 /**
@@ -3209,36 +3209,36 @@ export type Transfer = {
     /**
      * __Read-only__ The amount of your transfer pool that is billable this billing cycle.
      */
-    readonly billable?: number;
+    readonly billable: number;
     /**
      * __Read-only__ The amount of network usage allowed this billing cycle.
      */
-    readonly quota?: number;
+    readonly quota: number;
     /**
      * Region transfer details.
      */
-    region_transfers?: Array<{
+    region_transfers: Array<{
         /**
          * __Read-only__ The amount of your transfer pool that is billable this billing cycle for this Region.
          */
-        readonly billable?: number;
+        readonly billable: number;
         /**
          * The region ID for this network utilization data.
          */
-        id?: string;
+        id: string;
         /**
          * __Read-only__ The amount of network usage allowed this billing cycle for this Region.
          */
-        readonly quota?: number;
+        readonly quota: number;
         /**
          * __Read-only__ The amount of network usage you have used this billing cycle for this Region.
          */
-        readonly used?: number;
+        readonly used: number;
     }>;
     /**
      * __Read-only__ The amount of network usage you have used this billing cycle.
      */
-    readonly used?: number;
+    readonly used: number;
 };
 
 /**
@@ -3248,28 +3248,28 @@ export type User = {
     /**
      * This user's email address. Akamai uses this address for account management communications.
      */
-    email?: string;
+    email: string;
     /**
      * __Read-only__ Details on this user's last login attempt. Returned as `null` if this user hasn't attempted a login since it was created. You can run the [List user logins](https://techdocs.akamai.com/linode-api/reference/get-account-logins) operation for additional login information.
      */
-    readonly last_login?: {
+    readonly last_login: {
         /**
          * __Read-only__ The date and time of this user's most recent login attempt.
          */
-        readonly login_datetime?: string;
+        readonly login_datetime: string;
         /**
          * __Read-only__ The result of this user's most recent login attempt, either `successful` or `failed`.
          */
-        readonly status?: 'successful' | 'failed';
+        readonly status: 'successful' | 'failed';
     } | null;
     /**
      * __Read-only__ When this user's current password was created. You initially create a password during the account sign-up process, and you can update it using the [Reset Password](https://login.linode.com/forgot/password) webpage. Returned as `null` if this user doesn't have a password set.
      */
-    readonly password_created?: string | null;
+    readonly password_created: string | null;
     /**
      * Defines user access to account. If `false`, the user is assigned the `account_admin` role. If `true`, the user's access is limited to selected roles.
      */
-    restricted?: boolean;
+    restricted: boolean;
     /**
      * __Read-only__ A list of the labels for SSH keys added by this user. Users can add keys with the [Add an SSH key](https://techdocs.akamai.com/linode-api/reference/post-add-ssh-key) operation. These keys are deployed when this user is included in the `authorized_users` field of the following requests:
      *
@@ -3279,15 +3279,15 @@ export type User = {
      *
      * - [Create a disk](https://techdocs.akamai.com/linode-api/reference/post-add-linode-disk)
      */
-    readonly ssh_keys?: Array<string>;
+    readonly ssh_keys: Array<string>;
     /**
      * __Read-only__ Whether this user has Two Factor Authentication (TFA) enabled. Run the [Create a two factor secret](https://techdocs.akamai.com/linode-api/reference/post-tfa-enable) operation to enable TFA.
      */
-    readonly tfa_enabled?: boolean;
+    readonly tfa_enabled: boolean;
     /**
      * When `true`, all users on the account must log in with two-factor authentication (2FA), except those exempted in [List TFA optional users](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users). When `false`, 2FA is optional for all users. Defaults to `false`.
      */
-    tfa_enforced?: boolean;
+    tfa_enforced: boolean;
     /**
      * __Read-only__ If the user belongs to a [parent or child account](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) relationship, this defines the user type in the respective account. Possible values include:
      *
@@ -3299,15 +3299,15 @@ export type User = {
      *
      * - `default`. This applies to all regular, non-parent-child account users.
      */
-    readonly user_type?: 'parent' | 'child' | 'delegate' | 'default';
+    readonly user_type: 'parent' | 'child' | 'delegate' | 'default';
     /**
      * __Filterable__ The name of this user. This user needs to use this value to log in. It may also display alongside actions this user performs, including events or public StackScripts.
      */
-    username?: string;
+    username: string;
     /**
      * __Read-only__ The [verified](https://techdocs.akamai.com/linode-api/reference/post-profile-phone-number-verify) phone number for this user profile. Returned as `null` if the user doesn't have a verified phone number.
      */
-    readonly verified_phone_number?: string | null;
+    readonly verified_phone_number: string | null;
 };
 
 /**
@@ -3325,7 +3325,7 @@ export type UserType = {
      *
      * - `default`. This applies to all regular, non-parent-child account users.
      */
-    readonly user_type?: 'parent' | 'child' | 'delegate' | 'default';
+    readonly user_type: 'parent' | 'child' | 'delegate' | 'default';
 };
 
 /**
@@ -3347,47 +3347,47 @@ export type XFilter = {
     /**
      * All conditions need to be true.
      */
-    '+and'?: Array<{
+    '+and': Array<{
         [key: string]: string;
     }>;
     /**
      * The provided string needs to be in the value.
      */
-    '+contains'?: string;
+    '+contains': string;
     /**
      * The value needs to be greater than the provided number.
      */
-    '+gt'?: number;
+    '+gt': number;
     /**
      * The value needs to be greater than or equal to the provided number.
      */
-    '+gte'?: number;
+    '+gte': number;
     /**
      * The value needs to be less than the provided number.
      */
-    '+lt'?: number;
+    '+lt': number;
     /**
      * The value needs to be less than or equal to the provided number.
      */
-    '+lte'?: number;
+    '+lte': number;
     /**
      * The provided string is left out of the results.
      */
-    '+neq'?: string;
+    '+neq': string;
     /**
      * At least one condition needs to be true.
      */
-    '+or'?: Array<{
+    '+or': Array<{
         [key: string]: string;
     }>;
     /**
      * Sort in ascending (`asc`) or descending (`desc`) order. This defaults to `asc`. Requires `+order_by`.
      */
-    '+order'?: 'asc' | 'desc';
+    '+order': 'asc' | 'desc';
     /**
      * Order results based on the provided attribute. The attribute needs to be filterable.
      */
-    '+order_by'?: string;
+    '+order_by': string;
 };
 
 /**
@@ -3406,39 +3406,39 @@ export type AccountWritable = {
     /**
      * The first line of this account's billing address.
      */
-    address_1?: string;
+    address_1: string;
     /**
      * The second line of this account's billing address.
      */
-    address_2?: string;
+    address_2: string;
     /**
      * The city for this account's `address`.
      */
-    city?: string;
+    city: string;
     /**
      * The company name assigned to this account. This value can't include the characters, `<` `>` `(` `)` `"` `=`.
      */
-    company?: string;
+    company: string;
     /**
      * The two-letter ISO 3166 country code for this account's `address`.
      */
-    country?: string;
+    country: string;
     /**
      * The email address of the person assigned to this account.
      */
-    email?: string;
+    email: string;
     /**
      * The first name of the person assigned to this account. This value can't include the characters, `<` `>` `(` `)` `"` `=`.
      */
-    first_name?: string;
+    first_name: string;
     /**
      * The last name of the person assigned to this account. This value can't include the characters, `<` `>` `(` `)` `"` `=`.
      */
-    last_name?: string;
+    last_name: string;
     /**
      * The phone number assigned to this account.
      */
-    phone?: string;
+    phone: string;
     /**
      * The state or province for the `address` set for your account, if applicable.
      *
@@ -3448,7 +3448,7 @@ export type AccountWritable = {
      *
      * - If outside the US or CA, this is the province associated with the account's `address`.
      */
-    state?: string;
+    state: string;
     /**
      * The tax identification number (TIN) assigned to this account, used for tax calculations. A TIN is set by the national authorities in your `country`, based on your `address_1`, and it may be named differently between countries. Set to an empty string (`""`) if a TIN doesn't apply or for countries that don't collect tax.
      *
@@ -3456,7 +3456,7 @@ export type AccountWritable = {
      * >
      * > This value is externally validated. If the validation is successful, a `tax_id_valid` [event](https://techdocs.akamai.com/linode-api/reference/get-events) is triggered. If unsuccessful, a `tax_id_invalid` event is triggered and an error response is issued for an operation that included it.
      */
-    tax_id?: string;
+    tax_id: string;
     /**
      * The zip code for this account's `address`.
      *
@@ -3464,7 +3464,7 @@ export type AccountWritable = {
      *
      * - It can't contain more than nine letter or number characters.
      */
-    zip?: string;
+    zip: string;
 };
 
 /**
@@ -3474,7 +3474,7 @@ export type AccountSettingsWritable = {
     /**
      * Account-wide backups default.  If `true`, all Linodes created will automatically be enrolled in the Backups service.  If `false`, Linodes will not be enrolled by default, but may still be enrolled on creation or later.
      */
-    backups_enabled?: boolean;
+    backups_enabled: boolean;
     /**
      * Defines if new Linodes can use legacy configuration interfaces:
      * - `legacy_config_only`. All new Linodes need to use legacy configuration interfaces. Previously created Linodes with Linode Interfaces can still exist. Linodes using legacy configuration interfaces can't be upgraded to use Linode Interfaces.
@@ -3482,26 +3482,26 @@ export type AccountSettingsWritable = {
      * - `linode_default_but_legacy_config_allowed`. New Linodes can use legacy configuration interfaces or Linode Interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use Linode Interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for new accounts.
      * - `linode_only`. All new Linodes need to use Linode Interfaces. Previously created Linodes with legacy configuration profile interfaces can still exist if they were created under a previous setting. Linodes using legacy configuration interfaces can be upgraded to Linode Interfaces.
      */
-    interfaces_for_new_linodes?: 'legacy_config_only' | 'legacy_config_default_but_linode_allowed' | 'linode_default_but_legacy_config_allowed' | 'linode_only';
+    interfaces_for_new_linodes: 'legacy_config_only' | 'legacy_config_default_but_linode_allowed' | 'linode_default_but_legacy_config_allowed' | 'linode_only';
     /**
      * Defines the default maintenance policy for new Linodes created on this account. Review [maintenance policy](https://techdocs.akamai.com/cloud-computing/docs/host-maintenance-policy) documentation for more details.
      */
-    maintenance_policy?: 'linode/migrate' | 'linode/power_off_on';
+    maintenance_policy: 'linode/migrate' | 'linode/power_off_on';
     /**
      * Enables network helper across all users by default for new Linodes and Linode Configs.
      */
-    network_helper?: boolean;
+    network_helper: boolean;
     /**
      * When `true`, all users on the account must log in with two-factor authentication (2FA), except those exempted in [List 2FA optional users](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users). When `false`, 2FA is optional for all users. Defaults to `false`.
      */
-    tfa_enforced?: boolean;
+    tfa_enforced: boolean;
 };
 
 export type AddedGetAccountLogins200Writable = {
     /**
      * A previous successful login for a user.
      */
-    data?: Array<{
+    data: Array<{
         [key: string]: never;
     }>;
 };
@@ -3510,7 +3510,7 @@ export type AddedGetAvailability200Writable = {
     /**
      * A list of objects returned for a response.
      */
-    data?: Array<{
+    data: Array<{
         [key: string]: never;
     }>;
 };
@@ -3519,43 +3519,43 @@ export type AddedGetChildAccounts200Writable = {
     /**
      * Child account object.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * __Filterable__ First line of this child account's billing address.
          */
-        address_1?: string;
+        address_1: string;
         /**
          * __Filterable__ Second line of this child account's billing address, if applicable.
          */
-        address_2?: string;
+        address_2: string;
         /**
          * __Filterable__ The city for this child account's billing address.
          */
-        city?: string;
+        city: string;
         /**
          * __Filterable__ The company name for the owner of this child account. It can't include any of these characters: `<` `>` `(` `)` `"` `=`. You can't change this value yourself. We use it to create the proxy users that a parent account uses to access a child account. Talk to your account team if you need to change this value.
          */
-        company?: string;
+        company: string;
         /**
          * __Filterable__ The two-letter ISO 3166 country code for this child account's billing address.
          */
-        country?: string;
+        country: string;
         /**
          * __Filterable__ The email address of the owner of this child account.
          */
-        email?: string;
+        email: string;
         /**
          * __Filterable__ The first name of the owner of this child account. It can't include any of these characters: `<` `>` `(` `)` `"` `=`.
          */
-        first_name?: string;
+        first_name: string;
         /**
          * __Filterable__ The last name of the owner of this child account. It can't include any of these characters: `<` `>` `(` `)` `"` `=`.
          */
-        last_name?: string;
+        last_name: string;
         /**
          * __Filterable__ The phone number for the owner of this child account.
          */
-        phone?: string;
+        phone: string;
         /**
          * __Filterable__ The state or province for the billing address (`address_1` and `address_2, if applicable`). If in the United States (US) or Canada (CA), this is the two-letter ISO 3166 State or Province code.
          *
@@ -3563,18 +3563,18 @@ export type AddedGetChildAccounts200Writable = {
          * >
          * > If this is a US military address, use state abbreviations (AA, AE, AP).
          */
-        state?: string;
+        state: string;
         /**
          * The tax identification number for this child account. Use this for tax calculations in some countries. If you live in a country that doesn't collect taxes, ensure this is an empty string (`""`).
          */
-        tax_id?: string;
+        tax_id: string;
         /**
          * __Filterable__ The postal code of this account's billing address. The following restrictions apply:
          *
          * - Can only contain ASCII letters, numbers, and dashes (`-`).
          * - Can't contain more than 10 letter or number characters.
          */
-        zip?: string;
+        zip: string;
     }>;
 };
 
@@ -3582,19 +3582,19 @@ export type AddedGetClients200Writable = {
     /**
      * A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * __Filterable__ The name of this application.  This will be presented to users when they are asked to grant it access to their Account.
          */
-        label?: string;
+        label: string;
         /**
          * __Filterable__ If this is a public or private OAuth Client.  Public clients have a slightly different authentication workflow than private clients.  See the [OAuth spec](https://oauth.net/2/) for more details.
          */
-        public?: boolean;
+        public: boolean;
         /**
          * The location a successful log in from [login.linode.com](https://login.linode.com) should be redirected to for this client.  The receiver of this redirect should be ready to accept an OAuth exchange code and finish the OAuth exchange.
          */
-        redirect_uri?: string;
+        redirect_uri: string;
     }>;
 };
 
@@ -3602,11 +3602,11 @@ export type AddedGetEnrolledBetaPrograms200Writable = {
     /**
      * A list of objects returned for a response.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * The unique identifier for the Beta program.
          */
-        id?: string;
+        id: string;
     }>;
 };
 
@@ -3614,28 +3614,28 @@ export type AddedGetEntityTransfers200Writable = {
     /**
      * A list of objects returned for a response.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * When this transfer was created.
          */
-        created?: string;
+        created: string;
         /**
          * A collection of the entities to include in this transfer request, separated by type.
          */
-        entities?: {
+        entities: {
             /**
              * An array containing the IDs of each of the Linodes included in this transfer.
              */
-            linodes?: Array<number>;
+            linodes: Array<number>;
         };
         /**
          * When this transfer expires. Transfers will automatically expire 24 hours after creation.
          */
-        expiry?: string;
+        expiry: string;
         /**
          * __Filterable__ If the requesting account created this transfer.
          */
-        is_sender?: boolean;
+        is_sender: boolean;
         /**
          * __Filterable__ The status of the transfer request.
          *
@@ -3651,15 +3651,15 @@ export type AddedGetEntityTransfers200Writable = {
          *
          * - `stale`. The transfer has exceeded its expiration date. It can no longer be accepted or canceled.
          */
-        status?: 'accepted' | 'canceled' | 'completed' | 'failed' | 'pending' | 'stale';
+        status: 'accepted' | 'canceled' | 'completed' | 'failed' | 'pending' | 'stale';
         /**
          * The token used to identify and accept or cancel this transfer.
          */
-        token?: string;
+        token: string;
         /**
          * When this transfer was last updated.
          */
-        updated?: string;
+        updated: string;
     }>;
 };
 
@@ -3667,7 +3667,7 @@ export type AddedGetInvoiceItems200Writable = {
     /**
      * The invoice details.
      */
-    data?: Array<{
+    data: Array<{
         [key: string]: never;
     }>;
 };
@@ -3676,7 +3676,7 @@ export type AddedGetInvoices200Writable = {
     /**
      * Account invoice details.
      */
-    data?: Array<{
+    data: Array<{
         [key: string]: never;
     }>;
 };
@@ -3685,19 +3685,19 @@ export type AddedGetNotifications200Writable = {
     /**
      * A list of objects returned for a response.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * A full description of this notification, in markdown format. Not all notifications include a `body`. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
          */
-        body?: string | null;
+        body: string | null;
         /**
          * Detailed information about the notification. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
          */
-        entity?: {
+        entity: {
             /**
              * The unique ID of the notification's entity, based on the entity type. Returns `null` for an `account` or `promotion` entity.
              */
-            id?: number | null;
+            id: number | null;
             /**
              * The current name of this notification's entity. Returns `null` for the following `entity` types:
              *
@@ -3707,28 +3707,28 @@ export type AddedGetNotifications200Writable = {
              *
              * - `region`
              */
-            label?: string | null;
+            label: string | null;
             /**
              * __Filterable__ The type of entity this notification relates to. An entity can be product or service-specific, such as a `linode`, `loadbalancers`, or `nodebalancer`. It can apply to a specific component, such as your `account`, a specific `promotion` your participating in, a data center (`region`) where you're using services, a transfer from one component to another (an `entity_transfer`), a support `ticket` you've opened, or a `volume` on a specific Linode.
              */
-            type?: 'account' | 'entity_transfer' | 'linode' | 'loadbalancers' | 'nodebalancer' | 'promotion' | 'region' | 'ticket' | 'volume';
+            type: 'account' | 'entity_transfer' | 'linode' | 'loadbalancers' | 'nodebalancer' | 'promotion' | 'region' | 'ticket' | 'volume';
             /**
              * The URL where you can access the notification's object. The URL is relative to the domain where you retrieved the notification. This value is `null` for the `promotion` entity type.
              */
-            url?: string | null;
+            url: string | null;
         } | null;
         /**
          * A short description of this notification.
          */
-        label?: string;
+        label: string;
         /**
          * A human-readable description of the notification.
          */
-        message?: string;
+        message: string;
         /**
          * The severity of this notification, either `minor`, `major`, or `critical`. This field determines how prominently the notification is displayed and the color of the display text.
          */
-        severity?: 'minor' | 'major' | 'critical';
+        severity: 'minor' | 'major' | 'critical';
         /**
          * __Filterable__ The type of notification, either `migration_scheduled`, `migration_imminent`, `migration_pending`, `reboot_scheduled`, `outage`, `payment_due`, `ticket_important`, `ticket_abuse`, `notice`, `maintenance`, `maintenance_scheduled`, `promotion`, `security_reboot_maintenance_scheduled`, or `tax_id_verifying`.
          *
@@ -3736,15 +3736,15 @@ export type AddedGetNotifications200Writable = {
          * >
          * > A `security_reboot_maintenance_scheduled` event is a global notice that a Linode needs to be rebooted for QEMU upgrade maintenance. Have a look at [this workflow](https://techdocs.akamai.com/linode-api/reference/reboot-your-linodes-for-qemu-maintenance) for guidance on reboooting your Linodes for this maintenance.
          */
-        type?: 'migration_scheduled' | 'migration_imminent' | 'migration_pending' | 'reboot_scheduled' | 'outage' | 'payment_due' | 'ticket_important' | 'ticket_abuse' | 'notice' | 'maintenance' | 'maintenance_scheduled' | 'promotion' | 'security_reboot_maintenance_scheduled' | 'tax_id_verifying';
+        type: 'migration_scheduled' | 'migration_imminent' | 'migration_pending' | 'reboot_scheduled' | 'outage' | 'payment_due' | 'ticket_important' | 'ticket_abuse' | 'notice' | 'maintenance' | 'maintenance_scheduled' | 'promotion' | 'security_reboot_maintenance_scheduled' | 'tax_id_verifying';
         /**
          * If this notification has a duration, this is when the event or action will complete. For example, if there's scheduled maintenance for one of our systems, `until` represents the end of the maintenance window. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
          */
-        until?: string | null;
+        until: string | null;
         /**
          * If this notification is for an event in the future, this specifies when the action occurs. For example, if a compute instance needs to migrate in response to a security advisory, this field sets the approximate time the compute instance will be taken offline for migration. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
          */
-        when?: string | null;
+        when: string | null;
     }>;
 };
 
@@ -3752,69 +3752,69 @@ export type AddedGetPaymentMethods200Writable = {
     /**
      * Payment Method Response Object.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * Credit card
          *
          * Credit card information.
          */
-        data?: {
+        data: {
             [key: string]: never;
         };
         /**
          * The unique ID of this payment method.
          */
-        id?: number;
+        id: number;
         /**
          * Whether this payment method is the default method for automatically processing service charges.
          */
-        is_default?: boolean;
+        is_default: boolean;
         /**
          * The type of payment method. In this case, it's `credit_card`.
          */
-        type?: 'credit_card';
+        type: 'credit_card';
     } | {
         /**
          * Google Pay
          *
          * Google Pay information.
          */
-        data?: {
+        data: {
             [key: string]: never;
         };
         /**
          * The unique ID of this payment method.
          */
-        id?: number;
+        id: number;
         /**
          * Whether this payment method is the default method for automatically processing service charges.
          */
-        is_default?: boolean;
+        is_default: boolean;
         /**
          * The type of payment method. In this case, it's `google_pay`.
          */
-        type?: 'google_pay';
+        type: 'google_pay';
     } | {
         /**
          * Paypal
          *
          * PayPal information.
          */
-        data?: {
+        data: {
             [key: string]: never;
         };
         /**
          * The unique ID of this payment method.
          */
-        id?: number;
+        id: number;
         /**
          * Whether this payment method is the default method for automatically processing service charges.
          */
-        is_default?: boolean;
+        is_default: boolean;
         /**
          * The type of payment method. In this case, it's `paypal`.
          */
-        type?: 'paypal';
+        type: 'paypal';
     }>;
 };
 
@@ -3822,7 +3822,7 @@ export type AddedGetPayments200Writable = {
     /**
      * Payments that have been posted to this account.
      */
-    data?: Array<{
+    data: Array<{
         [key: string]: never;
     }>;
 };
@@ -3831,28 +3831,28 @@ export type AddedGetServiceTransfers200Writable = {
     /**
      * A list of objects returned for a response.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * When this transfer was created.
          */
-        created?: string;
+        created: string;
         /**
          * A collection of the services to include in this transfer request, separated by type.
          */
-        entities?: {
+        entities: {
             /**
              * An array containing the IDs of each of the Linodes included in this transfer.
              */
-            linodes?: Array<number>;
+            linodes: Array<number>;
         };
         /**
          * When this transfer expires. Transfers will automatically expire 24 hours after creation.
          */
-        expiry?: string;
+        expiry: string;
         /**
          * __Filterable__ If the requesting account created this transfer.
          */
-        is_sender?: boolean;
+        is_sender: boolean;
         /**
          * __Filterable__ The status of the transfer request.
          *
@@ -3869,15 +3869,15 @@ export type AddedGetServiceTransfers200Writable = {
          * - `stale`. The transfer has exceeded its expiration date. It can no longer be accepted or
          * canceled.
          */
-        status?: 'accepted' | 'canceled' | 'completed' | 'failed' | 'pending' | 'stale';
+        status: 'accepted' | 'canceled' | 'completed' | 'failed' | 'pending' | 'stale';
         /**
          * The token used to identify and accept or cancel this transfer.
          */
-        token?: string;
+        token: string;
         /**
          * When this transfer was last updated.
          */
-        updated?: string;
+        updated: string;
     }>;
 };
 
@@ -3885,23 +3885,23 @@ export type AddedGetUsers200Writable = {
     /**
      * A list of objects returned for a response.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * This user's email address. Akamai uses this address for account management communications.
          */
-        email?: string;
+        email: string;
         /**
          * Defines user access to account. If `false`, the user is assigned the `account_admin` role. If `true`, the user's access is limited to selected roles.
          */
-        restricted?: boolean;
+        restricted: boolean;
         /**
          * When `true`, all users on the account must log in with two-factor authentication (2FA), except those exempted in [List TFA optional users](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users). When `false`, 2FA is optional for all users. Defaults to `false`.
          */
-        tfa_enforced?: boolean;
+        tfa_enforced: boolean;
         /**
          * __Filterable__ The name of this user. This user needs to use this value to log in. It may also display alongside actions this user performs, including events or public StackScripts.
          */
-        username?: string;
+        username: string;
     }>;
 };
 
@@ -3927,7 +3927,7 @@ export type AddedPostPayPalPayment200Writable = {
     /**
      * The paypal-generated ID for this Payment. Used when authorizing the Payment in PayPal's interface.
      */
-    payment_id?: string;
+    payment_id: string;
 };
 
 /**
@@ -3955,7 +3955,7 @@ export type BetaProgramEnrolledWritable = {
     /**
      * The unique identifier for the Beta program.
      */
-    id?: string;
+    id: string;
 };
 
 /**
@@ -3965,39 +3965,39 @@ export type ChildAccountWritable = {
     /**
      * __Filterable__ First line of this child account's billing address.
      */
-    address_1?: string;
+    address_1: string;
     /**
      * __Filterable__ Second line of this child account's billing address, if applicable.
      */
-    address_2?: string;
+    address_2: string;
     /**
      * __Filterable__ The city for this child account's billing address.
      */
-    city?: string;
+    city: string;
     /**
      * __Filterable__ The company name for the owner of this child account. It can't include any of these characters: `<` `>` `(` `)` `"` `=`. You can't change this value yourself. We use it to create the proxy users that a parent account uses to access a child account. Talk to your account team if you need to change this value.
      */
-    company?: string;
+    company: string;
     /**
      * __Filterable__ The two-letter ISO 3166 country code for this child account's billing address.
      */
-    country?: string;
+    country: string;
     /**
      * __Filterable__ The email address of the owner of this child account.
      */
-    email?: string;
+    email: string;
     /**
      * __Filterable__ The first name of the owner of this child account. It can't include any of these characters: `<` `>` `(` `)` `"` `=`.
      */
-    first_name?: string;
+    first_name: string;
     /**
      * __Filterable__ The last name of the owner of this child account. It can't include any of these characters: `<` `>` `(` `)` `"` `=`.
      */
-    last_name?: string;
+    last_name: string;
     /**
      * __Filterable__ The phone number for the owner of this child account.
      */
-    phone?: string;
+    phone: string;
     /**
      * __Filterable__ The state or province for the billing address (`address_1` and `address_2, if applicable`). If in the United States (US) or Canada (CA), this is the two-letter ISO 3166 State or Province code.
      *
@@ -4005,18 +4005,18 @@ export type ChildAccountWritable = {
      * >
      * > If this is a US military address, use state abbreviations (AA, AE, AP).
      */
-    state?: string;
+    state: string;
     /**
      * The tax identification number for this child account. Use this for tax calculations in some countries. If you live in a country that doesn't collect taxes, ensure this is an empty string (`""`).
      */
-    tax_id?: string;
+    tax_id: string;
     /**
      * __Filterable__ The postal code of this account's billing address. The following restrictions apply:
      *
      * - Can only contain ASCII letters, numbers, and dashes (`-`).
      * - Can't contain more than 10 letter or number characters.
      */
-    zip?: string;
+    zip: string;
 };
 
 /**
@@ -4026,30 +4026,30 @@ export type EventWritable = {
     /**
      * Additional information about the event. This can be a more detailed representation of an event that can help you diagnose non-obvious failures.
      */
-    message?: string | null;
+    message: string | null;
     /**
      * __Deprecated__ The operation that applied to this field has been decommissioned. It's always displayed as `false` in responses.
      *
      * @deprecated
      */
-    read?: boolean;
+    read: boolean;
 };
 
 export type EventsWritable = {
     /**
      * A specific event object.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * Additional information about the event. This can be a more detailed representation of an event that can help you diagnose non-obvious failures.
          */
-        message?: string | null;
+        message: string | null;
         /**
          * __Deprecated__ The operation that applied to this field has been decommissioned. It's always displayed as `false` in responses.
          *
          * @deprecated
          */
-        read?: boolean;
+        read: boolean;
     }>;
 };
 
@@ -4057,7 +4057,7 @@ export type GetMaintenance200Writable = {
     /**
      * Maintenance events for Linodes on this account.
      */
-    data?: Array<{
+    data: Array<{
         /**
          * __Filterable__ The time the maintenance completed. This will be `null` if the maintenance has not yet been completed. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
          *
@@ -4065,36 +4065,36 @@ export type GetMaintenance200Writable = {
          *
          * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and single ISO 8601 timestamp. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
          */
-        complete_time?: string | null;
+        complete_time: string | null;
         /**
          * Indicates either `scheduled` maintenance events or `emergency` maintenance.
          */
-        description?: 'scheduled' | 'emergency';
+        description: 'scheduled' | 'emergency';
         /**
          * The entity affected by the maintenance.
          */
-        entity?: {
+        entity: {
             /**
              * The unique identifier of the entity targeted by the maintenance.
              */
-            id?: number;
+            id: number;
             /**
              * The name of the entity targeted by the maintenance.
              */
-            label?: string;
+            label: string;
             /**
              * The type of entity.
              */
-            type?: string;
+            type: string;
             /**
              * A combination of the API operation prefix and the entity's `id` that can be used to review the entity.
              */
-            url?: string;
+            url: string;
         };
         /**
          * __Filterable__ The policy (such as `linode/migrate` or `linode/power_off_on`) applied to this maintenance.
          */
-        maintenance_policy_set?: string;
+        maintenance_policy_set: string;
         /**
          * __Filterable__ The earliest time when the maintenance can start. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
          *
@@ -4102,15 +4102,15 @@ export type GetMaintenance200Writable = {
          *
          * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and single ISO 8601 timestamp. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
          */
-        not_before?: string;
+        not_before: string;
         /**
          * The reason maintenance is being performed.
          */
-        reason?: string;
+        reason: string;
         /**
          * The origin of the maintenance. A `platform` source indicates that the maintenance was initiated by Akamai. A `user` source indicates that the maintenance was initiated by the user.
          */
-        source?: 'platform' | 'user';
+        source: 'platform' | 'user';
         /**
          * __Filterable__ The time the maintenance started. This will be `null` if the maintenance has not yet started. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
          *
@@ -4118,15 +4118,15 @@ export type GetMaintenance200Writable = {
          *
          * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and single ISO 8601 timestamp. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
          */
-        start_time?: string | null;
+        start_time: string | null;
         /**
          * __Filterable__ The maintenance status. Maintenance progress follows the sequence `pending`, `scheduled`, `started`, `in_progress`, and `completed`. If the maintenance was canceled, the status will be `canceled`. A `scheduled` status is unique to Linodes that require a reboot for [QEMU maintenance](https://techdocs.akamai.com/linode-api/reference/reboot-your-linodes-for-qemu-maintenance).
          */
-        status?: 'pending' | 'scheduled' | 'started' | 'in_progress' | 'completed' | 'canceled';
+        status: 'pending' | 'scheduled' | 'started' | 'in_progress' | 'completed' | 'canceled';
         /**
          * __Filterable__ The type of maintenance. For most maintenances, this is set to `auto`. A value of `reboot` indicates only a reboot is performed as part of this maintenance. Other values include `cold_migration`, `live_migration`, `warm_migration`, and `volume_migration`, though these are typically not used.
          */
-        type?: 'reboot' | 'cold_migration' | 'live_migration' | 'warm_migration' | 'volume_migration' | 'auto';
+        type: 'reboot' | 'cold_migration' | 'live_migration' | 'warm_migration' | 'volume_migration' | 'auto';
         /**
          * __Filterable__ The start time for the maintenance. This field is [filterable](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) based on these parameters:
          *
@@ -4134,7 +4134,7 @@ export type GetMaintenance200Writable = {
          *
          * - Pairs of operator string keys (`+or`, `+gt`, `+gte`, `+lt`, `+lte`, or `+neq`) and single ISO 8601 timestamp. The `+or` operator accepts an array of values that can consist of single date-time strings or dictionaries of inequality operator pairs.
          */
-        when?: string;
+        when: string;
     }>;
 };
 
@@ -4145,57 +4145,57 @@ export type GrantWritable = {
     /**
      * The unique identifier of the resource this grant applies to.
      */
-    id?: number;
+    id: number;
     /**
      * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
      */
-    permissions?: 'read_only' | 'read_write';
+    permissions: 'read_only' | 'read_write';
 };
 
 export type GrantsResponseWritable = {
     /**
      * The grants this user has for individual Managed Databases on this account.
      */
-    database?: Array<{
+    database: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants this user has for individual domains on this account.
      */
-    domain?: Array<{
+    domain: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants this user has for individual firewalls on this account.
      */
-    firewall?: Array<{
+    firewall: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants the user has to all resources on your account.
      */
-    global?: {
+    global: {
         /**
          * The level of access this user has to account-level actions, like billing information and user management.
          *
@@ -4207,152 +4207,152 @@ export type GrantsResponseWritable = {
          *
          * In the context of the [parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) feature, use the [Update a user's access level](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions) to manage delegate user's access.
          */
-        account_access?: 'read_only' | 'read_write';
+        account_access: 'read_only' | 'read_write';
         /**
          * Whether this user can add Managed Databases on the account.
          */
-        add_databases?: boolean;
+        add_databases: boolean;
         /**
          * Whether this user can add domains on the account.
          */
-        add_domains?: boolean;
+        add_domains: boolean;
         /**
          * Whether this user can add Firewalls on the account.
          */
-        add_firewalls?: boolean;
+        add_firewalls: boolean;
         /**
          * Whether this user can create images from disks on your Linodes, on the account.
          */
-        add_images?: boolean;
+        add_images: boolean;
         /**
          * Whether this user can create Linodes.
          */
-        add_linodes?: boolean;
+        add_linodes: boolean;
         /**
          * Whether this user can create Longview clients and view the current plan.
          */
-        add_longview?: boolean;
+        add_longview: boolean;
         /**
          * Whether this user can add NodeBalancers on the account.
          */
-        add_nodebalancers?: boolean;
+        add_nodebalancers: boolean;
         /**
          * Whether this user can add StackScripts on the account.
          */
-        add_stackscripts?: boolean;
+        add_stackscripts: boolean;
         /**
          * Whether this user can add volumes on the account.
          */
-        add_volumes?: boolean;
+        add_volumes: boolean;
         /**
          * Whether this user can add Virtual Private Clouds (VPCs) on the account.
          */
-        add_vpcs?: boolean;
+        add_vpcs: boolean;
         /**
          * Whether this user can cancel the entire account.
          */
-        cancel_account?: boolean;
+        cancel_account: boolean;
         /**
          * __Deprecated__ In order to provide a parent account user access to a child account, [add them to an account delegation](https://techdocs.akamai.com/linode-api/reference/put-iam-delegation-child-account-users). This is `null` for all non-parent accounts.
          *
          * @deprecated
          */
-        child_account_access?: boolean | null;
+        child_account_access: boolean | null;
         /**
          * Whether this user can manage your account's Longview subscription.
          */
-        longview_subscription?: boolean;
+        longview_subscription: boolean;
     };
     /**
      * The grants this user has for individual images on this account.
      */
-    image?: Array<{
+    image: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants this user has for individual Linodes on this account.
      */
-    linode?: Array<{
+    linode: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants this user has for individual Longview Clients on this account.
      */
-    longview?: Array<{
+    longview: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants this user has for individual NodeBalancers on this account.
      */
-    nodebalancer?: Array<{
+    nodebalancer: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants this User has for individual StackScripts on this account.
      */
-    stackscript?: Array<{
+    stackscript: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants this user has individual Block Storage Volumes on this account.
      */
-    volume?: Array<{
+    volume: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
     /**
      * The grants this user has individual Virtual Private Clouds (VPCs) on this account.
      */
-    vpc?: Array<{
+    vpc: Array<{
         /**
          * The unique identifier of the resource this grant applies to.
          */
-        id?: number;
+        id: number;
         /**
          * The level of access this user has to this entity, either `read_only` or `read_write`. If `null`, this user has no access.
          */
-        permissions?: 'read_only' | 'read_write';
+        permissions: 'read_only' | 'read_write';
     }>;
 };
 
@@ -4370,15 +4370,15 @@ export type OauthClientWritable = {
     /**
      * __Filterable__ The name of this application.  This will be presented to users when they are asked to grant it access to their Account.
      */
-    label?: string;
+    label: string;
     /**
      * __Filterable__ If this is a public or private OAuth Client.  Public clients have a slightly different authentication workflow than private clients.  See the [OAuth spec](https://oauth.net/2/) for more details.
      */
-    public?: boolean;
+    public: boolean;
     /**
      * The location a successful log in from [login.linode.com](https://login.linode.com) should be redirected to for this client.  The receiver of this redirect should be ready to accept an OAuth exchange code and finish the OAuth exchange.
      */
-    redirect_uri?: string;
+    redirect_uri: string;
 };
 
 /**
@@ -4390,63 +4390,63 @@ export type PaymentMethodWritable = {
      *
      * Credit card information.
      */
-    data?: {
+    data: {
         [key: string]: never;
     };
     /**
      * The unique ID of this payment method.
      */
-    id?: number;
+    id: number;
     /**
      * Whether this payment method is the default method for automatically processing service charges.
      */
-    is_default?: boolean;
+    is_default: boolean;
     /**
      * The type of payment method. In this case, it's `credit_card`.
      */
-    type?: 'credit_card';
+    type: 'credit_card';
 } | {
     /**
      * Google Pay
      *
      * Google Pay information.
      */
-    data?: {
+    data: {
         [key: string]: never;
     };
     /**
      * The unique ID of this payment method.
      */
-    id?: number;
+    id: number;
     /**
      * Whether this payment method is the default method for automatically processing service charges.
      */
-    is_default?: boolean;
+    is_default: boolean;
     /**
      * The type of payment method. In this case, it's `google_pay`.
      */
-    type?: 'google_pay';
+    type: 'google_pay';
 } | {
     /**
      * Paypal
      *
      * PayPal information.
      */
-    data?: {
+    data: {
         [key: string]: never;
     };
     /**
      * The unique ID of this payment method.
      */
-    id?: number;
+    id: number;
     /**
      * Whether this payment method is the default method for automatically processing service charges.
      */
-    is_default?: boolean;
+    is_default: boolean;
     /**
      * The type of payment method. In this case, it's `paypal`.
      */
-    type?: 'paypal';
+    type: 'paypal';
 };
 
 /**
@@ -4460,21 +4460,21 @@ export type PaymentMethodCreditCardWritable = {
      *
      * Credit card information.
      */
-    data?: {
+    data: {
         [key: string]: never;
     };
     /**
      * The unique ID of this payment method.
      */
-    id?: number;
+    id: number;
     /**
      * Whether this payment method is the default method for automatically processing service charges.
      */
-    is_default?: boolean;
+    is_default: boolean;
     /**
      * The type of payment method. In this case, it's `credit_card`.
      */
-    type?: 'credit_card';
+    type: 'credit_card';
 };
 
 /**
@@ -4488,21 +4488,21 @@ export type PaymentMethodGooglePayWritable = {
      *
      * Google Pay information.
      */
-    data?: {
+    data: {
         [key: string]: never;
     };
     /**
      * The unique ID of this payment method.
      */
-    id?: number;
+    id: number;
     /**
      * Whether this payment method is the default method for automatically processing service charges.
      */
-    is_default?: boolean;
+    is_default: boolean;
     /**
      * The type of payment method. In this case, it's `google_pay`.
      */
-    type?: 'google_pay';
+    type: 'google_pay';
 };
 
 /**
@@ -4516,21 +4516,21 @@ export type PaymentMethodPaypalWritable = {
      *
      * PayPal information.
      */
-    data?: {
+    data: {
         [key: string]: never;
     };
     /**
      * The unique ID of this payment method.
      */
-    id?: number;
+    id: number;
     /**
      * Whether this payment method is the default method for automatically processing service charges.
      */
-    is_default?: boolean;
+    is_default: boolean;
     /**
      * The type of payment method. In this case, it's `paypal`.
      */
-    type?: 'paypal';
+    type: 'paypal';
 };
 
 /**
@@ -4540,7 +4540,7 @@ export type ProxyUserTokenWritable = {
     /**
      * __Filterable__ The name of the token. The API automatically sets this to `<username>_<uid>_<time>`. It's composed of the `username` for your parent account user, the unique `uid` Akamai assigned to identify your user, and the `time` the API generated the token. This is for display purposes only, but you can use it to help track how you're using each proxy user token.
      */
-    label?: string;
+    label: string;
 };
 
 /**
@@ -4552,11 +4552,11 @@ export type TransferWritable = {
     /**
      * Region transfer details.
      */
-    region_transfers?: Array<{
+    region_transfers: Array<{
         /**
          * The region ID for this network utilization data.
          */
-        id?: string;
+        id: string;
     }>;
 };
 
@@ -4567,19 +4567,19 @@ export type UserWritable = {
     /**
      * This user's email address. Akamai uses this address for account management communications.
      */
-    email?: string;
+    email: string;
     /**
      * Defines user access to account. If `false`, the user is assigned the `account_admin` role. If `true`, the user's access is limited to selected roles.
      */
-    restricted?: boolean;
+    restricted: boolean;
     /**
      * When `true`, all users on the account must log in with two-factor authentication (2FA), except those exempted in [List TFA optional users](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users). When `false`, 2FA is optional for all users. Defaults to `false`.
      */
-    tfa_enforced?: boolean;
+    tfa_enforced: boolean;
     /**
      * __Filterable__ The name of this user. This user needs to use this value to log in. It may also display alongside actions this user performs, including events or public StackScripts.
      */
-    username?: string;
+    username: string;
 };
 
 /**

@@ -7,11 +7,11 @@ import * as z from 'zod';
  */
 export const accountSchema = z.object({
     active_promotions: z.array(z.object({
-        credit_monthly_cap: z.string().optional(),
-        credit_remaining: z.string().optional(),
-        description: z.string().optional(),
-        expire_dt: z.string().optional(),
-        image_url: z.string().optional(),
+        credit_monthly_cap: z.string(),
+        credit_remaining: z.string(),
+        description: z.string(),
+        expire_dt: z.string(),
+        image_url: z.string(),
         service_type: z.enum([
             'all',
             'backup',
@@ -27,64 +27,64 @@ export const accountSchema = z.object({
             'objectstorage',
             'placement_group',
             'transfer_tx'
-        ]).optional(),
-        summary: z.string().optional(),
-        this_month_credit_remaining: z.string().optional()
-    })).readonly().optional(),
-    active_since: z.string().readonly().optional(),
-    address_1: z.string().max(64).optional(),
-    address_2: z.string().max(64).optional(),
-    balance: z.number().readonly().optional(),
-    balance_uninvoiced: z.number().readonly().optional(),
-    billing_source: z.enum(['akamai', 'linode']).readonly().optional(),
-    capabilities: z.array(z.string()).readonly().optional(),
-    city: z.string().max(24).optional(),
-    company: z.string().max(128).optional(),
-    country: z.string().optional(),
+        ]),
+        summary: z.string(),
+        this_month_credit_remaining: z.string()
+    })).readonly(),
+    active_since: z.string().readonly(),
+    address_1: z.string().max(64),
+    address_2: z.string().max(64),
+    balance: z.number().readonly(),
+    balance_uninvoiced: z.number().readonly(),
+    billing_source: z.enum(['akamai', 'linode']).readonly(),
+    capabilities: z.array(z.string()).readonly(),
+    city: z.string().max(24),
+    company: z.string().max(128),
+    country: z.string(),
     credit_card: z.object({
-        expiry: z.string().nullish(),
-        last_four: z.string().nullish()
-    }).readonly().optional(),
-    email: z.string().max(128).optional(),
-    euuid: z.string().readonly().optional(),
-    first_name: z.string().max(50).optional(),
-    last_name: z.string().max(50).optional(),
-    phone: z.string().max(32).optional(),
-    state: z.string().max(24).optional(),
-    tax_id: z.string().max(25).optional(),
-    zip: z.string().optional()
+        expiry: z.string().nullable(),
+        last_four: z.string().nullable()
+    }).readonly(),
+    email: z.string().max(128),
+    euuid: z.string().readonly(),
+    first_name: z.string().max(50),
+    last_name: z.string().max(50),
+    phone: z.string().max(32),
+    state: z.string().max(24),
+    tax_id: z.string().max(25),
+    zip: z.string()
 });
 
 /**
  * Account Service Availability object.
  */
 export const accountAvailabilitySchema = z.object({
-    available: z.array(z.string()).readonly().optional(),
-    region: z.string().readonly().optional(),
-    unavailable: z.array(z.string()).readonly().optional()
+    available: z.array(z.string()).readonly(),
+    region: z.string().readonly(),
+    unavailable: z.array(z.string()).readonly()
 });
 
 /**
  * Account Settings object.
  */
 export const accountSettingsSchema = z.object({
-    backups_enabled: z.boolean().optional(),
+    backups_enabled: z.boolean(),
     interfaces_for_new_linodes: z.enum([
         'legacy_config_only',
         'legacy_config_default_but_linode_allowed',
         'linode_default_but_legacy_config_allowed',
         'linode_only'
-    ]).optional(),
-    longview_subscription: z.string().readonly().nullish(),
-    maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']).optional(),
-    managed: z.boolean().readonly().optional(),
-    network_helper: z.boolean().optional(),
+    ]),
+    longview_subscription: z.string().readonly().nullable(),
+    maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']),
+    managed: z.boolean().readonly(),
+    network_helper: z.boolean(),
     object_storage: z.enum([
         'disabled',
         'suspended',
         'active'
-    ]).readonly().optional().default('disabled'),
-    tfa_enforced: z.boolean().optional()
+    ]).readonly().default('disabled'),
+    tfa_enforced: z.boolean()
 });
 
 /**
@@ -94,100 +94,100 @@ export const addedEmptyObjSchema = z.record(z.string(), z.unknown());
 
 export const addedGetAccountLogins200Schema = z.object({
     data: z.array(z.object({
-        datetime: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        ip: z.string().readonly().optional(),
-        restricted: z.boolean().readonly().optional(),
-        status: z.enum(['successful', 'failed']).readonly().optional(),
-        username: z.string().readonly().optional()
-    })).optional(),
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
+        datetime: z.string().readonly(),
+        id: z.int().readonly(),
+        ip: z.string().readonly(),
+        restricted: z.boolean().readonly(),
+        status: z.enum(['successful', 'failed']).readonly(),
+        username: z.string().readonly()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 export const addedGetAvailability200Schema = z.object({
     data: z.array(z.object({
-        available: z.array(z.string()).readonly().optional(),
-        region: z.string().readonly().optional(),
-        unavailable: z.array(z.string()).readonly().optional()
-    })).optional(),
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
+        available: z.array(z.string()).readonly(),
+        region: z.string().readonly(),
+        unavailable: z.array(z.string()).readonly()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 export const addedGetChildAccounts200Schema = z.object({
     data: z.array(z.object({
-        active_since: z.string().readonly().optional(),
-        address_1: z.string().max(64).optional(),
-        address_2: z.string().max(64).optional(),
-        balance: z.number().readonly().optional(),
-        balance_uninvoiced: z.number().readonly().optional(),
-        billing_source: z.enum(['external']).readonly().optional(),
-        capabilities: z.array(z.string()).readonly().optional(),
-        city: z.string().max(24).optional(),
-        company: z.string().max(128).optional(),
-        country: z.string().optional(),
+        active_since: z.string().readonly(),
+        address_1: z.string().max(64),
+        address_2: z.string().max(64),
+        balance: z.number().readonly(),
+        balance_uninvoiced: z.number().readonly(),
+        billing_source: z.enum(['external']).readonly(),
+        capabilities: z.array(z.string()).readonly(),
+        city: z.string().max(24),
+        company: z.string().max(128),
+        country: z.string(),
         credit_card: z.object({
-            expiry: z.string().optional(),
-            last_four: z.string().optional()
-        }).readonly().optional(),
-        email: z.string().max(128).optional(),
-        euuid: z.string().readonly().optional(),
-        first_name: z.string().max(50).optional(),
-        last_name: z.string().max(50).optional(),
-        phone: z.string().max(32).optional(),
-        state: z.string().max(24).optional(),
-        tax_id: z.string().max(25).optional(),
-        zip: z.string().max(10).optional()
-    })).optional(),
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
+            expiry: z.string(),
+            last_four: z.string()
+        }).readonly(),
+        email: z.string().max(128),
+        euuid: z.string().readonly(),
+        first_name: z.string().max(50),
+        last_name: z.string().max(50),
+        phone: z.string().max(32),
+        state: z.string().max(24),
+        tax_id: z.string().max(25),
+        zip: z.string().max(10)
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 export const addedGetClients200Schema = z.object({
     data: z.array(z.object({
-        id: z.string().readonly().optional(),
-        label: z.string().min(1).max(512).optional(),
-        public: z.boolean().optional().default(false),
-        redirect_uri: z.string().optional(),
-        secret: z.string().readonly().optional(),
+        id: z.string().readonly(),
+        label: z.string().min(1).max(512),
+        public: z.boolean().default(false),
+        redirect_uri: z.string(),
+        secret: z.string().readonly(),
         status: z.enum([
             'active',
             'disabled',
             'suspended'
-        ]).readonly().optional(),
-        thumbnail_url: z.string().readonly().nullish()
-    })).optional(),
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
+        ]).readonly(),
+        thumbnail_url: z.string().readonly().nullable()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 export const addedGetEnrolledBetaPrograms200Schema = z.object({
     data: z.array(z.object({
-        description: z.string().readonly().nullish(),
-        ended: z.string().readonly().nullish(),
-        enrolled: z.string().readonly().optional(),
-        id: z.string().optional(),
-        label: z.string().readonly().optional(),
-        started: z.string().readonly().optional()
-    })).optional(),
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
+        description: z.string().readonly().nullable(),
+        ended: z.string().readonly().nullable(),
+        enrolled: z.string().readonly(),
+        id: z.string(),
+        label: z.string().readonly(),
+        started: z.string().readonly()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 export const addedGetEntityTransfers200Schema = z.object({
     data: z.array(z.object({
-        created: z.string().optional(),
+        created: z.string(),
         entities: z.object({
-            linodes: z.array(z.int()).optional()
-        }).optional(),
-        expiry: z.string().optional(),
-        is_sender: z.boolean().optional(),
+            linodes: z.array(z.int())
+        }),
+        expiry: z.string(),
+        is_sender: z.boolean(),
         status: z.enum([
             'accepted',
             'canceled',
@@ -195,58 +195,58 @@ export const addedGetEntityTransfers200Schema = z.object({
             'failed',
             'pending',
             'stale'
-        ]).optional(),
-        token: z.uuid().optional(),
-        updated: z.string().optional()
-    })).optional(),
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
+        ]),
+        token: z.uuid(),
+        updated: z.string()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 export const addedGetInvoiceItems200Schema = z.object({
     data: z.array(z.object({
-        amount: z.number().readonly().optional(),
-        from: z.string().readonly().optional(),
-        label: z.string().readonly().optional(),
-        quantity: z.int().readonly().optional(),
-        region: z.string().readonly().nullish(),
-        tax: z.number().readonly().optional(),
-        to: z.string().readonly().optional(),
-        total: z.number().readonly().optional(),
-        type: z.enum(['hourly', 'misc']).readonly().optional(),
-        unit_price: z.string().readonly().optional()
-    })).optional(),
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
+        amount: z.number().readonly(),
+        from: z.string().readonly(),
+        label: z.string().readonly(),
+        quantity: z.int().readonly(),
+        region: z.string().readonly().nullable(),
+        tax: z.number().readonly(),
+        to: z.string().readonly(),
+        total: z.number().readonly(),
+        type: z.enum(['hourly', 'misc']).readonly(),
+        unit_price: z.string().readonly()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 export const addedGetInvoices200Schema = z.object({
     data: z.array(z.object({
-        billing_source: z.enum(['akamai', 'linode']).readonly().optional(),
-        date: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        label: z.string().readonly().optional(),
-        subtotal: z.number().readonly().optional(),
-        tax: z.number().readonly().optional(),
+        billing_source: z.enum(['akamai', 'linode']).readonly(),
+        date: z.string().readonly(),
+        id: z.int().readonly(),
+        label: z.string().readonly(),
+        subtotal: z.number().readonly(),
+        tax: z.number().readonly(),
         tax_summary: z.array(z.object({
-            name: z.string().optional(),
-            tax: z.number().optional()
-        })).readonly().optional(),
-        total: z.number().readonly().optional()
-    })).optional(),
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
+            name: z.string(),
+            tax: z.number()
+        })).readonly(),
+        total: z.number().readonly()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 export const addedGetNotifications200Schema = z.object({
     data: z.array(z.object({
-        body: z.string().nullish(),
+        body: z.string().nullable(),
         entity: z.object({
-            id: z.int().nullish(),
-            label: z.string().nullish(),
+            id: z.int().nullable(),
+            label: z.string().nullable(),
             type: z.enum([
                 'account',
                 'entity_transfer',
@@ -257,16 +257,16 @@ export const addedGetNotifications200Schema = z.object({
                 'region',
                 'ticket',
                 'volume'
-            ]).optional(),
-            url: z.string().nullish()
-        }).nullish(),
-        label: z.string().optional(),
-        message: z.string().optional(),
+            ]),
+            url: z.string().nullable()
+        }).nullable(),
+        label: z.string(),
+        message: z.string(),
         severity: z.enum([
             'minor',
             'major',
             'critical'
-        ]).optional(),
+        ]),
         type: z.enum([
             'migration_scheduled',
             'migration_imminent',
@@ -282,74 +282,74 @@ export const addedGetNotifications200Schema = z.object({
             'promotion',
             'security_reboot_maintenance_scheduled',
             'tax_id_verifying'
-        ]).optional(),
-        until: z.string().nullish(),
-        when: z.string().nullish()
-    })).optional(),
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
+        ]),
+        until: z.string().nullable(),
+        when: z.string().nullable()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 export const addedGetPaymentMethods200Schema = z.object({
     data: z.array(z.union([
         z.object({
-            created: z.string().readonly().optional(),
+            created: z.string().readonly(),
             data: z.object({
-                card_type: z.string().readonly().optional(),
-                expiry: z.string().readonly().optional(),
-                last_four: z.string().readonly().optional()
-            }).optional(),
-            id: z.int().optional(),
-            is_default: z.boolean().optional(),
-            type: z.enum(['credit_card']).optional()
+                card_type: z.string().readonly(),
+                expiry: z.string().readonly(),
+                last_four: z.string().readonly()
+            }),
+            id: z.int(),
+            is_default: z.boolean(),
+            type: z.enum(['credit_card'])
         }),
         z.object({
-            created: z.string().readonly().optional(),
+            created: z.string().readonly(),
             data: z.object({
-                card_type: z.string().readonly().optional(),
-                expiry: z.string().readonly().optional(),
-                last_four: z.string().readonly().optional()
-            }).optional(),
-            id: z.int().optional(),
-            is_default: z.boolean().optional(),
-            type: z.enum(['google_pay']).optional()
+                card_type: z.string().readonly(),
+                expiry: z.string().readonly(),
+                last_four: z.string().readonly()
+            }),
+            id: z.int(),
+            is_default: z.boolean(),
+            type: z.enum(['google_pay'])
         }),
         z.object({
-            created: z.string().readonly().optional(),
+            created: z.string().readonly(),
             data: z.object({
-                email: z.string().readonly().optional(),
-                paypal_id: z.string().readonly().optional()
-            }).optional(),
-            id: z.int().optional(),
-            is_default: z.boolean().optional(),
-            type: z.enum(['paypal']).optional()
+                email: z.string().readonly(),
+                paypal_id: z.string().readonly()
+            }),
+            id: z.int(),
+            is_default: z.boolean(),
+            type: z.enum(['paypal'])
         })
-    ])).optional(),
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
+    ])),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 export const addedGetPayments200Schema = z.object({
     data: z.array(z.object({
-        date: z.string().readonly().optional(),
-        id: z.int().readonly().optional(),
-        usd: z.number().readonly().optional()
-    })).optional(),
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
+        date: z.string().readonly(),
+        id: z.int().readonly(),
+        usd: z.number().readonly()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 export const addedGetServiceTransfers200Schema = z.object({
     data: z.array(z.object({
-        created: z.string().optional(),
+        created: z.string(),
         entities: z.object({
-            linodes: z.array(z.int()).optional()
-        }).optional(),
-        expiry: z.string().optional(),
-        is_sender: z.boolean().optional(),
+            linodes: z.array(z.int())
+        }),
+        expiry: z.string(),
+        is_sender: z.boolean(),
         status: z.enum([
             'accepted',
             'canceled',
@@ -357,46 +357,46 @@ export const addedGetServiceTransfers200Schema = z.object({
             'failed',
             'pending',
             'stale'
-        ]).optional(),
-        token: z.uuid().optional(),
-        updated: z.string().optional()
-    })).optional(),
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
+        ]),
+        token: z.uuid(),
+        updated: z.string()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 export const addedGetUsers200Schema = z.object({
     data: z.array(z.object({
-        email: z.email().optional(),
+        email: z.email(),
         last_login: z.object({
-            login_datetime: z.string().readonly().optional(),
-            status: z.enum(['successful', 'failed']).readonly().optional()
-        }).readonly().nullish(),
-        password_created: z.string().readonly().nullish(),
-        restricted: z.boolean().optional(),
-        ssh_keys: z.array(z.string()).readonly().optional(),
-        tfa_enabled: z.boolean().readonly().optional(),
-        tfa_enforced: z.boolean().optional(),
+            login_datetime: z.string().readonly(),
+            status: z.enum(['successful', 'failed']).readonly()
+        }).readonly().nullable(),
+        password_created: z.string().readonly().nullable(),
+        restricted: z.boolean(),
+        ssh_keys: z.array(z.string()).readonly(),
+        tfa_enabled: z.boolean().readonly(),
+        tfa_enforced: z.boolean(),
         user_type: z.enum([
             'parent',
             'child',
             'delegate',
             'default'
-        ]).readonly().optional(),
-        username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/).optional(),
-        verified_phone_number: z.string().readonly().nullish()
+        ]).readonly(),
+        username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/),
+        verified_phone_number: z.string().readonly().nullable()
     }).and(z.object({
         user_type: z.enum([
             'parent',
             'child',
             'delegate',
             'default'
-        ]).readonly().optional()
-    }))).optional(),
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
+        ]).readonly()
+    }))),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 /**
@@ -407,11 +407,11 @@ export const addedPostBetaProgramSchema = z.object({
 });
 
 export const addedPostCancelAccountSchema = z.object({
-    comments: z.string().optional()
+    comments: z.string()
 });
 
 export const addedPostCancelAccount200Schema = z.object({
-    survey_link: z.string().optional()
+    survey_link: z.string()
 });
 
 /**
@@ -433,18 +433,18 @@ export const addedPostClientSchema = z.object({
 
 export const addedPostEntityTransferSchema = z.object({
     entities: z.object({
-        linodes: z.array(z.int()).optional()
+        linodes: z.array(z.int())
     })
 });
 
 export const addedPostPayPalPayment200Schema = z.object({
-    checkout_token: z.string().readonly().optional(),
-    payment_id: z.string().optional()
+    checkout_token: z.string().readonly(),
+    payment_id: z.string()
 });
 
 export const addedPostPaymentSchema = z.object({
-    payment_method_id: z.int().optional(),
-    usd: z.string().regex(/^\$?\d+\.\d{2}$/).optional()
+    payment_method_id: z.int(),
+    usd: z.string().regex(/^\$?\d+\.\d{2}$/)
 });
 
 /**
@@ -467,7 +467,7 @@ export const addedPostPromoCreditSchema = z.object({
 
 export const addedPostServiceTransferSchema = z.object({
     entities: z.object({
-        linodes: z.array(z.int()).optional()
+        linodes: z.array(z.int())
     })
 });
 
@@ -477,8 +477,8 @@ export const addedPostServiceTransferSchema = z.object({
 export const addedPostUserSchema = z.object({
     email: z.email(),
     last_login: z.object({
-        login_datetime: z.string().readonly().optional(),
-        status: z.enum(['successful', 'failed']).readonly().optional()
+        login_datetime: z.string().readonly(),
+        status: z.enum(['successful', 'failed']).readonly()
     }).readonly().nullish(),
     password_created: z.string().readonly().nullish(),
     restricted: z.boolean().optional(),
@@ -492,50 +492,50 @@ export const addedPostUserSchema = z.object({
  * Acknowledgment status for agreements on your account. When acknowledging any agreements, set them to `true` and omit any remainders.
  */
 export const agreementsSchema = z.object({
-    billing_agreement: z.boolean().optional(),
-    eu_model: z.boolean().optional(),
-    master_service_agreement: z.boolean().optional(),
-    privacy_policy: z.boolean().optional()
+    billing_agreement: z.boolean(),
+    eu_model: z.boolean(),
+    master_service_agreement: z.boolean(),
+    privacy_policy: z.boolean()
 });
 
 /**
  * An object representing an enrolled Beta program for your account.
  */
 export const betaProgramEnrolledSchema = z.object({
-    description: z.string().readonly().nullish(),
-    ended: z.string().readonly().nullish(),
-    enrolled: z.string().readonly().optional(),
-    id: z.string().optional(),
-    label: z.string().readonly().optional(),
-    started: z.string().readonly().optional()
+    description: z.string().readonly().nullable(),
+    ended: z.string().readonly().nullable(),
+    enrolled: z.string().readonly(),
+    id: z.string(),
+    label: z.string().readonly(),
+    started: z.string().readonly()
 });
 
 /**
  * Child account object.
  */
 export const childAccountSchema = z.object({
-    active_since: z.string().readonly().optional(),
-    address_1: z.string().max(64).optional(),
-    address_2: z.string().max(64).optional(),
-    balance: z.number().readonly().optional(),
-    balance_uninvoiced: z.number().readonly().optional(),
-    billing_source: z.enum(['external']).readonly().optional(),
-    capabilities: z.array(z.string()).readonly().optional(),
-    city: z.string().max(24).optional(),
-    company: z.string().max(128).optional(),
-    country: z.string().optional(),
+    active_since: z.string().readonly(),
+    address_1: z.string().max(64),
+    address_2: z.string().max(64),
+    balance: z.number().readonly(),
+    balance_uninvoiced: z.number().readonly(),
+    billing_source: z.enum(['external']).readonly(),
+    capabilities: z.array(z.string()).readonly(),
+    city: z.string().max(24),
+    company: z.string().max(128),
+    country: z.string(),
     credit_card: z.object({
-        expiry: z.string().optional(),
-        last_four: z.string().optional()
-    }).readonly().optional(),
-    email: z.string().max(128).optional(),
-    euuid: z.string().readonly().optional(),
-    first_name: z.string().max(50).optional(),
-    last_name: z.string().max(50).optional(),
-    phone: z.string().max(32).optional(),
-    state: z.string().max(24).optional(),
-    tax_id: z.string().max(25).optional(),
-    zip: z.string().max(10).optional()
+        expiry: z.string(),
+        last_four: z.string()
+    }).readonly(),
+    email: z.string().max(128),
+    euuid: z.string().readonly(),
+    first_name: z.string().max(50),
+    last_name: z.string().max(50),
+    phone: z.string().max(32),
+    state: z.string().max(24),
+    tax_id: z.string().max(25),
+    zip: z.string().max(10)
 });
 
 /**
@@ -554,9 +554,9 @@ export const creditCardSchema = z.object({
  * Credit card information.
  */
 export const creditCardDataSchema = z.object({
-    card_type: z.string().readonly().optional(),
-    expiry: z.string().readonly().optional(),
-    last_four: z.string().readonly().optional()
+    card_type: z.string().readonly(),
+    expiry: z.string().readonly(),
+    last_four: z.string().readonly()
 });
 
 /**
@@ -578,19 +578,19 @@ export const endedSchema = z.string().readonly().nullable();
  * A collection of the entities to include in this transfer request, separated by type.
  */
 export const entitiesSchema = z.object({
-    linodes: z.array(z.int()).optional()
+    linodes: z.array(z.int())
 });
 
 /**
  * An object representing an Entity Transfer.
  */
 export const entityTransferSchema = z.object({
-    created: z.string().optional(),
+    created: z.string(),
     entities: z.object({
-        linodes: z.array(z.int()).optional()
-    }).optional(),
-    expiry: z.string().optional(),
-    is_sender: z.boolean().optional(),
+        linodes: z.array(z.int())
+    }),
+    expiry: z.string(),
+    is_sender: z.boolean(),
     status: z.enum([
         'accepted',
         'canceled',
@@ -598,17 +598,17 @@ export const entityTransferSchema = z.object({
         'failed',
         'pending',
         'stale'
-    ]).optional(),
-    token: z.uuid().optional(),
-    updated: z.string().optional()
+    ]),
+    token: z.uuid(),
+    updated: z.string()
 });
 
 /**
  * An object for describing a single error that occurred during the processing of a request.
  */
 export const errorObjectSchema = z.object({
-    field: z.string().optional(),
-    reason: z.string().optional()
+    field: z.string(),
+    reason: z.string()
 });
 
 /**
@@ -813,23 +813,23 @@ export const eventSchema = z.object({
         'vpc_create',
         'vpc_delete',
         'vpc_update'
-    ]).readonly().optional(),
-    created: z.string().readonly().optional(),
+    ]).readonly(),
+    created: z.string().readonly(),
     details: z.object({
-        complete_time: z.string().optional(),
-        description: z.enum(['scheduled', 'emergency']).optional(),
-        maintenance_policy_set: z.string().optional(),
-        not_before: z.string().optional(),
-        source: z.enum(['platform', 'user']).optional(),
-        start_time: z.string().optional()
-    }).readonly().optional(),
-    duration: z.number().readonly().nullish(),
+        complete_time: z.string(),
+        description: z.enum(['scheduled', 'emergency']),
+        maintenance_policy_set: z.string(),
+        not_before: z.string(),
+        source: z.enum(['platform', 'user']),
+        start_time: z.string()
+    }).readonly(),
+    duration: z.number().readonly().nullable(),
     entity: z.object({
-        cpc: z.int().nullish(),
-        id: z.int().optional(),
-        label: z.string().optional(),
-        node: z.string().nullish(),
-        pool: z.int().nullish(),
+        cpc: z.int().nullable(),
+        id: z.int(),
+        label: z.string(),
+        node: z.string().nullable(),
+        pool: z.int().nullable(),
         type: z.enum([
             'account',
             'backups',
@@ -859,21 +859,21 @@ export const eventSchema = z.object({
             'user_ssh_key',
             'volume',
             'vpc'
-        ]).readonly().optional(),
-        url: z.string().optional()
-    }).readonly().optional(),
-    id: z.int().readonly().optional(),
-    message: z.string().nullish(),
-    percent_complete: z.int().readonly().nullish(),
-    rate: z.string().readonly().nullish(),
-    read: z.boolean().optional(),
+        ]).readonly(),
+        url: z.string()
+    }).readonly(),
+    id: z.int().readonly(),
+    message: z.string().nullable(),
+    percent_complete: z.int().readonly().nullable(),
+    rate: z.string().readonly().nullable(),
+    read: z.boolean(),
     secondary_entity: z.object({
-        id: z.string().optional(),
-        label: z.string().optional(),
-        type: z.string().readonly().optional(),
-        url: z.string().optional()
-    }).readonly().optional(),
-    seen: z.boolean().readonly().optional(),
+        id: z.string(),
+        label: z.string(),
+        type: z.string().readonly(),
+        url: z.string()
+    }).readonly(),
+    seen: z.boolean().readonly(),
     status: z.enum([
         'scheduled',
         'notification',
@@ -882,9 +882,9 @@ export const eventSchema = z.object({
         'completed',
         'finished',
         'failed'
-    ]).readonly().optional(),
-    time_remaining: z.string().readonly().nullish(),
-    username: z.string().readonly().nullish()
+    ]).readonly(),
+    time_remaining: z.string().readonly().nullable(),
+    username: z.string().readonly().nullable()
 });
 
 export const eventsSchema = z.object({
@@ -1087,23 +1087,23 @@ export const eventsSchema = z.object({
             'vpc_create',
             'vpc_delete',
             'vpc_update'
-        ]).readonly().optional(),
-        created: z.string().readonly().optional(),
+        ]).readonly(),
+        created: z.string().readonly(),
         details: z.object({
-            complete_time: z.string().optional(),
-            description: z.enum(['scheduled', 'emergency']).optional(),
-            maintenance_policy_set: z.string().optional(),
-            not_before: z.string().optional(),
-            source: z.enum(['platform', 'user']).optional(),
-            start_time: z.string().optional()
-        }).readonly().optional(),
-        duration: z.number().readonly().nullish(),
+            complete_time: z.string(),
+            description: z.enum(['scheduled', 'emergency']),
+            maintenance_policy_set: z.string(),
+            not_before: z.string(),
+            source: z.enum(['platform', 'user']),
+            start_time: z.string()
+        }).readonly(),
+        duration: z.number().readonly().nullable(),
         entity: z.object({
-            cpc: z.int().nullish(),
-            id: z.int().optional(),
-            label: z.string().optional(),
-            node: z.string().nullish(),
-            pool: z.int().nullish(),
+            cpc: z.int().nullable(),
+            id: z.int(),
+            label: z.string(),
+            node: z.string().nullable(),
+            pool: z.int().nullable(),
             type: z.enum([
                 'account',
                 'backups',
@@ -1133,21 +1133,21 @@ export const eventsSchema = z.object({
                 'user_ssh_key',
                 'volume',
                 'vpc'
-            ]).readonly().optional(),
-            url: z.string().optional()
-        }).readonly().optional(),
-        id: z.int().readonly().optional(),
-        message: z.string().nullish(),
-        percent_complete: z.int().readonly().nullish(),
-        rate: z.string().readonly().nullish(),
-        read: z.boolean().optional(),
+            ]).readonly(),
+            url: z.string()
+        }).readonly(),
+        id: z.int().readonly(),
+        message: z.string().nullable(),
+        percent_complete: z.int().readonly().nullable(),
+        rate: z.string().readonly().nullable(),
+        read: z.boolean(),
         secondary_entity: z.object({
-            id: z.string().optional(),
-            label: z.string().optional(),
-            type: z.string().readonly().optional(),
-            url: z.string().optional()
-        }).readonly().optional(),
-        seen: z.boolean().readonly().optional(),
+            id: z.string(),
+            label: z.string(),
+            type: z.string().readonly(),
+            url: z.string()
+        }).readonly(),
+        seen: z.boolean().readonly(),
         status: z.enum([
             'scheduled',
             'notification',
@@ -1156,30 +1156,30 @@ export const eventsSchema = z.object({
             'completed',
             'finished',
             'failed'
-        ]).readonly().optional(),
-        time_remaining: z.string().readonly().nullish(),
-        username: z.string().readonly().nullish()
-    })).optional(),
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
+        ]).readonly(),
+        time_remaining: z.string().readonly().nullable(),
+        username: z.string().readonly().nullable()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 export const getMaintenance200Schema = z.object({
     data: z.array(z.object({
-        complete_time: z.string().nullish(),
-        description: z.enum(['scheduled', 'emergency']).optional(),
+        complete_time: z.string().nullable(),
+        description: z.enum(['scheduled', 'emergency']),
         entity: z.object({
-            id: z.number().optional(),
-            label: z.string().optional(),
-            type: z.string().optional(),
-            url: z.string().optional()
-        }).optional(),
-        maintenance_policy_set: z.string().optional(),
-        not_before: z.string().optional(),
-        reason: z.string().optional(),
-        source: z.enum(['platform', 'user']).optional(),
-        start_time: z.string().nullish(),
+            id: z.number(),
+            label: z.string(),
+            type: z.string(),
+            url: z.string()
+        }),
+        maintenance_policy_set: z.string(),
+        not_before: z.string(),
+        reason: z.string(),
+        source: z.enum(['platform', 'user']),
+        start_time: z.string().nullable(),
         status: z.enum([
             'pending',
             'scheduled',
@@ -1187,7 +1187,7 @@ export const getMaintenance200Schema = z.object({
             'in_progress',
             'completed',
             'canceled'
-        ]).optional(),
+        ]),
         type: z.enum([
             'reboot',
             'cold_migration',
@@ -1195,12 +1195,12 @@ export const getMaintenance200Schema = z.object({
             'warm_migration',
             'volume_migration',
             'auto'
-        ]).optional(),
-        when: z.string().optional()
-    })).optional(),
-    page: z.int().readonly().optional(),
-    pages: z.int().readonly().optional(),
-    results: z.int().readonly().optional()
+        ]),
+        when: z.string()
+    })),
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
 });
 
 export const getProfileTfaOptionalUsersResponseSchema = z.object({
@@ -1219,87 +1219,87 @@ export const getProfileTfaOptionalUsersResponseSchema = z.object({
  * Google Pay information.
  */
 export const googlePayDataSchema = z.object({
-    card_type: z.string().readonly().optional(),
-    expiry: z.string().readonly().optional(),
-    last_four: z.string().readonly().optional()
+    card_type: z.string().readonly(),
+    expiry: z.string().readonly(),
+    last_four: z.string().readonly()
 });
 
 /**
  * Represents the level of access a restricted user has to a specific resource on the account.
  */
 export const grantSchema = z.object({
-    id: z.int().optional(),
-    label: z.string().readonly().optional(),
-    permissions: z.enum(['read_only', 'read_write']).optional()
+    id: z.int(),
+    label: z.string().readonly(),
+    permissions: z.enum(['read_only', 'read_write'])
 });
 
 export const grantsResponseSchema = z.object({
     database: z.array(z.object({
-        id: z.int().optional(),
-        label: z.string().readonly().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        label: z.string().readonly(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     domain: z.array(z.object({
-        id: z.int().optional(),
-        label: z.string().readonly().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        label: z.string().readonly(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     firewall: z.array(z.object({
-        id: z.int().optional(),
-        label: z.string().readonly().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        label: z.string().readonly(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     global: z.object({
-        account_access: z.enum(['read_only', 'read_write']).optional(),
-        add_databases: z.boolean().optional(),
-        add_domains: z.boolean().optional(),
-        add_firewalls: z.boolean().optional(),
-        add_images: z.boolean().optional(),
-        add_linodes: z.boolean().optional(),
-        add_longview: z.boolean().optional(),
-        add_nodebalancers: z.boolean().optional(),
-        add_stackscripts: z.boolean().optional(),
-        add_volumes: z.boolean().optional(),
-        add_vpcs: z.boolean().optional(),
-        cancel_account: z.boolean().optional(),
-        child_account_access: z.boolean().nullish(),
-        longview_subscription: z.boolean().optional()
-    }).optional(),
+        account_access: z.enum(['read_only', 'read_write']),
+        add_databases: z.boolean(),
+        add_domains: z.boolean(),
+        add_firewalls: z.boolean(),
+        add_images: z.boolean(),
+        add_linodes: z.boolean(),
+        add_longview: z.boolean(),
+        add_nodebalancers: z.boolean(),
+        add_stackscripts: z.boolean(),
+        add_volumes: z.boolean(),
+        add_vpcs: z.boolean(),
+        cancel_account: z.boolean(),
+        child_account_access: z.boolean().nullable(),
+        longview_subscription: z.boolean()
+    }),
     image: z.array(z.object({
-        id: z.int().optional(),
-        label: z.string().readonly().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        label: z.string().readonly(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     linode: z.array(z.object({
-        id: z.int().optional(),
-        label: z.string().readonly().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        label: z.string().readonly(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     longview: z.array(z.object({
-        id: z.int().optional(),
-        label: z.string().readonly().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        label: z.string().readonly(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     nodebalancer: z.array(z.object({
-        id: z.int().optional(),
-        label: z.string().readonly().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        label: z.string().readonly(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     stackscript: z.array(z.object({
-        id: z.int().optional(),
-        label: z.string().readonly().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        label: z.string().readonly(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     volume: z.array(z.object({
-        id: z.int().optional(),
-        label: z.string().readonly().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        label: z.string().readonly(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     vpc: z.array(z.object({
-        id: z.int().optional(),
-        label: z.string().readonly().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional()
+        id: z.int(),
+        label: z.string().readonly(),
+        permissions: z.enum(['read_only', 'read_write'])
+    }))
 });
 
 /**
@@ -1311,33 +1311,33 @@ export const idSchema = z.string();
  * Account Invoice object.
  */
 export const invoiceSchema = z.object({
-    billing_source: z.enum(['akamai', 'linode']).readonly().optional(),
-    date: z.string().readonly().optional(),
-    id: z.int().readonly().optional(),
-    label: z.string().readonly().optional(),
-    subtotal: z.number().readonly().optional(),
-    tax: z.number().readonly().optional(),
+    billing_source: z.enum(['akamai', 'linode']).readonly(),
+    date: z.string().readonly(),
+    id: z.int().readonly(),
+    label: z.string().readonly(),
+    subtotal: z.number().readonly(),
+    tax: z.number().readonly(),
     tax_summary: z.array(z.object({
-        name: z.string().optional(),
-        tax: z.number().optional()
-    })).readonly().optional(),
-    total: z.number().readonly().optional()
+        name: z.string(),
+        tax: z.number()
+    })).readonly(),
+    total: z.number().readonly()
 });
 
 /**
  * An InvoiceItem object.
  */
 export const invoiceItemSchema = z.object({
-    amount: z.number().readonly().optional(),
-    from: z.string().readonly().optional(),
-    label: z.string().readonly().optional(),
-    quantity: z.int().readonly().optional(),
-    region: z.string().readonly().nullish(),
-    tax: z.number().readonly().optional(),
-    to: z.string().readonly().optional(),
-    total: z.number().readonly().optional(),
-    type: z.enum(['hourly', 'misc']).readonly().optional(),
-    unit_price: z.string().readonly().optional()
+    amount: z.number().readonly(),
+    from: z.string().readonly(),
+    label: z.string().readonly(),
+    quantity: z.int().readonly(),
+    region: z.string().readonly().nullable(),
+    tax: z.number().readonly(),
+    to: z.string().readonly(),
+    total: z.number().readonly(),
+    type: z.enum(['hourly', 'misc']).readonly(),
+    unit_price: z.string().readonly()
 });
 
 /**
@@ -1349,39 +1349,39 @@ export const labelSchema = z.string().readonly();
  * __Read-only__ Details on this user's last login attempt. Returned as `null` if this user hasn't attempted a login since it was created. You can run the [List user logins](https://techdocs.akamai.com/linode-api/reference/get-account-logins) operation for additional login information.
  */
 export const lastLoginSchema = z.object({
-    login_datetime: z.string().readonly().optional(),
-    status: z.enum(['successful', 'failed']).readonly().optional()
+    login_datetime: z.string().readonly(),
+    status: z.enum(['successful', 'failed']).readonly()
 }).readonly().nullable();
 
 /**
  * A previous successful login for a user.
  */
 export const loginSchema = z.object({
-    datetime: z.string().readonly().optional(),
-    id: z.int().readonly().optional(),
-    ip: z.string().readonly().optional(),
-    restricted: z.boolean().readonly().optional(),
-    status: z.enum(['successful', 'failed']).readonly().optional(),
-    username: z.string().readonly().optional()
+    datetime: z.string().readonly(),
+    id: z.int().readonly(),
+    ip: z.string().readonly(),
+    restricted: z.boolean().readonly(),
+    status: z.enum(['successful', 'failed']).readonly(),
+    username: z.string().readonly()
 });
 
 /**
  * Information about maintenance affecting an entity.
  */
 export const maintenanceSchema = z.object({
-    complete_time: z.string().nullish(),
-    description: z.enum(['scheduled', 'emergency']).optional(),
+    complete_time: z.string().nullable(),
+    description: z.enum(['scheduled', 'emergency']),
     entity: z.object({
-        id: z.number().optional(),
-        label: z.string().optional(),
-        type: z.string().optional(),
-        url: z.string().optional()
-    }).optional(),
-    maintenance_policy_set: z.string().optional(),
-    not_before: z.string().optional(),
-    reason: z.string().optional(),
-    source: z.enum(['platform', 'user']).optional(),
-    start_time: z.string().nullish(),
+        id: z.number(),
+        label: z.string(),
+        type: z.string(),
+        url: z.string()
+    }),
+    maintenance_policy_set: z.string(),
+    not_before: z.string(),
+    reason: z.string(),
+    source: z.enum(['platform', 'user']),
+    start_time: z.string().nullable(),
     status: z.enum([
         'pending',
         'scheduled',
@@ -1389,7 +1389,7 @@ export const maintenanceSchema = z.object({
         'in_progress',
         'completed',
         'canceled'
-    ]).optional(),
+    ]),
     type: z.enum([
         'reboot',
         'cold_migration',
@@ -1397,18 +1397,18 @@ export const maintenanceSchema = z.object({
         'warm_migration',
         'volume_migration',
         'auto'
-    ]).optional(),
-    when: z.string().optional()
+    ]),
+    when: z.string()
 });
 
 /**
  * An important, often time-sensitive item related to your account.
  */
 export const notificationSchema = z.object({
-    body: z.string().nullish(),
+    body: z.string().nullable(),
     entity: z.object({
-        id: z.int().nullish(),
-        label: z.string().nullish(),
+        id: z.int().nullable(),
+        label: z.string().nullable(),
         type: z.enum([
             'account',
             'entity_transfer',
@@ -1419,16 +1419,16 @@ export const notificationSchema = z.object({
             'region',
             'ticket',
             'volume'
-        ]).optional(),
-        url: z.string().nullish()
-    }).nullish(),
-    label: z.string().optional(),
-    message: z.string().optional(),
+        ]),
+        url: z.string().nullable()
+    }).nullable(),
+    label: z.string(),
+    message: z.string(),
     severity: z.enum([
         'minor',
         'major',
         'critical'
-    ]).optional(),
+    ]),
     type: z.enum([
         'migration_scheduled',
         'migration_imminent',
@@ -1444,26 +1444,26 @@ export const notificationSchema = z.object({
         'promotion',
         'security_reboot_maintenance_scheduled',
         'tax_id_verifying'
-    ]).optional(),
-    until: z.string().nullish(),
-    when: z.string().nullish()
+    ]),
+    until: z.string().nullable(),
+    when: z.string().nullable()
 });
 
 /**
  * A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
  */
 export const oauthClientSchema = z.object({
-    id: z.string().readonly().optional(),
-    label: z.string().min(1).max(512).optional(),
-    public: z.boolean().optional().default(false),
-    redirect_uri: z.string().optional(),
-    secret: z.string().readonly().optional(),
+    id: z.string().readonly(),
+    label: z.string().min(1).max(512),
+    public: z.boolean().default(false),
+    redirect_uri: z.string(),
+    secret: z.string().readonly(),
     status: z.enum([
         'active',
         'disabled',
         'suspended'
-    ]).readonly().optional(),
-    thumbnail_url: z.string().readonly().nullish()
+    ]).readonly(),
+    thumbnail_url: z.string().readonly().nullable()
 });
 
 /**
@@ -1485,9 +1485,9 @@ export const passwordCreatedSchema = z.string().readonly().nullable();
  * Payment object response.
  */
 export const paymentSchema = z.object({
-    date: z.string().readonly().optional(),
-    id: z.int().readonly().optional(),
-    usd: z.number().readonly().optional()
+    date: z.string().readonly(),
+    id: z.int().readonly(),
+    usd: z.number().readonly()
 });
 
 /**
@@ -1495,36 +1495,36 @@ export const paymentSchema = z.object({
  */
 export const paymentMethodSchema = z.union([
     z.object({
-        created: z.string().readonly().optional(),
+        created: z.string().readonly(),
         data: z.object({
-            card_type: z.string().readonly().optional(),
-            expiry: z.string().readonly().optional(),
-            last_four: z.string().readonly().optional()
-        }).optional(),
-        id: z.int().optional(),
-        is_default: z.boolean().optional(),
-        type: z.enum(['credit_card']).optional()
+            card_type: z.string().readonly(),
+            expiry: z.string().readonly(),
+            last_four: z.string().readonly()
+        }),
+        id: z.int(),
+        is_default: z.boolean(),
+        type: z.enum(['credit_card'])
     }),
     z.object({
-        created: z.string().readonly().optional(),
+        created: z.string().readonly(),
         data: z.object({
-            card_type: z.string().readonly().optional(),
-            expiry: z.string().readonly().optional(),
-            last_four: z.string().readonly().optional()
-        }).optional(),
-        id: z.int().optional(),
-        is_default: z.boolean().optional(),
-        type: z.enum(['google_pay']).optional()
+            card_type: z.string().readonly(),
+            expiry: z.string().readonly(),
+            last_four: z.string().readonly()
+        }),
+        id: z.int(),
+        is_default: z.boolean(),
+        type: z.enum(['google_pay'])
     }),
     z.object({
-        created: z.string().readonly().optional(),
+        created: z.string().readonly(),
         data: z.object({
-            email: z.string().readonly().optional(),
-            paypal_id: z.string().readonly().optional()
-        }).optional(),
-        id: z.int().optional(),
-        is_default: z.boolean().optional(),
-        type: z.enum(['paypal']).optional()
+            email: z.string().readonly(),
+            paypal_id: z.string().readonly()
+        }),
+        id: z.int(),
+        is_default: z.boolean(),
+        type: z.enum(['paypal'])
     })
 ]);
 
@@ -1534,15 +1534,15 @@ export const paymentMethodSchema = z.union([
  * A payment method backed by a credit card.
  */
 export const paymentMethodCreditCardSchema = z.object({
-    created: z.string().readonly().optional(),
+    created: z.string().readonly(),
     data: z.object({
-        card_type: z.string().readonly().optional(),
-        expiry: z.string().readonly().optional(),
-        last_four: z.string().readonly().optional()
-    }).optional(),
-    id: z.int().optional(),
-    is_default: z.boolean().optional(),
-    type: z.enum(['credit_card']).optional()
+        card_type: z.string().readonly(),
+        expiry: z.string().readonly(),
+        last_four: z.string().readonly()
+    }),
+    id: z.int(),
+    is_default: z.boolean(),
+    type: z.enum(['credit_card'])
 });
 
 /**
@@ -1551,15 +1551,15 @@ export const paymentMethodCreditCardSchema = z.object({
  * A payment method backed by Google Pay.
  */
 export const paymentMethodGooglePaySchema = z.object({
-    created: z.string().readonly().optional(),
+    created: z.string().readonly(),
     data: z.object({
-        card_type: z.string().readonly().optional(),
-        expiry: z.string().readonly().optional(),
-        last_four: z.string().readonly().optional()
-    }).optional(),
-    id: z.int().optional(),
-    is_default: z.boolean().optional(),
-    type: z.enum(['google_pay']).optional()
+        card_type: z.string().readonly(),
+        expiry: z.string().readonly(),
+        last_four: z.string().readonly()
+    }),
+    id: z.int(),
+    is_default: z.boolean(),
+    type: z.enum(['google_pay'])
 });
 
 /**
@@ -1568,14 +1568,14 @@ export const paymentMethodGooglePaySchema = z.object({
  * A payment method backed by a PayPal account.
  */
 export const paymentMethodPaypalSchema = z.object({
-    created: z.string().readonly().optional(),
+    created: z.string().readonly(),
     data: z.object({
-        email: z.string().readonly().optional(),
-        paypal_id: z.string().readonly().optional()
-    }).optional(),
-    id: z.int().optional(),
-    is_default: z.boolean().optional(),
-    type: z.enum(['paypal']).optional()
+        email: z.string().readonly(),
+        paypal_id: z.string().readonly()
+    }),
+    id: z.int(),
+    is_default: z.boolean(),
+    type: z.enum(['paypal'])
 });
 
 /**
@@ -1593,8 +1593,8 @@ export const paypalSchema = z.object({
  * PayPal information.
  */
 export const paypalDataSchema = z.object({
-    email: z.string().readonly().optional(),
-    paypal_id: z.string().readonly().optional()
+    email: z.string().readonly(),
+    paypal_id: z.string().readonly()
 });
 
 /**
@@ -1607,14 +1607,14 @@ export const paypalExecuteSchema = z.object({
 
 export const postCancelAccount409Schema = z.object({
     errors: z.array(z.object({
-        reason: z.string().optional()
-    })).optional()
+        reason: z.string()
+    }))
 });
 
 export const postCancelAccount504Schema = z.object({
     errors: z.array(z.object({
-        reason: z.string().optional()
-    })).optional()
+        reason: z.string()
+    }))
 });
 
 /**
@@ -1623,11 +1623,11 @@ export const postCancelAccount504Schema = z.object({
  * Simply put, a promotion offers a certain amount of credit  month, until either the expiration date is passed, or until the total promotional credit is used, whichever comes first.
  */
 export const promotionSchema = z.object({
-    credit_monthly_cap: z.string().optional(),
-    credit_remaining: z.string().optional(),
-    description: z.string().optional(),
-    expire_dt: z.string().optional(),
-    image_url: z.string().optional(),
+    credit_monthly_cap: z.string(),
+    credit_remaining: z.string(),
+    description: z.string(),
+    expire_dt: z.string(),
+    image_url: z.string(),
     service_type: z.enum([
         'all',
         'backup',
@@ -1643,16 +1643,16 @@ export const promotionSchema = z.object({
         'objectstorage',
         'placement_group',
         'transfer_tx'
-    ]).optional(),
-    summary: z.string().optional(),
-    this_month_credit_remaining: z.string().optional()
+    ]),
+    summary: z.string(),
+    this_month_credit_remaining: z.string()
 });
 
 /**
  * A collection of the services to include in this transfer request, separated by type.
  */
 export const propertiesEntitiesSchema = z.object({
-    linodes: z.array(z.int()).optional()
+    linodes: z.array(z.int())
 });
 
 /**
@@ -1669,12 +1669,12 @@ export const propertiesLabelSchema = z.string().min(1).max(512);
  * The token generated manually for a child account so its proxy user can access the API and CLI without going through an OAuth login.
  */
 export const proxyUserTokenSchema = z.object({
-    created: z.string().readonly().optional(),
-    expiry: z.string().readonly().optional(),
-    id: z.int().readonly().optional(),
-    label: z.string().min(1).max(100).optional(),
-    scopes: z.string().readonly().optional(),
-    token: z.string().readonly().optional()
+    created: z.string().readonly(),
+    expiry: z.string().readonly(),
+    id: z.int().readonly(),
+    label: z.string().min(1).max(100),
+    scopes: z.string().readonly(),
+    token: z.string().readonly()
 });
 
 /**
@@ -1718,12 +1718,12 @@ export const secretSchema = z.string().readonly();
  * An object representing a Service Transfer.
  */
 export const serviceTransferSchema = z.object({
-    created: z.string().optional(),
+    created: z.string(),
     entities: z.object({
-        linodes: z.array(z.int()).optional()
-    }).optional(),
-    expiry: z.string().optional(),
-    is_sender: z.boolean().optional(),
+        linodes: z.array(z.int())
+    }),
+    expiry: z.string(),
+    is_sender: z.boolean(),
     status: z.enum([
         'accepted',
         'canceled',
@@ -1731,9 +1731,9 @@ export const serviceTransferSchema = z.object({
         'failed',
         'pending',
         'stale'
-    ]).optional(),
-    token: z.uuid().optional(),
-    updated: z.string().optional()
+    ]),
+    token: z.uuid(),
+    updated: z.string()
 });
 
 /**
@@ -1777,39 +1777,39 @@ export const thumbnailUrlSchema = z.string().readonly().nullable();
  * Certain Regions have separate utilization quotas and rates. For Region-specific network utilization data, see `region_transfers`.
  */
 export const transferSchema = z.object({
-    billable: z.int().readonly().optional(),
-    quota: z.int().readonly().optional(),
+    billable: z.int().readonly(),
+    quota: z.int().readonly(),
     region_transfers: z.array(z.object({
-        billable: z.int().readonly().optional(),
-        id: z.string().optional(),
-        quota: z.int().readonly().optional(),
-        used: z.int().readonly().optional()
-    })).optional(),
-    used: z.int().readonly().optional()
+        billable: z.int().readonly(),
+        id: z.string(),
+        quota: z.int().readonly(),
+        used: z.int().readonly()
+    })),
+    used: z.int().readonly()
 });
 
 /**
  * A user on your account. Unrestricted users can log in and access information about your account, while restricted users may only access entities or perform actions they've been granted access to.
  */
 export const userSchema = z.object({
-    email: z.email().optional(),
+    email: z.email(),
     last_login: z.object({
-        login_datetime: z.string().readonly().optional(),
-        status: z.enum(['successful', 'failed']).readonly().optional()
-    }).readonly().nullish(),
-    password_created: z.string().readonly().nullish(),
-    restricted: z.boolean().optional(),
-    ssh_keys: z.array(z.string()).readonly().optional(),
-    tfa_enabled: z.boolean().readonly().optional(),
-    tfa_enforced: z.boolean().optional(),
+        login_datetime: z.string().readonly(),
+        status: z.enum(['successful', 'failed']).readonly()
+    }).readonly().nullable(),
+    password_created: z.string().readonly().nullable(),
+    restricted: z.boolean(),
+    ssh_keys: z.array(z.string()).readonly(),
+    tfa_enabled: z.boolean().readonly(),
+    tfa_enforced: z.boolean(),
     user_type: z.enum([
         'parent',
         'child',
         'delegate',
         'default'
-    ]).readonly().optional(),
-    username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/).optional(),
-    verified_phone_number: z.string().readonly().nullish()
+    ]).readonly(),
+    username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/),
+    verified_phone_number: z.string().readonly().nullable()
 });
 
 /**
@@ -1821,7 +1821,7 @@ export const userTypeSchema = z.object({
         'child',
         'delegate',
         'default'
-    ]).readonly().optional()
+    ]).readonly()
 });
 
 /**
@@ -1840,16 +1840,16 @@ export const verifiedPhoneNumberSchema = z.string().readonly().nullable();
 export const xFilterSchema = z.union([
     z.record(z.string(), z.string()),
     z.object({
-        '+and': z.array(z.record(z.string(), z.string())).optional(),
-        '+contains': z.string().optional(),
-        '+gt': z.number().optional(),
-        '+gte': z.number().optional(),
-        '+lt': z.number().optional(),
-        '+lte': z.number().optional(),
-        '+neq': z.string().optional(),
-        '+or': z.array(z.record(z.string(), z.string())).optional(),
-        '+order': z.enum(['asc', 'desc']).optional().default('asc'),
-        '+order_by': z.string().optional()
+        '+and': z.array(z.record(z.string(), z.string())),
+        '+contains': z.string(),
+        '+gt': z.number(),
+        '+gte': z.number(),
+        '+lt': z.number(),
+        '+lte': z.number(),
+        '+neq': z.string(),
+        '+or': z.array(z.record(z.string(), z.string())),
+        '+order': z.enum(['asc', 'desc']).default('asc'),
+        '+order_by': z.string()
     })
 ]);
 
@@ -1864,83 +1864,83 @@ export const xFilterCriteriaSchema = z.record(z.string(), z.string());
  * Account object.
  */
 export const accountWritableSchema = z.object({
-    address_1: z.string().max(64).optional(),
-    address_2: z.string().max(64).optional(),
-    city: z.string().max(24).optional(),
-    company: z.string().max(128).optional(),
-    country: z.string().optional(),
-    email: z.string().max(128).optional(),
-    first_name: z.string().max(50).optional(),
-    last_name: z.string().max(50).optional(),
-    phone: z.string().max(32).optional(),
-    state: z.string().max(24).optional(),
-    tax_id: z.string().max(25).optional(),
-    zip: z.string().optional()
+    address_1: z.string().max(64),
+    address_2: z.string().max(64),
+    city: z.string().max(24),
+    company: z.string().max(128),
+    country: z.string(),
+    email: z.string().max(128),
+    first_name: z.string().max(50),
+    last_name: z.string().max(50),
+    phone: z.string().max(32),
+    state: z.string().max(24),
+    tax_id: z.string().max(25),
+    zip: z.string()
 });
 
 /**
  * Account Settings object.
  */
 export const accountSettingsWritableSchema = z.object({
-    backups_enabled: z.boolean().optional(),
+    backups_enabled: z.boolean(),
     interfaces_for_new_linodes: z.enum([
         'legacy_config_only',
         'legacy_config_default_but_linode_allowed',
         'linode_default_but_legacy_config_allowed',
         'linode_only'
-    ]).optional(),
-    maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']).optional(),
-    network_helper: z.boolean().optional(),
-    tfa_enforced: z.boolean().optional()
+    ]),
+    maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']),
+    network_helper: z.boolean(),
+    tfa_enforced: z.boolean()
 });
 
 export const addedGetAccountLogins200WritableSchema = z.object({
-    data: z.array(z.record(z.string(), z.never())).optional()
+    data: z.array(z.record(z.string(), z.never()))
 });
 
 export const addedGetAvailability200WritableSchema = z.object({
-    data: z.array(z.record(z.string(), z.never())).optional()
+    data: z.array(z.record(z.string(), z.never()))
 });
 
 export const addedGetChildAccounts200WritableSchema = z.object({
     data: z.array(z.object({
-        address_1: z.string().max(64).optional(),
-        address_2: z.string().max(64).optional(),
-        city: z.string().max(24).optional(),
-        company: z.string().max(128).optional(),
-        country: z.string().optional(),
-        email: z.string().max(128).optional(),
-        first_name: z.string().max(50).optional(),
-        last_name: z.string().max(50).optional(),
-        phone: z.string().max(32).optional(),
-        state: z.string().max(24).optional(),
-        tax_id: z.string().max(25).optional(),
-        zip: z.string().max(10).optional()
-    })).optional()
+        address_1: z.string().max(64),
+        address_2: z.string().max(64),
+        city: z.string().max(24),
+        company: z.string().max(128),
+        country: z.string(),
+        email: z.string().max(128),
+        first_name: z.string().max(50),
+        last_name: z.string().max(50),
+        phone: z.string().max(32),
+        state: z.string().max(24),
+        tax_id: z.string().max(25),
+        zip: z.string().max(10)
+    }))
 });
 
 export const addedGetClients200WritableSchema = z.object({
     data: z.array(z.object({
-        label: z.string().min(1).max(512).optional(),
-        public: z.boolean().optional().default(false),
-        redirect_uri: z.string().optional()
-    })).optional()
+        label: z.string().min(1).max(512),
+        public: z.boolean().default(false),
+        redirect_uri: z.string()
+    }))
 });
 
 export const addedGetEnrolledBetaPrograms200WritableSchema = z.object({
     data: z.array(z.object({
-        id: z.string().optional()
-    })).optional()
+        id: z.string()
+    }))
 });
 
 export const addedGetEntityTransfers200WritableSchema = z.object({
     data: z.array(z.object({
-        created: z.string().optional(),
+        created: z.string(),
         entities: z.object({
-            linodes: z.array(z.int()).optional()
-        }).optional(),
-        expiry: z.string().optional(),
-        is_sender: z.boolean().optional(),
+            linodes: z.array(z.int())
+        }),
+        expiry: z.string(),
+        is_sender: z.boolean(),
         status: z.enum([
             'accepted',
             'canceled',
@@ -1948,26 +1948,26 @@ export const addedGetEntityTransfers200WritableSchema = z.object({
             'failed',
             'pending',
             'stale'
-        ]).optional(),
-        token: z.uuid().optional(),
-        updated: z.string().optional()
-    })).optional()
+        ]),
+        token: z.uuid(),
+        updated: z.string()
+    }))
 });
 
 export const addedGetInvoiceItems200WritableSchema = z.object({
-    data: z.array(z.record(z.string(), z.never())).optional()
+    data: z.array(z.record(z.string(), z.never()))
 });
 
 export const addedGetInvoices200WritableSchema = z.object({
-    data: z.array(z.record(z.string(), z.never())).optional()
+    data: z.array(z.record(z.string(), z.never()))
 });
 
 export const addedGetNotifications200WritableSchema = z.object({
     data: z.array(z.object({
-        body: z.string().nullish(),
+        body: z.string().nullable(),
         entity: z.object({
-            id: z.int().nullish(),
-            label: z.string().nullish(),
+            id: z.int().nullable(),
+            label: z.string().nullable(),
             type: z.enum([
                 'account',
                 'entity_transfer',
@@ -1978,16 +1978,16 @@ export const addedGetNotifications200WritableSchema = z.object({
                 'region',
                 'ticket',
                 'volume'
-            ]).optional(),
-            url: z.string().nullish()
-        }).nullish(),
-        label: z.string().optional(),
-        message: z.string().optional(),
+            ]),
+            url: z.string().nullable()
+        }).nullable(),
+        label: z.string(),
+        message: z.string(),
         severity: z.enum([
             'minor',
             'major',
             'critical'
-        ]).optional(),
+        ]),
         type: z.enum([
             'migration_scheduled',
             'migration_imminent',
@@ -2003,47 +2003,47 @@ export const addedGetNotifications200WritableSchema = z.object({
             'promotion',
             'security_reboot_maintenance_scheduled',
             'tax_id_verifying'
-        ]).optional(),
-        until: z.string().nullish(),
-        when: z.string().nullish()
-    })).optional()
+        ]),
+        until: z.string().nullable(),
+        when: z.string().nullable()
+    }))
 });
 
 export const addedGetPaymentMethods200WritableSchema = z.object({
     data: z.array(z.union([
         z.object({
-            data: z.record(z.string(), z.never()).optional(),
-            id: z.int().optional(),
-            is_default: z.boolean().optional(),
-            type: z.enum(['credit_card']).optional()
+            data: z.record(z.string(), z.never()),
+            id: z.int(),
+            is_default: z.boolean(),
+            type: z.enum(['credit_card'])
         }),
         z.object({
-            data: z.record(z.string(), z.never()).optional(),
-            id: z.int().optional(),
-            is_default: z.boolean().optional(),
-            type: z.enum(['google_pay']).optional()
+            data: z.record(z.string(), z.never()),
+            id: z.int(),
+            is_default: z.boolean(),
+            type: z.enum(['google_pay'])
         }),
         z.object({
-            data: z.record(z.string(), z.never()).optional(),
-            id: z.int().optional(),
-            is_default: z.boolean().optional(),
-            type: z.enum(['paypal']).optional()
+            data: z.record(z.string(), z.never()),
+            id: z.int(),
+            is_default: z.boolean(),
+            type: z.enum(['paypal'])
         })
-    ])).optional()
+    ]))
 });
 
 export const addedGetPayments200WritableSchema = z.object({
-    data: z.array(z.record(z.string(), z.never())).optional()
+    data: z.array(z.record(z.string(), z.never()))
 });
 
 export const addedGetServiceTransfers200WritableSchema = z.object({
     data: z.array(z.object({
-        created: z.string().optional(),
+        created: z.string(),
         entities: z.object({
-            linodes: z.array(z.int()).optional()
-        }).optional(),
-        expiry: z.string().optional(),
-        is_sender: z.boolean().optional(),
+            linodes: z.array(z.int())
+        }),
+        expiry: z.string(),
+        is_sender: z.boolean(),
         status: z.enum([
             'accepted',
             'canceled',
@@ -2051,19 +2051,19 @@ export const addedGetServiceTransfers200WritableSchema = z.object({
             'failed',
             'pending',
             'stale'
-        ]).optional(),
-        token: z.uuid().optional(),
-        updated: z.string().optional()
-    })).optional()
+        ]),
+        token: z.uuid(),
+        updated: z.string()
+    }))
 });
 
 export const addedGetUsers200WritableSchema = z.object({
     data: z.array(z.object({
-        email: z.email().optional(),
-        restricted: z.boolean().optional(),
-        tfa_enforced: z.boolean().optional(),
-        username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/).optional()
-    })).optional()
+        email: z.email(),
+        restricted: z.boolean(),
+        tfa_enforced: z.boolean(),
+        username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/)
+    }))
 });
 
 /**
@@ -2076,7 +2076,7 @@ export const addedPostClientWritableSchema = z.object({
 });
 
 export const addedPostPayPalPayment200WritableSchema = z.object({
-    payment_id: z.string().optional()
+    payment_id: z.string()
 });
 
 /**
@@ -2092,57 +2092,57 @@ export const addedPostUserWritableSchema = z.object({
  * An object representing an enrolled Beta program for your account.
  */
 export const betaProgramEnrolledWritableSchema = z.object({
-    id: z.string().optional()
+    id: z.string()
 });
 
 /**
  * Child account object.
  */
 export const childAccountWritableSchema = z.object({
-    address_1: z.string().max(64).optional(),
-    address_2: z.string().max(64).optional(),
-    city: z.string().max(24).optional(),
-    company: z.string().max(128).optional(),
-    country: z.string().optional(),
-    email: z.string().max(128).optional(),
-    first_name: z.string().max(50).optional(),
-    last_name: z.string().max(50).optional(),
-    phone: z.string().max(32).optional(),
-    state: z.string().max(24).optional(),
-    tax_id: z.string().max(25).optional(),
-    zip: z.string().max(10).optional()
+    address_1: z.string().max(64),
+    address_2: z.string().max(64),
+    city: z.string().max(24),
+    company: z.string().max(128),
+    country: z.string(),
+    email: z.string().max(128),
+    first_name: z.string().max(50),
+    last_name: z.string().max(50),
+    phone: z.string().max(32),
+    state: z.string().max(24),
+    tax_id: z.string().max(25),
+    zip: z.string().max(10)
 });
 
 /**
  * A specific event object. An event is an action taken against an entity related to your account. For example, if you boot a Linode, the system creates an event. The events returned depend on your user grants.
  */
 export const eventWritableSchema = z.object({
-    message: z.string().nullish(),
-    read: z.boolean().optional()
+    message: z.string().nullable(),
+    read: z.boolean()
 });
 
 export const eventsWritableSchema = z.object({
     data: z.array(z.object({
-        message: z.string().nullish(),
-        read: z.boolean().optional()
-    })).optional()
+        message: z.string().nullable(),
+        read: z.boolean()
+    }))
 });
 
 export const getMaintenance200WritableSchema = z.object({
     data: z.array(z.object({
-        complete_time: z.string().nullish(),
-        description: z.enum(['scheduled', 'emergency']).optional(),
+        complete_time: z.string().nullable(),
+        description: z.enum(['scheduled', 'emergency']),
         entity: z.object({
-            id: z.number().optional(),
-            label: z.string().optional(),
-            type: z.string().optional(),
-            url: z.string().optional()
-        }).optional(),
-        maintenance_policy_set: z.string().optional(),
-        not_before: z.string().optional(),
-        reason: z.string().optional(),
-        source: z.enum(['platform', 'user']).optional(),
-        start_time: z.string().nullish(),
+            id: z.number(),
+            label: z.string(),
+            type: z.string(),
+            url: z.string()
+        }),
+        maintenance_policy_set: z.string(),
+        not_before: z.string(),
+        reason: z.string(),
+        source: z.enum(['platform', 'user']),
+        start_time: z.string().nullable(),
         status: z.enum([
             'pending',
             'scheduled',
@@ -2150,7 +2150,7 @@ export const getMaintenance200WritableSchema = z.object({
             'in_progress',
             'completed',
             'canceled'
-        ]).optional(),
+        ]),
         type: z.enum([
             'reboot',
             'cold_migration',
@@ -2158,76 +2158,76 @@ export const getMaintenance200WritableSchema = z.object({
             'warm_migration',
             'volume_migration',
             'auto'
-        ]).optional(),
-        when: z.string().optional()
-    })).optional()
+        ]),
+        when: z.string()
+    }))
 });
 
 /**
  * Represents the level of access a restricted user has to a specific resource on the account.
  */
 export const grantWritableSchema = z.object({
-    id: z.int().optional(),
-    permissions: z.enum(['read_only', 'read_write']).optional()
+    id: z.int(),
+    permissions: z.enum(['read_only', 'read_write'])
 });
 
 export const grantsResponseWritableSchema = z.object({
     database: z.array(z.object({
-        id: z.int().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     domain: z.array(z.object({
-        id: z.int().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     firewall: z.array(z.object({
-        id: z.int().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     global: z.object({
-        account_access: z.enum(['read_only', 'read_write']).optional(),
-        add_databases: z.boolean().optional(),
-        add_domains: z.boolean().optional(),
-        add_firewalls: z.boolean().optional(),
-        add_images: z.boolean().optional(),
-        add_linodes: z.boolean().optional(),
-        add_longview: z.boolean().optional(),
-        add_nodebalancers: z.boolean().optional(),
-        add_stackscripts: z.boolean().optional(),
-        add_volumes: z.boolean().optional(),
-        add_vpcs: z.boolean().optional(),
-        cancel_account: z.boolean().optional(),
-        child_account_access: z.boolean().nullish(),
-        longview_subscription: z.boolean().optional()
-    }).optional(),
+        account_access: z.enum(['read_only', 'read_write']),
+        add_databases: z.boolean(),
+        add_domains: z.boolean(),
+        add_firewalls: z.boolean(),
+        add_images: z.boolean(),
+        add_linodes: z.boolean(),
+        add_longview: z.boolean(),
+        add_nodebalancers: z.boolean(),
+        add_stackscripts: z.boolean(),
+        add_volumes: z.boolean(),
+        add_vpcs: z.boolean(),
+        cancel_account: z.boolean(),
+        child_account_access: z.boolean().nullable(),
+        longview_subscription: z.boolean()
+    }),
     image: z.array(z.object({
-        id: z.int().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     linode: z.array(z.object({
-        id: z.int().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     longview: z.array(z.object({
-        id: z.int().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     nodebalancer: z.array(z.object({
-        id: z.int().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     stackscript: z.array(z.object({
-        id: z.int().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     volume: z.array(z.object({
-        id: z.int().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional(),
+        id: z.int(),
+        permissions: z.enum(['read_only', 'read_write'])
+    })),
     vpc: z.array(z.object({
-        id: z.int().optional(),
-        permissions: z.enum(['read_only', 'read_write']).optional()
-    })).optional()
+        id: z.int(),
+        permissions: z.enum(['read_only', 'read_write'])
+    }))
 });
 
 /**
@@ -2239,9 +2239,9 @@ export const invoiceWritableSchema = z.record(z.string(), z.never());
  * A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
  */
 export const oauthClientWritableSchema = z.object({
-    label: z.string().min(1).max(512).optional(),
-    public: z.boolean().optional().default(false),
-    redirect_uri: z.string().optional()
+    label: z.string().min(1).max(512),
+    public: z.boolean().default(false),
+    redirect_uri: z.string()
 });
 
 /**
@@ -2249,22 +2249,22 @@ export const oauthClientWritableSchema = z.object({
  */
 export const paymentMethodWritableSchema = z.union([
     z.object({
-        data: z.record(z.string(), z.never()).optional(),
-        id: z.int().optional(),
-        is_default: z.boolean().optional(),
-        type: z.enum(['credit_card']).optional()
+        data: z.record(z.string(), z.never()),
+        id: z.int(),
+        is_default: z.boolean(),
+        type: z.enum(['credit_card'])
     }),
     z.object({
-        data: z.record(z.string(), z.never()).optional(),
-        id: z.int().optional(),
-        is_default: z.boolean().optional(),
-        type: z.enum(['google_pay']).optional()
+        data: z.record(z.string(), z.never()),
+        id: z.int(),
+        is_default: z.boolean(),
+        type: z.enum(['google_pay'])
     }),
     z.object({
-        data: z.record(z.string(), z.never()).optional(),
-        id: z.int().optional(),
-        is_default: z.boolean().optional(),
-        type: z.enum(['paypal']).optional()
+        data: z.record(z.string(), z.never()),
+        id: z.int(),
+        is_default: z.boolean(),
+        type: z.enum(['paypal'])
     })
 ]);
 
@@ -2274,10 +2274,10 @@ export const paymentMethodWritableSchema = z.union([
  * A payment method backed by a credit card.
  */
 export const paymentMethodCreditCardWritableSchema = z.object({
-    data: z.record(z.string(), z.never()).optional(),
-    id: z.int().optional(),
-    is_default: z.boolean().optional(),
-    type: z.enum(['credit_card']).optional()
+    data: z.record(z.string(), z.never()),
+    id: z.int(),
+    is_default: z.boolean(),
+    type: z.enum(['credit_card'])
 });
 
 /**
@@ -2286,10 +2286,10 @@ export const paymentMethodCreditCardWritableSchema = z.object({
  * A payment method backed by Google Pay.
  */
 export const paymentMethodGooglePayWritableSchema = z.object({
-    data: z.record(z.string(), z.never()).optional(),
-    id: z.int().optional(),
-    is_default: z.boolean().optional(),
-    type: z.enum(['google_pay']).optional()
+    data: z.record(z.string(), z.never()),
+    id: z.int(),
+    is_default: z.boolean(),
+    type: z.enum(['google_pay'])
 });
 
 /**
@@ -2298,17 +2298,17 @@ export const paymentMethodGooglePayWritableSchema = z.object({
  * A payment method backed by a PayPal account.
  */
 export const paymentMethodPaypalWritableSchema = z.object({
-    data: z.record(z.string(), z.never()).optional(),
-    id: z.int().optional(),
-    is_default: z.boolean().optional(),
-    type: z.enum(['paypal']).optional()
+    data: z.record(z.string(), z.never()),
+    id: z.int(),
+    is_default: z.boolean(),
+    type: z.enum(['paypal'])
 });
 
 /**
  * The token generated manually for a child account so its proxy user can access the API and CLI without going through an OAuth login.
  */
 export const proxyUserTokenWritableSchema = z.object({
-    label: z.string().min(1).max(100).optional()
+    label: z.string().min(1).max(100)
 });
 
 /**
@@ -2318,18 +2318,18 @@ export const proxyUserTokenWritableSchema = z.object({
  */
 export const transferWritableSchema = z.object({
     region_transfers: z.array(z.object({
-        id: z.string().optional()
-    })).optional()
+        id: z.string()
+    }))
 });
 
 /**
  * A user on your account. Unrestricted users can log in and access information about your account, while restricted users may only access entities or perform actions they've been granted access to.
  */
 export const userWritableSchema = z.object({
-    email: z.email().optional(),
-    restricted: z.boolean().optional(),
-    tfa_enforced: z.boolean().optional(),
-    username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/).optional()
+    email: z.email(),
+    restricted: z.boolean(),
+    tfa_enforced: z.boolean(),
+    username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9]((?![_-]{2,})[a-zA-Z0-9-_])+[a-zA-Z0-9]$/)
 });
 
 /**

@@ -48,9 +48,10 @@ const walkSchemas = ({
   const value = node as Record<string, unknown>;
 
   const isResponse = path.includes('responses');
+  const isSchema = path.includes('schemas');
 
   if (
-    isResponse && (
+    (isResponse || isSchema) && (
     'type' in value ||
     childSchemaRelationships.some(([keyword]) => keyword in value)
   )) {

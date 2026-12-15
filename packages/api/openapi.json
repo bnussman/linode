@@ -581,7 +581,17 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/promotion.yaml"
-              }
+              },
+              "required": [
+                "credit_monthly_cap",
+                "credit_remaining",
+                "description",
+                "expire_dt",
+                "image_url",
+                "service_type",
+                "summary",
+                "this_month_credit_remaining"
+              ]
             },
             "readOnly": true,
             "type": "array"
@@ -685,7 +695,11 @@
               }
             },
             "readOnly": true,
-            "type": "object"
+            "type": "object",
+            "required": [
+              "expiry",
+              "last_four"
+            ]
           },
           "email": {
             "description": "The email address of the person assigned to this account.",
@@ -741,7 +755,29 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/account.yaml"
-        }
+        },
+        "required": [
+          "active_promotions",
+          "active_since",
+          "address_1",
+          "address_2",
+          "balance",
+          "balance_uninvoiced",
+          "billing_source",
+          "capabilities",
+          "city",
+          "company",
+          "country",
+          "credit_card",
+          "email",
+          "euuid",
+          "first_name",
+          "last_name",
+          "phone",
+          "state",
+          "tax_id",
+          "zip"
+        ]
       },
       "account-availability": {
         "additionalProperties": false,
@@ -783,7 +819,12 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/account-availability.yaml"
-        }
+        },
+        "required": [
+          "available",
+          "region",
+          "unavailable"
+        ]
       },
       "account-settings": {
         "additionalProperties": false,
@@ -861,7 +902,17 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/account-settings.yaml"
-        }
+        },
+        "required": [
+          "backups_enabled",
+          "interfaces_for_new_linodes",
+          "longview_subscription",
+          "maintenance_policy",
+          "managed",
+          "network_helper",
+          "object_storage",
+          "tfa_enforced"
+        ]
       },
       "added-empty-obj": {
         "description": "The API responds with an empty object.",
@@ -931,7 +982,15 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/login.yaml"
-              }
+              },
+              "required": [
+                "datetime",
+                "id",
+                "ip",
+                "restricted",
+                "status",
+                "username"
+              ]
             },
             "type": "array"
           },
@@ -957,7 +1016,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-get-account-logins-200.yaml"
-        }
+        },
+        "required": [
+          "data",
+          "page",
+          "pages",
+          "results"
+        ]
       },
       "added-get-availability-200": {
         "additionalProperties": false,
@@ -1004,7 +1069,12 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/account-availability.yaml"
-              }
+              },
+              "required": [
+                "available",
+                "region",
+                "unavailable"
+              ]
             },
             "type": "array"
           },
@@ -1030,7 +1100,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-get-availability-200.yaml"
-        }
+        },
+        "required": [
+          "data",
+          "page",
+          "pages",
+          "results"
+        ]
       },
       "added-get-child-accounts-200": {
         "additionalProperties": false,
@@ -1159,7 +1235,11 @@
                     }
                   },
                   "readOnly": true,
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "expiry",
+                    "last_four"
+                  ]
                 },
                 "email": {
                   "description": "__Filterable__ The email address of the owner of this child account.",
@@ -1252,7 +1332,28 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/child-account.yaml"
-              }
+              },
+              "required": [
+                "active_since",
+                "address_1",
+                "address_2",
+                "balance",
+                "balance_uninvoiced",
+                "billing_source",
+                "capabilities",
+                "city",
+                "company",
+                "country",
+                "credit_card",
+                "email",
+                "euuid",
+                "first_name",
+                "last_name",
+                "phone",
+                "state",
+                "tax_id",
+                "zip"
+              ]
             },
             "type": "array"
           },
@@ -1278,7 +1379,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-get-child-accounts-200.yaml"
-        }
+        },
+        "required": [
+          "data",
+          "page",
+          "pages",
+          "results"
+        ]
       },
       "added-get-clients-200": {
         "additionalProperties": false,
@@ -1364,7 +1471,16 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/oauth-client.yaml"
-              }
+              },
+              "required": [
+                "id",
+                "label",
+                "public",
+                "redirect_uri",
+                "secret",
+                "status",
+                "thumbnail_url"
+              ]
             },
             "type": "array"
           },
@@ -1390,7 +1506,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-get-clients-200.yaml"
-        }
+        },
+        "required": [
+          "data",
+          "page",
+          "pages",
+          "results"
+        ]
       },
       "added-get-enrolled-beta-programs-200": {
         "additionalProperties": false,
@@ -1472,7 +1594,15 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/beta-program-enrolled.yaml"
-              }
+              },
+              "required": [
+                "description",
+                "ended",
+                "enrolled",
+                "id",
+                "label",
+                "started"
+              ]
             },
             "type": "array"
           },
@@ -1498,7 +1628,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-get-enrolled-beta-programs-200.yaml"
-        }
+        },
+        "required": [
+          "data",
+          "page",
+          "pages",
+          "results"
+        ]
       },
       "added-get-entity-transfers-200": {
         "additionalProperties": false,
@@ -1531,7 +1667,10 @@
                       "x-linode-cli-display": 5
                     }
                   },
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "linodes"
+                  ]
                 },
                 "expiry": {
                   "description": "When this transfer expires. Transfers will automatically expire 24 hours after creation.",
@@ -1596,7 +1735,16 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/entity-transfer.yaml"
-              }
+              },
+              "required": [
+                "created",
+                "entities",
+                "expiry",
+                "is_sender",
+                "status",
+                "token",
+                "updated"
+              ]
             },
             "type": "array"
           },
@@ -1622,7 +1770,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-get-entity-transfers-200.yaml"
-        }
+        },
+        "required": [
+          "data",
+          "page",
+          "pages",
+          "results"
+        ]
       },
       "added-get-invoice-items-200": {
         "additionalProperties": false,
@@ -1709,7 +1863,19 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/invoice-item.yaml"
-              }
+              },
+              "required": [
+                "amount",
+                "from",
+                "label",
+                "quantity",
+                "region",
+                "tax",
+                "to",
+                "total",
+                "type",
+                "unit_price"
+              ]
             },
             "type": "array"
           },
@@ -1735,7 +1901,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-get-invoice-items-200.yaml"
-        }
+        },
+        "required": [
+          "data",
+          "page",
+          "pages",
+          "results"
+        ]
       },
       "added-get-invoices-200": {
         "additionalProperties": false,
@@ -1826,7 +1998,11 @@
                         "type": "number"
                       }
                     },
-                    "type": "object"
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "tax"
+                    ]
                   },
                   "readOnly": true,
                   "type": "array"
@@ -1848,7 +2024,17 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/invoice.yaml"
-              }
+              },
+              "required": [
+                "billing_source",
+                "date",
+                "id",
+                "label",
+                "subtotal",
+                "tax",
+                "tax_summary",
+                "total"
+              ]
             },
             "type": "array"
           },
@@ -1874,7 +2060,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-get-invoices-200.yaml"
-        }
+        },
+        "required": [
+          "data",
+          "page",
+          "pages",
+          "results"
+        ]
       },
       "added-get-notifications-200": {
         "additionalProperties": false,
@@ -1937,7 +2129,13 @@
                       "type": "string"
                     }
                   },
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "label",
+                    "type",
+                    "url"
+                  ]
                 },
                 "label": {
                   "description": "A short description of this notification.",
@@ -2020,7 +2218,17 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/notification.yaml"
-              }
+              },
+              "required": [
+                "body",
+                "entity",
+                "label",
+                "message",
+                "severity",
+                "type",
+                "until",
+                "when"
+              ]
             },
             "type": "array"
           },
@@ -2046,7 +2254,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-get-notifications-200.yaml"
-        }
+        },
+        "required": [
+          "data",
+          "page",
+          "pages",
+          "results"
+        ]
       },
       "added-get-payment-methods-200": {
         "additionalProperties": false,
@@ -2104,7 +2318,12 @@
                         "file-path": "schemas/credit-card-data.yaml"
                       },
                       "x-linode-cli-display": 4,
-                      "x-linode-cli-format": "json"
+                      "x-linode-cli-format": "json",
+                      "required": [
+                        "card_type",
+                        "expiry",
+                        "last_four"
+                      ]
                     },
                     "id": {
                       "description": "The unique ID of this payment method.",
@@ -2133,7 +2352,14 @@
                   "x-akamai": {
                     "file-path": "schemas/payment-method-credit-card.yaml"
                   },
-                  "x-linode-ref-name": "Credit Card"
+                  "x-linode-ref-name": "Credit Card",
+                  "required": [
+                    "created",
+                    "data",
+                    "id",
+                    "is_default",
+                    "type"
+                  ]
                 },
                 {
                   "additionalProperties": false,
@@ -2175,7 +2401,12 @@
                         "file-path": "schemas/google-pay-data.yaml"
                       },
                       "x-linode-cli-display": 4,
-                      "x-linode-cli-format": "json"
+                      "x-linode-cli-format": "json",
+                      "required": [
+                        "card_type",
+                        "expiry",
+                        "last_four"
+                      ]
                     },
                     "id": {
                       "description": "The unique ID of this payment method.",
@@ -2204,7 +2435,14 @@
                   "x-akamai": {
                     "file-path": "schemas/payment-method-google-pay.yaml"
                   },
-                  "x-linode-ref-name": "Google Pay"
+                  "x-linode-ref-name": "Google Pay",
+                  "required": [
+                    "created",
+                    "data",
+                    "id",
+                    "is_default",
+                    "type"
+                  ]
                 },
                 {
                   "additionalProperties": false,
@@ -2239,7 +2477,11 @@
                         "file-path": "schemas/paypal-data.yaml"
                       },
                       "x-linode-cli-display": 4,
-                      "x-linode-cli-format": "json"
+                      "x-linode-cli-format": "json",
+                      "required": [
+                        "email",
+                        "paypal_id"
+                      ]
                     },
                     "id": {
                       "description": "The unique ID of this payment method.",
@@ -2268,7 +2510,14 @@
                   "x-akamai": {
                     "file-path": "schemas/payment-method-paypal.yaml"
                   },
-                  "x-linode-ref-name": "Paypal"
+                  "x-linode-ref-name": "Paypal",
+                  "required": [
+                    "created",
+                    "data",
+                    "id",
+                    "is_default",
+                    "type"
+                  ]
                 }
               ],
               "required": [
@@ -2303,7 +2552,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-get-payment-methods-200.yaml"
-        }
+        },
+        "required": [
+          "data",
+          "page",
+          "pages",
+          "results"
+        ]
       },
       "added-get-payments-200": {
         "additionalProperties": false,
@@ -2351,7 +2606,12 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/payment.yaml"
-              }
+              },
+              "required": [
+                "date",
+                "id",
+                "usd"
+              ]
             },
             "type": "array"
           },
@@ -2377,7 +2637,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-get-payments-200.yaml"
-        }
+        },
+        "required": [
+          "data",
+          "page",
+          "pages",
+          "results"
+        ]
       },
       "added-get-service-transfers-200": {
         "additionalProperties": false,
@@ -2410,7 +2676,10 @@
                       "x-linode-cli-display": 5
                     }
                   },
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "linodes"
+                  ]
                 },
                 "expiry": {
                   "description": "When this transfer expires. Transfers will automatically expire 24 hours after creation.",
@@ -2475,7 +2744,16 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/service-transfer.yaml"
-              }
+              },
+              "required": [
+                "created",
+                "entities",
+                "expiry",
+                "is_sender",
+                "status",
+                "token",
+                "updated"
+              ]
             },
             "type": "array"
           },
@@ -2501,7 +2779,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-get-service-transfers-200.yaml"
-        }
+        },
+        "required": [
+          "data",
+          "page",
+          "pages",
+          "results"
+        ]
       },
       "added-get-users-200": {
         "additionalProperties": false,
@@ -2544,7 +2828,11 @@
                         }
                       },
                       "readOnly": true,
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "login_datetime",
+                        "status"
+                      ]
                     },
                     "password_created": {
                       "description": "__Read-only__ When this user's current password was created. You initially create a password during the account sign-up process, and you can update it using the [Reset Password](https://login.linode.com/forgot/password) webpage. Returned as `null` if this user doesn't have a password set.",
@@ -2621,7 +2909,19 @@
                   "type": "object",
                   "x-akamai": {
                     "file-path": "schemas/user.yaml"
-                  }
+                  },
+                  "required": [
+                    "email",
+                    "last_login",
+                    "password_created",
+                    "restricted",
+                    "ssh_keys",
+                    "tfa_enabled",
+                    "tfa_enforced",
+                    "user_type",
+                    "username",
+                    "verified_phone_number"
+                  ]
                 },
                 {
                   "description": "The type of user on an account. Mostly applies to the use of the parent and child accounts for Akamai partners functionality.",
@@ -2642,7 +2942,10 @@
                   "type": "object",
                   "x-akamai": {
                     "file-path": "schemas/user-type.yaml"
-                  }
+                  },
+                  "required": [
+                    "user_type"
+                  ]
                 }
               ]
             },
@@ -2670,7 +2973,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-get-users-200.yaml"
-        }
+        },
+        "required": [
+          "data",
+          "page",
+          "pages",
+          "results"
+        ]
       },
       "added-post-beta-program": {
         "additionalProperties": false,
@@ -2703,7 +3012,10 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-post-cancel-account.yaml"
-        }
+        },
+        "required": [
+          "comments"
+        ]
       },
       "added-post-cancel-account-200": {
         "additionalProperties": false,
@@ -2719,7 +3031,10 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-post-cancel-account-200.yaml"
-        }
+        },
+        "required": [
+          "survey_link"
+        ]
       },
       "added-post-client": {
         "additionalProperties": false,
@@ -2826,7 +3141,10 @@
                 "x-linode-cli-display": 5
               }
             },
-            "type": "object"
+            "type": "object",
+            "required": [
+              "linodes"
+            ]
           }
         },
         "required": [
@@ -2855,7 +3173,11 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-post-pay-pal-payment-200.yaml"
-        }
+        },
+        "required": [
+          "checkout_token",
+          "payment_id"
+        ]
       },
       "added-post-payment": {
         "additionalProperties": false,
@@ -2875,7 +3197,11 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/added-post-payment.yaml"
-        }
+        },
+        "required": [
+          "payment_method_id",
+          "usd"
+        ]
       },
       "added-post-payment-method": {
         "additionalProperties": false,
@@ -2990,7 +3316,10 @@
                 "x-linode-cli-display": 5
               }
             },
-            "type": "object"
+            "type": "object",
+            "required": [
+              "linodes"
+            ]
           }
         },
         "required": [
@@ -3035,7 +3364,11 @@
               }
             },
             "readOnly": true,
-            "type": "object"
+            "type": "object",
+            "required": [
+              "login_datetime",
+              "status"
+            ]
           },
           "password_created": {
             "description": "__Read-only__ When this user's current password was created. You initially create a password during the account sign-up process, and you can update it using the [Reset Password](https://login.linode.com/forgot/password) webpage. Returned as `null` if this user doesn't have a password set.",
@@ -3128,7 +3461,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/agreements.yaml"
-        }
+        },
+        "required": [
+          "billing_agreement",
+          "eu_model",
+          "master_service_agreement",
+          "privacy_policy"
+        ]
       },
       "beta-program-enrolled": {
         "additionalProperties": false,
@@ -3205,7 +3544,15 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/beta-program-enrolled.yaml"
-        }
+        },
+        "required": [
+          "description",
+          "ended",
+          "enrolled",
+          "id",
+          "label",
+          "started"
+        ]
       },
       "child-account": {
         "additionalProperties": false,
@@ -3329,7 +3676,11 @@
               }
             },
             "readOnly": true,
-            "type": "object"
+            "type": "object",
+            "required": [
+              "expiry",
+              "last_four"
+            ]
           },
           "email": {
             "description": "__Filterable__ The email address of the owner of this child account.",
@@ -3422,7 +3773,28 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/child-account.yaml"
-        }
+        },
+        "required": [
+          "active_since",
+          "address_1",
+          "address_2",
+          "balance",
+          "balance_uninvoiced",
+          "billing_source",
+          "capabilities",
+          "city",
+          "company",
+          "country",
+          "credit_card",
+          "email",
+          "euuid",
+          "first_name",
+          "last_name",
+          "phone",
+          "state",
+          "tax_id",
+          "zip"
+        ]
       },
       "credit-card": {
         "additionalProperties": false,
@@ -3498,7 +3870,12 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/credit-card-data.yaml"
-        }
+        },
+        "required": [
+          "card_type",
+          "expiry",
+          "last_four"
+        ]
       },
       "description": {
         "description": "__Read-only__ Additional details regarding the Beta program.",
@@ -3546,7 +3923,10 @@
             "x-linode-cli-display": 5
           }
         },
-        "type": "object"
+        "type": "object",
+        "required": [
+          "linodes"
+        ]
       },
       "entity-transfer": {
         "additionalProperties": false,
@@ -3574,7 +3954,10 @@
                 "x-linode-cli-display": 5
               }
             },
-            "type": "object"
+            "type": "object",
+            "required": [
+              "linodes"
+            ]
           },
           "expiry": {
             "description": "When this transfer expires. Transfers will automatically expire 24 hours after creation.",
@@ -3639,7 +4022,16 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/entity-transfer.yaml"
-        }
+        },
+        "required": [
+          "created",
+          "entities",
+          "expiry",
+          "is_sender",
+          "status",
+          "token",
+          "updated"
+        ]
       },
       "error-object": {
         "additionalProperties": false,
@@ -3659,7 +4051,11 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/error-object.yaml"
-        }
+        },
+        "required": [
+          "field",
+          "reason"
+        ]
       },
       "event": {
         "additionalProperties": false,
@@ -3973,7 +4369,15 @@
             "type": "object",
             "x-akamai": {
               "status": "BETA"
-            }
+            },
+            "required": [
+              "complete_time",
+              "description",
+              "maintenance_policy_set",
+              "not_before",
+              "source",
+              "start_time"
+            ]
           },
           "duration": {
             "description": "__Read-only__ The number of seconds that it takes for the event to complete. Displayed as `null` for an event that doesn't have a duration.",
@@ -4075,7 +4479,16 @@
               }
             },
             "readOnly": true,
-            "type": "object"
+            "type": "object",
+            "required": [
+              "cpc",
+              "id",
+              "label",
+              "node",
+              "pool",
+              "type",
+              "url"
+            ]
           },
           "id": {
             "description": "__Filterable__, __Read-only__ The unique ID of this event.",
@@ -4147,7 +4560,13 @@
               }
             },
             "readOnly": true,
-            "type": "object"
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "type",
+              "url"
+            ]
           },
           "seen": {
             "description": "__Read-only__ If a user on your account has [marked an event as seen](https://techdocs.akamai.com/linode-api/reference/post-event-seen).",
@@ -4197,7 +4616,24 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/event.yaml"
-        }
+        },
+        "required": [
+          "action",
+          "created",
+          "details",
+          "duration",
+          "entity",
+          "id",
+          "message",
+          "percent_complete",
+          "rate",
+          "read",
+          "secondary_entity",
+          "seen",
+          "status",
+          "time_remaining",
+          "username"
+        ]
       },
       "events": {
         "additionalProperties": false,
@@ -4516,7 +4952,15 @@
                   "type": "object",
                   "x-akamai": {
                     "status": "BETA"
-                  }
+                  },
+                  "required": [
+                    "complete_time",
+                    "description",
+                    "maintenance_policy_set",
+                    "not_before",
+                    "source",
+                    "start_time"
+                  ]
                 },
                 "duration": {
                   "description": "__Read-only__ The number of seconds that it takes for the event to complete. Displayed as `null` for an event that doesn't have a duration.",
@@ -4618,7 +5062,16 @@
                     }
                   },
                   "readOnly": true,
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "cpc",
+                    "id",
+                    "label",
+                    "node",
+                    "pool",
+                    "type",
+                    "url"
+                  ]
                 },
                 "id": {
                   "description": "__Filterable__, __Read-only__ The unique ID of this event.",
@@ -4690,7 +5143,13 @@
                     }
                   },
                   "readOnly": true,
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "label",
+                    "type",
+                    "url"
+                  ]
                 },
                 "seen": {
                   "description": "__Read-only__ If a user on your account has [marked an event as seen](https://techdocs.akamai.com/linode-api/reference/post-event-seen).",
@@ -4740,7 +5199,24 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/event.yaml"
-              }
+              },
+              "required": [
+                "action",
+                "created",
+                "details",
+                "duration",
+                "entity",
+                "id",
+                "message",
+                "percent_complete",
+                "rate",
+                "read",
+                "secondary_entity",
+                "seen",
+                "status",
+                "time_remaining",
+                "username"
+              ]
             },
             "type": "array"
           },
@@ -4766,7 +5242,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/events.yaml"
-        }
+        },
+        "required": [
+          "data",
+          "page",
+          "pages",
+          "results"
+        ]
       },
       "get-maintenance-200": {
         "additionalProperties": false,
@@ -4823,7 +5305,13 @@
                       "type": "string"
                     }
                   },
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "label",
+                    "type",
+                    "url"
+                  ]
                 },
                 "maintenance_policy_set": {
                   "description": "__Filterable__ The policy (such as `linode/migrate` or `linode/power_off_on`) applied to this maintenance.",
@@ -4926,7 +5414,20 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/maintenance.yaml"
-              }
+              },
+              "required": [
+                "complete_time",
+                "description",
+                "entity",
+                "maintenance_policy_set",
+                "not_before",
+                "reason",
+                "source",
+                "start_time",
+                "status",
+                "type",
+                "when"
+              ]
             },
             "type": "array"
           },
@@ -4952,7 +5453,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/get-maintenance-200.yaml"
-        }
+        },
+        "required": [
+          "data",
+          "page",
+          "pages",
+          "results"
+        ]
       },
       "get-profile-tfa-optional-users-response": {
         "additionalProperties": false,
@@ -5037,7 +5544,12 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/google-pay-data.yaml"
-        }
+        },
+        "required": [
+          "card_type",
+          "expiry",
+          "last_four"
+        ]
       },
       "grant": {
         "additionalProperties": false,
@@ -5068,7 +5580,12 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/grant.yaml"
-        }
+        },
+        "required": [
+          "id",
+          "label",
+          "permissions"
+        ]
       },
       "grants-response": {
         "additionalProperties": false,
@@ -5104,7 +5621,12 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/grant.yaml"
-              }
+              },
+              "required": [
+                "id",
+                "label",
+                "permissions"
+              ]
             },
             "type": "array"
           },
@@ -5139,7 +5661,12 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/grant.yaml"
-              }
+              },
+              "required": [
+                "id",
+                "label",
+                "permissions"
+              ]
             },
             "type": "array"
           },
@@ -5174,7 +5701,12 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/grant.yaml"
-              }
+              },
+              "required": [
+                "id",
+                "label",
+                "permissions"
+              ]
             },
             "type": "array"
           },
@@ -5263,7 +5795,23 @@
                 "type": "boolean"
               }
             },
-            "type": "object"
+            "type": "object",
+            "required": [
+              "account_access",
+              "add_databases",
+              "add_domains",
+              "add_firewalls",
+              "add_images",
+              "add_linodes",
+              "add_longview",
+              "add_nodebalancers",
+              "add_stackscripts",
+              "add_volumes",
+              "add_vpcs",
+              "cancel_account",
+              "child_account_access",
+              "longview_subscription"
+            ]
           },
           "image": {
             "description": "The grants this user has for individual images on this account.",
@@ -5296,7 +5844,12 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/grant.yaml"
-              }
+              },
+              "required": [
+                "id",
+                "label",
+                "permissions"
+              ]
             },
             "type": "array"
           },
@@ -5331,7 +5884,12 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/grant.yaml"
-              }
+              },
+              "required": [
+                "id",
+                "label",
+                "permissions"
+              ]
             },
             "type": "array"
           },
@@ -5366,7 +5924,12 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/grant.yaml"
-              }
+              },
+              "required": [
+                "id",
+                "label",
+                "permissions"
+              ]
             },
             "type": "array"
           },
@@ -5401,7 +5964,12 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/grant.yaml"
-              }
+              },
+              "required": [
+                "id",
+                "label",
+                "permissions"
+              ]
             },
             "type": "array"
           },
@@ -5436,7 +6004,12 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/grant.yaml"
-              }
+              },
+              "required": [
+                "id",
+                "label",
+                "permissions"
+              ]
             },
             "type": "array"
           },
@@ -5471,7 +6044,12 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/grant.yaml"
-              }
+              },
+              "required": [
+                "id",
+                "label",
+                "permissions"
+              ]
             },
             "type": "array"
           },
@@ -5506,7 +6084,12 @@
               "type": "object",
               "x-akamai": {
                 "file-path": "schemas/grant.yaml"
-              }
+              },
+              "required": [
+                "id",
+                "label",
+                "permissions"
+              ]
             },
             "type": "array"
           }
@@ -5514,7 +6097,20 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/grants-response.yaml"
-        }
+        },
+        "required": [
+          "database",
+          "domain",
+          "firewall",
+          "global",
+          "image",
+          "linode",
+          "longview",
+          "nodebalancer",
+          "stackscript",
+          "volume",
+          "vpc"
+        ]
       },
       "id": {
         "description": "The unique identifier for the Beta program.",
@@ -5606,7 +6202,11 @@
                   "type": "number"
                 }
               },
-              "type": "object"
+              "type": "object",
+              "required": [
+                "name",
+                "tax"
+              ]
             },
             "readOnly": true,
             "type": "array"
@@ -5628,7 +6228,17 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/invoice.yaml"
-        }
+        },
+        "required": [
+          "billing_source",
+          "date",
+          "id",
+          "label",
+          "subtotal",
+          "tax",
+          "tax_summary",
+          "total"
+        ]
       },
       "invoice-item": {
         "additionalProperties": false,
@@ -5710,7 +6320,19 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/invoice-item.yaml"
-        }
+        },
+        "required": [
+          "amount",
+          "from",
+          "label",
+          "quantity",
+          "region",
+          "tax",
+          "to",
+          "total",
+          "type",
+          "unit_price"
+        ]
       },
       "label": {
         "description": "__Filterable__, __Read-only__ The name of the Beta program.",
@@ -5748,7 +6370,11 @@
           }
         },
         "readOnly": true,
-        "type": "object"
+        "type": "object",
+        "required": [
+          "login_datetime",
+          "status"
+        ]
       },
       "login": {
         "additionalProperties": false,
@@ -5805,7 +6431,15 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/login.yaml"
-        }
+        },
+        "required": [
+          "datetime",
+          "id",
+          "ip",
+          "restricted",
+          "status",
+          "username"
+        ]
       },
       "maintenance": {
         "additionalProperties": false,
@@ -5857,7 +6491,13 @@
                 "type": "string"
               }
             },
-            "type": "object"
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "type",
+              "url"
+            ]
           },
           "maintenance_policy_set": {
             "description": "__Filterable__ The policy (such as `linode/migrate` or `linode/power_off_on`) applied to this maintenance.",
@@ -5960,7 +6600,20 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/maintenance.yaml"
-        }
+        },
+        "required": [
+          "complete_time",
+          "description",
+          "entity",
+          "maintenance_policy_set",
+          "not_before",
+          "reason",
+          "source",
+          "start_time",
+          "status",
+          "type",
+          "when"
+        ]
       },
       "notification": {
         "additionalProperties": false,
@@ -6018,7 +6671,13 @@
                 "type": "string"
               }
             },
-            "type": "object"
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "type",
+              "url"
+            ]
           },
           "label": {
             "description": "A short description of this notification.",
@@ -6101,7 +6760,17 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/notification.yaml"
-        }
+        },
+        "required": [
+          "body",
+          "entity",
+          "label",
+          "message",
+          "severity",
+          "type",
+          "until",
+          "when"
+        ]
       },
       "oauth-client": {
         "additionalProperties": false,
@@ -6182,7 +6851,16 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/oauth-client.yaml"
-        }
+        },
+        "required": [
+          "id",
+          "label",
+          "public",
+          "redirect_uri",
+          "secret",
+          "status",
+          "thumbnail_url"
+        ]
       },
       "page": {
         "description": "__Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).",
@@ -6244,7 +6922,12 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/payment.yaml"
-        }
+        },
+        "required": [
+          "date",
+          "id",
+          "usd"
+        ]
       },
       "payment-method": {
         "description": "Payment Method Response Object.",
@@ -6297,7 +6980,12 @@
                   "file-path": "schemas/credit-card-data.yaml"
                 },
                 "x-linode-cli-display": 4,
-                "x-linode-cli-format": "json"
+                "x-linode-cli-format": "json",
+                "required": [
+                  "card_type",
+                  "expiry",
+                  "last_four"
+                ]
               },
               "id": {
                 "description": "The unique ID of this payment method.",
@@ -6326,7 +7014,14 @@
             "x-akamai": {
               "file-path": "schemas/payment-method-credit-card.yaml"
             },
-            "x-linode-ref-name": "Credit Card"
+            "x-linode-ref-name": "Credit Card",
+            "required": [
+              "created",
+              "data",
+              "id",
+              "is_default",
+              "type"
+            ]
           },
           {
             "additionalProperties": false,
@@ -6368,7 +7063,12 @@
                   "file-path": "schemas/google-pay-data.yaml"
                 },
                 "x-linode-cli-display": 4,
-                "x-linode-cli-format": "json"
+                "x-linode-cli-format": "json",
+                "required": [
+                  "card_type",
+                  "expiry",
+                  "last_four"
+                ]
               },
               "id": {
                 "description": "The unique ID of this payment method.",
@@ -6397,7 +7097,14 @@
             "x-akamai": {
               "file-path": "schemas/payment-method-google-pay.yaml"
             },
-            "x-linode-ref-name": "Google Pay"
+            "x-linode-ref-name": "Google Pay",
+            "required": [
+              "created",
+              "data",
+              "id",
+              "is_default",
+              "type"
+            ]
           },
           {
             "additionalProperties": false,
@@ -6432,7 +7139,11 @@
                   "file-path": "schemas/paypal-data.yaml"
                 },
                 "x-linode-cli-display": 4,
-                "x-linode-cli-format": "json"
+                "x-linode-cli-format": "json",
+                "required": [
+                  "email",
+                  "paypal_id"
+                ]
               },
               "id": {
                 "description": "The unique ID of this payment method.",
@@ -6461,7 +7172,14 @@
             "x-akamai": {
               "file-path": "schemas/payment-method-paypal.yaml"
             },
-            "x-linode-ref-name": "Paypal"
+            "x-linode-ref-name": "Paypal",
+            "required": [
+              "created",
+              "data",
+              "id",
+              "is_default",
+              "type"
+            ]
           }
         ],
         "required": [
@@ -6512,7 +7230,12 @@
               "file-path": "schemas/credit-card-data.yaml"
             },
             "x-linode-cli-display": 4,
-            "x-linode-cli-format": "json"
+            "x-linode-cli-format": "json",
+            "required": [
+              "card_type",
+              "expiry",
+              "last_four"
+            ]
           },
           "id": {
             "description": "The unique ID of this payment method.",
@@ -6540,7 +7263,14 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/payment-method-credit-card.yaml"
-        }
+        },
+        "required": [
+          "created",
+          "data",
+          "id",
+          "is_default",
+          "type"
+        ]
       },
       "payment-method-google-pay": {
         "additionalProperties": false,
@@ -6582,7 +7312,12 @@
               "file-path": "schemas/google-pay-data.yaml"
             },
             "x-linode-cli-display": 4,
-            "x-linode-cli-format": "json"
+            "x-linode-cli-format": "json",
+            "required": [
+              "card_type",
+              "expiry",
+              "last_four"
+            ]
           },
           "id": {
             "description": "The unique ID of this payment method.",
@@ -6610,7 +7345,14 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/payment-method-google-pay.yaml"
-        }
+        },
+        "required": [
+          "created",
+          "data",
+          "id",
+          "is_default",
+          "type"
+        ]
       },
       "payment-method-paypal": {
         "additionalProperties": false,
@@ -6645,7 +7387,11 @@
               "file-path": "schemas/paypal-data.yaml"
             },
             "x-linode-cli-display": 4,
-            "x-linode-cli-format": "json"
+            "x-linode-cli-format": "json",
+            "required": [
+              "email",
+              "paypal_id"
+            ]
           },
           "id": {
             "description": "The unique ID of this payment method.",
@@ -6673,7 +7419,14 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/payment-method-paypal.yaml"
-        }
+        },
+        "required": [
+          "created",
+          "data",
+          "id",
+          "is_default",
+          "type"
+        ]
       },
       "paypal": {
         "additionalProperties": false,
@@ -6726,7 +7479,11 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/paypal-data.yaml"
-        }
+        },
+        "required": [
+          "email",
+          "paypal_id"
+        ]
       },
       "paypal-execute": {
         "additionalProperties": false,
@@ -6766,7 +7523,10 @@
                   "type": "string"
                 }
               },
-              "type": "object"
+              "type": "object",
+              "required": [
+                "reason"
+              ]
             },
             "type": "array"
           }
@@ -6774,7 +7534,10 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/post-cancel-account-409.yaml"
-        }
+        },
+        "required": [
+          "errors"
+        ]
       },
       "post-cancel-account-504": {
         "additionalProperties": false,
@@ -6790,7 +7553,10 @@
                   "type": "string"
                 }
               },
-              "type": "object"
+              "type": "object",
+              "required": [
+                "reason"
+              ]
             },
             "type": "array"
           }
@@ -6798,7 +7564,10 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/post-cancel-account-504.yaml"
-        }
+        },
+        "required": [
+          "errors"
+        ]
       },
       "promotion": {
         "additionalProperties": false,
@@ -6870,7 +7639,17 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/promotion.yaml"
-        }
+        },
+        "required": [
+          "credit_monthly_cap",
+          "credit_remaining",
+          "description",
+          "expire_dt",
+          "image_url",
+          "service_type",
+          "summary",
+          "this_month_credit_remaining"
+        ]
       },
       "properties-entities": {
         "additionalProperties": false,
@@ -6889,7 +7668,10 @@
             "x-linode-cli-display": 5
           }
         },
-        "type": "object"
+        "type": "object",
+        "required": [
+          "linodes"
+        ]
       },
       "properties-id": {
         "description": "__Read-only__ The OAuth Client ID.  This is used to identify the client, and is a publicly known value (it is not a secret).",
@@ -6976,7 +7758,15 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/proxy-user-token.yaml"
-        }
+        },
+        "required": [
+          "created",
+          "expiry",
+          "id",
+          "label",
+          "scopes",
+          "token"
+        ]
       },
       "public": {
         "default": false,
@@ -7092,7 +7882,10 @@
                 "x-linode-cli-display": 5
               }
             },
-            "type": "object"
+            "type": "object",
+            "required": [
+              "linodes"
+            ]
           },
           "expiry": {
             "description": "When this transfer expires. Transfers will automatically expire 24 hours after creation.",
@@ -7157,7 +7950,16 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/service-transfer.yaml"
-        }
+        },
+        "required": [
+          "created",
+          "entities",
+          "expiry",
+          "is_sender",
+          "status",
+          "token",
+          "updated"
+        ]
       },
       "ssh_keys": {
         "description": "__Read-only__ A list of the labels for SSH keys added by this user. Users can add keys with the [Add an SSH key](https://techdocs.akamai.com/linode-api/reference/post-add-ssh-key) operation. These keys are deployed when this user is included in the `authorized_users` field of the following requests:\n\n- [Create a Linode](https://techdocs.akamai.com/linode-api/reference/post-linode-instance)\n\n- [Rebuild a Linode](https://techdocs.akamai.com/linode-api/reference/post-rebuild-linode-instance)\n\n- [Create a disk](https://techdocs.akamai.com/linode-api/reference/post-add-linode-disk)",
@@ -7261,7 +8063,13 @@
                   "type": "integer"
                 }
               },
-              "type": "object"
+              "type": "object",
+              "required": [
+                "billable",
+                "id",
+                "quota",
+                "used"
+              ]
             },
             "type": "array"
           },
@@ -7276,7 +8084,13 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/transfer.yaml"
-        }
+        },
+        "required": [
+          "billable",
+          "quota",
+          "region_transfers",
+          "used"
+        ]
       },
       "user": {
         "additionalProperties": false,
@@ -7312,7 +8126,11 @@
               }
             },
             "readOnly": true,
-            "type": "object"
+            "type": "object",
+            "required": [
+              "login_datetime",
+              "status"
+            ]
           },
           "password_created": {
             "description": "__Read-only__ When this user's current password was created. You initially create a password during the account sign-up process, and you can update it using the [Reset Password](https://login.linode.com/forgot/password) webpage. Returned as `null` if this user doesn't have a password set.",
@@ -7389,7 +8207,19 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/user.yaml"
-        }
+        },
+        "required": [
+          "email",
+          "last_login",
+          "password_created",
+          "restricted",
+          "ssh_keys",
+          "tfa_enabled",
+          "tfa_enforced",
+          "user_type",
+          "username",
+          "verified_phone_number"
+        ]
       },
       "user-type": {
         "description": "The type of user on an account. Mostly applies to the use of the parent and child accounts for Akamai partners functionality.",
@@ -7410,7 +8240,10 @@
         "type": "object",
         "x-akamai": {
           "file-path": "schemas/user-type.yaml"
-        }
+        },
+        "required": [
+          "user_type"
+        ]
       },
       "username": {
         "description": "__Filterable__ The name of this user. This user needs to use this value to log in. It may also display alongside actions this user performs, including events or public StackScripts.",
@@ -7539,7 +8372,19 @@
               }
             },
             "title": "Filter and sort criteria",
-            "type": "object"
+            "type": "object",
+            "required": [
+              "+and",
+              "+contains",
+              "+gt",
+              "+gte",
+              "+lt",
+              "+lte",
+              "+neq",
+              "+or",
+              "+order",
+              "+order_by"
+            ]
           }
         ],
         "x-akamai": {
