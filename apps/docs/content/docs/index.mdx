@@ -19,26 +19,3 @@ TypeScript packages for building applications on Akamai Cloud (Linode). This uno
     href="https://github.com/bnussman/linode/tree/main/packages/search"
   />
 </Cards>
-
-## Quick start
-
-Install the API SDK:
-
-```npm
-npm i @bnussman/linode-api
-```
-
-Configure your API token and make your first request:
-
-```ts
-import { client, getProfile } from '@bnussman/linode-api';
-
-client.setConfig({
-  auth: process.env.LINODE_API_TOKEN,
-});
-
-const profile = await getProfile();
-console.log(profile.username);
-```
-
-The SDK includes typed request parameters and responses, generated client functions, runtime validation schemas, and TanStack Query options.

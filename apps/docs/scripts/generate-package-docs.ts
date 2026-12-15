@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from '../../../packages/api/node_modules/typescript/lib/typescript.js';
@@ -10,6 +10,12 @@ interface PackageDocsConfig {
 
 interface CategoryConfig {
   slug: 'api' | 'tanstack-query' | 'schemas' | 'types';
+  title: string;
+  description: string;
+}
+
+interface TanStackQueryCategoryConfig {
+  slug: 'query-keys' | 'query-options' | 'mutation-options';
   title: string;
   description: string;
 }
@@ -30,8 +36,8 @@ const categories: CategoryConfig[] = [
   },
   {
     slug: 'tanstack-query',
-    title: 'TanStack Query Options',
-    description: 'TanStack Query options and query keys for API operations.',
+    title: 'TanStack Query',
+    description: 'TanStack Query helpers for API operations.',
   },
   {
     slug: 'schemas',
@@ -42,6 +48,24 @@ const categories: CategoryConfig[] = [
     slug: 'types',
     title: 'Types',
     description: 'TypeScript interfaces and type aliases.',
+  },
+];
+
+const tanstackQueryCategories: TanStackQueryCategoryConfig[] = [
+  {
+    slug: 'query-keys',
+    title: 'Query Keys',
+    description: 'Query key factories for identifying API queries.',
+  },
+  {
+    slug: 'query-options',
+    title: 'Query Options',
+    description: 'Query options for use with TanStack Query.',
+  },
+  {
+    slug: 'mutation-options',
+    title: 'Mutation Options',
+    description: 'Mutation options for API operations.',
   },
 ];
 
@@ -227,7 +251,7 @@ ${signature}
 
 function generateCategoryPage(
   config: PackageDocsConfig,
-  category: CategoryConfig,
+  category: CategoryConfig | TanStackQueryCategoryConfig,
   symbols: ts.Symbol[],
   checker: ts.TypeChecker,
 ): string {
@@ -246,6 +270,49 @@ ${sections.join('\n\n')}
 `;
 }
 
+function generateTanStackQueryIndexPage(): string {
+  const cards = tanstackQueryCategories
+    .map(
+      (category) =>
+        `  <Card
+    title="${category.title}"
+    description="${category.description}"
+    href="/docs/api/tanstack-query/${category.slug}"
+  />`,
+    )
+    .join('\n');
+
+  return `---
+title: TanStack Query
+description: TanStack Query helpers for API operations.
+---
+
+Generated helpers for querying and mutating Linode API resources with TanStack Query.
+
+<Cards>
+${cards}
+</Cards>
+`;
+}
+
+function getTanStackQueryCategory(
+  symbol: ts.Symbol,
+): TanStackQueryCategoryConfig['slug'] | undefined {
+  if (symbol.name === 'QueryKey' || symbol.name.endsWith('QueryKey')) {
+    return 'query-keys';
+  }
+
+  if (symbol.name.endsWith('Mutation')) {
+    return 'mutation-options';
+  }
+
+  if (symbol.name.endsWith('Options')) {
+    return 'query-options';
+  }
+
+  return undefined;
+}
+
 for (const config of packages) {
   const { checker, exports } = getPackageExports(config);
   const groupedExports = new Map<CategoryConfig['slug'], ts.Symbol[]>(
@@ -260,6 +327,51 @@ for (const config of packages) {
   await mkdir(config.outputDirectory, { recursive: true });
 
   for (const category of categories) {
+    if (category.slug === 'tanstack-query') {
+      const tanstackQueryDirectory = join(
+        config.outputDirectory,
+        'tanstack-query',
+      );
+      const tanstackQueryExports =
+        groupedExports.get(category.slug) ?? [];
+      const groupedTanStackQueryExports = new Map<
+        TanStackQueryCategoryConfig['slug'],
+        ts.Symbol[]
+      >(tanstackQueryCategories.map((item) => [item.slug, []]));
+
+      for (const symbol of tanstackQueryExports) {
+        const subcategory = getTanStackQueryCategory(symbol);
+        if (subcategory) {
+          groupedTanStackQueryExports.get(subcategory)?.push(symbol);
+        }
+      }
+
+      await rm(join(config.outputDirectory, 'tanstack-query.mdx'), {
+        force: true,
+      });
+      await mkdir(tanstackQueryDirectory, { recursive: true });
+      await writeFile(
+        join(tanstackQueryDirectory, 'index.mdx'),
+        generateTanStackQueryIndexPage(),
+        'utf8',
+      );
+
+      for (const subcategory of tanstackQueryCategories) {
+        await writeFile(
+          join(tanstackQueryDirectory, `${subcategory.slug}.mdx`),
+          generateCategoryPage(
+            config,
+            subcategory,
+            groupedTanStackQueryExports.get(subcategory.slug) ?? [],
+            checker,
+          ),
+          'utf8',
+        );
+      }
+
+      continue;
+    }
+
     await writeFile(
       join(config.outputDirectory, `${category.slug}.mdx`),
       generateCategoryPage(
