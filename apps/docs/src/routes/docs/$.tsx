@@ -1,6 +1,9 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
-import { docsClient, source } from '@/lib/source';
+import { source } from '@/lib/source';
+import { docsClient } from '@/lib/collections';
+import { openapi } from '@/lib/openapi';
+import { OpenAPIPage } from '@/components/api-page';
 import {
   DocsBody,
   DocsDescription,
@@ -13,17 +16,35 @@ import { getPageImageUrl, gitConfig } from '@/lib/shared';
 import { staticFunctionMiddleware } from '@tanstack/start-static-server-functions';
 import { Suspense, use } from 'react';
 import { useMDXComponents } from '@/components/mdx';
+import type { Document } from 'fumadocs-openapi';
+
+const documents = new Map<string, Document>();
+
+const getDocument = createServerFn({
+  method: 'GET',
+})
+  .validator((id: string) => id)
+  .middleware([staticFunctionMiddleware])
+  .handler(async ({ data: id }) => (await openapi.getSchema(id)).bundled);
 
 export const Route = createFileRoute('/docs/$')({
   component: Page,
   loader: async ({ params }) => {
     const slugs = params._splat?.split('/') ?? [];
     const data = await loader({ data: slugs });
-    await docsClient.getPage(data.path)?.preload();
+    if (data.type === 'docs') {
+      await docsClient.getPage(data.path)?.preload();
+    } else {
+      const { document: id, payload } = data.props;
+      payload.bundled = documents.get(id) ?? (await getDocument({ data: id }));
+    }
     return data;
   },
   head: ({ loaderData }) => ({
-    meta: loaderData ? [{ property: 'og:image', content: loaderData.imageUrl }] : [],
+    meta:
+      loaderData?.type === 'docs'
+        ? [{ property: 'og:image', content: loaderData.imageUrl }]
+        : [],
   }),
 });
 
@@ -36,7 +57,16 @@ const loader = createServerFn({
     const page = source.getPage(slugs);
     if (!page) throw notFound();
 
+    if (page.type === 'openapi') {
+      return {
+        type: 'openapi',
+        title: page.data.title,
+        props: page.data.getOpenAPIPageProps(),
+      };
+    }
+
     return {
+      type: 'docs',
       path: page.path,
       title: page.data.title,
       description: page.data.description,
@@ -82,6 +112,21 @@ function Content({
 
 function Page() {
   const data = Route.useLoaderData();
+
+  if (data.type === 'openapi') {
+    if (typeof window !== 'undefined') {
+      documents.set(data.props.document, data.props.payload.bundled!);
+    }
+
+    return (
+      <DocsPage full>
+        <DocsTitle>{data.title}</DocsTitle>
+        <DocsBody>
+          <OpenAPIPage {...data.props} />
+        </DocsBody>
+      </DocsPage>
+    );
+  }
 
   return (
     <Suspense>
