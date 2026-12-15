@@ -4,8 +4,6 @@ import { fileURLToPath } from 'node:url';
 import ts from '../../../packages/api/node_modules/typescript/lib/typescript.js';
 
 interface PackageDocsConfig {
-  name: string;
-  title: string;
   entryPoint: string;
   outputDirectory: string;
 }
@@ -44,8 +42,6 @@ const categories: CategoryConfig[] = [
 
 const packages: PackageDocsConfig[] = [
   {
-    name: '@bnussman/linode-api',
-    title: 'API',
     entryPoint: join(repositoryRoot, 'packages/api/src/index.ts'),
     outputDirectory: join(docsRoot, 'content/docs/api'),
   },
@@ -221,30 +217,6 @@ ${signature}
 \`\`\`${sourceLink}`;
 }
 
-function generateIndexPage(
-  config: PackageDocsConfig,
-  groupedExports: Map<CategoryConfig['slug'], ts.Symbol[]>,
-): string {
-  const links = categories
-    .map(
-      (category) =>
-        `- [${category.title}](/docs/api/${category.slug}) (${groupedExports.get(category.slug)?.length ?? 0} exports)`,
-    )
-    .join('\n');
-
-  return `---
-title: ${config.title}
-description: Generated API reference for ${config.name}.
----
-
-This page is generated from the public exports of \`${config.name}\`.
-
-## Reference sections
-
-${links}
-`;
-}
-
 function generateCategoryPage(
   config: PackageDocsConfig,
   category: CategoryConfig,
@@ -278,11 +250,6 @@ for (const config of packages) {
   }
 
   await mkdir(config.outputDirectory, { recursive: true });
-  await writeFile(
-    join(config.outputDirectory, 'index.mdx'),
-    generateIndexPage(config, groupedExports),
-    'utf8',
-  );
 
   for (const category of categories) {
     await writeFile(
