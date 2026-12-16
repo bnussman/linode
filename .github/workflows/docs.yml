@@ -1,3 +1,5 @@
+name: docs
+
 on:
   push:
     branches:
@@ -15,7 +17,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      - run: bun run build
+      - run: bun turbo build --filter=@bnussman/linode-docs
         working-directory: apps/docs
         env:
           BASE_PATH: '/linode/'
