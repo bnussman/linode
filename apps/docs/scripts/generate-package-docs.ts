@@ -1,25 +1,19 @@
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as ts from 'typescript/async';
 
 interface PackageDocsConfig {
   entryPoint: string;
-  outputDirectory: string;
+  referenceDirectory: string;
 }
 
 interface CategoryConfig {
   slug: 'client' | 'tanstack-query' | 'schemas' | 'types';
-  title: string;
-  description: string;
-  example?: string;
 }
 
 interface TanStackQueryCategoryConfig {
   slug: 'query-keys' | 'query-options' | 'mutation-options';
-  title: string;
-  description: string;
-  example: string;
 }
 
 interface SymbolSource {
@@ -31,89 +25,22 @@ const docsRoot = fileURLToPath(new URL('../', import.meta.url));
 const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
 
 const categories: CategoryConfig[] = [
-  {
-    slug: 'client',
-    title: 'Client',
-    description: 'SDK functions and runtime client exports.',
-    example: `import { client, getAccount } from '@bnussman/linode-api';
-
-client.setConfig({
-  auth: () => process.env.LINODE_API_TOKEN,
-});
-
-const account = await getAccount();`,
-  },
-  {
-    slug: 'tanstack-query',
-    title: 'TanStack Query',
-    description: 'TanStack Query helpers for API operations.',
-  },
-  {
-    slug: 'schemas',
-    title: 'Schemas',
-    description: 'Zod schemas for API data and requests.',
-    example: `import { zPostLinodeInstanceBody } from '@bnussman/linode-api';
-
-const payload = { type: 'g6-standard-1', region: 'us-mia', label: 'my-linode-1' };
-
-const { error } = zPostLinodeInstanceBody.safeParse(payload);
-
-console.log(error);`,
-  },
-  {
-    slug: 'types',
-    title: 'Types',
-    description: 'TypeScript interfaces and type aliases.',
-    example: `import { getAccount, type Account } from '@bnussman/linode-api';
-
-const account: Account = await getAccount();`,
-  },
+  { slug: 'client' },
+  { slug: 'tanstack-query' },
+  { slug: 'schemas' },
+  { slug: 'types' },
 ];
 
 const tanstackQueryCategories: TanStackQueryCategoryConfig[] = [
-  {
-    slug: 'query-keys',
-    title: 'Query Keys',
-    description: 'Query key factories for identifying API queries.',
-    example: `import { QueryClient } from '@tanstack/react-query';
-import { getAccountQueryKey } from '@bnussman/linode-api';
-
-const queryClient = new QueryClient();
-
-await queryClient.invalidateQueries({
-  queryKey: getAccountQueryKey(),
-});`,
-  },
-  {
-    slug: 'query-options',
-    title: 'Query Options',
-    description: 'Query options for use with TanStack Query.',
-    example: `import { useQuery } from '@tanstack/react-query';
-import { getAccountOptions } from '@bnussman/linode-api';
-
-const accountQuery = useQuery(getAccountOptions());`,
-  },
-  {
-    slug: 'mutation-options',
-    title: 'Mutation Options',
-    description: 'Mutation options for API operations.',
-    example: `import { useMutation } from '@tanstack/react-query';
-import { putAccountMutation } from '@bnussman/linode-api';
-
-const accountMutation = useMutation(putAccountMutation());
-
-accountMutation.mutate({
-  body: {
-    company: 'Acme',
-  },
-});`,
-  },
+  { slug: 'query-keys' },
+  { slug: 'query-options' },
+  { slug: 'mutation-options' },
 ];
 
 const packages: PackageDocsConfig[] = [
   {
     entryPoint: join(repositoryRoot, 'packages/api/src/index.ts'),
-    outputDirectory: join(docsRoot, 'content/docs/api'),
+    referenceDirectory: join(docsRoot, 'src/components'),
   },
 ];
 
@@ -316,9 +243,7 @@ ${signature}
 \`\`\`${sourceLink}`;
 }
 
-async function generateCategoryPage(
-  config: PackageDocsConfig,
-  category: CategoryConfig | TanStackQueryCategoryConfig,
+async function generateReferenceComponent(
   symbols: ts.Symbol[],
   checker: ts.Checker,
   project: ts.Project,
@@ -330,48 +255,7 @@ async function generateCategoryPage(
     ),
   );
 
-  return `---
-title: ${category.title}
-description: ${category.description}
----
-
-${category.description}
-
-## Example
-
-\`\`\`ts
-${category.example}
-\`\`\`
-
-## Reference
-
-${sections.join('\n\n')}
-`;
-}
-
-function generateTanStackQueryIndexPage(): string {
-  const cards = tanstackQueryCategories
-    .map(
-      (category) =>
-        `  <Card
-    title="${category.title}"
-    description="${category.description}"
-    href="/docs/api/tanstack-query/${category.slug}"
-  />`,
-    )
-    .join('\n');
-
-  return `---
-title: TanStack Query
-description: TanStack Query helpers for API operations.
----
-
-Generated helpers for querying and mutating Linode API resources with TanStack Query.
-
-<Cards>
-${cards}
-</Cards>
-`;
+  return `${sections.join('\n\n')}\n`;
 }
 
 function getTanStackQueryCategory(
@@ -409,18 +293,10 @@ for (const config of packages) {
       groupedExports.get(category)?.push(symbol);
     }
 
-    await mkdir(config.outputDirectory, { recursive: true });
+    await mkdir(config.referenceDirectory, { recursive: true });
 
     for (const category of categories) {
-      if (category.slug === 'client') {
-        await rm(join(config.outputDirectory, 'api.mdx'), { force: true });
-      }
-
       if (category.slug === 'tanstack-query') {
-        const tanstackQueryDirectory = join(
-          config.outputDirectory,
-          'tanstack-query',
-        );
         const tanstackQueryExports =
           groupedExports.get(category.slug) ?? [];
         const groupedTanStackQueryExports = new Map<
@@ -435,22 +311,13 @@ for (const config of packages) {
           }
         }
 
-        await rm(join(config.outputDirectory, 'tanstack-query.mdx'), {
-          force: true,
-        });
-        await mkdir(tanstackQueryDirectory, { recursive: true });
-        await writeFile(
-          join(tanstackQueryDirectory, 'index.mdx'),
-          generateTanStackQueryIndexPage(),
-          'utf8',
-        );
-
         for (const subcategory of tanstackQueryCategories) {
           await writeFile(
-            join(tanstackQueryDirectory, `${subcategory.slug}.mdx`),
-            await generateCategoryPage(
-              config,
-              subcategory,
+            join(
+              config.referenceDirectory,
+              `api-${subcategory.slug}-reference.mdx`,
+            ),
+            await generateReferenceComponent(
               groupedTanStackQueryExports.get(subcategory.slug) ?? [],
               checker,
               project,
@@ -464,10 +331,11 @@ for (const config of packages) {
       }
 
       await writeFile(
-        join(config.outputDirectory, `${category.slug}.mdx`),
-        await generateCategoryPage(
-          config,
-          category,
+        join(
+          config.referenceDirectory,
+          `api-${category.slug}-reference.mdx`,
+        ),
+        await generateReferenceComponent(
           groupedExports.get(category.slug) ?? [],
           checker,
           project,
@@ -477,7 +345,7 @@ for (const config of packages) {
       );
     }
 
-    console.log(`Generated ${relative(docsRoot, config.outputDirectory)}`);
+    console.log(`Generated ${relative(docsRoot, config.referenceDirectory)}`);
   } finally {
     try {
       await program.dispose();
