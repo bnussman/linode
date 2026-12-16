@@ -13,6 +13,7 @@ export default defineConfig({
     fumadocsMdx(),
     tailwindcss(),
     tanstackStart({
+      pages: [{ path: '/api/search' }],
       prerender: {
         enabled: true,
         crawlLinks: true,
