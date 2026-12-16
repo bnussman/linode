@@ -49,7 +49,6 @@ import {
   getDefaultSerovalPlugins,
 } from "@tanstack/react-start";
 import { fromJSON, toJSONAsync } from "seroval";
-import urlJoin from "url-join";
 
 type StaticCachedResult = {
   result: any;
