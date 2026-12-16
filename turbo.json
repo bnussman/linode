@@ -4,7 +4,8 @@
     "build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/"],
-      "inputs": ["src/"]
+      "inputs": ["src/"],
+      "env": ["BASE_PATH"]
     },
     "test": {
       "dependsOn": ["^build"]
