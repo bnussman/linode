@@ -3,6 +3,7 @@ import { propertiesRequiredByDefaultTransform } from "./transform";
 import { fixNulls } from "./transform-2";
 import { moveApiVersionToServerUrl } from "./transform-3";
 import { removeBrokenSchemas } from "./transform-4";
+import { removeCliExamples } from "./transform-5";
 
 const OPEN_API_SPEC_URL = 'https://raw.githubusercontent.com/linode/linode-api-openapi/refs/heads/main/openapi.json';
 
@@ -14,6 +15,7 @@ propertiesRequiredByDefaultTransform({ spec });
 fixNulls({ spec });
 moveApiVersionToServerUrl({ spec });
 removeBrokenSchemas({ spec });
+removeCliExamples({ spec });
 
 await Bun.write('./openapi.json', JSON.stringify(spec, null, 2));
 

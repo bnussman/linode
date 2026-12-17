@@ -3,6 +3,41 @@ import { http, HttpResponse } from 'msw'
 import { server } from "./msw";
 import { zPostLinodeInstanceBody } from '../src';
 import { describe, test, expect, expectTypeOf } from "bun:test";
+import { OpenAPIV3_1 } from "openapi-types";
+import { removeCliExamples } from "../scripts/transform-5";
+
+describe("OpenAPI transformations", () => {
+  test("removes CLI headings and all examples from operation descriptions", () => {
+    const spec: OpenAPIV3_1.Document = {
+      openapi: "3.1.0",
+      info: { title: "Test API", version: "1.0.0" },
+      paths: {
+        "/example": {
+          get: {
+            description:
+              "Operation details.\n\n**CLI**\n\n*First example*\n\n```shell\nlinode-cli example get\n```\n\n*Second example*\n\n```shell\nlinode-cli example get --all\n```\n\n[Learn more](https://example.com/cli)",
+            responses: { "200": { description: "OK" } },
+          },
+        },
+        "/unchanged": {
+          get: {
+            description: "An operation without CLI content.",
+            responses: { "200": { description: "OK" } },
+          },
+        },
+      },
+    };
+
+    removeCliExamples({ spec });
+
+    expect(spec.paths?.["/example"]?.get?.description).toBe(
+      "Operation details.\n\n[Learn more](https://example.com/cli)",
+    );
+    expect(spec.paths?.["/unchanged"]?.get?.description).toBe(
+      "An operation without CLI content.",
+    );
+  });
+});
 
 describe("TypeScript types", () => {
   test("return type when fetching a Linode", async () => {

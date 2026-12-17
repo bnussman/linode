@@ -57,13 +57,6 @@ export const getAccountQueryKey = (options?: Options<GetAccountData>) => createQ
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account view
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getAccountOptions = (options?: Options<GetAccountData>) => queryOptions<GetAccountResponse, GetAccountError, GetAccountResponse, ReturnType<typeof getAccountQueryKey>>({
@@ -103,25 +96,6 @@ export const getAccountOptions = (options?: Options<GetAccountData>) => queryOpt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account update \
- * --address_1 "123 Main St." \
- * --address_2 "Suite 101" \
- * --city Philadelphia \
- * --company My Company \ LLC \
- * --country US \
- * --email jsmith@mycompany.com \
- * --first_name John \
- * --last_name Smith \
- * --phone 555-555-1212 \
- * --state PA \
- * --tax_id ATU99999999 \
- * --zip 19102
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -209,13 +183,6 @@ export const getAvailabilityQueryKey = (options?: Options<GetAvailabilityData>) 
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account get-availability
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getAvailabilityOptions = (options?: Options<GetAvailabilityData>) => queryOptions<GetAvailabilityResponse, GetAvailabilityError, GetAvailabilityResponse, ReturnType<typeof getAvailabilityQueryKey>>({
@@ -275,13 +242,6 @@ export const getAvailabilityInfiniteQueryKey = (options?: Options<GetAvailabilit
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account get-availability
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getAvailabilityInfiniteOptions = (options?: Options<GetAvailabilityData>) => infiniteQueryOptions<GetAvailabilityResponse, GetAvailabilityError, InfiniteData<GetAvailabilityResponse>, QueryKey<Options<GetAvailabilityData>>, number | Pick<QueryKey<Options<GetAvailabilityData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
@@ -323,13 +283,6 @@ export const getAccountAvailabilityQueryKey = (options: Options<GetAccountAvaila
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account get-account-availability us-east
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getAccountAvailabilityOptions = (options: Options<GetAccountAvailabilityData>) => queryOptions<GetAccountAvailabilityResponse, GetAccountAvailabilityError, GetAccountAvailabilityResponse, ReturnType<typeof getAccountAvailabilityQueryKey>>({
@@ -360,13 +313,6 @@ export const getEnrolledBetaProgramsQueryKey = (options?: Options<GetEnrolledBet
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli betas enrolled
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getEnrolledBetaProgramsOptions = (options?: Options<GetEnrolledBetaProgramsData>) => queryOptions<GetEnrolledBetaProgramsResponse, GetEnrolledBetaProgramsError, GetEnrolledBetaProgramsResponse, ReturnType<typeof getEnrolledBetaProgramsQueryKey>>({
@@ -396,13 +342,6 @@ export const getEnrolledBetaProgramsInfiniteQueryKey = (options?: Options<GetEnr
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli betas enrolled
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -451,13 +390,6 @@ export const getEnrolledBetaProgramsInfiniteOptions = (options?: Options<GetEnro
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli betas enroll --id example_open
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postBetaProgramMutation = (options?: Partial<Options<PostBetaProgramData>>): UseMutationOptions<PostBetaProgramResponse, PostBetaProgramError, Options<PostBetaProgramData>> => {
@@ -488,13 +420,6 @@ export const getEnrolledBetaProgramQueryKey = (options: Options<GetEnrolledBetaP
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli betas enrolled-view $betaId
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -532,14 +457,6 @@ export const getEnrolledBetaProgramOptions = (options: Options<GetEnrolledBetaPr
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account cancel \
- * --comments "I'm consolidating my accounts"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postCancelAccountMutation = (options?: Partial<Options<PostCancelAccountData>>): UseMutationOptions<PostCancelAccountResponse, PostCancelAccountError, Options<PostCancelAccountData>> => {
@@ -572,13 +489,6 @@ export const getChildAccountsQueryKey = (options?: Options<GetChildAccountsData>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `child_account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli child-account list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  *
@@ -613,13 +523,6 @@ export const getChildAccountsInfiniteQueryKey = (options?: Options<GetChildAccou
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `child_account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli child-account list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  *
@@ -666,13 +569,6 @@ export const getChildAccountQueryKey = (options: Options<GetChildAccountData>) =
  *
  * - Scopes: `child_account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli child-account view A1BC2DEF-34GH-567I-J890KLMN12O34P56
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  *
  * @deprecated
@@ -704,13 +600,6 @@ export const getChildAccountOptions = (options: Options<GetChildAccountData>) =>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `child_account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli child-account create A1BC2DEF-34GH-567I-J890KLMN12O34P56
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  *
@@ -950,13 +839,6 @@ export const getEventsQueryKey = (options?: Options<GetEventsData>) => createQue
  *
  * - Scopes: `events:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli events list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getEventsOptions = (options?: Options<GetEventsData>) => queryOptions<GetEventsResponse, GetEventsError, GetEventsResponse, ReturnType<typeof getEventsQueryKey>>({
@@ -986,13 +868,6 @@ export const getEventsInfiniteQueryKey = (options?: Options<GetEventsData>): Que
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `events:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli events list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1035,13 +910,6 @@ export const getEventQueryKey = (options: Options<GetEventData>) => createQueryK
  *
  * - Scopes: `events:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli events view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getEventOptions = (options: Options<GetEventData>) => queryOptions<GetEventResponse, GetEventError, GetEventResponse, ReturnType<typeof getEventQueryKey>>({
@@ -1069,13 +937,6 @@ export const getEventOptions = (options: Options<GetEventData>) => queryOptions<
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `events:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli events mark-seen 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1108,13 +969,6 @@ export const getInvoicesQueryKey = (options?: Options<GetInvoicesData>) => creat
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account invoices-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getInvoicesOptions = (options?: Options<GetInvoicesData>) => queryOptions<GetInvoicesResponse, GetInvoicesError, GetInvoicesResponse, ReturnType<typeof getInvoicesQueryKey>>({
@@ -1144,13 +998,6 @@ export const getInvoicesInfiniteQueryKey = (options?: Options<GetInvoicesData>):
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account invoices-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1193,13 +1040,6 @@ export const getInvoiceQueryKey = (options: Options<GetInvoiceData>) => createQu
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account invoice-view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getInvoiceOptions = (options: Options<GetInvoiceData>) => queryOptions<GetInvoiceResponse, GetInvoiceError, GetInvoiceResponse, ReturnType<typeof getInvoiceQueryKey>>({
@@ -1230,13 +1070,6 @@ export const getInvoiceItemsQueryKey = (options: Options<GetInvoiceItemsData>) =
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account invoice-items 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getInvoiceItemsOptions = (options: Options<GetInvoiceItemsData>) => queryOptions<GetInvoiceItemsResponse, GetInvoiceItemsError, GetInvoiceItemsResponse, ReturnType<typeof getInvoiceItemsQueryKey>>({
@@ -1266,13 +1099,6 @@ export const getInvoiceItemsInfiniteQueryKey = (options: Options<GetInvoiceItems
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account invoice-items 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1315,13 +1141,6 @@ export const getAccountLoginsQueryKey = (options?: Options<GetAccountLoginsData>
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account logins-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getAccountLoginsOptions = (options?: Options<GetAccountLoginsData>) => queryOptions<GetAccountLoginsResponse, GetAccountLoginsError, GetAccountLoginsResponse, ReturnType<typeof getAccountLoginsQueryKey>>({
@@ -1351,13 +1170,6 @@ export const getAccountLoginQueryKey = (options: Options<GetAccountLoginData>) =
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account login-view 1234
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1390,13 +1202,6 @@ export const getMaintenanceQueryKey = (options?: Options<GetMaintenanceData>) =>
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `list_maintenances`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account maintenance-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getMaintenanceOptions = (options?: Options<GetMaintenanceData>) => queryOptions<GetMaintenanceResponse, GetMaintenanceError, GetMaintenanceResponse, ReturnType<typeof getMaintenanceQueryKey>>({
@@ -1426,13 +1231,6 @@ export const getNotificationsQueryKey = (options?: Options<GetNotificationsData>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account notifications-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1464,13 +1262,6 @@ export const getClientsQueryKey = (options?: Options<GetClientsData>) => createQ
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account clients-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getClientsOptions = (options?: Options<GetClientsData>) => queryOptions<GetClientsResponse, GetClientsError, GetClientsResponse, ReturnType<typeof getClientsQueryKey>>({
@@ -1500,13 +1291,6 @@ export const getClientsInfiniteQueryKey = (options?: Options<GetClientsData>): Q
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account clients-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1547,15 +1331,6 @@ export const getClientsInfiniteOptions = (options?: Options<GetClientsData>) => 
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account client-create \
- * --label Test_Client_1 \
- * --redirect_uri https://example.org/callback
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postClientMutation = (options?: Partial<Options<PostClientData>>): UseMutationOptions<PostClientResponse, PostClientError, Options<PostClientData>> => {
@@ -1584,14 +1359,6 @@ export const postClientMutation = (options?: Partial<Options<PostClientData>>): 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account client-delete \
- * edc6790ea9db4d224c5c
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1624,14 +1391,6 @@ export const getClientQueryKey = (options: Options<GetClientData>) => createQuer
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account client-view \
- * edc6790ea9db4d224c5c
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getClientOptions = (options: Options<GetClientData>) => queryOptions<GetClientResponse, GetClientError, GetClientResponse, ReturnType<typeof getClientQueryKey>>({
@@ -1659,15 +1418,6 @@ export const getClientOptions = (options: Options<GetClientData>) => queryOption
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account client-update \
- * edc6790ea9db4d224c5c \
- * --label Test_Client_1
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1697,14 +1447,6 @@ export const putClientMutation = (options?: Partial<Options<PutClientData>>): Us
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account client-reset-secret \
- * edc6790ea9db4d224c5c
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1788,13 +1530,6 @@ export const getPaymentMethodsQueryKey = (options?: Options<GetPaymentMethodsDat
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli payment-methods list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getPaymentMethodsOptions = (options?: Options<GetPaymentMethodsData>) => queryOptions<GetPaymentMethodsResponse, GetPaymentMethodsError, GetPaymentMethodsResponse, ReturnType<typeof getPaymentMethodsQueryKey>>({
@@ -1824,13 +1559,6 @@ export const getPaymentMethodsInfiniteQueryKey = (options?: Options<GetPaymentMe
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli payment-methods list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1885,19 +1613,6 @@ export const getPaymentMethodsInfiniteOptions = (options?: Options<GetPaymentMet
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli payment-methods add \
- * --type credit_card \
- * --is_default true \
- * --data.card_number 4111111111111111 \
- * --data.expiry_month 11 \
- * --data.expiry_year 2020 \
- * --data.cvv 111
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postPaymentMethodMutation = (options?: Partial<Options<PostPaymentMethodData>>): UseMutationOptions<PostPaymentMethodResponse, PostPaymentMethodError, Options<PostPaymentMethodData>> => {
@@ -1929,13 +1644,6 @@ export const postPaymentMethodMutation = (options?: Partial<Options<PostPaymentM
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli payment-methods delete 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deletePaymentMethodMutation = (options?: Partial<Options<DeletePaymentMethodData>>): UseMutationOptions<DeletePaymentMethodResponse, DeletePaymentMethodError, Options<DeletePaymentMethodData>> => {
@@ -1966,13 +1674,6 @@ export const getPaymentMethodQueryKey = (options: Options<GetPaymentMethodData>)
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli payment-methods view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2006,13 +1707,6 @@ export const getPaymentMethodOptions = (options: Options<GetPaymentMethodData>) 
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli payment-methods default 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postMakePaymentMethodDefaultMutation = (options?: Partial<Options<PostMakePaymentMethodDefaultData>>): UseMutationOptions<PostMakePaymentMethodDefaultResponse, PostMakePaymentMethodDefaultError, Options<PostMakePaymentMethodDefaultData>> => {
@@ -2044,13 +1738,6 @@ export const getPaymentsQueryKey = (options?: Options<GetPaymentsData>) => creat
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account payments-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getPaymentsOptions = (options?: Options<GetPaymentsData>) => queryOptions<GetPaymentsResponse, GetPaymentsError, GetPaymentsResponse, ReturnType<typeof getPaymentsQueryKey>>({
@@ -2080,13 +1767,6 @@ export const getPaymentsInfiniteQueryKey = (options?: Options<GetPaymentsData>):
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account payments-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2134,15 +1814,6 @@ export const getPaymentsInfiniteOptions = (options?: Options<GetPaymentsData>) =
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account payment-create \
- * --usd 120.50 \
- * --payment_method_id 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2229,13 +1900,6 @@ export const getPaymentQueryKey = (options: Options<GetPaymentData>) => createQu
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account payment-view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getPaymentOptions = (options: Options<GetPaymentData>) => queryOptions<GetPaymentResponse, GetPaymentError, GetPaymentResponse, ReturnType<typeof getPaymentQueryKey>>({
@@ -2274,15 +1938,6 @@ export const getPaymentOptions = (options: Options<GetPaymentData>) => queryOpti
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account \
- * promo-add \
- * --promo-code abcdefABCDEF1234567890
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postPromoCreditMutation = (options?: Partial<Options<PostPromoCreditData>>): UseMutationOptions<PostPromoCreditResponse, PostPromoCreditError, Options<PostPromoCreditData>> => {
@@ -2314,14 +1969,6 @@ export const getServiceTransfersQueryKey = (options?: Options<GetServiceTransfer
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli service-transfers \
- * list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getServiceTransfersOptions = (options?: Options<GetServiceTransfersData>) => queryOptions<GetServiceTransfersResponse, GetServiceTransfersError, GetServiceTransfersResponse, ReturnType<typeof getServiceTransfersQueryKey>>({
@@ -2351,14 +1998,6 @@ export const getServiceTransfersInfiniteQueryKey = (options?: Options<GetService
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli service-transfers \
- * list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2437,16 +2076,6 @@ export const getServiceTransfersInfiniteOptions = (options?: Options<GetServiceT
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli service-transfers \
- * create \
- * --entities.linodes 111 \
- * --entities.linodes 222
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postServiceTransferMutation = (options?: Partial<Options<PostServiceTransferData>>): UseMutationOptions<PostServiceTransferResponse, PostServiceTransferError, Options<PostServiceTransferData>> => {
@@ -2484,14 +2113,6 @@ export const postServiceTransferMutation = (options?: Partial<Options<PostServic
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli service-transfers \
- * cancel 123E4567-E89B-12D3-A456-426614174000
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteServiceTransferMutation = (options?: Partial<Options<DeleteServiceTransferData>>): UseMutationOptions<DeleteServiceTransferResponse, DeleteServiceTransferError, Options<DeleteServiceTransferData>> => {
@@ -2526,14 +2147,6 @@ export const getServiceTransferQueryKey = (options: Options<GetServiceTransferDa
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli service-transfers \
- * view 123E4567-E89B-12D3-A456-426614174000
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2591,14 +2204,6 @@ export const getServiceTransferOptions = (options: Options<GetServiceTransferDat
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli service-transfers \
- * accept 123E4567-E89B-12D3-A456-426614174000
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postAcceptServiceTransferMutation = (options?: Partial<Options<PostAcceptServiceTransferData>>): UseMutationOptions<PostAcceptServiceTransferResponse, PostAcceptServiceTransferError, Options<PostAcceptServiceTransferData>> => {
@@ -2630,13 +2235,6 @@ export const getAccountSettingsQueryKey = (options?: Options<GetAccountSettingsD
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account settings
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getAccountSettingsOptions = (options?: Options<GetAccountSettingsData>) => queryOptions<GetAccountSettingsResponse, GetAccountSettingsError, GetAccountSettingsResponse, ReturnType<typeof getAccountSettingsQueryKey>>({
@@ -2664,14 +2262,6 @@ export const getAccountSettingsOptions = (options?: Options<GetAccountSettingsDa
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account settings-update \
- * --network_helper false
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2701,13 +2291,6 @@ export const putAccountSettingsMutation = (options?: Partial<Options<PutAccountS
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account enable-managed
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2808,13 +2391,6 @@ export const getTransferQueryKey = (options?: Options<GetTransferData>) => creat
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account transfer
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getTransferOptions = (options?: Options<GetTransferData>) => queryOptions<GetTransferResponse, GetTransferError, GetTransferResponse, ReturnType<typeof getTransferQueryKey>>({
@@ -2853,13 +2429,6 @@ export const getUsersQueryKey = (options?: Options<GetUsersData>) => createQuery
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli users list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getUsersOptions = (options?: Options<GetUsersData>) => queryOptions<GetUsersResponse, GetUsersError, GetUsersResponse, ReturnType<typeof getUsersQueryKey>>({
@@ -2897,13 +2466,6 @@ export const getUsersInfiniteQueryKey = (options?: Options<GetUsersData>): Query
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli users list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2954,16 +2516,6 @@ export const getUsersInfiniteOptions = (options?: Options<GetUsersData>) => infi
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli users create \
- * --username example_user \
- * --email example_user@linode.com \
- * --restricted true
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postUserMutation = (options?: Partial<Options<PostUserData>>): UseMutationOptions<PostUserResponse, PostUserError, Options<PostUserData>> => {
@@ -2997,13 +2549,6 @@ export const postUserMutation = (options?: Partial<Options<PostUserData>>): UseM
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli users delete example_user
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteUserMutation = (options?: Partial<Options<DeleteUserData>>): UseMutationOptions<DeleteUserResponse, DeleteUserError, Options<DeleteUserData>> => {
@@ -3034,13 +2579,6 @@ export const getUserQueryKey = (options: Options<GetUserData>) => createQueryKey
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli users view example_user
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3078,16 +2616,6 @@ export const getUserOptions = (options: Options<GetUserData>) => queryOptions<Ge
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli users update example_user \
- * --username example_user \
- * --email example@linode.com \
- * --restricted true
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3177,13 +2705,6 @@ export const getBetaProgramsQueryKey = (options?: Options<GetBetaProgramsData>) 
  *
  * Display all active Beta programs. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli betas list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getBetaProgramsOptions = (options?: Options<GetBetaProgramsData>) => queryOptions<GetBetaProgramsResponse, GetBetaProgramsError, GetBetaProgramsResponse, ReturnType<typeof getBetaProgramsQueryKey>>({
@@ -3202,13 +2723,6 @@ export const getBetaProgramsInfiniteQueryKey = (options?: Options<GetBetaProgram
  * List Beta programs
  *
  * Display all active Beta programs. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli betas list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3240,13 +2754,6 @@ export const getBetaProgramQueryKey = (options: Options<GetBetaProgramData>) => 
  *
  * Display information about a Beta program. You can use it to access inactive and active Beta programs. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli betas view $betaId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getBetaProgramOptions = (options: Options<GetBetaProgramData>) => queryOptions<GetBetaProgramResponse, GetBetaProgramError, GetBetaProgramResponse, ReturnType<typeof getBetaProgramQueryKey>>({
@@ -3273,13 +2780,6 @@ export const getDatabasesEnginesQueryKey = (options?: Options<GetDatabasesEngine
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases engines
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesEnginesOptions = (options?: Options<GetDatabasesEnginesData>) => queryOptions<GetDatabasesEnginesResponse, GetDatabasesEnginesError, GetDatabasesEnginesResponse, ReturnType<typeof getDatabasesEnginesQueryKey>>({
@@ -3305,13 +2805,6 @@ export const getDatabasesEnginesInfiniteQueryKey = (options?: Options<GetDatabas
  * To call this operation, you need the following:
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases engines
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3350,13 +2843,6 @@ export const getDatabasesEngineQueryKey = (options: Options<GetDatabasesEngineDa
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases engine-view
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesEngineOptions = (options: Options<GetDatabasesEngineData>) => queryOptions<GetDatabasesEngineResponse, GetDatabasesEngineError, GetDatabasesEngineResponse, ReturnType<typeof getDatabasesEngineQueryKey>>({
@@ -3382,13 +2868,6 @@ export const getDatabasesEngineInfiniteQueryKey = (options: Options<GetDatabases
  * To call this operation, you need the following:
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases engine-view
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3435,13 +2914,6 @@ export const getDatabasesInstancesQueryKey = (options?: Options<GetDatabasesInst
  *
  * - Scopes: `databases:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesInstancesOptions = (options?: Options<GetDatabasesInstancesData>) => queryOptions<GetDatabasesInstancesResponse, GetDatabasesInstancesError, GetDatabasesInstancesResponse, ReturnType<typeof getDatabasesInstancesQueryKey>>({
@@ -3475,13 +2947,6 @@ export const getDatabasesInstancesInfiniteQueryKey = (options?: Options<GetDatab
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3527,13 +2992,6 @@ export const getDatabasesMysqlConfigQueryKey = (options?: Options<GetDatabasesMy
  *
  * - Scopes: `databases:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-config
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesMysqlConfigOptions = (options?: Options<GetDatabasesMysqlConfigData>) => queryOptions<GetDatabasesMysqlConfigResponse, GetDatabasesMysqlConfigError, GetDatabasesMysqlConfigResponse, ReturnType<typeof getDatabasesMysqlConfigQueryKey>>({
@@ -3564,13 +3022,6 @@ export const getDatabasesMysqlInstancesQueryKey = (options?: Options<GetDatabase
  *
  * - Scopes: `databases:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesMysqlInstancesOptions = (options?: Options<GetDatabasesMysqlInstancesData>) => queryOptions<GetDatabasesMysqlInstancesResponse, GetDatabasesMysqlInstancesError, GetDatabasesMysqlInstancesResponse, ReturnType<typeof getDatabasesMysqlInstancesQueryKey>>({
@@ -3600,13 +3051,6 @@ export const getDatabasesMysqlInstancesInfiniteQueryKey = (options?: Options<Get
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3681,24 +3125,6 @@ export const getDatabasesMysqlInstancesInfiniteOptions = (options?: Options<GetD
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-create \
- * --label example-db1 \
- * --region us-east \
- * --type g6-dedicated-2 \
- * --cluster_size 3 \
- * --engine mysql/8.0.26 \
- * --engine_config.binlog_retention_period 600 \
- * --engine_config.mysql.connect_timeout 10 \
- * --engine_config.mysql.default_time_zone +03:00 \
- * --ssl_connection true \
- * --allow_list 203.0.113.1 \
- * --allow_list 192.0.1.0/24
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postDatabasesMysqlInstancesMutation = (options?: Partial<Options<PostDatabasesMysqlInstancesData>>): UseMutationOptions<PostDatabasesMysqlInstancesResponse, PostDatabasesMysqlInstancesError, Options<PostDatabasesMysqlInstancesData>> => {
@@ -3727,13 +3153,6 @@ export const postDatabasesMysqlInstancesMutation = (options?: Partial<Options<Po
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-delete 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3765,13 +3184,6 @@ export const getDatabasesMysqlInstanceQueryKey = (options: Options<GetDatabasesM
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3827,24 +3239,6 @@ export const getDatabasesMysqlInstanceOptions = (options: Options<GetDatabasesMy
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-update 123 \
- * --label example-db \
- * --allow_list 203.0.113.1 \
- * --allow_list 192.0.1.0/24 \
- * --type g6-standard-1 \
- * --engine_config.binlog_retention_period 600 \
- * --engine_config.mysql.connect_timeout 10 \
- * --engine_config.mysql.default_time_zone +03:00 \
- * --updates.frequency weekly \
- * --updates.duration 3 \
- * --updates.hour_of_day 12 \
- * --updates.day_of_week 4
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putDatabasesMysqlInstanceMutation = (options?: Partial<Options<PutDatabasesMysqlInstanceData>>): UseMutationOptions<PutDatabasesMysqlInstanceResponse, PutDatabasesMysqlInstanceError, Options<PutDatabasesMysqlInstanceData>> => {
@@ -3875,13 +3269,6 @@ export const getDatabasesMysqlInstanceCredentialsQueryKey = (options: Options<Ge
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-creds-view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3914,13 +3301,6 @@ export const getDatabasesMysqlInstanceCredentialsOptions = (options: Options<Get
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-creds-reset 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3959,13 +3339,6 @@ export const postDatabasesMysqlInstanceCredentialsResetMutation = (options?: Par
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-patch 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postDatabasesMysqlInstancePatchMutation = (options?: Partial<Options<PostDatabasesMysqlInstancePatchData>>): UseMutationOptions<PostDatabasesMysqlInstancePatchResponse, PostDatabasesMysqlInstancePatchError, Options<PostDatabasesMysqlInstancePatchData>> => {
@@ -3999,13 +3372,6 @@ export const postDatabasesMysqlInstancePatchMutation = (options?: Partial<Option
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-resume 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const resumeDatabasesMysqlInstanceMutation = (options?: Partial<Options<ResumeDatabasesMysqlInstanceData>>): UseMutationOptions<ResumeDatabasesMysqlInstanceResponse, ResumeDatabasesMysqlInstanceError, Options<ResumeDatabasesMysqlInstanceData>> => {
@@ -4036,13 +3402,6 @@ export const getDatabasesMysqlInstanceSslQueryKey = (options: Options<GetDatabas
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-ssl-cert 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4075,13 +3434,6 @@ export const getDatabasesMysqlInstanceSslOptions = (options: Options<GetDatabase
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-suspend 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4117,13 +3469,6 @@ export const getDatabasesPostgresqlConfigQueryKey = (options?: Options<GetDataba
  *
  * - Scopes: `databases:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgres-config
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesPostgresqlConfigOptions = (options?: Options<GetDatabasesPostgresqlConfigData>) => queryOptions<GetDatabasesPostgresqlConfigResponse, GetDatabasesPostgresqlConfigError, GetDatabasesPostgresqlConfigResponse, ReturnType<typeof getDatabasesPostgresqlConfigQueryKey>>({
@@ -4154,13 +3499,6 @@ export const getDatabasesPostgreSqlInstancesQueryKey = (options?: Options<GetDat
  *
  * - Scopes: `databases:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesPostgreSqlInstancesOptions = (options?: Options<GetDatabasesPostgreSqlInstancesData>) => queryOptions<GetDatabasesPostgreSqlInstancesResponse, GetDatabasesPostgreSqlInstancesError, GetDatabasesPostgreSqlInstancesResponse, ReturnType<typeof getDatabasesPostgreSqlInstancesQueryKey>>({
@@ -4190,13 +3528,6 @@ export const getDatabasesPostgreSqlInstancesInfiniteQueryKey = (options?: Option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4271,27 +3602,6 @@ export const getDatabasesPostgreSqlInstancesInfiniteOptions = (options?: Options
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-create \
- * --label example-db \
- * --region us-east \
- * --type g6-dedicated-2 \
- * --cluster_size 3 \
- * --engine postgresql/13.2 \
- * --engine_config.shared_buffers_percentage 41.5 \
- * --engine_config.pg.autovacuum_analyze_scale_factor 0.0 \
- * --engine_config.pg.autovacuum_vacuum_cost_delay 60 \
- * --engine_config.pg.pg_partman_bgw.interval 3600 \
- * --engine_config.pg.pg_partman_bgw.role myrolename \
- * --engine_config.pglookout.max_failover_replication_time_lag 60 \
- * --ssl_connection true \
- * --allow_list 203.0.113.1 \
- * --allow_list 192.0.1.0/24
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postDatabasesPostgreSqlInstancesMutation = (options?: Partial<Options<PostDatabasesPostgreSqlInstancesData>>): UseMutationOptions<PostDatabasesPostgreSqlInstancesResponse, PostDatabasesPostgreSqlInstancesError, Options<PostDatabasesPostgreSqlInstancesData>> => {
@@ -4320,13 +3630,6 @@ export const postDatabasesPostgreSqlInstancesMutation = (options?: Partial<Optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-delete 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4358,13 +3661,6 @@ export const getDatabasesPostgreSqlInstanceQueryKey = (options: Options<GetDatab
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4420,21 +3716,6 @@ export const getDatabasesPostgreSqlInstanceOptions = (options: Options<GetDataba
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-update 123 \
- * --label example-db \
- * --allow_list 203.0.113.1 \
- * --allow_list 192.0.1.0/24 \
- * --type g6-standard-1 \
- * --updates.frequency weekly \
- * --updates.duration 3 \
- * --updates.hour_of_day 12 \
- * --updates.day_of_week 4
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putDatabasesPostgreSqlInstanceMutation = (options?: Partial<Options<PutDatabasesPostgreSqlInstanceData>>): UseMutationOptions<PutDatabasesPostgreSqlInstanceResponse, PutDatabasesPostgreSqlInstanceError, Options<PutDatabasesPostgreSqlInstanceData>> => {
@@ -4466,13 +3747,6 @@ export const getDatabasesPostgreSqlConnPoolsQueryKey = (options: Options<GetData
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-conn-pool-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesPostgreSqlConnPoolsOptions = (options: Options<GetDatabasesPostgreSqlConnPoolsData>) => queryOptions<GetDatabasesPostgreSqlConnPoolsResponse, GetDatabasesPostgreSqlConnPoolsError, GetDatabasesPostgreSqlConnPoolsResponse, ReturnType<typeof getDatabasesPostgreSqlConnPoolsQueryKey>>({
@@ -4500,18 +3774,6 @@ export const getDatabasesPostgreSqlConnPoolsOptions = (options: Options<GetDatab
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-conn-pool-create \
- * --database PostgreSQL-DB-video-streaming-data
- * --mode session
- * --label Connection-Pool-01 \
- * --size 10 \
- * --username john-doe
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4541,13 +3803,6 @@ export const postDatabasesPostgreSqlConnPoolsMutation = (options?: Partial<Optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli postgresql-conn-pool-delete 890
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4579,13 +3834,6 @@ export const getDatabasesPostgreSqlConnPoolQueryKey = (options: Options<GetDatab
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli postgresql-conn-pool-view 890
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4619,18 +3867,6 @@ export const getDatabasesPostgreSqlConnPoolOptions = (options: Options<GetDataba
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-conn-pool-update 123 \
- * --database PostgreSQL-DB-video-streaming-data-legacy
- * --mode session
- * --label Connection-Pool-01 \
- * --size 10 \
- * --username john-doe
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putDatabasesPostgreSqlConnPoolMutation = (options?: Partial<Options<PutDatabasesPostgreSqlConnPoolData>>): UseMutationOptions<PutDatabasesPostgreSqlConnPoolResponse, PutDatabasesPostgreSqlConnPoolError, Options<PutDatabasesPostgreSqlConnPoolData>> => {
@@ -4661,13 +3897,6 @@ export const getDatabasesPostgreSqlInstanceCredentialsQueryKey = (options: Optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-creds-view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4700,13 +3929,6 @@ export const getDatabasesPostgreSqlInstanceCredentialsOptions = (options: Option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-creds-reset 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4745,13 +3967,6 @@ export const postDatabasesPostgreSqlInstanceCredentialsResetMutation = (options?
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-patch 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postDatabasesPostgreSqlInstancePatchMutation = (options?: Partial<Options<PostDatabasesPostgreSqlInstancePatchData>>): UseMutationOptions<PostDatabasesPostgreSqlInstancePatchResponse, PostDatabasesPostgreSqlInstancePatchError, Options<PostDatabasesPostgreSqlInstancePatchData>> => {
@@ -4785,13 +4000,6 @@ export const postDatabasesPostgreSqlInstancePatchMutation = (options?: Partial<O
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-resume 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const resumeDatabasesPostgreSqlInstanceMutation = (options?: Partial<Options<ResumeDatabasesPostgreSqlInstanceData>>): UseMutationOptions<ResumeDatabasesPostgreSqlInstanceResponse, ResumeDatabasesPostgreSqlInstanceError, Options<ResumeDatabasesPostgreSqlInstanceData>> => {
@@ -4822,13 +4030,6 @@ export const getDatabasesPostgresqlInstanceSslQueryKey = (options: Options<GetDa
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-ssl-cert 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4862,13 +4063,6 @@ export const getDatabasesPostgresqlInstanceSslOptions = (options: Options<GetDat
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-suspend 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const suspendDatabasesPostgreSqlInstanceMutation = (options?: Partial<Options<SuspendDatabasesPostgreSqlInstanceData>>): UseMutationOptions<SuspendDatabasesPostgreSqlInstanceResponse, SuspendDatabasesPostgreSqlInstanceError, Options<SuspendDatabasesPostgreSqlInstanceData>> => {
@@ -4896,13 +4090,6 @@ export const getDatabasesTypesQueryKey = (options?: Options<GetDatabasesTypesDat
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases types
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesTypesOptions = (options?: Options<GetDatabasesTypesData>) => queryOptions<GetDatabasesTypesResponse, GetDatabasesTypesError, GetDatabasesTypesResponse, ReturnType<typeof getDatabasesTypesQueryKey>>({
@@ -4928,13 +4115,6 @@ export const getDatabasesTypesInfiniteQueryKey = (options?: Options<GetDatabases
  * To call this operation, you need the following:
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases types
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4973,13 +4153,6 @@ export const getDatabasesTypeQueryKey = (options: Options<GetDatabasesTypeData>)
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases type-view
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesTypeOptions = (options: Options<GetDatabasesTypeData>) => queryOptions<GetDatabasesTypeResponse, GetDatabasesTypeError, GetDatabasesTypeResponse, ReturnType<typeof getDatabasesTypeQueryKey>>({
@@ -5005,13 +4178,6 @@ export const getDatabasesTypeInfiniteQueryKey = (options: Options<GetDatabasesTy
  * To call this operation, you need the following:
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases type-view
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5492,13 +4658,6 @@ export const getDomainsQueryKey = (options?: Options<GetDomainsData>) => createQ
  *
  * - Scopes: `domains:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDomainsOptions = (options?: Options<GetDomainsData>) => queryOptions<GetDomainsResponse, GetDomainsError, GetDomainsResponse, ReturnType<typeof getDomainsQueryKey>>({
@@ -5528,13 +4687,6 @@ export const getDomainsInfiniteQueryKey = (options?: Options<GetDomainsData>): Q
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `domains:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5575,16 +4727,6 @@ export const getDomainsInfiniteOptions = (options?: Options<GetDomainsData>) => 
  *
  * - Scopes: `domains:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains create \
- * --type master \
- * --domain example.org \
- * --soa_email admin@example.org
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postDomainMutation = (options?: Partial<Options<PostDomainData>>): UseMutationOptions<PostDomainResponse, PostDomainError, Options<PostDomainData>> => {
@@ -5619,13 +4761,6 @@ export const postDomainMutation = (options?: Partial<Options<PostDomainData>>): 
  *
  * - Scopes: `domains:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains import --domain example.com --remote_nameserver examplenameserver.com
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postImportDomainMutation = (options?: Partial<Options<PostImportDomainData>>): UseMutationOptions<PostImportDomainResponse, PostImportDomainError, Options<PostImportDomainData>> => {
@@ -5654,13 +4789,6 @@ export const postImportDomainMutation = (options?: Partial<Options<PostImportDom
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `domains:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains delete 1234
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5693,13 +4821,6 @@ export const getDomainQueryKey = (options: Options<GetDomainData>) => createQuer
  *
  * - Scopes: `domains:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDomainOptions = (options: Options<GetDomainData>) => queryOptions<GetDomainResponse, GetDomainError, GetDomainResponse, ReturnType<typeof getDomainQueryKey>>({
@@ -5727,15 +4848,6 @@ export const getDomainOptions = (options: Options<GetDomainData>) => queryOption
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `domains:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains update 1234 \
- * --retry_sec 7200 \
- * --ttl_sec 300
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5765,13 +4877,6 @@ export const putDomainMutation = (options?: Partial<Options<PutDomainData>>): Us
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `domains:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains clone 123 --domain example.com
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5804,13 +4909,6 @@ export const getDomainRecordsQueryKey = (options: Options<GetDomainRecordsData>)
  *
  * - Scopes: `domains:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains records-list 1234
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDomainRecordsOptions = (options: Options<GetDomainRecordsData>) => queryOptions<GetDomainRecordsResponse, DefaultError, GetDomainRecordsResponse, ReturnType<typeof getDomainRecordsQueryKey>>({
@@ -5840,13 +4938,6 @@ export const getDomainRecordsInfiniteQueryKey = (options: Options<GetDomainRecor
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `domains:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains records-list 1234
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5889,20 +4980,6 @@ export const getDomainRecordsInfiniteOptions = (options: Options<GetDomainRecord
  *
  * - Scopes: `domains:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains records-create 123 \
- * --type A \
- * --name test \
- * --target 203.0.113.1 \
- * --priority 50 \
- * --weight 50 \
- * --port 80 \
- * --ttl_sec 604800
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postDomainRecordMutation = (options?: Partial<Options<PostDomainRecordData>>): UseMutationOptions<PostDomainRecordResponse, PostDomainRecordError, Options<PostDomainRecordData>> => {
@@ -5931,13 +5008,6 @@ export const postDomainRecordMutation = (options?: Partial<Options<PostDomainRec
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `domains:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains records-delete 123 234
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5970,13 +5040,6 @@ export const getDomainRecordQueryKey = (options: Options<GetDomainRecordData>) =
  *
  * - Scopes: `domains:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains records-view 123 234
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDomainRecordOptions = (options: Options<GetDomainRecordData>) => queryOptions<GetDomainRecordResponse, GetDomainRecordError, GetDomainRecordResponse, ReturnType<typeof getDomainRecordQueryKey>>({
@@ -6004,19 +5067,6 @@ export const getDomainRecordOptions = (options: Options<GetDomainRecordData>) =>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `domains:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains records-update 123 234 \
- * --name test \
- * --target 203.0.113.1 \
- * --priority 50 \
- * --weight 50 \
- * --port 80 \
- * --ttl_sec 604800
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -6048,13 +5098,6 @@ export const getDomainZoneQueryKey = (options: Options<GetDomainZoneData>) => cr
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `domains:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains zone-file 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -6958,13 +6001,6 @@ export const getImagesQueryKey = (options?: Options<GetImagesData>) => createQue
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli images list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getImagesOptions = (options?: Options<GetImagesData>) => queryOptions<GetImagesResponse, GetImagesError, GetImagesResponse, ReturnType<typeof getImagesQueryKey>>({
@@ -7000,13 +6036,6 @@ export const getImagesInfiniteQueryKey = (options?: Options<GetImagesData>): Que
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli images list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7051,17 +6080,6 @@ export const getImagesInfiniteOptions = (options?: Options<GetImagesData>) => in
  *
  * - Scopes: `images:read_write, linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli images create \
- * --label this_is_a_label \
- * --description "A longer description \
- * of the image" \
- * --disk_id 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postImageMutation = (options?: Partial<Options<PostImageData>>): UseMutationOptions<PostImageResponse, PostImageError, Options<PostImageData>> => {
@@ -7099,13 +6117,6 @@ export const getSharegroupsQueryKey = (options?: Options<GetSharegroupsData>) =>
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getSharegroupsOptions = (options?: Options<GetSharegroupsData>) => queryOptions<GetSharegroupsResponse, GetSharegroupsError, GetSharegroupsResponse, ReturnType<typeof getSharegroupsQueryKey>>({
@@ -7141,13 +6152,6 @@ export const getSharegroupsInfiniteQueryKey = (options?: Options<GetSharegroupsD
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7198,14 +6202,6 @@ export const getSharegroupsInfiniteOptions = (options?: Options<GetSharegroupsDa
  *
  * - Scopes: `images:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups create --label "my_label" --description "my_description" \
- * --images '[{"id": "private/15", "label": "Linux Debian", "description": "Official Debian Linux image for server deployment"}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postSharegroupsMutation = (options?: Partial<Options<PostSharegroupsData>>): UseMutationOptions<PostSharegroupsResponse, PostSharegroupsError, Options<PostSharegroupsData>> => {
@@ -7238,13 +6234,6 @@ export const getUserTokensQueryKey = (options?: Options<GetUserTokensData>) => c
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups tokens-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7280,13 +6269,6 @@ export const getUserTokensOptions = (options?: Options<GetUserTokensData>) => qu
  *
  * - Scopes: `images:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups token-create --label "my_token" --valid_for_sharegroup_uuid "abc123"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postSharegroupTokensMutation = (options?: Partial<Options<PostSharegroupTokensData>>): UseMutationOptions<PostSharegroupTokensResponse, PostSharegroupTokensError, Options<PostSharegroupTokensData>> => {
@@ -7319,13 +6301,6 @@ export const postSharegroupTokensMutation = (options?: Partial<Options<PostShare
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups token-delete abc123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7360,13 +6335,6 @@ export const getSharegroupTokenQueryKey = (options: Options<GetSharegroupTokenDa
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups token-view abc123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getSharegroupTokenOptions = (options: Options<GetSharegroupTokenData>) => queryOptions<GetSharegroupTokenResponse, GetSharegroupTokenError, GetSharegroupTokenResponse, ReturnType<typeof getSharegroupTokenQueryKey>>({
@@ -7398,13 +6366,6 @@ export const getSharegroupTokenOptions = (options: Options<GetSharegroupTokenDat
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups token-update abc123 --label "new_label"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7441,13 +6402,6 @@ export const getSharegroupByTokenQueryKey = (options: Options<GetSharegroupByTok
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups view-by-token abc123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getSharegroupByTokenOptions = (options: Options<GetSharegroupByTokenData>) => queryOptions<GetSharegroupByTokenResponse, GetSharegroupByTokenError, GetSharegroupByTokenResponse, ReturnType<typeof getSharegroupByTokenQueryKey>>({
@@ -7479,13 +6433,6 @@ export const getSharegroupImagesByTokenQueryKey = (options: Options<GetSharegrou
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups images-list-by-token abc123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7519,13 +6466,6 @@ export const getSharegroupImagesByTokenOptions = (options: Options<GetSharegroup
  *
  * - Scopes: `images:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups delete 1234
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteSharegroupMutation = (options?: Partial<Options<DeleteSharegroupData>>): UseMutationOptions<DeleteSharegroupResponse, DeleteSharegroupError, Options<DeleteSharegroupData>> => {
@@ -7558,13 +6498,6 @@ export const getSharegroupQueryKey = (options: Options<GetSharegroupData>) => cr
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups view 1234
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7600,13 +6533,6 @@ export const getSharegroupOptions = (options: Options<GetSharegroupData>) => que
  *
  * - Scopes: `images:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups update 1234 --label "new_label" --description "A new description."
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putSharegroupMutation = (options?: Partial<Options<PutSharegroupData>>): UseMutationOptions<PutSharegroupResponse, PutSharegroupError, Options<PutSharegroupData>> => {
@@ -7641,13 +6567,6 @@ export const getSharegroupImagesQueryKey = (options: Options<GetSharegroupImages
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups images-list 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7685,14 +6604,6 @@ export const getSharegroupImagesOptions = (options: Options<GetSharegroupImagesD
  *
  * - Scopes: `images:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups image-add 123 \
- * --images '[{"id": "private/15", "label": "Linux Debian", "description": "Official Debian Linux image for server deployment"}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postSharegroupImagesMutation = (options?: Partial<Options<PostSharegroupImagesData>>): UseMutationOptions<PostSharegroupImagesResponse, PostSharegroupImagesError, Options<PostSharegroupImagesData>> => {
@@ -7727,13 +6638,6 @@ export const postSharegroupImagesMutation = (options?: Partial<Options<PostShare
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups image-remove 123 1234
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7770,13 +6674,6 @@ export const deleteSharegroupImageshareMutation = (options?: Partial<Options<Del
  *
  * - Scopes: `images:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups image-update 123 1234 --label "new_label" --description "A new description."
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putSharegroupImageshareMutation = (options?: Partial<Options<PutSharegroupImageshareData>>): UseMutationOptions<PutSharegroupImageshareResponse, PutSharegroupImageshareError, Options<PutSharegroupImageshareData>> => {
@@ -7812,13 +6709,6 @@ export const getSharegroupMembersQueryKey = (options: Options<GetSharegroupMembe
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups members-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getSharegroupMembersOptions = (options: Options<GetSharegroupMembersData>) => queryOptions<GetSharegroupMembersResponse, GetSharegroupMembersError, GetSharegroupMembersResponse, ReturnType<typeof getSharegroupMembersQueryKey>>({
@@ -7852,13 +6742,6 @@ export const getSharegroupMembersOptions = (options: Options<GetSharegroupMember
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups member-add 123 --token "abc123" --label "my_sharegroup_member"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7894,13 +6777,6 @@ export const postSharegroupMembersMutation = (options?: Partial<Options<PostShar
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups member-delete 123 abc123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7941,13 +6817,6 @@ export const getSharegroupMemberTokenQueryKey = (options: Options<GetSharegroupM
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups member-view 123 abc123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getSharegroupMemberTokenOptions = (options: Options<GetSharegroupMemberTokenData>) => queryOptions<GetSharegroupMemberTokenResponse, GetSharegroupMemberTokenError, GetSharegroupMemberTokenResponse, ReturnType<typeof getSharegroupMemberTokenQueryKey>>({
@@ -7982,13 +6851,6 @@ export const getSharegroupMemberTokenOptions = (options: Options<GetSharegroupMe
  *
  * - Scopes: `images:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups member-update 123 abc123 --label "new_label"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putSharegroupMemberTokenMutation = (options?: Partial<Options<PutSharegroupMemberTokenData>>): UseMutationOptions<PutSharegroupMemberTokenResponse, PutSharegroupMemberTokenError, Options<PutSharegroupMemberTokenData>> => {
@@ -8021,24 +6883,6 @@ export const putSharegroupMemberTokenMutation = (options?: Partial<Options<PutSh
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * # Run the operation to just get the upload_to URL
- * linode-cli images upload \
- * --description "Optional details about the Image" \
- * --label "Example Image" \
- * --region us-east
- *
- * # Upload the image file in a single step
- * linode-cli image-upload \
- * --description "Optional details about the Image" \
- * --label "Example Image" \
- * --region us-east \
- * /path/to/image-file.img.gz
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8074,13 +6918,6 @@ export const postUploadImageMutation = (options?: Partial<Options<PostUploadImag
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli images delete 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8119,13 +6956,6 @@ export const getImageQueryKey = (options: Options<GetImageData>) => createQueryK
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli images view linode/debian13
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getImageOptions = (options: Options<GetImageData>) => queryOptions<GetImageResponse, GetImageError, GetImageResponse, ReturnType<typeof getImageQueryKey>>({
@@ -8157,16 +6987,6 @@ export const getImageOptions = (options: Options<GetImageData>) => queryOptions<
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli images update private/12345 \
- * --label "My gold image" \
- * --description "The detailed description \
- * of my image."
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8209,15 +7029,6 @@ export const putImageMutation = (options?: Partial<Options<PutImageData>>): UseM
  *
  * - Scopes: `images:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli images replicate private/12345 \
- * --regions "us-mia" \
- * --regions "us-east"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postReplicateImageMutation = (options?: Partial<Options<PostReplicateImageData>>): UseMutationOptions<PostReplicateImageResponse, PostReplicateImageError, Options<PostReplicateImageData>> => {
@@ -8251,13 +7062,6 @@ export const getImagesSharegroupsImageQueryKey = (options: Options<GetImagesShar
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli images sharegroups-list private/12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getImagesSharegroupsImageOptions = (options: Options<GetImagesSharegroupsImageData>) => queryOptions<GetImagesSharegroupsImageResponse, GetImagesSharegroupsImageError, GetImagesSharegroupsImageResponse, ReturnType<typeof getImagesSharegroupsImageQueryKey>>({
@@ -8288,13 +7092,6 @@ export const getLinodeInstancesQueryKey = (options?: Options<GetLinodeInstancesD
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeInstancesOptions = (options?: Options<GetLinodeInstancesData>) => queryOptions<GetLinodeInstancesResponse, GetLinodeInstancesError, GetLinodeInstancesResponse, ReturnType<typeof getLinodeInstancesQueryKey>>({
@@ -8324,13 +7121,6 @@ export const getLinodeInstancesInfiniteQueryKey = (options?: Options<GetLinodeIn
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8435,28 +7225,6 @@ export const getLinodeInstancesInfiniteOptions = (options?: Options<GetLinodeIns
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes create \
- * --label linode123 \
- * --root_pass aComplex@Password \
- * --booted true \
- * --stackscript_id 10079 \
- * --stackscript_data '{"gh_username": "linode"}' \
- * --region us-east \
- * --disk_encryption enabled\
- * --placement_group.id 528 \
- * --type g6-standard-2 \
- * --authorized_keys "ssh-rsa AAAA_valid_public_ssh_key_123456785== user@their-computer" \
- * --authorized_users "myUser" \
- * --authorized_users "secondaryUser" \
- * --metadata.user_data "I2Nsb3VkLWNvbmZpZw==" \
- * --firewall_id 9000 \
- * --ipv4 "192.0.2.141"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postLinodeInstanceMutation = (options?: Partial<Options<PostLinodeInstanceData>>): UseMutationOptions<PostLinodeInstanceResponse, PostLinodeInstanceError, Options<PostLinodeInstanceData>> => {
@@ -8504,13 +7272,6 @@ export const postLinodeInstanceMutation = (options?: Partial<Options<PostLinodeI
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes delete 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLinodeInstanceMutation = (options?: Partial<Options<DeleteLinodeInstanceData>>): UseMutationOptions<DeleteLinodeInstanceResponse, DeleteLinodeInstanceError, Options<DeleteLinodeInstanceData>> => {
@@ -8541,13 +7302,6 @@ export const getLinodeInstanceQueryKey = (options: Options<GetLinodeInstanceData
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8581,21 +7335,6 @@ export const getLinodeInstanceOptions = (options: Options<GetLinodeInstanceData>
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes update 7833080 \
- * --label linode123 \
- * --backups.schedule.day "Saturday" \
- * --backups.schedule.window "W22" \
- * --alerts.cpu 180 \
- * --alerts.network_in 10 \
- * --alerts.network_out 10 \
- * --alerts.transfer_quota 80 \
- * --alerts.io 10000
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putLinodeInstanceMutation = (options?: Partial<Options<PutLinodeInstanceData>>): UseMutationOptions<PutLinodeInstanceResponse, PutLinodeInstanceError, Options<PutLinodeInstanceData>> => {
@@ -8626,13 +7365,6 @@ export const getBackupsQueryKey = (options: Options<GetBackupsData>) => createQu
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes backups-list 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8668,13 +7400,6 @@ export const getBackupsOptions = (options: Options<GetBackupsData>) => queryOpti
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes snapshot 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postSnapshotMutation = (options?: Partial<Options<PostSnapshotData>>): UseMutationOptions<PostSnapshotResponse, PostSnapshotError, Options<PostSnapshotData>> => {
@@ -8703,13 +7428,6 @@ export const postSnapshotMutation = (options?: Partial<Options<PostSnapshotData>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes backups-cancel 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8744,13 +7462,6 @@ export const postCancelBackupsMutation = (options?: Partial<Options<PostCancelBa
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes backups-enable 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postEnableBackupsMutation = (options?: Partial<Options<PostEnableBackupsData>>): UseMutationOptions<PostEnableBackupsResponse, PostEnableBackupsError, Options<PostEnableBackupsData>> => {
@@ -8781,13 +7492,6 @@ export const getBackupQueryKey = (options: Options<GetBackupData>) => createQuer
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes backup-view 123 123456
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8835,15 +7539,6 @@ export const getBackupOptions = (options: Options<GetBackupData>) => queryOption
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes backup-restore 123 123456 \
- * --linode_id 234 \
- * --overwrite true
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postRestoreBackupMutation = (options?: Partial<Options<PostRestoreBackupData>>): UseMutationOptions<PostRestoreBackupResponse, PostRestoreBackupError, Options<PostRestoreBackupData>> => {
@@ -8879,13 +7574,6 @@ export const postRestoreBackupMutation = (options?: Partial<Options<PostRestoreB
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes boot 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8938,23 +7626,6 @@ export const postBootLinodeInstanceMutation = (options?: Partial<Options<PostBoo
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes clone 123 \
- * --linode_id 124 \
- * --region us-east \
- * --type g6-standard-2 \
- * --label cloned-linode \
- * --backups_enabled true \
- * --placement_group.id 528 \
- * --disks 25674 \
- * --configs 23456 \
- * --private_ip true \
- * --metadata.user_data I2Nsb3VkLWNvbmZpZw==
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postCloneLinodeInstanceMutation = (options?: Partial<Options<PostCloneLinodeInstanceData>>): UseMutationOptions<PostCloneLinodeInstanceResponse, PostCloneLinodeInstanceError, Options<PostCloneLinodeInstanceData>> => {
@@ -8986,13 +7657,6 @@ export const getLinodeConfigsQueryKey = (options: Options<GetLinodeConfigsData>)
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes configs-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeConfigsOptions = (options: Options<GetLinodeConfigsData>) => queryOptions<GetLinodeConfigsResponse, DefaultError, GetLinodeConfigsResponse, ReturnType<typeof getLinodeConfigsQueryKey>>({
@@ -9022,13 +7686,6 @@ export const getLinodeConfigsInfiniteQueryKey = (options: Options<GetLinodeConfi
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes configs-list 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9073,16 +7730,6 @@ export const getLinodeConfigsInfiniteOptions = (options: Options<GetLinodeConfig
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-create 7590910 \
- * --label "My Config" \
- * --devices.sda.disk_id 123456 \
- * --devices.sdb.disk_id 123457
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postAddLinodeConfigMutation = (options?: Partial<Options<PostAddLinodeConfigData>>): UseMutationOptions<PostAddLinodeConfigResponse, PostAddLinodeConfigError, Options<PostAddLinodeConfigData>> => {
@@ -9113,13 +7760,6 @@ export const postAddLinodeConfigMutation = (options?: Partial<Options<PostAddLin
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-delete 123 23456
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9152,13 +7792,6 @@ export const getLinodeConfigQueryKey = (options: Options<GetLinodeConfigData>) =
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-view 123 23456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeConfigOptions = (options: Options<GetLinodeConfigData>) => queryOptions<GetLinodeConfigResponse, GetLinodeConfigError, GetLinodeConfigResponse, ReturnType<typeof getLinodeConfigQueryKey>>({
@@ -9186,26 +7819,6 @@ export const getLinodeConfigOptions = (options: Options<GetLinodeConfigData>) =>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-update 123 23456 \
- * --kernel "linode/latest-64bit" \
- * --comments "This is my main Config" \
- * --memory_limit 2048 \
- * --run_level default \
- * --virt_mode paravirt \
- * --helpers.updatedb_disabled true \
- * --helpers.distro true \
- * --helpers.modules_dep true \
- * --helpers.network true \
- * --helpers.devtmpfs_automount false \
- * --label "My Config" \
- * --devices.sda.disk_id 123456 \
- * --devices.sdb.disk_id 123457
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9237,13 +7850,6 @@ export const getLinodeConfigInterfacesQueryKey = (options: Options<GetLinodeConf
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-interfaces-list $linodeId $configId
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9277,21 +7883,6 @@ export const getLinodeConfigInterfacesOptions = (options: Options<GetLinodeConfi
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-interface-add $linodeId $configId \
- * --purpose vpc \
- * --primary false \
- * --subnet_id 101 \
- * --ipv4.vpc "10.0.1.2" \
- * --ipv4.nat_1_1 "203.0.113.2" \
- * --ipv6.slaac.range "2001:db8:abcd::/64" \
- * --ipv6.ranges '[{"range": "2001:0db8::/64"}, {"range": "2001:db8:1234:5678::/64"}]' \
- * --ipv6.is_public false
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postLinodeConfigInterfaceMutation = (options?: Partial<Options<PostLinodeConfigInterfaceData>>): UseMutationOptions<PostLinodeConfigInterfaceResponse, PostLinodeConfigInterfaceError, Options<PostLinodeConfigInterfaceData>> => {
@@ -9320,14 +7911,6 @@ export const postLinodeConfigInterfaceMutation = (options?: Partial<Options<Post
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-interfaces-order $linodeId $configId \
- * --ids 101 --ids 102 --ids 103
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9364,13 +7947,6 @@ export const postLinodeConfigInterfacesMutation = (options?: Partial<Options<Pos
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-interface-delete $linodeId $configId $interfaceId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLinodeConfigInterfaceMutation = (options?: Partial<Options<DeleteLinodeConfigInterfaceData>>): UseMutationOptions<DeleteLinodeConfigInterfaceResponse, DeleteLinodeConfigInterfaceError, Options<DeleteLinodeConfigInterfaceData>> => {
@@ -9401,13 +7977,6 @@ export const getLinodeConfigInterfaceQueryKey = (options: Options<GetLinodeConfi
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-interface-view $linodeId $configId $interfaceId
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9447,19 +8016,6 @@ export const getLinodeConfigInterfaceOptions = (options: Options<GetLinodeConfig
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-interface-update $linodeId $configId $interfaceId \
- * --primary true \
- * --ipv4.vpc "10.0.1.2" \
- * --ipv4.nat_1_1 "203.0.113.2"
- * --vpc.ipv6.ranges '[{"range": "2001:0db8::/64"}, {"range": "2001:db8:1234:5678::/64"}]'' \
- * --ipv6.slaac.range "2001:db8:abcd::/64" \
- * --ipv6.is_public false
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putLinodeConfigInterfaceMutation = (options?: Partial<Options<PutLinodeConfigInterfaceData>>): UseMutationOptions<PutLinodeConfigInterfaceResponse, PutLinodeConfigInterfaceError, Options<PutLinodeConfigInterfaceData>> => {
@@ -9491,13 +8047,6 @@ export const getLinodeDisksQueryKey = (options: Options<GetLinodeDisksData>) => 
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disks-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeDisksOptions = (options: Options<GetLinodeDisksData>) => queryOptions<GetLinodeDisksResponse, GetLinodeDisksError, GetLinodeDisksResponse, ReturnType<typeof getLinodeDisksQueryKey>>({
@@ -9527,13 +8076,6 @@ export const getLinodeDisksInfiniteQueryKey = (options: Options<GetLinodeDisksDa
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disks-list 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9600,21 +8142,6 @@ export const getLinodeDisksInfiniteOptions = (options: Options<GetLinodeDisksDat
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disk-create 123 \
- * --size 1300 \
- * --authorized_keys "ssh-rsa AAAA_valid_public_ssh_key_123456785== user@their-computer" \
- * --authorized_users "myUser" \
- * --authorized_users "secondaryUser" \
- * --root_pass aComplex@Password \
- * --image "linode/debian13" \
- * --stackscript_id 10079 \
- * --stackscript_data '{"gh_username": "linode"}'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postAddLinodeDiskMutation = (options?: Partial<Options<PostAddLinodeDiskData>>): UseMutationOptions<PostAddLinodeDiskResponse, PostAddLinodeDiskError, Options<PostAddLinodeDiskData>> => {
@@ -9650,13 +8177,6 @@ export const postAddLinodeDiskMutation = (options?: Partial<Options<PostAddLinod
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disk-delete 123 24674
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteDiskMutation = (options?: Partial<Options<DeleteDiskData>>): UseMutationOptions<DeleteDiskResponse, DeleteDiskError, Options<DeleteDiskData>> => {
@@ -9688,13 +8208,6 @@ export const getLinodeDiskQueryKey = (options: Options<GetLinodeDiskData>) => cr
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disk-view 123 25674
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeDiskOptions = (options: Options<GetLinodeDiskData>) => queryOptions<GetLinodeDiskResponse, GetLinodeDiskError, GetLinodeDiskResponse, ReturnType<typeof getLinodeDiskQueryKey>>({
@@ -9722,14 +8235,6 @@ export const getLinodeDiskOptions = (options: Options<GetLinodeDiskData>) => que
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disk-update 123 25674 \
- * --label "Debian 13 Disk"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9760,13 +8265,6 @@ export const putDiskMutation = (options?: Partial<Options<PutDiskData>>): UseMut
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disk-clone
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postCloneLinodeDiskMutation = (options?: Partial<Options<PostCloneLinodeDiskData>>): UseMutationOptions<PostCloneLinodeDiskResponse, PostCloneLinodeDiskError, Options<PostCloneLinodeDiskData>> => {
@@ -9795,15 +8293,6 @@ export const postCloneLinodeDiskMutation = (options?: Partial<Options<PostCloneL
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disk-reset-password \
- * 123 25674 \
- * --password aComplex@Password
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9838,14 +8327,6 @@ export const postResetDiskPasswordMutation = (options?: Partial<Options<PostRese
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disk-resize 123 25674 \
- * --size 2048
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postResizeDiskMutation = (options?: Partial<Options<PostResizeDiskData>>): UseMutationOptions<PostResizeDiskResponse, PostResizeDiskError, Options<PostResizeDiskData>> => {
@@ -9877,13 +8358,6 @@ export const getLinodeFirewallsQueryKey = (options: Options<GetLinodeFirewallsDa
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes firewalls-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeFirewallsOptions = (options: Options<GetLinodeFirewallsData>) => queryOptions<GetLinodeFirewallsResponse, GetLinodeFirewallsError, GetLinodeFirewallsResponse, ReturnType<typeof getLinodeFirewallsQueryKey>>({
@@ -9913,13 +8387,6 @@ export const getLinodeFirewallsInfiniteQueryKey = (options: Options<GetLinodeFir
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes firewalls-list 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9960,14 +8427,6 @@ export const getLinodeFirewallsInfiniteOptions = (options: Options<GetLinodeFire
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes firewalls-update 123 \
- * --firewall_ids '[1234]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putLinodeFirewallsMutation = (options?: Partial<Options<PutLinodeFirewallsData>>): UseMutationOptions<PutLinodeFirewallsResponse, PutLinodeFirewallsError, Options<PutLinodeFirewallsData>> => {
@@ -9999,13 +8458,6 @@ export const putLinodeFirewallsMutation = (options?: Partial<Options<PutLinodeFi
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes apply-firewalls 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postApplyFirewallsMutation = (options?: Partial<Options<PostApplyFirewallsData>>): UseMutationOptions<PostApplyFirewallsResponse, PostApplyFirewallsError, Options<PostApplyFirewallsData>> => {
@@ -10036,13 +8488,6 @@ export const getLinodeInterfacesQueryKey = (options: Options<GetLinodeInterfaces
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes interfaces-list $linodeId
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10098,42 +8543,6 @@ export const getLinodeInterfacesOptions = (options: Options<GetLinodeInterfacesD
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * *Public interfaces*
- *
- * ```shell
- * linode-cli linodes interface-add $linodeId \
- * --firewall_id 123 \
- * --default_route.ipv4 true \
- * --default_route.ipv6 true \
- * --public.ipv4.addresses '[{"address": "192.0.2.141", "primary": true}, {"address": "auto", "primary": false}]' \
- * --public.ipv6.ranges '[{"range": "2001:0db8::/64"}, {"range": "/64"}]'
- * ```
- *
- * *VLAN interface*
- *
- * ```shell
- * linode-cli linodes interface-add $linodeId \
- * --vlan.vlan_label my-vlan \
- * --vlan.ipam_address 192.168.2.2/24
- * ```
- *
- * *VPC interface*
- *
- * ```shell
- * linode-cli linodes interface-add $linodeId \
- * --firewall_id 123 \
- * --default_route.ipv4 true \
- * --vpc.subnet_id 321 \
- * --vpc.ipv4.addresses '[{"address": "10.0.0.1", "primary": true, "nat_1_1_address": "auto"}, {"address": "auto", "primary": false, "nat_1_1_address": null}]' \
- * --vpc.ipv4.ranges '[{"range": "/28"}, {"range": "10.11.12.0/24"}]' \
- * --vpc.ipv6.slaac.range "2001:db8:abcd::/64" \
- * --vpc.ipv6.is_public false \
- * --vpc.ipv6.ranges '[{"range": "2001:0db8::/64"}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postLinodeInterfaceMutation = (options?: Partial<Options<PostLinodeInterfaceData>>): UseMutationOptions<PostLinodeInterfaceResponse, PostLinodeInterfaceError, Options<PostLinodeInterfaceData>> => {
@@ -10162,13 +8571,6 @@ export const getLinodeInterfaceHistoryQueryKey = (options: Options<GetLinodeInte
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes interface-history-list $linodeId
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10200,13 +8602,6 @@ export const getLinodeInterfaceSettingsQueryKey = (options: Options<GetLinodeInt
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes interfaces-settings-list $linodeId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeInterfaceSettingsOptions = (options: Options<GetLinodeInterfaceSettingsData>) => queryOptions<GetLinodeInterfaceSettingsResponse, GetLinodeInterfaceSettingsError, GetLinodeInterfaceSettingsResponse, ReturnType<typeof getLinodeInterfaceSettingsQueryKey>>({
@@ -10234,43 +8629,6 @@ export const getLinodeInterfaceSettingsOptions = (options: Options<GetLinodeInte
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * *Public interface*
- *
- * ```shell
- * linode-cli linodes interface-settings-update $linodeId \
- * --network_helper true \
- * --default_route.ipv4_interface_id 4527 \
- * --default_route.ipv6_interface_id 4541
- * ```
- *
- * *VLAN interface*
- *
- * ```shell
- * linode-cli linodes interface-settings-update $linodeId \
- * --network_helper true
- * ```
- *
- * *VPC interface*
- *
- * ```shell
- * linode-cli linodes interface-settings-update $linodeId \
- * --network_helper true \
- * --allow_disruptive_networking_changes default \
- * --default_route.ipv4_interface_id 5527
- * ```
- *
- * *RDMA VPC interface*
- *
- * ```shell
- * linode-cli linodes interface-settings-update $linodeId \
- * --network_helper true \
- * --allow_disruptive_networking_changes on \
- * --default_route.ipv4 false
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10313,13 +8671,6 @@ export const putLinodeInterfaceSettingsMutation = (options?: Partial<Options<Put
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes interface-delete $linodeId $interfaceId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLinodeInterfaceMutation = (options?: Partial<Options<DeleteLinodeInterfaceData>>): UseMutationOptions<DeleteLinodeInterfaceResponse, DeleteLinodeInterfaceError, Options<DeleteLinodeInterfaceData>> => {
@@ -10353,13 +8704,6 @@ export const getLinodeInterfaceQueryKey = (options: Options<GetLinodeInterfaceDa
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes interface-view $linodeId $interfaceId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeInterfaceOptions = (options: Options<GetLinodeInterfaceData>) => queryOptions<GetLinodeInterfaceResponse, GetLinodeInterfaceError, GetLinodeInterfaceResponse, ReturnType<typeof getLinodeInterfaceQueryKey>>({
@@ -10387,49 +8731,6 @@ export const getLinodeInterfaceOptions = (options: Options<GetLinodeInterfaceDat
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * *Public interface*
- *
- * ```shell
- * linode-cli linodes interface-update $linodeId $interfaceId \
- * --default_route.ipv4 true \
- * --default_route.ipv6 false \
- * --public.ipv4.addresses '[{"address": "192.0.2.141", "primary": true}, {"address": "auto", "primary": false}]' \
- * --public.ipv6.ranges '[{"range": "2001:0db8::/64"}, {"range": "/64"}]'
- * ```
- *
- * *VLAN interface*
- *
- * ```shell
- * linode-cli linodes interface-update $linodeId $interfaceId \
- * --vlan.vlan_label my-vlan \
- * --vlan.ipam_address 192.168.2.2/24
- * ```
- *
- * *VPC interface*
- *
- * ```shell
- * linode-cli linodes interface-update $linodeId $interfaceId \
- * --default_route.ipv4 true \
- * --vpc.subnet_id 321 \
- * --vpc.ipv4.addresses '[{"address": "10.0.0.1", "primary": true, "nat_1_1_address": "auto"}, {"address": "auto", "primary": false, "nat_1_1_address": null}]' \
- * --vpc.ipv4.ranges '[{"range": "/28"}, {"range": "10.11.12.0/24"}]' \
- * --vpc.ipv6.ranges '[{"range": "2001:0db8::/64"}]' \
- * --vpc.ipv6.is_public false
- * ```
- *
- * *RDMA VPC interface*
- *
- * ```shell
- * linode-cli linodes interface-update <linodeId> <interfaceId> \
- * --rdma_vpc.subnet_id 8 \
- * --rdma_vpc.ipv4.addresses '[{"address": "10.0.0.2", "primary": true}]' \
- * --default_route.ipv4 false \
- * --default_route.ipv6 false
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10461,13 +8762,6 @@ export const getLinodeInterfaceFirewallsQueryKey = (options: Options<GetLinodeIn
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes interface-firewalls-list $linodeId $interfaceId
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10503,13 +8797,6 @@ export const getLinodeIpsQueryKey = (options: Options<GetLinodeIpsData>) => crea
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes ips-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeIpsOptions = (options: Options<GetLinodeIpsData>) => queryOptions<GetLinodeIpsResponse, GetLinodeIpsError, GetLinodeIpsResponse, ReturnType<typeof getLinodeIpsQueryKey>>({
@@ -10537,16 +8824,6 @@ export const getLinodeIpsOptions = (options: Options<GetLinodeIpsData>) => query
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes ip-add 123 \
- * --address 192.0.2.141 \
- * --type ipv4 \
- * --public true
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10583,13 +8860,6 @@ export const postAddLinodeIpMutation = (options?: Partial<Options<PostAddLinodeI
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes ip-delete 97.107.143.141
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLinodeIpMutation = (options?: Partial<Options<DeleteLinodeIpData>>): UseMutationOptions<DeleteLinodeIpResponse, DeleteLinodeIpError, Options<DeleteLinodeIpData>> => {
@@ -10621,13 +8891,6 @@ export const getLinodeIpQueryKey = (options: Options<GetLinodeIpData>) => create
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes ip-view 123456 192.0.2.164
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeIpOptions = (options: Options<GetLinodeIpData>) => queryOptions<GetLinodeIpResponse, GetLinodeIpError, GetLinodeIpResponse, ReturnType<typeof getLinodeIpQueryKey>>({
@@ -10657,15 +8920,6 @@ export const getLinodeIpOptions = (options: Options<GetLinodeIpData>) => queryOp
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes ip-update 123 \
- * 203.0.113.1 \
- * --rdns test.example.org
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10714,15 +8968,6 @@ export const putLinodeIpMutation = (options?: Partial<Options<PutLinodeIpData>>)
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes migrate 123 \
- * --region us-central \
- * --placement_group.id 528
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postMigrateLinodeInstanceMutation = (options?: Partial<Options<PostMigrateLinodeInstanceData>>): UseMutationOptions<PostMigrateLinodeInstanceResponse, PostMigrateLinodeInstanceError, Options<PostMigrateLinodeInstanceData>> => {
@@ -10751,13 +8996,6 @@ export const postMigrateLinodeInstanceMutation = (options?: Partial<Options<Post
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes upgrade 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10789,13 +9027,6 @@ export const getLinodeNodeBalancersQueryKey = (options: Options<GetLinodeNodeBal
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes nodebalancers 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10829,13 +9060,6 @@ export const getLinodeNodeBalancersOptions = (options: Options<GetLinodeNodeBala
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes linode-reset-password 123 a$eCure4assw0rd!43v51
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postResetLinodePasswordMutation = (options?: Partial<Options<PostResetLinodePasswordData>>): UseMutationOptions<PostResetLinodePasswordResponse, PostResetLinodePasswordError, Options<PostResetLinodePasswordData>> => {
@@ -10866,13 +9090,6 @@ export const postResetLinodePasswordMutation = (options?: Partial<Options<PostRe
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes reboot 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10935,24 +9152,6 @@ export const postRebootLinodeInstanceMutation = (options?: Partial<Options<PostR
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes rebuild 123 \
- * --image "linode/debian13" \
- * --root_pass aComplex@Password \
- * --disk_encryption disabled \
- * --authorized_keys "ssh-rsa AAAA_valid_public_ssh_key_123456785== user@their-computer" \
- * --authorized_users "myUsername" \
- * --authorized_users "secondaryUsername" \
- * --booted true \
- * --stackscript_id 10079 \
- * --stackscript_data '{"gh_username": "linode"}' \
- * --type "g6-standard-2" \
- * --metadata.userdata "I2Nsb3VkLWNvbmZpZw=="
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postRebuildLinodeInstanceMutation = (options?: Partial<Options<PostRebuildLinodeInstanceData>>): UseMutationOptions<PostRebuildLinodeInstanceResponse, PostRebuildLinodeInstanceError, Options<PostRebuildLinodeInstanceData>> => {
@@ -10985,14 +9184,6 @@ export const postRebuildLinodeInstanceMutation = (options?: Partial<Options<Post
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes rescue 123 \
- * --devices.sda.disk_id 124458
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11037,14 +9228,6 @@ export const postRescueLinodeInstanceMutation = (options?: Partial<Options<PostR
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes resize 123 \
- * --type g6-standard-2
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postResizeLinodeInstanceMutation = (options?: Partial<Options<PostResizeLinodeInstanceData>>): UseMutationOptions<PostResizeLinodeInstanceResponse, PostResizeLinodeInstanceError, Options<PostResizeLinodeInstanceData>> => {
@@ -11073,13 +9256,6 @@ export const postResizeLinodeInstanceMutation = (options?: Partial<Options<PostR
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes shutdown 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11168,13 +9344,6 @@ export const getLinodeTransferQueryKey = (options: Options<GetLinodeTransferData
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes transfer-view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeTransferOptions = (options: Options<GetLinodeTransferData>) => queryOptions<GetLinodeTransferResponse, GetLinodeTransferError, GetLinodeTransferResponse, ReturnType<typeof getLinodeTransferQueryKey>>({
@@ -11250,13 +9419,6 @@ export const getLinodeTransferByYearMonthOptions = (options: Options<GetLinodeTr
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes interfaces-upgrade $linodeId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postUpgradeLinodeInterfacesMutation = (options?: Partial<Options<PostUpgradeLinodeInterfacesData>>): UseMutationOptions<PostUpgradeLinodeInterfacesResponse, PostUpgradeLinodeInterfacesError, Options<PostUpgradeLinodeInterfacesData>> => {
@@ -11288,13 +9450,6 @@ export const getLinodeVolumesQueryKey = (options: Options<GetLinodeVolumesData>)
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes volumes 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeVolumesOptions = (options: Options<GetLinodeVolumesData>) => queryOptions<GetLinodeVolumesResponse, GetLinodeVolumesError, GetLinodeVolumesResponse, ReturnType<typeof getLinodeVolumesQueryKey>>({
@@ -11324,13 +9479,6 @@ export const getLinodeVolumesInfiniteQueryKey = (options: Options<GetLinodeVolum
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes volumes 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11373,13 +9521,6 @@ export const getKernelsQueryKey = (options?: Options<GetKernelsData>) => createQ
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli kernels list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getKernelsOptions = (options?: Options<GetKernelsData>) => queryOptions<GetKernelsResponse, GetKernelsError, GetKernelsResponse, ReturnType<typeof getKernelsQueryKey>>({
@@ -11409,13 +9550,6 @@ export const getKernelsInfiniteQueryKey = (options?: Options<GetKernelsData>): Q
  * To call this operation, you need the following:
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli kernels list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11454,13 +9588,6 @@ export const getKernelQueryKey = (options: Options<GetKernelData>) => createQuer
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli kernels view latest-64bit
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getKernelOptions = (options: Options<GetKernelData>) => queryOptions<GetKernelResponse, GetKernelError, GetKernelResponse, ReturnType<typeof getKernelQueryKey>>({
@@ -11493,13 +9620,6 @@ export const getStackScriptsQueryKey = (options?: Options<GetStackScriptsData>) 
  *
  * - Scopes: `stackscripts:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli stackscripts list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getStackScriptsOptions = (options?: Options<GetStackScriptsData>) => queryOptions<GetStackScriptsResponse, GetStackScriptsError, GetStackScriptsResponse, ReturnType<typeof getStackScriptsQueryKey>>({
@@ -11531,13 +9651,6 @@ export const getStackScriptsInfiniteQueryKey = (options?: Options<GetStackScript
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `stackscripts:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli stackscripts list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11578,20 +9691,6 @@ export const getStackScriptsInfiniteOptions = (options?: Options<GetStackScripts
  *
  * - Scopes: `stackscripts:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli stackscripts create \
- * --label a-stackscript \
- * --description "This StackScript install and configures MySQL" \
- * --images "linode/debian13" \
- * --images "linode/debian13" \
- * --is_public true \
- * --rev_note "Set up MySQL" \
- * --script '#!/bin/bash'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postAddStackScriptMutation = (options?: Partial<Options<PostAddStackScriptData>>): UseMutationOptions<PostAddStackScriptResponse, PostAddStackScriptError, Options<PostAddStackScriptData>> => {
@@ -11620,13 +9719,6 @@ export const postAddStackScriptMutation = (options?: Partial<Options<PostAddStac
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `stackscripts:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli stackscripts delete 10079
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11659,13 +9751,6 @@ export const getStackScriptQueryKey = (options: Options<GetStackScriptData>) => 
  *
  * - Scopes: `stackscripts:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli stackscripts view 10079
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getStackScriptOptions = (options: Options<GetStackScriptData>) => queryOptions<GetStackScriptResponse, GetStackScriptError, GetStackScriptResponse, ReturnType<typeof getStackScriptQueryKey>>({
@@ -11696,21 +9781,6 @@ export const getStackScriptOptions = (options: Options<GetStackScriptData>) => q
  *
  * - Scopes: `stackscripts:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli stackscripts update 10079 \
- * --label a-stackscript \
- * --description "This StackScript installs \
- * and configures MySQL" \
- * --images "linode/debian13" \
- * --images "linode/debian13" \
- * --is_public true \
- * --rev_note "Set up MySQL" \
- * --script '#!/bin/bash'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putStackScriptMutation = (options?: Partial<Options<PutStackScriptData>>): UseMutationOptions<PutStackScriptResponse, PutStackScriptError, Options<PutStackScriptData>> => {
@@ -11738,13 +9808,6 @@ export const getLinodeTypesQueryKey = (options?: Options<GetLinodeTypesData>) =>
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes types
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeTypesOptions = (options?: Options<GetLinodeTypesData>) => queryOptions<GetLinodeTypesResponse, GetLinodeTypesError, GetLinodeTypesResponse, ReturnType<typeof getLinodeTypesQueryKey>>({
@@ -11770,13 +9833,6 @@ export const getLinodeTypesInfiniteQueryKey = (options?: Options<GetLinodeTypesD
  * To call this operation, you need the following:
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes types
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11815,13 +9871,6 @@ export const getLinodeTypeQueryKey = (options: Options<GetLinodeTypeData>) => cr
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes type-view g6-standard-2
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeTypeOptions = (options: Options<GetLinodeTypeData>) => queryOptions<GetLinodeTypeResponse, GetLinodeTypeError, GetLinodeTypeResponse, ReturnType<typeof getLinodeTypeQueryKey>>({
@@ -11852,13 +9901,6 @@ export const getLkeClustersQueryKey = (options?: Options<GetLkeClustersData>) =>
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke clusters-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeClustersOptions = (options?: Options<GetLkeClustersData>) => queryOptions<GetLkeClustersResponse, GetLkeClustersError, GetLkeClustersResponse, ReturnType<typeof getLkeClustersQueryKey>>({
@@ -11886,24 +9928,6 @@ export const getLkeClustersOptions = (options?: Options<GetLkeClustersData>) => 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-create \
- * --label cluster12345 \
- * --region us-central \
- * --k8s_version 1.33 \
- * --apl_enabled false \
- * --control_plane.high_availability true \
- * --node_pools.type g6-standard-4 --node_pools.count 6 \
- * --node_pools.type g6-standard-8 --node_pools.count 3 \
- * --node_pools.autoscaler.enabled true \
- * --node_pools.autoscaler.max 12 \
- * --node_pools.autoscaler.min 3 \
- * --tags ecomm
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11944,13 +9968,6 @@ export const postLkeClusterMutation = (options?: Partial<Options<PostLkeClusterD
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-delete 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLkeClusterMutation = (options?: Partial<Options<DeleteLkeClusterData>>): UseMutationOptions<DeleteLkeClusterResponse, DeleteLkeClusterError, Options<DeleteLkeClusterData>> => {
@@ -11982,13 +9999,6 @@ export const getLkeClusterQueryKey = (options: Options<GetLkeClusterData>) => cr
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-view 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeClusterOptions = (options: Options<GetLkeClusterData>) => queryOptions<GetLkeClusterResponse, GetLkeClusterError, GetLkeClusterResponse, ReturnType<typeof getLkeClusterQueryKey>>({
@@ -12016,20 +10026,6 @@ export const getLkeClusterOptions = (options: Options<GetLkeClusterData>) => que
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-update 12345 \
- * --label lkecluster54321 \
- * --control_plane.high_availability true \
- * --k8s_version 1.33 \
- * --tags ecomm \
- * --tags blog \
- * --tags prod \
- * --tags monitoring
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12062,13 +10058,6 @@ export const getLkeClusterApiEndpointsQueryKey = (options: Options<GetLkeCluster
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke api-endpoints-list 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeClusterApiEndpointsOptions = (options: Options<GetLkeClusterApiEndpointsData>) => queryOptions<GetLkeClusterApiEndpointsResponse, GetLkeClusterApiEndpointsError, GetLkeClusterApiEndpointsResponse, ReturnType<typeof getLkeClusterApiEndpointsQueryKey>>({
@@ -12096,13 +10085,6 @@ export const getLkeClusterApiEndpointsOptions = (options: Options<GetLkeClusterA
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-acl-delete 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12135,13 +10117,6 @@ export const getLkeClusterAclQueryKey = (options: Options<GetLkeClusterAclData>)
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-acl-view 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeClusterAclOptions = (options: Options<GetLkeClusterAclData>) => queryOptions<GetLkeClusterAclResponse, GetLkeClusterAclError, GetLkeClusterAclResponse, ReturnType<typeof getLkeClusterAclQueryKey>>({
@@ -12169,16 +10144,6 @@ export const getLkeClusterAclOptions = (options: Options<GetLkeClusterAclData>) 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-acl-update 12345 \
- * --acl.enabled true \
- * --acl.addresses.ipv4 "203.0.113.1" \
- * --acl.addresses.ipv6 "2001:db8:1234:abcd::/64"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12215,13 +10180,6 @@ export const getLkeClusterDashboardQueryKey = (options: Options<GetLkeClusterDas
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-dashboard-url 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  *
  * @deprecated
@@ -12251,13 +10209,6 @@ export const getLkeClusterDashboardOptions = (options: Options<GetLkeClusterDash
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke kubeconfig-delete 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12289,13 +10240,6 @@ export const getLkeClusterKubeconfigQueryKey = (options: Options<GetLkeClusterKu
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke kubeconfig-view 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12329,13 +10273,6 @@ export const getLkeClusterKubeconfigOptions = (options: Options<GetLkeClusterKub
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke node-delete 12345 12345-6aa78910bc
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLkeClusterNodeMutation = (options?: Partial<Options<DeleteLkeClusterNodeData>>): UseMutationOptions<DeleteLkeClusterNodeResponse, DeleteLkeClusterNodeError, Options<DeleteLkeClusterNodeData>> => {
@@ -12367,13 +10304,6 @@ export const getLkeClusterNodeQueryKey = (options: Options<GetLkeClusterNodeData
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke node-view 123456 12345-6aa78910bc
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeClusterNodeOptions = (options: Options<GetLkeClusterNodeData>) => queryOptions<GetLkeClusterNodeResponse, GetLkeClusterNodeError, GetLkeClusterNodeResponse, ReturnType<typeof getLkeClusterNodeQueryKey>>({
@@ -12403,13 +10333,6 @@ export const getLkeClusterNodeOptions = (options: Options<GetLkeClusterNodeData>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke node-recycle 12345 12345-6aa78910bc
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12442,13 +10365,6 @@ export const getLkeClusterPoolsQueryKey = (options: Options<GetLkeClusterPoolsDa
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke pools-list 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeClusterPoolsOptions = (options: Options<GetLkeClusterPoolsData>) => queryOptions<GetLkeClusterPoolsResponse, GetLkeClusterPoolsError, GetLkeClusterPoolsResponse, ReturnType<typeof getLkeClusterPoolsQueryKey>>({
@@ -12476,23 +10392,6 @@ export const getLkeClusterPoolsOptions = (options: Options<GetLkeClusterPoolsDat
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke pool-create 12345 \
- * --type g6-standard-4 \
- * --count 6 \
- * --tags example-tag \
- * --autoscaler.enabled true \
- * --autoscaler.max 12 \
- * --autoscaler.min 3 \
- * --labels '{ "example.com/my-app":"team1" }' \
- * --taints.effect "NoSchedule" \
- * --taints.key "example.com/my-app" \
- * --taints.value "teamA"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12529,13 +10428,6 @@ export const postLkeClusterPoolsMutation = (options?: Partial<Options<PostLkeClu
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke pool-delete 12345 456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLkeNodePoolMutation = (options?: Partial<Options<DeleteLkeNodePoolData>>): UseMutationOptions<DeleteLkeNodePoolResponse, DeleteLkeNodePoolError, Options<DeleteLkeNodePoolData>> => {
@@ -12566,13 +10458,6 @@ export const getLkeNodePoolQueryKey = (options: Options<GetLkeNodePoolData>) => 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke pool-view 12345 456
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12608,21 +10493,6 @@ export const getLkeNodePoolOptions = (options: Options<GetLkeNodePoolData>) => q
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke pool-update 12345 456 \
- * --count 6 \
- * --autoscaler.enabled true \
- * --autoscaler.max 12 \
- * --autoscaler.min 3 \
- * --labels '{ "example.com/my-app":"team1", "env":"staging" }' \
- * --taints.effect "NoSchedule" \
- * --taints.key "example.com/my-app" \
- * --taints.value "teamA"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putLkeNodePoolMutation = (options?: Partial<Options<PutLkeNodePoolData>>): UseMutationOptions<PutLkeNodePoolResponse, DefaultError, Options<PutLkeNodePoolData>> => {
@@ -12654,13 +10524,6 @@ export const putLkeNodePoolMutation = (options?: Partial<Options<PutLkeNodePoolD
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke pool-recycle 12345 456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postLkeClusterPoolRecycleMutation = (options?: Partial<Options<PostLkeClusterPoolRecycleData>>): UseMutationOptions<PostLkeClusterPoolRecycleResponse, PostLkeClusterPoolRecycleError, Options<PostLkeClusterPoolRecycleData>> => {
@@ -12689,13 +10552,6 @@ export const postLkeClusterPoolRecycleMutation = (options?: Partial<Options<Post
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-nodes-recycle 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12734,15 +10590,6 @@ export const postLkeClusterRecycleMutation = (options?: Partial<Options<PostLkeC
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke regenerate 12345 \
- * --kubeconfig true \
- * --servicetoken true
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postLkeClusterRegenerateMutation = (options?: Partial<Options<PostLkeClusterRegenerateData>>): UseMutationOptions<PostLkeClusterRegenerateResponse, PostLkeClusterRegenerateError, Options<PostLkeClusterRegenerateData>> => {
@@ -12776,13 +10623,6 @@ export const postLkeClusterRegenerateMutation = (options?: Partial<Options<PostL
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke service-token-delete 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLkeServiceTokenMutation = (options?: Partial<Options<DeleteLkeServiceTokenData>>): UseMutationOptions<DeleteLkeServiceTokenResponse, DeleteLkeServiceTokenError, Options<DeleteLkeServiceTokenData>> => {
@@ -12814,13 +10654,6 @@ export const getLkeTiersVersionsQueryKey = (options: Options<GetLkeTiersVersions
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke tiered-versions-list standard
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeTiersVersionsOptions = (options: Options<GetLkeTiersVersionsData>) => queryOptions<GetLkeTiersVersionsResponse, GetLkeTiersVersionsError, GetLkeTiersVersionsResponse, ReturnType<typeof getLkeTiersVersionsQueryKey>>({
@@ -12851,13 +10684,6 @@ export const getLkeTiersVersionQueryKey = (options: Options<GetLkeTiersVersionDa
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke tiered-version-view standard 1.31
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeTiersVersionOptions = (options: Options<GetLkeTiersVersionData>) => queryOptions<GetLkeTiersVersionResponse, GetLkeTiersVersionError, GetLkeTiersVersionResponse, ReturnType<typeof getLkeTiersVersionQueryKey>>({
@@ -12883,13 +10709,6 @@ export const getLkeTypesQueryKey = (options?: Options<GetLkeTypesData>) => creat
  * To call this operation, you need the following:
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke types
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12921,13 +10740,6 @@ export const getLkeVersionsQueryKey = (options?: Options<GetLkeVersionsData>) =>
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke versions-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeVersionsOptions = (options?: Options<GetLkeVersionsData>) => queryOptions<GetLkeVersionsResponse, GetLkeVersionsError, GetLkeVersionsResponse, ReturnType<typeof getLkeVersionsQueryKey>>({
@@ -12958,13 +10770,6 @@ export const getLkeVersionQueryKey = (options: Options<GetLkeVersionData>) => cr
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke version-view 1.31
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeVersionOptions = (options: Options<GetLkeVersionData>) => queryOptions<GetLkeVersionResponse, GetLkeVersionError, GetLkeVersionResponse, ReturnType<typeof getLkeVersionQueryKey>>({
@@ -12992,13 +10797,6 @@ export const getResourceLocksQueryKey = (options?: Options<GetResourceLocksData>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli resource-locks list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13032,16 +10830,6 @@ export const getResourceLocksOptions = (options?: Options<GetResourceLocksData>)
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli resource-locks create \
- * --entity_id 8642531 \
- * --entity_type linode \
- * --lock_type cannot_delete \
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postResourceLockMutation = (options?: Partial<Options<PostResourceLockData>>): UseMutationOptions<PostResourceLockResponse, PostResourceLockError, Options<PostResourceLockData>> => {
@@ -13073,13 +10861,6 @@ export const postResourceLockMutation = (options?: Partial<Options<PostResourceL
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli resource-locks delete 25
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteResourceLockMutation = (options?: Partial<Options<DeleteResourceLockData>>): UseMutationOptions<DeleteResourceLockResponse, DeleteResourceLockError, Options<DeleteResourceLockData>> => {
@@ -13108,13 +10889,6 @@ export const getResourceLockQueryKey = (options: Options<GetResourceLockData>) =
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli resource-locks view 25
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13146,13 +10920,6 @@ export const getLongviewClientsQueryKey = (options?: Options<GetLongviewClientsD
  *
  * - Scopes: `longview:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLongviewClientsOptions = (options?: Options<GetLongviewClientsData>) => queryOptions<GetLongviewClientsResponse, GetLongviewClientsError, GetLongviewClientsResponse, ReturnType<typeof getLongviewClientsQueryKey>>({
@@ -13182,13 +10949,6 @@ export const getLongviewClientsInfiniteQueryKey = (options?: Options<GetLongview
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `longview:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13229,14 +10989,6 @@ export const getLongviewClientsInfiniteOptions = (options?: Options<GetLongviewC
  *
  * - Scopes: `longview:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview create \
- * --label client789
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postLongviewClientMutation = (options?: Partial<Options<PostLongviewClientData>>): UseMutationOptions<PostLongviewClientResponse, PostLongviewClientError, Options<PostLongviewClientData>> => {
@@ -13270,13 +11022,6 @@ export const postLongviewClientMutation = (options?: Partial<Options<PostLongvie
  *
  * - Scopes: `longview:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview delete 789
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLongviewClientMutation = (options?: Partial<Options<DeleteLongviewClientData>>): UseMutationOptions<DeleteLongviewClientResponse, DeleteLongviewClientError, Options<DeleteLongviewClientData>> => {
@@ -13308,13 +11053,6 @@ export const getLongviewClientQueryKey = (options: Options<GetLongviewClientData
  *
  * - Scopes: `longview:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview view 789
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLongviewClientOptions = (options: Options<GetLongviewClientData>) => queryOptions<GetLongviewClientResponse, GetLongviewClientError, GetLongviewClientResponse, ReturnType<typeof getLongviewClientQueryKey>>({
@@ -13342,14 +11080,6 @@ export const getLongviewClientOptions = (options: Options<GetLongviewClientData>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `longview:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview update 789 \
- * --label client789
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13384,13 +11114,6 @@ export const getLongviewPlanQueryKey = (options?: Options<GetLongviewPlanData>) 
  *
  * - Scopes: `longview:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview plan-view
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLongviewPlanOptions = (options?: Options<GetLongviewPlanData>) => queryOptions<GetLongviewPlanResponse, GetLongviewPlanError, GetLongviewPlanResponse, ReturnType<typeof getLongviewPlanQueryKey>>({
@@ -13421,13 +11144,6 @@ export const getLongviewPlanOptions = (options?: Options<GetLongviewPlanData>) =
  *
  * - Scopes: `longview:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview plan-update --longview_subscription longview-10
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putLongviewPlanMutation = (options?: Partial<Options<PutLongviewPlanData>>): UseMutationOptions<PutLongviewPlanResponse, PutLongviewPlanError, Options<PutLongviewPlanData>> => {
@@ -13456,13 +11172,6 @@ export const getLongviewSubscriptionsQueryKey = (options?: Options<GetLongviewSu
  * - **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Roles: `longview_viewer`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview subscriptions-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLongviewSubscriptionsOptions = (options?: Options<GetLongviewSubscriptionsData>) => queryOptions<GetLongviewSubscriptionsResponse, GetLongviewSubscriptionsError, GetLongviewSubscriptionsResponse, ReturnType<typeof getLongviewSubscriptionsQueryKey>>({
@@ -13489,13 +11198,6 @@ export const getLongviewSubscriptionsInfiniteQueryKey = (options?: Options<GetLo
  *
  * - **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Roles: `longview_viewer`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview subscriptions-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13535,13 +11237,6 @@ export const getLongviewSubscriptionQueryKey = (options: Options<GetLongviewSubs
  * - **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Roles: `longview_admin`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview subscription-view
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLongviewSubscriptionOptions = (options: Options<GetLongviewSubscriptionData>) => queryOptions<GetLongviewSubscriptionResponse, GetLongviewSubscriptionError, GetLongviewSubscriptionResponse, ReturnType<typeof getLongviewSubscriptionQueryKey>>({
@@ -13569,13 +11264,6 @@ export const getLongviewTypesQueryKey = (options?: Options<GetLongviewTypesData>
  * - **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Roles: `longview_viewer`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview types
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLongviewTypesOptions = (options?: Options<GetLongviewTypesData>) => queryOptions<GetLongviewTypesResponse, GetLongviewTypesError, GetLongviewTypesResponse, ReturnType<typeof getLongviewTypesQueryKey>>({
@@ -13594,13 +11282,6 @@ export const getMaintenancePoliciesQueryKey = (options?: Options<GetMaintenanceP
  * List maintenance policies
  *
  * List all available maintenance policies that can be applied to your Linodes.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli maintenance policies-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13632,13 +11313,6 @@ export const getManagedContactsQueryKey = (options?: Options<GetManagedContactsD
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed contacts-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedContactsOptions = (options?: Options<GetManagedContactsData>) => queryOptions<GetManagedContactsResponse, GetManagedContactsError, GetManagedContactsResponse, ReturnType<typeof getManagedContactsQueryKey>>({
@@ -13668,13 +11342,6 @@ export const getManagedContactsInfiniteQueryKey = (options?: Options<GetManagedC
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed contacts-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13715,16 +11382,6 @@ export const getManagedContactsInfiniteOptions = (options?: Options<GetManagedCo
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed contact-create \
- * --name "John Doe" \
- * --email "john.doe@example.org" \
- * --phone.primary "123-456-7890"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postManagedContactMutation = (options?: Partial<Options<PostManagedContactData>>): UseMutationOptions<PostManagedContactResponse, PostManagedContactError, Options<PostManagedContactData>> => {
@@ -13753,13 +11410,6 @@ export const postManagedContactMutation = (options?: Partial<Options<PostManaged
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed contact-delete 567
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13792,13 +11442,6 @@ export const getManagedContactQueryKey = (options: Options<GetManagedContactData
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed contact-view 567
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedContactOptions = (options: Options<GetManagedContactData>) => queryOptions<GetManagedContactResponse, GetManagedContactError, GetManagedContactResponse, ReturnType<typeof getManagedContactQueryKey>>({
@@ -13826,16 +11469,6 @@ export const getManagedContactOptions = (options: Options<GetManagedContactData>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed contact-update 567 \
- * --name "John Doe" \
- * --email "john.doe@example.org" \
- * --phone.primary "123-456-7890"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13868,13 +11501,6 @@ export const getManagedCredentialsQueryKey = (options?: Options<GetManagedCreden
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed credentials-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedCredentialsOptions = (options?: Options<GetManagedCredentialsData>) => queryOptions<GetManagedCredentialsResponse, GetManagedCredentialsError, GetManagedCredentialsResponse, ReturnType<typeof getManagedCredentialsQueryKey>>({
@@ -13904,13 +11530,6 @@ export const getManagedCredentialsInfiniteQueryKey = (options?: Options<GetManag
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed credentials-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13951,16 +11570,6 @@ export const getManagedCredentialsInfiniteOptions = (options?: Options<GetManage
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed credential-create \
- * --label prod-password-1 \
- * --username johndoe \
- * --password s3cur3P@ssw0rd
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postManagedCredentialMutation = (options?: Partial<Options<PostManagedCredentialData>>): UseMutationOptions<PostManagedCredentialResponse, PostManagedCredentialError, Options<PostManagedCredentialData>> => {
@@ -13992,13 +11601,6 @@ export const getManagedSshKeyQueryKey = (options?: Options<GetManagedSshKeyData>
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed credential-sshkey-view
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedSshKeyOptions = (options?: Options<GetManagedSshKeyData>) => queryOptions<GetManagedSshKeyResponse, GetManagedSshKeyError, GetManagedSshKeyResponse, ReturnType<typeof getManagedSshKeyQueryKey>>({
@@ -14029,13 +11631,6 @@ export const getManagedCredentialQueryKey = (options: Options<GetManagedCredenti
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed credential-view 9991
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedCredentialOptions = (options: Options<GetManagedCredentialData>) => queryOptions<GetManagedCredentialResponse, GetManagedCredentialError, GetManagedCredentialResponse, ReturnType<typeof getManagedCredentialQueryKey>>({
@@ -14061,14 +11656,6 @@ export const getManagedCredentialOptions = (options: Options<GetManagedCredentia
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed credential-update 9991 \
- * --label prod-password-1
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14099,13 +11686,6 @@ export const putManagedCredentialMutation = (options?: Partial<Options<PutManage
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed credential-revoke 9991
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postManagedCredentialRevokeMutation = (options?: Partial<Options<PostManagedCredentialRevokeData>>): UseMutationOptions<PostManagedCredentialRevokeResponse, PostManagedCredentialRevokeError, Options<PostManagedCredentialRevokeData>> => {
@@ -14134,15 +11714,6 @@ export const postManagedCredentialRevokeMutation = (options?: Partial<Options<Po
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed credential-update-username-password 9991 \
- * --username johndoe \
- * --password s3cur3P@ssw0rd
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14175,13 +11746,6 @@ export const getManagedIssuesQueryKey = (options?: Options<GetManagedIssuesData>
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed issues-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedIssuesOptions = (options?: Options<GetManagedIssuesData>) => queryOptions<GetManagedIssuesResponse, GetManagedIssuesError, GetManagedIssuesResponse, ReturnType<typeof getManagedIssuesQueryKey>>({
@@ -14211,13 +11775,6 @@ export const getManagedIssuesInfiniteQueryKey = (options?: Options<GetManagedIss
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed issues-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14260,13 +11817,6 @@ export const getManagedIssueQueryKey = (options: Options<GetManagedIssueData>) =
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed issue-view 823
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedIssueOptions = (options: Options<GetManagedIssueData>) => queryOptions<GetManagedIssueResponse, GetManagedIssueError, GetManagedIssueResponse, ReturnType<typeof getManagedIssueQueryKey>>({
@@ -14297,13 +11847,6 @@ export const getManagedLinodeSettingsQueryKey = (options?: Options<GetManagedLin
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed linode-settings-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedLinodeSettingsOptions = (options?: Options<GetManagedLinodeSettingsData>) => queryOptions<GetManagedLinodeSettingsResponse, GetManagedLinodeSettingsError, GetManagedLinodeSettingsResponse, ReturnType<typeof getManagedLinodeSettingsQueryKey>>({
@@ -14333,13 +11876,6 @@ export const getManagedLinodeSettingsInfiniteQueryKey = (options?: Options<GetMa
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed linode-settings-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14382,13 +11918,6 @@ export const getManagedLinodeSettingQueryKey = (options: Options<GetManagedLinod
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed linode-setting-view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedLinodeSettingOptions = (options: Options<GetManagedLinodeSettingData>) => queryOptions<GetManagedLinodeSettingResponse, GetManagedLinodeSettingError, GetManagedLinodeSettingResponse, ReturnType<typeof getManagedLinodeSettingQueryKey>>({
@@ -14416,18 +11945,6 @@ export const getManagedLinodeSettingOptions = (options: Options<GetManagedLinode
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed linode-setting-update \
- * 7833234 \
- * --ssh.access true \
- * --ssh.user linode \
- * --ssh.port 22 \
- * --ssh.ip 203.0.113.1
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14460,13 +11977,6 @@ export const getManagedServicesQueryKey = (options?: Options<GetManagedServicesD
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed services-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedServicesOptions = (options?: Options<GetManagedServicesData>) => queryOptions<GetManagedServicesResponse, GetManagedServicesError, GetManagedServicesResponse, ReturnType<typeof getManagedServicesQueryKey>>({
@@ -14494,22 +12004,6 @@ export const getManagedServicesOptions = (options?: Options<GetManagedServicesDa
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed service-create \
- * --service_type url \
- * --label prod-1 \
- * --address "https://example.org" \
- * --timeout 30 \
- * --body "it worked" \
- * --consultation_group on-call \
- * --notes "The service name is \
- * my-cool-application" \
- * --credentials 9991
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14539,13 +12033,6 @@ export const postManagedServiceMutation = (options?: Partial<Options<PostManaged
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed service-delete 9994
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14578,13 +12065,6 @@ export const getManagedServiceQueryKey = (options: Options<GetManagedServiceData
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed service-view 9994
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedServiceOptions = (options: Options<GetManagedServiceData>) => queryOptions<GetManagedServiceResponse, GetManagedServiceError, GetManagedServiceResponse, ReturnType<typeof getManagedServiceQueryKey>>({
@@ -14612,21 +12092,6 @@ export const getManagedServiceOptions = (options: Options<GetManagedServiceData>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed service-update 9994 \
- * --service_type url \
- * --label prod-1 \
- * --address "https://example.org" \
- * --timeout 30 \
- * --body "it worked" \
- * --consultation_group on-call \
- * --notes "The service name is my-cool-application" \
- * --credentials 9991
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14657,13 +12122,6 @@ export const putManagedServiceMutation = (options?: Partial<Options<PutManagedSe
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed service-disable 9994
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postDisableManagedServiceMutation = (options?: Partial<Options<PostDisableManagedServiceData>>): UseMutationOptions<PostDisableManagedServiceResponse, PostDisableManagedServiceError, Options<PostDisableManagedServiceData>> => {
@@ -14692,13 +12150,6 @@ export const postDisableManagedServiceMutation = (options?: Partial<Options<Post
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed service-enable 9994
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14737,13 +12188,6 @@ export const getManagedStatsQueryKey = (options?: Options<GetManagedStatsData>) 
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed stats-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedStatsOptions = (options?: Options<GetManagedStatsData>) => queryOptions<GetManagedStatsResponse, GetManagedStatsError, GetManagedStatsResponse, ReturnType<typeof getManagedStatsQueryKey>>({
@@ -14776,13 +12220,6 @@ export const getNotificationChannelsQueryKey = (options?: Options<GetNotificatio
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts channels-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNotificationChannelsOptions = (options?: Options<GetNotificationChannelsData>) => queryOptions<GetNotificationChannelsResponse, GetNotificationChannelsError, GetNotificationChannelsResponse, ReturnType<typeof getNotificationChannelsQueryKey>>({
@@ -14808,17 +12245,6 @@ export const getNotificationChannelsOptions = (options?: Options<GetNotification
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts channels-create
- * --label Email channel for Managed Database alerts \
- * --channel_type email \
- * --details.email.usernames johndoe \
- * --details.email.usernames janedoe
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14878,13 +12304,6 @@ export const verifyNotificationChannelMutation = (options?: Partial<Options<Veri
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts channels-delete 754
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteNotificationChannelMutation = (options?: Partial<Options<DeleteNotificationChannelData>>): UseMutationOptions<DeleteNotificationChannelResponse, DeleteNotificationChannelError, Options<DeleteNotificationChannelData>> => {
@@ -14913,13 +12332,6 @@ export const getNotificationChannelQueryKey = (options: Options<GetNotificationC
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts channels-view 754
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14957,16 +12369,6 @@ export const getNotificationChannelOptions = (options: Options<GetNotificationCh
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts channels-update 754
- * --details.email.usernames johndoe /
- * --details.email.usernames janedoe /
- * --details.email.usernames bobdoe
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putNotificationChannelMutation = (options?: Partial<Options<PutNotificationChannelData>>): UseMutationOptions<PutNotificationChannelResponse, PutNotificationChannelError, Options<PutNotificationChannelData>> => {
@@ -14995,13 +12397,6 @@ export const getNotificationChannelAlertsQueryKey = (options: Options<GetNotific
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts channels-alerts-list 754
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15035,13 +12430,6 @@ export const getAlertDefinitionsQueryKey = (options?: Options<GetAlertDefinition
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts definitions-list-all
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getAlertDefinitionsOptions = (options?: Options<GetAlertDefinitionsData>) => queryOptions<GetAlertDefinitionsResponse, GetAlertDefinitionsError, GetAlertDefinitionsResponse, ReturnType<typeof getAlertDefinitionsQueryKey>>({
@@ -15073,13 +12461,6 @@ export const getDashboardsAllQueryKey = (options?: Options<GetDashboardsAllData>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli monitor dashboards-list-all
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15113,13 +12494,6 @@ export const getDashboardsByIdQueryKey = (options: Options<GetDashboardsByIdData
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli monitor dashboards-view 1
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDashboardsByIdOptions = (options: Options<GetDashboardsByIdData>) => queryOptions<GetDashboardsByIdResponse, GetDashboardsByIdError, GetDashboardsByIdResponse, ReturnType<typeof getDashboardsByIdQueryKey>>({
@@ -15151,13 +12525,6 @@ export const getMonitorServicesQueryKey = (options?: Options<GetMonitorServicesD
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli monitor service-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15193,13 +12560,6 @@ export const getMonitorServicesForServiceTypeQueryKey = (options: Options<GetMon
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli monitor service-view dbaas
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getMonitorServicesForServiceTypeOptions = (options: Options<GetMonitorServicesForServiceTypeData>) => queryOptions<GetMonitorServicesForServiceTypeResponse, GetMonitorServicesForServiceTypeError, GetMonitorServicesForServiceTypeResponse, ReturnType<typeof getMonitorServicesForServiceTypeQueryKey>>({
@@ -15228,13 +12588,6 @@ export const getAlertDefinitionsForServiceTypeQueryKey = (options: Options<GetAl
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts service-definitions-list dbaas
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getAlertDefinitionsForServiceTypeOptions = (options: Options<GetAlertDefinitionsForServiceTypeData>) => queryOptions<GetAlertDefinitionsForServiceTypeResponse, GetAlertDefinitionsForServiceTypeError, GetAlertDefinitionsForServiceTypeResponse, ReturnType<typeof getAlertDefinitionsForServiceTypeQueryKey>>({
@@ -15260,22 +12613,6 @@ export const getAlertDefinitionsForServiceTypeOptions = (options: Options<GetAle
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts definition-create \
- * --channel_ids 546 \
- * --label CPU usage threshold maximum \
- * --rule_criteria.metric cpu_usage \
- * --rule_criteria.operator gt \
- * --rule_criteria.threshold 80 \
- * --severity 2
- * --trigger_conditions.evaluation_period_seconds 300 \
- * --trigger_conditions.polling_interval_seconds 300 \
- * --trigger_conditions.trigger_occurrences 3 \
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15310,13 +12647,6 @@ export const postAlertDefinitionForServiceTypeMutation = (options?: Partial<Opti
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts definition-delete dbaas 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteAlertDefinitionMutation = (options?: Partial<Options<DeleteAlertDefinitionData>>): UseMutationOptions<DeleteAlertDefinitionResponse, DeleteAlertDefinitionError, Options<DeleteAlertDefinitionData>> => {
@@ -15345,13 +12675,6 @@ export const getAlertDefinitionQueryKey = (options: Options<GetAlertDefinitionDa
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts definition-view dbaas 457
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15388,15 +12711,6 @@ export const getAlertDefinitionOptions = (options: Options<GetAlertDefinitionDat
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts definition-update dbaas 457 \
- * --status disabled \
- * --label Read-Write Channel (old)
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15437,16 +12751,6 @@ export const putAlertDefinitionMutation = (options?: Partial<Options<PutAlertDef
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts definition-clone dbaas 457 \
- * --label Read-Write Channel (clone)
- * --description New alert definition cloned from Read-Write Channel
- * --regions us-iad
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postCloneAlertDefinitionMutation = (options?: Partial<Options<PostCloneAlertDefinitionData>>): UseMutationOptions<PostCloneAlertDefinitionResponse, PostCloneAlertDefinitionError, Options<PostCloneAlertDefinitionData>> => {
@@ -15475,13 +12779,6 @@ export const getAlertDefinitionEntitiesQueryKey = (options: Options<GetAlertDefi
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts definition-entities-list dbaas 457
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15514,13 +12811,6 @@ export const getDashboardsQueryKey = (options: Options<GetDashboardsData>) => cr
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli monitor dashboards-list dbaas
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15555,13 +12845,6 @@ export const getMonitorInformationQueryKey = (options: Options<GetMonitorInforma
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli monitor metrics-list dbaas
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15621,15 +12904,6 @@ export const postReadMetricMutation = (options?: Partial<Options<PostReadMetricD
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli monitor token-get dbaas \
- * --entity_ids 189690 \
- * --entity_ids 188020 --json
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postGetTokenMutation = (options?: Partial<Options<PostGetTokenData>>): UseMutationOptions<PostGetTokenResponse, PostGetTokenError, Options<PostGetTokenData>> => {
@@ -15658,13 +12932,6 @@ export const getStreamsQueryKey = (options?: Options<GetStreamsData>) => createQ
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15706,16 +12973,6 @@ export const getStreamsOptions = (options?: Options<GetStreamsData>) => queryOpt
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams create \
- * --label Logs stream for Managed Databases \
- * --type audit_logs \
- * --destinations 12345 \
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postStreamMutation = (options?: Partial<Options<PostStreamData>>): UseMutationOptions<PostStreamResponse, PostStreamError, Options<PostStreamData>> => {
@@ -15744,13 +13001,6 @@ export const getDestinationsQueryKey = (options?: Options<GetDestinationsData>) 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams destinations-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15786,36 +13036,6 @@ export const getDestinationsOptions = (options?: Options<GetDestinationsData>) =
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * *CLI - Akamai Object Storage destination*
- *
- * ```shell
- * linode-cli streams destination-create \
- * --label OBJ_logs_destination \
- * --type akamai_object_storage \
- * --details.host primary-bucket-1.us-east-12.linodeobjects.com \
- * --details.bucket_name primary-bucket \
- * --details.path audit-logs \
- * --details.access_key_id 1ABCD23EFG4HIJKLMNO5 \
- * --details.access_key_secret 1aB2CD3e4fgHi5JK6lmnop7qR8STU9VxYzabcdefHh
- * ```
- *
- * *CLI - Custom HTTPS destination*
- *
- * ```shell
- * linode-cli streams destination-create \
- * --label custom_https_logs_destination \
- * --type custom_https \
- * --details.endpoint_url https://my-site.com/log-storage/basicAuth \
- * --details.content_type application/json \
- * --details.data_compression gzip \
- * --details.authentication.type basic \
- * --details.authentication.details.basic_authentication_user John_Q \
- * --details.authentication.details.basic_authentication_password C0mPl3X_p@$$w0Rd
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postDestinationMutation = (options?: Partial<Options<PostDestinationData>>): UseMutationOptions<PostDestinationResponse, PostDestinationError, Options<PostDestinationData>> => {
@@ -15847,13 +13067,6 @@ export const postDestinationMutation = (options?: Partial<Options<PostDestinatio
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams destination-delete 456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteDestinationMutation = (options?: Partial<Options<DeleteDestinationData>>): UseMutationOptions<DeleteDestinationResponse, DeleteDestinationError, Options<DeleteDestinationData>> => {
@@ -15882,13 +13095,6 @@ export const getDestinationQueryKey = (options: Options<GetDestinationData>) => 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams destination-view 456
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15920,19 +13126,6 @@ export const getDestinationOptions = (options: Options<GetDestinationData>) => q
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams destination-update 456  \
- * --label New destination for Managed Database logs \
- * --details.host secondary-bucket-1.us-east-12.linodeobjects.com \
- * --details.bucket_name secondary-bucket \
- * --details.region us-east \
- * --details.path audit-logs \
- * --details.access_key_id 456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putDestinationMutation = (options?: Partial<Options<PutDestinationData>>): UseMutationOptions<PutDestinationResponse, PutDestinationError, Options<PutDestinationData>> => {
@@ -15962,13 +13155,6 @@ export const getDestinationHistoryQueryKey = (options: Options<GetDestinationHis
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams destination-history-view 456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDestinationHistoryOptions = (options: Options<GetDestinationHistoryData>) => queryOptions<GetDestinationHistoryResponse, GetDestinationHistoryError, GetDestinationHistoryResponse, ReturnType<typeof getDestinationHistoryQueryKey>>({
@@ -15994,13 +13180,6 @@ export const getDestinationHistoryOptions = (options: Options<GetDestinationHist
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams delete 890
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -16030,13 +13209,6 @@ export const getStreamQueryKey = (options: Options<GetStreamData>) => createQuer
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams view 890
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -16068,16 +13240,6 @@ export const getStreamOptions = (options: Options<GetStreamData>) => queryOption
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams update 890 \
- * --label Logs stream for Managed Databases \
- * --status inactive \
- * --destinations 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putStreamMutation = (options?: Partial<Options<PutStreamData>>): UseMutationOptions<PutStreamResponse, PutStreamError, Options<PutStreamData>> => {
@@ -16107,13 +13269,6 @@ export const getStreamHistoryQueryKey = (options: Options<GetStreamHistoryData>)
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams history-view 456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getStreamHistoryOptions = (options: Options<GetStreamHistoryData>) => queryOptions<GetStreamHistoryResponse, GetStreamHistoryError, GetStreamHistoryResponse, ReturnType<typeof getStreamHistoryQueryKey>>({
@@ -16139,13 +13294,6 @@ export const getNetworkTransferPricesQueryKey = (options?: Options<GetNetworkTra
  * To call this operation, you need the following:
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli network-transfer prices
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -16177,13 +13325,6 @@ export const getFirewallsQueryKey = (options?: Options<GetFirewallsData>) => cre
  *
  * - Scopes: `firewall:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getFirewallsOptions = (options?: Options<GetFirewallsData>) => queryOptions<GetFirewallsResponse, GetFirewallsError, GetFirewallsResponse, ReturnType<typeof getFirewallsQueryKey>>({
@@ -16213,13 +13354,6 @@ export const getFirewallsInfiniteQueryKey = (options?: Options<GetFirewallsData>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -16282,18 +13416,6 @@ export const getFirewallsInfiniteOptions = (options?: Options<GetFirewallsData>)
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls create \
- * --label example-firewall \
- * --rules.outbound_policy ACCEPT \
- * --rules.inbound_policy DROP \
- * --rules.inbound '[{"protocol": "TCP", "ports": "22, 80, 8080, 443", "addresses": {"ipv4": ["192.0.2.0/24", "198.51.100.2/32"], "ipv6": ["2001:DB8::/128"]}, "action": "ACCEPT"}]' \
- * --rules.outbound '[{"protocol": "TCP", "ports": "49152-65535", "addresses": {"ipv4": ["192.0.2.0/24", "198.51.100.2/32"],"ipv6": ["2001:DB8::/128"]}, "action": "DROP", "label": "outbound-rule123", "description": "An example outbound rule description."}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postFirewallsMutation = (options?: Partial<Options<PostFirewallsData>>): UseMutationOptions<PostFirewallsResponse, PostFirewallsError, Options<PostFirewallsData>> => {
@@ -16323,13 +13445,6 @@ export const getRulesetsQueryKey = (options?: Options<GetRulesetsData>) => creat
  *
  * - Scopes: `firewall:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls rulesets-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getRulesetsOptions = (options?: Options<GetRulesetsData>) => queryOptions<GetRulesetsResponse, GetRulesetsError, GetRulesetsResponse, ReturnType<typeof getRulesetsQueryKey>>({
@@ -16357,13 +13472,6 @@ export const getRulesetsInfiniteQueryKey = (options?: Options<GetRulesetsData>):
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls rulesets-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -16414,17 +13522,6 @@ export const getRulesetsInfiniteOptions = (options?: Options<GetRulesetsData>) =
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls ruleset-create \
- * --label ruleset123 \
- * --description rulesetABC \
- * --type "inbound" \
- * --rules '[{"action":"ACCEPT", "description":"ABC-NeT-RuleSet", "protocol": "TCP", "ports": "22-24, 80, 443", "addresses": {"ipv4": ["192.0.2.0/24", "198.51.100.2/32", "pl::vpcs:1234", "pl::vpcs:<current>"], "ipv6": ["2001:DB8::/128", "pl::vpcs:1234", "pl::vpcs:<current>"]}}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postRulesetMutation = (options?: Partial<Options<PostRulesetData>>): UseMutationOptions<PostRulesetResponse, PostRulesetError, Options<PostRulesetData>> => {
@@ -16454,13 +13551,6 @@ export const postRulesetMutation = (options?: Partial<Options<PostRulesetData>>)
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls ruleset-delete 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteRulesetMutation = (options?: Partial<Options<DeleteRulesetData>>): UseMutationOptions<DeleteRulesetResponse, DeleteRulesetError, Options<DeleteRulesetData>> => {
@@ -16489,14 +13579,6 @@ export const getRulesetQueryKey = (options: Options<GetRulesetData>) => createQu
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls ruleset-view \
- * 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -16530,16 +13612,6 @@ export const getRulesetOptions = (options: Options<GetRulesetData>) => queryOpti
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls ruleset-update 123 \
- * --label ruleset123 \
- * --description rulesetABC \
- * --rules '[{"action":"ACCEPT", "description":"ABC-NeT-RuleSet", "protocol": "TCP", "ports": "22-24, 80, 443, 6443", "addresses": {"ipv4": ["192.0.2.0/24", "198.51.100.2/32", "pl::vpcs:1234", "pl::vpcs:<current>"], "ipv6": ["2001:DB8::/128", "pl::vpcs:1234", "pl::vpcs:<current>"]}}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putRulesetMutation = (options?: Partial<Options<PutRulesetData>>): UseMutationOptions<PutRulesetResponse, PutRulesetError, Options<PutRulesetData>> => {
@@ -16571,13 +13643,6 @@ export const getFirewallSettingsQueryKey = (options?: Options<GetFirewallSetting
  *
  * - Scopes: `firewall:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls firewall-settings-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getFirewallSettingsOptions = (options?: Options<GetFirewallSettingsData>) => queryOptions<GetFirewallSettingsResponse, GetFirewallSettingsError, GetFirewallSettingsResponse, ReturnType<typeof getFirewallSettingsQueryKey>>({
@@ -16607,13 +13672,6 @@ export const getFirewallSettingsInfiniteQueryKey = (options?: Options<GetFirewal
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls firewall-settings-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -16668,17 +13726,6 @@ export const getFirewallSettingsInfiniteOptions = (options?: Options<GetFirewall
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls firewall-settings-update \
- * --default_firewall_ids.vpc_interface 1 \
- * --default_firewall_ids.public_interface 2 \
- * --default_firewall_ids.nodebalancer 3 \
- * --default_firewall_ids.linode 5
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putFirewallSettingsMutation = (options?: Partial<Options<PutFirewallSettingsData>>): UseMutationOptions<PutFirewallSettingsResponse, PutFirewallSettingsError, Options<PutFirewallSettingsData>> => {
@@ -16709,13 +13756,6 @@ export const getFirewallTemplatesQueryKey = (options?: Options<GetFirewallTempla
  *
  * - Scopes: `firewall:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls templates-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getFirewallTemplatesOptions = (options?: Options<GetFirewallTemplatesData>) => queryOptions<GetFirewallTemplatesResponse, GetFirewallTemplatesError, GetFirewallTemplatesResponse, ReturnType<typeof getFirewallTemplatesQueryKey>>({
@@ -16744,13 +13784,6 @@ export const getFirewallTemplatesInfiniteQueryKey = (options?: Options<GetFirewa
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls templates-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -16796,13 +13829,6 @@ export const getFirewallTemplateQueryKey = (options: Options<GetFirewallTemplate
  *
  * - Scopes: `firewall:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls template-view vpc
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getFirewallTemplateOptions = (options: Options<GetFirewallTemplateData>) => queryOptions<GetFirewallTemplateResponse, GetFirewallTemplateError, GetFirewallTemplateResponse, ReturnType<typeof getFirewallTemplateQueryKey>>({
@@ -16835,13 +13861,6 @@ export const getFirewallTemplateInfiniteQueryKey = (options: Options<GetFirewall
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls template-view vpc
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -16888,13 +13907,6 @@ export const getFirewallTemplateInfiniteOptions = (options: Options<GetFirewallT
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls delete 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteFirewallMutation = (options?: Partial<Options<DeleteFirewallData>>): UseMutationOptions<DeleteFirewallResponse, DeleteFirewallError, Options<DeleteFirewallData>> => {
@@ -16925,13 +13937,6 @@ export const getFirewallQueryKey = (options: Options<GetFirewallData>) => create
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -16975,14 +13980,6 @@ export const getFirewallOptions = (options: Options<GetFirewallData>) => queryOp
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls update 123 \
- * --status disabled
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putFirewallMutation = (options?: Partial<Options<PutFirewallData>>): UseMutationOptions<PutFirewallResponse, PutFirewallError, Options<PutFirewallData>> => {
@@ -17014,13 +14011,6 @@ export const getFirewallDevicesQueryKey = (options: Options<GetFirewallDevicesDa
  *
  * - Scopes: `firewall:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls devices-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getFirewallDevicesOptions = (options: Options<GetFirewallDevicesData>) => queryOptions<GetFirewallDevicesResponse, GetFirewallDevicesError, GetFirewallDevicesResponse, ReturnType<typeof getFirewallDevicesQueryKey>>({
@@ -17050,13 +14040,6 @@ export const getFirewallDevicesInfiniteQueryKey = (options: Options<GetFirewallD
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls devices-list 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17114,15 +14097,6 @@ export const getFirewallDevicesInfiniteOptions = (options: Options<GetFirewallDe
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls device-create 123 \
- * --id 456 \
- * --type "linode"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postFirewallDeviceMutation = (options?: Partial<Options<PostFirewallDeviceData>>): UseMutationOptions<PostFirewallDeviceResponse, PostFirewallDeviceError, Options<PostFirewallDeviceData>> => {
@@ -17156,13 +14130,6 @@ export const postFirewallDeviceMutation = (options?: Partial<Options<PostFirewal
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls device-delete 123 456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteFirewallDeviceMutation = (options?: Partial<Options<DeleteFirewallDeviceData>>): UseMutationOptions<DeleteFirewallDeviceResponse, DeleteFirewallDeviceError, Options<DeleteFirewallDeviceData>> => {
@@ -17194,14 +14161,6 @@ export const getFirewallDeviceQueryKey = (options: Options<GetFirewallDeviceData
  *
  * - Scopes: `firewall:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls device-view \
- * 123 456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getFirewallDeviceOptions = (options: Options<GetFirewallDeviceData>) => queryOptions<GetFirewallDeviceResponse, GetFirewallDeviceError, GetFirewallDeviceResponse, ReturnType<typeof getFirewallDeviceQueryKey>>({
@@ -17232,13 +14191,6 @@ export const getFirewallRuleVersionsQueryKey = (options: Options<GetFirewallRule
  *
  * - Scopes: `firewall:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls versions-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getFirewallRuleVersionsOptions = (options: Options<GetFirewallRuleVersionsData>) => queryOptions<GetFirewallRuleVersionsResponse, GetFirewallRuleVersionsError, GetFirewallRuleVersionsResponse, ReturnType<typeof getFirewallRuleVersionsQueryKey>>({
@@ -17266,14 +14218,6 @@ export const getFirewallRuleVersionQueryKey = (options: Options<GetFirewallRuleV
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls version-view \
- * 123 2
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17304,13 +14248,6 @@ export const getFirewallRulesQueryKey = (options: Options<GetFirewallRulesData>)
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls rules-list 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17344,15 +14281,6 @@ export const getFirewallRulesOptions = (options: Options<GetFirewallRulesData>) 
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls rules-update 123 \
- * --inbound '[{"action":"ACCEPT", "protocol": "TCP", "ports": "22, 80, 8080, 443", "addresses": {"ipv4": ["192.0.2.0/24", "198.51.100.2/32"], "ipv6": ["2001:DB8::/128"]}}]' \
- * --outbound '[{"action":"DROP","protocol": "TCP", "ports": "49152-65535", "addresses": {"ipv4": ["192.0.2.0/24", "198.51.100.2/32"], "ipv6": ["2001:DB8::/128"]}}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putFirewallRulesMutation = (options?: Partial<Options<PutFirewallRulesData>>): UseMutationOptions<PutFirewallRulesResponse, PutFirewallRulesError, Options<PutFirewallRulesData>> => {
@@ -17381,13 +14309,6 @@ export const getExpandedFirewallRulesQueryKey = (options: Options<GetExpandedFir
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls rules expansion-view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17420,13 +14341,6 @@ export const getIpsQueryKey = (options?: Options<GetIpsData>) => createQueryKey(
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking ips-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17461,29 +14375,6 @@ export const getIpsOptions = (options?: Options<GetIpsData>) => queryOptions<Get
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_write`
- *
- *
- * **CLI**
- *
- * *CLI example - Ephemeral IP*
- *
- * ```shell
- * linode-cli networking ip-add \
- * --type ipv4 \
- * --public false \
- * --linode_id 123
- * ```
- *
- * *CLI example - Reserved IP*
- *
- * ```shell
- * linode-cli networking ip-add \
- * --type ipv4 \
- * --public true \
- * --linode_id 123 \
- * --reserved true \
- * --region us-east
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17534,18 +14425,6 @@ export const postAllocateIpMutation = (options?: Partial<Options<PostAllocateIpD
  *
  * - Scopes: `ips:read_write, linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking ip-assign \
- * --region us-east \
- * --assignments.address 192.0.2.1 \
- * --assignments.linode_id 123 \
- * --assignments.address 2001:db8:3c4d:15::/64 \
- * --assignments.linode_id 234
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postAssignIpsMutation = (options?: Partial<Options<PostAssignIpsData>>): UseMutationOptions<PostAssignIpsResponse, PostAssignIpsError, Options<PostAssignIpsData>> => {
@@ -17583,16 +14462,6 @@ export const postAssignIpsMutation = (options?: Partial<Options<PostAssignIpsDat
  *
  * - Scopes: `ips:read_write, linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking ip-share \
- * --linode_id 123 \
- * --ips 192.0.2.1 \
- * --ips 2001:db8:3c4d:15::
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postShareIpsMutation = (options?: Partial<Options<PostShareIpsData>>): UseMutationOptions<PostShareIpsResponse, PostShareIpsError, Options<PostShareIpsData>> => {
@@ -17621,13 +14490,6 @@ export const getIpQueryKey = (options: Options<GetIpData>) => createQueryKey('ge
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking ip-view 97.107.143.141
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17665,16 +14527,6 @@ export const getIpOptions = (options: Options<GetIpData>) => queryOptions<GetIpR
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking ip-update \
- * 203.0.113.1 \
- * --rdns "test.example.org" \
- * --reserved true
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17784,13 +14636,6 @@ export const getIpv6PoolsQueryKey = (options?: Options<GetIpv6PoolsData>) => cre
  *
  * - Scopes: `ips:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking v6-pools
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getIpv6PoolsOptions = (options?: Options<GetIpv6PoolsData>) => queryOptions<GetIpv6PoolsResponse, GetIpv6PoolsError, GetIpv6PoolsResponse, ReturnType<typeof getIpv6PoolsQueryKey>>({
@@ -17818,13 +14663,6 @@ export const getIpv6PoolsInfiniteQueryKey = (options?: Options<GetIpv6PoolsData>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking v6-pools
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17871,13 +14709,6 @@ export const getIpv6RangesQueryKey = (options?: Options<GetIpv6RangesData>) => c
  *
  * - Scopes: `ips:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking v6-ranges
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getIpv6RangesOptions = (options?: Options<GetIpv6RangesData>) => queryOptions<GetIpv6RangesResponse, GetIpv6RangesError, GetIpv6RangesResponse, ReturnType<typeof getIpv6RangesQueryKey>>({
@@ -17911,13 +14742,6 @@ export const getIpv6RangesInfiniteQueryKey = (options?: Options<GetIpv6RangesDat
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking v6-ranges
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17968,15 +14792,6 @@ export const getIpv6RangesInfiniteOptions = (options?: Options<GetIpv6RangesData
  *
  * - Scopes: `ips:read_write, linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking v6-range-create \
- * --linode_id 123 \
- * --prefix_length 64
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postIpv6RangeMutation = (options?: Partial<Options<PostIpv6RangeData>>): UseMutationOptions<PostIpv6RangeResponse, PostIpv6RangeError, Options<PostIpv6RangeData>> => {
@@ -18008,13 +14823,6 @@ export const postIpv6RangeMutation = (options?: Partial<Options<PostIpv6RangeDat
  *
  * - Scopes: `ips:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking v6-range-delete 2001:0db8::
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteIpv6RangeMutation = (options?: Partial<Options<DeleteIpv6RangeData>>): UseMutationOptions<DeleteIpv6RangeResponse, DeleteIpv6RangeError, Options<DeleteIpv6RangeData>> => {
@@ -18044,13 +14852,6 @@ export const getIpv6RangeQueryKey = (options: Options<GetIpv6RangeData>) => crea
  *
  * - Scopes: `ips:read`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking v6-range-view 2001:0db8::
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getIpv6RangeOptions = (options: Options<GetIpv6RangeData>) => queryOptions<GetIpv6RangeResponse, GetIpv6RangeError, GetIpv6RangeResponse, ReturnType<typeof getIpv6RangeQueryKey>>({
@@ -18079,13 +14880,6 @@ export const getNatgatewaysQueryKey = (options?: Options<GetNatgatewaysData>) =>
  *
  * - Scopes: `natgateways:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNatgatewaysOptions = (options?: Options<GetNatgatewaysData>) => queryOptions<GetNatgatewaysResponse, GetNatgatewaysError, GetNatgatewaysResponse, ReturnType<typeof getNatgatewaysQueryKey>>({
@@ -18113,15 +14907,6 @@ export const getNatgatewaysOptions = (options?: Options<GetNatgatewaysData>) => 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `natgateways:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways create \
- * --region us-east \
- * --label nat-gateway-vpc1
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18152,13 +14937,6 @@ export const getNatgatewaySettingsQueryKey = (options?: Options<GetNatgatewaySet
  *
  * - Scopes: `natgateways:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways settings view
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNatgatewaySettingsOptions = (options?: Options<GetNatgatewaySettingsData>) => queryOptions<GetNatgatewaySettingsResponse, GetNatgatewaySettingsError, GetNatgatewaySettingsResponse, ReturnType<typeof getNatgatewaySettingsQueryKey>>({
@@ -18186,13 +14964,6 @@ export const getNatgatewayTypesQueryKey = (options?: Options<GetNatgatewayTypesD
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `natgateways:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways types-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18224,13 +14995,6 @@ export const getNatgatewayTypesOptions = (options?: Options<GetNatgatewayTypesDa
  *
  * - Scopes: `natgateways:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways delete 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteNatgatewayMutation = (options?: Partial<Options<DeleteNatgatewayData>>): UseMutationOptions<DeleteNatgatewayResponse, DeleteNatgatewayError, Options<DeleteNatgatewayData>> => {
@@ -18260,13 +15024,6 @@ export const getNatgatewayQueryKey = (options: Options<GetNatgatewayData>) => cr
  *
  * - Scopes: `natgateways:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNatgatewayOptions = (options: Options<GetNatgatewayData>) => queryOptions<GetNatgatewayResponse, GetNatgatewayError, GetNatgatewayResponse, ReturnType<typeof getNatgatewayQueryKey>>({
@@ -18292,14 +15049,6 @@ export const getNatgatewayOptions = (options: Options<GetNatgatewayData>) => que
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `natgateways:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways update 123 \
- * --label natgateway-vpc1
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18329,14 +15078,6 @@ export const getNatgatewayAddressesQueryKey = (options: Options<GetNatgatewayAdd
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `natgateways:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways address-list \
- * --id 43
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18369,15 +15110,6 @@ export const getNatgatewayAddressesOptions = (options: Options<GetNatgatewayAddr
  *
  * - Scopes: `natgateways:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways address-add \
- * --id 123 \
- * --address 203.0.113.44
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postNatgatewayAddressMutation = (options?: Partial<Options<PostNatgatewayAddressData>>): UseMutationOptions<PostNatgatewayAddressResponse, PostNatgatewayAddressError, Options<PostNatgatewayAddressData>> => {
@@ -18409,15 +15141,6 @@ export const postNatgatewayAddressMutation = (options?: Partial<Options<PostNatg
  *
  * - Scopes: `natgateways:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways address-remove \
- * --id 123 \
- * --address 203.0.113.44
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteNatgatewayAddressMutation = (options?: Partial<Options<DeleteNatgatewayAddressData>>): UseMutationOptions<DeleteNatgatewayAddressResponse, DeleteNatgatewayAddressError, Options<DeleteNatgatewayAddressData>> => {
@@ -18447,15 +15170,6 @@ export const getNatgatewayAddressQueryKey = (options: Options<GetNatgatewayAddre
  *
  * - Scopes: `natgateways:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways address-view \
- * --id 123 \
- * --address 203.0.113.43
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNatgatewayAddressOptions = (options: Options<GetNatgatewayAddressData>) => queryOptions<GetNatgatewayAddressResponse, GetNatgatewayAddressError, GetNatgatewayAddressResponse, ReturnType<typeof getNatgatewayAddressQueryKey>>({
@@ -18484,15 +15198,6 @@ export const getNatgatewayAddressInterfacesQueryKey = (options: Options<GetNatga
  *
  * - Scopes: `natgateways:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways address-interfaces-list \
- * --id 123 \
- * --address 203.0.113.43
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNatgatewayAddressInterfacesOptions = (options: Options<GetNatgatewayAddressInterfacesData>) => queryOptions<GetNatgatewayAddressInterfacesResponse, GetNatgatewayAddressInterfacesError, GetNatgatewayAddressInterfacesResponse, ReturnType<typeof getNatgatewayAddressInterfacesQueryKey>>({
@@ -18520,14 +15225,6 @@ export const getNatgatewayInterfacesQueryKey = (options: Options<GetNatgatewayIn
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `natgateways:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways interfaces-list \
- * --id 42
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18583,13 +15280,6 @@ export const getPrefixlistsQueryKey = (options?: Options<GetPrefixlistsData>) =>
  *
  * - Scopes: `firewall:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli prefixlists list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getPrefixlistsOptions = (options?: Options<GetPrefixlistsData>) => queryOptions<GetPrefixlistsResponse, GetPrefixlistsError, GetPrefixlistsResponse, ReturnType<typeof getPrefixlistsQueryKey>>({
@@ -18643,13 +15333,6 @@ export const getPrefixlistsInfiniteQueryKey = (options?: Options<GetPrefixlistsD
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli prefixlists list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18716,13 +15399,6 @@ export const getPrefixlistQueryKey = (options: Options<GetPrefixlistData>) => cr
  *
  * - Scopes: `prefixlist:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli  prefixlists view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getPrefixlistOptions = (options: Options<GetPrefixlistData>) => queryOptions<GetPrefixlistResponse, GetPrefixlistError, GetPrefixlistResponse, ReturnType<typeof getPrefixlistQueryKey>>({
@@ -18750,13 +15426,6 @@ export const getReservedIpsQueryKey = (options?: Options<GetReservedIpsData>) =>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking reserved-ips-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18790,15 +15459,6 @@ export const getReservedIpsOptions = (options?: Options<GetReservedIpsData>) => 
  *
  * - Scopes: `ips:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking reserved-ip-add \
- * --region us-east \
- * --tags NB1,Linode1
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postReservedIpMutation = (options?: Partial<Options<PostReservedIpData>>): UseMutationOptions<PostReservedIpResponse, PostReservedIpError, Options<PostReservedIpData>> => {
@@ -18827,13 +15487,6 @@ export const getReservedIpTypesQueryKey = (options?: Options<GetReservedIpTypesD
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking reserved-ip-types-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18867,14 +15520,6 @@ export const getReservedIpTypesOptions = (options?: Options<GetReservedIpTypesDa
  *
  * - Scopes: `ips:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking reserved-ip-delete \
- * 192.107.143.141
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteReservedIpMutation = (options?: Partial<Options<DeleteReservedIpData>>): UseMutationOptions<DeleteReservedIpResponse, DeleteReservedIpError, Options<DeleteReservedIpData>> => {
@@ -18904,13 +15549,6 @@ export const getReservedIpQueryKey = (options: Options<GetReservedIpData>) => cr
  *
  * - Scopes: `ips:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking reserved-ip-view 192.107.143.141
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getReservedIpOptions = (options: Options<GetReservedIpData>) => queryOptions<GetReservedIpResponse, GetReservedIpError, GetReservedIpResponse, ReturnType<typeof getReservedIpQueryKey>>({
@@ -18936,15 +15574,6 @@ export const getReservedIpOptions = (options: Options<GetReservedIpData>) => que
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking reserved-ip-update \
- * 192.107.143.141 \
- * --tags NB2, Linode2
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18995,13 +15624,6 @@ export const getVlansQueryKey = (options?: Options<GetVlansData>) => createQuery
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vlans list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVlansOptions = (options?: Options<GetVlansData>) => queryOptions<GetVlansResponse, GetVlansError, GetVlansResponse, ReturnType<typeof getVlansQueryKey>>({
@@ -19049,13 +15671,6 @@ export const getVlansInfiniteQueryKey = (options?: Options<GetVlansData>): Query
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vlans list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19105,13 +15720,6 @@ export const getVlansInfiniteOptions = (options?: Options<GetVlansData>) => infi
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vlans delete $regionId $label
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteVlanMutation = (options?: Partial<Options<DeleteVlanData>>): UseMutationOptions<DeleteVlanResponse, DeleteVlanError, Options<DeleteVlanData>> => {
@@ -19143,13 +15751,6 @@ export const getNodeBalancersQueryKey = (options?: Options<GetNodeBalancersData>
  *
  * - Scopes: `nodebalancers:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNodeBalancersOptions = (options?: Options<GetNodeBalancersData>) => queryOptions<GetNodeBalancersResponse, GetNodeBalancersError, GetNodeBalancersResponse, ReturnType<typeof getNodeBalancersQueryKey>>({
@@ -19179,13 +15780,6 @@ export const getNodeBalancersInfiniteQueryKey = (options?: Options<GetNodeBalanc
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19246,19 +15840,6 @@ export const getNodeBalancersInfiniteOptions = (options?: Options<GetNodeBalance
  *
  * - Scopes: `nodebalancers:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers create \
- * --region us-east \
- * --label balancer12345 \
- * --backend_connectivity legacy \
- * --type common \
- * --ipv4 "192.0.2.141" \
- * --client_conn_throttle 0
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postNodeBalancerMutation = (options?: Partial<Options<PostNodeBalancerData>>): UseMutationOptions<PostNodeBalancerResponse, PostNodeBalancerError, Options<PostNodeBalancerData>> => {
@@ -19285,13 +15866,6 @@ export const getNodeBalancerTypesQueryKey = (options?: Options<GetNodeBalancerTy
  * To call this operation, you need the following:
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers types
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19329,13 +15903,6 @@ export const getNodeBalancerTypesOptions = (options?: Options<GetNodeBalancerTyp
  *
  * - Scopes: `nodebalancers:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers delete 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteNodeBalancerMutation = (options?: Partial<Options<DeleteNodeBalancerData>>): UseMutationOptions<DeleteNodeBalancerResponse, DeleteNodeBalancerError, Options<DeleteNodeBalancerData>> => {
@@ -19366,13 +15933,6 @@ export const getNodeBalancerQueryKey = (options: Options<GetNodeBalancerData>) =
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers view 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19405,15 +15965,6 @@ export const getNodeBalancerOptions = (options: Options<GetNodeBalancerData>) =>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers update 12345 \
- * --label balancer12345 \
- * --client_conn_throttle 0
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19448,13 +15999,6 @@ export const getNodeBalancerBackendAclQueryKey = (options: Options<GetNodeBalanc
  *
  * - Scopes: `nodebalancers:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers backend-acl-view $nodeBalancerId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNodeBalancerBackendAclOptions = (options: Options<GetNodeBalancerBackendAclData>) => queryOptions<GetNodeBalancerBackendAclResponse, GetNodeBalancerBackendAclError, GetNodeBalancerBackendAclResponse, ReturnType<typeof getNodeBalancerBackendAclQueryKey>>({
@@ -19487,13 +16031,6 @@ export const getNodeBalancerConfigsQueryKey = (options: Options<GetNodeBalancerC
  *
  * - Scopes: `nodebalancers:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers configs-list 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNodeBalancerConfigsOptions = (options: Options<GetNodeBalancerConfigsData>) => queryOptions<GetNodeBalancerConfigsResponse, GetNodeBalancerConfigsError, GetNodeBalancerConfigsResponse, ReturnType<typeof getNodeBalancerConfigsQueryKey>>({
@@ -19525,13 +16062,6 @@ export const getNodeBalancerConfigsInfiniteQueryKey = (options: Options<GetNodeB
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers configs-list 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19578,84 +16108,6 @@ export const getNodeBalancerConfigsInfiniteOptions = (options: Options<GetNodeBa
  *
  * - Scopes: `nodebalancers:read_write`
  *
- *
- * **CLI**
- *
- * *HTTPS*
- *
- * ```shell
- * linode-cli nodebalancers config-create 12345 \
- * --port 443 \
- * --protocol https \
- * --algorithm roundrobin \
- * --stickiness http_cookie \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works" \
- * --check_passive true \
- * --proxy_protocol "none" \
- * --ssl_cert "-----BEGIN CERTIFICATE-----
- * CERTIFICATE_INFORMATION
- * -----END CERTIFICATE-----" \
- * --ssl_key "-----BEGIN PRIVATE KEY-----
- * PRIVATE_KEY_INFORMATION
- * -----END PRIVATE KEY-----" \
- * --cipher_suite recommended
- * ```
- *
- * *UDP*
- *
- * ```shell
- * linode-cli nodebalancers config-create 12345 \
- * --port 80 \
- * --protocol udp \
- * --algorithm ring_hash \
- * --stickiness session \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works" \
- * --udp_check_port 80
- * ```
- *
- * *TCP*
- *
- * ```shell
- * linode-cli nodebalancers config-create 12345 \
- * --port 80 \
- * --protocol tcp \
- * --algorithm roundrobin \
- * --stickiness none \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works" \
- * --proxy_protocol "v2"
- * ```
- *
- * *HTTP*
- *
- * ```shell
- * linode-cli nodebalancers config-create 12345 \
- * --port 440 \
- * --protocol http \
- * --algorithm roundrobin \
- * --stickiness http_cookie \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postNodeBalancerConfigMutation = (options?: Partial<Options<PostNodeBalancerConfigData>>): UseMutationOptions<PostNodeBalancerConfigResponse, PostNodeBalancerConfigError, Options<PostNodeBalancerConfigData>> => {
@@ -19691,14 +16143,6 @@ export const postNodeBalancerConfigMutation = (options?: Partial<Options<PostNod
  *
  * - Scopes: `nodebalancers:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers config-delete \
- * 12345 4567
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteNodeBalancerConfigMutation = (options?: Partial<Options<DeleteNodeBalancerConfigData>>): UseMutationOptions<DeleteNodeBalancerConfigResponse, DeleteNodeBalancerConfigError, Options<DeleteNodeBalancerConfigData>> => {
@@ -19729,14 +16173,6 @@ export const getNodeBalancerConfigQueryKey = (options: Options<GetNodeBalancerCo
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers config-view \
- * 12345 4567
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19770,89 +16206,6 @@ export const getNodeBalancerConfigOptions = (options: Options<GetNodeBalancerCon
  *
  * - Scopes: `nodebalancers:read_write`
  *
- *
- * **CLI**
- *
- * *HTTPS*
- *
- * ```shell
- * linode-cli nodebalancers config-update \
- * 12345 4567 \
- * --port 443 \
- * --protocol https \
- * --algorithm roundrobin \
- * --stickiness http_cookie \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works" \
- * --check_passive true \
- * --proxy_protocol "none" \
- * --ssl_cert "-----BEGIN CERTIFICATE-----
- * CERTIFICATE_INFORMATION
- * -----END CERTIFICATE-----" \
- * --ssl_key "-----BEGIN PRIVATE KEY-----
- * PRIVATE_KEY_INFORMATION
- * -----END PRIVATE KEY-----" \
- * --cipher_suite recommended
- * ```
- *
- * *UDP*
- *
- * ```shell
- * linode-cli nodebalancers config-update \
- * 12345 4567 \
- * --port 80 \
- * --protocol udp \
- * --algorithm ring_hash \
- * --stickiness session \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works" \
- * --udp_check_port 80
- * ```
- *
- * *TCP*
- *
- * ```shell
- * linode-cli nodebalancers config-update \
- * 12345 4567 \
- * --port 80 \
- * --protocol tcp \
- * --algorithm roundrobin \
- * --stickiness none \
- * --stickiness http_cookie \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works" \
- * --proxy_protocol "v2"
- * ```
- *
- * *HTTP*
- *
- * ```shell
- * linode-cli nodebalancers config-update \
- * 12345 4567 \
- * --port 440 \
- * --protocol http \
- * --algorithm roundrobin \
- * --stickiness http_cookie \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putNodeBalancerConfigMutation = (options?: Partial<Options<PutNodeBalancerConfigData>>): UseMutationOptions<PutNodeBalancerConfigResponse, PutNodeBalancerConfigError, Options<PutNodeBalancerConfigData>> => {
@@ -19884,13 +16237,6 @@ export const getNodeBalancerConfigNodesQueryKey = (options: Options<GetNodeBalan
  *
  * - Scopes: `nodebalancers:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers nodes-list 12345 4567
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNodeBalancerConfigNodesOptions = (options: Options<GetNodeBalancerConfigNodesData>) => queryOptions<GetNodeBalancerConfigNodesResponse, GetNodeBalancerConfigNodesError, GetNodeBalancerConfigNodesResponse, ReturnType<typeof getNodeBalancerConfigNodesQueryKey>>({
@@ -19920,13 +16266,6 @@ export const getNodeBalancerConfigNodesInfiniteQueryKey = (options: Options<GetN
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers nodes-list 12345 4567
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19977,31 +16316,6 @@ export const getNodeBalancerConfigNodesInfiniteOptions = (options: Options<GetNo
  *
  * - Scopes: `nodebalancers:read_write`
  *
- *
- * **CLI**
- *
- * *TCP, HTTP, HTTPS*
- *
- * ```shell
- * linode-cli nodebalancers node-create \
- * 12345 4567 \
- * --address 10.0.0.45:80 \
- * --label node54321 \
- * --weight 50 \
- * --mode accept \
- * --subnet_id 1
- * ```
- *
- * *UDP*
- *
- * ```shell
- * linode-cli nodebalancers node-create \
- * 12345 4567 \
- * --address 192.168.210.120:80 \
- * --label node54321 \
- * --weight 50
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postNodeBalancerNodeMutation = (options?: Partial<Options<PostNodeBalancerNodeData>>): UseMutationOptions<PostNodeBalancerNodeResponse, PostNodeBalancerNodeError, Options<PostNodeBalancerNodeData>> => {
@@ -20035,14 +16349,6 @@ export const postNodeBalancerNodeMutation = (options?: Partial<Options<PostNodeB
  *
  * - Scopes: `nodebalancers:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers node-delete \
- * 12345 4567 54321
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteNodeBalancerConfigNodeMutation = (options?: Partial<Options<DeleteNodeBalancerConfigNodeData>>): UseMutationOptions<DeleteNodeBalancerConfigNodeResponse, DeleteNodeBalancerConfigNodeError, Options<DeleteNodeBalancerConfigNodeData>> => {
@@ -20073,13 +16379,6 @@ export const getNodeBalancerNodeQueryKey = (options: Options<GetNodeBalancerNode
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers node-view 12345 4567 54321
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -20116,30 +16415,6 @@ export const getNodeBalancerNodeOptions = (options: Options<GetNodeBalancerNodeD
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_write`
- *
- *
- * **CLI**
- *
- * *TCP, HTTP, HTTPS*
- *
- * ```shell
- * linode-cli nodebalancers node-update \
- * 12345 4567 54321 \
- * --address 192.168.210.120:80 \
- * --label node54321 \
- * --weight 50 \
- * --mode accept
- * ```
- *
- * *UDP*
- *
- * ```shell
- * linode-cli nodebalancers node-create \
- * 12345 4567 \
- * --address 192.168.210.120:80 \
- * --label node54321 \
- * --weight 50
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -20182,87 +16457,6 @@ export const putNodeBalancerNodeMutation = (options?: Partial<Options<PutNodeBal
  *
  * - Scopes: `nodebalancers:read_write`
  *
- *
- * **CLI**
- *
- * *HTTPS*
- *
- * ```shell
- * linode-cli nodebalancers config-rebuild \
- * 12345 4567 \
- * --port 443 \
- * --protocol https \
- * --algorithm roundrobin \
- * --stickiness http_cookie \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works" \
- * --check_passive true \
- * --proxy_protocol "none" \
- * --ssl_cert "-----BEGIN CERTIFICATE-----
- * CERTIFICATE_INFORMATION
- * -----END CERTIFICATE-----" \
- * --ssl_key "-----BEGIN PRIVATE KEY-----
- * PRIVATE_KEY_INFORMATION
- * -----END PRIVATE KEY-----" \
- * --cipher_suite recommended \
- * --nodes.label "node1" --nodes.address "192.168.210.120:80" --nodes.mode "accept" --nodes.weight 50 \
- * --nodes '[{"address":"192.168.210.122:80","label":"node2","weight":50,"mode":"accept"}]' \
- * --nodes '[{"address":"10.0.0.45:80","label":"vpc-node","weight":10,"mode":"accept","subnet_id:1"}]'
- * ```
- *
- * *UDP*
- *
- * ```shell
- * linode-cli nodebalancers config-rebuild \
- * 12345 4567 \
- * --port 80 \
- * --protocol udp \
- * --algorithm ring_hash \
- * --udp_check_port 80 \
- * --nodes.label "node1" --nodes.address "192.168.210.120:80" --nodes.mode "accept" --nodes.weight 50 \
- * --nodes '[{"address":"192.168.210.122:80","label":"node2","weight":50}]' \
- * --nodes '[{"address":"10.0.0.45:80","label":"vpc-node","weight":10,"mode":"accept","subnet_id:1"}]'
- * ```
- *
- * *TCP*
- *
- * ```shell
- * linode-cli nodebalancers config-rebuild \
- * 12345 4567 \
- * --port 80 \
- * --protocol tcp \
- * --algorithm roundrobin \
- * --stickiness none \
- * --proxy_protocol "v2"
- * --nodes.label "node1" --nodes.address "192.168.210.120:80" --nodes.mode "accept" --nodes.weight 50 \
- * --nodes '[{"address":"192.168.210.122:80","label":"node2","weight":50,"mode":"accept"}]' \
- * --nodes '[{"address":"10.0.0.45:80","label":"vpc-node","weight":10,"mode":"accept","subnet_id:1"}]'
- * ```
- *
- * *HTTP*
- *
- * ```shell
- * linode-cli nodebalancers config-rebuild \
- * 12345 4567 \
- * --port 440 \
- * --protocol http \
- * --algorithm roundrobin \
- * --stickiness none \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works" \
- * --nodes.label "node1" --nodes.address "192.168.210.120:80" --nodes.mode "accept" --nodes.weight 50 \
- * --nodes '[{"address":"192.168.210.122:80","label":"node2","weight":50,"mode":"accept"}]' \
- * --nodes '[{"address":"10.0.0.45:80","label":"vpc-node","weight":10,"mode":"accept","subnet_id:1"}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postRebuildNodeBalancerConfigMutation = (options?: Partial<Options<PostRebuildNodeBalancerConfigData>>): UseMutationOptions<PostRebuildNodeBalancerConfigResponse, PostRebuildNodeBalancerConfigError, Options<PostRebuildNodeBalancerConfigData>> => {
@@ -20294,13 +16488,6 @@ export const getNodeBalancerFirewallsQueryKey = (options: Options<GetNodeBalance
  *
  * - Scopes: `nodebalancers:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers firewalls $nodeBalancerId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNodeBalancerFirewallsOptions = (options: Options<GetNodeBalancerFirewallsData>) => queryOptions<GetNodeBalancerFirewallsResponse, GetNodeBalancerFirewallsError, GetNodeBalancerFirewallsResponse, ReturnType<typeof getNodeBalancerFirewallsQueryKey>>({
@@ -20328,14 +16515,6 @@ export const getNodeBalancerFirewallsOptions = (options: Options<GetNodeBalancer
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers firewalls-update 12345 \
- * --firewall_ids '[1234, 4567]'
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -20396,13 +16575,6 @@ export const getNodeBalancerVpcsQueryKey = (options: Options<GetNodeBalancerVpcs
  *
  * - Scopes: `nodebalancers:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers vpcs-list 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNodeBalancerVpcsOptions = (options: Options<GetNodeBalancerVpcsData>) => queryOptions<GetNodeBalancerVpcsResponse, GetNodeBalancerVpcsError, GetNodeBalancerVpcsResponse, ReturnType<typeof getNodeBalancerVpcsQueryKey>>({
@@ -20432,13 +16604,6 @@ export const getNodeBalancerVpcsInfiniteQueryKey = (options: Options<GetNodeBala
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers vpcs-list 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -20480,14 +16645,6 @@ export const getNodeBalancerVpcConfigQueryKey = (options: Options<GetNodeBalance
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers vpcs-view \
- * 12345 7
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -20865,14 +17022,6 @@ export const postObjectStorageObjectUrlMutation = (options?: Partial<Options<Pos
  *
  * - Scopes: `object_storage:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage ssl-delete \
- * us-east-1 example-bucket
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteObjectStorageSslMutation = (options?: Partial<Options<DeleteObjectStorageSslData>>): UseMutationOptions<DeleteObjectStorageSslResponse, DeleteObjectStorageSslError, Options<DeleteObjectStorageSslData>> => {
@@ -20905,14 +17054,6 @@ export const getObjectStorageSslQueryKey = (options: Options<GetObjectStorageSsl
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage ssl-view \
- * us-east-1 example-bucket
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -20948,20 +17089,6 @@ export const getObjectStorageSslOptions = (options: Options<GetObjectStorageSslD
  *
  * - Scopes: `object_storage:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage ssl-upload \
- * us-east-1 example-bucket \
- * --certificate "-----BEGIN CERTIFICATE-----
- * CERTIFICATE_INFORMATION
- * -----END CERTIFICATE-----" \
- * --private_key "-----BEGIN PRIVATE KEY-----
- * PRIVATE_KEY_INFORMATION
- * -----END PRIVATE KEY-----"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postObjectStorageSslMutation = (options?: Partial<Options<PostObjectStorageSslData>>): UseMutationOptions<PostObjectStorageSslResponse, PostObjectStorageSslError, Options<PostObjectStorageSslData>> => {
@@ -20992,13 +17119,6 @@ export const postObjectStorageSslMutation = (options?: Partial<Options<PostObjec
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage cancel
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -21032,13 +17152,6 @@ export const getObjectStorageClustersQueryKey = (options?: Options<GetObjectStor
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage clusters-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  *
@@ -21074,13 +17187,6 @@ export const getObjectStorageClusterQueryKey = (options: Options<GetObjectStorag
  *
  * - Scopes: `object_storage:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage clusters-view us-east-1
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  *
  * @deprecated
@@ -21110,13 +17216,6 @@ export const getObjectStorageEndpointsQueryKey = (options?: Options<GetObjectSto
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage endpoints
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -21150,13 +17249,6 @@ export const getObjectStorageGlobalQuotasQueryKey = (options?: Options<GetObject
  *
  * - Scopes: `object_storage:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage global-quotas-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getObjectStorageGlobalQuotasOptions = (options?: Options<GetObjectStorageGlobalQuotasData>) => queryOptions<GetObjectStorageGlobalQuotasResponse, GetObjectStorageGlobalQuotasError, GetObjectStorageGlobalQuotasResponse, ReturnType<typeof getObjectStorageGlobalQuotasQueryKey>>({
@@ -21184,13 +17276,6 @@ export const getObjectStorageGlobalQuotaQueryKey = (options: Options<GetObjectSt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage global-quota-view keys
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -21220,13 +17305,6 @@ export const getObjectStorageGlobalQuotaUsageQueryKey = (options: Options<GetObj
  *
  * - Scopes: `object_storage:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage global-quota-usage-view keys
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getObjectStorageGlobalQuotaUsageOptions = (options: Options<GetObjectStorageGlobalQuotaUsageData>) => queryOptions<GetObjectStorageGlobalQuotaUsageResponse, GetObjectStorageGlobalQuotaUsageError, GetObjectStorageGlobalQuotaUsageResponse, ReturnType<typeof getObjectStorageGlobalQuotaUsageQueryKey>>({
@@ -21254,13 +17332,6 @@ export const getObjectStorageKeysQueryKey = (options?: Options<GetObjectStorageK
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage keys-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -21306,15 +17377,6 @@ export const getObjectStorageKeysOptions = (options?: Options<GetObjectStorageKe
  *
  * - Scopes: `object_storage:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage keys-create \
- * --label "my-object-storage-key" \
- * --bucket_access '[{"region": "ap-south", "bucket_name": "bucket-example-1", "permissions": "read_write" }]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postObjectStorageKeysMutation = (options?: Partial<Options<PostObjectStorageKeysData>>): UseMutationOptions<PostObjectStorageKeysResponse, PostObjectStorageKeysError, Options<PostObjectStorageKeysData>> => {
@@ -21346,13 +17408,6 @@ export const postObjectStorageKeysMutation = (options?: Partial<Options<PostObje
  *
  * - Scopes: `object_storage:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage keys-delete 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteObjectStorageKeyMutation = (options?: Partial<Options<DeleteObjectStorageKeyData>>): UseMutationOptions<DeleteObjectStorageKeyResponse, DeleteObjectStorageKeyError, Options<DeleteObjectStorageKeyData>> => {
@@ -21381,14 +17436,6 @@ export const getObjectStorageKeyQueryKey = (options: Options<GetObjectStorageKey
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage keys-view \
- * --keyId 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -21421,15 +17468,6 @@ export const getObjectStorageKeyOptions = (options: Options<GetObjectStorageKeyD
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage keys-update \
- * --keyId 12345
- * --label "my-object-storage-key"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -21464,13 +17502,6 @@ export const getObjectStorageQuotasQueryKey = (options?: Options<GetObjectStorag
  *
  * - Scopes: `object_storage:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage quotas-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getObjectStorageQuotasOptions = (options?: Options<GetObjectStorageQuotasData>) => queryOptions<GetObjectStorageQuotasResponse, GetObjectStorageQuotasError, GetObjectStorageQuotasResponse, ReturnType<typeof getObjectStorageQuotasQueryKey>>({
@@ -21498,13 +17529,6 @@ export const getObjectStorageQuotaQueryKey = (options: Options<GetObjectStorageQ
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage quota-view obj-objects-us-ord-1
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -21534,13 +17558,6 @@ export const getObjectStorageQuotaUsageQueryKey = (options: Options<GetObjectSto
  *
  * - Scopes: `object_storage:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage quota-usage-view obj-objects-us-ord-1
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getObjectStorageQuotaUsageOptions = (options: Options<GetObjectStorageQuotaUsageData>) => queryOptions<GetObjectStorageQuotaUsageResponse, GetObjectStorageQuotaUsageError, GetObjectStorageQuotaUsageResponse, ReturnType<typeof getObjectStorageQuotaUsageQueryKey>>({
@@ -21569,13 +17586,6 @@ export const getObjectStorageTransferQueryKey = (options?: Options<GetObjectStor
  *
  * - Scopes: `object_storage:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage transfer-view
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getObjectStorageTransferOptions = (options?: Options<GetObjectStorageTransferData>) => queryOptions<GetObjectStorageTransferResponse, GetObjectStorageTransferError, GetObjectStorageTransferResponse, ReturnType<typeof getObjectStorageTransferQueryKey>>({
@@ -21594,13 +17604,6 @@ export const getObjectStorageTypesQueryKey = (options?: Options<GetObjectStorage
  * List Object Storage types
  *
  * Returns Object Storage types and prices, including any region-specific rates.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage types
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -21634,13 +17637,6 @@ export const getPlacementGroupsQueryKey = (options?: Options<GetPlacementGroupsD
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli placement groups-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getPlacementGroupsOptions = (options?: Options<GetPlacementGroupsData>) => queryOptions<GetPlacementGroupsResponse, GetPlacementGroupsError, GetPlacementGroupsResponse, ReturnType<typeof getPlacementGroupsQueryKey>>({
@@ -21672,13 +17668,6 @@ export const getPlacementGroupsInfiniteQueryKey = (options?: Options<GetPlacemen
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli placement groups-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -21727,17 +17716,6 @@ export const getPlacementGroupsInfiniteOptions = (options?: Options<GetPlacement
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli placement group-create \
- * --label PG_Miami_failover \
- * --region us-mia \
- * --placement_group_type "anti_affinity:local" \
- * --placement_group_policy strict
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postPlacementGroupMutation = (options?: Partial<Options<PostPlacementGroupData>>): UseMutationOptions<PostPlacementGroupResponse, PostPlacementGroupError, Options<PostPlacementGroupData>> => {
@@ -21777,13 +17755,6 @@ export const postPlacementGroupMutation = (options?: Partial<Options<PostPlaceme
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli placement group-delete 528
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deletePlacementGroupMutation = (options?: Partial<Options<DeletePlacementGroupData>>): UseMutationOptions<DeletePlacementGroupResponse, DeletePlacementGroupError, Options<DeletePlacementGroupData>> => {
@@ -21817,13 +17788,6 @@ export const getPlacementGroupQueryKey = (options: Options<GetPlacementGroupData
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli placement group-view 528
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getPlacementGroupOptions = (options: Options<GetPlacementGroupData>) => queryOptions<GetPlacementGroupResponse, DefaultError, GetPlacementGroupResponse, ReturnType<typeof getPlacementGroupQueryKey>>({
@@ -21853,14 +17817,6 @@ export const getPlacementGroupOptions = (options: Options<GetPlacementGroupData>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli placement group-update 528 \
- * --label PG_Miami_failover_update
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -21893,15 +17849,6 @@ export const putPlacementGroupMutation = (options?: Partial<Options<PutPlacement
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli placement assign-linode 528 \
- * --linodes 123 456 \
- * --non-compliant true
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postGroupAddLinodeMutation = (options?: Partial<Options<PostGroupAddLinodeData>>): UseMutationOptions<PostGroupAddLinodeResponse, PostGroupAddLinodeError, Options<PostGroupAddLinodeData>> => {
@@ -21932,14 +17879,6 @@ export const postGroupAddLinodeMutation = (options?: Partial<Options<PostGroupAd
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli placement unassign-linode 528 \
- * --linode 123 456
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -21973,13 +17912,6 @@ export const getProfileQueryKey = (options?: Options<GetProfileData>) => createQ
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `view_profile`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile view
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getProfileOptions = (options?: Options<GetProfileData>) => queryOptions<GetProfileResponse, GetProfileError, GetProfileResponse, ReturnType<typeof getProfileQueryKey>>({
@@ -22012,19 +17944,6 @@ export const getProfileOptions = (options?: Options<GetProfileData>) => queryOpt
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile update \
- * --email example-user@gmail.com \
- * --timezone US/Eastern \
- * --email_notifications true \
- * --list_auth_method keys_only \
- * --two_factor_auth true \
- * --restricted false
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putProfileMutation = (options?: Partial<Options<PutProfileData>>): UseMutationOptions<PutProfileResponse, PutProfileError, Options<PutProfileData>> => {
@@ -22056,13 +17975,6 @@ export const getProfileAppsQueryKey = (options?: Options<GetProfileAppsData>) =>
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile apps-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getProfileAppsOptions = (options?: Options<GetProfileAppsData>) => queryOptions<GetProfileAppsResponse, GetProfileAppsError, GetProfileAppsResponse, ReturnType<typeof getProfileAppsQueryKey>>({
@@ -22092,13 +18004,6 @@ export const getProfileAppsInfiniteQueryKey = (options?: Options<GetProfileAppsD
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile apps-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -22139,13 +18044,6 @@ export const getProfileAppsInfiniteOptions = (options?: Options<GetProfileAppsDa
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile app-delete 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteProfileAppMutation = (options?: Partial<Options<DeleteProfileAppData>>): UseMutationOptions<DeleteProfileAppResponse, DeleteProfileAppError, Options<DeleteProfileAppData>> => {
@@ -22177,13 +18075,6 @@ export const getProfileAppQueryKey = (options: Options<GetProfileAppData>) => cr
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile app-view 1234
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getProfileAppOptions = (options: Options<GetProfileAppData>) => queryOptions<GetProfileAppResponse, GetProfileAppError, GetProfileAppResponse, ReturnType<typeof getProfileAppQueryKey>>({
@@ -22214,13 +18105,6 @@ export const getDevicesQueryKey = (options?: Options<GetDevicesData>) => createQ
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile devices-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDevicesOptions = (options?: Options<GetDevicesData>) => queryOptions<GetDevicesResponse, GetDevicesError, GetDevicesResponse, ReturnType<typeof getDevicesQueryKey>>({
@@ -22248,13 +18132,6 @@ export const getDevicesOptions = (options?: Options<GetDevicesData>) => queryOpt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile device-revoke 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -22286,13 +18163,6 @@ export const getTrustedDeviceQueryKey = (options: Options<GetTrustedDeviceData>)
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile device-view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -22353,13 +18223,6 @@ export const getProfileLoginsQueryKey = (options?: Options<GetProfileLoginsData>
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile logins-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getProfileLoginsOptions = (options?: Options<GetProfileLoginsData>) => queryOptions<GetProfileLoginsResponse, GetProfileLoginsError, GetProfileLoginsResponse, ReturnType<typeof getProfileLoginsQueryKey>>({
@@ -22390,13 +18253,6 @@ export const getProfileLoginQueryKey = (options: Options<GetProfileLoginData>) =
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile login-view 1234
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getProfileLoginOptions = (options: Options<GetProfileLoginData>) => queryOptions<GetProfileLoginResponse, GetProfileLoginError, GetProfileLoginResponse, ReturnType<typeof getProfileLoginQueryKey>>({
@@ -22426,13 +18282,6 @@ export const getProfileLoginOptions = (options: Options<GetProfileLoginData>) =>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli phone delete
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -22471,15 +18320,6 @@ export const deleteProfilePhoneNumberMutation = (options?: Partial<Options<Delet
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli phone sms-code-send \
- * --iso-code US \
- * --phone-number 555-555-5555
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postProfilePhoneNumberMutation = (options?: Partial<Options<PostProfilePhoneNumberData>>): UseMutationOptions<PostProfilePhoneNumberResponse, PostProfilePhoneNumberError, Options<PostProfilePhoneNumberData>> => {
@@ -22514,14 +18354,6 @@ export const postProfilePhoneNumberMutation = (options?: Partial<Options<PostPro
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli phone verify \
- * --otp_code 123456
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -22609,13 +18441,6 @@ export const getSecurityQuestionsQueryKey = (options?: Options<GetSecurityQuesti
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli security-questions list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getSecurityQuestionsOptions = (options?: Options<GetSecurityQuestionsData>) => queryOptions<GetSecurityQuestionsResponse, GetSecurityQuestionsError, GetSecurityQuestionsResponse, ReturnType<typeof getSecurityQuestionsQueryKey>>({
@@ -22677,13 +18502,6 @@ export const getSshKeysQueryKey = (options?: Options<GetSshKeysData>) => createQ
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli sshkeys list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getSshKeysOptions = (options?: Options<GetSshKeysData>) => queryOptions<GetSshKeysResponse, GetSshKeysError, GetSshKeysResponse, ReturnType<typeof getSshKeysQueryKey>>({
@@ -22713,13 +18531,6 @@ export const getSshKeysInfiniteQueryKey = (options?: Options<GetSshKeysData>): Q
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli sshkeys list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -22760,15 +18571,6 @@ export const getSshKeysInfiniteOptions = (options?: Options<GetSshKeysData>) => 
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli sshkeys create \
- * --label "My SSH Key" \
- * --ssh_key "ssh-rsa AAAA_valid_public_ssh_key_123456785== user@their-computer"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postAddSshKeyMutation = (options?: Partial<Options<PostAddSshKeyData>>): UseMutationOptions<PostAddSshKeyResponse, PostAddSshKeyError, Options<PostAddSshKeyData>> => {
@@ -22802,13 +18604,6 @@ export const postAddSshKeyMutation = (options?: Partial<Options<PostAddSshKeyDat
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli sshkeys delete 42
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteSshKeyMutation = (options?: Partial<Options<DeleteSshKeyData>>): UseMutationOptions<DeleteSshKeyResponse, DeleteSshKeyError, Options<DeleteSshKeyData>> => {
@@ -22840,13 +18635,6 @@ export const getSshKeyQueryKey = (options: Options<GetSshKeyData>) => createQuer
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli sshkeys view 42
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getSshKeyOptions = (options: Options<GetSshKeyData>) => queryOptions<GetSshKeyResponse, GetSshKeyError, GetSshKeyResponse, ReturnType<typeof getSshKeyQueryKey>>({
@@ -22874,14 +18662,6 @@ export const getSshKeyOptions = (options: Options<GetSshKeyData>) => queryOption
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli sshkeys update 42 \
- * --label "my laptop"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -22916,13 +18696,6 @@ export const putSshKeyMutation = (options?: Partial<Options<PutSshKeyData>>): Us
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile tfa-disable
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postTfaDisableMutation = (options?: Partial<Options<PostTfaDisableData>>): UseMutationOptions<PostTfaDisableResponse, PostTfaDisableError, Options<PostTfaDisableData>> => {
@@ -22954,13 +18727,6 @@ export const postTfaDisableMutation = (options?: Partial<Options<PostTfaDisableD
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile tfa-enable
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postTfaEnableMutation = (options?: Partial<Options<PostTfaEnableData>>): UseMutationOptions<PostTfaEnableResponse, PostTfaEnableError, Options<PostTfaEnableData>> => {
@@ -22989,14 +18755,6 @@ export const postTfaEnableMutation = (options?: Partial<Options<PostTfaEnableDat
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile tfa-confirm \
- * --tfa_code 213456
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -23028,13 +18786,6 @@ export const getPersonalAccessTokensQueryKey = (options?: Options<GetPersonalAcc
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile tokens-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -23068,16 +18819,6 @@ export const getPersonalAccessTokensOptions = (options?: Options<GetPersonalAcce
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile token-create \
- * --scopes '*' \
- * --expiry '2018-01-01T13:46:32' \
- * --label linode-cli
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postPersonalAccessTokenMutation = (options?: Partial<Options<PostPersonalAccessTokenData>>): UseMutationOptions<PostPersonalAccessTokenResponse, PostPersonalAccessTokenError, Options<PostPersonalAccessTokenData>> => {
@@ -23106,13 +18847,6 @@ export const postPersonalAccessTokenMutation = (options?: Partial<Options<PostPe
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile token-delete 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -23144,13 +18878,6 @@ export const getPersonalAccessTokenQueryKey = (options: Options<GetPersonalAcces
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile token-view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -23184,14 +18911,6 @@ export const getPersonalAccessTokenOptions = (options: Options<GetPersonalAccess
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile token-update 123 \
- * --label linode-cli
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putPersonalAccessTokenMutation = (options?: Partial<Options<PutPersonalAccessTokenData>>): UseMutationOptions<PutPersonalAccessTokenResponse, PutPersonalAccessTokenError, Options<PutPersonalAccessTokenData>> => {
@@ -23212,13 +18931,6 @@ export const getRegionsQueryKey = (options?: Options<GetRegionsData>) => createQ
  *
  * Lists the regions available for Linode services. Not all services are guaranteed to be available in all regions.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli regions list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getRegionsOptions = (options?: Options<GetRegionsData>) => queryOptions<GetRegionsResponse, GetRegionsError, GetRegionsResponse, ReturnType<typeof getRegionsQueryKey>>({
@@ -23237,13 +18949,6 @@ export const getRegionsAvailabilityQueryKey = (options?: Options<GetRegionsAvail
  * List regions' availability
  *
  * Returns availability data for all regions.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli regions list-avail
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -23264,13 +18969,6 @@ export const getRegionsVpcAvailabilityQueryKey = (options?: Options<GetRegionsVp
  *
  * Returns VPC availability data for all regions.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli regions list-vpc-avail
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getRegionsVpcAvailabilityOptions = (options?: Options<GetRegionsVpcAvailabilityData>) => queryOptions<GetRegionsVpcAvailabilityResponse, GetRegionsVpcAvailabilityError, GetRegionsVpcAvailabilityResponse, ReturnType<typeof getRegionsVpcAvailabilityQueryKey>>({
@@ -23289,13 +18987,6 @@ export const getRegionQueryKey = (options: Options<GetRegionData>) => createQuer
  * Get a region
  *
  * Returns a single Region.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli regions view us-east
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -23316,13 +19007,6 @@ export const getRegionAvailabilityQueryKey = (options: Options<GetRegionAvailabi
  *
  * Returns availability data for a single Region.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli regions view-avail us-east
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getRegionAvailabilityOptions = (options: Options<GetRegionAvailabilityData>) => queryOptions<GetRegionAvailabilityResponse, GetRegionAvailabilityError, GetRegionAvailabilityResponse, ReturnType<typeof getRegionAvailabilityQueryKey>>({
@@ -23341,13 +19025,6 @@ export const getRegionVpcAvailabilityQueryKey = (options: Options<GetRegionVpcAv
  * Get a region's VPC availability
  *
  * Returns VPC availability data for a single region.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli regions view-vpc-avail us-east
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -23377,13 +19054,6 @@ export const getTicketsQueryKey = (options?: Options<GetTicketsData>) => createQ
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tickets list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getTicketsOptions = (options?: Options<GetTicketsData>) => queryOptions<GetTicketsResponse, GetTicketsError, GetTicketsResponse, ReturnType<typeof getTicketsQueryKey>>({
@@ -23411,13 +19081,6 @@ export const getTicketsInfiniteQueryKey = (options?: Options<GetTicketsData>): Q
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tickets list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -23456,16 +19119,6 @@ export const getTicketsInfiniteOptions = (options?: Options<GetTicketsData>) => 
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tickets create \
- * --description "I'm having trouble setting the root password on my Linode. I tried following the instructions but something is not working and I'm not sure what I'm doing wrong. Can you please help me figure out how I can reset it?" \
- * --linode_id 123 \
- * --summary "Having trouble resetting root password on my Linode"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postTicketMutation = (options?: Partial<Options<PostTicketData>>): UseMutationOptions<PostTicketResponse, PostTicketError, Options<PostTicketData>> => {
@@ -23494,13 +19147,6 @@ export const getTicketQueryKey = (options: Options<GetTicketData>) => createQuer
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tickets view 11223344
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -23553,13 +19199,6 @@ export const postTicketAttachmentMutation = (options?: Partial<Options<PostTicke
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tickets close 11223344
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postCloseTicketMutation = (options?: Partial<Options<PostCloseTicketData>>): UseMutationOptions<PostCloseTicketResponse, PostCloseTicketError, Options<PostCloseTicketData>> => {
@@ -23589,13 +19228,6 @@ export const getTicketRepliesQueryKey = (options: Options<GetTicketRepliesData>)
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tickets replies 11223344
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getTicketRepliesOptions = (options: Options<GetTicketRepliesData>) => queryOptions<GetTicketRepliesResponse, GetTicketRepliesError, GetTicketRepliesResponse, ReturnType<typeof getTicketRepliesQueryKey>>({
@@ -23623,13 +19255,6 @@ export const getTicketRepliesInfiniteQueryKey = (options: Options<GetTicketRepli
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tickets replies 11223344
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -23668,14 +19293,6 @@ export const getTicketRepliesInfiniteOptions = (options: Options<GetTicketReplie
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tickets reply 11223344 \
- * --description "Thank you for your help. I was able to figure out what the problem was and I successfully reset my password. You guys are the best!"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postTicketReplyMutation = (options?: Partial<Options<PostTicketReplyData>>): UseMutationOptions<PostTicketReplyResponse, PostTicketReplyError, Options<PostTicketReplyData>> => {
@@ -23705,14 +19322,6 @@ export const getTagsQueryKey = (options?: Options<GetTagsData>) => createQueryKe
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tags list
- * linode-cli tags ls
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getTagsOptions = (options?: Options<GetTagsData>) => queryOptions<GetTagsResponse, GetTagsError, GetTagsResponse, ReturnType<typeof getTagsQueryKey>>({
@@ -23740,14 +19349,6 @@ export const getTagsInfiniteQueryKey = (options?: Options<GetTagsData>): QueryKe
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tags list
- * linode-cli tags ls
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -23792,19 +19393,6 @@ export const getTagsInfiniteOptions = (options?: Options<GetTagsData>) => infini
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tags create \
- * --label 'example tag' \
- * --linodes 123 \
- * --linodes 456 \
- * --volumes 9082 \
- * --volumes 10003 \
- * --reserved_ipv4_addresses "192.0.2.141"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postTagMutation = (options?: Partial<Options<PostTagData>>): UseMutationOptions<PostTagResponse, PostTagError, Options<PostTagData>> => {
@@ -23836,14 +19424,6 @@ export const postTagMutation = (options?: Partial<Options<PostTagData>>): UseMut
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tags delete $tagLabel
- * linode-cli tags rm tagLabel-example
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteTagMutation = (options?: Partial<Options<DeleteTagData>>): UseMutationOptions<DeleteTagResponse, DeleteTagError, Options<DeleteTagData>> => {
@@ -23873,13 +19453,6 @@ export const getTaggedObjectsQueryKey = (options: Options<GetTaggedObjectsData>)
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tags view $tagLabel
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getTaggedObjectsOptions = (options: Options<GetTaggedObjectsData>) => queryOptions<GetTaggedObjectsResponse, GetTaggedObjectsError, GetTaggedObjectsResponse, ReturnType<typeof getTaggedObjectsQueryKey>>({
@@ -23907,13 +19480,6 @@ export const getTaggedObjectsInfiniteQueryKey = (options: Options<GetTaggedObjec
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tags view $tagLabel
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -23956,13 +19522,6 @@ export const getVolumesQueryKey = (options?: Options<GetVolumesData>) => createQ
  *
  * - Scopes: `volumes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVolumesOptions = (options?: Options<GetVolumesData>) => queryOptions<GetVolumesResponse, GetVolumesError, GetVolumesResponse, ReturnType<typeof getVolumesQueryKey>>({
@@ -23992,13 +19551,6 @@ export const getVolumesInfiniteQueryKey = (options?: Options<GetVolumesData>): Q
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `volumes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -24038,17 +19590,6 @@ export const getVolumesInfiniteOptions = (options?: Options<GetVolumesData>) => 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `volumes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes create \
- * --label my-volume \
- * --size 20 \
- * --linode_id 12346 \
- * --no-defaults
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -24166,13 +19707,6 @@ export const getVolumeTypesQueryKey = (options?: Options<GetVolumeTypesData>) =>
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes types
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVolumeTypesOptions = (options?: Options<GetVolumeTypesData>) => queryOptions<GetVolumeTypesResponse, GetVolumeTypesError, GetVolumeTypesResponse, ReturnType<typeof getVolumeTypesQueryKey>>({
@@ -24209,13 +19743,6 @@ export const getVolumeTypesOptions = (options?: Options<GetVolumeTypesData>) => 
  *
  * - Scopes: `volumes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes delete 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteVolumeMutation = (options?: Partial<Options<DeleteVolumeData>>): UseMutationOptions<DeleteVolumeResponse, DeleteVolumeError, Options<DeleteVolumeData>> => {
@@ -24247,13 +19774,6 @@ export const getVolumeQueryKey = (options: Options<GetVolumeData>) => createQuer
  *
  * - Scopes: `volumes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes view 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVolumeOptions = (options: Options<GetVolumeData>) => queryOptions<GetVolumeResponse, GetVolumeError, GetVolumeResponse, ReturnType<typeof getVolumeQueryKey>>({
@@ -24283,13 +19803,6 @@ export const getVolumeInfiniteQueryKey = (options: Options<GetVolumeData>): Quer
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `volumes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes view 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -24330,14 +19843,6 @@ export const getVolumeInfiniteOptions = (options: Options<GetVolumeData>) => inf
  *
  * - Scopes: `volumes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes update 12345 \
- * --label my_volume
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putVolumeMutation = (options?: Partial<Options<PutVolumeData>>): UseMutationOptions<PutVolumeResponse, PutVolumeError, Options<PutVolumeData>> => {
@@ -24373,15 +19878,6 @@ export const putVolumeMutation = (options?: Partial<Options<PutVolumeData>>): Us
  *
  * - Scopes: `volumes:read_write, linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes attach 12345 \
- * --linode_id 12346 \
- * --config_id 23456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postAttachVolumeMutation = (options?: Partial<Options<PostAttachVolumeData>>): UseMutationOptions<PostAttachVolumeResponse, PostAttachVolumeError, Options<PostAttachVolumeData>> => {
@@ -24415,14 +19911,6 @@ export const postAttachVolumeMutation = (options?: Partial<Options<PostAttachVol
  *
  * - Scopes: `volumes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes clone 12345 \
- * --label my-volume
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postCloneVolumeMutation = (options?: Partial<Options<PostCloneVolumeData>>): UseMutationOptions<PostCloneVolumeResponse, PostCloneVolumeError, Options<PostCloneVolumeData>> => {
@@ -24451,13 +19939,6 @@ export const postCloneVolumeMutation = (options?: Partial<Options<PostCloneVolum
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `volumes:read_write, linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes detach 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -24494,14 +19975,6 @@ export const postDetachVolumeMutation = (options?: Partial<Options<PostDetachVol
  *
  * - Scopes: `volumes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes resize 12345 \
- * --size 30
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postResizeVolumeMutation = (options?: Partial<Options<PostResizeVolumeData>>): UseMutationOptions<PostResizeVolumeResponse, PostResizeVolumeError, Options<PostResizeVolumeData>> => {
@@ -24532,13 +20005,6 @@ export const getVpcsQueryKey = (options?: Options<GetVpcsData>) => createQueryKe
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `view_vpc`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVpcsOptions = (options?: Options<GetVpcsData>) => queryOptions<GetVpcsResponse, GetVpcsError, GetVpcsResponse, ReturnType<typeof getVpcsQueryKey>>({
@@ -24567,13 +20033,6 @@ export const getVpcsInfiniteQueryKey = (options?: Options<GetVpcsData>): QueryKe
  *
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `view_vpc`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -24639,20 +20098,6 @@ export const getVpcsInfiniteOptions = (options?: Options<GetVpcsData>) => infini
  *
  * - Scopes: `vpc:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs create \
- * --description "A description of my VPC." \
- * --label vpc-example \
- * --region us-east \
- * --subnets.label vpc-subnet-example \
- * --subnets.ipv4 10.0.1.0/24 \
- * --subnets.natgateway.id 41 \
- * --ipv4 '[{"range": "10.0.0.0/8"}, {"range": "172.16.0.0/12"}, {"range": "192.168.0.0/17"}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postVpcMutation = (options?: Partial<Options<PostVpcData>>): UseMutationOptions<PostVpcResponse, PostVpcError, Options<PostVpcData>> => {
@@ -24683,13 +20128,6 @@ export const getVpcsDefaultRangesQueryKey = (options?: Options<GetVpcsDefaultRan
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `default-ranges:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs default-ranges-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -24727,13 +20165,6 @@ export const getVpcsIpsQueryKey = (options?: Options<GetVpcsIpsData>) => createQ
  *
  * - Scopes: `ips:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs ips-all-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVpcsIpsOptions = (options?: Options<GetVpcsIpsData>) => queryOptions<GetVpcsIpsResponse, GetVpcsIpsError, GetVpcsIpsResponse, ReturnType<typeof getVpcsIpsQueryKey>>({
@@ -24769,13 +20200,6 @@ export const getVpcsIpsInfiniteQueryKey = (options?: Options<GetVpcsIpsData>): Q
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs ips-all-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -24820,13 +20244,6 @@ export const getVpcsIpv6sQueryKey = (options?: Options<GetVpcsIpv6sData>) => cre
  *
  * - Scopes: `ips:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs ipv6s-all-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVpcsIpv6sOptions = (options?: Options<GetVpcsIpv6sData>) => queryOptions<GetVpcsIpv6sResponse, GetVpcsIpv6sError, GetVpcsIpv6sResponse, ReturnType<typeof getVpcsIpv6sQueryKey>>({
@@ -24858,13 +20275,6 @@ export const getVpcsIpv6sInfiniteQueryKey = (options?: Options<GetVpcsIpv6sData>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs ipv6s-all-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -24910,13 +20320,6 @@ export const getVpcsIpv6sInfiniteOptions = (options?: Options<GetVpcsIpv6sData>)
  *
  * - Scopes: `vpc:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs delete $vpcId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteVpcMutation = (options?: Partial<Options<DeleteVpcData>>): UseMutationOptions<DeleteVpcResponse, DeleteVpcError, Options<DeleteVpcData>> => {
@@ -24946,13 +20349,6 @@ export const getVpcQueryKey = (options: Options<GetVpcData>) => createQueryKey('
  *
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `view_vpc`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs view $vpcId
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -24992,16 +20388,6 @@ export const getVpcOptions = (options: Options<GetVpcData>) => queryOptions<GetV
  *
  * - Scopes: `vpc:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs update $vpcId \
- * --description "A description of my VPC." \
- * --label myvpc \
- * --ipv4 '[{"range": "10.0.0.0/8"}, {"range": "172.16.0.0/12"}, {"range": "192.168.0.0/17"}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putVpcMutation = (options?: Partial<Options<PutVpcData>>): UseMutationOptions<PutVpcResponse, PutVpcError, Options<PutVpcData>> => {
@@ -25033,13 +20419,6 @@ export const getVpcIpsQueryKey = (options: Options<GetVpcIpsData>) => createQuer
  *
  * - Scopes: `ips:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs ip-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVpcIpsOptions = (options: Options<GetVpcIpsData>) => queryOptions<GetVpcIpsResponse, GetVpcIpsError, GetVpcIpsResponse, ReturnType<typeof getVpcIpsQueryKey>>({
@@ -25069,13 +20448,6 @@ export const getVpcIpsInfiniteQueryKey = (options: Options<GetVpcIpsData>): Quer
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs ip-list 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -25116,13 +20488,6 @@ export const getVpcIpv6sQueryKey = (options: Options<GetVpcIpv6sData>) => create
  *
  * - Scopes: `ips:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs ipv6-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVpcIpv6sOptions = (options: Options<GetVpcIpv6sData>) => queryOptions<GetVpcIpv6sResponse, GetVpcIpv6sError, GetVpcIpv6sResponse, ReturnType<typeof getVpcIpv6sQueryKey>>({
@@ -25150,13 +20515,6 @@ export const getVpcIpv6sInfiniteQueryKey = (options: Options<GetVpcIpv6sData>): 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs ipv6-list 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -25196,13 +20554,6 @@ export const getVpcSubnetsQueryKey = (options: Options<GetVpcSubnetsData>) => cr
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `view_vpc_subnet`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs subnets-list $vpcId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVpcSubnetsOptions = (options: Options<GetVpcSubnetsData>) => queryOptions<GetVpcSubnetsResponse, GetVpcSubnetsError, GetVpcSubnetsResponse, ReturnType<typeof getVpcSubnetsQueryKey>>({
@@ -25229,13 +20580,6 @@ export const getVpcSubnetsInfiniteQueryKey = (options: Options<GetVpcSubnetsData
  *
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `view_vpc_subnet`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs subnets-list $vpcId
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -25296,19 +20640,6 @@ export const getVpcSubnetsInfiniteOptions = (options: Options<GetVpcSubnetsData>
  *
  * - Scopes: `vpc:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs subnet-create $vpcId \
- * --label vpc-subnet-example \
- * --ipv4 10.0.1.0/24 \
- * --ipv6.range /56
- * --label cool-vpc-subnet \
- * --ipv4 10.0.1.0/24 \
- * --natgateway.id 42
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postVpcSubnetMutation = (options?: Partial<Options<PostVpcSubnetData>>): UseMutationOptions<PostVpcSubnetResponse, PostVpcSubnetError, Options<PostVpcSubnetData>> => {
@@ -25352,13 +20683,6 @@ export const postVpcSubnetMutation = (options?: Partial<Options<PostVpcSubnetDat
  *
  * - Scopes: `vpc:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs subnet-delete $vpcId $vpcSubnetId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteVpcSubnetMutation = (options?: Partial<Options<DeleteVpcSubnetData>>): UseMutationOptions<DeleteVpcSubnetResponse, DeleteVpcSubnetError, Options<DeleteVpcSubnetData>> => {
@@ -25386,13 +20710,6 @@ export const getVpcSubnetQueryKey = (options: Options<GetVpcSubnetData>) => crea
  *
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `view_vpc_subnet`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs subnet-view $vpcId $vpcSubnetId
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -25431,16 +20748,6 @@ export const getVpcSubnetOptions = (options: Options<GetVpcSubnetData>) => query
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `vpc:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs subnet-update $vpcId \
- * --label vpc-subnet-example
- * --label vpc-subnet-temp \
- * -- natgateway.id 43
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */

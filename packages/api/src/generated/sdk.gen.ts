@@ -34,13 +34,6 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account view
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getAccount = <ThrowOnError extends boolean = true>(options?: Options<GetAccountData, ThrowOnError>) => (options?.client ?? client).get<GetAccountResponses, GetAccountErrors, ThrowOnError, 'data'>({
@@ -77,25 +70,6 @@ export const getAccount = <ThrowOnError extends boolean = true>(options?: Option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account update \
- * --address_1 "123 Main St." \
- * --address_2 "Suite 101" \
- * --city Philadelphia \
- * --company My Company \ LLC \
- * --country US \
- * --email jsmith@mycompany.com \
- * --first_name John \
- * --last_name Smith \
- * --phone 555-555-1212 \
- * --state PA \
- * --tax_id ATU99999999 \
- * --zip 19102
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -176,13 +150,6 @@ export const postAccountAgreements = <ThrowOnError extends boolean = true>(optio
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account get-availability
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getAvailability = <ThrowOnError extends boolean = true>(options?: Options<GetAvailabilityData, ThrowOnError>) => (options?.client ?? client).get<GetAvailabilityResponses, GetAvailabilityErrors, ThrowOnError, 'data'>({
@@ -208,13 +175,6 @@ export const getAvailability = <ThrowOnError extends boolean = true>(options?: O
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account get-account-availability us-east
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getAccountAvailability = <ThrowOnError extends boolean = true>(options: Options<GetAccountAvailabilityData, ThrowOnError>) => (options.client ?? client).get<GetAccountAvailabilityResponses, GetAccountAvailabilityErrors, ThrowOnError, 'data'>({
@@ -239,13 +199,6 @@ export const getAccountAvailability = <ThrowOnError extends boolean = true>(opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli betas enrolled
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -280,13 +233,6 @@ export const getEnrolledBetaPrograms = <ThrowOnError extends boolean = true>(opt
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli betas enroll --id example_open
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postBetaProgram = <ThrowOnError extends boolean = true>(options: Options<PostBetaProgramData, ThrowOnError>) => (options.client ?? client).post<PostBetaProgramResponses, PostBetaProgramErrors, ThrowOnError, 'data'>({
@@ -315,13 +261,6 @@ export const postBetaProgram = <ThrowOnError extends boolean = true>(options: Op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli betas enrolled-view $betaId
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -356,14 +295,6 @@ export const getEnrolledBetaProgram = <ThrowOnError extends boolean = true>(opti
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account cancel \
- * --comments "I'm consolidating my accounts"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postCancelAccount = <ThrowOnError extends boolean = true>(options: Options<PostCancelAccountData, ThrowOnError>) => (options.client ?? client).post<PostCancelAccountResponses, PostCancelAccountErrors, ThrowOnError, 'data'>({
@@ -395,13 +326,6 @@ export const postCancelAccount = <ThrowOnError extends boolean = true>(options: 
  *
  * - Scopes: `child_account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli child-account list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  *
  * @deprecated
@@ -431,13 +355,6 @@ export const getChildAccounts = <ThrowOnError extends boolean = true>(options?: 
  *
  * - Scopes: `child_account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli child-account view A1BC2DEF-34GH-567I-J890KLMN12O34P56
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  *
  * @deprecated
@@ -466,13 +383,6 @@ export const getChildAccount = <ThrowOnError extends boolean = true>(options: Op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `child_account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli child-account create A1BC2DEF-34GH-567I-J890KLMN12O34P56
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  *
@@ -649,13 +559,6 @@ export const postAcceptEntityTransfer = <ThrowOnError extends boolean = true>(op
  *
  * - Scopes: `events:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli events list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getEvents = <ThrowOnError extends boolean = true>(options?: Options<GetEventsData, ThrowOnError>) => (options?.client ?? client).get<GetEventsResponses, GetEventsErrors, ThrowOnError, 'data'>({
@@ -680,13 +583,6 @@ export const getEvents = <ThrowOnError extends boolean = true>(options?: Options
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `events:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli events view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -713,13 +609,6 @@ export const getEvent = <ThrowOnError extends boolean = true>(options: Options<G
  *
  * - Scopes: `events:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli events mark-seen 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postEventSeen = <ThrowOnError extends boolean = true>(options: Options<PostEventSeenData, ThrowOnError>) => (options.client ?? client).post<PostEventSeenResponses, PostEventSeenErrors, ThrowOnError, 'data'>({
@@ -744,13 +633,6 @@ export const postEventSeen = <ThrowOnError extends boolean = true>(options: Opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account invoices-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -777,13 +659,6 @@ export const getInvoices = <ThrowOnError extends boolean = true>(options?: Optio
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account invoice-view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getInvoice = <ThrowOnError extends boolean = true>(options: Options<GetInvoiceData, ThrowOnError>) => (options.client ?? client).get<GetInvoiceResponses, GetInvoiceErrors, ThrowOnError, 'data'>({
@@ -808,13 +683,6 @@ export const getInvoice = <ThrowOnError extends boolean = true>(options: Options
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account invoice-items 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -841,13 +709,6 @@ export const getInvoiceItems = <ThrowOnError extends boolean = true>(options: Op
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account logins-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getAccountLogins = <ThrowOnError extends boolean = true>(options?: Options<GetAccountLoginsData, ThrowOnError>) => (options?.client ?? client).get<GetAccountLoginsResponses, GetAccountLoginsErrors, ThrowOnError, 'data'>({
@@ -872,13 +733,6 @@ export const getAccountLogins = <ThrowOnError extends boolean = true>(options?: 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account login-view 1234
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -906,13 +760,6 @@ export const getAccountLogin = <ThrowOnError extends boolean = true>(options: Op
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `list_maintenances`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account maintenance-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getMaintenance = <ThrowOnError extends boolean = true>(options?: Options<GetMaintenanceData, ThrowOnError>) => (options?.client ?? client).get<GetMaintenanceResponses, GetMaintenanceErrors, ThrowOnError, 'data'>({
@@ -937,13 +784,6 @@ export const getMaintenance = <ThrowOnError extends boolean = true>(options?: Op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account notifications-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -970,13 +810,6 @@ export const getNotifications = <ThrowOnError extends boolean = true>(options?: 
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account clients-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getClients = <ThrowOnError extends boolean = true>(options?: Options<GetClientsData, ThrowOnError>) => (options?.client ?? client).get<GetClientsResponses, GetClientsErrors, ThrowOnError, 'data'>({
@@ -1001,15 +834,6 @@ export const getClients = <ThrowOnError extends boolean = true>(options?: Option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account client-create \
- * --label Test_Client_1 \
- * --redirect_uri https://example.org/callback
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1040,14 +864,6 @@ export const postClient = <ThrowOnError extends boolean = true>(options?: Option
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account client-delete \
- * edc6790ea9db4d224c5c
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteClient = <ThrowOnError extends boolean = true>(options: Options<DeleteClientData, ThrowOnError>) => (options.client ?? client).delete<DeleteClientResponses, DeleteClientErrors, ThrowOnError, 'data'>({
@@ -1073,14 +889,6 @@ export const deleteClient = <ThrowOnError extends boolean = true>(options: Optio
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account client-view \
- * edc6790ea9db4d224c5c
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getClient = <ThrowOnError extends boolean = true>(options: Options<GetClientData, ThrowOnError>) => (options.client ?? client).get<GetClientResponses, GetClientErrors, ThrowOnError, 'data'>({
@@ -1105,15 +913,6 @@ export const getClient = <ThrowOnError extends boolean = true>(options: Options<
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account client-update \
- * edc6790ea9db4d224c5c \
- * --label Test_Client_1
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1143,14 +942,6 @@ export const putClient = <ThrowOnError extends boolean = true>(options: Options<
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account client-reset-secret \
- * edc6790ea9db4d224c5c
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1223,13 +1014,6 @@ export const putClientThumbnail = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli payment-methods list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getPaymentMethods = <ThrowOnError extends boolean = true>(options?: Options<GetPaymentMethodsData, ThrowOnError>) => (options?.client ?? client).get<GetPaymentMethodsResponses, GetPaymentMethodsErrors, ThrowOnError, 'data'>({
@@ -1269,19 +1053,6 @@ export const getPaymentMethods = <ThrowOnError extends boolean = true>(options?:
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli payment-methods add \
- * --type credit_card \
- * --is_default true \
- * --data.card_number 4111111111111111 \
- * --data.expiry_month 11 \
- * --data.expiry_year 2020 \
- * --data.cvv 111
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postPaymentMethod = <ThrowOnError extends boolean = true>(options: Options<PostPaymentMethodData, ThrowOnError>) => (options.client ?? client).post<PostPaymentMethodResponses, PostPaymentMethodErrors, ThrowOnError, 'data'>({
@@ -1313,13 +1084,6 @@ export const postPaymentMethod = <ThrowOnError extends boolean = true>(options: 
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli payment-methods delete 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deletePaymentMethod = <ThrowOnError extends boolean = true>(options: Options<DeletePaymentMethodData, ThrowOnError>) => (options.client ?? client).delete<DeletePaymentMethodResponses, DeletePaymentMethodErrors, ThrowOnError, 'data'>({
@@ -1344,13 +1108,6 @@ export const deletePaymentMethod = <ThrowOnError extends boolean = true>(options
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli payment-methods view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1381,13 +1138,6 @@ export const getPaymentMethod = <ThrowOnError extends boolean = true>(options: O
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli payment-methods default 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postMakePaymentMethodDefault = <ThrowOnError extends boolean = true>(options: Options<PostMakePaymentMethodDefaultData, ThrowOnError>) => (options.client ?? client).post<PostMakePaymentMethodDefaultResponses, PostMakePaymentMethodDefaultErrors, ThrowOnError, 'data'>({
@@ -1412,13 +1162,6 @@ export const postMakePaymentMethodDefault = <ThrowOnError extends boolean = true
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account payments-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1452,15 +1195,6 @@ export const getPayments = <ThrowOnError extends boolean = true>(options?: Optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account payment-create \
- * --usd 120.50 \
- * --payment_method_id 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1545,13 +1279,6 @@ export const postExecutePayPalPayment = <ThrowOnError extends boolean = true>(op
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account payment-view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getPayment = <ThrowOnError extends boolean = true>(options: Options<GetPaymentData, ThrowOnError>) => (options.client ?? client).get<GetPaymentResponses, GetPaymentErrors, ThrowOnError, 'data'>({
@@ -1587,15 +1314,6 @@ export const getPayment = <ThrowOnError extends boolean = true>(options: Options
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account \
- * promo-add \
- * --promo-code abcdefABCDEF1234567890
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postPromoCredit = <ThrowOnError extends boolean = true>(options?: Options<PostPromoCreditData, ThrowOnError>) => (options?.client ?? client).post<PostPromoCreditResponses, PostPromoCreditErrors, ThrowOnError, 'data'>({
@@ -1624,14 +1342,6 @@ export const postPromoCredit = <ThrowOnError extends boolean = true>(options?: O
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli service-transfers \
- * list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1696,16 +1406,6 @@ export const getServiceTransfers = <ThrowOnError extends boolean = true>(options
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli service-transfers \
- * create \
- * --entities.linodes 111 \
- * --entities.linodes 222
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postServiceTransfer = <ThrowOnError extends boolean = true>(options?: Options<PostServiceTransferData, ThrowOnError>) => (options?.client ?? client).post<PostServiceTransferResponses, PostServiceTransferErrors, ThrowOnError, 'data'>({
@@ -1743,14 +1443,6 @@ export const postServiceTransfer = <ThrowOnError extends boolean = true>(options
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli service-transfers \
- * cancel 123E4567-E89B-12D3-A456-426614174000
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteServiceTransfer = <ThrowOnError extends boolean = true>(options: Options<DeleteServiceTransferData, ThrowOnError>) => (options.client ?? client).delete<DeleteServiceTransferResponses, DeleteServiceTransferErrors, ThrowOnError, 'data'>({
@@ -1779,14 +1471,6 @@ export const deleteServiceTransfer = <ThrowOnError extends boolean = true>(optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli service-transfers \
- * view 123E4567-E89B-12D3-A456-426614174000
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1841,14 +1525,6 @@ export const getServiceTransfer = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli service-transfers \
- * accept 123E4567-E89B-12D3-A456-426614174000
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postAcceptServiceTransfer = <ThrowOnError extends boolean = true>(options: Options<PostAcceptServiceTransferData, ThrowOnError>) => (options.client ?? client).post<PostAcceptServiceTransferResponses, PostAcceptServiceTransferErrors, ThrowOnError, 'data'>({
@@ -1874,13 +1550,6 @@ export const postAcceptServiceTransfer = <ThrowOnError extends boolean = true>(o
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account settings
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getAccountSettings = <ThrowOnError extends boolean = true>(options?: Options<GetAccountSettingsData, ThrowOnError>) => (options?.client ?? client).get<GetAccountSettingsResponses, GetAccountSettingsErrors, ThrowOnError, 'data'>({
@@ -1905,14 +1574,6 @@ export const getAccountSettings = <ThrowOnError extends boolean = true>(options?
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account settings-update \
- * --network_helper false
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -1942,13 +1603,6 @@ export const putAccountSettings = <ThrowOnError extends boolean = true>(options:
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account enable-managed
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2038,13 +1692,6 @@ export const putTfaOptionalUsers = <ThrowOnError extends boolean = true>(options
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli account transfer
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getTransfer = <ThrowOnError extends boolean = true>(options?: Options<GetTransferData, ThrowOnError>) => (options?.client ?? client).get<GetTransferResponses, GetTransferErrors, ThrowOnError, 'data'>({
@@ -2077,13 +1724,6 @@ export const getTransfer = <ThrowOnError extends boolean = true>(options?: Optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli users list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2120,16 +1760,6 @@ export const getUsers = <ThrowOnError extends boolean = true>(options?: Options<
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli users create \
- * --username example_user \
- * --email example_user@linode.com \
- * --restricted true
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postUser = <ThrowOnError extends boolean = true>(options?: Options<PostUserData, ThrowOnError>) => (options?.client ?? client).post<PostUserResponses, PostUserErrors, ThrowOnError, 'data'>({
@@ -2163,13 +1793,6 @@ export const postUser = <ThrowOnError extends boolean = true>(options?: Options<
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli users delete example_user
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteUser = <ThrowOnError extends boolean = true>(options: Options<DeleteUserData, ThrowOnError>) => (options.client ?? client).delete<DeleteUserResponses, DeleteUserErrors, ThrowOnError, 'data'>({
@@ -2194,13 +1817,6 @@ export const deleteUser = <ThrowOnError extends boolean = true>(options: Options
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli users view example_user
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2235,16 +1851,6 @@ export const getUser = <ThrowOnError extends boolean = true>(options: Options<Ge
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli users update example_user \
- * --username example_user \
- * --email example@linode.com \
- * --restricted true
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2327,13 +1933,6 @@ export const putUserGrants = <ThrowOnError extends boolean = true>(options: Opti
  *
  * Display all active Beta programs. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli betas list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getBetaPrograms = <ThrowOnError extends boolean = true>(options?: Options<GetBetaProgramsData, ThrowOnError>) => (options?.client ?? client).get<GetBetaProgramsResponses, GetBetaProgramsErrors, ThrowOnError, 'data'>({
@@ -2347,13 +1946,6 @@ export const getBetaPrograms = <ThrowOnError extends boolean = true>(options?: O
  * Get a Beta program
  *
  * Display information about a Beta program. You can use it to access inactive and active Beta programs. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli betas view $betaId
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2376,13 +1968,6 @@ export const getBetaProgram = <ThrowOnError extends boolean = true>(options: Opt
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases engines
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesEngines = <ThrowOnError extends boolean = true>(options?: Options<GetDatabasesEnginesData, ThrowOnError>) => (options?.client ?? client).get<GetDatabasesEnginesResponses, GetDatabasesEnginesErrors, ThrowOnError, 'data'>({
@@ -2402,13 +1987,6 @@ export const getDatabasesEngines = <ThrowOnError extends boolean = true>(options
  * To call this operation, you need the following:
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases engine-view
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2438,13 +2016,6 @@ export const getDatabasesEngine = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `databases:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesInstances = <ThrowOnError extends boolean = true>(options?: Options<GetDatabasesInstancesData, ThrowOnError>) => (options?.client ?? client).get<GetDatabasesInstancesResponses, GetDatabasesInstancesErrors, ThrowOnError, 'data'>({
@@ -2473,13 +2044,6 @@ export const getDatabasesInstances = <ThrowOnError extends boolean = true>(optio
  *
  * - Scopes: `databases:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-config
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesMysqlConfig = <ThrowOnError extends boolean = true>(options?: Options<GetDatabasesMysqlConfigData, ThrowOnError>) => (options?.client ?? client).get<GetDatabasesMysqlConfigResponses, GetDatabasesMysqlConfigErrors, ThrowOnError, 'data'>({
@@ -2504,13 +2068,6 @@ export const getDatabasesMysqlConfig = <ThrowOnError extends boolean = true>(opt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2571,24 +2128,6 @@ export const getDatabasesMysqlInstances = <ThrowOnError extends boolean = true>(
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-create \
- * --label example-db1 \
- * --region us-east \
- * --type g6-dedicated-2 \
- * --cluster_size 3 \
- * --engine mysql/8.0.26 \
- * --engine_config.binlog_retention_period 600 \
- * --engine_config.mysql.connect_timeout 10 \
- * --engine_config.mysql.default_time_zone +03:00 \
- * --ssl_connection true \
- * --allow_list 203.0.113.1 \
- * --allow_list 192.0.1.0/24
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postDatabasesMysqlInstances = <ThrowOnError extends boolean = true>(options: Options<PostDatabasesMysqlInstancesData, ThrowOnError>) => (options.client ?? client).post<PostDatabasesMysqlInstancesResponses, PostDatabasesMysqlInstancesErrors, ThrowOnError, 'data'>({
@@ -2618,13 +2157,6 @@ export const postDatabasesMysqlInstances = <ThrowOnError extends boolean = true>
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-delete 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteDatabasesMysqlInstance = <ThrowOnError extends boolean = true>(options: Options<DeleteDatabasesMysqlInstanceData, ThrowOnError>) => (options.client ?? client).delete<DeleteDatabasesMysqlInstanceResponses, DeleteDatabasesMysqlInstanceErrors, ThrowOnError, 'data'>({
@@ -2649,13 +2181,6 @@ export const deleteDatabasesMysqlInstance = <ThrowOnError extends boolean = true
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2708,24 +2233,6 @@ export const getDatabasesMysqlInstance = <ThrowOnError extends boolean = true>(o
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-update 123 \
- * --label example-db \
- * --allow_list 203.0.113.1 \
- * --allow_list 192.0.1.0/24 \
- * --type g6-standard-1 \
- * --engine_config.binlog_retention_period 600 \
- * --engine_config.mysql.connect_timeout 10 \
- * --engine_config.mysql.default_time_zone +03:00 \
- * --updates.frequency weekly \
- * --updates.duration 3 \
- * --updates.hour_of_day 12 \
- * --updates.day_of_week 4
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putDatabasesMysqlInstance = <ThrowOnError extends boolean = true>(options: Options<PutDatabasesMysqlInstanceData, ThrowOnError>) => (options.client ?? client).put<PutDatabasesMysqlInstanceResponses, PutDatabasesMysqlInstanceErrors, ThrowOnError, 'data'>({
@@ -2755,13 +2262,6 @@ export const putDatabasesMysqlInstance = <ThrowOnError extends boolean = true>(o
  *
  * - Scopes: `databases:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-creds-view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesMysqlInstanceCredentials = <ThrowOnError extends boolean = true>(options: Options<GetDatabasesMysqlInstanceCredentialsData, ThrowOnError>) => (options.client ?? client).get<GetDatabasesMysqlInstanceCredentialsResponses, GetDatabasesMysqlInstanceCredentialsErrors, ThrowOnError, 'data'>({
@@ -2790,13 +2290,6 @@ export const getDatabasesMysqlInstanceCredentials = <ThrowOnError extends boolea
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-creds-reset 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2831,13 +2324,6 @@ export const postDatabasesMysqlInstanceCredentialsReset = <ThrowOnError extends 
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-patch 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postDatabasesMysqlInstancePatch = <ThrowOnError extends boolean = true>(options: Options<PostDatabasesMysqlInstancePatchData, ThrowOnError>) => (options.client ?? client).post<PostDatabasesMysqlInstancePatchResponses, PostDatabasesMysqlInstancePatchErrors, ThrowOnError, 'data'>({
@@ -2867,13 +2353,6 @@ export const postDatabasesMysqlInstancePatch = <ThrowOnError extends boolean = t
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-resume 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const resumeDatabasesMysqlInstance = <ThrowOnError extends boolean = true>(options: Options<ResumeDatabasesMysqlInstanceData, ThrowOnError>) => (options.client ?? client).post<ResumeDatabasesMysqlInstanceResponses, ResumeDatabasesMysqlInstanceErrors, ThrowOnError, 'data'>({
@@ -2898,13 +2377,6 @@ export const resumeDatabasesMysqlInstance = <ThrowOnError extends boolean = true
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-ssl-cert 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -2935,13 +2407,6 @@ export const getDatabasesMysqlInstanceSsl = <ThrowOnError extends boolean = true
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases mysql-suspend 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const suspendDatabasesMysqlInstance = <ThrowOnError extends boolean = true>(options: Options<SuspendDatabasesMysqlInstanceData, ThrowOnError>) => (options.client ?? client).post<SuspendDatabasesMysqlInstanceResponses, SuspendDatabasesMysqlInstanceErrors, ThrowOnError, 'data'>({
@@ -2970,13 +2435,6 @@ export const suspendDatabasesMysqlInstance = <ThrowOnError extends boolean = tru
  *
  * - Scopes: `databases:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgres-config
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesPostgresqlConfig = <ThrowOnError extends boolean = true>(options?: Options<GetDatabasesPostgresqlConfigData, ThrowOnError>) => (options?.client ?? client).get<GetDatabasesPostgresqlConfigResponses, GetDatabasesPostgresqlConfigErrors, ThrowOnError, 'data'>({
@@ -3001,13 +2459,6 @@ export const getDatabasesPostgresqlConfig = <ThrowOnError extends boolean = true
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3068,27 +2519,6 @@ export const getDatabasesPostgreSqlInstances = <ThrowOnError extends boolean = t
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-create \
- * --label example-db \
- * --region us-east \
- * --type g6-dedicated-2 \
- * --cluster_size 3 \
- * --engine postgresql/13.2 \
- * --engine_config.shared_buffers_percentage 41.5 \
- * --engine_config.pg.autovacuum_analyze_scale_factor 0.0 \
- * --engine_config.pg.autovacuum_vacuum_cost_delay 60 \
- * --engine_config.pg.pg_partman_bgw.interval 3600 \
- * --engine_config.pg.pg_partman_bgw.role myrolename \
- * --engine_config.pglookout.max_failover_replication_time_lag 60 \
- * --ssl_connection true \
- * --allow_list 203.0.113.1 \
- * --allow_list 192.0.1.0/24
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postDatabasesPostgreSqlInstances = <ThrowOnError extends boolean = true>(options: Options<PostDatabasesPostgreSqlInstancesData, ThrowOnError>) => (options.client ?? client).post<PostDatabasesPostgreSqlInstancesResponses, PostDatabasesPostgreSqlInstancesErrors, ThrowOnError, 'data'>({
@@ -3118,13 +2548,6 @@ export const postDatabasesPostgreSqlInstances = <ThrowOnError extends boolean = 
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-delete 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteDatabasesPostgreSqlInstance = <ThrowOnError extends boolean = true>(options: Options<DeleteDatabasesPostgreSqlInstanceData, ThrowOnError>) => (options.client ?? client).delete<DeleteDatabasesPostgreSqlInstanceResponses, DeleteDatabasesPostgreSqlInstanceErrors, ThrowOnError, 'data'>({
@@ -3149,13 +2572,6 @@ export const deleteDatabasesPostgreSqlInstance = <ThrowOnError extends boolean =
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3208,21 +2624,6 @@ export const getDatabasesPostgreSqlInstance = <ThrowOnError extends boolean = tr
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-update 123 \
- * --label example-db \
- * --allow_list 203.0.113.1 \
- * --allow_list 192.0.1.0/24 \
- * --type g6-standard-1 \
- * --updates.frequency weekly \
- * --updates.duration 3 \
- * --updates.hour_of_day 12 \
- * --updates.day_of_week 4
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putDatabasesPostgreSqlInstance = <ThrowOnError extends boolean = true>(options: Options<PutDatabasesPostgreSqlInstanceData, ThrowOnError>) => (options.client ?? client).put<PutDatabasesPostgreSqlInstanceResponses, PutDatabasesPostgreSqlInstanceErrors, ThrowOnError, 'data'>({
@@ -3252,13 +2653,6 @@ export const putDatabasesPostgreSqlInstance = <ThrowOnError extends boolean = tr
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-conn-pool-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesPostgreSqlConnPools = <ThrowOnError extends boolean = true>(options: Options<GetDatabasesPostgreSqlConnPoolsData, ThrowOnError>) => (options.client ?? client).get<GetDatabasesPostgreSqlConnPoolsResponses, GetDatabasesPostgreSqlConnPoolsErrors, ThrowOnError, 'data'>({
@@ -3283,18 +2677,6 @@ export const getDatabasesPostgreSqlConnPools = <ThrowOnError extends boolean = t
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-conn-pool-create \
- * --database PostgreSQL-DB-video-streaming-data
- * --mode session
- * --label Connection-Pool-01 \
- * --size 10 \
- * --username john-doe
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3325,13 +2707,6 @@ export const postDatabasesPostgreSqlConnPools = <ThrowOnError extends boolean = 
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli postgresql-conn-pool-delete 890
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteDatabasesPostgreSqlConnPool = <ThrowOnError extends boolean = true>(options: Options<DeleteDatabasesPostgreSqlConnPoolData, ThrowOnError>) => (options.client ?? client).delete<DeleteDatabasesPostgreSqlConnPoolResponses, DeleteDatabasesPostgreSqlConnPoolErrors, ThrowOnError, 'data'>({
@@ -3356,13 +2731,6 @@ export const deleteDatabasesPostgreSqlConnPool = <ThrowOnError extends boolean =
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli postgresql-conn-pool-view 890
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3393,18 +2761,6 @@ export const getDatabasesPostgreSqlConnPool = <ThrowOnError extends boolean = tr
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-conn-pool-update 123 \
- * --database PostgreSQL-DB-video-streaming-data-legacy
- * --mode session
- * --label Connection-Pool-01 \
- * --size 10 \
- * --username john-doe
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putDatabasesPostgreSqlConnPool = <ThrowOnError extends boolean = true>(options: Options<PutDatabasesPostgreSqlConnPoolData, ThrowOnError>) => (options.client ?? client).put<PutDatabasesPostgreSqlConnPoolResponses, PutDatabasesPostgreSqlConnPoolErrors, ThrowOnError, 'data'>({
@@ -3434,13 +2790,6 @@ export const putDatabasesPostgreSqlConnPool = <ThrowOnError extends boolean = tr
  *
  * - Scopes: `databases:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-creds-view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesPostgreSqlInstanceCredentials = <ThrowOnError extends boolean = true>(options: Options<GetDatabasesPostgreSqlInstanceCredentialsData, ThrowOnError>) => (options.client ?? client).get<GetDatabasesPostgreSqlInstanceCredentialsResponses, GetDatabasesPostgreSqlInstanceCredentialsErrors, ThrowOnError, 'data'>({
@@ -3469,13 +2818,6 @@ export const getDatabasesPostgreSqlInstanceCredentials = <ThrowOnError extends b
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-creds-reset 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3510,13 +2852,6 @@ export const postDatabasesPostgreSqlInstanceCredentialsReset = <ThrowOnError ext
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-patch 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postDatabasesPostgreSqlInstancePatch = <ThrowOnError extends boolean = true>(options: Options<PostDatabasesPostgreSqlInstancePatchData, ThrowOnError>) => (options.client ?? client).post<PostDatabasesPostgreSqlInstancePatchResponses, PostDatabasesPostgreSqlInstancePatchErrors, ThrowOnError, 'data'>({
@@ -3546,13 +2881,6 @@ export const postDatabasesPostgreSqlInstancePatch = <ThrowOnError extends boolea
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-resume 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const resumeDatabasesPostgreSqlInstance = <ThrowOnError extends boolean = true>(options: Options<ResumeDatabasesPostgreSqlInstanceData, ThrowOnError>) => (options.client ?? client).post<ResumeDatabasesPostgreSqlInstanceResponses, ResumeDatabasesPostgreSqlInstanceErrors, ThrowOnError, 'data'>({
@@ -3577,13 +2905,6 @@ export const resumeDatabasesPostgreSqlInstance = <ThrowOnError extends boolean =
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `databases:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-ssl-cert 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -3614,13 +2935,6 @@ export const getDatabasesPostgresqlInstanceSsl = <ThrowOnError extends boolean =
  *
  * - Scopes: `databases:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases postgresql-suspend 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const suspendDatabasesPostgreSqlInstance = <ThrowOnError extends boolean = true>(options: Options<SuspendDatabasesPostgreSqlInstanceData, ThrowOnError>) => (options.client ?? client).post<SuspendDatabasesPostgreSqlInstanceResponses, SuspendDatabasesPostgreSqlInstanceErrors, ThrowOnError, 'data'>({
@@ -3642,13 +2956,6 @@ export const suspendDatabasesPostgreSqlInstance = <ThrowOnError extends boolean 
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases types
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDatabasesTypes = <ThrowOnError extends boolean = true>(options?: Options<GetDatabasesTypesData, ThrowOnError>) => (options?.client ?? client).get<GetDatabasesTypesResponses, GetDatabasesTypesErrors, ThrowOnError, 'data'>({
@@ -3668,13 +2975,6 @@ export const getDatabasesTypes = <ThrowOnError extends boolean = true>(options?:
  * To call this operation, you need the following:
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli databases type-view
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4054,13 +3354,6 @@ export const suspendDatabasesValkeyInstance = <ThrowOnError extends boolean = tr
  *
  * - Scopes: `domains:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDomains = <ThrowOnError extends boolean = true>(options?: Options<GetDomainsData, ThrowOnError>) => (options?.client ?? client).get<GetDomainsResponses, GetDomainsErrors, ThrowOnError, 'data'>({
@@ -4085,16 +3378,6 @@ export const getDomains = <ThrowOnError extends boolean = true>(options?: Option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `domains:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains create \
- * --type master \
- * --domain example.org \
- * --soa_email admin@example.org
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4130,13 +3413,6 @@ export const postDomain = <ThrowOnError extends boolean = true>(options: Options
  *
  * - Scopes: `domains:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains import --domain example.com --remote_nameserver examplenameserver.com
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postImportDomain = <ThrowOnError extends boolean = true>(options?: Options<PostImportDomainData, ThrowOnError>) => (options?.client ?? client).post<PostImportDomainResponses, PostImportDomainErrors, ThrowOnError, 'data'>({
@@ -4166,13 +3442,6 @@ export const postImportDomain = <ThrowOnError extends boolean = true>(options?: 
  *
  * - Scopes: `domains:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains delete 1234
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteDomain = <ThrowOnError extends boolean = true>(options: Options<DeleteDomainData, ThrowOnError>) => (options.client ?? client).delete<DeleteDomainResponses, DeleteDomainErrors, ThrowOnError, 'data'>({
@@ -4198,13 +3467,6 @@ export const deleteDomain = <ThrowOnError extends boolean = true>(options: Optio
  *
  * - Scopes: `domains:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDomain = <ThrowOnError extends boolean = true>(options: Options<GetDomainData, ThrowOnError>) => (options.client ?? client).get<GetDomainResponses, GetDomainErrors, ThrowOnError, 'data'>({
@@ -4229,15 +3491,6 @@ export const getDomain = <ThrowOnError extends boolean = true>(options: Options<
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `domains:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains update 1234 \
- * --retry_sec 7200 \
- * --ttl_sec 300
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4268,13 +3521,6 @@ export const putDomain = <ThrowOnError extends boolean = true>(options: Options<
  *
  * - Scopes: `domains:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains clone 123 --domain example.com
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postCloneDomain = <ThrowOnError extends boolean = true>(options: Options<PostCloneDomainData, ThrowOnError>) => (options.client ?? client).post<PostCloneDomainResponses, PostCloneDomainErrors, ThrowOnError, 'data'>({
@@ -4304,13 +3550,6 @@ export const postCloneDomain = <ThrowOnError extends boolean = true>(options: Op
  *
  * - Scopes: `domains:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains records-list 1234
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDomainRecords = <ThrowOnError extends boolean = true>(options: Options<GetDomainRecordsData, ThrowOnError>) => (options.client ?? client).get<GetDomainRecordsResponses, unknown, ThrowOnError, 'data'>({
@@ -4337,20 +3576,6 @@ export const getDomainRecords = <ThrowOnError extends boolean = true>(options: O
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `domains:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains records-create 123 \
- * --type A \
- * --name test \
- * --target 203.0.113.1 \
- * --priority 50 \
- * --weight 50 \
- * --port 80 \
- * --ttl_sec 604800
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4381,13 +3606,6 @@ export const postDomainRecord = <ThrowOnError extends boolean = true>(options: O
  *
  * - Scopes: `domains:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains records-delete 123 234
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteDomainRecord = <ThrowOnError extends boolean = true>(options: Options<DeleteDomainRecordData, ThrowOnError>) => (options.client ?? client).delete<DeleteDomainRecordResponses, DeleteDomainRecordErrors, ThrowOnError, 'data'>({
@@ -4413,13 +3631,6 @@ export const deleteDomainRecord = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `domains:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains records-view 123 234
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDomainRecord = <ThrowOnError extends boolean = true>(options: Options<GetDomainRecordData, ThrowOnError>) => (options.client ?? client).get<GetDomainRecordResponses, GetDomainRecordErrors, ThrowOnError, 'data'>({
@@ -4444,19 +3655,6 @@ export const getDomainRecord = <ThrowOnError extends boolean = true>(options: Op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `domains:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains records-update 123 234 \
- * --name test \
- * --target 203.0.113.1 \
- * --priority 50 \
- * --weight 50 \
- * --port 80 \
- * --ttl_sec 604800
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -4486,13 +3684,6 @@ export const putDomainRecord = <ThrowOnError extends boolean = true>(options: Op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `domains:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli domains zone-file 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5165,13 +4356,6 @@ export const putIamUsersRolePermissions = <ThrowOnError extends boolean = true>(
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli images list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getImages = <ThrowOnError extends boolean = true>(options?: Options<GetImagesData, ThrowOnError>) => (options?.client ?? client).get<GetImagesResponses, GetImagesErrors, ThrowOnError, 'data'>({
@@ -5200,17 +4384,6 @@ export const getImages = <ThrowOnError extends boolean = true>(options?: Options
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write, linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli images create \
- * --label this_is_a_label \
- * --description "A longer description \
- * of the image" \
- * --disk_id 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5247,13 +4420,6 @@ export const postImage = <ThrowOnError extends boolean = true>(options?: Options
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getSharegroups = <ThrowOnError extends boolean = true>(options?: Options<GetSharegroupsData, ThrowOnError>) => (options?.client ?? client).get<GetSharegroupsResponses, GetSharegroupsErrors, ThrowOnError, 'data'>({
@@ -5289,14 +4455,6 @@ export const getSharegroups = <ThrowOnError extends boolean = true>(options?: Op
  *
  * - Scopes: `images:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups create --label "my_label" --description "my_description" \
- * --images '[{"id": "private/15", "label": "Linux Debian", "description": "Official Debian Linux image for server deployment"}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postSharegroups = <ThrowOnError extends boolean = true>(options?: Options<PostSharegroupsData, ThrowOnError>) => (options?.client ?? client).post<PostSharegroupsResponses, PostSharegroupsErrors, ThrowOnError, 'data'>({
@@ -5328,13 +4486,6 @@ export const postSharegroups = <ThrowOnError extends boolean = true>(options?: O
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups tokens-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getUserTokens = <ThrowOnError extends boolean = true>(options?: Options<GetUserTokensData, ThrowOnError>) => (options?.client ?? client).get<GetUserTokensResponses, GetUserTokensErrors, ThrowOnError, 'data'>({
@@ -5365,13 +4516,6 @@ export const getUserTokens = <ThrowOnError extends boolean = true>(options?: Opt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups token-create --label "my_token" --valid_for_sharegroup_uuid "abc123"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5406,13 +4550,6 @@ export const postSharegroupTokens = <ThrowOnError extends boolean = true>(option
  *
  * - Scopes: `images:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups token-delete abc123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteSharegroupToken = <ThrowOnError extends boolean = true>(options: Options<DeleteSharegroupTokenData, ThrowOnError>) => (options.client ?? client).delete<DeleteSharegroupTokenResponses, DeleteSharegroupTokenErrors, ThrowOnError, 'data'>({
@@ -5439,13 +4576,6 @@ export const deleteSharegroupToken = <ThrowOnError extends boolean = true>(optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups token-view abc123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5475,13 +4605,6 @@ export const getSharegroupToken = <ThrowOnError extends boolean = true>(options:
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups token-update abc123 --label "new_label"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5516,13 +4639,6 @@ export const putSharegroupToken = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups view-by-token abc123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getSharegroupByToken = <ThrowOnError extends boolean = true>(options: Options<GetSharegroupByTokenData, ThrowOnError>) => (options.client ?? client).get<GetSharegroupByTokenResponses, GetSharegroupByTokenErrors, ThrowOnError, 'data'>({
@@ -5549,13 +4665,6 @@ export const getSharegroupByToken = <ThrowOnError extends boolean = true>(option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups images-list-by-token abc123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5586,13 +4695,6 @@ export const getSharegroupImagesByToken = <ThrowOnError extends boolean = true>(
  *
  * - Scopes: `images:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups delete 1234
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteSharegroup = <ThrowOnError extends boolean = true>(options: Options<DeleteSharegroupData, ThrowOnError>) => (options.client ?? client).delete<DeleteSharegroupResponses, DeleteSharegroupErrors, ThrowOnError, 'data'>({
@@ -5619,13 +4721,6 @@ export const deleteSharegroup = <ThrowOnError extends boolean = true>(options: O
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups view 1234
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5657,13 +4752,6 @@ export const getSharegroup = <ThrowOnError extends boolean = true>(options: Opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups update 1234 --label "new_label" --description "A new description."
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5698,13 +4786,6 @@ export const putSharegroup = <ThrowOnError extends boolean = true>(options: Opti
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups images-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getSharegroupImages = <ThrowOnError extends boolean = true>(options: Options<GetSharegroupImagesData, ThrowOnError>) => (options.client ?? client).get<GetSharegroupImagesResponses, GetSharegroupImagesErrors, ThrowOnError, 'data'>({
@@ -5737,14 +4818,6 @@ export const getSharegroupImages = <ThrowOnError extends boolean = true>(options
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups image-add 123 \
- * --images '[{"id": "private/15", "label": "Linux Debian", "description": "Official Debian Linux image for server deployment"}]'
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5781,13 +4854,6 @@ export const postSharegroupImages = <ThrowOnError extends boolean = true>(option
  *
  * - Scopes: `images:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups image-remove 123 1234
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteSharegroupImageshare = <ThrowOnError extends boolean = true>(options: Options<DeleteSharegroupImageshareData, ThrowOnError>) => (options.client ?? client).delete<DeleteSharegroupImageshareResponses, DeleteSharegroupImageshareErrors, ThrowOnError, 'data'>({
@@ -5818,13 +4884,6 @@ export const deleteSharegroupImageshare = <ThrowOnError extends boolean = true>(
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups image-update 123 1234 --label "new_label" --description "A new description."
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5859,13 +4918,6 @@ export const putSharegroupImageshare = <ThrowOnError extends boolean = true>(opt
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups members-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getSharegroupMembers = <ThrowOnError extends boolean = true>(options: Options<GetSharegroupMembersData, ThrowOnError>) => (options.client ?? client).get<GetSharegroupMembersResponses, GetSharegroupMembersErrors, ThrowOnError, 'data'>({
@@ -5896,13 +4948,6 @@ export const getSharegroupMembers = <ThrowOnError extends boolean = true>(option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups member-add 123 --token "abc123" --label "my_sharegroup_member"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -5939,13 +4984,6 @@ export const postSharegroupMembers = <ThrowOnError extends boolean = true>(optio
  *
  * - Scopes: `images:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups member-delete 123 abc123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteSharegroupMemberToken = <ThrowOnError extends boolean = true>(options: Options<DeleteSharegroupMemberTokenData, ThrowOnError>) => (options.client ?? client).delete<DeleteSharegroupMemberTokenResponses, DeleteSharegroupMemberTokenErrors, ThrowOnError, 'data'>({
@@ -5979,13 +5017,6 @@ export const deleteSharegroupMemberToken = <ThrowOnError extends boolean = true>
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups member-view 123 abc123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getSharegroupMemberToken = <ThrowOnError extends boolean = true>(options: Options<GetSharegroupMemberTokenData, ThrowOnError>) => (options.client ?? client).get<GetSharegroupMemberTokenResponses, GetSharegroupMemberTokenErrors, ThrowOnError, 'data'>({
@@ -6016,13 +5047,6 @@ export const getSharegroupMemberToken = <ThrowOnError extends boolean = true>(op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli image-sharegroups member-update 123 abc123 --label "new_label"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -6056,24 +5080,6 @@ export const putSharegroupMemberToken = <ThrowOnError extends boolean = true>(op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * # Run the operation to just get the upload_to URL
- * linode-cli images upload \
- * --description "Optional details about the Image" \
- * --label "Example Image" \
- * --region us-east
- *
- * # Upload the image file in a single step
- * linode-cli image-upload \
- * --description "Optional details about the Image" \
- * --label "Example Image" \
- * --region us-east \
- * /path/to/image-file.img.gz
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -6110,13 +5116,6 @@ export const postUploadImage = <ThrowOnError extends boolean = true>(options?: O
  *
  * - Scopes: `images:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli images delete 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteImage = <ThrowOnError extends boolean = true>(options: Options<DeleteImageData, ThrowOnError>) => (options.client ?? client).delete<DeleteImageResponses, DeleteImageErrors, ThrowOnError, 'data'>({
@@ -6148,13 +5147,6 @@ export const deleteImage = <ThrowOnError extends boolean = true>(options: Option
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli images view linode/debian13
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getImage = <ThrowOnError extends boolean = true>(options: Options<GetImageData, ThrowOnError>) => (options.client ?? client).get<GetImageResponses, GetImageErrors, ThrowOnError, 'data'>({
@@ -6183,16 +5175,6 @@ export const getImage = <ThrowOnError extends boolean = true>(options: Options<G
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `images:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli images update private/12345 \
- * --label "My gold image" \
- * --description "The detailed description \
- * of my image."
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -6235,15 +5217,6 @@ export const putImage = <ThrowOnError extends boolean = true>(options: Options<P
  *
  * - Scopes: `images:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli images replicate private/12345 \
- * --regions "us-mia" \
- * --regions "us-east"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postReplicateImage = <ThrowOnError extends boolean = true>(options: Options<PostReplicateImageData, ThrowOnError>) => (options.client ?? client).post<PostReplicateImageResponses, PostReplicateImageErrors, ThrowOnError, 'data'>({
@@ -6275,13 +5248,6 @@ export const postReplicateImage = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `images:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli images sharegroups-list private/12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getImagesSharegroupsImage = <ThrowOnError extends boolean = true>(options: Options<GetImagesSharegroupsImageData, ThrowOnError>) => (options.client ?? client).get<GetImagesSharegroupsImageResponses, GetImagesSharegroupsImageErrors, ThrowOnError, 'data'>({
@@ -6306,13 +5272,6 @@ export const getImagesSharegroupsImage = <ThrowOnError extends boolean = true>(o
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -6403,28 +5362,6 @@ export const getLinodeInstances = <ThrowOnError extends boolean = true>(options?
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes create \
- * --label linode123 \
- * --root_pass aComplex@Password \
- * --booted true \
- * --stackscript_id 10079 \
- * --stackscript_data '{"gh_username": "linode"}' \
- * --region us-east \
- * --disk_encryption enabled\
- * --placement_group.id 528 \
- * --type g6-standard-2 \
- * --authorized_keys "ssh-rsa AAAA_valid_public_ssh_key_123456785== user@their-computer" \
- * --authorized_users "myUser" \
- * --authorized_users "secondaryUser" \
- * --metadata.user_data "I2Nsb3VkLWNvbmZpZw==" \
- * --firewall_id 9000 \
- * --ipv4 "192.0.2.141"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postLinodeInstance = <ThrowOnError extends boolean = true>(options: Options<PostLinodeInstanceData, ThrowOnError>) => (options.client ?? client).post<PostLinodeInstanceResponses, PostLinodeInstanceErrors, ThrowOnError, 'data'>({
@@ -6472,13 +5409,6 @@ export const postLinodeInstance = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes delete 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLinodeInstance = <ThrowOnError extends boolean = true>(options: Options<DeleteLinodeInstanceData, ThrowOnError>) => (options.client ?? client).delete<DeleteLinodeInstanceResponses, DeleteLinodeInstanceErrors, ThrowOnError, 'data'>({
@@ -6503,13 +5433,6 @@ export const deleteLinodeInstance = <ThrowOnError extends boolean = true>(option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -6540,21 +5463,6 @@ export const getLinodeInstance = <ThrowOnError extends boolean = true>(options: 
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes update 7833080 \
- * --label linode123 \
- * --backups.schedule.day "Saturday" \
- * --backups.schedule.window "W22" \
- * --alerts.cpu 180 \
- * --alerts.network_in 10 \
- * --alerts.network_out 10 \
- * --alerts.transfer_quota 80 \
- * --alerts.io 10000
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putLinodeInstance = <ThrowOnError extends boolean = true>(options: Options<PutLinodeInstanceData, ThrowOnError>) => (options.client ?? client).put<PutLinodeInstanceResponses, PutLinodeInstanceErrors, ThrowOnError, 'data'>({
@@ -6583,13 +5491,6 @@ export const putLinodeInstance = <ThrowOnError extends boolean = true>(options: 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes backups-list 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -6622,13 +5523,6 @@ export const getBackups = <ThrowOnError extends boolean = true>(options: Options
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes snapshot 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postSnapshot = <ThrowOnError extends boolean = true>(options: Options<PostSnapshotData, ThrowOnError>) => (options.client ?? client).post<PostSnapshotResponses, PostSnapshotErrors, ThrowOnError, 'data'>({
@@ -6657,13 +5551,6 @@ export const postSnapshot = <ThrowOnError extends boolean = true>(options: Optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes backups-cancel 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -6694,13 +5581,6 @@ export const postCancelBackups = <ThrowOnError extends boolean = true>(options: 
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes backups-enable 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postEnableBackups = <ThrowOnError extends boolean = true>(options: Options<PostEnableBackupsData, ThrowOnError>) => (options.client ?? client).post<PostEnableBackupsResponses, PostEnableBackupsErrors, ThrowOnError, 'data'>({
@@ -6725,13 +5605,6 @@ export const postEnableBackups = <ThrowOnError extends boolean = true>(options: 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes backup-view 123 123456
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -6776,15 +5649,6 @@ export const getBackup = <ThrowOnError extends boolean = true>(options: Options<
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes backup-restore 123 123456 \
- * --linode_id 234 \
- * --overwrite true
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postRestoreBackup = <ThrowOnError extends boolean = true>(options: Options<PostRestoreBackupData, ThrowOnError>) => (options.client ?? client).post<PostRestoreBackupResponses, PostRestoreBackupErrors, ThrowOnError, 'data'>({
@@ -6820,13 +5684,6 @@ export const postRestoreBackup = <ThrowOnError extends boolean = true>(options: 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes boot 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -6879,23 +5736,6 @@ export const postBootLinodeInstance = <ThrowOnError extends boolean = true>(opti
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes clone 123 \
- * --linode_id 124 \
- * --region us-east \
- * --type g6-standard-2 \
- * --label cloned-linode \
- * --backups_enabled true \
- * --placement_group.id 528 \
- * --disks 25674 \
- * --configs 23456 \
- * --private_ip true \
- * --metadata.user_data I2Nsb3VkLWNvbmZpZw==
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postCloneLinodeInstance = <ThrowOnError extends boolean = true>(options: Options<PostCloneLinodeInstanceData, ThrowOnError>) => (options.client ?? client).post<PostCloneLinodeInstanceResponses, PostCloneLinodeInstanceErrors, ThrowOnError, 'data'>({
@@ -6925,13 +5765,6 @@ export const postCloneLinodeInstance = <ThrowOnError extends boolean = true>(opt
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes configs-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeConfigs = <ThrowOnError extends boolean = true>(options: Options<GetLinodeConfigsData, ThrowOnError>) => (options.client ?? client).get<GetLinodeConfigsResponses, unknown, ThrowOnError, 'data'>({
@@ -6960,16 +5793,6 @@ export const getLinodeConfigs = <ThrowOnError extends boolean = true>(options: O
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-create 7590910 \
- * --label "My Config" \
- * --devices.sda.disk_id 123456 \
- * --devices.sdb.disk_id 123457
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7002,13 +5825,6 @@ export const postAddLinodeConfig = <ThrowOnError extends boolean = true>(options
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-delete 123 23456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLinodeConfig = <ThrowOnError extends boolean = true>(options: Options<DeleteLinodeConfigData, ThrowOnError>) => (options.client ?? client).delete<DeleteLinodeConfigResponses, DeleteLinodeConfigErrors, ThrowOnError, 'data'>({
@@ -7034,13 +5850,6 @@ export const deleteLinodeConfig = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-view 123 23456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeConfig = <ThrowOnError extends boolean = true>(options: Options<GetLinodeConfigData, ThrowOnError>) => (options.client ?? client).get<GetLinodeConfigResponses, GetLinodeConfigErrors, ThrowOnError, 'data'>({
@@ -7065,26 +5874,6 @@ export const getLinodeConfig = <ThrowOnError extends boolean = true>(options: Op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-update 123 23456 \
- * --kernel "linode/latest-64bit" \
- * --comments "This is my main Config" \
- * --memory_limit 2048 \
- * --run_level default \
- * --virt_mode paravirt \
- * --helpers.updatedb_disabled true \
- * --helpers.distro true \
- * --helpers.modules_dep true \
- * --helpers.network true \
- * --helpers.devtmpfs_automount false \
- * --label "My Config" \
- * --devices.sda.disk_id 123456 \
- * --devices.sdb.disk_id 123457
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7115,13 +5904,6 @@ export const putLinodeConfig = <ThrowOnError extends boolean = true>(options: Op
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-interfaces-list $linodeId $configId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeConfigInterfaces = <ThrowOnError extends boolean = true>(options: Options<GetLinodeConfigInterfacesData, ThrowOnError>) => (options.client ?? client).get<GetLinodeConfigInterfacesResponses, GetLinodeConfigInterfacesErrors, ThrowOnError, 'data'>({
@@ -7151,21 +5933,6 @@ export const getLinodeConfigInterfaces = <ThrowOnError extends boolean = true>(o
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-interface-add $linodeId $configId \
- * --purpose vpc \
- * --primary false \
- * --subnet_id 101 \
- * --ipv4.vpc "10.0.1.2" \
- * --ipv4.nat_1_1 "203.0.113.2" \
- * --ipv6.slaac.range "2001:db8:abcd::/64" \
- * --ipv6.ranges '[{"range": "2001:0db8::/64"}, {"range": "2001:db8:1234:5678::/64"}]' \
- * --ipv6.is_public false
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postLinodeConfigInterface = <ThrowOnError extends boolean = true>(options: Options<PostLinodeConfigInterfaceData, ThrowOnError>) => (options.client ?? client).post<PostLinodeConfigInterfaceResponses, PostLinodeConfigInterfaceErrors, ThrowOnError, 'data'>({
@@ -7194,14 +5961,6 @@ export const postLinodeConfigInterface = <ThrowOnError extends boolean = true>(o
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-interfaces-order $linodeId $configId \
- * --ids 101 --ids 102 --ids 103
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7238,13 +5997,6 @@ export const postLinodeConfigInterfaces = <ThrowOnError extends boolean = true>(
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-interface-delete $linodeId $configId $interfaceId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLinodeConfigInterface = <ThrowOnError extends boolean = true>(options: Options<DeleteLinodeConfigInterfaceData, ThrowOnError>) => (options.client ?? client).delete<DeleteLinodeConfigInterfaceResponses, DeleteLinodeConfigInterfaceErrors, ThrowOnError, 'data'>({
@@ -7269,13 +6021,6 @@ export const deleteLinodeConfigInterface = <ThrowOnError extends boolean = true>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-interface-view $linodeId $configId $interfaceId
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7312,19 +6057,6 @@ export const getLinodeConfigInterface = <ThrowOnError extends boolean = true>(op
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes config-interface-update $linodeId $configId $interfaceId \
- * --primary true \
- * --ipv4.vpc "10.0.1.2" \
- * --ipv4.nat_1_1 "203.0.113.2"
- * --vpc.ipv6.ranges '[{"range": "2001:0db8::/64"}, {"range": "2001:db8:1234:5678::/64"}]'' \
- * --ipv6.slaac.range "2001:db8:abcd::/64" \
- * --ipv6.is_public false
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putLinodeConfigInterface = <ThrowOnError extends boolean = true>(options: Options<PutLinodeConfigInterfaceData, ThrowOnError>) => (options.client ?? client).put<PutLinodeConfigInterfaceResponses, PutLinodeConfigInterfaceErrors, ThrowOnError, 'data'>({
@@ -7353,13 +6085,6 @@ export const putLinodeConfigInterface = <ThrowOnError extends boolean = true>(op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disks-list 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7412,21 +6137,6 @@ export const getLinodeDisks = <ThrowOnError extends boolean = true>(options: Opt
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disk-create 123 \
- * --size 1300 \
- * --authorized_keys "ssh-rsa AAAA_valid_public_ssh_key_123456785== user@their-computer" \
- * --authorized_users "myUser" \
- * --authorized_users "secondaryUser" \
- * --root_pass aComplex@Password \
- * --image "linode/debian13" \
- * --stackscript_id 10079 \
- * --stackscript_data '{"gh_username": "linode"}'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postAddLinodeDisk = <ThrowOnError extends boolean = true>(options: Options<PostAddLinodeDiskData, ThrowOnError>) => (options.client ?? client).post<PostAddLinodeDiskResponses, PostAddLinodeDiskErrors, ThrowOnError, 'data'>({
@@ -7462,13 +6172,6 @@ export const postAddLinodeDisk = <ThrowOnError extends boolean = true>(options: 
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disk-delete 123 24674
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteDisk = <ThrowOnError extends boolean = true>(options: Options<DeleteDiskData, ThrowOnError>) => (options.client ?? client).delete<DeleteDiskResponses, DeleteDiskErrors, ThrowOnError, 'data'>({
@@ -7494,13 +6197,6 @@ export const deleteDisk = <ThrowOnError extends boolean = true>(options: Options
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disk-view 123 25674
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeDisk = <ThrowOnError extends boolean = true>(options: Options<GetLinodeDiskData, ThrowOnError>) => (options.client ?? client).get<GetLinodeDiskResponses, GetLinodeDiskErrors, ThrowOnError, 'data'>({
@@ -7525,14 +6221,6 @@ export const getLinodeDisk = <ThrowOnError extends boolean = true>(options: Opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disk-update 123 25674 \
- * --label "Debian 13 Disk"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7563,13 +6251,6 @@ export const putDisk = <ThrowOnError extends boolean = true>(options: Options<Pu
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disk-clone
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postCloneLinodeDisk = <ThrowOnError extends boolean = true>(options: Options<PostCloneLinodeDiskData, ThrowOnError>) => (options.client ?? client).post<PostCloneLinodeDiskResponses, PostCloneLinodeDiskErrors, ThrowOnError, 'data'>({
@@ -7594,15 +6275,6 @@ export const postCloneLinodeDisk = <ThrowOnError extends boolean = true>(options
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disk-reset-password \
- * 123 25674 \
- * --password aComplex@Password
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7637,14 +6309,6 @@ export const postResetDiskPassword = <ThrowOnError extends boolean = true>(optio
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes disk-resize 123 25674 \
- * --size 2048
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postResizeDisk = <ThrowOnError extends boolean = true>(options: Options<PostResizeDiskData, ThrowOnError>) => (options.client ?? client).post<PostResizeDiskResponses, PostResizeDiskErrors, ThrowOnError, 'data'>({
@@ -7674,13 +6338,6 @@ export const postResizeDisk = <ThrowOnError extends boolean = true>(options: Opt
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes firewalls-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeFirewalls = <ThrowOnError extends boolean = true>(options: Options<GetLinodeFirewallsData, ThrowOnError>) => (options.client ?? client).get<GetLinodeFirewallsResponses, GetLinodeFirewallsErrors, ThrowOnError, 'data'>({
@@ -7705,14 +6362,6 @@ export const getLinodeFirewalls = <ThrowOnError extends boolean = true>(options:
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes firewalls-update 123 \
- * --firewall_ids '[1234]'
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7745,13 +6394,6 @@ export const putLinodeFirewalls = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes apply-firewalls 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postApplyFirewalls = <ThrowOnError extends boolean = true>(options: Options<PostApplyFirewallsData, ThrowOnError>) => (options.client ?? client).post<PostApplyFirewallsResponses, PostApplyFirewallsErrors, ThrowOnError, 'data'>({
@@ -7776,13 +6418,6 @@ export const postApplyFirewalls = <ThrowOnError extends boolean = true>(options:
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes interfaces-list $linodeId
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -7835,42 +6470,6 @@ export const getLinodeInterfaces = <ThrowOnError extends boolean = true>(options
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * *Public interfaces*
- *
- * ```shell
- * linode-cli linodes interface-add $linodeId \
- * --firewall_id 123 \
- * --default_route.ipv4 true \
- * --default_route.ipv6 true \
- * --public.ipv4.addresses '[{"address": "192.0.2.141", "primary": true}, {"address": "auto", "primary": false}]' \
- * --public.ipv6.ranges '[{"range": "2001:0db8::/64"}, {"range": "/64"}]'
- * ```
- *
- * *VLAN interface*
- *
- * ```shell
- * linode-cli linodes interface-add $linodeId \
- * --vlan.vlan_label my-vlan \
- * --vlan.ipam_address 192.168.2.2/24
- * ```
- *
- * *VPC interface*
- *
- * ```shell
- * linode-cli linodes interface-add $linodeId \
- * --firewall_id 123 \
- * --default_route.ipv4 true \
- * --vpc.subnet_id 321 \
- * --vpc.ipv4.addresses '[{"address": "10.0.0.1", "primary": true, "nat_1_1_address": "auto"}, {"address": "auto", "primary": false, "nat_1_1_address": null}]' \
- * --vpc.ipv4.ranges '[{"range": "/28"}, {"range": "10.11.12.0/24"}]' \
- * --vpc.ipv6.slaac.range "2001:db8:abcd::/64" \
- * --vpc.ipv6.is_public false \
- * --vpc.ipv6.ranges '[{"range": "2001:0db8::/64"}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postLinodeInterface = <ThrowOnError extends boolean = true>(options: Options<PostLinodeInterfaceData, ThrowOnError>) => (options.client ?? client).post<PostLinodeInterfaceResponses, PostLinodeInterfaceErrors, ThrowOnError, 'data'>({
@@ -7898,13 +6497,6 @@ export const postLinodeInterface = <ThrowOnError extends boolean = true>(options
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes interface-history-list $linodeId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeInterfaceHistory = <ThrowOnError extends boolean = true>(options: Options<GetLinodeInterfaceHistoryData, ThrowOnError>) => (options.client ?? client).get<GetLinodeInterfaceHistoryResponses, GetLinodeInterfaceHistoryErrors, ThrowOnError, 'data'>({
@@ -7930,13 +6522,6 @@ export const getLinodeInterfaceHistory = <ThrowOnError extends boolean = true>(o
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes interfaces-settings-list $linodeId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeInterfaceSettings = <ThrowOnError extends boolean = true>(options: Options<GetLinodeInterfaceSettingsData, ThrowOnError>) => (options.client ?? client).get<GetLinodeInterfaceSettingsResponses, GetLinodeInterfaceSettingsErrors, ThrowOnError, 'data'>({
@@ -7961,43 +6546,6 @@ export const getLinodeInterfaceSettings = <ThrowOnError extends boolean = true>(
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * *Public interface*
- *
- * ```shell
- * linode-cli linodes interface-settings-update $linodeId \
- * --network_helper true \
- * --default_route.ipv4_interface_id 4527 \
- * --default_route.ipv6_interface_id 4541
- * ```
- *
- * *VLAN interface*
- *
- * ```shell
- * linode-cli linodes interface-settings-update $linodeId \
- * --network_helper true
- * ```
- *
- * *VPC interface*
- *
- * ```shell
- * linode-cli linodes interface-settings-update $linodeId \
- * --network_helper true \
- * --allow_disruptive_networking_changes default \
- * --default_route.ipv4_interface_id 5527
- * ```
- *
- * *RDMA VPC interface*
- *
- * ```shell
- * linode-cli linodes interface-settings-update $linodeId \
- * --network_helper true \
- * --allow_disruptive_networking_changes on \
- * --default_route.ipv4 false
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8040,13 +6588,6 @@ export const putLinodeInterfaceSettings = <ThrowOnError extends boolean = true>(
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes interface-delete $linodeId $interfaceId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLinodeInterface = <ThrowOnError extends boolean = true>(options: Options<DeleteLinodeInterfaceData, ThrowOnError>) => (options.client ?? client).delete<DeleteLinodeInterfaceResponses, DeleteLinodeInterfaceErrors, ThrowOnError, 'data'>({
@@ -8074,13 +6615,6 @@ export const deleteLinodeInterface = <ThrowOnError extends boolean = true>(optio
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes interface-view $linodeId $interfaceId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeInterface = <ThrowOnError extends boolean = true>(options: Options<GetLinodeInterfaceData, ThrowOnError>) => (options.client ?? client).get<GetLinodeInterfaceResponses, GetLinodeInterfaceErrors, ThrowOnError, 'data'>({
@@ -8105,49 +6639,6 @@ export const getLinodeInterface = <ThrowOnError extends boolean = true>(options:
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * *Public interface*
- *
- * ```shell
- * linode-cli linodes interface-update $linodeId $interfaceId \
- * --default_route.ipv4 true \
- * --default_route.ipv6 false \
- * --public.ipv4.addresses '[{"address": "192.0.2.141", "primary": true}, {"address": "auto", "primary": false}]' \
- * --public.ipv6.ranges '[{"range": "2001:0db8::/64"}, {"range": "/64"}]'
- * ```
- *
- * *VLAN interface*
- *
- * ```shell
- * linode-cli linodes interface-update $linodeId $interfaceId \
- * --vlan.vlan_label my-vlan \
- * --vlan.ipam_address 192.168.2.2/24
- * ```
- *
- * *VPC interface*
- *
- * ```shell
- * linode-cli linodes interface-update $linodeId $interfaceId \
- * --default_route.ipv4 true \
- * --vpc.subnet_id 321 \
- * --vpc.ipv4.addresses '[{"address": "10.0.0.1", "primary": true, "nat_1_1_address": "auto"}, {"address": "auto", "primary": false, "nat_1_1_address": null}]' \
- * --vpc.ipv4.ranges '[{"range": "/28"}, {"range": "10.11.12.0/24"}]' \
- * --vpc.ipv6.ranges '[{"range": "2001:0db8::/64"}]' \
- * --vpc.ipv6.is_public false
- * ```
- *
- * *RDMA VPC interface*
- *
- * ```shell
- * linode-cli linodes interface-update <linodeId> <interfaceId> \
- * --rdma_vpc.subnet_id 8 \
- * --rdma_vpc.ipv4.addresses '[{"address": "10.0.0.2", "primary": true}]' \
- * --default_route.ipv4 false \
- * --default_route.ipv6 false
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8178,13 +6669,6 @@ export const putLinodeInterface = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes interface-firewalls-list $linodeId $interfaceId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeInterfaceFirewalls = <ThrowOnError extends boolean = true>(options: Options<GetLinodeInterfaceFirewallsData, ThrowOnError>) => (options.client ?? client).get<GetLinodeInterfaceFirewallsResponses, GetLinodeInterfaceFirewallsErrors, ThrowOnError, 'data'>({
@@ -8214,13 +6698,6 @@ export const getLinodeInterfaceFirewalls = <ThrowOnError extends boolean = true>
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes ips-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeIps = <ThrowOnError extends boolean = true>(options: Options<GetLinodeIpsData, ThrowOnError>) => (options.client ?? client).get<GetLinodeIpsResponses, GetLinodeIpsErrors, ThrowOnError, 'data'>({
@@ -8245,16 +6722,6 @@ export const getLinodeIps = <ThrowOnError extends boolean = true>(options: Optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes ip-add 123 \
- * --address 192.0.2.141 \
- * --type ipv4 \
- * --public true
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8291,13 +6758,6 @@ export const postAddLinodeIp = <ThrowOnError extends boolean = true>(options: Op
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes ip-delete 97.107.143.141
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLinodeIp = <ThrowOnError extends boolean = true>(options: Options<DeleteLinodeIpData, ThrowOnError>) => (options.client ?? client).delete<DeleteLinodeIpResponses, DeleteLinodeIpErrors, ThrowOnError, 'data'>({
@@ -8322,13 +6782,6 @@ export const deleteLinodeIp = <ThrowOnError extends boolean = true>(options: Opt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes ip-view 123456 192.0.2.164
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8356,15 +6809,6 @@ export const getLinodeIp = <ThrowOnError extends boolean = true>(options: Option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes ip-update 123 \
- * 203.0.113.1 \
- * --rdns test.example.org
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8413,15 +6857,6 @@ export const putLinodeIp = <ThrowOnError extends boolean = true>(options: Option
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes migrate 123 \
- * --region us-central \
- * --placement_group.id 528
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postMigrateLinodeInstance = <ThrowOnError extends boolean = true>(options: Options<PostMigrateLinodeInstanceData, ThrowOnError>) => (options.client ?? client).post<PostMigrateLinodeInstanceResponses, PostMigrateLinodeInstanceErrors, ThrowOnError, 'data'>({
@@ -8450,13 +6885,6 @@ export const postMigrateLinodeInstance = <ThrowOnError extends boolean = true>(o
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes upgrade 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8487,13 +6915,6 @@ export const postMutateLinodeInstance = <ThrowOnError extends boolean = true>(op
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes nodebalancers 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeNodeBalancers = <ThrowOnError extends boolean = true>(options: Options<GetLinodeNodeBalancersData, ThrowOnError>) => (options.client ?? client).get<GetLinodeNodeBalancersResponses, unknown, ThrowOnError, 'data'>({
@@ -8522,13 +6943,6 @@ export const getLinodeNodeBalancers = <ThrowOnError extends boolean = true>(opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes linode-reset-password 123 a$eCure4assw0rd!43v51
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8560,13 +6974,6 @@ export const postResetLinodePassword = <ThrowOnError extends boolean = true>(opt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes reboot 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8629,24 +7036,6 @@ export const postRebootLinodeInstance = <ThrowOnError extends boolean = true>(op
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes rebuild 123 \
- * --image "linode/debian13" \
- * --root_pass aComplex@Password \
- * --disk_encryption disabled \
- * --authorized_keys "ssh-rsa AAAA_valid_public_ssh_key_123456785== user@their-computer" \
- * --authorized_users "myUsername" \
- * --authorized_users "secondaryUsername" \
- * --booted true \
- * --stackscript_id 10079 \
- * --stackscript_data '{"gh_username": "linode"}' \
- * --type "g6-standard-2" \
- * --metadata.userdata "I2Nsb3VkLWNvbmZpZw=="
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postRebuildLinodeInstance = <ThrowOnError extends boolean = true>(options: Options<PostRebuildLinodeInstanceData, ThrowOnError>) => (options.client ?? client).post<PostRebuildLinodeInstanceResponses, PostRebuildLinodeInstanceErrors, ThrowOnError, 'data'>({
@@ -8679,14 +7068,6 @@ export const postRebuildLinodeInstance = <ThrowOnError extends boolean = true>(o
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes rescue 123 \
- * --devices.sda.disk_id 124458
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8731,14 +7112,6 @@ export const postRescueLinodeInstance = <ThrowOnError extends boolean = true>(op
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes resize 123 \
- * --type g6-standard-2
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postResizeLinodeInstance = <ThrowOnError extends boolean = true>(options: Options<PostResizeLinodeInstanceData, ThrowOnError>) => (options.client ?? client).post<PostResizeLinodeInstanceResponses, PostResizeLinodeInstanceErrors, ThrowOnError, 'data'>({
@@ -8767,13 +7140,6 @@ export const postResizeLinodeInstance = <ThrowOnError extends boolean = true>(op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes shutdown 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8846,13 +7212,6 @@ export const getLinodeStatsByYearMonth = <ThrowOnError extends boolean = true>(o
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes transfer-view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeTransfer = <ThrowOnError extends boolean = true>(options: Options<GetLinodeTransferData, ThrowOnError>) => (options.client ?? client).get<GetLinodeTransferResponses, GetLinodeTransferErrors, ThrowOnError, 'data'>({
@@ -8920,13 +7279,6 @@ export const getLinodeTransferByYearMonth = <ThrowOnError extends boolean = true
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes interfaces-upgrade $linodeId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postUpgradeLinodeInterfaces = <ThrowOnError extends boolean = true>(options: Options<PostUpgradeLinodeInterfacesData, ThrowOnError>) => (options.client ?? client).post<PostUpgradeLinodeInterfacesResponses, PostUpgradeLinodeInterfacesErrors, ThrowOnError, 'data'>({
@@ -8956,13 +7308,6 @@ export const postUpgradeLinodeInterfaces = <ThrowOnError extends boolean = true>
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes volumes 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeVolumes = <ThrowOnError extends boolean = true>(options: Options<GetLinodeVolumesData, ThrowOnError>) => (options.client ?? client).get<GetLinodeVolumesResponses, GetLinodeVolumesErrors, ThrowOnError, 'data'>({
@@ -8988,13 +7333,6 @@ export const getLinodeVolumes = <ThrowOnError extends boolean = true>(options: O
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli kernels list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getKernels = <ThrowOnError extends boolean = true>(options?: Options<GetKernelsData, ThrowOnError>) => (options?.client ?? client).get<GetKernelsResponses, GetKernelsErrors, ThrowOnError, 'data'>({
@@ -9014,13 +7352,6 @@ export const getKernels = <ThrowOnError extends boolean = true>(options?: Option
  * To call this operation, you need the following:
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli kernels view latest-64bit
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9048,13 +7379,6 @@ export const getKernel = <ThrowOnError extends boolean = true>(options: Options<
  *
  * - Scopes: `stackscripts:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli stackscripts list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getStackScripts = <ThrowOnError extends boolean = true>(options?: Options<GetStackScriptsData, ThrowOnError>) => (options?.client ?? client).get<GetStackScriptsResponses, GetStackScriptsErrors, ThrowOnError, 'data'>({
@@ -9079,20 +7403,6 @@ export const getStackScripts = <ThrowOnError extends boolean = true>(options?: O
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `stackscripts:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli stackscripts create \
- * --label a-stackscript \
- * --description "This StackScript install and configures MySQL" \
- * --images "linode/debian13" \
- * --images "linode/debian13" \
- * --is_public true \
- * --rev_note "Set up MySQL" \
- * --script '#!/bin/bash'
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9123,13 +7433,6 @@ export const postAddStackScript = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `stackscripts:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli stackscripts delete 10079
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteStackScript = <ThrowOnError extends boolean = true>(options: Options<DeleteStackScriptData, ThrowOnError>) => (options.client ?? client).delete<DeleteStackScriptResponses, DeleteStackScriptErrors, ThrowOnError, 'data'>({
@@ -9154,13 +7457,6 @@ export const deleteStackScript = <ThrowOnError extends boolean = true>(options: 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `stackscripts:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli stackscripts view 10079
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9189,21 +7485,6 @@ export const getStackScript = <ThrowOnError extends boolean = true>(options: Opt
  *
  * - Scopes: `stackscripts:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli stackscripts update 10079 \
- * --label a-stackscript \
- * --description "This StackScript installs \
- * and configures MySQL" \
- * --images "linode/debian13" \
- * --images "linode/debian13" \
- * --is_public true \
- * --rev_note "Set up MySQL" \
- * --script '#!/bin/bash'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putStackScript = <ThrowOnError extends boolean = true>(options: Options<PutStackScriptData, ThrowOnError>) => (options.client ?? client).put<PutStackScriptResponses, PutStackScriptErrors, ThrowOnError, 'data'>({
@@ -9229,13 +7510,6 @@ export const putStackScript = <ThrowOnError extends boolean = true>(options: Opt
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes types
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLinodeTypes = <ThrowOnError extends boolean = true>(options?: Options<GetLinodeTypesData, ThrowOnError>) => (options?.client ?? client).get<GetLinodeTypesResponses, GetLinodeTypesErrors, ThrowOnError, 'data'>({
@@ -9255,13 +7529,6 @@ export const getLinodeTypes = <ThrowOnError extends boolean = true>(options?: Op
  * To call this operation, you need the following:
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli linodes type-view g6-standard-2
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9287,13 +7554,6 @@ export const getLinodeType = <ThrowOnError extends boolean = true>(options: Opti
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke clusters-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeClusters = <ThrowOnError extends boolean = true>(options?: Options<GetLkeClustersData, ThrowOnError>) => (options?.client ?? client).get<GetLkeClustersResponses, GetLkeClustersErrors, ThrowOnError, 'data'>({
@@ -9318,24 +7578,6 @@ export const getLkeClusters = <ThrowOnError extends boolean = true>(options?: Op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-create \
- * --label cluster12345 \
- * --region us-central \
- * --k8s_version 1.33 \
- * --apl_enabled false \
- * --control_plane.high_availability true \
- * --node_pools.type g6-standard-4 --node_pools.count 6 \
- * --node_pools.type g6-standard-8 --node_pools.count 3 \
- * --node_pools.autoscaler.enabled true \
- * --node_pools.autoscaler.max 12 \
- * --node_pools.autoscaler.min 3 \
- * --tags ecomm
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9376,13 +7618,6 @@ export const postLkeCluster = <ThrowOnError extends boolean = true>(options?: Op
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-delete 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLkeCluster = <ThrowOnError extends boolean = true>(options: Options<DeleteLkeClusterData, ThrowOnError>) => (options.client ?? client).delete<DeleteLkeClusterResponses, DeleteLkeClusterErrors, ThrowOnError, 'data'>({
@@ -9408,13 +7643,6 @@ export const deleteLkeCluster = <ThrowOnError extends boolean = true>(options: O
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-view 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeCluster = <ThrowOnError extends boolean = true>(options: Options<GetLkeClusterData, ThrowOnError>) => (options.client ?? client).get<GetLkeClusterResponses, GetLkeClusterErrors, ThrowOnError, 'data'>({
@@ -9439,20 +7667,6 @@ export const getLkeCluster = <ThrowOnError extends boolean = true>(options: Opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-update 12345 \
- * --label lkecluster54321 \
- * --control_plane.high_availability true \
- * --k8s_version 1.33 \
- * --tags ecomm \
- * --tags blog \
- * --tags prod \
- * --tags monitoring
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9483,13 +7697,6 @@ export const putLkeCluster = <ThrowOnError extends boolean = true>(options: Opti
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke api-endpoints-list 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeClusterApiEndpoints = <ThrowOnError extends boolean = true>(options: Options<GetLkeClusterApiEndpointsData, ThrowOnError>) => (options.client ?? client).get<GetLkeClusterApiEndpointsResponses, GetLkeClusterApiEndpointsErrors, ThrowOnError, 'data'>({
@@ -9514,13 +7721,6 @@ export const getLkeClusterApiEndpoints = <ThrowOnError extends boolean = true>(o
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-acl-delete 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9547,13 +7747,6 @@ export const deleteLkeClusterAcl = <ThrowOnError extends boolean = true>(options
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-acl-view 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeClusterAcl = <ThrowOnError extends boolean = true>(options: Options<GetLkeClusterAclData, ThrowOnError>) => (options.client ?? client).get<GetLkeClusterAclResponses, GetLkeClusterAclErrors, ThrowOnError, 'data'>({
@@ -9578,16 +7771,6 @@ export const getLkeClusterAcl = <ThrowOnError extends boolean = true>(options: O
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-acl-update 12345 \
- * --acl.enabled true \
- * --acl.addresses.ipv4 "203.0.113.1" \
- * --acl.addresses.ipv6 "2001:db8:1234:abcd::/64"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9622,13 +7805,6 @@ export const putLkeClusterAcl = <ThrowOnError extends boolean = true>(options: O
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-dashboard-url 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  *
  * @deprecated
@@ -9656,13 +7832,6 @@ export const getLkeClusterDashboard = <ThrowOnError extends boolean = true>(opti
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke kubeconfig-delete 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLkeClusterKubeconfig = <ThrowOnError extends boolean = true>(options: Options<DeleteLkeClusterKubeconfigData, ThrowOnError>) => (options.client ?? client).delete<DeleteLkeClusterKubeconfigResponses, DeleteLkeClusterKubeconfigErrors, ThrowOnError, 'data'>({
@@ -9687,13 +7856,6 @@ export const deleteLkeClusterKubeconfig = <ThrowOnError extends boolean = true>(
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke kubeconfig-view 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9724,13 +7886,6 @@ export const getLkeClusterKubeconfig = <ThrowOnError extends boolean = true>(opt
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke node-delete 12345 12345-6aa78910bc
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLkeClusterNode = <ThrowOnError extends boolean = true>(options: Options<DeleteLkeClusterNodeData, ThrowOnError>) => (options.client ?? client).delete<DeleteLkeClusterNodeResponses, DeleteLkeClusterNodeErrors, ThrowOnError, 'data'>({
@@ -9755,13 +7910,6 @@ export const deleteLkeClusterNode = <ThrowOnError extends boolean = true>(option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke node-view 123456 12345-6aa78910bc
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9790,13 +7938,6 @@ export const getLkeClusterNode = <ThrowOnError extends boolean = true>(options: 
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke node-recycle 12345 12345-6aa78910bc
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postLkeClusterNodeRecycle = <ThrowOnError extends boolean = true>(options: Options<PostLkeClusterNodeRecycleData, ThrowOnError>) => (options.client ?? client).post<PostLkeClusterNodeRecycleResponses, PostLkeClusterNodeRecycleErrors, ThrowOnError, 'data'>({
@@ -9822,13 +7963,6 @@ export const postLkeClusterNodeRecycle = <ThrowOnError extends boolean = true>(o
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke pools-list 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeClusterPools = <ThrowOnError extends boolean = true>(options: Options<GetLkeClusterPoolsData, ThrowOnError>) => (options.client ?? client).get<GetLkeClusterPoolsResponses, GetLkeClusterPoolsErrors, ThrowOnError, 'data'>({
@@ -9853,23 +7987,6 @@ export const getLkeClusterPools = <ThrowOnError extends boolean = true>(options:
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke pool-create 12345 \
- * --type g6-standard-4 \
- * --count 6 \
- * --tags example-tag \
- * --autoscaler.enabled true \
- * --autoscaler.max 12 \
- * --autoscaler.min 3 \
- * --labels '{ "example.com/my-app":"team1" }' \
- * --taints.effect "NoSchedule" \
- * --taints.key "example.com/my-app" \
- * --taints.value "teamA"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9906,13 +8023,6 @@ export const postLkeClusterPools = <ThrowOnError extends boolean = true>(options
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke pool-delete 12345 456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLkeNodePool = <ThrowOnError extends boolean = true>(options: Options<DeleteLkeNodePoolData, ThrowOnError>) => (options.client ?? client).delete<DeleteLkeNodePoolResponses, DeleteLkeNodePoolErrors, ThrowOnError, 'data'>({
@@ -9937,13 +8047,6 @@ export const deleteLkeNodePool = <ThrowOnError extends boolean = true>(options: 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke pool-view 12345 456
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -9976,21 +8079,6 @@ export const getLkeNodePool = <ThrowOnError extends boolean = true>(options: Opt
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke pool-update 12345 456 \
- * --count 6 \
- * --autoscaler.enabled true \
- * --autoscaler.max 12 \
- * --autoscaler.min 3 \
- * --labels '{ "example.com/my-app":"team1", "env":"staging" }' \
- * --taints.effect "NoSchedule" \
- * --taints.key "example.com/my-app" \
- * --taints.value "teamA"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putLkeNodePool = <ThrowOnError extends boolean = true>(options: Options<PutLkeNodePoolData, ThrowOnError>) => (options.client ?? client).put<PutLkeNodePoolResponses, unknown, ThrowOnError, 'data'>({
@@ -10022,13 +8110,6 @@ export const putLkeNodePool = <ThrowOnError extends boolean = true>(options: Opt
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke pool-recycle 12345 456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postLkeClusterPoolRecycle = <ThrowOnError extends boolean = true>(options: Options<PostLkeClusterPoolRecycleData, ThrowOnError>) => (options.client ?? client).post<PostLkeClusterPoolRecycleResponses, PostLkeClusterPoolRecycleErrors, ThrowOnError, 'data'>({
@@ -10053,13 +8134,6 @@ export const postLkeClusterPoolRecycle = <ThrowOnError extends boolean = true>(o
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke cluster-nodes-recycle 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10094,15 +8168,6 @@ export const postLkeClusterRecycle = <ThrowOnError extends boolean = true>(optio
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke regenerate 12345 \
- * --kubeconfig true \
- * --servicetoken true
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postLkeClusterRegenerate = <ThrowOnError extends boolean = true>(options: Options<PostLkeClusterRegenerateData, ThrowOnError>) => (options.client ?? client).post<PostLkeClusterRegenerateResponses, PostLkeClusterRegenerateErrors, ThrowOnError, 'data'>({
@@ -10136,13 +8201,6 @@ export const postLkeClusterRegenerate = <ThrowOnError extends boolean = true>(op
  *
  * - Scopes: `lke:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke service-token-delete 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLkeServiceToken = <ThrowOnError extends boolean = true>(options: Options<DeleteLkeServiceTokenData, ThrowOnError>) => (options.client ?? client).delete<DeleteLkeServiceTokenResponses, DeleteLkeServiceTokenErrors, ThrowOnError, 'data'>({
@@ -10167,13 +8225,6 @@ export const deleteLkeServiceToken = <ThrowOnError extends boolean = true>(optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke tiered-versions-list standard
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10200,13 +8251,6 @@ export const getLkeTiersVersions = <ThrowOnError extends boolean = true>(options
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke tiered-version-view standard 1.31
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeTiersVersion = <ThrowOnError extends boolean = true>(options: Options<GetLkeTiersVersionData, ThrowOnError>) => (options.client ?? client).get<GetLkeTiersVersionResponses, GetLkeTiersVersionErrors, ThrowOnError, 'data'>({
@@ -10227,13 +8271,6 @@ export const getLkeTiersVersion = <ThrowOnError extends boolean = true>(options:
  * To call this operation, you need the following:
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke types
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10258,13 +8295,6 @@ export const getLkeTypes = <ThrowOnError extends boolean = true>(options?: Optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `lke:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke versions-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10291,13 +8321,6 @@ export const getLkeVersions = <ThrowOnError extends boolean = true>(options?: Op
  *
  * - Scopes: `lke:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli lke version-view 1.31
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLkeVersion = <ThrowOnError extends boolean = true>(options: Options<GetLkeVersionData, ThrowOnError>) => (options.client ?? client).get<GetLkeVersionResponses, GetLkeVersionErrors, ThrowOnError, 'data'>({
@@ -10320,13 +8343,6 @@ export const getLkeVersion = <ThrowOnError extends boolean = true>(options: Opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli resource-locks list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10356,16 +8372,6 @@ export const getResourceLocks = <ThrowOnError extends boolean = true>(options?: 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli resource-locks create \
- * --entity_id 8642531 \
- * --entity_type linode \
- * --lock_type cannot_delete \
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10398,13 +8404,6 @@ export const postResourceLock = <ThrowOnError extends boolean = true>(options: O
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli resource-locks delete 25
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteResourceLock = <ThrowOnError extends boolean = true>(options: Options<DeleteResourceLockData, ThrowOnError>) => (options.client ?? client).delete<DeleteResourceLockResponses, DeleteResourceLockErrors, ThrowOnError, 'data'>({
@@ -10427,13 +8426,6 @@ export const deleteResourceLock = <ThrowOnError extends boolean = true>(options:
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli resource-locks view 25
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10460,13 +8452,6 @@ export const getResourceLock = <ThrowOnError extends boolean = true>(options: Op
  *
  * - Scopes: `longview:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLongviewClients = <ThrowOnError extends boolean = true>(options?: Options<GetLongviewClientsData, ThrowOnError>) => (options?.client ?? client).get<GetLongviewClientsResponses, GetLongviewClientsErrors, ThrowOnError, 'data'>({
@@ -10491,14 +8476,6 @@ export const getLongviewClients = <ThrowOnError extends boolean = true>(options?
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `longview:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview create \
- * --label client789
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10533,13 +8510,6 @@ export const postLongviewClient = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `longview:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview delete 789
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteLongviewClient = <ThrowOnError extends boolean = true>(options: Options<DeleteLongviewClientData, ThrowOnError>) => (options.client ?? client).delete<DeleteLongviewClientResponses, DeleteLongviewClientErrors, ThrowOnError, 'data'>({
@@ -10565,13 +8535,6 @@ export const deleteLongviewClient = <ThrowOnError extends boolean = true>(option
  *
  * - Scopes: `longview:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview view 789
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLongviewClient = <ThrowOnError extends boolean = true>(options: Options<GetLongviewClientData, ThrowOnError>) => (options.client ?? client).get<GetLongviewClientResponses, GetLongviewClientErrors, ThrowOnError, 'data'>({
@@ -10596,14 +8559,6 @@ export const getLongviewClient = <ThrowOnError extends boolean = true>(options: 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `longview:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview update 789 \
- * --label client789
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10636,13 +8591,6 @@ export const putLongviewClient = <ThrowOnError extends boolean = true>(options: 
  *
  * - Scopes: `longview:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview plan-view
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLongviewPlan = <ThrowOnError extends boolean = true>(options?: Options<GetLongviewPlanData, ThrowOnError>) => (options?.client ?? client).get<GetLongviewPlanResponses, GetLongviewPlanErrors, ThrowOnError, 'data'>({
@@ -10670,13 +8618,6 @@ export const getLongviewPlan = <ThrowOnError extends boolean = true>(options?: O
  *
  * - Scopes: `longview:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview plan-update --longview_subscription longview-10
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putLongviewPlan = <ThrowOnError extends boolean = true>(options: Options<PutLongviewPlanData, ThrowOnError>) => (options.client ?? client).put<PutLongviewPlanResponses, PutLongviewPlanErrors, ThrowOnError, 'data'>({
@@ -10703,13 +8644,6 @@ export const putLongviewPlan = <ThrowOnError extends boolean = true>(options: Op
  * - **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Roles: `longview_viewer`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview subscriptions-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLongviewSubscriptions = <ThrowOnError extends boolean = true>(options?: Options<GetLongviewSubscriptionsData, ThrowOnError>) => (options?.client ?? client).get<GetLongviewSubscriptionsResponses, GetLongviewSubscriptionsErrors, ThrowOnError, 'data'>({
@@ -10730,13 +8664,6 @@ export const getLongviewSubscriptions = <ThrowOnError extends boolean = true>(op
  *
  * - **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Roles: `longview_admin`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview subscription-view
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10759,13 +8686,6 @@ export const getLongviewSubscription = <ThrowOnError extends boolean = true>(opt
  * - **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Roles: `longview_viewer`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli longview types
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getLongviewTypes = <ThrowOnError extends boolean = true>(options?: Options<GetLongviewTypesData, ThrowOnError>) => (options?.client ?? client).get<GetLongviewTypesResponses, GetLongviewTypesErrors, ThrowOnError, 'data'>({
@@ -10778,13 +8698,6 @@ export const getLongviewTypes = <ThrowOnError extends boolean = true>(options?: 
  * List maintenance policies
  *
  * List all available maintenance policies that can be applied to your Linodes.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli maintenance policies-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10811,13 +8724,6 @@ export const getMaintenancePolicies = <ThrowOnError extends boolean = true>(opti
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed contacts-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedContacts = <ThrowOnError extends boolean = true>(options?: Options<GetManagedContactsData, ThrowOnError>) => (options?.client ?? client).get<GetManagedContactsResponses, GetManagedContactsErrors, ThrowOnError, 'data'>({
@@ -10842,16 +8748,6 @@ export const getManagedContacts = <ThrowOnError extends boolean = true>(options?
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed contact-create \
- * --name "John Doe" \
- * --email "john.doe@example.org" \
- * --phone.primary "123-456-7890"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10882,13 +8778,6 @@ export const postManagedContact = <ThrowOnError extends boolean = true>(options?
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed contact-delete 567
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteManagedContact = <ThrowOnError extends boolean = true>(options: Options<DeleteManagedContactData, ThrowOnError>) => (options.client ?? client).delete<DeleteManagedContactResponses, DeleteManagedContactErrors, ThrowOnError, 'data'>({
@@ -10914,13 +8803,6 @@ export const deleteManagedContact = <ThrowOnError extends boolean = true>(option
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed contact-view 567
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedContact = <ThrowOnError extends boolean = true>(options: Options<GetManagedContactData, ThrowOnError>) => (options.client ?? client).get<GetManagedContactResponses, GetManagedContactErrors, ThrowOnError, 'data'>({
@@ -10945,16 +8827,6 @@ export const getManagedContact = <ThrowOnError extends boolean = true>(options: 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed contact-update 567 \
- * --name "John Doe" \
- * --email "john.doe@example.org" \
- * --phone.primary "123-456-7890"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10985,13 +8857,6 @@ export const putManagedContact = <ThrowOnError extends boolean = true>(options: 
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed credentials-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedCredentials = <ThrowOnError extends boolean = true>(options?: Options<GetManagedCredentialsData, ThrowOnError>) => (options?.client ?? client).get<GetManagedCredentialsResponses, GetManagedCredentialsErrors, ThrowOnError, 'data'>({
@@ -11016,16 +8881,6 @@ export const getManagedCredentials = <ThrowOnError extends boolean = true>(optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed credential-create \
- * --label prod-password-1 \
- * --username johndoe \
- * --password s3cur3P@ssw0rd
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11056,13 +8911,6 @@ export const postManagedCredential = <ThrowOnError extends boolean = true>(optio
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed credential-sshkey-view
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedSshKey = <ThrowOnError extends boolean = true>(options?: Options<GetManagedSshKeyData, ThrowOnError>) => (options?.client ?? client).get<GetManagedSshKeyResponses, GetManagedSshKeyErrors, ThrowOnError, 'data'>({
@@ -11088,13 +8936,6 @@ export const getManagedSshKey = <ThrowOnError extends boolean = true>(options?: 
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed credential-view 9991
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedCredential = <ThrowOnError extends boolean = true>(options: Options<GetManagedCredentialData, ThrowOnError>) => (options.client ?? client).get<GetManagedCredentialResponses, GetManagedCredentialErrors, ThrowOnError, 'data'>({
@@ -11117,14 +8958,6 @@ export const getManagedCredential = <ThrowOnError extends boolean = true>(option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed credential-update 9991 \
- * --label prod-password-1
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11155,13 +8988,6 @@ export const putManagedCredential = <ThrowOnError extends boolean = true>(option
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed credential-revoke 9991
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postManagedCredentialRevoke = <ThrowOnError extends boolean = true>(options: Options<PostManagedCredentialRevokeData, ThrowOnError>) => (options.client ?? client).post<PostManagedCredentialRevokeResponses, PostManagedCredentialRevokeErrors, ThrowOnError, 'data'>({
@@ -11186,15 +9012,6 @@ export const postManagedCredentialRevoke = <ThrowOnError extends boolean = true>
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed credential-update-username-password 9991 \
- * --username johndoe \
- * --password s3cur3P@ssw0rd
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11225,13 +9042,6 @@ export const postManagedCredentialUsernamePassword = <ThrowOnError extends boole
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed issues-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedIssues = <ThrowOnError extends boolean = true>(options?: Options<GetManagedIssuesData, ThrowOnError>) => (options?.client ?? client).get<GetManagedIssuesResponses, GetManagedIssuesErrors, ThrowOnError, 'data'>({
@@ -11256,13 +9066,6 @@ export const getManagedIssues = <ThrowOnError extends boolean = true>(options?: 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed issue-view 823
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11289,13 +9092,6 @@ export const getManagedIssue = <ThrowOnError extends boolean = true>(options: Op
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed linode-settings-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedLinodeSettings = <ThrowOnError extends boolean = true>(options?: Options<GetManagedLinodeSettingsData, ThrowOnError>) => (options?.client ?? client).get<GetManagedLinodeSettingsResponses, GetManagedLinodeSettingsErrors, ThrowOnError, 'data'>({
@@ -11321,13 +9117,6 @@ export const getManagedLinodeSettings = <ThrowOnError extends boolean = true>(op
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed linode-setting-view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedLinodeSetting = <ThrowOnError extends boolean = true>(options: Options<GetManagedLinodeSettingData, ThrowOnError>) => (options.client ?? client).get<GetManagedLinodeSettingResponses, GetManagedLinodeSettingErrors, ThrowOnError, 'data'>({
@@ -11352,18 +9141,6 @@ export const getManagedLinodeSetting = <ThrowOnError extends boolean = true>(opt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed linode-setting-update \
- * 7833234 \
- * --ssh.access true \
- * --ssh.user linode \
- * --ssh.port 22 \
- * --ssh.ip 203.0.113.1
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11394,13 +9171,6 @@ export const putManagedLinodeSetting = <ThrowOnError extends boolean = true>(opt
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed services-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedServices = <ThrowOnError extends boolean = true>(options?: Options<GetManagedServicesData, ThrowOnError>) => (options?.client ?? client).get<GetManagedServicesResponses, GetManagedServicesErrors, ThrowOnError, 'data'>({
@@ -11425,22 +9195,6 @@ export const getManagedServices = <ThrowOnError extends boolean = true>(options?
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed service-create \
- * --service_type url \
- * --label prod-1 \
- * --address "https://example.org" \
- * --timeout 30 \
- * --body "it worked" \
- * --consultation_group on-call \
- * --notes "The service name is \
- * my-cool-application" \
- * --credentials 9991
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11471,13 +9225,6 @@ export const postManagedService = <ThrowOnError extends boolean = true>(options?
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed service-delete 9994
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteManagedService = <ThrowOnError extends boolean = true>(options: Options<DeleteManagedServiceData, ThrowOnError>) => (options.client ?? client).delete<DeleteManagedServiceResponses, DeleteManagedServiceErrors, ThrowOnError, 'data'>({
@@ -11503,13 +9250,6 @@ export const deleteManagedService = <ThrowOnError extends boolean = true>(option
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed service-view 9994
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedService = <ThrowOnError extends boolean = true>(options: Options<GetManagedServiceData, ThrowOnError>) => (options.client ?? client).get<GetManagedServiceResponses, GetManagedServiceErrors, ThrowOnError, 'data'>({
@@ -11534,21 +9274,6 @@ export const getManagedService = <ThrowOnError extends boolean = true>(options: 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed service-update 9994 \
- * --service_type url \
- * --label prod-1 \
- * --address "https://example.org" \
- * --timeout 30 \
- * --body "it worked" \
- * --consultation_group on-call \
- * --notes "The service name is my-cool-application" \
- * --credentials 9991
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11579,13 +9304,6 @@ export const putManagedService = <ThrowOnError extends boolean = true>(options: 
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed service-disable 9994
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postDisableManagedService = <ThrowOnError extends boolean = true>(options: Options<PostDisableManagedServiceData, ThrowOnError>) => (options.client ?? client).post<PostDisableManagedServiceResponses, PostDisableManagedServiceErrors, ThrowOnError, 'data'>({
@@ -11610,13 +9328,6 @@ export const postDisableManagedService = <ThrowOnError extends boolean = true>(o
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed service-enable 9994
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11649,13 +9360,6 @@ export const postEnableManagedService = <ThrowOnError extends boolean = true>(op
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli managed stats-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getManagedStats = <ThrowOnError extends boolean = true>(options?: Options<GetManagedStatsData, ThrowOnError>) => (options?.client ?? client).get<GetManagedStatsResponses, GetManagedStatsErrors, ThrowOnError, 'data'>({
@@ -11683,13 +9387,6 @@ export const getManagedStats = <ThrowOnError extends boolean = true>(options?: O
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts channels-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNotificationChannels = <ThrowOnError extends boolean = true>(options?: Options<GetNotificationChannelsData, ThrowOnError>) => (options?.client ?? client).get<GetNotificationChannelsResponses, GetNotificationChannelsErrors, ThrowOnError, 'data'>({
@@ -11712,17 +9409,6 @@ export const getNotificationChannels = <ThrowOnError extends boolean = true>(opt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts channels-create
- * --label Email channel for Managed Database alerts \
- * --channel_type email \
- * --details.email.usernames johndoe \
- * --details.email.usernames janedoe
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11782,13 +9468,6 @@ export const verifyNotificationChannel = <ThrowOnError extends boolean = true>(o
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts channels-delete 754
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteNotificationChannel = <ThrowOnError extends boolean = true>(options: Options<DeleteNotificationChannelData, ThrowOnError>) => (options.client ?? client).delete<DeleteNotificationChannelResponses, DeleteNotificationChannelErrors, ThrowOnError, 'data'>({
@@ -11811,13 +9490,6 @@ export const deleteNotificationChannel = <ThrowOnError extends boolean = true>(o
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts channels-view 754
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11852,16 +9524,6 @@ export const getNotificationChannel = <ThrowOnError extends boolean = true>(opti
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts channels-update 754
- * --details.email.usernames johndoe /
- * --details.email.usernames janedoe /
- * --details.email.usernames bobdoe
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putNotificationChannel = <ThrowOnError extends boolean = true>(options: Options<PutNotificationChannelData, ThrowOnError>) => (options.client ?? client).put<PutNotificationChannelResponses, PutNotificationChannelErrors, ThrowOnError, 'data'>({
@@ -11888,13 +9550,6 @@ export const putNotificationChannel = <ThrowOnError extends boolean = true>(opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts channels-alerts-list 754
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11923,13 +9578,6 @@ export const getNotificationChannelAlerts = <ThrowOnError extends boolean = true
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts definitions-list-all
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getAlertDefinitions = <ThrowOnError extends boolean = true>(options?: Options<GetAlertDefinitionsData, ThrowOnError>) => (options?.client ?? client).get<GetAlertDefinitionsResponses, GetAlertDefinitionsErrors, ThrowOnError, 'data'>({
@@ -11956,13 +9604,6 @@ export const getAlertDefinitions = <ThrowOnError extends boolean = true>(options
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli monitor dashboards-list-all
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11991,13 +9632,6 @@ export const getDashboardsAll = <ThrowOnError extends boolean = true>(options?: 
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli monitor dashboards-view 1
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDashboardsById = <ThrowOnError extends boolean = true>(options: Options<GetDashboardsByIdData, ThrowOnError>) => (options.client ?? client).get<GetDashboardsByIdResponses, GetDashboardsByIdErrors, ThrowOnError, 'data'>({
@@ -12024,13 +9658,6 @@ export const getDashboardsById = <ThrowOnError extends boolean = true>(options: 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli monitor service-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12061,13 +9688,6 @@ export const getMonitorServices = <ThrowOnError extends boolean = true>(options?
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli monitor service-view dbaas
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getMonitorServicesForServiceType = <ThrowOnError extends boolean = true>(options: Options<GetMonitorServicesForServiceTypeData, ThrowOnError>) => (options.client ?? client).get<GetMonitorServicesForServiceTypeResponses, GetMonitorServicesForServiceTypeErrors, ThrowOnError, 'data'>({
@@ -12091,13 +9711,6 @@ export const getMonitorServicesForServiceType = <ThrowOnError extends boolean = 
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts service-definitions-list dbaas
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getAlertDefinitionsForServiceType = <ThrowOnError extends boolean = true>(options: Options<GetAlertDefinitionsForServiceTypeData, ThrowOnError>) => (options.client ?? client).get<GetAlertDefinitionsForServiceTypeResponses, GetAlertDefinitionsForServiceTypeErrors, ThrowOnError, 'data'>({
@@ -12120,22 +9733,6 @@ export const getAlertDefinitionsForServiceType = <ThrowOnError extends boolean =
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts definition-create \
- * --channel_ids 546 \
- * --label CPU usage threshold maximum \
- * --rule_criteria.metric cpu_usage \
- * --rule_criteria.operator gt \
- * --rule_criteria.threshold 80 \
- * --severity 2
- * --trigger_conditions.evaluation_period_seconds 300 \
- * --trigger_conditions.polling_interval_seconds 300 \
- * --trigger_conditions.trigger_occurrences 3 \
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12170,13 +9767,6 @@ export const postAlertDefinitionForServiceType = <ThrowOnError extends boolean =
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts definition-delete dbaas 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteAlertDefinition = <ThrowOnError extends boolean = true>(options: Options<DeleteAlertDefinitionData, ThrowOnError>) => (options.client ?? client).delete<DeleteAlertDefinitionResponses, DeleteAlertDefinitionErrors, ThrowOnError, 'data'>({
@@ -12199,13 +9789,6 @@ export const deleteAlertDefinition = <ThrowOnError extends boolean = true>(optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts definition-view dbaas 457
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12239,15 +9822,6 @@ export const getAlertDefinition = <ThrowOnError extends boolean = true>(options:
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts definition-update dbaas 457 \
- * --status disabled \
- * --label Read-Write Channel (old)
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12288,16 +9862,6 @@ export const putAlertDefinition = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts definition-clone dbaas 457 \
- * --label Read-Write Channel (clone)
- * --description New alert definition cloned from Read-Write Channel
- * --regions us-iad
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postCloneAlertDefinition = <ThrowOnError extends boolean = true>(options: Options<PostCloneAlertDefinitionData, ThrowOnError>) => (options.client ?? client).post<PostCloneAlertDefinitionResponses, PostCloneAlertDefinitionErrors, ThrowOnError, 'data'>({
@@ -12325,13 +9889,6 @@ export const postCloneAlertDefinition = <ThrowOnError extends boolean = true>(op
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli alerts definition-entities-list dbaas 457
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getAlertDefinitionEntities = <ThrowOnError extends boolean = true>(options: Options<GetAlertDefinitionEntitiesData, ThrowOnError>) => (options.client ?? client).get<GetAlertDefinitionEntitiesResponses, GetAlertDefinitionEntitiesErrors, ThrowOnError, 'data'>({
@@ -12358,13 +9915,6 @@ export const getAlertDefinitionEntities = <ThrowOnError extends boolean = true>(
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli monitor dashboards-list dbaas
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12394,13 +9944,6 @@ export const getDashboards = <ThrowOnError extends boolean = true>(options: Opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli monitor metrics-list dbaas
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12456,15 +9999,6 @@ export const postReadMetric = <ThrowOnError extends boolean = true>(options: Opt
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli monitor token-get dbaas \
- * --entity_ids 189690 \
- * --entity_ids 188020 --json
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postGetToken = <ThrowOnError extends boolean = true>(options: Options<PostGetTokenData, ThrowOnError>) => (options.client ?? client).post<PostGetTokenResponses, PostGetTokenErrors, ThrowOnError, 'data'>({
@@ -12491,13 +10025,6 @@ export const postGetToken = <ThrowOnError extends boolean = true>(options: Optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12536,16 +10063,6 @@ export const getStreams = <ThrowOnError extends boolean = true>(options?: Option
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams create \
- * --label Logs stream for Managed Databases \
- * --type audit_logs \
- * --destinations 12345 \
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postStream = <ThrowOnError extends boolean = true>(options: Options<PostStreamData, ThrowOnError>) => (options.client ?? client).post<PostStreamResponses, PostStreamErrors, ThrowOnError, 'data'>({
@@ -12572,13 +10089,6 @@ export const postStream = <ThrowOnError extends boolean = true>(options: Options
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams destinations-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12611,36 +10121,6 @@ export const getDestinations = <ThrowOnError extends boolean = true>(options?: O
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * *CLI - Akamai Object Storage destination*
- *
- * ```shell
- * linode-cli streams destination-create \
- * --label OBJ_logs_destination \
- * --type akamai_object_storage \
- * --details.host primary-bucket-1.us-east-12.linodeobjects.com \
- * --details.bucket_name primary-bucket \
- * --details.path audit-logs \
- * --details.access_key_id 1ABCD23EFG4HIJKLMNO5 \
- * --details.access_key_secret 1aB2CD3e4fgHi5JK6lmnop7qR8STU9VxYzabcdefHh
- * ```
- *
- * *CLI - Custom HTTPS destination*
- *
- * ```shell
- * linode-cli streams destination-create \
- * --label custom_https_logs_destination \
- * --type custom_https \
- * --details.endpoint_url https://my-site.com/log-storage/basicAuth \
- * --details.content_type application/json \
- * --details.data_compression gzip \
- * --details.authentication.type basic \
- * --details.authentication.details.basic_authentication_user John_Q \
- * --details.authentication.details.basic_authentication_password C0mPl3X_p@$$w0Rd
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postDestination = <ThrowOnError extends boolean = true>(options: Options<PostDestinationData, ThrowOnError>) => (options.client ?? client).post<PostDestinationResponses, PostDestinationErrors, ThrowOnError, 'data'>({
@@ -12672,13 +10152,6 @@ export const postDestination = <ThrowOnError extends boolean = true>(options: Op
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams destination-delete 456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteDestination = <ThrowOnError extends boolean = true>(options: Options<DeleteDestinationData, ThrowOnError>) => (options.client ?? client).delete<DeleteDestinationResponses, DeleteDestinationErrors, ThrowOnError, 'data'>({
@@ -12701,13 +10174,6 @@ export const deleteDestination = <ThrowOnError extends boolean = true>(options: 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams destination-view 456
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12736,19 +10202,6 @@ export const getDestination = <ThrowOnError extends boolean = true>(options: Opt
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams destination-update 456  \
- * --label New destination for Managed Database logs \
- * --details.host secondary-bucket-1.us-east-12.linodeobjects.com \
- * --details.bucket_name secondary-bucket \
- * --details.region us-east \
- * --details.path audit-logs \
- * --details.access_key_id 456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putDestination = <ThrowOnError extends boolean = true>(options: Options<PutDestinationData, ThrowOnError>) => (options.client ?? client).put<PutDestinationResponses, PutDestinationErrors, ThrowOnError, 'data'>({
@@ -12776,13 +10229,6 @@ export const putDestination = <ThrowOnError extends boolean = true>(options: Opt
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams destination-history-view 456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getDestinationHistory = <ThrowOnError extends boolean = true>(options: Options<GetDestinationHistoryData, ThrowOnError>) => (options.client ?? client).get<GetDestinationHistoryResponses, GetDestinationHistoryErrors, ThrowOnError, 'data'>({
@@ -12806,13 +10252,6 @@ export const getDestinationHistory = <ThrowOnError extends boolean = true>(optio
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams delete 890
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteStream = <ThrowOnError extends boolean = true>(options: Options<DeleteStreamData, ThrowOnError>) => (options.client ?? client).delete<DeleteStreamResponses, DeleteStreamErrors, ThrowOnError, 'data'>({
@@ -12835,13 +10274,6 @@ export const deleteStream = <ThrowOnError extends boolean = true>(options: Optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `monitor:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams view 890
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12870,16 +10302,6 @@ export const getStream = <ThrowOnError extends boolean = true>(options: Options<
  *
  * - Scopes: `monitor:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams update 890 \
- * --label Logs stream for Managed Databases \
- * --status inactive \
- * --destinations 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putStream = <ThrowOnError extends boolean = true>(options: Options<PutStreamData, ThrowOnError>) => (options.client ?? client).put<PutStreamResponses, PutStreamErrors, ThrowOnError, 'data'>({
@@ -12907,13 +10329,6 @@ export const putStream = <ThrowOnError extends boolean = true>(options: Options<
  *
  * - Scopes: `monitor:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli streams history-view 456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getStreamHistory = <ThrowOnError extends boolean = true>(options: Options<GetStreamHistoryData, ThrowOnError>) => (options.client ?? client).get<GetStreamHistoryResponses, GetStreamHistoryErrors, ThrowOnError, 'data'>({
@@ -12934,13 +10349,6 @@ export const getStreamHistory = <ThrowOnError extends boolean = true>(options: O
  * To call this operation, you need the following:
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli network-transfer prices
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -12965,13 +10373,6 @@ export const getNetworkTransferPrices = <ThrowOnError extends boolean = true>(op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13020,18 +10421,6 @@ export const getFirewalls = <ThrowOnError extends boolean = true>(options?: Opti
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls create \
- * --label example-firewall \
- * --rules.outbound_policy ACCEPT \
- * --rules.inbound_policy DROP \
- * --rules.inbound '[{"protocol": "TCP", "ports": "22, 80, 8080, 443", "addresses": {"ipv4": ["192.0.2.0/24", "198.51.100.2/32"], "ipv6": ["2001:DB8::/128"]}, "action": "ACCEPT"}]' \
- * --rules.outbound '[{"protocol": "TCP", "ports": "49152-65535", "addresses": {"ipv4": ["192.0.2.0/24", "198.51.100.2/32"],"ipv6": ["2001:DB8::/128"]}, "action": "DROP", "label": "outbound-rule123", "description": "An example outbound rule description."}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postFirewalls = <ThrowOnError extends boolean = true>(options?: Options<PostFirewallsData, ThrowOnError>) => (options?.client ?? client).post<PostFirewallsResponses, PostFirewallsErrors, ThrowOnError, 'data'>({
@@ -13058,13 +10447,6 @@ export const postFirewalls = <ThrowOnError extends boolean = true>(options?: Opt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls rulesets-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13101,17 +10483,6 @@ export const getRulesets = <ThrowOnError extends boolean = true>(options?: Optio
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls ruleset-create \
- * --label ruleset123 \
- * --description rulesetABC \
- * --type "inbound" \
- * --rules '[{"action":"ACCEPT", "description":"ABC-NeT-RuleSet", "protocol": "TCP", "ports": "22-24, 80, 443", "addresses": {"ipv4": ["192.0.2.0/24", "198.51.100.2/32", "pl::vpcs:1234", "pl::vpcs:<current>"], "ipv6": ["2001:DB8::/128", "pl::vpcs:1234", "pl::vpcs:<current>"]}}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postRuleset = <ThrowOnError extends boolean = true>(options?: Options<PostRulesetData, ThrowOnError>) => (options?.client ?? client).post<PostRulesetResponses, PostRulesetErrors, ThrowOnError, 'data'>({
@@ -13141,13 +10512,6 @@ export const postRuleset = <ThrowOnError extends boolean = true>(options?: Optio
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls ruleset-delete 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteRuleset = <ThrowOnError extends boolean = true>(options: Options<DeleteRulesetData, ThrowOnError>) => (options.client ?? client).delete<DeleteRulesetResponses, DeleteRulesetErrors, ThrowOnError, 'data'>({
@@ -13170,14 +10534,6 @@ export const deleteRuleset = <ThrowOnError extends boolean = true>(options: Opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls ruleset-view \
- * 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13208,16 +10564,6 @@ export const getRuleset = <ThrowOnError extends boolean = true>(options: Options
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls ruleset-update 123 \
- * --label ruleset123 \
- * --description rulesetABC \
- * --rules '[{"action":"ACCEPT", "description":"ABC-NeT-RuleSet", "protocol": "TCP", "ports": "22-24, 80, 443, 6443", "addresses": {"ipv4": ["192.0.2.0/24", "198.51.100.2/32", "pl::vpcs:1234", "pl::vpcs:<current>"], "ipv6": ["2001:DB8::/128", "pl::vpcs:1234", "pl::vpcs:<current>"]}}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putRuleset = <ThrowOnError extends boolean = true>(options: Options<PutRulesetData, ThrowOnError>) => (options.client ?? client).put<PutRulesetResponses, PutRulesetErrors, ThrowOnError, 'data'>({
@@ -13246,13 +10592,6 @@ export const putRuleset = <ThrowOnError extends boolean = true>(options: Options
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls firewall-settings-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13293,17 +10632,6 @@ export const getFirewallSettings = <ThrowOnError extends boolean = true>(options
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls firewall-settings-update \
- * --default_firewall_ids.vpc_interface 1 \
- * --default_firewall_ids.public_interface 2 \
- * --default_firewall_ids.nodebalancer 3 \
- * --default_firewall_ids.linode 5
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putFirewallSettings = <ThrowOnError extends boolean = true>(options: Options<PutFirewallSettingsData, ThrowOnError>) => (options.client ?? client).put<PutFirewallSettingsResponses, PutFirewallSettingsErrors, ThrowOnError, 'data'>({
@@ -13332,13 +10660,6 @@ export const putFirewallSettings = <ThrowOnError extends boolean = true>(options
  *
  * - Scopes: `firewall:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls templates-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getFirewallTemplates = <ThrowOnError extends boolean = true>(options?: Options<GetFirewallTemplatesData, ThrowOnError>) => (options?.client ?? client).get<GetFirewallTemplatesResponses, GetFirewallTemplatesErrors, ThrowOnError, 'data'>({
@@ -13366,13 +10687,6 @@ export const getFirewallTemplates = <ThrowOnError extends boolean = true>(option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls template-view vpc
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13405,13 +10719,6 @@ export const getFirewallTemplate = <ThrowOnError extends boolean = true>(options
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls delete 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteFirewall = <ThrowOnError extends boolean = true>(options: Options<DeleteFirewallData, ThrowOnError>) => (options.client ?? client).delete<DeleteFirewallResponses, DeleteFirewallErrors, ThrowOnError, 'data'>({
@@ -13436,13 +10743,6 @@ export const deleteFirewall = <ThrowOnError extends boolean = true>(options: Opt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13483,14 +10783,6 @@ export const getFirewall = <ThrowOnError extends boolean = true>(options: Option
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls update 123 \
- * --status disabled
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putFirewall = <ThrowOnError extends boolean = true>(options: Options<PutFirewallData, ThrowOnError>) => (options.client ?? client).put<PutFirewallResponses, PutFirewallErrors, ThrowOnError, 'data'>({
@@ -13519,13 +10811,6 @@ export const putFirewall = <ThrowOnError extends boolean = true>(options: Option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls devices-list 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13569,15 +10854,6 @@ export const getFirewallDevices = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls device-create 123 \
- * --id 456 \
- * --type "linode"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postFirewallDevice = <ThrowOnError extends boolean = true>(options: Options<PostFirewallDeviceData, ThrowOnError>) => (options.client ?? client).post<PostFirewallDeviceResponses, PostFirewallDeviceErrors, ThrowOnError, 'data'>({
@@ -13611,13 +10887,6 @@ export const postFirewallDevice = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls device-delete 123 456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteFirewallDevice = <ThrowOnError extends boolean = true>(options: Options<DeleteFirewallDeviceData, ThrowOnError>) => (options.client ?? client).delete<DeleteFirewallDeviceResponses, DeleteFirewallDeviceErrors, ThrowOnError, 'data'>({
@@ -13642,14 +10911,6 @@ export const deleteFirewallDevice = <ThrowOnError extends boolean = true>(option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls device-view \
- * 123 456
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13676,13 +10937,6 @@ export const getFirewallDevice = <ThrowOnError extends boolean = true>(options: 
  *
  * - Scopes: `firewall:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls versions-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getFirewallRuleVersions = <ThrowOnError extends boolean = true>(options: Options<GetFirewallRuleVersionsData, ThrowOnError>) => (options.client ?? client).get<GetFirewallRuleVersionsResponses, GetFirewallRuleVersionsErrors, ThrowOnError, 'data'>({
@@ -13705,14 +10959,6 @@ export const getFirewallRuleVersions = <ThrowOnError extends boolean = true>(opt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls version-view \
- * 123 2
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13738,13 +10984,6 @@ export const getFirewallRuleVersion = <ThrowOnError extends boolean = true>(opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `firewall:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls rules-list 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13775,15 +11014,6 @@ export const getFirewallRules = <ThrowOnError extends boolean = true>(options: O
  *
  * - Scopes: `firewall:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls rules-update 123 \
- * --inbound '[{"action":"ACCEPT", "protocol": "TCP", "ports": "22, 80, 8080, 443", "addresses": {"ipv4": ["192.0.2.0/24", "198.51.100.2/32"], "ipv6": ["2001:DB8::/128"]}}]' \
- * --outbound '[{"action":"DROP","protocol": "TCP", "ports": "49152-65535", "addresses": {"ipv4": ["192.0.2.0/24", "198.51.100.2/32"], "ipv6": ["2001:DB8::/128"]}}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putFirewallRules = <ThrowOnError extends boolean = true>(options: Options<PutFirewallRulesData, ThrowOnError>) => (options.client ?? client).put<PutFirewallRulesResponses, PutFirewallRulesErrors, ThrowOnError, 'data'>({
@@ -13811,13 +11041,6 @@ export const putFirewallRules = <ThrowOnError extends boolean = true>(options: O
  *
  * - Scopes: `firewall:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli firewalls rules expansion-view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getExpandedFirewallRules = <ThrowOnError extends boolean = true>(options: Options<GetExpandedFirewallRulesData, ThrowOnError>) => (options.client ?? client).get<GetExpandedFirewallRulesResponses, GetExpandedFirewallRulesErrors, ThrowOnError, 'data'>({
@@ -13844,13 +11067,6 @@ export const getExpandedFirewallRules = <ThrowOnError extends boolean = true>(op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking ips-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13882,29 +11098,6 @@ export const getIps = <ThrowOnError extends boolean = true>(options?: Options<Ge
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_write`
- *
- *
- * **CLI**
- *
- * *CLI example - Ephemeral IP*
- *
- * ```shell
- * linode-cli networking ip-add \
- * --type ipv4 \
- * --public false \
- * --linode_id 123
- * ```
- *
- * *CLI example - Reserved IP*
- *
- * ```shell
- * linode-cli networking ip-add \
- * --type ipv4 \
- * --public true \
- * --linode_id 123 \
- * --reserved true \
- * --region us-east
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -13955,18 +11148,6 @@ export const postAllocateIp = <ThrowOnError extends boolean = true>(options: Opt
  *
  * - Scopes: `ips:read_write, linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking ip-assign \
- * --region us-east \
- * --assignments.address 192.0.2.1 \
- * --assignments.linode_id 123 \
- * --assignments.address 2001:db8:3c4d:15::/64 \
- * --assignments.linode_id 234
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postAssignIps = <ThrowOnError extends boolean = true>(options: Options<PostAssignIpsData, ThrowOnError>) => (options.client ?? client).post<PostAssignIpsResponses, PostAssignIpsErrors, ThrowOnError, 'data'>({
@@ -14004,16 +11185,6 @@ export const postAssignIps = <ThrowOnError extends boolean = true>(options: Opti
  *
  * - Scopes: `ips:read_write, linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking ip-share \
- * --linode_id 123 \
- * --ips 192.0.2.1 \
- * --ips 2001:db8:3c4d:15::
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postShareIps = <ThrowOnError extends boolean = true>(options: Options<PostShareIpsData, ThrowOnError>) => (options.client ?? client).post<PostShareIpsResponses, PostShareIpsErrors, ThrowOnError, 'data'>({
@@ -14040,13 +11211,6 @@ export const postShareIps = <ThrowOnError extends boolean = true>(options: Optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking ip-view 97.107.143.141
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14081,16 +11245,6 @@ export const getIp = <ThrowOnError extends boolean = true>(options: Options<GetI
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking ip-update \
- * 203.0.113.1 \
- * --rdns "test.example.org" \
- * --reserved true
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14198,13 +11352,6 @@ export const postShareIpv4S = <ThrowOnError extends boolean = true>(options: Opt
  *
  * - Scopes: `ips:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking v6-pools
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getIpv6Pools = <ThrowOnError extends boolean = true>(options?: Options<GetIpv6PoolsData, ThrowOnError>) => (options?.client ?? client).get<GetIpv6PoolsResponses, GetIpv6PoolsErrors, ThrowOnError, 'data'>({
@@ -14233,13 +11380,6 @@ export const getIpv6Pools = <ThrowOnError extends boolean = true>(options?: Opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking v6-ranges
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14276,15 +11416,6 @@ export const getIpv6Ranges = <ThrowOnError extends boolean = true>(options?: Opt
  *
  * - Scopes: `ips:read_write, linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking v6-range-create \
- * --linode_id 123 \
- * --prefix_length 64
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postIpv6Range = <ThrowOnError extends boolean = true>(options: Options<PostIpv6RangeData, ThrowOnError>) => (options.client ?? client).post<PostIpv6RangeResponses, PostIpv6RangeErrors, ThrowOnError, 'data'>({
@@ -14316,13 +11447,6 @@ export const postIpv6Range = <ThrowOnError extends boolean = true>(options: Opti
  *
  * - Scopes: `ips:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking v6-range-delete 2001:0db8::
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteIpv6Range = <ThrowOnError extends boolean = true>(options: Options<DeleteIpv6RangeData, ThrowOnError>) => (options.client ?? client).delete<DeleteIpv6RangeResponses, DeleteIpv6RangeErrors, ThrowOnError, 'data'>({
@@ -14346,13 +11470,6 @@ export const deleteIpv6Range = <ThrowOnError extends boolean = true>(options: Op
  *
  * - Scopes: `ips:read`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking v6-range-view 2001:0db8::
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getIpv6Range = <ThrowOnError extends boolean = true>(options: Options<GetIpv6RangeData, ThrowOnError>) => (options.client ?? client).get<GetIpv6RangeResponses, GetIpv6RangeErrors, ThrowOnError, 'data'>({
@@ -14375,13 +11492,6 @@ export const getIpv6Range = <ThrowOnError extends boolean = true>(options: Optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `natgateways:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14407,15 +11517,6 @@ export const getNatgateways = <ThrowOnError extends boolean = true>(options?: Op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `natgateways:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways create \
- * --region us-east \
- * --label nat-gateway-vpc1
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14444,13 +11545,6 @@ export const postNatgateways = <ThrowOnError extends boolean = true>(options: Op
  *
  * - Scopes: `natgateways:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways settings view
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNatgatewaySettings = <ThrowOnError extends boolean = true>(options?: Options<GetNatgatewaySettingsData, ThrowOnError>) => (options?.client ?? client).get<GetNatgatewaySettingsResponses, GetNatgatewaySettingsErrors, ThrowOnError, 'data'>({
@@ -14473,13 +11567,6 @@ export const getNatgatewaySettings = <ThrowOnError extends boolean = true>(optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `natgateways:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways types-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14508,13 +11595,6 @@ export const getNatgatewayTypes = <ThrowOnError extends boolean = true>(options?
  *
  * - Scopes: `natgateways:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways delete 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteNatgateway = <ThrowOnError extends boolean = true>(options: Options<DeleteNatgatewayData, ThrowOnError>) => (options.client ?? client).delete<DeleteNatgatewayResponses, DeleteNatgatewayErrors, ThrowOnError, 'data'>({
@@ -14538,13 +11618,6 @@ export const deleteNatgateway = <ThrowOnError extends boolean = true>(options: O
  *
  * - Scopes: `natgateways:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNatgateway = <ThrowOnError extends boolean = true>(options: Options<GetNatgatewayData, ThrowOnError>) => (options.client ?? client).get<GetNatgatewayResponses, GetNatgatewayErrors, ThrowOnError, 'data'>({
@@ -14567,14 +11640,6 @@ export const getNatgateway = <ThrowOnError extends boolean = true>(options: Opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `natgateways:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways update 123 \
- * --label natgateway-vpc1
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14603,14 +11668,6 @@ export const putNatgateway = <ThrowOnError extends boolean = true>(options: Opti
  *
  * - Scopes: `natgateways:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways address-list \
- * --id 43
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNatgatewayAddresses = <ThrowOnError extends boolean = true>(options: Options<GetNatgatewayAddressesData, ThrowOnError>) => (options.client ?? client).get<GetNatgatewayAddressesResponses, GetNatgatewayAddressesErrors, ThrowOnError, 'data'>({
@@ -14638,15 +11695,6 @@ export const getNatgatewayAddresses = <ThrowOnError extends boolean = true>(opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `natgateways:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways address-add \
- * --id 123 \
- * --address 203.0.113.44
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14679,15 +11727,6 @@ export const postNatgatewayAddress = <ThrowOnError extends boolean = true>(optio
  *
  * - Scopes: `natgateways:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways address-remove \
- * --id 123 \
- * --address 203.0.113.44
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteNatgatewayAddress = <ThrowOnError extends boolean = true>(options: Options<DeleteNatgatewayAddressData, ThrowOnError>) => (options.client ?? client).delete<DeleteNatgatewayAddressResponses, DeleteNatgatewayAddressErrors, ThrowOnError, 'data'>({
@@ -14710,15 +11749,6 @@ export const deleteNatgatewayAddress = <ThrowOnError extends boolean = true>(opt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `natgateways:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways address-view \
- * --id 123 \
- * --address 203.0.113.43
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14743,15 +11773,6 @@ export const getNatgatewayAddress = <ThrowOnError extends boolean = true>(option
  *
  * - Scopes: `natgateways:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways address-interfaces-list \
- * --id 123 \
- * --address 203.0.113.43
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNatgatewayAddressInterfaces = <ThrowOnError extends boolean = true>(options: Options<GetNatgatewayAddressInterfacesData, ThrowOnError>) => (options.client ?? client).get<GetNatgatewayAddressInterfacesResponses, GetNatgatewayAddressInterfacesErrors, ThrowOnError, 'data'>({
@@ -14774,14 +11795,6 @@ export const getNatgatewayAddressInterfaces = <ThrowOnError extends boolean = tr
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `natgateways:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli natgateways interfaces-list \
- * --id 42
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14832,13 +11845,6 @@ export const getNatgatewayInterfaces = <ThrowOnError extends boolean = true>(opt
  *
  * - Scopes: `firewall:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli prefixlists list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getPrefixlists = <ThrowOnError extends boolean = true>(options?: Options<GetPrefixlistsData, ThrowOnError>) => (options?.client ?? client).get<GetPrefixlistsResponses, GetPrefixlistsErrors, ThrowOnError, 'data'>({
@@ -14888,13 +11894,6 @@ export const getPrefixlists = <ThrowOnError extends boolean = true>(options?: Op
  *
  * - Scopes: `prefixlist:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli  prefixlists view 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getPrefixlist = <ThrowOnError extends boolean = true>(options: Options<GetPrefixlistData, ThrowOnError>) => (options.client ?? client).get<GetPrefixlistResponses, GetPrefixlistErrors, ThrowOnError, 'data'>({
@@ -14917,13 +11916,6 @@ export const getPrefixlist = <ThrowOnError extends boolean = true>(options: Opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking reserved-ips-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14954,15 +11946,6 @@ export const getReservedIps = <ThrowOnError extends boolean = true>(options?: Op
  *
  * - Scopes: `ips:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking reserved-ip-add \
- * --region us-east \
- * --tags NB1,Linode1
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postReservedIp = <ThrowOnError extends boolean = true>(options: Options<PostReservedIpData, ThrowOnError>) => (options.client ?? client).post<PostReservedIpResponses, PostReservedIpErrors, ThrowOnError, 'data'>({
@@ -14989,13 +11972,6 @@ export const postReservedIp = <ThrowOnError extends boolean = true>(options: Opt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking reserved-ip-types-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15026,14 +12002,6 @@ export const getReservedIpTypes = <ThrowOnError extends boolean = true>(options?
  *
  * - Scopes: `ips:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking reserved-ip-delete \
- * 192.107.143.141
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteReservedIp = <ThrowOnError extends boolean = true>(options: Options<DeleteReservedIpData, ThrowOnError>) => (options.client ?? client).delete<DeleteReservedIpResponses, DeleteReservedIpErrors, ThrowOnError, 'data'>({
@@ -15057,13 +12025,6 @@ export const deleteReservedIp = <ThrowOnError extends boolean = true>(options: O
  *
  * - Scopes: `ips:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking reserved-ip-view 192.107.143.141
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getReservedIp = <ThrowOnError extends boolean = true>(options: Options<GetReservedIpData, ThrowOnError>) => (options.client ?? client).get<GetReservedIpResponses, GetReservedIpErrors, ThrowOnError, 'data'>({
@@ -15086,15 +12047,6 @@ export const getReservedIp = <ThrowOnError extends boolean = true>(options: Opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli networking reserved-ip-update \
- * 192.107.143.141 \
- * --tags NB2, Linode2
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15143,13 +12095,6 @@ export const putReservedIp = <ThrowOnError extends boolean = true>(options: Opti
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vlans list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVlans = <ThrowOnError extends boolean = true>(options?: Options<GetVlansData, ThrowOnError>) => (options?.client ?? client).get<GetVlansResponses, GetVlansErrors, ThrowOnError, 'data'>({
@@ -15184,13 +12129,6 @@ export const getVlans = <ThrowOnError extends boolean = true>(options?: Options<
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vlans delete $regionId $label
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteVlan = <ThrowOnError extends boolean = true>(options: Options<DeleteVlanData, ThrowOnError>) => (options.client ?? client).delete<DeleteVlanResponses, DeleteVlanErrors, ThrowOnError, 'data'>({
@@ -15215,13 +12153,6 @@ export const deleteVlan = <ThrowOnError extends boolean = true>(options: Options
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15268,19 +12199,6 @@ export const getNodeBalancers = <ThrowOnError extends boolean = true>(options?: 
  *
  * - Scopes: `nodebalancers:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers create \
- * --region us-east \
- * --label balancer12345 \
- * --backend_connectivity legacy \
- * --type common \
- * --ipv4 "192.0.2.141" \
- * --client_conn_throttle 0
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postNodeBalancer = <ThrowOnError extends boolean = true>(options: Options<PostNodeBalancerData, ThrowOnError>) => (options.client ?? client).post<PostNodeBalancerResponses, PostNodeBalancerErrors, ThrowOnError, 'data'>({
@@ -15305,13 +12223,6 @@ export const postNodeBalancer = <ThrowOnError extends boolean = true>(options: O
  * To call this operation, you need the following:
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers types
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15345,13 +12256,6 @@ export const getNodeBalancerTypes = <ThrowOnError extends boolean = true>(option
  *
  * - Scopes: `nodebalancers:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers delete 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteNodeBalancer = <ThrowOnError extends boolean = true>(options: Options<DeleteNodeBalancerData, ThrowOnError>) => (options.client ?? client).delete<DeleteNodeBalancerResponses, DeleteNodeBalancerErrors, ThrowOnError, 'data'>({
@@ -15376,13 +12280,6 @@ export const deleteNodeBalancer = <ThrowOnError extends boolean = true>(options:
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers view 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15412,15 +12309,6 @@ export const getNodeBalancer = <ThrowOnError extends boolean = true>(options: Op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers update 12345 \
- * --label balancer12345 \
- * --client_conn_throttle 0
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15453,13 +12341,6 @@ export const putNodeBalancer = <ThrowOnError extends boolean = true>(options: Op
  *
  * - Scopes: `nodebalancers:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers backend-acl-view $nodeBalancerId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNodeBalancerBackendAcl = <ThrowOnError extends boolean = true>(options: Options<GetNodeBalancerBackendAclData, ThrowOnError>) => (options.client ?? client).get<GetNodeBalancerBackendAclResponses, GetNodeBalancerBackendAclErrors, ThrowOnError, 'data'>({
@@ -15486,13 +12367,6 @@ export const getNodeBalancerBackendAcl = <ThrowOnError extends boolean = true>(o
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers configs-list 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15524,84 +12398,6 @@ export const getNodeBalancerConfigs = <ThrowOnError extends boolean = true>(opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_write`
- *
- *
- * **CLI**
- *
- * *HTTPS*
- *
- * ```shell
- * linode-cli nodebalancers config-create 12345 \
- * --port 443 \
- * --protocol https \
- * --algorithm roundrobin \
- * --stickiness http_cookie \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works" \
- * --check_passive true \
- * --proxy_protocol "none" \
- * --ssl_cert "-----BEGIN CERTIFICATE-----
- * CERTIFICATE_INFORMATION
- * -----END CERTIFICATE-----" \
- * --ssl_key "-----BEGIN PRIVATE KEY-----
- * PRIVATE_KEY_INFORMATION
- * -----END PRIVATE KEY-----" \
- * --cipher_suite recommended
- * ```
- *
- * *UDP*
- *
- * ```shell
- * linode-cli nodebalancers config-create 12345 \
- * --port 80 \
- * --protocol udp \
- * --algorithm ring_hash \
- * --stickiness session \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works" \
- * --udp_check_port 80
- * ```
- *
- * *TCP*
- *
- * ```shell
- * linode-cli nodebalancers config-create 12345 \
- * --port 80 \
- * --protocol tcp \
- * --algorithm roundrobin \
- * --stickiness none \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works" \
- * --proxy_protocol "v2"
- * ```
- *
- * *HTTP*
- *
- * ```shell
- * linode-cli nodebalancers config-create 12345 \
- * --port 440 \
- * --protocol http \
- * --algorithm roundrobin \
- * --stickiness http_cookie \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15638,14 +12434,6 @@ export const postNodeBalancerConfig = <ThrowOnError extends boolean = true>(opti
  *
  * - Scopes: `nodebalancers:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers config-delete \
- * 12345 4567
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteNodeBalancerConfig = <ThrowOnError extends boolean = true>(options: Options<DeleteNodeBalancerConfigData, ThrowOnError>) => (options.client ?? client).delete<DeleteNodeBalancerConfigResponses, DeleteNodeBalancerConfigErrors, ThrowOnError, 'data'>({
@@ -15670,14 +12458,6 @@ export const deleteNodeBalancerConfig = <ThrowOnError extends boolean = true>(op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers config-view \
- * 12345 4567
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15708,89 +12488,6 @@ export const getNodeBalancerConfig = <ThrowOnError extends boolean = true>(optio
  *
  * - Scopes: `nodebalancers:read_write`
  *
- *
- * **CLI**
- *
- * *HTTPS*
- *
- * ```shell
- * linode-cli nodebalancers config-update \
- * 12345 4567 \
- * --port 443 \
- * --protocol https \
- * --algorithm roundrobin \
- * --stickiness http_cookie \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works" \
- * --check_passive true \
- * --proxy_protocol "none" \
- * --ssl_cert "-----BEGIN CERTIFICATE-----
- * CERTIFICATE_INFORMATION
- * -----END CERTIFICATE-----" \
- * --ssl_key "-----BEGIN PRIVATE KEY-----
- * PRIVATE_KEY_INFORMATION
- * -----END PRIVATE KEY-----" \
- * --cipher_suite recommended
- * ```
- *
- * *UDP*
- *
- * ```shell
- * linode-cli nodebalancers config-update \
- * 12345 4567 \
- * --port 80 \
- * --protocol udp \
- * --algorithm ring_hash \
- * --stickiness session \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works" \
- * --udp_check_port 80
- * ```
- *
- * *TCP*
- *
- * ```shell
- * linode-cli nodebalancers config-update \
- * 12345 4567 \
- * --port 80 \
- * --protocol tcp \
- * --algorithm roundrobin \
- * --stickiness none \
- * --stickiness http_cookie \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works" \
- * --proxy_protocol "v2"
- * ```
- *
- * *HTTP*
- *
- * ```shell
- * linode-cli nodebalancers config-update \
- * 12345 4567 \
- * --port 440 \
- * --protocol http \
- * --algorithm roundrobin \
- * --stickiness http_cookie \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putNodeBalancerConfig = <ThrowOnError extends boolean = true>(options: Options<PutNodeBalancerConfigData, ThrowOnError>) => (options.client ?? client).put<PutNodeBalancerConfigResponses, PutNodeBalancerConfigErrors, ThrowOnError, 'data'>({
@@ -15819,13 +12516,6 @@ export const putNodeBalancerConfig = <ThrowOnError extends boolean = true>(optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers nodes-list 12345 4567
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15862,31 +12552,6 @@ export const getNodeBalancerConfigNodes = <ThrowOnError extends boolean = true>(
  *
  * - Scopes: `nodebalancers:read_write`
  *
- *
- * **CLI**
- *
- * *TCP, HTTP, HTTPS*
- *
- * ```shell
- * linode-cli nodebalancers node-create \
- * 12345 4567 \
- * --address 10.0.0.45:80 \
- * --label node54321 \
- * --weight 50 \
- * --mode accept \
- * --subnet_id 1
- * ```
- *
- * *UDP*
- *
- * ```shell
- * linode-cli nodebalancers node-create \
- * 12345 4567 \
- * --address 192.168.210.120:80 \
- * --label node54321 \
- * --weight 50
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postNodeBalancerNode = <ThrowOnError extends boolean = true>(options: Options<PostNodeBalancerNodeData, ThrowOnError>) => (options.client ?? client).post<PostNodeBalancerNodeResponses, PostNodeBalancerNodeErrors, ThrowOnError, 'data'>({
@@ -15920,14 +12585,6 @@ export const postNodeBalancerNode = <ThrowOnError extends boolean = true>(option
  *
  * - Scopes: `nodebalancers:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers node-delete \
- * 12345 4567 54321
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteNodeBalancerConfigNode = <ThrowOnError extends boolean = true>(options: Options<DeleteNodeBalancerConfigNodeData, ThrowOnError>) => (options.client ?? client).delete<DeleteNodeBalancerConfigNodeResponses, DeleteNodeBalancerConfigNodeErrors, ThrowOnError, 'data'>({
@@ -15952,13 +12609,6 @@ export const deleteNodeBalancerConfigNode = <ThrowOnError extends boolean = true
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers node-view 12345 4567 54321
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15992,30 +12642,6 @@ export const getNodeBalancerNode = <ThrowOnError extends boolean = true>(options
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_write`
- *
- *
- * **CLI**
- *
- * *TCP, HTTP, HTTPS*
- *
- * ```shell
- * linode-cli nodebalancers node-update \
- * 12345 4567 54321 \
- * --address 192.168.210.120:80 \
- * --label node54321 \
- * --weight 50 \
- * --mode accept
- * ```
- *
- * *UDP*
- *
- * ```shell
- * linode-cli nodebalancers node-create \
- * 12345 4567 \
- * --address 192.168.210.120:80 \
- * --label node54321 \
- * --weight 50
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -16058,87 +12684,6 @@ export const putNodeBalancerNode = <ThrowOnError extends boolean = true>(options
  *
  * - Scopes: `nodebalancers:read_write`
  *
- *
- * **CLI**
- *
- * *HTTPS*
- *
- * ```shell
- * linode-cli nodebalancers config-rebuild \
- * 12345 4567 \
- * --port 443 \
- * --protocol https \
- * --algorithm roundrobin \
- * --stickiness http_cookie \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works" \
- * --check_passive true \
- * --proxy_protocol "none" \
- * --ssl_cert "-----BEGIN CERTIFICATE-----
- * CERTIFICATE_INFORMATION
- * -----END CERTIFICATE-----" \
- * --ssl_key "-----BEGIN PRIVATE KEY-----
- * PRIVATE_KEY_INFORMATION
- * -----END PRIVATE KEY-----" \
- * --cipher_suite recommended \
- * --nodes.label "node1" --nodes.address "192.168.210.120:80" --nodes.mode "accept" --nodes.weight 50 \
- * --nodes '[{"address":"192.168.210.122:80","label":"node2","weight":50,"mode":"accept"}]' \
- * --nodes '[{"address":"10.0.0.45:80","label":"vpc-node","weight":10,"mode":"accept","subnet_id:1"}]'
- * ```
- *
- * *UDP*
- *
- * ```shell
- * linode-cli nodebalancers config-rebuild \
- * 12345 4567 \
- * --port 80 \
- * --protocol udp \
- * --algorithm ring_hash \
- * --udp_check_port 80 \
- * --nodes.label "node1" --nodes.address "192.168.210.120:80" --nodes.mode "accept" --nodes.weight 50 \
- * --nodes '[{"address":"192.168.210.122:80","label":"node2","weight":50}]' \
- * --nodes '[{"address":"10.0.0.45:80","label":"vpc-node","weight":10,"mode":"accept","subnet_id:1"}]'
- * ```
- *
- * *TCP*
- *
- * ```shell
- * linode-cli nodebalancers config-rebuild \
- * 12345 4567 \
- * --port 80 \
- * --protocol tcp \
- * --algorithm roundrobin \
- * --stickiness none \
- * --proxy_protocol "v2"
- * --nodes.label "node1" --nodes.address "192.168.210.120:80" --nodes.mode "accept" --nodes.weight 50 \
- * --nodes '[{"address":"192.168.210.122:80","label":"node2","weight":50,"mode":"accept"}]' \
- * --nodes '[{"address":"10.0.0.45:80","label":"vpc-node","weight":10,"mode":"accept","subnet_id:1"}]'
- * ```
- *
- * *HTTP*
- *
- * ```shell
- * linode-cli nodebalancers config-rebuild \
- * 12345 4567 \
- * --port 440 \
- * --protocol http \
- * --algorithm roundrobin \
- * --stickiness none \
- * --check http_body \
- * --check_interval 90 \
- * --check_timeout 10 \
- * --check_attempts 3 \
- * --check_path "/test" \
- * --check_body "it works" \
- * --nodes.label "node1" --nodes.address "192.168.210.120:80" --nodes.mode "accept" --nodes.weight 50 \
- * --nodes '[{"address":"192.168.210.122:80","label":"node2","weight":50,"mode":"accept"}]' \
- * --nodes '[{"address":"10.0.0.45:80","label":"vpc-node","weight":10,"mode":"accept","subnet_id:1"}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postRebuildNodeBalancerConfig = <ThrowOnError extends boolean = true>(options: Options<PostRebuildNodeBalancerConfigData, ThrowOnError>) => (options.client ?? client).post<PostRebuildNodeBalancerConfigResponses, PostRebuildNodeBalancerConfigErrors, ThrowOnError, 'data'>({
@@ -16168,13 +12713,6 @@ export const postRebuildNodeBalancerConfig = <ThrowOnError extends boolean = tru
  *
  * - Scopes: `nodebalancers:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers firewalls $nodeBalancerId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNodeBalancerFirewalls = <ThrowOnError extends boolean = true>(options: Options<GetNodeBalancerFirewallsData, ThrowOnError>) => (options.client ?? client).get<GetNodeBalancerFirewallsResponses, GetNodeBalancerFirewallsErrors, ThrowOnError, 'data'>({
@@ -16199,14 +12737,6 @@ export const getNodeBalancerFirewalls = <ThrowOnError extends boolean = true>(op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers firewalls-update 12345 \
- * --firewall_ids '[1234, 4567]'
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -16260,13 +12790,6 @@ export const getNodeBalancerStats = <ThrowOnError extends boolean = true>(option
  *
  * - Scopes: `nodebalancers:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers vpcs-list 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getNodeBalancerVpcs = <ThrowOnError extends boolean = true>(options: Options<GetNodeBalancerVpcsData, ThrowOnError>) => (options.client ?? client).get<GetNodeBalancerVpcsResponses, GetNodeBalancerVpcsErrors, ThrowOnError, 'data'>({
@@ -16291,14 +12814,6 @@ export const getNodeBalancerVpcs = <ThrowOnError extends boolean = true>(options
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `nodebalancers:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli nodebalancers vpcs-view \
- * 12345 7
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -16639,14 +13154,6 @@ export const postObjectStorageObjectUrl = <ThrowOnError extends boolean = true>(
  *
  * - Scopes: `object_storage:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage ssl-delete \
- * us-east-1 example-bucket
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteObjectStorageSsl = <ThrowOnError extends boolean = true>(options: Options<DeleteObjectStorageSslData, ThrowOnError>) => (options.client ?? client).delete<DeleteObjectStorageSslResponses, DeleteObjectStorageSslErrors, ThrowOnError, 'data'>({
@@ -16673,14 +13180,6 @@ export const deleteObjectStorageSsl = <ThrowOnError extends boolean = true>(opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage ssl-view \
- * us-east-1 example-bucket
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -16713,20 +13212,6 @@ export const getObjectStorageSsl = <ThrowOnError extends boolean = true>(options
  *
  * - Scopes: `object_storage:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage ssl-upload \
- * us-east-1 example-bucket \
- * --certificate "-----BEGIN CERTIFICATE-----
- * CERTIFICATE_INFORMATION
- * -----END CERTIFICATE-----" \
- * --private_key "-----BEGIN PRIVATE KEY-----
- * PRIVATE_KEY_INFORMATION
- * -----END PRIVATE KEY-----"
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postObjectStorageSsl = <ThrowOnError extends boolean = true>(options: Options<PostObjectStorageSslData, ThrowOnError>) => (options.client ?? client).post<PostObjectStorageSslResponses, PostObjectStorageSslErrors, ThrowOnError, 'data'>({
@@ -16758,13 +13243,6 @@ export const postObjectStorageSsl = <ThrowOnError extends boolean = true>(option
  *
  * - Scopes: `object_storage:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage cancel
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postCancelObjectStorage = <ThrowOnError extends boolean = true>(options?: Options<PostCancelObjectStorageData, ThrowOnError>) => (options?.client ?? client).post<PostCancelObjectStorageResponses, PostCancelObjectStorageErrors, ThrowOnError, 'data'>({
@@ -16791,13 +13269,6 @@ export const postCancelObjectStorage = <ThrowOnError extends boolean = true>(opt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage clusters-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  *
@@ -16828,13 +13299,6 @@ export const getObjectStorageClusters = <ThrowOnError extends boolean = true>(op
  *
  * - Scopes: `object_storage:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage clusters-view us-east-1
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  *
  * @deprecated
@@ -16859,13 +13323,6 @@ export const getObjectStorageCluster = <ThrowOnError extends boolean = true>(opt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage endpoints
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -16894,13 +13351,6 @@ export const getObjectStorageEndpoints = <ThrowOnError extends boolean = true>(o
  *
  * - Scopes: `object_storage:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage global-quotas-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getObjectStorageGlobalQuotas = <ThrowOnError extends boolean = true>(options?: Options<GetObjectStorageGlobalQuotasData, ThrowOnError>) => (options?.client ?? client).get<GetObjectStorageGlobalQuotasResponses, GetObjectStorageGlobalQuotasErrors, ThrowOnError, 'data'>({
@@ -16923,13 +13373,6 @@ export const getObjectStorageGlobalQuotas = <ThrowOnError extends boolean = true
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage global-quota-view keys
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -16954,13 +13397,6 @@ export const getObjectStorageGlobalQuota = <ThrowOnError extends boolean = true>
  *
  * - Scopes: `object_storage:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage global-quota-usage-view keys
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getObjectStorageGlobalQuotaUsage = <ThrowOnError extends boolean = true>(options: Options<GetObjectStorageGlobalQuotaUsageData, ThrowOnError>) => (options.client ?? client).get<GetObjectStorageGlobalQuotaUsageResponses, GetObjectStorageGlobalQuotaUsageErrors, ThrowOnError, 'data'>({
@@ -16983,13 +13419,6 @@ export const getObjectStorageGlobalQuotaUsage = <ThrowOnError extends boolean = 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage keys-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17032,15 +13461,6 @@ export const getObjectStorageKeys = <ThrowOnError extends boolean = true>(option
  *
  * - Scopes: `object_storage:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage keys-create \
- * --label "my-object-storage-key" \
- * --bucket_access '[{"region": "ap-south", "bucket_name": "bucket-example-1", "permissions": "read_write" }]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postObjectStorageKeys = <ThrowOnError extends boolean = true>(options?: Options<PostObjectStorageKeysData, ThrowOnError>) => (options?.client ?? client).post<PostObjectStorageKeysResponses, PostObjectStorageKeysErrors, ThrowOnError, 'data'>({
@@ -17072,13 +13492,6 @@ export const postObjectStorageKeys = <ThrowOnError extends boolean = true>(optio
  *
  * - Scopes: `object_storage:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage keys-delete 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteObjectStorageKey = <ThrowOnError extends boolean = true>(options: Options<DeleteObjectStorageKeyData, ThrowOnError>) => (options.client ?? client).delete<DeleteObjectStorageKeyResponses, DeleteObjectStorageKeyErrors, ThrowOnError, 'data'>({
@@ -17101,14 +13514,6 @@ export const deleteObjectStorageKey = <ThrowOnError extends boolean = true>(opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage keys-view \
- * --keyId 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17138,15 +13543,6 @@ export const getObjectStorageKey = <ThrowOnError extends boolean = true>(options
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage keys-update \
- * --keyId 12345
- * --label "my-object-storage-key"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17179,13 +13575,6 @@ export const putObjectStorageKey = <ThrowOnError extends boolean = true>(options
  *
  * - Scopes: `object_storage:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage quotas-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getObjectStorageQuotas = <ThrowOnError extends boolean = true>(options?: Options<GetObjectStorageQuotasData, ThrowOnError>) => (options?.client ?? client).get<GetObjectStorageQuotasResponses, GetObjectStorageQuotasErrors, ThrowOnError, 'data'>({
@@ -17208,13 +13597,6 @@ export const getObjectStorageQuotas = <ThrowOnError extends boolean = true>(opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `object_storage:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage quota-view obj-objects-us-ord-1
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17239,13 +13621,6 @@ export const getObjectStorageQuota = <ThrowOnError extends boolean = true>(optio
  *
  * - Scopes: `object_storage:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage quota-usage-view obj-objects-us-ord-1
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getObjectStorageQuotaUsage = <ThrowOnError extends boolean = true>(options: Options<GetObjectStorageQuotaUsageData, ThrowOnError>) => (options.client ?? client).get<GetObjectStorageQuotaUsageResponses, GetObjectStorageQuotaUsageErrors, ThrowOnError, 'data'>({
@@ -17269,13 +13644,6 @@ export const getObjectStorageQuotaUsage = <ThrowOnError extends boolean = true>(
  *
  * - Scopes: `object_storage:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage transfer-view
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getObjectStorageTransfer = <ThrowOnError extends boolean = true>(options?: Options<GetObjectStorageTransferData, ThrowOnError>) => (options?.client ?? client).get<GetObjectStorageTransferResponses, GetObjectStorageTransferErrors, ThrowOnError, 'data'>({
@@ -17289,13 +13657,6 @@ export const getObjectStorageTransfer = <ThrowOnError extends boolean = true>(op
  * List Object Storage types
  *
  * Returns Object Storage types and prices, including any region-specific rates.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli object-storage types
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17322,13 +13683,6 @@ export const getObjectStorageTypes = <ThrowOnError extends boolean = true>(optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli placement groups-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17362,17 +13716,6 @@ export const getPlacementGroups = <ThrowOnError extends boolean = true>(options?
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli placement group-create \
- * --label PG_Miami_failover \
- * --region us-mia \
- * --placement_group_type "anti_affinity:local" \
- * --placement_group_policy strict
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17413,13 +13756,6 @@ export const postPlacementGroup = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli placement group-delete 528
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deletePlacementGroup = <ThrowOnError extends boolean = true>(options: Options<DeletePlacementGroupData, ThrowOnError>) => (options.client ?? client).delete<DeletePlacementGroupResponses, DeletePlacementGroupErrors, ThrowOnError, 'data'>({
@@ -17447,13 +13783,6 @@ export const deletePlacementGroup = <ThrowOnError extends boolean = true>(option
  *
  * - Scopes: `linodes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli placement group-view 528
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getPlacementGroup = <ThrowOnError extends boolean = true>(options: Options<GetPlacementGroupData, ThrowOnError>) => (options.client ?? client).get<GetPlacementGroupResponses, unknown, ThrowOnError, 'data'>({
@@ -17480,14 +13809,6 @@ export const getPlacementGroup = <ThrowOnError extends boolean = true>(options: 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli placement group-update 528 \
- * --label PG_Miami_failover_update
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17520,15 +13841,6 @@ export const putPlacementGroup = <ThrowOnError extends boolean = true>(options: 
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli placement assign-linode 528 \
- * --linodes 123 456 \
- * --non-compliant true
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postGroupAddLinode = <ThrowOnError extends boolean = true>(options: Options<PostGroupAddLinodeData, ThrowOnError>) => (options.client ?? client).post<PostGroupAddLinodeResponses, PostGroupAddLinodeErrors, ThrowOnError, 'data'>({
@@ -17560,14 +13872,6 @@ export const postGroupAddLinode = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli placement unassign-linode 528 \
- * --linode 123 456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postGroupUnassign = <ThrowOnError extends boolean = true>(options: Options<PostGroupUnassignData, ThrowOnError>) => (options.client ?? client).post<PostGroupUnassignResponses, PostGroupUnassignErrors, ThrowOnError, 'data'>({
@@ -17598,13 +13902,6 @@ export const postGroupUnassign = <ThrowOnError extends boolean = true>(options: 
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `view_profile`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile view
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getProfile = <ThrowOnError extends boolean = true>(options?: Options<GetProfileData, ThrowOnError>) => (options?.client ?? client).get<GetProfileResponses, GetProfileErrors, ThrowOnError, 'data'>({
@@ -17633,19 +13930,6 @@ export const getProfile = <ThrowOnError extends boolean = true>(options?: Option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile update \
- * --email example-user@gmail.com \
- * --timezone US/Eastern \
- * --email_notifications true \
- * --list_auth_method keys_only \
- * --two_factor_auth true \
- * --restricted false
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17676,13 +13960,6 @@ export const putProfile = <ThrowOnError extends boolean = true>(options: Options
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile apps-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getProfileApps = <ThrowOnError extends boolean = true>(options?: Options<GetProfileAppsData, ThrowOnError>) => (options?.client ?? client).get<GetProfileAppsResponses, GetProfileAppsErrors, ThrowOnError, 'data'>({
@@ -17707,13 +13984,6 @@ export const getProfileApps = <ThrowOnError extends boolean = true>(options?: Op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile app-delete 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17740,13 +14010,6 @@ export const deleteProfileApp = <ThrowOnError extends boolean = true>(options: O
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile app-view 1234
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getProfileApp = <ThrowOnError extends boolean = true>(options: Options<GetProfileAppData, ThrowOnError>) => (options.client ?? client).get<GetProfileAppResponses, GetProfileAppErrors, ThrowOnError, 'data'>({
@@ -17771,13 +14034,6 @@ export const getProfileApp = <ThrowOnError extends boolean = true>(options: Opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile devices-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17804,13 +14060,6 @@ export const getDevices = <ThrowOnError extends boolean = true>(options?: Option
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile device-revoke 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteTrustedDevice = <ThrowOnError extends boolean = true>(options: Options<DeleteTrustedDeviceData, ThrowOnError>) => (options.client ?? client).delete<DeleteTrustedDeviceResponses, DeleteTrustedDeviceErrors, ThrowOnError, 'data'>({
@@ -17835,13 +14084,6 @@ export const deleteTrustedDevice = <ThrowOnError extends boolean = true>(options
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile device-view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17892,13 +14134,6 @@ export const getProfileGrants = <ThrowOnError extends boolean = true>(options?: 
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile logins-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getProfileLogins = <ThrowOnError extends boolean = true>(options?: Options<GetProfileLoginsData, ThrowOnError>) => (options?.client ?? client).get<GetProfileLoginsResponses, GetProfileLoginsErrors, ThrowOnError, 'data'>({
@@ -17923,13 +14158,6 @@ export const getProfileLogins = <ThrowOnError extends boolean = true>(options?: 
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile login-view 1234
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17957,13 +14185,6 @@ export const getProfileLogin = <ThrowOnError extends boolean = true>(options: Op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli phone delete
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -17997,15 +14218,6 @@ export const deleteProfilePhoneNumber = <ThrowOnError extends boolean = true>(op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli phone sms-code-send \
- * --iso-code US \
- * --phone-number 555-555-5555
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18041,14 +14253,6 @@ export const postProfilePhoneNumber = <ThrowOnError extends boolean = true>(opti
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli phone verify \
- * --otp_code 123456
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18129,13 +14333,6 @@ export const putUserPreferences = <ThrowOnError extends boolean = true>(options:
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli security-questions list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getSecurityQuestions = <ThrowOnError extends boolean = true>(options?: Options<GetSecurityQuestionsData, ThrowOnError>) => (options?.client ?? client).get<GetSecurityQuestionsResponses, GetSecurityQuestionsErrors, ThrowOnError, 'data'>({
@@ -18192,13 +14389,6 @@ export const postSecurityQuestions = <ThrowOnError extends boolean = true>(optio
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli sshkeys list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getSshKeys = <ThrowOnError extends boolean = true>(options?: Options<GetSshKeysData, ThrowOnError>) => (options?.client ?? client).get<GetSshKeysResponses, GetSshKeysErrors, ThrowOnError, 'data'>({
@@ -18223,15 +14413,6 @@ export const getSshKeys = <ThrowOnError extends boolean = true>(options?: Option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli sshkeys create \
- * --label "My SSH Key" \
- * --ssh_key "ssh-rsa AAAA_valid_public_ssh_key_123456785== user@their-computer"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18266,13 +14447,6 @@ export const postAddSshKey = <ThrowOnError extends boolean = true>(options?: Opt
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli sshkeys delete 42
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteSshKey = <ThrowOnError extends boolean = true>(options: Options<DeleteSshKeyData, ThrowOnError>) => (options.client ?? client).delete<DeleteSshKeyResponses, DeleteSshKeyErrors, ThrowOnError, 'data'>({
@@ -18298,13 +14472,6 @@ export const deleteSshKey = <ThrowOnError extends boolean = true>(options: Optio
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli sshkeys view 42
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getSshKey = <ThrowOnError extends boolean = true>(options: Options<GetSshKeyData, ThrowOnError>) => (options.client ?? client).get<GetSshKeyResponses, GetSshKeyErrors, ThrowOnError, 'data'>({
@@ -18329,14 +14496,6 @@ export const getSshKey = <ThrowOnError extends boolean = true>(options: Options<
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli sshkeys update 42 \
- * --label "my laptop"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18371,13 +14530,6 @@ export const putSshKey = <ThrowOnError extends boolean = true>(options: Options<
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile tfa-disable
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postTfaDisable = <ThrowOnError extends boolean = true>(options?: Options<PostTfaDisableData, ThrowOnError>) => (options?.client ?? client).post<PostTfaDisableResponses, PostTfaDisableErrors, ThrowOnError, 'data'>({
@@ -18405,13 +14557,6 @@ export const postTfaDisable = <ThrowOnError extends boolean = true>(options?: Op
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile tfa-enable
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postTfaEnable = <ThrowOnError extends boolean = true>(options?: Options<PostTfaEnableData, ThrowOnError>) => (options?.client ?? client).post<PostTfaEnableResponses, PostTfaEnableErrors, ThrowOnError, 'data'>({
@@ -18436,14 +14581,6 @@ export const postTfaEnable = <ThrowOnError extends boolean = true>(options?: Opt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile tfa-confirm \
- * --tfa_code 213456
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18474,13 +14611,6 @@ export const postTfaConfirm = <ThrowOnError extends boolean = true>(options: Opt
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile tokens-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getPersonalAccessTokens = <ThrowOnError extends boolean = true>(options?: Options<GetPersonalAccessTokensData, ThrowOnError>) => (options?.client ?? client).get<GetPersonalAccessTokensResponses, GetPersonalAccessTokensErrors, ThrowOnError, 'data'>({
@@ -18509,16 +14639,6 @@ export const getPersonalAccessTokens = <ThrowOnError extends boolean = true>(opt
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile token-create \
- * --scopes '*' \
- * --expiry '2018-01-01T13:46:32' \
- * --label linode-cli
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18549,13 +14669,6 @@ export const postPersonalAccessToken = <ThrowOnError extends boolean = true>(opt
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile token-delete 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deletePersonalAccessToken = <ThrowOnError extends boolean = true>(options: Options<DeletePersonalAccessTokenData, ThrowOnError>) => (options.client ?? client).delete<DeletePersonalAccessTokenResponses, DeletePersonalAccessTokenErrors, ThrowOnError, 'data'>({
@@ -18580,13 +14693,6 @@ export const deletePersonalAccessToken = <ThrowOnError extends boolean = true>(o
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile token-view 123
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18617,14 +14723,6 @@ export const getPersonalAccessToken = <ThrowOnError extends boolean = true>(opti
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli profile token-update 123 \
- * --label linode-cli
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putPersonalAccessToken = <ThrowOnError extends boolean = true>(options: Options<PutPersonalAccessTokenData, ThrowOnError>) => (options.client ?? client).put<PutPersonalAccessTokenResponses, PutPersonalAccessTokenErrors, ThrowOnError, 'data'>({
@@ -18643,13 +14741,6 @@ export const putPersonalAccessToken = <ThrowOnError extends boolean = true>(opti
  *
  * Lists the regions available for Linode services. Not all services are guaranteed to be available in all regions.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli regions list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getRegions = <ThrowOnError extends boolean = true>(options?: Options<GetRegionsData, ThrowOnError>) => (options?.client ?? client).get<GetRegionsResponses, GetRegionsErrors, ThrowOnError, 'data'>({
@@ -18662,13 +14753,6 @@ export const getRegions = <ThrowOnError extends boolean = true>(options?: Option
  * List regions' availability
  *
  * Returns availability data for all regions.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli regions list-avail
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18683,13 +14767,6 @@ export const getRegionsAvailability = <ThrowOnError extends boolean = true>(opti
  *
  * Returns VPC availability data for all regions.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli regions list-vpc-avail
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getRegionsVpcAvailability = <ThrowOnError extends boolean = true>(options?: Options<GetRegionsVpcAvailabilityData, ThrowOnError>) => (options?.client ?? client).get<GetRegionsVpcAvailabilityResponses, GetRegionsVpcAvailabilityErrors, ThrowOnError, 'data'>({
@@ -18702,13 +14779,6 @@ export const getRegionsVpcAvailability = <ThrowOnError extends boolean = true>(o
  * Get a region
  *
  * Returns a single Region.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli regions view us-east
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18723,13 +14793,6 @@ export const getRegion = <ThrowOnError extends boolean = true>(options: Options<
  *
  * Returns availability data for a single Region.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli regions view-avail us-east
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getRegionAvailability = <ThrowOnError extends boolean = true>(options: Options<GetRegionAvailabilityData, ThrowOnError>) => (options.client ?? client).get<GetRegionAvailabilityResponses, GetRegionAvailabilityErrors, ThrowOnError, 'data'>({
@@ -18742,13 +14805,6 @@ export const getRegionAvailability = <ThrowOnError extends boolean = true>(optio
  * Get a region's VPC availability
  *
  * Returns VPC availability data for a single region.
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli regions view-vpc-avail us-east
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18772,13 +14828,6 @@ export const getRegionVpcAvailability = <ThrowOnError extends boolean = true>(op
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tickets list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getTickets = <ThrowOnError extends boolean = true>(options?: Options<GetTicketsData, ThrowOnError>) => (options?.client ?? client).get<GetTicketsResponses, GetTicketsErrors, ThrowOnError, 'data'>({
@@ -18801,16 +14850,6 @@ export const getTickets = <ThrowOnError extends boolean = true>(options?: Option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tickets create \
- * --description "I'm having trouble setting the root password on my Linode. I tried following the instructions but something is not working and I'm not sure what I'm doing wrong. Can you please help me figure out how I can reset it?" \
- * --linode_id 123 \
- * --summary "Having trouble resetting root password on my Linode"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18838,13 +14877,6 @@ export const postTicket = <ThrowOnError extends boolean = true>(options?: Option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tickets view 11223344
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18895,13 +14927,6 @@ export const postTicketAttachment = <ThrowOnError extends boolean = true>(option
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tickets close 11223344
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postCloseTicket = <ThrowOnError extends boolean = true>(options: Options<PostCloseTicketData, ThrowOnError>) => (options.client ?? client).post<PostCloseTicketResponses, PostCloseTicketErrors, ThrowOnError, 'data'>({
@@ -18925,13 +14950,6 @@ export const postCloseTicket = <ThrowOnError extends boolean = true>(options: Op
  *
  * - Scopes: `account:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tickets replies 11223344
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getTicketReplies = <ThrowOnError extends boolean = true>(options: Options<GetTicketRepliesData, ThrowOnError>) => (options.client ?? client).get<GetTicketRepliesResponses, GetTicketRepliesErrors, ThrowOnError, 'data'>({
@@ -18954,14 +14972,6 @@ export const getTicketReplies = <ThrowOnError extends boolean = true>(options: O
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tickets reply 11223344 \
- * --description "Thank you for your help. I was able to figure out what the problem was and I successfully reset my password. You guys are the best!"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18989,14 +14999,6 @@ export const postTicketReply = <ThrowOnError extends boolean = true>(options: Op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tags list
- * linode-cli tags ls
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19026,19 +15028,6 @@ export const getTags = <ThrowOnError extends boolean = true>(options?: Options<G
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tags create \
- * --label 'example tag' \
- * --linodes 123 \
- * --linodes 456 \
- * --volumes 9082 \
- * --volumes 10003 \
- * --reserved_ipv4_addresses "192.0.2.141"
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19071,14 +15060,6 @@ export const postTag = <ThrowOnError extends boolean = true>(options?: Options<P
  *
  * - Scopes: `account:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tags delete $tagLabel
- * linode-cli tags rm tagLabel-example
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteTag = <ThrowOnError extends boolean = true>(options: Options<DeleteTagData, ThrowOnError>) => (options.client ?? client).delete<DeleteTagResponses, DeleteTagErrors, ThrowOnError, 'data'>({
@@ -19101,13 +15082,6 @@ export const deleteTag = <ThrowOnError extends boolean = true>(options: Options<
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `account:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli tags view $tagLabel
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19134,13 +15108,6 @@ export const getTaggedObjects = <ThrowOnError extends boolean = true>(options: O
  *
  * - Scopes: `volumes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVolumes = <ThrowOnError extends boolean = true>(options?: Options<GetVolumesData, ThrowOnError>) => (options?.client ?? client).get<GetVolumesResponses, GetVolumesErrors, ThrowOnError, 'data'>({
@@ -19165,17 +15132,6 @@ export const getVolumes = <ThrowOnError extends boolean = true>(options?: Option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `volumes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes create \
- * --label my-volume \
- * --size 20 \
- * --linode_id 12346 \
- * --no-defaults
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19276,13 +15232,6 @@ export const getVolumeQuotaUsage = <ThrowOnError extends boolean = true>(options
  *
  * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes types
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVolumeTypes = <ThrowOnError extends boolean = true>(options?: Options<GetVolumeTypesData, ThrowOnError>) => (options?.client ?? client).get<GetVolumeTypesResponses, GetVolumeTypesErrors, ThrowOnError, 'data'>({
@@ -19315,13 +15264,6 @@ export const getVolumeTypes = <ThrowOnError extends boolean = true>(options?: Op
  *
  * - Scopes: `volumes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes delete 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteVolume = <ThrowOnError extends boolean = true>(options: Options<DeleteVolumeData, ThrowOnError>) => (options.client ?? client).delete<DeleteVolumeResponses, DeleteVolumeErrors, ThrowOnError, 'data'>({
@@ -19347,13 +15289,6 @@ export const deleteVolume = <ThrowOnError extends boolean = true>(options: Optio
  *
  * - Scopes: `volumes:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes view 12345
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVolume = <ThrowOnError extends boolean = true>(options: Options<GetVolumeData, ThrowOnError>) => (options.client ?? client).get<GetVolumeResponses, GetVolumeErrors, ThrowOnError, 'data'>({
@@ -19378,14 +15313,6 @@ export const getVolume = <ThrowOnError extends boolean = true>(options: Options<
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `volumes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes update 12345 \
- * --label my_volume
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19422,15 +15349,6 @@ export const putVolume = <ThrowOnError extends boolean = true>(options: Options<
  *
  * - Scopes: `volumes:read_write, linodes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes attach 12345 \
- * --linode_id 12346 \
- * --config_id 23456
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postAttachVolume = <ThrowOnError extends boolean = true>(options: Options<PostAttachVolumeData, ThrowOnError>) => (options.client ?? client).post<PostAttachVolumeResponses, PostAttachVolumeErrors, ThrowOnError, 'data'>({
@@ -19464,14 +15382,6 @@ export const postAttachVolume = <ThrowOnError extends boolean = true>(options: O
  *
  * - Scopes: `volumes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes clone 12345 \
- * --label my-volume
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postCloneVolume = <ThrowOnError extends boolean = true>(options: Options<PostCloneVolumeData, ThrowOnError>) => (options.client ?? client).post<PostCloneVolumeResponses, PostCloneVolumeErrors, ThrowOnError, 'data'>({
@@ -19500,13 +15410,6 @@ export const postCloneVolume = <ThrowOnError extends boolean = true>(options: Op
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `volumes:read_write, linodes:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes detach 12345
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19539,14 +15442,6 @@ export const postDetachVolume = <ThrowOnError extends boolean = true>(options: O
  *
  * - Scopes: `volumes:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli volumes resize 12345 \
- * --size 30
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postResizeVolume = <ThrowOnError extends boolean = true>(options: Options<PostResizeVolumeData, ThrowOnError>) => (options.client ?? client).post<PostResizeVolumeResponses, PostResizeVolumeErrors, ThrowOnError, 'data'>({
@@ -19574,13 +15469,6 @@ export const postResizeVolume = <ThrowOnError extends boolean = true>(options: O
  *
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `view_vpc`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19632,20 +15520,6 @@ export const getVpcs = <ThrowOnError extends boolean = true>(options?: Options<G
  *
  * - Scopes: `vpc:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs create \
- * --description "A description of my VPC." \
- * --label vpc-example \
- * --region us-east \
- * --subnets.label vpc-subnet-example \
- * --subnets.ipv4 10.0.1.0/24 \
- * --subnets.natgateway.id 41 \
- * --ipv4 '[{"range": "10.0.0.0/8"}, {"range": "172.16.0.0/12"}, {"range": "192.168.0.0/17"}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postVpc = <ThrowOnError extends boolean = true>(options: Options<PostVpcData, ThrowOnError>) => (options.client ?? client).post<PostVpcResponses, PostVpcErrors, ThrowOnError, 'data'>({
@@ -19674,13 +15548,6 @@ export const postVpc = <ThrowOnError extends boolean = true>(options: Options<Po
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `default-ranges:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs default-ranges-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19713,13 +15580,6 @@ export const getVpcsDefaultRanges = <ThrowOnError extends boolean = true>(option
  *
  * - Scopes: `ips:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs ips-all-list
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVpcsIps = <ThrowOnError extends boolean = true>(options?: Options<GetVpcsIpsData, ThrowOnError>) => (options?.client ?? client).get<GetVpcsIpsResponses, GetVpcsIpsErrors, ThrowOnError, 'data'>({
@@ -19746,13 +15606,6 @@ export const getVpcsIps = <ThrowOnError extends boolean = true>(options?: Option
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `ips:read_only`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs ipv6s-all-list
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19784,13 +15637,6 @@ export const getVpcsIpv6S = <ThrowOnError extends boolean = true>(options?: Opti
  *
  * - Scopes: `vpc:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs delete $vpcId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteVpc = <ThrowOnError extends boolean = true>(options: Options<DeleteVpcData, ThrowOnError>) => (options.client ?? client).delete<DeleteVpcResponses, DeleteVpcErrors, ThrowOnError, 'data'>({
@@ -19814,13 +15660,6 @@ export const deleteVpc = <ThrowOnError extends boolean = true>(options: Options<
  *
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `view_vpc`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs view $vpcId
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -19857,16 +15696,6 @@ export const getVpc = <ThrowOnError extends boolean = true>(options: Options<Get
  *
  * - Scopes: `vpc:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs update $vpcId \
- * --description "A description of my VPC." \
- * --label myvpc \
- * --ipv4 '[{"range": "10.0.0.0/8"}, {"range": "172.16.0.0/12"}, {"range": "192.168.0.0/17"}]'
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const putVpc = <ThrowOnError extends boolean = true>(options: Options<PutVpcData, ThrowOnError>) => (options.client ?? client).put<PutVpcResponses, PutVpcErrors, ThrowOnError, 'data'>({
@@ -19896,13 +15725,6 @@ export const putVpc = <ThrowOnError extends boolean = true>(options: Options<Put
  *
  * - Scopes: `ips:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs ip-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVpcIps = <ThrowOnError extends boolean = true>(options: Options<GetVpcIpsData, ThrowOnError>) => (options.client ?? client).get<GetVpcIpsResponses, GetVpcIpsErrors, ThrowOnError, 'data'>({
@@ -19926,13 +15748,6 @@ export const getVpcIps = <ThrowOnError extends boolean = true>(options: Options<
  *
  * - Scopes: `ips:read_only`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs ipv6-list 123
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getVpcIpv6S = <ThrowOnError extends boolean = true>(options: Options<GetVpcIpv6sData, ThrowOnError>) => (options.client ?? client).get<GetVpcIpv6sResponses, GetVpcIpv6sErrors, ThrowOnError, 'data'>({
@@ -19954,13 +15769,6 @@ export const getVpcIpv6S = <ThrowOnError extends boolean = true>(options: Option
  *
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `view_vpc_subnet`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs subnets-list $vpcId
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -20007,19 +15815,6 @@ export const getVpcSubnets = <ThrowOnError extends boolean = true>(options: Opti
  *
  * - Scopes: `vpc:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs subnet-create $vpcId \
- * --label vpc-subnet-example \
- * --ipv4 10.0.1.0/24 \
- * --ipv6.range /56
- * --label cool-vpc-subnet \
- * --ipv4 10.0.1.0/24 \
- * --natgateway.id 42
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const postVpcSubnet = <ThrowOnError extends boolean = true>(options: Options<PostVpcSubnetData, ThrowOnError>) => (options.client ?? client).post<PostVpcSubnetResponses, PostVpcSubnetErrors, ThrowOnError, 'data'>({
@@ -20063,13 +15858,6 @@ export const postVpcSubnet = <ThrowOnError extends boolean = true>(options: Opti
  *
  * - Scopes: `vpc:read_write`
  *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs subnet-delete $vpcId $vpcSubnetId
- * ```
- *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const deleteVpcSubnet = <ThrowOnError extends boolean = true>(options: Options<DeleteVpcSubnetData, ThrowOnError>) => (options.client ?? client).delete<DeleteVpcSubnetResponses, DeleteVpcSubnetErrors, ThrowOnError, 'data'>({
@@ -20091,13 +15879,6 @@ export const deleteVpcSubnet = <ThrowOnError extends boolean = true>(options: Op
  *
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `view_vpc_subnet`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs subnet-view $vpcId $vpcSubnetId
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -20133,16 +15914,6 @@ export const getVpcSubnet = <ThrowOnError extends boolean = true>(options: Optio
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
  * - Scopes: `vpc:read_write`
- *
- *
- * **CLI**
- *
- * ```shell
- * linode-cli vpcs subnet-update $vpcId \
- * --label vpc-subnet-example
- * --label vpc-subnet-temp \
- * -- natgateway.id 43
- * ```
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
