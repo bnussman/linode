@@ -7,6 +7,7 @@ import * as z from 'zod';
  */
 export const accountSchema = z.object({
     active_promotions: z.array(z.object({
+        credit_amount: z.string(),
         credit_monthly_cap: z.string(),
         credit_remaining: z.string(),
         description: z.string(),
@@ -74,7 +75,7 @@ export const accountSettingsSchema = z.object({
         'legacy_config_default_but_linode_allowed',
         'linode_default_but_legacy_config_allowed',
         'linode_only'
-    ]),
+    ]).default('linode_default_but_legacy_config_allowed'),
     longview_subscription: z.string().readonly().nullable(),
     maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']),
     managed: z.boolean().readonly(),
@@ -280,6 +281,9 @@ export const addedGetNotifications200Schema = z.object({
             'maintenance',
             'maintenance_scheduled',
             'promotion',
+            'promo_credit_available',
+            'promo_credit_exhausted',
+            'promo_credit_expired',
             'security_reboot_maintenance_scheduled',
             'tax_id_verifying'
         ]),
@@ -1442,6 +1446,9 @@ export const notificationSchema = z.object({
         'maintenance',
         'maintenance_scheduled',
         'promotion',
+        'promo_credit_available',
+        'promo_credit_exhausted',
+        'promo_credit_expired',
         'security_reboot_maintenance_scheduled',
         'tax_id_verifying'
     ]),
@@ -1618,11 +1625,10 @@ export const postCancelAccount504Schema = z.object({
 });
 
 /**
- * Promotions generally offer a set amount of credit that can be used toward your Linode services, and the promotion expires after a specified date. As well, a monthly cap on the promotional offer is set.
- *
- * Simply put, a promotion offers a certain amount of credit  month, until either the expiration date is passed, or until the total promotional credit is used, whichever comes first.
+ * A promotion provides a fixed amount of credit toward cloud services, subject to a monthly cap. Promotional credit is available until the promotion expires or the total credit amount is exhausted, whichever occurs first.
  */
 export const promotionSchema = z.object({
+    credit_amount: z.string(),
     credit_monthly_cap: z.string(),
     credit_remaining: z.string(),
     description: z.string(),
@@ -1888,7 +1894,7 @@ export const accountSettingsWritableSchema = z.object({
         'legacy_config_default_but_linode_allowed',
         'linode_default_but_legacy_config_allowed',
         'linode_only'
-    ]),
+    ]).default('linode_default_but_legacy_config_allowed'),
     maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']),
     network_helper: z.boolean(),
     tfa_enforced: z.boolean()
@@ -2001,6 +2007,9 @@ export const addedGetNotifications200WritableSchema = z.object({
             'maintenance',
             'maintenance_scheduled',
             'promotion',
+            'promo_credit_available',
+            'promo_credit_exhausted',
+            'promo_credit_expired',
             'security_reboot_maintenance_scheduled',
             'tax_id_verifying'
         ]),
@@ -2441,6 +2450,7 @@ export const xFilterHeaderSchema = z.union([
  */
 export const getAccountResponseSchema = z.object({
     active_promotions: z.array(z.object({
+        credit_amount: z.string(),
         credit_monthly_cap: z.string(),
         credit_remaining: z.string(),
         description: z.string(),
@@ -2494,6 +2504,7 @@ export const getAccountResponseSchema = z.object({
  */
 export const zPutAccountBody = z.object({
     active_promotions: z.array(z.object({
+        credit_amount: z.string().optional(),
         credit_monthly_cap: z.string().optional(),
         credit_remaining: z.string().optional(),
         description: z.string().optional(),
@@ -2547,6 +2558,7 @@ export const zPutAccountBody = z.object({
  */
 export const putAccountResponseSchema = z.object({
     active_promotions: z.array(z.object({
+        credit_amount: z.string(),
         credit_monthly_cap: z.string(),
         credit_remaining: z.string(),
         description: z.string(),
@@ -3723,6 +3735,9 @@ export const getNotificationsResponseSchema = z.object({
             'maintenance',
             'maintenance_scheduled',
             'promotion',
+            'promo_credit_available',
+            'promo_credit_exhausted',
+            'promo_credit_expired',
             'security_reboot_maintenance_scheduled',
             'tax_id_verifying'
         ]),
@@ -4130,11 +4145,10 @@ export const zPostPromoCreditBody = z.object({
 });
 
 /**
- * Promotions generally offer a set amount of credit that can be used toward your Linode services, and the promotion expires after a specified date. As well, a monthly cap on the promotional offer is set.
- *
- * Simply put, a promotion offers a certain amount of credit  month, until either the expiration date is passed, or until the total promotional credit is used, whichever comes first.
+ * A promotion provides a fixed amount of credit toward cloud services, subject to a monthly cap. Promotional credit is available until the promotion expires or the total credit amount is exhausted, whichever occurs first.
  */
 export const postPromoCreditResponseSchema = z.object({
+    credit_amount: z.string(),
     credit_monthly_cap: z.string(),
     credit_remaining: z.string(),
     description: z.string(),
@@ -4274,7 +4288,7 @@ export const getAccountSettingsResponseSchema = z.object({
         'legacy_config_default_but_linode_allowed',
         'linode_default_but_legacy_config_allowed',
         'linode_only'
-    ]),
+    ]).default('linode_default_but_legacy_config_allowed'),
     longview_subscription: z.string().readonly().nullable(),
     maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']),
     managed: z.boolean().readonly(),
@@ -4297,7 +4311,7 @@ export const zPutAccountSettingsBody = z.object({
         'legacy_config_default_but_linode_allowed',
         'linode_default_but_legacy_config_allowed',
         'linode_only'
-    ]).optional(),
+    ]).optional().default('linode_default_but_legacy_config_allowed'),
     longview_subscription: z.string().readonly().nullish(),
     maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']).optional(),
     managed: z.boolean().readonly().optional(),
@@ -4320,7 +4334,7 @@ export const putAccountSettingsResponseSchema = z.object({
         'legacy_config_default_but_linode_allowed',
         'linode_default_but_legacy_config_allowed',
         'linode_only'
-    ]),
+    ]).default('linode_default_but_legacy_config_allowed'),
     longview_subscription: z.string().readonly().nullable(),
     maintenance_policy: z.enum(['linode/migrate', 'linode/power_off_on']),
     managed: z.boolean().readonly(),
@@ -4825,6 +4839,12 @@ export const zGetDatabasesEnginesQuery = z.object({
  */
 export const getDatabasesEnginesResponseSchema = z.object({
     data: z.array(z.object({
+        availability: z.object({
+            akamai_end_time: z.iso.datetime().nullable(),
+            availability_end_time: z.iso.datetime().nullable(),
+            state: z.enum(['available', 'unavailable']),
+            upstream_end_time: z.iso.datetime().nullable()
+        }),
         engine: z.string(),
         id: z.string(),
         version: z.string()
@@ -4847,6 +4867,12 @@ export const zGetDatabasesEngineQuery = z.object({
  * Managed Database engine object.
  */
 export const getDatabasesEngineResponseSchema = z.object({
+    availability: z.object({
+        akamai_end_time: z.iso.datetime().nullable(),
+        availability_end_time: z.iso.datetime().nullable(),
+        state: z.enum(['available', 'unavailable']),
+        upstream_end_time: z.iso.datetime().nullable()
+    }),
     engine: z.string(),
     id: z.string(),
     version: z.string()
@@ -8362,11 +8388,9 @@ export const getDomainRecordsResponseSchema = z.object({
 });
 
 /**
- * A single record on a Domain.
+ * Domain record creation request object.
  */
 export const zPostDomainRecordBody = z.object({
-    created: z.iso.datetime().readonly().optional(),
-    id: z.int().readonly().optional(),
     name: z.string().min(1).max(100).optional(),
     port: z.int().gte(0).lte(65535).optional(),
     priority: z.int().gte(0).lte(255).optional(),
@@ -8390,7 +8414,6 @@ export const zPostDomainRecordBody = z.object({
         'PTR',
         'CAA'
     ]),
-    updated: z.iso.datetime().readonly().optional(),
     weight: z.int().gte(0).lte(65535).optional()
 });
 
@@ -8537,7 +8560,7 @@ export const putDomainRecordResponseSchema = z.object({
 });
 
 export const zGetDomainZonePath = z.object({
-    domainId: z.string()
+    domainId: z.int()
 });
 
 /**
@@ -11200,12 +11223,12 @@ export const getLinodeInstancesResponseSchema = z.object({
                 user_alerts: z.array(z.int())
             }),
             z.object({
-                cpu: z.int(),
-                io: z.int(),
-                network_in: z.int(),
-                network_out: z.int(),
+                cpu: z.int().lte(0),
+                io: z.int().lte(0),
+                network_in: z.int().lte(0),
+                network_out: z.int().lte(0),
                 system_alerts: z.array(z.int()),
-                transfer_quota: z.int(),
+                transfer_quota: z.int().lte(0),
                 user_alerts: z.array(z.int())
             })
         ]),
@@ -11320,7 +11343,7 @@ export const zPostLinodeInstanceBody = z.object({
     }).optional(),
     backup_id: z.int().optional(),
     backups_enabled: z.boolean().optional(),
-    boot_size: z.int().optional(),
+    boot_size: z.int().gte(8192).optional(),
     firewall_id: z.int().gte(-1).nullish(),
     group: z.string().optional(),
     interface_generation: z.enum(['legacy_config', 'linode']).optional(),
@@ -11464,12 +11487,12 @@ export const postLinodeInstanceResponseSchema = z.object({
             user_alerts: z.array(z.int())
         }),
         z.object({
-            cpu: z.int(),
-            io: z.int(),
-            network_in: z.int(),
-            network_out: z.int(),
+            cpu: z.int().lte(0),
+            io: z.int().lte(0),
+            network_in: z.int().lte(0),
+            network_out: z.int().lte(0),
             system_alerts: z.array(z.int()),
-            transfer_quota: z.int(),
+            transfer_quota: z.int().lte(0),
             user_alerts: z.array(z.int())
         })
     ]),
@@ -11588,12 +11611,12 @@ export const getLinodeInstanceResponseSchema = z.object({
             user_alerts: z.array(z.int())
         }),
         z.object({
-            cpu: z.int(),
-            io: z.int(),
-            network_in: z.int(),
-            network_out: z.int(),
+            cpu: z.int().lte(0),
+            io: z.int().lte(0),
+            network_in: z.int().lte(0),
+            network_out: z.int().lte(0),
             system_alerts: z.array(z.int()),
-            transfer_quota: z.int(),
+            transfer_quota: z.int().lte(0),
             user_alerts: z.array(z.int())
         })
     ]),
@@ -11807,12 +11830,12 @@ export const putLinodeInstanceResponseSchema = z.object({
             user_alerts: z.array(z.int())
         }),
         z.object({
-            cpu: z.int(),
-            io: z.int(),
-            network_in: z.int(),
-            network_out: z.int(),
+            cpu: z.int().lte(0),
+            io: z.int().lte(0),
+            network_in: z.int().lte(0),
+            network_out: z.int().lte(0),
             system_alerts: z.array(z.int()),
-            transfer_quota: z.int(),
+            transfer_quota: z.int().lte(0),
             user_alerts: z.array(z.int())
         })
     ]),
@@ -12185,12 +12208,12 @@ export const postCloneLinodeInstanceResponseSchema = z.object({
             user_alerts: z.array(z.int())
         }),
         z.object({
-            cpu: z.int(),
-            io: z.int(),
-            network_in: z.int(),
-            network_out: z.int(),
+            cpu: z.int().lte(0),
+            io: z.int().lte(0),
+            network_in: z.int().lte(0),
+            network_out: z.int().lte(0),
             system_alerts: z.array(z.int()),
-            transfer_quota: z.int(),
+            transfer_quota: z.int().lte(0),
             user_alerts: z.array(z.int())
         })
     ]),
@@ -13373,6 +13396,7 @@ export const getLinodeFirewallsResponseSchema = z.object({
         id: z.int().readonly(),
         label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
         rules: z.object({
+            effective_rule_count: z.int().readonly().optional(),
             fingerprint: z.string().readonly().optional(),
             inbound: z.array(z.union([z.object({
                     action: z.enum(['ACCEPT', 'DROP']),
@@ -13473,6 +13497,7 @@ export const putLinodeFirewallsResponseSchema = z.object({
         id: z.int().readonly(),
         label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
         rules: z.object({
+            effective_rule_count: z.int().readonly().optional(),
             fingerprint: z.string().readonly().optional(),
             inbound: z.array(z.union([z.object({
                     action: z.enum(['ACCEPT', 'DROP']),
@@ -13554,6 +13579,7 @@ export const getLinodeInterfacesResponseSchema = z.union([
             ipv4: z.boolean().default(false),
             ipv6: z.boolean().default(false)
         }).nullable(),
+        firewall_id: z.int().nullable(),
         id: z.int().readonly(),
         mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
         public: z.object({
@@ -13611,6 +13637,7 @@ export const getLinodeInterfacesResponseSchema = z.union([
         default_route: z.object({
             ipv4: z.boolean().default(false)
         }),
+        firewall_id: z.int().nullable(),
         id: z.int().readonly(),
         mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
         public: z.record(z.string(), z.unknown()).nullable(),
@@ -13749,6 +13776,7 @@ export const postLinodeInterfaceResponseSchema = z.object({
                 ipv4: z.boolean().default(false),
                 ipv6: z.boolean().default(false)
             }).nullable(),
+            firewall_id: z.int().nullable(),
             id: z.int().readonly(),
             mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
             public: z.object({
@@ -13806,6 +13834,7 @@ export const postLinodeInterfaceResponseSchema = z.object({
             default_route: z.object({
                 ipv4: z.boolean().default(false)
             }),
+            firewall_id: z.int().nullable(),
             id: z.int().readonly(),
             mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
             public: z.record(z.string(), z.unknown()).nullable(),
@@ -13942,6 +13971,7 @@ export const getLinodeInterfaceResponseSchema = z.union([
             ipv4: z.boolean().default(false),
             ipv6: z.boolean().default(false)
         }).nullable(),
+        firewall_id: z.int().nullable(),
         id: z.int().readonly(),
         mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
         public: z.object({
@@ -13999,6 +14029,7 @@ export const getLinodeInterfaceResponseSchema = z.union([
         default_route: z.object({
             ipv4: z.boolean().default(false)
         }),
+        firewall_id: z.int().nullable(),
         id: z.int().readonly(),
         mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
         public: z.record(z.string(), z.unknown()).nullable(),
@@ -14060,6 +14091,7 @@ export const zPutLinodeInterfaceBody = z.union([
             ipv4: z.boolean().nullish(),
             ipv6: z.boolean().nullish()
         }).nullish(),
+        firewall_id: z.int().nullish(),
         public: z.object({
             ipv4: z.object({
                 addresses: z.array(z.object({
@@ -14084,6 +14116,7 @@ export const zPutLinodeInterfaceBody = z.union([
         default_route: z.object({
             ipv4: z.boolean().nullish()
         }).optional(),
+        firewall_id: z.int().nullish(),
         vpc: z.object({
             ipv4: z.object({
                 addresses: z.array(z.object({
@@ -14130,6 +14163,7 @@ export const putLinodeInterfaceResponseSchema = z.union([
             ipv4: z.boolean().default(false),
             ipv6: z.boolean().default(false)
         }).nullable(),
+        firewall_id: z.int().nullable(),
         id: z.int().readonly(),
         mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
         public: z.object({
@@ -14187,6 +14221,7 @@ export const putLinodeInterfaceResponseSchema = z.union([
         default_route: z.object({
             ipv4: z.boolean().default(false)
         }),
+        firewall_id: z.int().nullable(),
         id: z.int().readonly(),
         mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
         public: z.record(z.string(), z.unknown()).nullable(),
@@ -14270,6 +14305,7 @@ export const getLinodeInterfaceFirewallsResponseSchema = z.object({
         id: z.int().readonly(),
         label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
         rules: z.object({
+            effective_rule_count: z.int().readonly().optional(),
             fingerprint: z.string().readonly().optional(),
             inbound: z.array(z.union([z.object({
                     action: z.enum(['ACCEPT', 'DROP']),
@@ -14413,7 +14449,7 @@ export const getLinodeIpsResponseSchema = z.object({
                 address: z.ipv4(),
                 subnet_id: z.int(),
                 vpc_id: z.int().readonly()
-            })
+            }).nullable()
         })).readonly(),
         shared: z.array(z.object({
             address: z.string().readonly(),
@@ -14447,7 +14483,7 @@ export const getLinodeIpsResponseSchema = z.object({
                 address: z.ipv4(),
                 subnet_id: z.int(),
                 vpc_id: z.int().readonly()
-            })
+            }).nullable()
         })).readonly(),
         vpc: z.array(z.union([z.object({
                 active: z.boolean().readonly(),
@@ -14569,7 +14605,7 @@ export const postAddLinodeIpResponseSchema = z.object({
         address: z.ipv4(),
         subnet_id: z.int(),
         vpc_id: z.int().readonly()
-    })
+    }).nullable()
 });
 
 export const zDeleteLinodeIpPath = z.object({
@@ -14809,12 +14845,12 @@ export const postRebuildLinodeInstanceResponseSchema = z.object({
             user_alerts: z.array(z.int())
         }),
         z.object({
-            cpu: z.int(),
-            io: z.int(),
-            network_in: z.int(),
-            network_out: z.int(),
+            cpu: z.int().lte(0),
+            io: z.int().lte(0),
+            network_in: z.int().lte(0),
+            network_out: z.int().lte(0),
             system_alerts: z.array(z.int()),
-            transfer_quota: z.int(),
+            transfer_quota: z.int().lte(0),
             user_alerts: z.array(z.int())
         })
     ]),
@@ -15084,6 +15120,7 @@ export const postUpgradeLinodeInterfacesResponseSchema = z.object({
                 ipv4: z.boolean().default(false),
                 ipv6: z.boolean().default(false)
             }).nullable(),
+            firewall_id: z.int().nullable(),
             id: z.int().readonly(),
             mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
             public: z.object({
@@ -15141,6 +15178,7 @@ export const postUpgradeLinodeInterfacesResponseSchema = z.object({
             default_route: z.object({
                 ipv4: z.boolean().default(false)
             }),
+            firewall_id: z.int().nullable(),
             id: z.int().readonly(),
             mac_address: z.string().min(1).max(64).regex(/[a-zA-Z0-9-]+/),
             public: z.record(z.string(), z.unknown()).nullable(),
@@ -15314,21 +15352,18 @@ export const getStackScriptsResponseSchema = z.object({
     results: z.int().readonly()
 });
 
-/**
- * A StackScript on your account, which you can use to automatically deploy a fully configured application.
- */
 export const zPostAddStackScriptBody = z.object({
     created: z.iso.datetime().readonly().optional(),
     deployments_active: z.int().readonly().optional(),
     deployments_total: z.int().readonly().optional(),
     description: z.string().optional(),
     id: z.int().readonly().optional(),
-    images: z.array(z.string()),
+    images: z.array(z.string()).optional(),
     is_public: z.boolean().optional(),
-    label: z.string().min(3).max(128),
+    label: z.string().min(3).max(128).optional(),
     mine: z.boolean().readonly().optional(),
     rev_note: z.string().optional(),
-    script: z.string(),
+    script: z.string().optional(),
     updated: z.iso.datetime().readonly().optional(),
     user_defined_fields: z.array(z.object({
         default: z.string().readonly().optional(),
@@ -15340,7 +15375,7 @@ export const zPostAddStackScriptBody = z.object({
     })).readonly().optional(),
     user_gravatar_id: z.string().readonly().optional(),
     username: z.string().readonly().optional()
-});
+}).and(z.record(z.string(), z.unknown()));
 
 /**
  * A StackScript on your account, which you can use to automatically deploy a fully configured application.
@@ -15371,7 +15406,7 @@ export const postAddStackScriptResponseSchema = z.object({
 });
 
 export const zDeleteStackScriptPath = z.object({
-    stackscriptId: z.string()
+    stackscriptId: z.int()
 });
 
 /**
@@ -15380,7 +15415,7 @@ export const zDeleteStackScriptPath = z.object({
 export const deleteStackScriptResponseSchema = z.record(z.string(), z.unknown());
 
 export const zGetStackScriptPath = z.object({
-    stackscriptId: z.string()
+    stackscriptId: z.int()
 });
 
 /**
@@ -15440,7 +15475,7 @@ export const zPutStackScriptBody = z.object({
 });
 
 export const zPutStackScriptPath = z.object({
-    stackscriptId: z.string()
+    stackscriptId: z.int()
 });
 
 /**
@@ -16104,6 +16139,8 @@ export const zPutLkeNodePoolBody = z.object({
     }).optional(),
     count: z.int().gte(1).lte(100).optional(),
     firewall_id: z.int().optional(),
+    k8s_version: z.string().optional(),
+    label: z.string().min(1).max(32).regex(/^[a-z0-9]([-a-z0-9]*[a-z0-9])$/).optional(),
     labels: z.record(z.string(), z.string().min(0).max(63).regex(/^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?/)).optional(),
     tags: z.array(z.string()).optional(),
     taints: z.array(z.object({
@@ -16114,7 +16151,8 @@ export const zPutLkeNodePoolBody = z.object({
         ]),
         key: z.string().min(1).max(63).regex(/^([A-Za-z0-9][-A-Za-z0-9_.]*)?(\/)?([A-Za-z0-9][-A-Za-z0-9_.]{1,63})?$/),
         value: z.string().min(0).max(63).regex(/^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?/)
-    })).min(0).optional()
+    })).min(0).optional(),
+    update_strategy: z.enum(['rolling_update', 'on_recycle']).optional()
 });
 
 export const zPutLkeNodePoolPath = z.object({
@@ -17243,6 +17281,10 @@ export const getManagedStatsResponseSchema = z.object({
  * Returns a paginated list of monitoring alerts notification channels.
  */
 export const getNotificationChannelsResponseSchema = z.object({
+    page: z.int().readonly(),
+    pages: z.int().readonly(),
+    results: z.int().readonly()
+}).and(z.object({
     data: z.array(z.object({
         alerts: z.object({
             alert_count: z.int(),
@@ -17292,11 +17334,8 @@ export const getNotificationChannelsResponseSchema = z.object({
         type: z.enum(['system', 'user']),
         updated: z.iso.datetime(),
         updated_by: z.string()
-    })),
-    page: z.int().readonly(),
-    pages: z.int().readonly(),
-    results: z.int().readonly()
-});
+    }))
+}));
 
 export const zPostNotificationChannelBody = z.object({
     channel_type: z.enum(['email', 'webhook']),
@@ -17758,6 +17797,7 @@ export const getDashboardsAllResponseSchema = z.object({
             color: z.string(),
             description: z.string(),
             group_by: z.array(z.string()).readonly(),
+            include_others: z.boolean().default(false),
             label: z.string(),
             legacy_legend: z.boolean().default(false),
             metric: z.string(),
@@ -17855,6 +17895,7 @@ export const getDashboardsByIdResponseSchema = z.object({
         color: z.string(),
         description: z.string(),
         group_by: z.array(z.string()).readonly(),
+        include_others: z.boolean().default(false),
         label: z.string(),
         legacy_legend: z.boolean().default(false),
         metric: z.string(),
@@ -19126,6 +19167,7 @@ export const getDashboardsResponseSchema = z.object({
             color: z.string(),
             description: z.string(),
             group_by: z.array(z.string()).readonly(),
+            include_others: z.boolean().default(false),
             label: z.string(),
             legacy_legend: z.boolean().default(false),
             metric: z.string(),
@@ -19285,6 +19327,8 @@ export const zPostReadMetricBody = z.union([
             value: z.string().optional()
         })).optional(),
         group_by: z.array(z.string()).optional(),
+        include_aggregations: z.boolean().optional().default(false),
+        include_others: z.boolean().optional().default(false),
         metrics: z.array(z.object({
             aggregate_function: z.enum([
                 'min',
@@ -19302,7 +19346,8 @@ export const zPostReadMetricBody = z.union([
                 'days'
             ]).optional(),
             value: z.int().optional()
-        }).optional()
+        }).optional(),
+        topN: z.int().gte(1).lte(100).optional()
     }).and(z.object({
         relative_time_duration: z.object({
             unit: z.enum([
@@ -19312,7 +19357,7 @@ export const zPostReadMetricBody = z.union([
                 'days'
             ]).optional(),
             value: z.int().optional()
-        })
+        }).optional()
     })),
     z.object({
         entity_region: z.string(),
@@ -19327,6 +19372,8 @@ export const zPostReadMetricBody = z.union([
             value: z.string().optional()
         })).optional(),
         group_by: z.array(z.string()).optional(),
+        include_aggregations: z.boolean().optional().default(false),
+        include_others: z.boolean().optional().default(false),
         metrics: z.array(z.object({
             aggregate_function: z.enum([
                 'min',
@@ -19344,12 +19391,13 @@ export const zPostReadMetricBody = z.union([
                 'days'
             ]).optional(),
             value: z.int().optional()
-        }).optional()
+        }).optional(),
+        topN: z.int().gte(1).lte(100).optional()
     }).and(z.object({
         absolute_time_duration: z.object({
             end: z.iso.datetime().optional(),
             start: z.iso.datetime().optional()
-        })
+        }).optional()
     })),
     z.object({
         entity_ids: z.array(z.int()).min(1),
@@ -19364,6 +19412,8 @@ export const zPostReadMetricBody = z.union([
             value: z.string().optional()
         })).optional(),
         group_by: z.array(z.string()).optional(),
+        include_aggregations: z.boolean().optional().default(false),
+        include_others: z.boolean().optional().default(false),
         metrics: z.array(z.object({
             aggregate_function: z.enum([
                 'min',
@@ -19381,7 +19431,8 @@ export const zPostReadMetricBody = z.union([
                 'days'
             ]).optional(),
             value: z.int().optional()
-        }).optional()
+        }).optional(),
+        topN: z.int().gte(1).lte(100).optional()
     }).and(z.object({
         relative_time_duration: z.object({
             unit: z.enum([
@@ -19391,7 +19442,7 @@ export const zPostReadMetricBody = z.union([
                 'days'
             ]).optional(),
             value: z.int().optional()
-        })
+        }).optional()
     })),
     z.object({
         entity_ids: z.array(z.int()).min(1),
@@ -19406,6 +19457,8 @@ export const zPostReadMetricBody = z.union([
             value: z.string().optional()
         })).optional(),
         group_by: z.array(z.string()).optional(),
+        include_aggregations: z.boolean().optional().default(false),
+        include_others: z.boolean().optional().default(false),
         metrics: z.array(z.object({
             aggregate_function: z.enum([
                 'min',
@@ -19423,12 +19476,13 @@ export const zPostReadMetricBody = z.union([
                 'days'
             ]).optional(),
             value: z.int().optional()
-        }).optional()
+        }).optional(),
+        topN: z.int().gte(1).lte(100).optional()
     }).and(z.object({
         absolute_time_duration: z.object({
             end: z.iso.datetime().optional(),
             start: z.iso.datetime().optional()
-        })
+        }).optional()
     }))
 ]);
 
@@ -19437,12 +19491,65 @@ export const zPostReadMetricPath = z.object({
 });
 
 /**
- * Metrics returned.
+ * The response returned after the operation.
  */
 export const postReadMetricResponseSchema = z.object({
     data: z.object({
+        aggregations: z.array(z.object({
+            metric: z.string(),
+            stats: z.object({
+                avg: z.number(),
+                max: z.number(),
+                min: z.number(),
+                sum: z.number()
+            })
+        })),
         result: z.array(z.object({
-            metric: z.record(z.string(), z.string()),
+            metric: z.object({
+                config_id: z.int(),
+                disk_device: z.string(),
+                endpoint: z.string(),
+                entity_id: z.string(),
+                linode_id: z.int(),
+                metric_name: z.string(),
+                node_type: z.enum(['primary', 'secondary']),
+                operation: z.enum(['read', 'write']),
+                pattern: z.enum([
+                    'publicin',
+                    'publicout',
+                    'privatein',
+                    'privateout'
+                ]),
+                port: z.int(),
+                protocol: z.enum([
+                    'ipv4',
+                    'ipv6',
+                    'tcp',
+                    'udp'
+                ]),
+                request_type: z.enum([
+                    'HEAD',
+                    'GET',
+                    'PUT',
+                    'DELETE',
+                    'LIST',
+                    'OTHER'
+                ]),
+                response_type: z.enum([
+                    '2xx',
+                    'rate_limited',
+                    'quota_exceeded',
+                    '4xx',
+                    '5xx'
+                ]),
+                status_code: z.enum([
+                    '2xx',
+                    '3xx',
+                    '4xx',
+                    '5xx'
+                ]),
+                type: z.enum(['disk', 'swap'])
+            }),
             values: z.array(z.array(z.union([z.int(), z.string()]))).min(1)
         })).min(1),
         resultType: z.enum(['matrix'])
@@ -20073,6 +20180,7 @@ export const getFirewallsResponseSchema = z.object({
         id: z.int().readonly(),
         label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
         rules: z.object({
+            effective_rule_count: z.int().readonly().optional(),
             fingerprint: z.string().readonly().optional(),
             inbound: z.array(z.union([z.object({
                     action: z.enum(['ACCEPT', 'DROP']),
@@ -20131,6 +20239,9 @@ export const getFirewallsResponseSchema = z.object({
     results: z.int().readonly()
 });
 
+/**
+ * Create Firewall request object.
+ */
 export const zPostFirewallsBody = z.object({
     created: z.string().readonly().optional(),
     entities: z.array(z.object({
@@ -20151,8 +20262,9 @@ export const zPostFirewallsBody = z.object({
         url: z.string().readonly().optional()
     })).readonly().optional(),
     id: z.int().readonly().optional(),
-    label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
+    label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/).optional(),
     rules: z.object({
+        effective_rule_count: z.int().readonly().optional(),
         fingerprint: z.string().readonly().optional(),
         inbound: z.array(z.union([z.object({
                 action: z.enum(['ACCEPT', 'DROP']),
@@ -20197,7 +20309,7 @@ export const zPostFirewallsBody = z.object({
             })])).optional(),
         outbound_policy: z.enum(['ACCEPT', 'DROP']),
         version: z.int().readonly().optional()
-    }),
+    }).optional(),
     status: z.enum([
         'enabled',
         'disabled',
@@ -20212,10 +20324,11 @@ export const zPostFirewallsBody = z.object({
         nodebalancers: z.array(z.int()).optional()
     }).optional(),
     rules: z.object({
-        inbound: z.unknown().optional(),
-        outbound: z.unknown().optional()
-    }),
-    label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/)
+        inbound: z.array(z.record(z.string(), z.unknown())).optional(),
+        inbound_policy: z.enum(['ACCEPT', 'DROP']),
+        outbound: z.array(z.record(z.string(), z.unknown())).optional(),
+        outbound_policy: z.enum(['ACCEPT', 'DROP'])
+    })
 }));
 
 /**
@@ -20243,6 +20356,7 @@ export const postFirewallsResponseSchema = z.object({
     id: z.int().readonly(),
     label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
     rules: z.object({
+        effective_rule_count: z.int().readonly().optional(),
         fingerprint: z.string().readonly().optional(),
         inbound: z.array(z.union([z.object({
                 action: z.enum(['ACCEPT', 'DROP']),
@@ -20602,11 +20716,6 @@ export const zGetFirewallTemplatePath = z.object({
     slug: z.enum(['vpc', 'public'])
 });
 
-export const zGetFirewallTemplateQuery = z.object({
-    page: z.int().gte(1).optional().default(1),
-    page_size: z.int().gte(25).lte(500).optional().default(100)
-});
-
 /**
  * A list of firewall templates and their `rules`.
  */
@@ -20692,6 +20801,7 @@ export const getFirewallResponseSchema = z.object({
     id: z.int().readonly(),
     label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
     rules: z.object({
+        effective_rule_count: z.int().readonly().optional(),
         fingerprint: z.string().readonly().optional(),
         inbound: z.array(z.union([z.object({
                 action: z.enum(['ACCEPT', 'DROP']),
@@ -20781,6 +20891,7 @@ export const putFirewallResponseSchema = z.object({
     id: z.int().readonly(),
     label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
     rules: z.object({
+        effective_rule_count: z.int().readonly().optional(),
         fingerprint: z.string().readonly().optional(),
         inbound: z.array(z.union([z.object({
                 action: z.enum(['ACCEPT', 'DROP']),
@@ -20996,6 +21107,7 @@ export const getFirewallRuleVersionsResponseSchema = z.object({
     id: z.int().readonly(),
     label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
     rules: z.object({
+        effective_rule_count: z.int().readonly().optional(),
         fingerprint: z.string().readonly().optional(),
         inbound: z.array(z.union([z.object({
                 action: z.enum(['ACCEPT', 'DROP']),
@@ -21080,6 +21192,7 @@ export const getFirewallRuleVersionResponseSchema = z.object({
     id: z.int().readonly(),
     label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
     rules: z.object({
+        effective_rule_count: z.int().readonly().optional(),
         fingerprint: z.string().readonly().optional(),
         inbound: z.array(z.union([z.object({
                 action: z.enum(['ACCEPT', 'DROP']),
@@ -21148,6 +21261,7 @@ export const zGetFirewallRulesPath = z.object({
  * Multiple rules are applied in order. If two rules conflict, the first rule takes precedence. For example, if the first rule accepts inbound traffic from an address, and the second rule drops inbound traffic the same address, the first rule applies and inbound traffic from that address is accepted.
  */
 export const getFirewallRulesResponseSchema = z.object({
+    effective_rule_count: z.int().readonly().optional(),
     fingerprint: z.string().readonly().optional(),
     inbound: z.array(z.union([z.object({
             action: z.enum(['ACCEPT', 'DROP']),
@@ -21194,7 +21308,11 @@ export const getFirewallRulesResponseSchema = z.object({
     version: z.int().readonly().optional()
 });
 
+/**
+ * The rules to update for this firewall.
+ */
 export const zPutFirewallRulesBody = z.object({
+    effective_rule_count: z.int().readonly().optional(),
     fingerprint: z.string().readonly().optional(),
     inbound: z.array(z.union([z.object({
             action: z.enum(['ACCEPT', 'DROP']),
@@ -21240,8 +21358,8 @@ export const zPutFirewallRulesBody = z.object({
     outbound_policy: z.enum(['ACCEPT', 'DROP']),
     version: z.int().readonly().optional()
 }).and(z.object({
-    inbound: z.unknown().optional(),
-    outbound: z.unknown().optional()
+    inbound: z.array(z.record(z.string(), z.unknown())).optional(),
+    outbound: z.array(z.record(z.string(), z.unknown())).optional()
 }));
 
 export const zPutFirewallRulesPath = z.object({
@@ -21258,6 +21376,7 @@ export const zPutFirewallRulesPath = z.object({
  * Multiple rules are applied in order. If two rules conflict, the first rule takes precedence. For example, if the first rule accepts inbound traffic from an address, and the second rule drops inbound traffic the same address, the first rule applies and inbound traffic from that address is accepted.
  */
 export const putFirewallRulesResponseSchema = z.object({
+    effective_rule_count: z.int().readonly().optional(),
     fingerprint: z.string().readonly().optional(),
     inbound: z.array(z.union([z.object({
             action: z.enum(['ACCEPT', 'DROP']),
@@ -21397,7 +21516,7 @@ export const getIpsResponseSchema = z.object({
             address: z.ipv4(),
             subnet_id: z.int(),
             vpc_id: z.int().readonly()
-        })
+        }).nullable()
     }))
 }));
 
@@ -21450,7 +21569,7 @@ export const postAllocateIpResponseSchema = z.object({
         address: z.ipv4(),
         subnet_id: z.int(),
         vpc_id: z.int().readonly()
-    })
+    }).nullable()
 });
 
 /**
@@ -21521,7 +21640,7 @@ export const getIpResponseSchema = z.object({
         address: z.ipv4(),
         subnet_id: z.int(),
         vpc_id: z.int().readonly()
-    })
+    }).nullable()
 });
 
 export const zPutIpBody = z.object({
@@ -21568,7 +21687,7 @@ export const putIpResponseSchema = z.object({
         address: z.ipv4(),
         subnet_id: z.int(),
         vpc_id: z.int().readonly()
-    })
+    }).nullable()
 });
 
 /**
@@ -21685,12 +21804,9 @@ export const getNatgatewaysResponseSchema = z.object({
     data: z.array(z.object({
         address_autoscale_max: z.int().readonly(),
         addresses: z.array(z.object({
-            address: z.ipv4(),
-            in_use: z.boolean().readonly().optional(),
-            interface_count: z.int().readonly().optional(),
-            portset_assignments: z.int().readonly().optional(),
-            portset_capacity: z.int().readonly().optional()
+            address: z.string()
         })),
+        created: z.string().readonly(),
         default_ports_per_interface: z.union([
             z.literal(64),
             z.literal(128),
@@ -21707,10 +21823,13 @@ export const getNatgatewaysResponseSchema = z.object({
         portset_assignments: z.int().readonly(),
         portset_capacity: z.int().readonly(),
         region: z.string(),
+        updated: z.string().readonly(),
         use_autoscaling: z.boolean(),
         vpc_subnet: z.object({
             id: z.int().readonly(),
             label: z.string().readonly(),
+            type: z.string().readonly(),
+            url: z.string().readonly(),
             vpc_id: z.int().readonly(),
             vpc_label: z.string().readonly()
         }).readonly().nullable(),
@@ -21722,17 +21841,14 @@ export const getNatgatewaysResponseSchema = z.object({
 });
 
 /**
- * An object describing a NAT Gateway belonging to the account.
+ * NAT Gateway Create request object.
  */
 export const zPostNatgatewaysBody = z.object({
     address_autoscale_max: z.int().readonly().optional(),
     addresses: z.array(z.object({
-        address: z.ipv4(),
-        in_use: z.boolean().readonly().optional(),
-        interface_count: z.int().readonly().optional(),
-        portset_assignments: z.int().readonly().optional(),
-        portset_capacity: z.int().readonly().optional()
+        address: z.string().optional()
     })).optional(),
+    created: z.string().readonly().optional(),
     default_ports_per_interface: z.union([
         z.literal(64),
         z.literal(128),
@@ -21745,19 +21861,22 @@ export const zPostNatgatewaysBody = z.object({
         z.literal(16384)
     ]).optional(),
     id: z.int().readonly().optional(),
-    label: z.string().min(1).max(64),
+    label: z.string().min(1).max(64).optional(),
     portset_assignments: z.int().readonly().optional(),
     portset_capacity: z.int().readonly().optional(),
-    region: z.string(),
+    region: z.string().optional(),
+    updated: z.string().readonly().optional(),
     use_autoscaling: z.boolean().optional(),
     vpc_subnet: z.object({
         id: z.int().readonly().optional(),
         label: z.string().readonly().optional(),
+        type: z.string().readonly().optional(),
+        url: z.string().readonly().optional(),
         vpc_id: z.int().readonly().optional(),
         vpc_label: z.string().readonly().optional()
     }).readonly().nullish(),
     vpc_subnet_id: z.int().optional()
-});
+}).and(z.record(z.string(), z.unknown()));
 
 /**
  * An object describing a NAT Gateway belonging to the account.
@@ -21765,12 +21884,9 @@ export const zPostNatgatewaysBody = z.object({
 export const postNatgatewaysResponseSchema = z.object({
     address_autoscale_max: z.int().readonly(),
     addresses: z.array(z.object({
-        address: z.ipv4(),
-        in_use: z.boolean().readonly().optional(),
-        interface_count: z.int().readonly().optional(),
-        portset_assignments: z.int().readonly().optional(),
-        portset_capacity: z.int().readonly().optional()
+        address: z.string()
     })),
+    created: z.string().readonly(),
     default_ports_per_interface: z.union([
         z.literal(64),
         z.literal(128),
@@ -21787,10 +21903,13 @@ export const postNatgatewaysResponseSchema = z.object({
     portset_assignments: z.int().readonly(),
     portset_capacity: z.int().readonly(),
     region: z.string(),
+    updated: z.string().readonly(),
     use_autoscaling: z.boolean(),
     vpc_subnet: z.object({
         id: z.int().readonly(),
         label: z.string().readonly(),
+        type: z.string().readonly(),
+        url: z.string().readonly(),
         vpc_id: z.int().readonly(),
         vpc_label: z.string().readonly()
     }).readonly().nullable(),
@@ -21843,12 +21962,9 @@ export const zGetNatgatewayPath = z.object({
 export const getNatgatewayResponseSchema = z.object({
     address_autoscale_max: z.int().readonly(),
     addresses: z.array(z.object({
-        address: z.ipv4(),
-        in_use: z.boolean().readonly().optional(),
-        interface_count: z.int().readonly().optional(),
-        portset_assignments: z.int().readonly().optional(),
-        portset_capacity: z.int().readonly().optional()
+        address: z.string()
     })),
+    created: z.string().readonly(),
     default_ports_per_interface: z.union([
         z.literal(64),
         z.literal(128),
@@ -21865,10 +21981,13 @@ export const getNatgatewayResponseSchema = z.object({
     portset_assignments: z.int().readonly(),
     portset_capacity: z.int().readonly(),
     region: z.string(),
+    updated: z.string().readonly(),
     use_autoscaling: z.boolean(),
     vpc_subnet: z.object({
         id: z.int().readonly(),
         label: z.string().readonly(),
+        type: z.string().readonly(),
+        url: z.string().readonly(),
         vpc_id: z.int().readonly(),
         vpc_label: z.string().readonly()
     }).readonly().nullable(),
@@ -21889,12 +22008,9 @@ export const zPutNatgatewayPath = z.object({
 export const putNatgatewayResponseSchema = z.object({
     address_autoscale_max: z.int().readonly(),
     addresses: z.array(z.object({
-        address: z.ipv4(),
-        in_use: z.boolean().readonly().optional(),
-        interface_count: z.int().readonly().optional(),
-        portset_assignments: z.int().readonly().optional(),
-        portset_capacity: z.int().readonly().optional()
+        address: z.string()
     })),
+    created: z.string().readonly(),
     default_ports_per_interface: z.union([
         z.literal(64),
         z.literal(128),
@@ -21911,10 +22027,13 @@ export const putNatgatewayResponseSchema = z.object({
     portset_assignments: z.int().readonly(),
     portset_capacity: z.int().readonly(),
     region: z.string(),
+    updated: z.string().readonly(),
     use_autoscaling: z.boolean(),
     vpc_subnet: z.object({
         id: z.int().readonly(),
         label: z.string().readonly(),
+        type: z.string().readonly(),
+        url: z.string().readonly(),
         vpc_id: z.int().readonly(),
         vpc_label: z.string().readonly()
     }).readonly().nullable(),
@@ -21933,6 +22052,7 @@ export const getNatgatewayAddressesResponseSchema = z.object({
         address: z.ipv4(),
         in_use: z.boolean().readonly().optional(),
         interface_count: z.int().readonly().optional(),
+        interface_url: z.string().readonly().optional(),
         portset_assignments: z.int().readonly().optional(),
         portset_capacity: z.int().readonly().optional()
     })),
@@ -21948,6 +22068,7 @@ export const zPostNatgatewayAddressBody = z.object({
     address: z.ipv4(),
     in_use: z.boolean().readonly().optional(),
     interface_count: z.int().readonly().optional(),
+    interface_url: z.string().readonly().optional(),
     portset_assignments: z.int().readonly().optional(),
     portset_capacity: z.int().readonly().optional()
 });
@@ -21963,6 +22084,7 @@ export const postNatgatewayAddressResponseSchema = z.object({
     address: z.ipv4(),
     in_use: z.boolean().readonly().optional(),
     interface_count: z.int().readonly().optional(),
+    interface_url: z.string().readonly().optional(),
     portset_assignments: z.int().readonly().optional(),
     portset_capacity: z.int().readonly().optional()
 });
@@ -21989,6 +22111,7 @@ export const getNatgatewayAddressResponseSchema = z.object({
     address: z.ipv4(),
     in_use: z.boolean().readonly().optional(),
     interface_count: z.int().readonly().optional(),
+    interface_url: z.string().readonly().optional(),
     portset_assignments: z.int().readonly().optional(),
     portset_capacity: z.int().readonly().optional()
 });
@@ -22003,6 +22126,7 @@ export const zGetNatgatewayAddressInterfacesPath = z.object({
  */
 export const getNatgatewayAddressInterfacesResponseSchema = z.object({
     data: z.array(z.object({
+        addresses: z.array(z.ipv4()).readonly(),
         id: z.int(),
         linode: z.object({
             id: z.int(),
@@ -22175,13 +22299,14 @@ export const getReservedIpTypesResponseSchema = z.object({
         label: z.string(),
         price: z.object({
             hourly: z.number(),
-            monthly: z.number()
+            monthly: z.number().nullable()
         }).readonly(),
         region_prices: z.array(z.object({
             hourly: z.number(),
             id: z.string(),
             monthly: z.number()
-        }))
+        })),
+        transfer: z.int().readonly().nullable()
     }))
 }));
 
@@ -22392,7 +22517,7 @@ export const zPostNodeBalancerBody = z.object({
                 up: z.int().readonly().optional()
             }).readonly().optional(),
             port: z.int().gte(1).lte(65535).optional().default(80),
-            protocol: z.enum(['udp']).optional().default('http'),
+            protocol: z.enum(['udp']).optional(),
             proxy_protocol: z.string().readonly().optional(),
             ssl_cert: z.string().readonly().nullish(),
             ssl_commonname: z.string().readonly().optional(),
@@ -22440,7 +22565,7 @@ export const zPostNodeBalancerBody = z.object({
                 ]).optional(),
                 nodebalancer_id: z.int().readonly().optional(),
                 status: z.enum([
-                    'unknown',
+                    'Unknown',
                     'UP',
                     'DOWN'
                 ]).readonly().optional(),
@@ -22452,7 +22577,7 @@ export const zPostNodeBalancerBody = z.object({
                 up: z.int().readonly().optional()
             }).readonly().optional(),
             port: z.int().gte(1).lte(65535).optional().default(80),
-            protocol: z.enum(['tcp']).optional().default('http'),
+            protocol: z.enum(['tcp']).optional(),
             proxy_protocol: z.enum([
                 'none',
                 'v1',
@@ -22498,7 +22623,7 @@ export const zPostNodeBalancerBody = z.object({
                 ]).optional(),
                 nodebalancer_id: z.int().readonly().optional(),
                 status: z.enum([
-                    'unknown',
+                    'Unknown',
                     'UP',
                     'DOWN'
                 ]).readonly().optional(),
@@ -22556,7 +22681,7 @@ export const zPostNodeBalancerBody = z.object({
                 ]).optional(),
                 nodebalancer_id: z.int().readonly().optional(),
                 status: z.enum([
-                    'unknown',
+                    'Unknown',
                     'UP',
                     'DOWN'
                 ]).readonly().optional(),
@@ -22568,7 +22693,7 @@ export const zPostNodeBalancerBody = z.object({
                 up: z.int().readonly().optional()
             }).readonly().optional(),
             port: z.int().gte(1).lte(65535).optional().default(80),
-            protocol: z.enum(['https']).optional().default('http'),
+            protocol: z.enum(['https']).optional(),
             proxy_protocol: z.string().readonly().optional().default('none'),
             ssl_cert: z.string().nullish(),
             ssl_commonname: z.string().readonly().optional(),
@@ -22613,7 +22738,7 @@ export const postNodeBalancerResponseSchema = z.object({
     ipv6: z.string().readonly().nullable(),
     label: z.string().min(3).max(32).regex(/[a-zA-Z0-9-_]{3,32}/),
     lke_cluster: z.object({
-        id: z.string(),
+        id: z.int(),
         label: z.string(),
         type: z.string().readonly(),
         url: z.string()
@@ -22994,7 +23119,7 @@ export const zPostNodeBalancerConfigBody = z.intersection(z.union([
             up: z.int().readonly().optional()
         }).readonly().optional(),
         port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['udp']).optional().default('http'),
+        protocol: z.enum(['udp']).optional(),
         proxy_protocol: z.string().readonly().optional(),
         ssl_cert: z.string().readonly().nullish(),
         ssl_commonname: z.string().readonly().optional(),
@@ -23042,7 +23167,7 @@ export const zPostNodeBalancerConfigBody = z.intersection(z.union([
             ]).optional(),
             nodebalancer_id: z.int().readonly().optional(),
             status: z.enum([
-                'unknown',
+                'Unknown',
                 'UP',
                 'DOWN'
             ]).readonly().optional(),
@@ -23054,7 +23179,7 @@ export const zPostNodeBalancerConfigBody = z.intersection(z.union([
             up: z.int().readonly().optional()
         }).readonly().optional(),
         port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['tcp']).optional().default('http'),
+        protocol: z.enum(['tcp']).optional(),
         proxy_protocol: z.enum([
             'none',
             'v1',
@@ -23100,7 +23225,7 @@ export const zPostNodeBalancerConfigBody = z.intersection(z.union([
             ]).optional(),
             nodebalancer_id: z.int().readonly().optional(),
             status: z.enum([
-                'unknown',
+                'Unknown',
                 'UP',
                 'DOWN'
             ]).readonly().optional(),
@@ -23158,7 +23283,7 @@ export const zPostNodeBalancerConfigBody = z.intersection(z.union([
             ]).optional(),
             nodebalancer_id: z.int().readonly().optional(),
             status: z.enum([
-                'unknown',
+                'Unknown',
                 'UP',
                 'DOWN'
             ]).readonly().optional(),
@@ -23170,7 +23295,7 @@ export const zPostNodeBalancerConfigBody = z.intersection(z.union([
             up: z.int().readonly().optional()
         }).readonly().optional(),
         port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['https']).optional().default('http'),
+        protocol: z.enum(['https']).optional(),
         proxy_protocol: z.string().readonly().optional().default('none'),
         ssl_cert: z.string().nullish(),
         ssl_commonname: z.string().readonly().optional(),
@@ -23575,7 +23700,7 @@ export const zPutNodeBalancerConfigBody = z.union([
             up: z.int().readonly().optional()
         }).readonly().optional(),
         port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['udp']).optional().default('http'),
+        protocol: z.enum(['udp']).optional(),
         proxy_protocol: z.string().readonly().optional(),
         ssl_cert: z.string().readonly().nullish(),
         ssl_commonname: z.string().readonly().optional(),
@@ -23615,7 +23740,7 @@ export const zPutNodeBalancerConfigBody = z.union([
             up: z.int().readonly().optional()
         }).readonly().optional(),
         port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['tcp']).optional().default('http'),
+        protocol: z.enum(['tcp']).optional(),
         proxy_protocol: z.enum([
             'none',
             'v1',
@@ -23691,7 +23816,7 @@ export const zPutNodeBalancerConfigBody = z.union([
             up: z.int().readonly().optional()
         }).readonly().optional(),
         port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['https']).optional().default('http'),
+        protocol: z.enum(['https']).optional(),
         proxy_protocol: z.string().readonly().optional().default('none'),
         ssl_cert: z.string().nullish(),
         ssl_commonname: z.string().readonly().optional(),
@@ -23928,9 +24053,9 @@ export const getNodeBalancerConfigNodesResponseSchema = z.object({
 });
 
 /**
- * A NodeBalancer node represents a single backend serving requests for a single port of a NodeBalancer. Nodes are tied to individual NodeBalancer configurations and route traffic over their private IPv4 address, IPv6 address, or VPC IPv4 address. If the same Linode is serving traffic for more than one port on the same NodeBalancer, one NodeBalancer node is required for each config (port) it should serve requests on.  For example, if you have four backends, and each should respond to both HTTP and HTTPS requests, you will need two NodeBalancer configs (port 80 and port 443) and four backends each, one for each of the Linodes serving requests for that port.
+ * NodeBalancer Node Create request object.
  */
-export const zPostNodeBalancerNodeBody = z.union([
+export const zPostNodeBalancerNodeBody = z.intersection(z.union([
     z.object({
         address: z.string().optional(),
         config_id: z.int().readonly().optional(),
@@ -23959,14 +24084,14 @@ export const zPostNodeBalancerNodeBody = z.union([
         ]).optional(),
         nodebalancer_id: z.int().readonly().optional(),
         status: z.enum([
-            'unknown',
+            'Unknown',
             'UP',
             'DOWN'
         ]).readonly().optional(),
         subnet_id: z.int().optional(),
         weight: z.int().gte(1).lte(255).optional()
     })
-]);
+]), z.record(z.string(), z.unknown()));
 
 export const zPostNodeBalancerNodePath = z.object({
     nodeBalancerId: z.int(),
@@ -24104,7 +24229,7 @@ export const zPutNodeBalancerNodeBody = z.union([
         ]).optional(),
         nodebalancer_id: z.int().readonly().optional(),
         status: z.enum([
-            'unknown',
+            'Unknown',
             'UP',
             'DOWN'
         ]).readonly().optional(),
@@ -24202,7 +24327,7 @@ export const zPostRebuildNodeBalancerConfigBody = z.intersection(z.union([
             up: z.int().readonly().optional()
         }).readonly().optional(),
         port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['udp']).optional().default('http'),
+        protocol: z.enum(['udp']).optional(),
         proxy_protocol: z.string().readonly().optional(),
         ssl_cert: z.string().readonly().nullish(),
         ssl_commonname: z.string().readonly().optional(),
@@ -24250,7 +24375,7 @@ export const zPostRebuildNodeBalancerConfigBody = z.intersection(z.union([
             ]).optional(),
             nodebalancer_id: z.int().readonly().optional(),
             status: z.enum([
-                'unknown',
+                'Unknown',
                 'UP',
                 'DOWN'
             ]).readonly().optional(),
@@ -24262,7 +24387,7 @@ export const zPostRebuildNodeBalancerConfigBody = z.intersection(z.union([
             up: z.int().readonly().optional()
         }).readonly().optional(),
         port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['tcp']).optional().default('http'),
+        protocol: z.enum(['tcp']).optional(),
         proxy_protocol: z.enum([
             'none',
             'v1',
@@ -24308,7 +24433,7 @@ export const zPostRebuildNodeBalancerConfigBody = z.intersection(z.union([
             ]).optional(),
             nodebalancer_id: z.int().readonly().optional(),
             status: z.enum([
-                'unknown',
+                'Unknown',
                 'UP',
                 'DOWN'
             ]).readonly().optional(),
@@ -24366,7 +24491,7 @@ export const zPostRebuildNodeBalancerConfigBody = z.intersection(z.union([
             ]).optional(),
             nodebalancer_id: z.int().readonly().optional(),
             status: z.enum([
-                'unknown',
+                'Unknown',
                 'UP',
                 'DOWN'
             ]).readonly().optional(),
@@ -24378,7 +24503,7 @@ export const zPostRebuildNodeBalancerConfigBody = z.intersection(z.union([
             up: z.int().readonly().optional()
         }).readonly().optional(),
         port: z.int().gte(1).lte(65535).optional().default(80),
-        protocol: z.enum(['https']).optional().default('http'),
+        protocol: z.enum(['https']).optional(),
         proxy_protocol: z.string().readonly().optional().default('none'),
         ssl_cert: z.string().nullish(),
         ssl_commonname: z.string().readonly().optional(),
@@ -24609,6 +24734,7 @@ export const getNodeBalancerFirewallsResponseSchema = z.object({
         id: z.int().readonly(),
         label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
         rules: z.object({
+            effective_rule_count: z.int().readonly().optional(),
             fingerprint: z.string().readonly().optional(),
             inbound: z.array(z.union([z.object({
                     action: z.enum(['ACCEPT', 'DROP']),
@@ -24710,6 +24836,7 @@ export const putNodeBalancerFirewallsResponseSchema = z.object({
         id: z.int().readonly(),
         label: z.string().min(3).max(32).regex(/^[a-zA-Z]((?!--|__|\.\.)[a-zA-Z0-9-_.])+$/),
         rules: z.object({
+            effective_rule_count: z.int().readonly().optional(),
             fingerprint: z.string().readonly().optional(),
             inbound: z.array(z.union([z.object({
                     action: z.enum(['ACCEPT', 'DROP']),
@@ -24774,10 +24901,10 @@ export const zGetNodeBalancerStatsPath = z.object({
  */
 export const getNodeBalancerStatsResponseSchema = z.object({
     data: z.object({
-        connections: z.array(z.number()),
+        connections: z.array(z.array(z.number())),
         traffic: z.object({
-            in: z.array(z.number()),
-            out: z.array(z.number())
+            in: z.array(z.array(z.number())),
+            out: z.array(z.array(z.number()))
         })
     }),
     title: z.string()
@@ -25873,7 +26000,7 @@ export const getProfileAppResponseSchema = z.object({
 });
 
 /**
- * Returns a paginated list of TrustedDevice objects.
+ * A paginated list of active trusted devices for your user
  */
 export const getDevicesResponseSchema = z.object({
     data: z.array(z.object({
@@ -26197,7 +26324,7 @@ export const postTfaConfirmResponseSchema = z.object({
 });
 
 /**
- * A paginated list of active tokens.
+ * A list of active tokens.
  */
 export const getPersonalAccessTokensResponseSchema = z.object({
     data: z.array(z.object({
@@ -26744,12 +26871,12 @@ export const getTaggedObjectsResponseSchema = z.object({
                         user_alerts: z.array(z.int())
                     }),
                     z.object({
-                        cpu: z.int(),
-                        io: z.int(),
-                        network_in: z.int(),
-                        network_out: z.int(),
+                        cpu: z.int().lte(0),
+                        io: z.int().lte(0),
+                        network_in: z.int().lte(0),
+                        network_out: z.int().lte(0),
                         system_alerts: z.array(z.int()),
-                        transfer_quota: z.int(),
+                        transfer_quota: z.int().lte(0),
                         user_alerts: z.array(z.int())
                     })
                 ]),
@@ -27390,7 +27517,7 @@ export const getVpcsResponseSchema = z.object({
                     ipv4_range: z.string(),
                     ipv6_ranges: z.array(z.object({
                         range: z.string()
-                    })).readonly()
+                    })).readonly().nullable()
                 })).readonly(),
                 id: z.int().readonly(),
                 ipv4: z.string(),
@@ -27471,7 +27598,7 @@ export const getVpcsResponseSchema = z.object({
                     ipv4_range: z.string(),
                     ipv6_ranges: z.array(z.object({
                         range: z.string()
-                    }).nullable()).readonly()
+                    })).readonly().nullable()
                 })).readonly(),
                 id: z.int().readonly(),
                 ipv4: z.string(),
@@ -27501,6 +27628,11 @@ export const getVpcsResponseSchema = z.object({
                         id: z.int()
                     }))
                 })).readonly(),
+                natgateway: z.object({
+                    addresses: z.array(z.ipv4()).readonly().optional(),
+                    id: z.int(),
+                    label: z.string().readonly().optional()
+                }).nullable(),
                 nodebalancers: z.array(z.object({
                     id: z.int(),
                     ipv4_range: z.string(),
@@ -27518,8 +27650,6 @@ export const getVpcsResponseSchema = z.object({
 }));
 
 export const zPostVpcBody = z.object({
-    subnets: z.record(z.string(), z.unknown()).optional()
-}).and(z.object({
     created: z.iso.datetime().readonly().optional(),
     description: z.string().max(255).optional().default(''),
     id: z.int().readonly().optional(),
@@ -27540,7 +27670,7 @@ export const zPostVpcBody = z.object({
                 ipv4_range: z.string().optional(),
                 ipv6_ranges: z.array(z.object({
                     range: z.string().optional()
-                })).readonly().optional()
+                })).readonly().nullish()
             })).readonly().optional(),
             id: z.int().readonly().optional(),
             ipv4: z.string().optional(),
@@ -27621,10 +27751,101 @@ export const zPostVpcBody = z.object({
                 ipv4_range: z.string().optional(),
                 ipv6_ranges: z.array(z.object({
                     range: z.string().optional()
-                }).nullable()).readonly().optional()
+                })).readonly().nullish()
             })).readonly().optional(),
             id: z.int().readonly().optional(),
             ipv4: z.string().optional(),
+            ipv6: z.array(z.object({
+                allocation_range: z.string().optional(),
+                range: z.enum([
+                    'auto',
+                    '/56',
+                    '/52',
+                    '/53',
+                    '/54',
+                    '/55',
+                    '/57',
+                    '/58',
+                    '/59',
+                    '/60',
+                    '/61',
+                    '/62'
+                ]).optional().default('auto')
+            })).max(1).optional(),
+            label: z.string().min(1).max(64).optional(),
+            linodes: z.array(z.object({
+                id: z.int().optional(),
+                interfaces: z.array(z.object({
+                    active: z.boolean().optional(),
+                    config_id: z.int().nullish(),
+                    id: z.int().optional()
+                })).optional()
+            })).readonly().optional(),
+            natgateway: z.object({
+                addresses: z.array(z.ipv4()).readonly().optional(),
+                id: z.int(),
+                label: z.string().readonly().optional()
+            }).nullish(),
+            nodebalancers: z.array(z.object({
+                id: z.int().optional(),
+                ipv4_range: z.string().optional(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string().optional()
+                })).readonly().nullish()
+            })).readonly().optional(),
+            updated: z.iso.datetime().readonly().nullish(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().optional().default('regular')
+        })
+    ])).optional(),
+    updated: z.iso.datetime().readonly().nullish(),
+    vpc_type: z.enum(['regular', 'rdma']).optional().default('regular')
+}).and(z.object({
+    subnets: z.array(z.intersection(z.union([
+        z.object({
+            created: z.iso.datetime().readonly().optional(),
+            databases: z.array(z.object({
+                id: z.int().optional(),
+                ipv4_range: z.string().optional(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string().optional()
+                })).readonly().nullish()
+            })).readonly().optional(),
+            id: z.int().readonly().optional(),
+            ipv4: z.string().optional(),
+            label: z.string().min(1).max(64).optional(),
+            linodes: z.array(z.object({
+                id: z.int().optional(),
+                interfaces: z.array(z.object({
+                    active: z.boolean().optional(),
+                    config_id: z.int().nullish(),
+                    id: z.int().optional()
+                })).optional()
+            })).readonly().optional(),
+            natgateway: z.object({
+                addresses: z.array(z.ipv4()).readonly().optional(),
+                id: z.int(),
+                label: z.string().readonly().optional()
+            }).nullish(),
+            nodebalancers: z.array(z.object({
+                id: z.int().optional(),
+                ipv4_range: z.string().optional(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string().optional()
+                })).readonly().nullish()
+            })).readonly().optional(),
+            updated: z.iso.datetime().readonly().nullish(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().optional().default('regular')
+        }),
+        z.object({
+            created: z.iso.datetime().readonly().optional(),
+            databases: z.array(z.object({
+                id: z.int().optional(),
+                ipv4_range: z.string().optional(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string().optional()
+                })).readonly().nullish()
+            })).readonly().optional(),
+            id: z.int().readonly().optional(),
             ipv6: z.array(z.object({
                 allocation_range: z.string().optional(),
                 range: z.enum([
@@ -27660,10 +27881,60 @@ export const zPostVpcBody = z.object({
             })).readonly().optional(),
             updated: z.iso.datetime().readonly().nullish(),
             vpc_type: z.enum(['regular', 'rdma']).readonly().optional().default('regular')
+        }),
+        z.object({
+            created: z.iso.datetime().readonly().optional(),
+            databases: z.array(z.object({
+                id: z.int().optional(),
+                ipv4_range: z.string().optional(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string().optional()
+                })).readonly().nullish()
+            })).readonly().optional(),
+            id: z.int().readonly().optional(),
+            ipv4: z.string().optional(),
+            ipv6: z.array(z.object({
+                allocation_range: z.string().optional(),
+                range: z.enum([
+                    'auto',
+                    '/56',
+                    '/52',
+                    '/53',
+                    '/54',
+                    '/55',
+                    '/57',
+                    '/58',
+                    '/59',
+                    '/60',
+                    '/61',
+                    '/62'
+                ]).optional().default('auto')
+            })).max(1).optional(),
+            label: z.string().min(1).max(64).optional(),
+            linodes: z.array(z.object({
+                id: z.int().optional(),
+                interfaces: z.array(z.object({
+                    active: z.boolean().optional(),
+                    config_id: z.int().nullish(),
+                    id: z.int().optional()
+                })).optional()
+            })).readonly().optional(),
+            natgateway: z.object({
+                addresses: z.array(z.ipv4()).readonly().optional(),
+                id: z.int(),
+                label: z.string().readonly().optional()
+            }).nullish(),
+            nodebalancers: z.array(z.object({
+                id: z.int().optional(),
+                ipv4_range: z.string().optional(),
+                ipv6_ranges: z.array(z.object({
+                    range: z.string().optional()
+                })).readonly().nullish()
+            })).readonly().optional(),
+            updated: z.iso.datetime().readonly().nullish(),
+            vpc_type: z.enum(['regular', 'rdma']).readonly().optional().default('regular')
         })
-    ])).optional(),
-    updated: z.iso.datetime().readonly().nullish(),
-    vpc_type: z.enum(['regular', 'rdma']).optional().default('regular')
+    ]), z.record(z.string(), z.unknown()))).optional()
 }));
 
 /**
@@ -27690,7 +27961,7 @@ export const postVpcResponseSchema = z.object({
                 ipv4_range: z.string(),
                 ipv6_ranges: z.array(z.object({
                     range: z.string()
-                })).readonly()
+                })).readonly().nullable()
             })).readonly(),
             id: z.int().readonly(),
             ipv4: z.string(),
@@ -27771,7 +28042,7 @@ export const postVpcResponseSchema = z.object({
                 ipv4_range: z.string(),
                 ipv6_ranges: z.array(z.object({
                     range: z.string()
-                }).nullable()).readonly()
+                })).readonly().nullable()
             })).readonly(),
             id: z.int().readonly(),
             ipv4: z.string(),
@@ -27801,6 +28072,11 @@ export const postVpcResponseSchema = z.object({
                     id: z.int()
                 }))
             })).readonly(),
+            natgateway: z.object({
+                addresses: z.array(z.ipv4()).readonly().optional(),
+                id: z.int(),
+                label: z.string().readonly().optional()
+            }).nullable(),
             nodebalancers: z.array(z.object({
                 id: z.int(),
                 ipv4_range: z.string(),
@@ -27934,7 +28210,7 @@ export const getVpcResponseSchema = z.object({
                 ipv4_range: z.string(),
                 ipv6_ranges: z.array(z.object({
                     range: z.string()
-                })).readonly()
+                })).readonly().nullable()
             })).readonly(),
             id: z.int().readonly(),
             ipv4: z.string(),
@@ -28015,7 +28291,7 @@ export const getVpcResponseSchema = z.object({
                 ipv4_range: z.string(),
                 ipv6_ranges: z.array(z.object({
                     range: z.string()
-                }).nullable()).readonly()
+                })).readonly().nullable()
             })).readonly(),
             id: z.int().readonly(),
             ipv4: z.string(),
@@ -28045,6 +28321,11 @@ export const getVpcResponseSchema = z.object({
                     id: z.int()
                 }))
             })).readonly(),
+            natgateway: z.object({
+                addresses: z.array(z.ipv4()).readonly().optional(),
+                id: z.int(),
+                label: z.string().readonly().optional()
+            }).nullable(),
             nodebalancers: z.array(z.object({
                 id: z.int(),
                 ipv4_range: z.string(),
@@ -28099,7 +28380,7 @@ export const putVpcResponseSchema = z.object({
                 ipv4_range: z.string(),
                 ipv6_ranges: z.array(z.object({
                     range: z.string()
-                })).readonly()
+                })).readonly().nullable()
             })).readonly(),
             id: z.int().readonly(),
             ipv4: z.string(),
@@ -28180,7 +28461,7 @@ export const putVpcResponseSchema = z.object({
                 ipv4_range: z.string(),
                 ipv6_ranges: z.array(z.object({
                     range: z.string()
-                }).nullable()).readonly()
+                })).readonly().nullable()
             })).readonly(),
             id: z.int().readonly(),
             ipv4: z.string(),
@@ -28210,6 +28491,11 @@ export const putVpcResponseSchema = z.object({
                     id: z.int()
                 }))
             })).readonly(),
+            natgateway: z.object({
+                addresses: z.array(z.ipv4()).readonly().optional(),
+                id: z.int(),
+                label: z.string().readonly().optional()
+            }).nullable(),
             nodebalancers: z.array(z.object({
                 id: z.int(),
                 ipv4_range: z.string(),
@@ -28331,7 +28617,7 @@ export const getVpcSubnetsResponseSchema = z.object({
                 ipv4_range: z.string(),
                 ipv6_ranges: z.array(z.object({
                     range: z.string()
-                })).readonly()
+                })).readonly().nullable()
             })).readonly(),
             id: z.int().readonly(),
             ipv4: z.string(),
@@ -28412,7 +28698,7 @@ export const getVpcSubnetsResponseSchema = z.object({
                 ipv4_range: z.string(),
                 ipv6_ranges: z.array(z.object({
                     range: z.string()
-                }).nullable()).readonly()
+                })).readonly().nullable()
             })).readonly(),
             id: z.int().readonly(),
             ipv4: z.string(),
@@ -28442,6 +28728,11 @@ export const getVpcSubnetsResponseSchema = z.object({
                     id: z.int()
                 }))
             })).readonly(),
+            natgateway: z.object({
+                addresses: z.array(z.ipv4()).readonly().optional(),
+                id: z.int(),
+                label: z.string().readonly().optional()
+            }).nullable(),
             nodebalancers: z.array(z.object({
                 id: z.int(),
                 ipv4_range: z.string(),
@@ -28462,7 +28753,11 @@ export const zPostVpcSubnetBody = z.union([
     z.object({
         ipv4: z.string(),
         label: z.string().min(1).max(64),
-        natgateway: z.int().optional()
+        natgateway: z.object({
+            addresses: z.array(z.ipv4()).readonly().optional(),
+            id: z.int(),
+            label: z.string().readonly().optional()
+        }).nullish()
     }),
     z.object({
         ipv6: z.array(z.object({
@@ -28503,7 +28798,12 @@ export const zPostVpcSubnetBody = z.union([
                 '/62'
             ]).optional().default('auto')
         })).max(1),
-        label: z.string().min(1).max(64)
+        label: z.string().min(1).max(64),
+        natgateway: z.object({
+            addresses: z.array(z.ipv4()).readonly().optional(),
+            id: z.int(),
+            label: z.string().readonly().optional()
+        }).nullish()
     })
 ]);
 
@@ -28522,7 +28822,7 @@ export const postVpcSubnetResponseSchema = z.union([
             ipv4_range: z.string(),
             ipv6_ranges: z.array(z.object({
                 range: z.string()
-            })).readonly()
+            })).readonly().nullable()
         })).readonly(),
         id: z.int().readonly(),
         ipv4: z.string(),
@@ -28603,7 +28903,7 @@ export const postVpcSubnetResponseSchema = z.union([
             ipv4_range: z.string(),
             ipv6_ranges: z.array(z.object({
                 range: z.string()
-            }).nullable()).readonly()
+            })).readonly().nullable()
         })).readonly(),
         id: z.int().readonly(),
         ipv4: z.string(),
@@ -28633,6 +28933,11 @@ export const postVpcSubnetResponseSchema = z.union([
                 id: z.int()
             }))
         })).readonly(),
+        natgateway: z.object({
+            addresses: z.array(z.ipv4()).readonly().optional(),
+            id: z.int(),
+            label: z.string().readonly().optional()
+        }).nullable(),
         nodebalancers: z.array(z.object({
             id: z.int(),
             ipv4_range: z.string(),
@@ -28671,7 +28976,7 @@ export const getVpcSubnetResponseSchema = z.union([
             ipv4_range: z.string(),
             ipv6_ranges: z.array(z.object({
                 range: z.string()
-            })).readonly()
+            })).readonly().nullable()
         })).readonly(),
         id: z.int().readonly(),
         ipv4: z.string(),
@@ -28752,7 +29057,7 @@ export const getVpcSubnetResponseSchema = z.union([
             ipv4_range: z.string(),
             ipv6_ranges: z.array(z.object({
                 range: z.string()
-            }).nullable()).readonly()
+            })).readonly().nullable()
         })).readonly(),
         id: z.int().readonly(),
         ipv4: z.string(),
@@ -28782,6 +29087,11 @@ export const getVpcSubnetResponseSchema = z.union([
                 id: z.int()
             }))
         })).readonly(),
+        natgateway: z.object({
+            addresses: z.array(z.ipv4()).readonly().optional(),
+            id: z.int(),
+            label: z.string().readonly().optional()
+        }).nullable(),
         nodebalancers: z.array(z.object({
             id: z.int(),
             ipv4_range: z.string(),
@@ -28799,7 +29109,11 @@ export const getVpcSubnetResponseSchema = z.union([
  */
 export const zPutVpcSubnetBody = z.object({
     label: z.string().min(1).max(64).optional(),
-    natgateway: z.int().optional()
+    natgateway: z.object({
+        addresses: z.array(z.ipv4()).readonly().optional(),
+        id: z.int(),
+        label: z.string().readonly().optional()
+    }).nullish()
 });
 
 export const zPutVpcSubnetPath = z.object({
@@ -28818,7 +29132,7 @@ export const putVpcSubnetResponseSchema = z.union([
             ipv4_range: z.string(),
             ipv6_ranges: z.array(z.object({
                 range: z.string()
-            })).readonly()
+            })).readonly().nullable()
         })).readonly(),
         id: z.int().readonly(),
         ipv4: z.string(),
@@ -28899,7 +29213,7 @@ export const putVpcSubnetResponseSchema = z.union([
             ipv4_range: z.string(),
             ipv6_ranges: z.array(z.object({
                 range: z.string()
-            }).nullable()).readonly()
+            })).readonly().nullable()
         })).readonly(),
         id: z.int().readonly(),
         ipv4: z.string(),
@@ -28929,6 +29243,11 @@ export const putVpcSubnetResponseSchema = z.union([
                 id: z.int()
             }))
         })).readonly(),
+        natgateway: z.object({
+            addresses: z.array(z.ipv4()).readonly().optional(),
+            id: z.int(),
+            label: z.string().readonly().optional()
+        }).nullable(),
         nodebalancers: z.array(z.object({
             id: z.int(),
             ipv4_range: z.string(),

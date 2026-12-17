@@ -9,11 +9,15 @@ export type ClientOptions = {
  */
 export type Account = {
     /**
-     * __Read-only__ Promotions generally offer a set amount of credit that can be used toward your Linode services, and the promotion expires after a specified date.
+     * __Read-only__ Promotions provide a fixed amount of credit toward cloud services, subject to a monthly cap. A promotion expires after a specified date.
      */
     readonly active_promotions: Array<{
         /**
-         * The amount available to spend per month.
+         * The initial amount of credit granted when this promotion was applied.
+         */
+        credit_amount: string;
+        /**
+         * The amount of credit available to spend per month.
          */
         credit_monthly_cap: string;
         /**
@@ -173,11 +177,16 @@ export type AccountSettings = {
      */
     backups_enabled: boolean;
     /**
-     * Defines if new Linodes can use legacy configuration interfaces:
-     * - `legacy_config_only`. All new Linodes need to use legacy configuration interfaces. Previously created Linodes with Linode Interfaces can still exist. Linodes using legacy configuration interfaces can't be upgraded to use Linode Interfaces.
-     * - `legacy_config_default_but_linode_allowed`. New Linodes can use legacy configuration interfaces or Linode Interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use legacy configuration interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode Interfaces. This is the default setting for existing accounts.
-     * - `linode_default_but_legacy_config_allowed`. New Linodes can use legacy configuration interfaces or Linode Interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use Linode Interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for new accounts.
-     * - `linode_only`. All new Linodes need to use Linode Interfaces. Previously created Linodes with legacy configuration profile interfaces can still exist if they were created under a previous setting. Linodes using legacy configuration interfaces can be upgraded to Linode Interfaces.
+     * Defines if new Linodes can use legacy configuration interfaces.
+     *
+     * - `legacy_config_only`. All new Linodes need to use legacy configuration interfaces. Previously created Linodes with Linode interfaces can still exist. Linodes using legacy configuration interfaces can't be upgraded to use Linode interfaces. Not compatible with LKE Enterprise clusters running on Kubernetes v1.35 and later.
+     * - `legacy_config_default_but_linode_allowed`. New Linodes can use legacy configuration interfaces or Linode interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use legacy configuration interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for accounts created before April 9, 2026.
+     * - `linode_default_but_legacy_config_allowed`. New Linodes can use legacy configuration interfaces or Linode interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use Linode interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for accounts created on or after April 9, 2026.
+     * - `linode_only`. All new Linodes need to use Linode interfaces. Previously created Linodes with legacy configuration profile interfaces can still exist if they were created under a previous setting. Linodes using legacy configuration interfaces can be upgraded to Linode interfaces.
+     *
+     * > 📘
+     * >
+     * > LKE Enterprise clusters running on Kubernetes v1.35 or later require your account to support Linode interfaces. If you plan to deploy LKE Enterprise clusters with Kubernetes v1.35 or later, select `linode_default_but_legacy_config_allowed`. If set to `legacy_config_only`, you can't deploy new clusters with, or upgrade existing clusters to, Kubernetes v1.35.
      */
     interfaces_for_new_linodes: 'legacy_config_only' | 'legacy_config_default_but_linode_allowed' | 'linode_default_but_legacy_config_allowed' | 'linode_only';
     /**
@@ -730,19 +739,21 @@ export type AddedGetNotifications200 = {
          */
         severity: 'minor' | 'major' | 'critical';
         /**
-         * __Filterable__ The type of notification, either `migration_scheduled`, `migration_imminent`, `migration_pending`, `reboot_scheduled`, `outage`, `payment_due`, `ticket_important`, `ticket_abuse`, `notice`, `maintenance`, `maintenance_scheduled`, `promotion`, `security_reboot_maintenance_scheduled`, or `tax_id_verifying`.
+         * __Filterable__ The type of notification. Possible values are `migration_scheduled`, `migration_imminent`, `migration_pending`, `reboot_scheduled`, `outage`, `payment_due`, `ticket_important`, `ticket_abuse`, `notice`, `maintenance`, `maintenance_scheduled`, `promotion`, `promo_credit_available`, `promo_credit_exhausted`, `promo_credit_expired`, `security_reboot_maintenance_scheduled`, or `tax_id_verifying`.
+         *
+         * Promotional credit notifications include `promo_credit_available` when an active promotion has a remaining balance greater than zero, `promo_credit_exhausted` when an active promotion has a remaining credit balance of zero, and `promo_credit_expired` when a promotion has expired within the past few days.
          *
          * > 📘
          * >
          * > A `security_reboot_maintenance_scheduled` event is a global notice that a Linode needs to be rebooted for QEMU upgrade maintenance. Have a look at [this workflow](https://techdocs.akamai.com/linode-api/reference/reboot-your-linodes-for-qemu-maintenance) for guidance on reboooting your Linodes for this maintenance.
          */
-        type: 'migration_scheduled' | 'migration_imminent' | 'migration_pending' | 'reboot_scheduled' | 'outage' | 'payment_due' | 'ticket_important' | 'ticket_abuse' | 'notice' | 'maintenance' | 'maintenance_scheduled' | 'promotion' | 'security_reboot_maintenance_scheduled' | 'tax_id_verifying';
+        type: 'migration_scheduled' | 'migration_imminent' | 'migration_pending' | 'reboot_scheduled' | 'outage' | 'payment_due' | 'ticket_important' | 'ticket_abuse' | 'notice' | 'maintenance' | 'maintenance_scheduled' | 'promotion' | 'promo_credit_available' | 'promo_credit_exhausted' | 'promo_credit_expired' | 'security_reboot_maintenance_scheduled' | 'tax_id_verifying';
         /**
          * If this notification has a duration, this is when the event or action will complete. For example, if there's scheduled maintenance for one of our systems, `until` represents the end of the maintenance window. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
          */
         until: string | null;
         /**
-         * If this notification is for an event in the future, this specifies when the action occurs. For example, if a compute instance needs to migrate in response to a security advisory, this field sets the approximate time the compute instance will be taken offline for migration. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
+         * The date associated with this notification. For an upcoming event, this specifies when the action occurs. For example, For example, if a compute instance needs to migrate in response to a security advisory, this field sets the approximate time the compute instance will be taken offline for migration. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
          */
         when: string | null;
     }>;
@@ -2591,19 +2602,21 @@ export type Notification = {
      */
     severity: 'minor' | 'major' | 'critical';
     /**
-     * __Filterable__ The type of notification, either `migration_scheduled`, `migration_imminent`, `migration_pending`, `reboot_scheduled`, `outage`, `payment_due`, `ticket_important`, `ticket_abuse`, `notice`, `maintenance`, `maintenance_scheduled`, `promotion`, `security_reboot_maintenance_scheduled`, or `tax_id_verifying`.
+     * __Filterable__ The type of notification. Possible values are `migration_scheduled`, `migration_imminent`, `migration_pending`, `reboot_scheduled`, `outage`, `payment_due`, `ticket_important`, `ticket_abuse`, `notice`, `maintenance`, `maintenance_scheduled`, `promotion`, `promo_credit_available`, `promo_credit_exhausted`, `promo_credit_expired`, `security_reboot_maintenance_scheduled`, or `tax_id_verifying`.
+     *
+     * Promotional credit notifications include `promo_credit_available` when an active promotion has a remaining balance greater than zero, `promo_credit_exhausted` when an active promotion has a remaining credit balance of zero, and `promo_credit_expired` when a promotion has expired within the past few days.
      *
      * > 📘
      * >
      * > A `security_reboot_maintenance_scheduled` event is a global notice that a Linode needs to be rebooted for QEMU upgrade maintenance. Have a look at [this workflow](https://techdocs.akamai.com/linode-api/reference/reboot-your-linodes-for-qemu-maintenance) for guidance on reboooting your Linodes for this maintenance.
      */
-    type: 'migration_scheduled' | 'migration_imminent' | 'migration_pending' | 'reboot_scheduled' | 'outage' | 'payment_due' | 'ticket_important' | 'ticket_abuse' | 'notice' | 'maintenance' | 'maintenance_scheduled' | 'promotion' | 'security_reboot_maintenance_scheduled' | 'tax_id_verifying';
+    type: 'migration_scheduled' | 'migration_imminent' | 'migration_pending' | 'reboot_scheduled' | 'outage' | 'payment_due' | 'ticket_important' | 'ticket_abuse' | 'notice' | 'maintenance' | 'maintenance_scheduled' | 'promotion' | 'promo_credit_available' | 'promo_credit_exhausted' | 'promo_credit_expired' | 'security_reboot_maintenance_scheduled' | 'tax_id_verifying';
     /**
      * If this notification has a duration, this is when the event or action will complete. For example, if there's scheduled maintenance for one of our systems, `until` represents the end of the maintenance window. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
      */
     until: string | null;
     /**
-     * If this notification is for an event in the future, this specifies when the action occurs. For example, if a compute instance needs to migrate in response to a security advisory, this field sets the approximate time the compute instance will be taken offline for migration. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
+     * The date associated with this notification. For an upcoming event, this specifies when the action occurs. For example, For example, if a compute instance needs to migrate in response to a security advisory, this field sets the approximate time the compute instance will be taken offline for migration. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
      */
     when: string | null;
 };
@@ -2982,13 +2995,15 @@ export type PostCancelAccount504 = {
 };
 
 /**
- * Promotions generally offer a set amount of credit that can be used toward your Linode services, and the promotion expires after a specified date. As well, a monthly cap on the promotional offer is set.
- *
- * Simply put, a promotion offers a certain amount of credit  month, until either the expiration date is passed, or until the total promotional credit is used, whichever comes first.
+ * A promotion provides a fixed amount of credit toward cloud services, subject to a monthly cap. Promotional credit is available until the promotion expires or the total credit amount is exhausted, whichever occurs first.
  */
 export type Promotion = {
     /**
-     * The amount available to spend per month.
+     * The initial amount of credit granted when this promotion was applied.
+     */
+    credit_amount: string;
+    /**
+     * The amount of credit available to spend per month.
      */
     credit_monthly_cap: string;
     /**
@@ -3476,11 +3491,16 @@ export type AccountSettingsWritable = {
      */
     backups_enabled: boolean;
     /**
-     * Defines if new Linodes can use legacy configuration interfaces:
-     * - `legacy_config_only`. All new Linodes need to use legacy configuration interfaces. Previously created Linodes with Linode Interfaces can still exist. Linodes using legacy configuration interfaces can't be upgraded to use Linode Interfaces.
-     * - `legacy_config_default_but_linode_allowed`. New Linodes can use legacy configuration interfaces or Linode Interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use legacy configuration interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode Interfaces. This is the default setting for existing accounts.
-     * - `linode_default_but_legacy_config_allowed`. New Linodes can use legacy configuration interfaces or Linode Interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use Linode Interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for new accounts.
-     * - `linode_only`. All new Linodes need to use Linode Interfaces. Previously created Linodes with legacy configuration profile interfaces can still exist if they were created under a previous setting. Linodes using legacy configuration interfaces can be upgraded to Linode Interfaces.
+     * Defines if new Linodes can use legacy configuration interfaces.
+     *
+     * - `legacy_config_only`. All new Linodes need to use legacy configuration interfaces. Previously created Linodes with Linode interfaces can still exist. Linodes using legacy configuration interfaces can't be upgraded to use Linode interfaces. Not compatible with LKE Enterprise clusters running on Kubernetes v1.35 and later.
+     * - `legacy_config_default_but_linode_allowed`. New Linodes can use legacy configuration interfaces or Linode interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use legacy configuration interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for accounts created before April 9, 2026.
+     * - `linode_default_but_legacy_config_allowed`. New Linodes can use legacy configuration interfaces or Linode interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use Linode interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for accounts created on or after April 9, 2026.
+     * - `linode_only`. All new Linodes need to use Linode interfaces. Previously created Linodes with legacy configuration profile interfaces can still exist if they were created under a previous setting. Linodes using legacy configuration interfaces can be upgraded to Linode interfaces.
+     *
+     * > 📘
+     * >
+     * > LKE Enterprise clusters running on Kubernetes v1.35 or later require your account to support Linode interfaces. If you plan to deploy LKE Enterprise clusters with Kubernetes v1.35 or later, select `linode_default_but_legacy_config_allowed`. If set to `legacy_config_only`, you can't deploy new clusters with, or upgrade existing clusters to, Kubernetes v1.35.
      */
     interfaces_for_new_linodes: 'legacy_config_only' | 'legacy_config_default_but_linode_allowed' | 'linode_default_but_legacy_config_allowed' | 'linode_only';
     /**
@@ -3730,19 +3750,21 @@ export type AddedGetNotifications200Writable = {
          */
         severity: 'minor' | 'major' | 'critical';
         /**
-         * __Filterable__ The type of notification, either `migration_scheduled`, `migration_imminent`, `migration_pending`, `reboot_scheduled`, `outage`, `payment_due`, `ticket_important`, `ticket_abuse`, `notice`, `maintenance`, `maintenance_scheduled`, `promotion`, `security_reboot_maintenance_scheduled`, or `tax_id_verifying`.
+         * __Filterable__ The type of notification. Possible values are `migration_scheduled`, `migration_imminent`, `migration_pending`, `reboot_scheduled`, `outage`, `payment_due`, `ticket_important`, `ticket_abuse`, `notice`, `maintenance`, `maintenance_scheduled`, `promotion`, `promo_credit_available`, `promo_credit_exhausted`, `promo_credit_expired`, `security_reboot_maintenance_scheduled`, or `tax_id_verifying`.
+         *
+         * Promotional credit notifications include `promo_credit_available` when an active promotion has a remaining balance greater than zero, `promo_credit_exhausted` when an active promotion has a remaining credit balance of zero, and `promo_credit_expired` when a promotion has expired within the past few days.
          *
          * > 📘
          * >
          * > A `security_reboot_maintenance_scheduled` event is a global notice that a Linode needs to be rebooted for QEMU upgrade maintenance. Have a look at [this workflow](https://techdocs.akamai.com/linode-api/reference/reboot-your-linodes-for-qemu-maintenance) for guidance on reboooting your Linodes for this maintenance.
          */
-        type: 'migration_scheduled' | 'migration_imminent' | 'migration_pending' | 'reboot_scheduled' | 'outage' | 'payment_due' | 'ticket_important' | 'ticket_abuse' | 'notice' | 'maintenance' | 'maintenance_scheduled' | 'promotion' | 'security_reboot_maintenance_scheduled' | 'tax_id_verifying';
+        type: 'migration_scheduled' | 'migration_imminent' | 'migration_pending' | 'reboot_scheduled' | 'outage' | 'payment_due' | 'ticket_important' | 'ticket_abuse' | 'notice' | 'maintenance' | 'maintenance_scheduled' | 'promotion' | 'promo_credit_available' | 'promo_credit_exhausted' | 'promo_credit_expired' | 'security_reboot_maintenance_scheduled' | 'tax_id_verifying';
         /**
          * If this notification has a duration, this is when the event or action will complete. For example, if there's scheduled maintenance for one of our systems, `until` represents the end of the maintenance window. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
          */
         until: string | null;
         /**
-         * If this notification is for an event in the future, this specifies when the action occurs. For example, if a compute instance needs to migrate in response to a security advisory, this field sets the approximate time the compute instance will be taken offline for migration. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
+         * The date associated with this notification. For an upcoming event, this specifies when the action occurs. For example, For example, if a compute instance needs to migrate in response to a security advisory, this field sets the approximate time the compute instance will be taken offline for migration. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
          */
         when: string | null;
     }>;
@@ -4755,11 +4777,15 @@ export type GetAccountResponses = {
      */
     200: {
         /**
-         * __Read-only__ Promotions generally offer a set amount of credit that can be used toward your Linode services, and the promotion expires after a specified date.
+         * __Read-only__ Promotions provide a fixed amount of credit toward cloud services, subject to a monthly cap. A promotion expires after a specified date.
          */
         readonly active_promotions: Array<{
             /**
-             * The amount available to spend per month.
+             * The initial amount of credit granted when this promotion was applied.
+             */
+            credit_amount: string;
+            /**
+             * The amount of credit available to spend per month.
              */
             credit_monthly_cap: string;
             /**
@@ -4901,11 +4927,15 @@ export type PutAccountData = {
      */
     body: {
         /**
-         * __Read-only__ Promotions generally offer a set amount of credit that can be used toward your Linode services, and the promotion expires after a specified date.
+         * __Read-only__ Promotions provide a fixed amount of credit toward cloud services, subject to a monthly cap. A promotion expires after a specified date.
          */
         readonly active_promotions?: Array<{
             /**
-             * The amount available to spend per month.
+             * The initial amount of credit granted when this promotion was applied.
+             */
+            credit_amount?: string;
+            /**
+             * The amount of credit available to spend per month.
              */
             credit_monthly_cap?: string;
             /**
@@ -5071,11 +5101,15 @@ export type PutAccountResponses = {
      */
     200: {
         /**
-         * __Read-only__ Promotions generally offer a set amount of credit that can be used toward your Linode services, and the promotion expires after a specified date.
+         * __Read-only__ Promotions provide a fixed amount of credit toward cloud services, subject to a monthly cap. A promotion expires after a specified date.
          */
         readonly active_promotions: Array<{
             /**
-             * The amount available to spend per month.
+             * The initial amount of credit granted when this promotion was applied.
+             */
+            credit_amount: string;
+            /**
+             * The amount of credit available to spend per month.
              */
             credit_monthly_cap: string;
             /**
@@ -7811,19 +7845,21 @@ export type GetNotificationsResponses = {
              */
             severity: 'minor' | 'major' | 'critical';
             /**
-             * __Filterable__ The type of notification, either `migration_scheduled`, `migration_imminent`, `migration_pending`, `reboot_scheduled`, `outage`, `payment_due`, `ticket_important`, `ticket_abuse`, `notice`, `maintenance`, `maintenance_scheduled`, `promotion`, `security_reboot_maintenance_scheduled`, or `tax_id_verifying`.
+             * __Filterable__ The type of notification. Possible values are `migration_scheduled`, `migration_imminent`, `migration_pending`, `reboot_scheduled`, `outage`, `payment_due`, `ticket_important`, `ticket_abuse`, `notice`, `maintenance`, `maintenance_scheduled`, `promotion`, `promo_credit_available`, `promo_credit_exhausted`, `promo_credit_expired`, `security_reboot_maintenance_scheduled`, or `tax_id_verifying`.
+             *
+             * Promotional credit notifications include `promo_credit_available` when an active promotion has a remaining balance greater than zero, `promo_credit_exhausted` when an active promotion has a remaining credit balance of zero, and `promo_credit_expired` when a promotion has expired within the past few days.
              *
              * > 📘
              * >
              * > A `security_reboot_maintenance_scheduled` event is a global notice that a Linode needs to be rebooted for QEMU upgrade maintenance. Have a look at [this workflow](https://techdocs.akamai.com/linode-api/reference/reboot-your-linodes-for-qemu-maintenance) for guidance on reboooting your Linodes for this maintenance.
              */
-            type: 'migration_scheduled' | 'migration_imminent' | 'migration_pending' | 'reboot_scheduled' | 'outage' | 'payment_due' | 'ticket_important' | 'ticket_abuse' | 'notice' | 'maintenance' | 'maintenance_scheduled' | 'promotion' | 'security_reboot_maintenance_scheduled' | 'tax_id_verifying';
+            type: 'migration_scheduled' | 'migration_imminent' | 'migration_pending' | 'reboot_scheduled' | 'outage' | 'payment_due' | 'ticket_important' | 'ticket_abuse' | 'notice' | 'maintenance' | 'maintenance_scheduled' | 'promotion' | 'promo_credit_available' | 'promo_credit_exhausted' | 'promo_credit_expired' | 'security_reboot_maintenance_scheduled' | 'tax_id_verifying';
             /**
              * If this notification has a duration, this is when the event or action will complete. For example, if there's scheduled maintenance for one of our systems, `until` represents the end of the maintenance window. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
              */
             until: string | null;
             /**
-             * If this notification is for an event in the future, this specifies when the action occurs. For example, if a compute instance needs to migrate in response to a security advisory, this field sets the approximate time the compute instance will be taken offline for migration. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
+             * The date associated with this notification. For an upcoming event, this specifies when the action occurs. For example, For example, if a compute instance needs to migrate in response to a security advisory, this field sets the approximate time the compute instance will be taken offline for migration. Returned as `null` for an event `type` of `security_reboot_maintenance_scheduled`.
              */
             when: string | null;
         }>;
@@ -9317,13 +9353,15 @@ export type PostPromoCreditError = PostPromoCreditErrors[keyof PostPromoCreditEr
 
 export type PostPromoCreditResponses = {
     /**
-     * Promotions generally offer a set amount of credit that can be used toward your Linode services, and the promotion expires after a specified date. As well, a monthly cap on the promotional offer is set.
-     *
-     * Simply put, a promotion offers a certain amount of credit  month, until either the expiration date is passed, or until the total promotional credit is used, whichever comes first.
+     * A promotion provides a fixed amount of credit toward cloud services, subject to a monthly cap. Promotional credit is available until the promotion expires or the total credit amount is exhausted, whichever occurs first.
      */
     200: {
         /**
-         * The amount available to spend per month.
+         * The initial amount of credit granted when this promotion was applied.
+         */
+        credit_amount: string;
+        /**
+         * The amount of credit available to spend per month.
          */
         credit_monthly_cap: string;
         /**
@@ -9790,11 +9828,16 @@ export type GetAccountSettingsResponses = {
          */
         backups_enabled: boolean;
         /**
-         * Defines if new Linodes can use legacy configuration interfaces:
-         * - `legacy_config_only`. All new Linodes need to use legacy configuration interfaces. Previously created Linodes with Linode Interfaces can still exist. Linodes using legacy configuration interfaces can't be upgraded to use Linode Interfaces.
-         * - `legacy_config_default_but_linode_allowed`. New Linodes can use legacy configuration interfaces or Linode Interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use legacy configuration interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode Interfaces. This is the default setting for existing accounts.
-         * - `linode_default_but_legacy_config_allowed`. New Linodes can use legacy configuration interfaces or Linode Interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use Linode Interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for new accounts.
-         * - `linode_only`. All new Linodes need to use Linode Interfaces. Previously created Linodes with legacy configuration profile interfaces can still exist if they were created under a previous setting. Linodes using legacy configuration interfaces can be upgraded to Linode Interfaces.
+         * Defines if new Linodes can use legacy configuration interfaces.
+         *
+         * - `legacy_config_only`. All new Linodes need to use legacy configuration interfaces. Previously created Linodes with Linode interfaces can still exist. Linodes using legacy configuration interfaces can't be upgraded to use Linode interfaces. Not compatible with LKE Enterprise clusters running on Kubernetes v1.35 and later.
+         * - `legacy_config_default_but_linode_allowed`. New Linodes can use legacy configuration interfaces or Linode interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use legacy configuration interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for accounts created before April 9, 2026.
+         * - `linode_default_but_legacy_config_allowed`. New Linodes can use legacy configuration interfaces or Linode interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use Linode interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for accounts created on or after April 9, 2026.
+         * - `linode_only`. All new Linodes need to use Linode interfaces. Previously created Linodes with legacy configuration profile interfaces can still exist if they were created under a previous setting. Linodes using legacy configuration interfaces can be upgraded to Linode interfaces.
+         *
+         * > 📘
+         * >
+         * > LKE Enterprise clusters running on Kubernetes v1.35 or later require your account to support Linode interfaces. If you plan to deploy LKE Enterprise clusters with Kubernetes v1.35 or later, select `linode_default_but_legacy_config_allowed`. If set to `legacy_config_only`, you can't deploy new clusters with, or upgrade existing clusters to, Kubernetes v1.35.
          */
         interfaces_for_new_linodes: 'legacy_config_only' | 'legacy_config_default_but_linode_allowed' | 'linode_default_but_legacy_config_allowed' | 'linode_only';
         /**
@@ -9836,11 +9879,16 @@ export type PutAccountSettingsData = {
          */
         backups_enabled?: boolean;
         /**
-         * Defines if new Linodes can use legacy configuration interfaces:
-         * - `legacy_config_only`. All new Linodes need to use legacy configuration interfaces. Previously created Linodes with Linode Interfaces can still exist. Linodes using legacy configuration interfaces can't be upgraded to use Linode Interfaces.
-         * - `legacy_config_default_but_linode_allowed`. New Linodes can use legacy configuration interfaces or Linode Interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use legacy configuration interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode Interfaces. This is the default setting for existing accounts.
-         * - `linode_default_but_legacy_config_allowed`. New Linodes can use legacy configuration interfaces or Linode Interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use Linode Interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for new accounts.
-         * - `linode_only`. All new Linodes need to use Linode Interfaces. Previously created Linodes with legacy configuration profile interfaces can still exist if they were created under a previous setting. Linodes using legacy configuration interfaces can be upgraded to Linode Interfaces.
+         * Defines if new Linodes can use legacy configuration interfaces.
+         *
+         * - `legacy_config_only`. All new Linodes need to use legacy configuration interfaces. Previously created Linodes with Linode interfaces can still exist. Linodes using legacy configuration interfaces can't be upgraded to use Linode interfaces. Not compatible with LKE Enterprise clusters running on Kubernetes v1.35 and later.
+         * - `legacy_config_default_but_linode_allowed`. New Linodes can use legacy configuration interfaces or Linode interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use legacy configuration interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for accounts created before April 9, 2026.
+         * - `linode_default_but_legacy_config_allowed`. New Linodes can use legacy configuration interfaces or Linode interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use Linode interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for accounts created on or after April 9, 2026.
+         * - `linode_only`. All new Linodes need to use Linode interfaces. Previously created Linodes with legacy configuration profile interfaces can still exist if they were created under a previous setting. Linodes using legacy configuration interfaces can be upgraded to Linode interfaces.
+         *
+         * > 📘
+         * >
+         * > LKE Enterprise clusters running on Kubernetes v1.35 or later require your account to support Linode interfaces. If you plan to deploy LKE Enterprise clusters with Kubernetes v1.35 or later, select `linode_default_but_legacy_config_allowed`. If set to `legacy_config_only`, you can't deploy new clusters with, or upgrade existing clusters to, Kubernetes v1.35.
          */
         interfaces_for_new_linodes?: 'legacy_config_only' | 'legacy_config_default_but_linode_allowed' | 'linode_default_but_legacy_config_allowed' | 'linode_only';
         /**
@@ -9906,11 +9954,16 @@ export type PutAccountSettingsResponses = {
          */
         backups_enabled: boolean;
         /**
-         * Defines if new Linodes can use legacy configuration interfaces:
-         * - `legacy_config_only`. All new Linodes need to use legacy configuration interfaces. Previously created Linodes with Linode Interfaces can still exist. Linodes using legacy configuration interfaces can't be upgraded to use Linode Interfaces.
-         * - `legacy_config_default_but_linode_allowed`. New Linodes can use legacy configuration interfaces or Linode Interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use legacy configuration interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode Interfaces. This is the default setting for existing accounts.
-         * - `linode_default_but_legacy_config_allowed`. New Linodes can use legacy configuration interfaces or Linode Interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use Linode Interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for new accounts.
-         * - `linode_only`. All new Linodes need to use Linode Interfaces. Previously created Linodes with legacy configuration profile interfaces can still exist if they were created under a previous setting. Linodes using legacy configuration interfaces can be upgraded to Linode Interfaces.
+         * Defines if new Linodes can use legacy configuration interfaces.
+         *
+         * - `legacy_config_only`. All new Linodes need to use legacy configuration interfaces. Previously created Linodes with Linode interfaces can still exist. Linodes using legacy configuration interfaces can't be upgraded to use Linode interfaces. Not compatible with LKE Enterprise clusters running on Kubernetes v1.35 and later.
+         * - `legacy_config_default_but_linode_allowed`. New Linodes can use legacy configuration interfaces or Linode interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use legacy configuration interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for accounts created before April 9, 2026.
+         * - `linode_default_but_legacy_config_allowed`. New Linodes can use legacy configuration interfaces or Linode interfaces, depending on the `interface_generation` setting specified when creating the Linode. By default, new Linodes use Linode interfaces unless otherwise specified. Linodes that use legacy configuration interfaces can upgrade to Linode interfaces. This is the default setting for accounts created on or after April 9, 2026.
+         * - `linode_only`. All new Linodes need to use Linode interfaces. Previously created Linodes with legacy configuration profile interfaces can still exist if they were created under a previous setting. Linodes using legacy configuration interfaces can be upgraded to Linode interfaces.
+         *
+         * > 📘
+         * >
+         * > LKE Enterprise clusters running on Kubernetes v1.35 or later require your account to support Linode interfaces. If you plan to deploy LKE Enterprise clusters with Kubernetes v1.35 or later, select `linode_default_but_legacy_config_allowed`. If set to `legacy_config_only`, you can't deploy new clusters with, or upgrade existing clusters to, Kubernetes v1.35.
          */
         interfaces_for_new_linodes: 'legacy_config_only' | 'legacy_config_default_but_linode_allowed' | 'linode_default_but_legacy_config_allowed' | 'linode_only';
         /**
@@ -11838,6 +11891,27 @@ export type GetDatabasesEnginesResponses = {
          */
         data: Array<{
             /**
+             * Specifies the engine version status and discontinuation dates.
+             */
+            availability: {
+                /**
+                 * End date for the engine version support. If `null`, there's no discontinuation date for the engine version.
+                 */
+                akamai_end_time: string | null;
+                /**
+                 * When the engine version stops being available for creating new instances. If `null`, there's no discontinuation date for the engine version.
+                 */
+                availability_end_time: string | null;
+                /**
+                 * Status of the engine, either `available` or `unavailable`. An `available` engine is fully supported and receives upgrades, and an `unavailable` engine can no longer be used for creating new instances.
+                 */
+                state: 'available' | 'unavailable';
+                /**
+                 * When the engine version stops being supported upstream. If `null`, there's no discontinuation date for the engine version.
+                 */
+                upstream_end_time: string | null;
+            };
+            /**
              * __Filterable__ The Managed Database engine type.
              */
             engine: string;
@@ -11916,6 +11990,27 @@ export type GetDatabasesEngineResponses = {
      * Managed Database engine object.
      */
     200: {
+        /**
+         * Specifies the engine version status and discontinuation dates.
+         */
+        availability: {
+            /**
+             * End date for the engine version support. If `null`, there's no discontinuation date for the engine version.
+             */
+            akamai_end_time: string | null;
+            /**
+             * When the engine version stops being available for creating new instances. If `null`, there's no discontinuation date for the engine version.
+             */
+            availability_end_time: string | null;
+            /**
+             * Status of the engine, either `available` or `unavailable`. An `available` engine is fully supported and receives upgrades, and an `unavailable` engine can no longer be used for creating new instances.
+             */
+            state: 'available' | 'unavailable';
+            /**
+             * When the engine version stops being supported upstream. If `null`, there's no discontinuation date for the engine version.
+             */
+            upstream_end_time: string | null;
+        };
         /**
          * __Filterable__ The Managed Database engine type.
          */
@@ -12012,7 +12107,7 @@ export type GetDatabasesInstancesResponses = {
              */
             readonly encrypted: boolean;
             /**
-             * __Filterable__, __Read-only__ The Managed Database engine type, either `mysql` or `postgresql`.
+             * __Filterable__, __Read-only__ The Managed Database engine type, either `mysql`, `postgresql`, or `valkey`.
              */
             readonly engine: 'mysql' | 'postgresql' | 'valkey';
             /**
@@ -21398,7 +21493,7 @@ export type GetDatabasesValkeyConfigResponses = {
              */
             description: string;
             /**
-             * Possible values of the `valkey_acl_channels_default` parameter.
+             * Possible values of the `valkey_acl_channels_default` parameter, either `allchannels` or `resetchannels`.
              */
             enum: Array<'allchannels' | 'resetchannels'>;
             /**
@@ -21584,7 +21679,7 @@ export type GetDatabasesValkeyConfigResponses = {
              */
             description: string;
             /**
-             * Possible values of the `valkey_persistence` parameter.
+             * Possible values of the `valkey_persistence` parameter, either `rdb`, or `"off"`.
              */
             enum: Array<'rdb' | 'off'>;
             /**
@@ -23789,6 +23884,9 @@ export type GetDomainsResponses = {
      * A paginated list of Domains you have registered.
      */
     200: {
+        /**
+         * Domains returned for the request.
+         */
         data: Array<{
             /**
              * The list of IPs that may perform a zone transfer for this domain. The total combined length of all data within this array cannot exceed 1000 characters.
@@ -24819,6 +24917,9 @@ export type GetDomainRecordsResponses = {
      * A list of Domain Records.
      */
     200: {
+        /**
+         * Domain records returned for the request.
+         */
         data: Array<{
             /**
              * __Read-only__ When this Domain Record was created.
@@ -24947,17 +25048,9 @@ export type GetDomainRecordsResponse = GetDomainRecordsResponses[keyof GetDomain
 
 export type PostDomainRecordData = {
     /**
-     * A single record on a Domain.
+     * Domain record creation request object.
      */
     body: {
-        /**
-         * __Read-only__ When this Domain Record was created.
-         */
-        readonly created?: string;
-        /**
-         * __Read-only__ This Record's unique ID.
-         */
-        readonly id?: number;
         /**
          * __Filterable__ The name of this Record. For requests, this property's actual usage and whether it is required depends on the type of record this represents:
          *
@@ -25049,10 +25142,6 @@ export type PostDomainRecordData = {
          * __Filterable__ The type of Record this is in the DNS system. For example, A records associate a domain name with an IPv4 address, and AAAA records associate a domain name with an IPv6 address. For more information, see the guides on [DNS Record Types](https://www.linode.com/docs/products/networking/dns-manager/guides/#dns-record-types).
          */
         type: 'A' | 'AAAA' | 'NS' | 'MX' | 'CNAME' | 'TXT' | 'SRV' | 'PTR' | 'CAA';
-        /**
-         * __Read-only__ When this Domain Record was last updated.
-         */
-        readonly updated?: string;
         /**
          * The relative weight of this Record used in the case of identical priority. Higher values are preferred. Only valid and required for SRV record requests.
          */
@@ -25671,7 +25760,7 @@ export type GetDomainZoneData = {
         /**
          * ID of the Domain.
          */
-        domainId: string;
+        domainId: number;
     };
     query?: never;
     url: 'domains/{domainId}/zone-file';
@@ -27707,7 +27796,7 @@ export type GetRolePermissionsResponses = {
                 permissions: Array<'accept_service_transfer' | 'acknowledge_account_agreement' | 'allocate_ip' | 'allocate_linode_ip_address' | 'answer_profile_security_questions' | 'apply_linode_firewalls' | 'assign_ips' | 'assign_ipv4' | 'attach_volume' | 'boot_linode' | 'cancel_account' | 'cancel_linode_backups' | 'cancel_service_transfer' | 'clone_linode_disk' | 'clone_linode' | 'clone_volume' | 'create_firewall_device' | 'create_firewall' | 'create_image' | 'create_ipv6_range' | 'create_linode_backup_snapshot' | 'create_linode_config_profile_interface' | 'create_linode_config_profile' | 'create_linode_disk' | 'create_linode' | 'create_nodebalancer_config_node' | 'create_nodebalancer_config' | 'create_nodebalancer' | 'create_oauth_client' | 'create_payment_method' | 'create_profile_pat' | 'create_profile_ssh_key' | 'create_profile_tfa_secret' | 'create_promo_code' | 'create_service_transfer' | 'create_user' | 'create_volume' | 'create_vpc_subnet' | 'create_vpc' | 'delete_firewall_device' | 'delete_firewall' | 'delete_image' | 'delete_ipv6_range' | 'delete_linode_config_profile_interface' | 'delete_linode_config_profile' | 'delete_linode_disk' | 'delete_linode_ip_address' | 'delete_linode' | 'delete_nodebalancer_config_node' | 'delete_nodebalancer_config' | 'delete_nodebalancer' | 'delete_oauth_client' | 'delete_payment_method' | 'delete_profile_pat' | 'delete_profile_phone_number' | 'delete_profile_ssh_key' | 'delete_user' | 'delete_vlan' | 'delete_volume' | 'delete_vpc_subnet' | 'delete_vpc' | 'detach_volume' | 'disable_profile_tfa' | 'enable_linode_backups' | 'enable_managed' | 'enable_profile_tfa' | 'enroll_beta_program' | 'is_account_admin' | 'list_account_agreements' | 'list_account_logins' | 'list_available_services' | 'list_billing_invoices' | 'list_billing_payments' | 'list_enrolled_beta_programs' | 'list_events' | 'list_firewall_devices' | 'list_firewall_rule_versions' | 'list_firewall_rules' | 'list_invoice_items' | 'list_ips' | 'list_ipv6_pools' | 'list_ipv6_ranges' | 'list_linode_firewalls' | 'list_linode_nodebalancers' | 'list_linode_volumes' | 'list_maintenances' | 'list_nodebalancer_firewalls' | 'list_notifications' | 'list_oauth_clients' | 'list_payment_methods' | 'list_profile_apps' | 'list_profile_devices' | 'list_profile_grants' | 'list_profile_logins' | 'list_profile_pats' | 'list_profile_security_questions' | 'list_profile_ssh_keys' | 'list_service_transfers' | 'list_user_grants' | 'list_vlans' | 'list_vpc_ip_addresses' | 'list_vpcs_ip_addresses' | 'make_payment' | 'mark_event_seen' | 'migrate_linode' | 'password_reset_linode' | 'reboot_linode' | 'rebuild_linode' | 'rebuild_nodebalancer_config' | 'reorder_linode_config_profile_interfaces' | 'replicate_image' | 'rescue_linode' | 'reset_linode_disk_root_password' | 'reset_oauth_client_secret' | 'resize_linode_disk' | 'resize_linode' | 'resize_volume' | 'restore_linode_backup' | 'revoke_profile_app' | 'revoke_profile_device' | 'send_profile_phone_number_verification_code' | 'set_default_payment_method' | 'share_ips' | 'share_ipv4' | 'shutdown_linode' | 'update_account_settings' | 'update_account' | 'update_firewall_rules' | 'update_firewall' | 'update_image' | 'update_ip_rdns' | 'update_linode_config_profile_interface' | 'update_linode_config_profile' | 'update_linode_disk' | 'update_linode_firewalls' | 'update_linode_ip_address' | 'update_linode' | 'update_nodebalancer_config_node' | 'update_nodebalancer_config' | 'update_nodebalancer_firewalls' | 'update_nodebalancer' | 'update_oauth_client_thumbnail' | 'update_oauth_client' | 'update_profile_pat' | 'update_profile_ssh_key' | 'update_profile' | 'update_user_grants' | 'update_user_preferences' | 'update_user' | 'update_volume' | 'update_vpc_subnet' | 'update_vpc' | 'upgrade_linode' | 'upload_image' | 'verify_profile_phone_number' | 'view_account_login' | 'view_account_settings' | 'view_account' | 'view_billing_invoice' | 'view_billing_payment' | 'view_enrolled_beta_program' | 'view_event' | 'view_firewall_device' | 'view_firewall_rule_version' | 'view_firewall' | 'view_image' | 'view_ip' | 'view_ipv6_range' | 'view_linode_backup' | 'view_linode_config_profile_interface' | 'view_linode_config_profile' | 'view_linode_disk' | 'view_linode_ip_address' | 'view_linode_monthly_network_transfer_stats' | 'view_linode_monthly_stats' | 'view_linode_network_transfer' | 'view_linode_networking_info' | 'view_linode_stats' | 'view_linode' | 'view_network_usage' | 'view_nodebalancer_config_node' | 'view_nodebalancer_config' | 'view_nodebalancer_statistics' | 'view_nodebalancer' | 'view_oauth_client_thumbnail' | 'view_oauth_client' | 'view_payment_method' | 'view_profile_app' | 'view_profile_device' | 'view_profile_login' | 'view_profile_pat' | 'view_profile_ssh_key' | 'view_profile' | 'view_region_available_service' | 'view_service_transfer' | 'view_user_preferences' | 'view_user' | 'view_volume' | 'view_vpc_subnet' | 'view_vpc'>;
             }>;
             /**
-             * A type of entity. This is the Cloud Manager service or capability that an entity corresponds to. The value is either `linode`, `firewall`, `nodebalancer`, `vpc`, `volume`, `image`, `domain`, `stackscript`, `database`, or `longview`.
+             * A type of entity. This is the Cloud Manager service or capability that an entity corresponds to. The value is either `account`, `linode`, `firewall`, `nodebalancer`, `vpc`, `volume`, `image`, `domain`, `stackscript`, `database`, or `longview`.
              */
             type: 'account' | 'linode' | 'firewall' | 'database' | 'domain' | 'image' | 'longview' | 'nodebalancer' | 'stackscript' | 'volume' | 'vpc';
         }>;
@@ -27943,6 +28032,9 @@ export type GetImagesResponses = {
      * A paginated list of images.
      */
     200: {
+        /**
+         * Image details.
+         */
         data: Array<{
             /**
              * __Read-only__ A list of the possible capabilities of this image.
@@ -28379,6 +28471,9 @@ export type GetSharegroupsResponses = {
      * A paginated list of sharegroups.
      */
     200: {
+        /**
+         * The share group's details.
+         */
         data: Array<{
             /**
              * __Read-only__ When this share group was created.
@@ -28579,6 +28674,9 @@ export type GetUserTokensResponses = {
      * Returns a paginated list of the tokens.
      */
     200: {
+        /**
+         * Share group token details.
+         */
         data: Array<{
             /**
              * __Read-only__ The creation time of this token.
@@ -29072,6 +29170,9 @@ export type GetSharegroupImagesByTokenResponses = {
      * A paginated list of shared images in a share group.
      */
     200: {
+        /**
+         * The shared image's details.
+         */
         data: Array<{
             /**
              * __Read-only__ A list of the possible capabilities of this image.
@@ -29109,6 +29210,9 @@ export type GetSharegroupImagesByTokenResponses = {
              * __Read-only__ Sharing information for the image, including who it was shared by and with.
              */
             readonly image_sharing: {
+                /**
+                 * Information about the share groups associated with the image. This object is returned if the image is shared with you.
+                 */
                 shared_by: {
                     /**
                      * __Read-only__ The share group's numeric identifier, used primarily as path parameters in URLs.
@@ -29132,7 +29236,7 @@ export type GetSharegroupImagesByTokenResponses = {
                     readonly source_image_label: string;
                 };
                 /**
-                 * Details about who this image was shared with.
+                 * Information about the share groups associated with the image. This object is returned if you're the owner of the shared image.
                  */
                 shared_with: {
                     [key: string]: unknown;
@@ -29483,6 +29587,9 @@ export type GetSharegroupImagesResponses = {
      * Returns a paginated list of shared images within a given group.
      */
     200: {
+        /**
+         * The shared image's details.
+         */
         data: Array<{
             /**
              * __Read-only__ A list of the possible capabilities of this image.
@@ -29520,6 +29627,9 @@ export type GetSharegroupImagesResponses = {
              * __Read-only__ Sharing information for the image, including who it was shared by and with.
              */
             readonly image_sharing: {
+                /**
+                 * Information about the share groups associated with the image. This object is returned if the image is shared with you.
+                 */
                 shared_by: {
                     /**
                      * __Read-only__ The share group's numeric identifier, used primarily as path parameters in URLs.
@@ -29543,7 +29653,7 @@ export type GetSharegroupImagesResponses = {
                     readonly source_image_label: string;
                 };
                 /**
-                 * Details about who this image was shared with.
+                 * Information about the share groups associated with the image. This object is returned if you're the owner of the shared image.
                  */
                 shared_with: {
                     [key: string]: unknown;
@@ -29628,6 +29738,9 @@ export type GetSharegroupImagesResponse = GetSharegroupImagesResponses[keyof Get
 
 export type PostSharegroupImagesData = {
     body: {
+        /**
+         * The image's details.
+         */
         images: Array<{
             /**
              * The image's description within the share group.
@@ -29717,6 +29830,9 @@ export type PostSharegroupImagesResponses = {
          * __Read-only__ The image's sharing details, including the share group and source image data.
          */
         readonly image_sharing: {
+            /**
+             * Information about the share groups associated with the image. This object is returned if the image is shared with you.
+             */
             shared_by: {
                 /**
                  * __Read-only__ The share group's numeric identifier, used primarily as path parameters in URLs.
@@ -29740,7 +29856,7 @@ export type PostSharegroupImagesResponses = {
                 readonly source_image_label: string;
             };
             /**
-             * The share group's and source image details.
+             * Information about the share groups associated with the image. This object is returned if you're the owner of the shared image.
              */
             shared_with: {
                 [key: string]: unknown;
@@ -29952,6 +30068,9 @@ export type PutSharegroupImageshareResponses = {
          * __Read-only__ The image's sharing details, including the share group and source image data.
          */
         readonly image_sharing: {
+            /**
+             * Information about the share groups associated with the image. This object is returned if the image is shared with you.
+             */
             shared_by: {
                 /**
                  * __Read-only__ The share group's numeric identifier, used primarily as path parameters in URLs.
@@ -29975,7 +30094,7 @@ export type PutSharegroupImageshareResponses = {
                 readonly source_image_label: string;
             };
             /**
-             * The share group's and source image details.
+             * Information about the share groups associated with the image. This object is returned if you're the owner of the shared image.
              */
             shared_with: {
                 [key: string]: unknown;
@@ -30085,6 +30204,9 @@ export type GetSharegroupMembersResponses = {
      * Returns a paginated list of the current members linked to the targeted share group.
      */
     200: {
+        /**
+         * The shared group membership's details.
+         */
         data: Array<{
             /**
              * __Read-only__ When the user became the share group's member.
@@ -31438,6 +31560,9 @@ export type GetImagesSharegroupsImageResponses = {
      * Returns a paginated list of share groups.
      */
     200: {
+        /**
+         * The share group's details.
+         */
         data: Array<{
             /**
              * __Read-only__ When this share group was created.
@@ -31632,7 +31757,7 @@ export type GetLinodeInstancesResponses = {
                  */
                 network_out: number;
                 /**
-                 * This applies to pre-defined, system-related alerts for the Linode, when using the Akamai Cloud Pulse (ACLP) alerts format.
+                 * __Limited availability__ This applies to pre-defined, system-related alerts for the Linode, when using the Akamai Cloud Pulse (ACLP) alerts format.
                  *
                  * > 📘
                  * >
@@ -31648,7 +31773,7 @@ export type GetLinodeInstancesResponses = {
                  */
                 transfer_quota: number;
                 /**
-                 * This applies to user-generated alerts for the Linode, [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) using the Akamai Cloud Pulse (ACLP) alert format.
+                 * __Limited availability__ This applies to user-generated alerts for the Linode, [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) using the Akamai Cloud Pulse (ACLP) alert format.
                  *
                  * > 📘
                  * >
@@ -31697,7 +31822,7 @@ export type GetLinodeInstancesResponses = {
                  */
                 network_out: number;
                 /**
-                 * Comprised of `id` values that represent system-related alerts for the Linode, for the ACLP alerts format. System-related alerts are pre-defined by Akamai for common events.
+                 * __Limited availability__ Comprised of `id` values that represent system-related alerts for the Linode, for the ACLP alerts format. System-related alerts are pre-defined by Akamai for common events.
                  *
                  * If this array is empty, `system_alerts` haven't been defined for the Linode.
                  */
@@ -31713,7 +31838,7 @@ export type GetLinodeInstancesResponses = {
                  */
                 transfer_quota: number;
                 /**
-                 * These `id` values that represent user-generated alerts for the Linode, in ACLP alerts format. User-generated alerts are manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account.
+                 * __Limited availability__ These `id` values that represent user-generated alerts for the Linode, in ACLP alerts format. User-generated alerts are manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account.
                  *
                  * If this array is empty, `user_alerts` haven't been defined for the Linode.
                  */
@@ -31735,6 +31860,9 @@ export type GetLinodeInstancesResponses = {
                  * __Read-only__ The last successful backup time. Displayed as `null` if there was no previous backup.
                  */
                 readonly last_successful: string | null;
+                /**
+                 * The schedule for taking backups.
+                 */
                 schedule: {
                     /**
                      * The day of the week that your Linode's weekly backup is taken, either `Scheduling` or a day of the week (`Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`). If not set manually, a day will be chosen for you. Backups are taken every day, but backups taken on this day are preferred when selecting backups to retain for a longer period. If you don't set this manually, when backups are initially enabled, this may come back as `Scheduling` until the `day` is automatically selected.
@@ -31880,6 +32008,10 @@ export type GetLinodeInstancesResponses = {
             readonly region: string;
             /**
              * __Read-only__ The Linode region's site type. A `core` region indicates a traditional cloud computing [region](https://www.linode.com/docs/products/platform/get-started/guides/choose-a-data-center/#product-availability) that offers all compute services. A `distributed` region indicates sites that are globally dispersed to be closer to end users and workloads. These regions offer limited services.
+             *
+             * > 📘
+             * >
+             * > The `distributed` regions will be retired effective **December 31, 2026**. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
              */
             readonly site_type: 'core' | 'distributed';
             /**
@@ -32036,7 +32168,7 @@ export type PostLinodeInstanceData = {
         stackscript_id?: number;
     } & {
         /**
-         * Include this to apply Akamai Cloud Pulse (ACLP) format alerts for this Linode.
+         * __Limited availability__ Include this to apply Akamai Cloud Pulse (ACLP) format alerts for this Linode.
          *
          * > 📘
          * >
@@ -32046,16 +32178,18 @@ export type PostLinodeInstanceData = {
          */
         alerts?: {
             /**
-             * Individual `id` values for system-related alert definitions for the Linode, when using the ACLP alerts format. These alert definitions are pre-defined by Akamai for common events. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alerts-definitions) operation and store the `id` for each applicable definition wih a `type` of `system`.
+             * Individual `id` values for system-related alert definitions for the Linode, when using the ACLP alerts format. These alert definitions are pre-defined by Akamai for common events. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alerts-definitions) operation and store the `id` for each applicable definition with a `type` of `system`.
              */
             system_alerts?: Array<number>;
             /**
-             * Individual `id` values for user-created alert definitions for the Linode, when using the ACLP alerts format. These are alert definitions that were manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alerts-definitions) operation and store the `id` for each applicable definition wih a `type` of `user`.
+             * Individual `id` values for user-created alert definitions for the Linode, when using the ACLP alerts format. These are alert definitions that were manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account. You can add a single alert definition to up to 20,000 Linodes, eliminating the need to create separate alerts for each instance. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alerts-definitions) operation and store the `id` for each applicable definition with a `type` of `user`.
              */
             user_alerts?: Array<number>;
         };
         /**
          * A unique identifier for a backup taken for another Linode. You can run the [List backups](https://techdocs.akamai.com/linode-api/reference/get-backups) operation to see a Linode's available backups. Consider these points when targeting a `backup_id`:
+         *
+         * - Your user needs `read_write` access to that Linode.
          *
          * - The backup needs to have a `status` of `successful`.
          *
@@ -32081,7 +32215,7 @@ export type PostLinodeInstanceData = {
          *
          * - The combined `boot_size` and `swap_size` can't exceed the overall `size` of a disk.
          *
-         * - Any remaining disk space beyond the `boot_size` and `swap-size` partition is left unallocated.
+         * - Any remaining disk space beyond the `boot_size` and `swap_size` partition is left unallocated.
          */
         boot_size?: number;
         /**
@@ -32221,6 +32355,7 @@ export type PostLinodeInstanceData = {
                          * - The address can't be used on another Linode.
                          * - If the address is a reserved or an automatically assigned IP, the IP must be reserved or already assigned to a single Linode, and not assigned to an interface.
                          * - If this property is omitted or set to `null`, no 1:1 NAT configuration will be applied to the VPC interface.
+                         * - If 1:1 NAT is enabled on a Linode in a NAT Gateway-enabled subnet, that Linode uses 1:1 NAT instead of the NAT Gateway for outbound traffic.
                          */
                         nat_1_1_address?: string | 'auto' | null;
                         /**
@@ -32587,7 +32722,7 @@ export type PostLinodeInstanceResponses = {
              */
             network_out: number;
             /**
-             * This applies to pre-defined, system-related alerts for the Linode, when using the Akamai Cloud Pulse (ACLP) alerts format.
+             * __Limited availability__ This applies to pre-defined, system-related alerts for the Linode, when using the Akamai Cloud Pulse (ACLP) alerts format.
              *
              * > 📘
              * >
@@ -32603,7 +32738,7 @@ export type PostLinodeInstanceResponses = {
              */
             transfer_quota: number;
             /**
-             * This applies to user-generated alerts for the Linode, [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) using the Akamai Cloud Pulse (ACLP) alert format.
+             * __Limited availability__ This applies to user-generated alerts for the Linode, [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) using the Akamai Cloud Pulse (ACLP) alert format.
              *
              * > 📘
              * >
@@ -32652,7 +32787,7 @@ export type PostLinodeInstanceResponses = {
              */
             network_out: number;
             /**
-             * Comprised of `id` values that represent system-related alerts for the Linode, for the ACLP alerts format. System-related alerts are pre-defined by Akamai for common events.
+             * __Limited availability__ Comprised of `id` values that represent system-related alerts for the Linode, for the ACLP alerts format. System-related alerts are pre-defined by Akamai for common events.
              *
              * If this array is empty, `system_alerts` haven't been defined for the Linode.
              */
@@ -32668,7 +32803,7 @@ export type PostLinodeInstanceResponses = {
              */
             transfer_quota: number;
             /**
-             * These `id` values that represent user-generated alerts for the Linode, in ACLP alerts format. User-generated alerts are manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account.
+             * __Limited availability__ These `id` values that represent user-generated alerts for the Linode, in ACLP alerts format. User-generated alerts are manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account.
              *
              * If this array is empty, `user_alerts` haven't been defined for the Linode.
              */
@@ -32690,6 +32825,9 @@ export type PostLinodeInstanceResponses = {
              * __Read-only__ The last successful backup time. Displayed as `null` if there was no previous backup.
              */
             readonly last_successful: string | null;
+            /**
+             * The schedule for taking backups.
+             */
             schedule: {
                 /**
                  * The day of the week that your Linode's weekly backup is taken, either `Scheduling` or a day of the week (`Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`). If not set manually, a day will be chosen for you. Backups are taken every day, but backups taken on this day are preferred when selecting backups to retain for a longer period. If you don't set this manually, when backups are initially enabled, this may come back as `Scheduling` until the `day` is automatically selected.
@@ -32817,6 +32955,10 @@ export type PostLinodeInstanceResponses = {
         readonly region: string;
         /**
          * __Read-only__ The Linode region's site type. A `core` region indicates a traditional cloud computing [region](https://www.linode.com/docs/products/platform/get-started/guides/choose-a-data-center/#product-availability) that offers all compute services. A `distributed` region indicates sites that are globally dispersed to be closer to end users and workloads. These regions offer limited services.
+         *
+         * > 📘
+         * >
+         * > The `distributed` regions will be retired effective **December 31, 2026**. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
          */
         readonly site_type: 'core' | 'distributed';
         /**
@@ -33001,7 +33143,7 @@ export type GetLinodeInstanceResponses = {
              */
             network_out: number;
             /**
-             * This applies to pre-defined, system-related alerts for the Linode, when using the Akamai Cloud Pulse (ACLP) alerts format.
+             * __Limited availability__ This applies to pre-defined, system-related alerts for the Linode, when using the Akamai Cloud Pulse (ACLP) alerts format.
              *
              * > 📘
              * >
@@ -33017,7 +33159,7 @@ export type GetLinodeInstanceResponses = {
              */
             transfer_quota: number;
             /**
-             * This applies to user-generated alerts for the Linode, [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) using the Akamai Cloud Pulse (ACLP) alert format.
+             * __Limited availability__ This applies to user-generated alerts for the Linode, [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) using the Akamai Cloud Pulse (ACLP) alert format.
              *
              * > 📘
              * >
@@ -33066,7 +33208,7 @@ export type GetLinodeInstanceResponses = {
              */
             network_out: number;
             /**
-             * Comprised of `id` values that represent system-related alerts for the Linode, for the ACLP alerts format. System-related alerts are pre-defined by Akamai for common events.
+             * __Limited availability__ Comprised of `id` values that represent system-related alerts for the Linode, for the ACLP alerts format. System-related alerts are pre-defined by Akamai for common events.
              *
              * If this array is empty, `system_alerts` haven't been defined for the Linode.
              */
@@ -33082,7 +33224,7 @@ export type GetLinodeInstanceResponses = {
              */
             transfer_quota: number;
             /**
-             * These `id` values that represent user-generated alerts for the Linode, in ACLP alerts format. User-generated alerts are manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account.
+             * __Limited availability__ These `id` values that represent user-generated alerts for the Linode, in ACLP alerts format. User-generated alerts are manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account.
              *
              * If this array is empty, `user_alerts` haven't been defined for the Linode.
              */
@@ -33104,6 +33246,9 @@ export type GetLinodeInstanceResponses = {
              * __Read-only__ The last successful backup time. Displayed as `null` if there was no previous backup.
              */
             readonly last_successful: string | null;
+            /**
+             * The schedule for taking backups.
+             */
             schedule: {
                 /**
                  * The day of the week that your Linode's weekly backup is taken, either `Scheduling` or a day of the week (`Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`). If not set manually, a day will be chosen for you. Backups are taken every day, but backups taken on this day are preferred when selecting backups to retain for a longer period. If you don't set this manually, when backups are initially enabled, this may come back as `Scheduling` until the `day` is automatically selected.
@@ -33249,6 +33394,10 @@ export type GetLinodeInstanceResponses = {
         readonly region: string;
         /**
          * __Read-only__ The Linode region's site type. A `core` region indicates a traditional cloud computing [region](https://www.linode.com/docs/products/platform/get-started/guides/choose-a-data-center/#product-availability) that offers all compute services. A `distributed` region indicates sites that are globally dispersed to be closer to end users and workloads. These regions offer limited services.
+         *
+         * > 📘
+         * >
+         * > The `distributed` regions will be retired effective **December 31, 2026**. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
          */
         readonly site_type: 'core' | 'distributed';
         /**
@@ -33359,13 +33508,13 @@ export type PutLinodeInstanceData = {
             transfer_quota?: number;
         } | {
             /**
-             * Include `id` values that represent system-related alerts for the Linode, for the ACLP alerts format. System-related alerts are pre-defined by Akamai for common events. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alerts-definitions) operation and store the `id` for each applicable definition wih a `type` of `system`.
+             * __Limited availability__ Include `id` values that represent system-related alerts for the Linode, for the ACLP alerts format. System-related alerts are pre-defined by Akamai for common events. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alerts-definitions) operation and store the `id` for each applicable definition wih a `type` of `system`.
              *
              * To maintain existing `system_alerts`, they need to be included. Run the [Get a Linode](https://techdocs.akamai.com/linode-api/reference/get-linode-instance) operation and review the `system_alerts` array to store existing alert definition `id` values. Set to empty, `system_alerts` are disabled for the Linode.
              */
             system_alerts?: Array<number>;
             /**
-             * Include `id` values that represent user-generated alerts for the Linode, in ACLP alerts format. User-generated alerts are manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alerts-definitions) operation and store the `id` for each applicable definition wih a `type` of `user`.
+             * __Limited availability__ Include `id` values that represent user-generated alerts for the Linode, in ACLP alerts format. User-generated alerts are manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account. You can add a single alert definition to up to 20,000 Linodes, eliminating the need to create separate alerts for each instance. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alerts-definitions) operation and store the `id` for each applicable definition wih a `type` of `user`.
              *
              * To maintain existing `user_alerts`, they need to be included. Run the [Get a Linode](https://techdocs.akamai.com/linode-api/reference/get-linode-instance) operation and review the `user_alerts` array to store existing alert definition `id` values. Set to empty, `user_alerts` are disabled for the Linode.
              */
@@ -33388,6 +33537,9 @@ export type PutLinodeInstanceData = {
              * __Read-only__ The last successful backup time. Displayed as `null` if there was no previous backup.
              */
             readonly last_successful?: string | null;
+            /**
+             * The schedule for taking backups.
+             */
             schedule?: {
                 /**
                  * The day of the week that your Linode's weekly backup is taken, either `Scheduling` or a day of the week (`Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`). If not set manually, a day will be chosen for you. Backups are taken every day, but backups taken on this day are preferred when selecting backups to retain for a longer period. If you don't set this manually, when backups are initially enabled, this may come back as `Scheduling` until the `day` is automatically selected.
@@ -33403,7 +33555,6 @@ export type PutLinodeInstanceData = {
         };
         /**
          * __Limited availability__, __Read-only__ A list of capabilities this Linode supports.
-         * A list of capabilities this Linode supports.
          */
         readonly capabilities?: Array<string>;
         /**
@@ -33518,6 +33669,10 @@ export type PutLinodeInstanceData = {
         readonly region?: string;
         /**
          * __Read-only__ The Linode region's site type. A `core` region indicates a traditional cloud computing [region](https://www.linode.com/docs/products/platform/get-started/guides/choose-a-data-center/#product-availability) that offers all compute services. A `distributed` region indicates sites that are globally dispersed to be closer to end users and workloads. These regions offer limited services.
+         *
+         * > 📘
+         * >
+         * > The `distributed` regions will be retired effective **December 31, 2026**. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
          */
         readonly site_type?: 'core' | 'distributed';
         /**
@@ -33658,7 +33813,7 @@ export type PutLinodeInstanceResponses = {
              */
             network_out: number;
             /**
-             * This applies to pre-defined, system-related alerts for the Linode, when using the Akamai Cloud Pulse (ACLP) alerts format.
+             * __Limited availability__ This applies to pre-defined, system-related alerts for the Linode, when using the Akamai Cloud Pulse (ACLP) alerts format.
              *
              * > 📘
              * >
@@ -33674,7 +33829,7 @@ export type PutLinodeInstanceResponses = {
              */
             transfer_quota: number;
             /**
-             * This applies to user-generated alerts for the Linode, [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) using the Akamai Cloud Pulse (ACLP) alert format.
+             * __Limited availability__ This applies to user-generated alerts for the Linode, [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) using the Akamai Cloud Pulse (ACLP) alert format.
              *
              * > 📘
              * >
@@ -33723,7 +33878,7 @@ export type PutLinodeInstanceResponses = {
              */
             network_out: number;
             /**
-             * Comprised of `id` values that represent system-related alerts for the Linode, for the ACLP alerts format. System-related alerts are pre-defined by Akamai for common events.
+             * __Limited availability__ Comprised of `id` values that represent system-related alerts for the Linode, for the ACLP alerts format. System-related alerts are pre-defined by Akamai for common events.
              *
              * If this array is empty, `system_alerts` haven't been defined for the Linode.
              */
@@ -33739,7 +33894,7 @@ export type PutLinodeInstanceResponses = {
              */
             transfer_quota: number;
             /**
-             * These `id` values that represent user-generated alerts for the Linode, in ACLP alerts format. User-generated alerts are manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account.
+             * __Limited availability__ These `id` values that represent user-generated alerts for the Linode, in ACLP alerts format. User-generated alerts are manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account.
              *
              * If this array is empty, `user_alerts` haven't been defined for the Linode.
              */
@@ -33761,6 +33916,9 @@ export type PutLinodeInstanceResponses = {
              * __Read-only__ The last successful backup time. Displayed as `null` if there was no previous backup.
              */
             readonly last_successful: string | null;
+            /**
+             * The schedule for taking backups.
+             */
             schedule: {
                 /**
                  * The day of the week that your Linode's weekly backup is taken, either `Scheduling` or a day of the week (`Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`). If not set manually, a day will be chosen for you. Backups are taken every day, but backups taken on this day are preferred when selecting backups to retain for a longer period. If you don't set this manually, when backups are initially enabled, this may come back as `Scheduling` until the `day` is automatically selected.
@@ -33902,6 +34060,10 @@ export type PutLinodeInstanceResponses = {
         readonly region: string;
         /**
          * __Read-only__ The Linode region's site type. A `core` region indicates a traditional cloud computing [region](https://www.linode.com/docs/products/platform/get-started/guides/choose-a-data-center/#product-availability) that offers all compute services. A `distributed` region indicates sites that are globally dispersed to be closer to end users and workloads. These regions offer limited services.
+         *
+         * > 📘
+         * >
+         * > The `distributed` regions will be retired effective **December 31, 2026**. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
          */
         readonly site_type: 'core' | 'distributed';
         /**
@@ -34650,21 +34812,21 @@ export type PostBootLinodeInstanceResponse = PostBootLinodeInstanceResponses[key
 export type PostCloneLinodeInstanceData = {
     body: {
         /**
-         * Include this to configure Akamai Cloud Pulse (ACLP) format alerts for the cloned Linode. ACLP offers more granular control of your alerts, allowing you to define custom alerts or use system-generated ones. If you leave this out of the request, legacy alerts format will be applied on the clone. This format automatically applies several pre-defined alerts, with default settings to the cloned Linode.
+         * __Limited availability__ Include this to configure Akamai Cloud Pulse (ACLP) format alerts for the cloned Linode. ACLP offers more granular control of your alerts, allowing you to define custom alerts or use system-generated ones. If you leave this out of the request, legacy alerts format will be applied on the clone. This format automatically applies several pre-defined alerts, with default settings to the cloned Linode.
          *
          * > 📘
          * >
-         * > - Alerts settings for a Linode _are not_ carried through to the clone. This applies to both Akamai Cloud Pulse (ACLP) and legacy alerts formats. See [Clone a Linode and alerts](https://techdocs.akamai.com/linode-api/reference//linodes-and-alerts#cloning-a-cloud_vm-and-alerts) for more information.
+         * > - Alerts settings for a Linode _are not_ carried through to the clone. This applies to both Akamai Cloud Pulse (ACLP) and legacy alerts formats. See [Clone a Linode and alerts](https://techdocs.akamai.com/linode-api/reference/linodes-and-alerts#cloning-a-cloud_vm-and-alerts) for more information.
          * >
          * > - If you include this and enable ACLP alerts format on the clone, you can't revert to legacy alerts format.
          */
         alerts?: {
             /**
-             * Individual `id` values for system-generated alert definitions for the Linode, when using the ACLP alerts format. These alert definitions are pre-defined by Akamai for common events. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alerts-definitions) operation and store the `id` for each applicable definition wih a `type` of `system`.
+             * __Limited availability__ Individual `id` values for system-generated alert definitions for the Linode, when using the ACLP alerts format. These alert definitions are pre-defined by Akamai for common events. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alerts-definitions) operation and store the `id` for each applicable definition with a `type` of `system`.
              */
             system_alerts?: Array<number>;
             /**
-             * Individual `id` values for user-created alert definitions for the Linode, when using the ACLP alerts format. These are alert definitions that were manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alerts-definitions) operation and store the `id` for each applicable definition wih a `type` of `user`.
+             * __Limited availability__ Individual `id` values for user-created alert definitions for the Linode, when using the ACLP alerts format. These are alert definitions that were manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alerts-definitions) operation and store the `id` for each applicable definition with a `type` of `user`.
              */
             user_alerts?: Array<number>;
         };
@@ -34838,7 +35000,7 @@ export type PostCloneLinodeInstanceResponses = {
              */
             network_out: number;
             /**
-             * This applies to pre-defined, system-related alerts for the Linode, when using the Akamai Cloud Pulse (ACLP) alerts format.
+             * __Limited availability__ This applies to pre-defined, system-related alerts for the Linode, when using the Akamai Cloud Pulse (ACLP) alerts format.
              *
              * > 📘
              * >
@@ -34854,7 +35016,7 @@ export type PostCloneLinodeInstanceResponses = {
              */
             transfer_quota: number;
             /**
-             * This applies to user-generated alerts for the Linode, [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) using the Akamai Cloud Pulse (ACLP) alert format.
+             * __Limited availability__ This applies to user-generated alerts for the Linode, [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) using the Akamai Cloud Pulse (ACLP) alert format.
              *
              * > 📘
              * >
@@ -34903,7 +35065,7 @@ export type PostCloneLinodeInstanceResponses = {
              */
             network_out: number;
             /**
-             * Comprised of `id` values that represent system-related alerts for the Linode, for the ACLP alerts format. System-related alerts are pre-defined by Akamai for common events.
+             * __Limited availability__ Comprised of `id` values that represent system-related alerts for the Linode, for the ACLP alerts format. System-related alerts are pre-defined by Akamai for common events.
              *
              * If this array is empty, `system_alerts` haven't been defined for the Linode.
              */
@@ -34919,7 +35081,7 @@ export type PostCloneLinodeInstanceResponses = {
              */
             transfer_quota: number;
             /**
-             * These `id` values that represent user-generated alerts for the Linode, in ACLP alerts format. User-generated alerts are manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account.
+             * __Limited availability__ These `id` values that represent user-generated alerts for the Linode, in ACLP alerts format. User-generated alerts are manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account.
              *
              * If this array is empty, `user_alerts` haven't been defined for the Linode.
              */
@@ -34941,6 +35103,9 @@ export type PostCloneLinodeInstanceResponses = {
              * __Read-only__ The last successful backup time. Displayed as `null` if there was no previous backup.
              */
             readonly last_successful: string | null;
+            /**
+             * The schedule for taking backups.
+             */
             schedule: {
                 /**
                  * The day of the week that your Linode's weekly backup is taken, either `Scheduling` or a day of the week (`Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`). If not set manually, a day will be chosen for you. Backups are taken every day, but backups taken on this day are preferred when selecting backups to retain for a longer period. If you don't set this manually, when backups are initially enabled, this may come back as `Scheduling` until the `day` is automatically selected.
@@ -35068,6 +35233,10 @@ export type PostCloneLinodeInstanceResponses = {
         readonly region: string;
         /**
          * __Read-only__ The Linode region's site type. A `core` region indicates a traditional cloud computing [region](https://www.linode.com/docs/products/platform/get-started/guides/choose-a-data-center/#product-availability) that offers all compute services. A `distributed` region indicates sites that are globally dispersed to be closer to end users and workloads. These regions offer limited services.
+         *
+         * > 📘
+         * >
+         * > The `distributed` regions will be retired effective **December 31, 2026**. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
          */
         readonly site_type: 'core' | 'distributed';
         /**
@@ -35156,6 +35325,9 @@ export type GetLinodeConfigsResponses = {
      * Returns the configuration profiles associated with this Linode.
      */
     200: {
+        /**
+         * A list of configuration profiles for the Linode.
+         */
         data: Array<{
             /**
              * Optional field for arbitrary user comments on this configuration.
@@ -39135,6 +39307,9 @@ export type GetLinodeDisksResponses = {
      * Returns a paginated list of disks associated with this Linode.
      */
     200: {
+        /**
+         * A list of disks for the Linode.
+         */
         data: Array<{
             /**
              * __Read-only__ When this disk was created.
@@ -39801,6 +39976,9 @@ export type GetLinodeFirewallsResponses = {
      * Returns a paginated list of Firewalls assigned to this Linode.
      */
     200: {
+        /**
+         * A list of firewalls for the Linode.
+         */
         data: Array<{
             /**
              * __Filterable__, __Read-only__ When this Firewall was created.
@@ -39844,7 +40022,11 @@ export type GetLinodeFirewallsResponses = {
                     url: string;
                 } | null;
                 /**
-                 * The entity's type.
+                 * The entity's type:
+                 *
+                 * - `linode`: A Linode compute instance.
+                 * - `linode_interface`: A network Linode interface attached to a Linode compute instance.
+                 * - `nodebalancer`: A NodeBalancer service.
                  */
                 type: 'linode' | 'linode_interface' | 'nodebalancer';
                 /**
@@ -39879,6 +40061,10 @@ export type GetLinodeFirewallsResponses = {
              */
             rules: {
                 /**
+                 * __Read-only__ The total number of active firewall rules enforced by this firewall, used to track usage against system rule limits. This count includes standalone inbound and outbound rules plus the expanded rules from any referenced user-defined rulesets, while excluding rules from service-defined rulesets.
+                 */
+                readonly effective_rule_count?: number;
+                /**
                  * __Read-only__ The fingerprint is a 32-bit hash. It represents the firewall rules as an 8 character hex string. You can use `fingerprint` to compare rule versions.
                  */
                 readonly fingerprint?: string;
@@ -39887,7 +40073,10 @@ export type GetLinodeFirewallsResponses = {
                  */
                 inbound?: Array<{
                     /**
-                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                     *
+                     * - `ACCEPT`: Allows matching network traffic through the firewall.
+                     * - `DROP`: Discards matching network traffic.
                      */
                     action: 'ACCEPT' | 'DROP';
                     /**
@@ -39959,7 +40148,10 @@ export type GetLinodeFirewallsResponses = {
                  */
                 outbound?: Array<{
                     /**
-                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                     *
+                     * - `ACCEPT`: Allows matching network traffic through the firewall.
+                     * - `DROP`: Discards matching network traffic.
                      */
                     action: 'ACCEPT' | 'DROP';
                     /**
@@ -40122,6 +40314,9 @@ export type PutLinodeFirewallsResponses = {
      * Returns a paginated list of Firewalls assigned to this Linode.
      */
     200: {
+        /**
+         * A list of firewalls for the Linode.
+         */
         data: Array<{
             /**
              * __Filterable__, __Read-only__ When this Firewall was created.
@@ -40165,7 +40360,11 @@ export type PutLinodeFirewallsResponses = {
                     url: string;
                 } | null;
                 /**
-                 * The entity's type.
+                 * The entity's type:
+                 *
+                 * - `linode`: A Linode compute instance.
+                 * - `linode_interface`: A network Linode interface attached to a Linode compute instance.
+                 * - `nodebalancer`: A NodeBalancer service.
                  */
                 type: 'linode' | 'linode_interface' | 'nodebalancer';
                 /**
@@ -40200,6 +40399,10 @@ export type PutLinodeFirewallsResponses = {
              */
             rules: {
                 /**
+                 * __Read-only__ The total number of active firewall rules enforced by this firewall, used to track usage against system rule limits. This count includes standalone inbound and outbound rules plus the expanded rules from any referenced user-defined rulesets, while excluding rules from service-defined rulesets.
+                 */
+                readonly effective_rule_count?: number;
+                /**
                  * __Read-only__ The fingerprint is a 32-bit hash. It represents the firewall rules as an 8 character hex string. You can use `fingerprint` to compare rule versions.
                  */
                 readonly fingerprint?: string;
@@ -40208,7 +40411,10 @@ export type PutLinodeFirewallsResponses = {
                  */
                 inbound?: Array<{
                     /**
-                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                     *
+                     * - `ACCEPT`: Allows matching network traffic through the firewall.
+                     * - `DROP`: Discards matching network traffic.
                      */
                     action: 'ACCEPT' | 'DROP';
                     /**
@@ -40280,7 +40486,10 @@ export type PutLinodeFirewallsResponses = {
                  */
                 outbound?: Array<{
                     /**
-                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                     *
+                     * - `ACCEPT`: Allows matching network traffic through the firewall.
+                     * - `DROP`: Discards matching network traffic.
                      */
                     action: 'ACCEPT' | 'DROP';
                     /**
@@ -40490,6 +40699,10 @@ export type GetLinodeInterfacesResponses = {
             ipv6: boolean;
         } | null;
         /**
+         * The ID of the active, enabled firewall attached to this interface. Returns `null` if no active firewall is attached.
+         */
+        firewall_id: number | null;
+        /**
          * __Read-only__ The unique ID for this interface. For `dry_run` [upgrades](https://techdocs.akamai.com/linode-api/reference/post-upgrade-linode-interfaces), a unique `id` is not generated for the interface and its value is set to 0.
          */
         readonly id: number;
@@ -40683,6 +40896,10 @@ export type GetLinodeInterfacesResponses = {
             ipv4: boolean;
         };
         /**
+         * The ID of the active, enabled firewall attached to this interface. Returns `null` if no active firewall is attached.
+         */
+        firewall_id: number | null;
+        /**
          * __Read-only__ The unique ID for this interface. For `dry_run` [upgrades](https://techdocs.akamai.com/linode-api/reference/post-upgrade-linode-interfaces), a unique `id` is not generated for the interface and its value is set to 0.
          */
         readonly id: number;
@@ -40742,7 +40959,7 @@ export type GetLinodeInterfacesResponses = {
                     primary: boolean;
                 }>;
                 /**
-                 * Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+                 * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
                  */
                 natgateway: {
                     /**
@@ -40984,6 +41201,7 @@ export type PostLinodeInterfaceData = {
                      * - The address can't be used on another Linode.
                      * - If the address is a reserved or an automatically assigned IP, the IP must be reserved or already assigned to a single Linode, and not assigned to an interface.
                      * - If this property is omitted or set to `null`, no 1:1 NAT configuration will be applied to the VPC interface.
+                     * - If 1:1 NAT is enabled on a Linode in a NAT Gateway-enabled subnet, that Linode uses 1:1 NAT instead of the NAT Gateway for outbound traffic.
                      */
                     nat_1_1_address?: string | 'auto' | null;
                     /**
@@ -41106,6 +41324,10 @@ export type PostLinodeInterfaceResponses = {
                  */
                 ipv6: boolean;
             } | null;
+            /**
+             * The ID of the active, enabled firewall attached to this interface. Returns `null` if no active firewall is attached.
+             */
+            firewall_id: number | null;
             /**
              * __Read-only__ The unique ID for this interface. For `dry_run` [upgrades](https://techdocs.akamai.com/linode-api/reference/post-upgrade-linode-interfaces), a unique `id` is not generated for the interface and its value is set to 0.
              */
@@ -41300,6 +41522,10 @@ export type PostLinodeInterfaceResponses = {
                 ipv4: boolean;
             };
             /**
+             * The ID of the active, enabled firewall attached to this interface. Returns `null` if no active firewall is attached.
+             */
+            firewall_id: number | null;
+            /**
              * __Read-only__ The unique ID for this interface. For `dry_run` [upgrades](https://techdocs.akamai.com/linode-api/reference/post-upgrade-linode-interfaces), a unique `id` is not generated for the interface and its value is set to 0.
              */
             readonly id: number;
@@ -41359,7 +41585,7 @@ export type PostLinodeInterfaceResponses = {
                         primary: boolean;
                     }>;
                     /**
-                     * Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+                     * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
                      */
                     natgateway: {
                         /**
@@ -41478,6 +41704,9 @@ export type GetLinodeInterfaceHistoryResponses = {
      * Returns a paginated list of network interface versions for a Linode.
      */
     200: {
+        /**
+         * A list of historical interface events for the Linode.
+         */
         data: Array<{
             /**
              * __Filterable__, __Read-only__ When this version was created. Use `created` to determine which settings an interface previously had.
@@ -41832,6 +42061,10 @@ export type GetLinodeInterfaceResponses = {
             ipv6: boolean;
         } | null;
         /**
+         * The ID of the active, enabled firewall attached to this interface. Returns `null` if no active firewall is attached.
+         */
+        firewall_id: number | null;
+        /**
          * __Read-only__ The unique ID for this interface. For `dry_run` [upgrades](https://techdocs.akamai.com/linode-api/reference/post-upgrade-linode-interfaces), a unique `id` is not generated for the interface and its value is set to 0.
          */
         readonly id: number;
@@ -42025,6 +42258,10 @@ export type GetLinodeInterfaceResponses = {
             ipv4: boolean;
         };
         /**
+         * The ID of the active, enabled firewall attached to this interface. Returns `null` if no active firewall is attached.
+         */
+        firewall_id: number | null;
+        /**
          * __Read-only__ The unique ID for this interface. For `dry_run` [upgrades](https://techdocs.akamai.com/linode-api/reference/post-upgrade-linode-interfaces), a unique `id` is not generated for the interface and its value is set to 0.
          */
         readonly id: number;
@@ -42084,7 +42321,7 @@ export type GetLinodeInterfaceResponses = {
                     primary: boolean;
                 }>;
                 /**
-                 * Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+                 * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
                  */
                 natgateway: {
                     /**
@@ -42229,6 +42466,14 @@ export type PutLinodeInterfaceData = {
             ipv6?: boolean | null;
         } | null;
         /**
+         * Assigns or changes the active firewall on this interface:
+         * - The specified firewall must be accessible and enabled.
+         * - You can't update an interface that currently has any disabled firewalls attached.
+         * - Passing `null` or omitting `firewall_id` keeps the currently assigned active firewall. To detach a firewall completely, run the [Delete a firewall device](https://techdocs.akamai.com/linode-api/reference/delete-firewall-device) operation.
+         * - Updating `firewall_id` doesn't modify the interface `version` or `updated` timestamp, but it does trigger `firewall_device_remove` and `firewall_device_add` events.
+         */
+        firewall_id?: number | null;
+        /**
          * Public interface settings.
          */
         public?: {
@@ -42294,6 +42539,14 @@ export type PutLinodeInterfaceData = {
             ipv4?: boolean | null;
         };
         /**
+         * Assigns or changes the active firewall on this interface:
+         * - The specified firewall must be accessible and enabled.
+         * - You can't update an interface that currently has any disabled firewalls attached.
+         * - Passing `null` or omitting `firewall_id` keeps the currently assigned active firewall. To detach a firewall completely, run the [Delete a firewall device](https://techdocs.akamai.com/linode-api/reference/delete-firewall-device) operation.
+         * - Updating `firewall_id` doesn't modify the interface `version` or `updated` timestamp, but it does trigger `firewall_device_remove` and `firewall_device_add` events.
+         */
+        firewall_id?: number | null;
+        /**
          * VPC interface settings.
          */
         vpc?: {
@@ -42321,6 +42574,8 @@ export type PutLinodeInterfaceData = {
                      * - A specified address can't be used on another Linode.
                      *
                      * - If the address is a reserved or an automatically assigned public IP, the IP must be reserved or already assigned to a single Linode, and not assigned to an interface.
+                     *
+                     * - If 1:1 NAT is enabled on a Linode in a NAT Gateway-enabled subnet, that Linode uses 1:1 NAT instead of the NAT Gateway for outbound traffic.
                      *
                      * - Omitting this or setting it to `null` results in no 1:1 NAT configuration for the VPC interface.
                      */
@@ -42472,6 +42727,10 @@ export type PutLinodeInterfaceResponses = {
             ipv6: boolean;
         } | null;
         /**
+         * The ID of the active, enabled firewall attached to this interface. Returns `null` if no active firewall is attached.
+         */
+        firewall_id: number | null;
+        /**
          * __Read-only__ The unique ID for this interface. For `dry_run` [upgrades](https://techdocs.akamai.com/linode-api/reference/post-upgrade-linode-interfaces), a unique `id` is not generated for the interface and its value is set to 0.
          */
         readonly id: number;
@@ -42665,6 +42924,10 @@ export type PutLinodeInterfaceResponses = {
             ipv4: boolean;
         };
         /**
+         * The ID of the active, enabled firewall attached to this interface. Returns `null` if no active firewall is attached.
+         */
+        firewall_id: number | null;
+        /**
          * __Read-only__ The unique ID for this interface. For `dry_run` [upgrades](https://techdocs.akamai.com/linode-api/reference/post-upgrade-linode-interfaces), a unique `id` is not generated for the interface and its value is set to 0.
          */
         readonly id: number;
@@ -42724,7 +42987,7 @@ export type PutLinodeInterfaceResponses = {
                     primary: boolean;
                 }>;
                 /**
-                 * Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+                 * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
                  */
                 natgateway: {
                     /**
@@ -42940,7 +43203,11 @@ export type GetLinodeInterfaceFirewallsResponses = {
                     url: string;
                 } | null;
                 /**
-                 * The entity's type.
+                 * The entity's type:
+                 *
+                 * - `linode`: A Linode compute instance.
+                 * - `linode_interface`: A network Linode interface attached to a Linode compute instance.
+                 * - `nodebalancer`: A NodeBalancer service.
                  */
                 type: 'linode' | 'linode_interface' | 'nodebalancer';
                 /**
@@ -42975,6 +43242,10 @@ export type GetLinodeInterfaceFirewallsResponses = {
              */
             rules: {
                 /**
+                 * __Read-only__ The total number of active firewall rules enforced by this firewall, used to track usage against system rule limits. This count includes standalone inbound and outbound rules plus the expanded rules from any referenced user-defined rulesets, while excluding rules from service-defined rulesets.
+                 */
+                readonly effective_rule_count?: number;
+                /**
                  * __Read-only__ The fingerprint is a 32-bit hash. It represents the firewall rules as an 8 character hex string. You can use `fingerprint` to compare rule versions.
                  */
                 readonly fingerprint?: string;
@@ -42983,7 +43254,10 @@ export type GetLinodeInterfaceFirewallsResponses = {
                  */
                 inbound?: Array<{
                     /**
-                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                     *
+                     * - `ACCEPT`: Allows matching network traffic through the firewall.
+                     * - `DROP`: Discards matching network traffic.
                      */
                     action: 'ACCEPT' | 'DROP';
                     /**
@@ -43055,7 +43329,10 @@ export type GetLinodeInterfaceFirewallsResponses = {
                  */
                 outbound?: Array<{
                     /**
-                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                     *
+                     * - `ACCEPT`: Allows matching network traffic through the firewall.
+                     * - `DROP`: Discards matching network traffic.
                      */
                     action: 'ACCEPT' | 'DROP';
                     /**
@@ -43267,7 +43544,7 @@ export type GetLinodeIpsResponses = {
                      */
                     label: string;
                     /**
-                     * The type of entity.
+                     * The type of entity, either `linode`, `nodebalancer`, or `natgateway`.
                      */
                     type: 'linode' | 'nodebalancer' | 'natgateway';
                     /**
@@ -43312,7 +43589,7 @@ export type GetLinodeIpsResponses = {
                  */
                 readonly subnet_mask: string;
                 /**
-                 * __Read-only__ The type of address this is.
+                 * __Read-only__ The type of address this is, either `ipv4`, `ipv6`, `ipv6/pool`, or `ipv6/range`.
                  */
                 readonly type: 'ipv4' | 'ipv6' | 'ipv6/pool' | 'ipv6/range';
                 /**
@@ -43358,7 +43635,7 @@ export type GetLinodeIpsResponses = {
                      */
                     label: string;
                     /**
-                     * The type of entity.
+                     * The type of entity, either `linode`, `nodebalancer`, or `natgateway`.
                      */
                     type: 'linode' | 'nodebalancer' | 'natgateway';
                     /**
@@ -43432,7 +43709,7 @@ export type GetLinodeIpsResponses = {
                      * __Read-only__ The `id` of the VPC configured for this interface.
                      */
                     readonly vpc_id: number;
-                };
+                } | null;
             }>;
             /**
              * __Read-only__ A list of shared IP Address objects assigned to this Linode.
@@ -43455,7 +43732,7 @@ export type GetLinodeIpsResponses = {
                      */
                     label: string;
                     /**
-                     * The type of entity.
+                     * The type of entity, either `linode`, `nodebalancer`, or `natgateway`.
                      */
                     type: 'linode' | 'nodebalancer' | 'natgateway';
                     /**
@@ -43529,7 +43806,7 @@ export type GetLinodeIpsResponses = {
                      * __Read-only__ The `id` of the VPC configured for this interface.
                      */
                     readonly vpc_id: number;
-                };
+                } | null;
             }>;
             /**
              * __Read-only__ A list of Virtual Private Cloud (VPC)-specific addresses or ranges for the Linode.
@@ -43572,7 +43849,7 @@ export type GetLinodeIpsResponses = {
                  */
                 readonly nat_1_1: string | null;
                 /**
-                 * Information about the NAT Gateway associated with this VPC IP address's subnet. Returns `null` if the IP address doesn't belong to a subnet assigned to a NAT Gateway.
+                 * __Beta__ Information about the NAT Gateway associated with this VPC IP address's subnet. Returns `null` if the IP address doesn't belong to a subnet assigned to a NAT Gateway.
                  */
                 natgateway: {
                     /**
@@ -43815,7 +44092,7 @@ export type PostAddLinodeIpData = {
          */
         public: boolean;
         /**
-         * The type of address you are allocating. Only IPv4 addresses may be allocated through this operation.
+         * The type of address you are allocating. Only `ipv4` addresses may be allocated through this operation.
          */
         type: 'ipv4';
     };
@@ -43874,7 +44151,7 @@ export type PostAddLinodeIpResponses = {
              */
             label: string;
             /**
-             * The type of entity.
+             * The type of entity, either `linode`, `nodebalancer`, or `natgateway`.
              */
             type: 'linode' | 'nodebalancer' | 'natgateway';
             /**
@@ -43948,7 +44225,7 @@ export type PostAddLinodeIpResponses = {
              * __Read-only__ The `id` of the VPC configured for this interface.
              */
             readonly vpc_id: number;
-        };
+        } | null;
     };
 };
 
@@ -44065,7 +44342,7 @@ export type GetLinodeIpResponses = {
              */
             label: string;
             /**
-             * The type of entity.
+             * The type of entity, either `linode`, `nodebalancer`, or `natgateway`.
              */
             type: 'linode' | 'nodebalancer' | 'natgateway';
             /**
@@ -44110,7 +44387,7 @@ export type GetLinodeIpResponses = {
          */
         readonly subnet_mask: string;
         /**
-         * __Read-only__ The type of address this is.
+         * __Read-only__ The type of address this is, either `ipv4`, `ipv6`, `ipv6/pool`, or `ipv6/range`.
          */
         readonly type: 'ipv4' | 'ipv6' | 'ipv6/pool' | 'ipv6/range';
         /**
@@ -44205,7 +44482,7 @@ export type PutLinodeIpResponses = {
              */
             label: string;
             /**
-             * The type of entity.
+             * The type of entity, either `linode`, `nodebalancer`, or `natgateway`.
              */
             type: 'linode' | 'nodebalancer' | 'natgateway';
             /**
@@ -44250,7 +44527,7 @@ export type PutLinodeIpResponses = {
          */
         readonly subnet_mask: string;
         /**
-         * __Read-only__ The type of address this is.
+         * __Read-only__ The type of address this is, either `ipv4`, `ipv6`, `ipv6/pool`, or `ipv6/range`.
          */
         readonly type: 'ipv4' | 'ipv6' | 'ipv6/pool' | 'ipv6/range';
         /**
@@ -44425,6 +44702,9 @@ export type GetLinodeNodeBalancersResponses = {
      * Returns a paginated list of NodeBalancers.
      */
     200: {
+        /**
+         * A list of NodeBalancers for the Linode.
+         */
         data: Array<{
             /**
              * __Read-only__ The `backend_connectivity` setting determines how a NodeBalancer communicates with its backend nodes. You can't change this setting after creating the NodeBalancer, and all backend nodes must use IP addressing supported by the selected `backend_connectivity` type.
@@ -44521,7 +44801,7 @@ export type GetLinodeNodeBalancersResponses = {
                 readonly total: number | null;
             };
             /**
-             * __Read-only__ The type of NodeBalancer.
+             * __Read-only__ The type of NodeBalancer. The type of NodeBalancer. NodeBalancers are available in `premium` and `common` versions.
              */
             readonly type: 'common' | 'premium';
             /**
@@ -44729,7 +45009,7 @@ export type PostRebuildLinodeInstanceData = {
         stackscript_id?: number;
     } & {
         /**
-         * Include this to configure Akamai Cloud Pulse (ACLP) format alerts for the rebuilt Linode. ACLP offers more granular control of your alerts, allowing you to [define custom alerts](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) or use system-generated ones. If you leave this out of the request, legacy alerts format will be applied on the rebuilt Linode. This format automatically applies several pre-defined alerts, with default settings to the cloned Linode.
+         * __Limited availability__ Include this to configure Akamai Cloud Pulse (ACLP) format alerts for the rebuilt Linode. ACLP offers more granular control of your alerts, allowing you to [define custom alerts](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) or use system-generated ones. If you leave this out of the request, legacy alerts format will be applied on the rebuilt Linode. This format automatically applies several pre-defined alerts, with default settings to the cloned Linode.
          *
          * > 📘
          * >
@@ -44741,11 +45021,11 @@ export type PostRebuildLinodeInstanceData = {
          */
         alerts?: {
             /**
-             * Individual `id` values for system-generated alert definitions for the Linode, when using the ACLP alerts format. These alert definitions are pre-defined by Akamai for common events. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alerts-definitions) operation and store the `id` for each applicable definition wih a `type` of `system`.
+             * __Limited availability__ Individual `id` values for system-generated alert definitions for the Linode, when using the ACLP alerts format. These alert definitions are pre-defined by Akamai for common events. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alerts-definitions) operation and store the `id` for each applicable definition wih a `type` of `system`.
              */
             system_alerts?: Array<number>;
             /**
-             * Individual `id` values for user-created alert definitions for the Linode, when using the ACLP alerts format. These are alert definitions that were manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alerts-definitions) operation and store the `id` for each applicable definition wih a `type` of `user`.
+             * __Limited availability__ Individual `id` values for user-created alert definitions for the Linode, when using the ACLP alerts format. These are alert definitions that were manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alerts-definitions) operation and store the `id` for each applicable definition wih a `type` of `user`.
              */
             user_alerts?: Array<number>;
         };
@@ -44828,7 +45108,7 @@ export type PostRebuildLinodeInstanceResponses = {
              */
             network_out: number;
             /**
-             * This applies to pre-defined, system-related alerts for the Linode, when using the Akamai Cloud Pulse (ACLP) alerts format.
+             * __Limited availability__ This applies to pre-defined, system-related alerts for the Linode, when using the Akamai Cloud Pulse (ACLP) alerts format.
              *
              * > 📘
              * >
@@ -44844,7 +45124,7 @@ export type PostRebuildLinodeInstanceResponses = {
              */
             transfer_quota: number;
             /**
-             * This applies to user-generated alerts for the Linode, [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) using the Akamai Cloud Pulse (ACLP) alert format.
+             * __Limited availability__ This applies to user-generated alerts for the Linode, [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) using the Akamai Cloud Pulse (ACLP) alert format.
              *
              * > 📘
              * >
@@ -44893,7 +45173,7 @@ export type PostRebuildLinodeInstanceResponses = {
              */
             network_out: number;
             /**
-             * Comprised of `id` values that represent system-related alerts for the Linode, for the ACLP alerts format. System-related alerts are pre-defined by Akamai for common events.
+             * __Limited availability__ Comprised of `id` values that represent system-related alerts for the Linode, for the ACLP alerts format. System-related alerts are pre-defined by Akamai for common events.
              *
              * If this array is empty, `system_alerts` haven't been defined for the Linode.
              */
@@ -44909,7 +45189,7 @@ export type PostRebuildLinodeInstanceResponses = {
              */
             transfer_quota: number;
             /**
-             * These `id` values that represent user-generated alerts for the Linode, in ACLP alerts format. User-generated alerts are manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account.
+             * __Limited availability__ These `id` values that represent user-generated alerts for the Linode, in ACLP alerts format. User-generated alerts are manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account.
              *
              * If this array is empty, `user_alerts` haven't been defined for the Linode.
              */
@@ -44931,6 +45211,9 @@ export type PostRebuildLinodeInstanceResponses = {
              * __Read-only__ The last successful backup time. Displayed as `null` if there was no previous backup.
              */
             readonly last_successful: string | null;
+            /**
+             * The schedule for taking backups.
+             */
             schedule: {
                 /**
                  * The day of the week that your Linode's weekly backup is taken, either `Scheduling` or a day of the week (`Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`). If not set manually, a day will be chosen for you. Backups are taken every day, but backups taken on this day are preferred when selecting backups to retain for a longer period. If you don't set this manually, when backups are initially enabled, this may come back as `Scheduling` until the `day` is automatically selected.
@@ -45058,6 +45341,10 @@ export type PostRebuildLinodeInstanceResponses = {
         readonly region: string;
         /**
          * __Read-only__ The Linode region's site type. A `core` region indicates a traditional cloud computing [region](https://www.linode.com/docs/products/platform/get-started/guides/choose-a-data-center/#product-availability) that offers all compute services. A `distributed` region indicates sites that are globally dispersed to be closer to end users and workloads. These regions offer limited services.
+         *
+         * > 📘
+         * >
+         * > The `distributed` regions will be retired effective **December 31, 2026**. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
          */
         readonly site_type: 'core' | 'distributed';
         /**
@@ -45122,6 +45409,9 @@ export type PostRebuildLinodeInstanceResponse = PostRebuildLinodeInstanceRespons
 
 export type PostRescueLinodeInstanceData = {
     body?: {
+        /**
+         * Details on a device to boot into rescue mode.
+         */
         devices?: {
             /**
              * Device can be either a disk or a Block Storage volume identified by `disk_id` or `volume_id`, respectively. Only one type is allowed per slot. This can be `null`, indicating no setting. Devices mapped from _sde_ through _sdh_ are unavailable in `fullvirt` virt_mode.
@@ -45814,6 +46104,10 @@ export type PostUpgradeLinodeInterfacesResponses = {
                 ipv6: boolean;
             } | null;
             /**
+             * The ID of the active, enabled firewall attached to this interface. Returns `null` if no active firewall is attached.
+             */
+            firewall_id: number | null;
+            /**
              * __Read-only__ The unique ID for this interface. For `dry_run` [upgrades](https://techdocs.akamai.com/linode-api/reference/post-upgrade-linode-interfaces), a unique `id` is not generated for the interface and its value is set to 0.
              */
             readonly id: number;
@@ -46007,6 +46301,10 @@ export type PostUpgradeLinodeInterfacesResponses = {
                 ipv4: boolean;
             };
             /**
+             * The ID of the active, enabled firewall attached to this interface. Returns `null` if no active firewall is attached.
+             */
+            firewall_id: number | null;
+            /**
              * __Read-only__ The unique ID for this interface. For `dry_run` [upgrades](https://techdocs.akamai.com/linode-api/reference/post-upgrade-linode-interfaces), a unique `id` is not generated for the interface and its value is set to 0.
              */
             readonly id: number;
@@ -46066,7 +46364,7 @@ export type PostUpgradeLinodeInterfacesResponses = {
                         primary: boolean;
                     }>;
                     /**
-                     * Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+                     * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
                      */
                     natgateway: {
                         /**
@@ -46242,6 +46540,9 @@ export type GetLinodeVolumesResponses = {
      * Returns the Block Storage volumes attached to this Linode.
      */
     200: {
+        /**
+         * A list of volumes for the Linode.
+         */
         data: Array<{
             /**
              * __Read-only__ When this volume was created.
@@ -46668,9 +46969,6 @@ export type GetStackScriptsResponses = {
 export type GetStackScriptsResponse = GetStackScriptsResponses[keyof GetStackScriptsResponses];
 
 export type PostAddStackScriptData = {
-    /**
-     * A StackScript on your account, which you can use to automatically deploy a fully configured application.
-     */
     body: {
         /**
          * __Read-only__ The date this StackScript was created.
@@ -46697,7 +46995,7 @@ export type PostAddStackScriptData = {
          *
          * `any/all` indicates that all available Images, including private Images, are accepted.
          */
-        images: Array<string>;
+        images?: Array<string>;
         /**
          * __Filterable__ This determines whether other users can use your StackScript. __Once a StackScript is made public, it cannot be made private.__
          */
@@ -46705,7 +47003,7 @@ export type PostAddStackScriptData = {
         /**
          * __Filterable__ The StackScript's label is for display purposes only.
          */
-        label: string;
+        label?: string;
         /**
          * __Filterable__, __Read-only__ Returns `true` if this StackScript is owned by the account of the user making the request, and the user making the request is unrestricted or has access to this StackScript.
          */
@@ -46717,7 +47015,7 @@ export type PostAddStackScriptData = {
         /**
          * The script to execute when provisioning a new Linode with this StackScript.
          */
-        script: string;
+        script?: string;
         /**
          * __Read-only__ The date this StackScript was last updated.
          */
@@ -46759,6 +47057,8 @@ export type PostAddStackScriptData = {
          * __Read-only__ The User who created the StackScript.
          */
         readonly username?: string;
+    } & {
+        [key: string]: unknown;
     };
     path?: never;
     query?: never;
@@ -46891,7 +47191,7 @@ export type DeleteStackScriptData = {
         /**
          * The ID of the StackScript to look up.
          */
-        stackscriptId: string;
+        stackscriptId: number;
     };
     query?: never;
     url: 'linode/stackscripts/{stackscriptId}';
@@ -46937,7 +47237,7 @@ export type GetStackScriptData = {
         /**
          * The ID of the StackScript to look up.
          */
-        stackscriptId: string;
+        stackscriptId: number;
     };
     query?: never;
     url: 'linode/stackscripts/{stackscriptId}';
@@ -47160,7 +47460,7 @@ export type PutStackScriptData = {
         /**
          * The ID of the StackScript to look up.
          */
-        stackscriptId: string;
+        stackscriptId: number;
     };
     query?: never;
     url: 'linode/stackscripts/{stackscriptId}';
@@ -47359,6 +47659,9 @@ export type GetLinodeTypesResponses = {
                          */
                         monthly: number | null;
                     };
+                    /**
+                     * Region pricing details.
+                     */
                     region_prices: Array<{
                         /**
                          * The hourly cost for the Backups service in this region, in U.S. dollars.
@@ -47436,6 +47739,9 @@ export type GetLinodeTypesResponses = {
                  */
                 monthly: number | null;
             };
+            /**
+             * Region pricing details.
+             */
             region_prices: Array<{
                 /**
                  * The cost per hour for this region in U.S. dollars.
@@ -47545,6 +47851,9 @@ export type GetLinodeTypeResponses = {
                      */
                     monthly: number | null;
                 };
+                /**
+                 * Region pricing details.
+                 */
                 region_prices: Array<{
                     /**
                      * The hourly cost for the Backups service in this region, in U.S. dollars.
@@ -47622,6 +47931,9 @@ export type GetLinodeTypeResponses = {
              */
             monthly: number | null;
         };
+        /**
+         * Region pricing details.
+         */
         region_prices: Array<{
             /**
              * The cost per hour for this region in U.S. dollars.
@@ -47744,7 +48056,7 @@ export type GetLkeClustersResponses = {
              */
             label: string;
             /**
-             * __Beta__, __Read-only__ Indicates if the cluster is protected by a resource lock. Supported values are:
+             * __Beta__, __Write-once__, __Read-only__ Indicates if the cluster is protected by a resource lock. Supported values are:
              *
              * - `cannot_delete`. The cluster can't be deleted.
              *
@@ -47754,9 +48066,7 @@ export type GetLkeClustersResponses = {
              *
              * > 🚧
              * >
-             * > - This field is available as part of the beta API. Call the URL with the `apiVersion` path parameter set to `v4beta`.
-             * >
-             * > - The `cannot_delete_with_subresources` form of lock that's available with other resources does not apply to an LKE cluster.
+             * > The `cannot_delete_with_subresources` form of lock that's available with other resources does not apply to an LKE cluster.
              */
             readonly locks: Array<'cannot_delete'>;
             /**
@@ -47764,7 +48074,7 @@ export type GetLkeClustersResponses = {
              */
             region: string;
             /**
-             * __Beta__, __LKE Enterprise__ The networking stack type of the Kubernetes cluster, either `ipv4` or `ipv4-ipv6`. This specifies that the cluster is IPv4 only (default) or supports both IPv4 and IPv6 (dual-stack).
+             * __Beta__, __Write-once__, __LKE Enterprise__ The networking stack type of the Kubernetes cluster, either `ipv4` or `ipv4-ipv6`. This specifies that the cluster is IPv4 only (default) or supports both IPv4 and IPv6 (dual-stack).
              *
              * > 🚧
              * >
@@ -47776,7 +48086,7 @@ export type GetLkeClustersResponses = {
              */
             readonly status: 'ready';
             /**
-             * __Beta__, __LKE Enterprise__ The ID of the VPC subnet to use for the Kubernetes cluster. This subnet must have both IPv4 and IPv6 enabled (dual-stack) and can't already be used on an existing cluster. With this field specified, the cluster deploys to the given subnet and its corresponding VPC. To specify a VPC and have a subnet auto-allocated, use `vpc_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
+             * __Beta__, __Write-once__, __LKE Enterprise__, __Filterable__ The ID of the VPC subnet to use for the Kubernetes cluster. This subnet must have both IPv4 and IPv6 enabled (dual-stack) and can't already be used on an existing cluster. With this field specified, the cluster deploys to the given subnet and its corresponding VPC. To specify a VPC and have a subnet auto-allocated, use `vpc_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
              *
              * > 🚧
              * >
@@ -47788,11 +48098,7 @@ export type GetLkeClustersResponses = {
              */
             tags: Array<string>;
             /**
-             * __Beta__, __Filterable__ The desired Kubernetes tier, either `standard` or `enterprise`.
-             *
-             * > 🚧
-             * >
-             * > This field is available as part of the beta API. Call the URL with the `apiVersion` path parameter set to `v4beta`.
+             * __Beta__ The desired Kubernetes tier, either `standard` or `enterprise`.
              */
             tier: 'standard' | 'enterprise';
             /**
@@ -47800,7 +48106,7 @@ export type GetLkeClustersResponses = {
              */
             readonly updated: string;
             /**
-             * __Beta__, __LKE Enterprise__ The ID of the VPC to use for the Kubernetes cluster. An appropriately sized subnet is auto-allocated. To specify an existing subnet, use `subnet_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
+             * __Beta__, __Write-once__, __LKE Enterprise__, __Filterable__ The ID of the VPC to use for the Kubernetes cluster. An appropriately sized subnet is auto-allocated. To specify an existing subnet, use `subnet_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
              *
              * > 🚧
              * >
@@ -47898,6 +48204,10 @@ export type PostLkeClusterData = {
         label: string;
         /**
          * The node pools to create for this Kubernetes cluster. Each node pool is a group of nodes (Linodes) with the same configuration.
+         *
+         * > 📘
+         * >
+         * > This field is required when creating a `standard` tier cluster. It is optional when creating an `enterprise` tier cluster.
          */
         node_pools: Array<{
             /**
@@ -47971,7 +48281,7 @@ export type PostLkeClusterData = {
                 type?: 'raw' | 'ext4';
             }>;
             /**
-             * __Beta__, __LKE Enterprise__ The `id` of the Cloud Firewall that you wish to assign to this node pool. Review [Recommended firewall settings](https://techdocs.akamai.com/cloud-computing/docs/lke-network-firewall-details#recommended-firewall-settings) to learn which rules should be configured within your firewall for compatibility with LKE.
+             * __Beta__, __LKE Enterprise__, __Filterable__ The `id` of the Cloud Firewall that you wish to assign to this node pool. Review [Recommended firewall settings](https://techdocs.akamai.com/cloud-computing/docs/lke-network-firewall-details#recommended-firewall-settings) to learn which rules should be configured within your firewall for compatibility with LKE.
              *
              * > 🚧
              * >
@@ -47979,7 +48289,7 @@ export type PostLkeClusterData = {
              */
             firewall_id?: number;
             /**
-             * __Beta__, __LKE Enterprise__ The LKE-specific Kubernetes version to use for the worker nodes within this node pool. This field is required when creating node pools on LKE Enterprise clusters.
+             * __Beta__, __LKE Enterprise__, __Filterable__ The LKE-specific Kubernetes version to use for the worker nodes within this node pool. This field is required when creating node pools on LKE Enterprise clusters.
              *
              * > 🚧
              * >
@@ -48050,7 +48360,7 @@ export type PostLkeClusterData = {
              */
             type: string;
             /**
-             * __Beta__, __LKE Enterprise__ Determines when the worker nodes within this node pool upgrade to the latest selected Kubernetes version, after the cluster has been upgraded. This field is required when creating node pools on LKE Enterprise clusters.
+             * __Beta__, __LKE Enterprise__, __Filterable__ Determines when the worker nodes within this node pool upgrade to the latest selected Kubernetes version, after the cluster has been upgraded. This field is required when creating node pools on LKE Enterprise clusters.
              *
              * - `rolling_update`: Immediately triggers a recycle of this node pool when the Kubernetes version is updated.
              * - `on_recycle` (default): Doesn't trigger any immediate recycle. New worker nodes are created with the new Kubernetes version. Existing worker nodes will be upgraded when a recycle is manually triggered.
@@ -48066,7 +48376,7 @@ export type PostLkeClusterData = {
          */
         region: string;
         /**
-         * __Beta__, __LKE Enterprise__ The networking stack type of the Kubernetes cluster, either `ipv4` or `ipv4-ipv6`. This specifies that the cluster is IPv4 only (default) or supports both IPv4 and IPv6 (dual-stack).
+         * __Beta__, __Write-once__, __LKE Enterprise__ The networking stack type of the Kubernetes cluster, either `ipv4` or `ipv4-ipv6`. This specifies that the cluster is IPv4 only (default) or supports both IPv4 and IPv6 (dual-stack).
          *
          * > 🚧
          * >
@@ -48074,7 +48384,7 @@ export type PostLkeClusterData = {
          */
         stack_type?: 'ipv4' | 'ipv4-ipv6';
         /**
-         * __Beta__, __LKE Enterprise__ The ID of the VPC subnet to use for the Kubernetes cluster. This subnet must have both IPv4 and IPv6 enabled (dual-stack) and can't already be used on an existing cluster. With this field specified, the cluster deploys to the given subnet and its corresponding VPC. To specify a VPC and have a subnet auto-allocated, use `vpc_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
+         * __Beta__, __Write-once__, __LKE Enterprise__, __Filterable__ The ID of the VPC subnet to use for the Kubernetes cluster. This subnet must have both IPv4 and IPv6 enabled (dual-stack) and can't already be used on an existing cluster. With this field specified, the cluster deploys to the given subnet and its corresponding VPC. To specify a VPC and have a subnet auto-allocated, use `vpc_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
          *
          * > 🚧
          * >
@@ -48086,15 +48396,11 @@ export type PostLkeClusterData = {
          */
         tags?: Array<string>;
         /**
-         * __Beta__, __Filterable__ The desired Kubernetes tier, either `standard` or `enterprise`.
-         *
-         * > 🚧
-         * >
-         * > This field is available as part of the beta API. Call the URL with the `apiVersion` path parameter set to `v4beta`.
+         * __Beta__ The desired Kubernetes tier, either `standard` or `enterprise`.
          */
         tier?: 'standard' | 'enterprise';
         /**
-         * __Beta__, __LKE Enterprise__ The ID of the VPC to use for the Kubernetes cluster. An appropriately sized subnet is auto-allocated. To specify an existing subnet, use `subnet_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
+         * __Beta__, __Write-once__, __LKE Enterprise__, __Filterable__ The ID of the VPC to use for the Kubernetes cluster. An appropriately sized subnet is auto-allocated. To specify an existing subnet, use `subnet_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
          *
          * > 🚧
          * >
@@ -48187,7 +48493,7 @@ export type PostLkeClusterResponses = {
          */
         label: string;
         /**
-         * __Beta__, __Read-only__ Indicates if the cluster is protected by a resource lock. Supported values are:
+         * __Beta__, __Write-once__, __Read-only__ Indicates if the cluster is protected by a resource lock. Supported values are:
          *
          * - `cannot_delete`. The cluster can't be deleted.
          *
@@ -48197,9 +48503,7 @@ export type PostLkeClusterResponses = {
          *
          * > 🚧
          * >
-         * > - This field is available as part of the beta API. Call the URL with the `apiVersion` path parameter set to `v4beta`.
-         * >
-         * > - The `cannot_delete_with_subresources` form of lock that's available with other resources does not apply to an LKE cluster.
+         * > The `cannot_delete_with_subresources` form of lock that's available with other resources does not apply to an LKE cluster.
          */
         readonly locks: Array<'cannot_delete'>;
         /**
@@ -48207,7 +48511,7 @@ export type PostLkeClusterResponses = {
          */
         region: string;
         /**
-         * __Beta__, __LKE Enterprise__ The networking stack type of the Kubernetes cluster, either `ipv4` or `ipv4-ipv6`. This specifies that the cluster is IPv4 only (default) or supports both IPv4 and IPv6 (dual-stack).
+         * __Beta__, __Write-once__, __LKE Enterprise__ The networking stack type of the Kubernetes cluster, either `ipv4` or `ipv4-ipv6`. This specifies that the cluster is IPv4 only (default) or supports both IPv4 and IPv6 (dual-stack).
          *
          * > 🚧
          * >
@@ -48219,7 +48523,7 @@ export type PostLkeClusterResponses = {
          */
         readonly status: 'ready';
         /**
-         * __Beta__, __LKE Enterprise__ The ID of the VPC subnet to use for the Kubernetes cluster. This subnet must have both IPv4 and IPv6 enabled (dual-stack) and can't already be used on an existing cluster. With this field specified, the cluster deploys to the given subnet and its corresponding VPC. To specify a VPC and have a subnet auto-allocated, use `vpc_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
+         * __Beta__, __Write-once__, __LKE Enterprise__, __Filterable__ The ID of the VPC subnet to use for the Kubernetes cluster. This subnet must have both IPv4 and IPv6 enabled (dual-stack) and can't already be used on an existing cluster. With this field specified, the cluster deploys to the given subnet and its corresponding VPC. To specify a VPC and have a subnet auto-allocated, use `vpc_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
          *
          * > 🚧
          * >
@@ -48231,11 +48535,7 @@ export type PostLkeClusterResponses = {
          */
         tags: Array<string>;
         /**
-         * __Beta__, __Filterable__ The desired Kubernetes tier, either `standard` or `enterprise`.
-         *
-         * > 🚧
-         * >
-         * > This field is available as part of the beta API. Call the URL with the `apiVersion` path parameter set to `v4beta`.
+         * __Beta__ The desired Kubernetes tier, either `standard` or `enterprise`.
          */
         tier: 'standard' | 'enterprise';
         /**
@@ -48243,7 +48543,7 @@ export type PostLkeClusterResponses = {
          */
         readonly updated: string;
         /**
-         * __Beta__, __LKE Enterprise__ The ID of the VPC to use for the Kubernetes cluster. An appropriately sized subnet is auto-allocated. To specify an existing subnet, use `subnet_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
+         * __Beta__, __Write-once__, __LKE Enterprise__, __Filterable__ The ID of the VPC to use for the Kubernetes cluster. An appropriately sized subnet is auto-allocated. To specify an existing subnet, use `subnet_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
          *
          * > 🚧
          * >
@@ -48393,7 +48693,7 @@ export type GetLkeClusterResponses = {
          */
         label: string;
         /**
-         * __Beta__, __Read-only__ Indicates if the cluster is protected by a resource lock. Supported values are:
+         * __Beta__, __Write-once__, __Read-only__ Indicates if the cluster is protected by a resource lock. Supported values are:
          *
          * - `cannot_delete`. The cluster can't be deleted.
          *
@@ -48403,9 +48703,7 @@ export type GetLkeClusterResponses = {
          *
          * > 🚧
          * >
-         * > - This field is available as part of the beta API. Call the URL with the `apiVersion` path parameter set to `v4beta`.
-         * >
-         * > - The `cannot_delete_with_subresources` form of lock that's available with other resources does not apply to an LKE cluster.
+         * > The `cannot_delete_with_subresources` form of lock that's available with other resources does not apply to an LKE cluster.
          */
         readonly locks: Array<'cannot_delete'>;
         /**
@@ -48413,7 +48711,7 @@ export type GetLkeClusterResponses = {
          */
         region: string;
         /**
-         * __Beta__, __LKE Enterprise__ The networking stack type of the Kubernetes cluster, either `ipv4` or `ipv4-ipv6`. This specifies that the cluster is IPv4 only (default) or supports both IPv4 and IPv6 (dual-stack).
+         * __Beta__, __Write-once__, __LKE Enterprise__ The networking stack type of the Kubernetes cluster, either `ipv4` or `ipv4-ipv6`. This specifies that the cluster is IPv4 only (default) or supports both IPv4 and IPv6 (dual-stack).
          *
          * > 🚧
          * >
@@ -48425,7 +48723,7 @@ export type GetLkeClusterResponses = {
          */
         readonly status: 'ready';
         /**
-         * __Beta__, __LKE Enterprise__ The ID of the VPC subnet to use for the Kubernetes cluster. This subnet must have both IPv4 and IPv6 enabled (dual-stack) and can't already be used on an existing cluster. With this field specified, the cluster deploys to the given subnet and its corresponding VPC. To specify a VPC and have a subnet auto-allocated, use `vpc_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
+         * __Beta__, __Write-once__, __LKE Enterprise__, __Filterable__ The ID of the VPC subnet to use for the Kubernetes cluster. This subnet must have both IPv4 and IPv6 enabled (dual-stack) and can't already be used on an existing cluster. With this field specified, the cluster deploys to the given subnet and its corresponding VPC. To specify a VPC and have a subnet auto-allocated, use `vpc_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
          *
          * > 🚧
          * >
@@ -48437,11 +48735,7 @@ export type GetLkeClusterResponses = {
          */
         tags: Array<string>;
         /**
-         * __Beta__, __Filterable__ The desired Kubernetes tier, either `standard` or `enterprise`.
-         *
-         * > 🚧
-         * >
-         * > This field is available as part of the beta API. Call the URL with the `apiVersion` path parameter set to `v4beta`.
+         * __Beta__ The desired Kubernetes tier, either `standard` or `enterprise`.
          */
         tier: 'standard' | 'enterprise';
         /**
@@ -48449,7 +48743,7 @@ export type GetLkeClusterResponses = {
          */
         readonly updated: string;
         /**
-         * __Beta__, __LKE Enterprise__ The ID of the VPC to use for the Kubernetes cluster. An appropriately sized subnet is auto-allocated. To specify an existing subnet, use `subnet_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
+         * __Beta__, __Write-once__, __LKE Enterprise__, __Filterable__ The ID of the VPC to use for the Kubernetes cluster. An appropriately sized subnet is auto-allocated. To specify an existing subnet, use `subnet_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
          *
          * > 🚧
          * >
@@ -48614,7 +48908,7 @@ export type PutLkeClusterResponses = {
          */
         label: string;
         /**
-         * __Beta__, __Read-only__ Indicates if the cluster is protected by a resource lock. Supported values are:
+         * __Beta__, __Write-once__, __Read-only__ Indicates if the cluster is protected by a resource lock. Supported values are:
          *
          * - `cannot_delete`. The cluster can't be deleted.
          *
@@ -48624,9 +48918,7 @@ export type PutLkeClusterResponses = {
          *
          * > 🚧
          * >
-         * > - This field is available as part of the beta API. Call the URL with the `apiVersion` path parameter set to `v4beta`.
-         * >
-         * > - The `cannot_delete_with_subresources` form of lock that's available with other resources does not apply to an LKE cluster.
+         * > The `cannot_delete_with_subresources` form of lock that's available with other resources does not apply to an LKE cluster.
          */
         readonly locks: Array<'cannot_delete'>;
         /**
@@ -48634,7 +48926,7 @@ export type PutLkeClusterResponses = {
          */
         region: string;
         /**
-         * __Beta__, __LKE Enterprise__ The networking stack type of the Kubernetes cluster, either `ipv4` or `ipv4-ipv6`. This specifies that the cluster is IPv4 only (default) or supports both IPv4 and IPv6 (dual-stack).
+         * __Beta__, __Write-once__, __LKE Enterprise__ The networking stack type of the Kubernetes cluster, either `ipv4` or `ipv4-ipv6`. This specifies that the cluster is IPv4 only (default) or supports both IPv4 and IPv6 (dual-stack).
          *
          * > 🚧
          * >
@@ -48646,7 +48938,7 @@ export type PutLkeClusterResponses = {
          */
         readonly status: 'ready';
         /**
-         * __Beta__, __LKE Enterprise__ The ID of the VPC subnet to use for the Kubernetes cluster. This subnet must have both IPv4 and IPv6 enabled (dual-stack) and can't already be used on an existing cluster. With this field specified, the cluster deploys to the given subnet and its corresponding VPC. To specify a VPC and have a subnet auto-allocated, use `vpc_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
+         * __Beta__, __Write-once__, __LKE Enterprise__, __Filterable__ The ID of the VPC subnet to use for the Kubernetes cluster. This subnet must have both IPv4 and IPv6 enabled (dual-stack) and can't already be used on an existing cluster. With this field specified, the cluster deploys to the given subnet and its corresponding VPC. To specify a VPC and have a subnet auto-allocated, use `vpc_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
          *
          * > 🚧
          * >
@@ -48658,11 +48950,7 @@ export type PutLkeClusterResponses = {
          */
         tags: Array<string>;
         /**
-         * __Beta__, __Filterable__ The desired Kubernetes tier, either `standard` or `enterprise`.
-         *
-         * > 🚧
-         * >
-         * > This field is available as part of the beta API. Call the URL with the `apiVersion` path parameter set to `v4beta`.
+         * __Beta__ The desired Kubernetes tier, either `standard` or `enterprise`.
          */
         tier: 'standard' | 'enterprise';
         /**
@@ -48670,7 +48958,7 @@ export type PutLkeClusterResponses = {
          */
         readonly updated: string;
         /**
-         * __Beta__, __LKE Enterprise__ The ID of the VPC to use for the Kubernetes cluster. An appropriately sized subnet is auto-allocated. To specify an existing subnet, use `subnet_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
+         * __Beta__, __Write-once__, __LKE Enterprise__, __Filterable__ The ID of the VPC to use for the Kubernetes cluster. An appropriately sized subnet is auto-allocated. To specify an existing subnet, use `subnet_id` instead. If `subnet_id` and `vpc_id` are both unspecified, a new VPC and subnet are auto-allocated for the cluster.
          *
          * > 🚧
          * >
@@ -48765,6 +49053,9 @@ export type DeleteLkeClusterAclErrors = {
      * If the cluster was not created or updated to enable the ACL feature, this request returns a 400 (Bad Request) error with an appropriate message, such as `Cluster does not support Control Plane ACL`.
      */
     400: {
+        /**
+         * Error details.
+         */
         errors: Array<{
             /**
              * The field in the request that caused this error. This may be a path, separated by periods in the case of nested fields. In some cases this may come back as `null` if the error is not specific to any single element of the request.
@@ -48780,6 +49071,9 @@ export type DeleteLkeClusterAclErrors = {
      * If the cluster does not exist, this request returns a 404 (Not Found) error.
      */
     404: {
+        /**
+         * Error details.
+         */
         errors: Array<{
             /**
              * The field in the request that caused this error. This may be a path, separated by periods in the case of nested fields. In some cases this may come back as `null` if the error is not specific to any single element of the request.
@@ -48841,6 +49135,9 @@ export type GetLkeClusterAclErrors = {
      * If the cluster was not created or updated to enable the ACL feature, this request returns a 400 (Bad Request) error with an appropriate message, such as `Cluster does not support Control Plane ACL`.
      */
     400: {
+        /**
+         * Error details.
+         */
         errors: Array<{
             /**
              * The field in the request that caused this error. This may be a path, separated by periods in the case of nested fields. In some cases this may come back as `null` if the error is not specific to any single element of the request.
@@ -48856,6 +49153,9 @@ export type GetLkeClusterAclErrors = {
      * If the cluster does not exist, this request returns a 404 (Not Found) error.
      */
     404: {
+        /**
+         * Error details.
+         */
         errors: Array<{
             /**
              * The field in the request that caused this error. This may be a path, separated by periods in the case of nested fields. In some cases this may come back as `null` if the error is not specific to any single element of the request.
@@ -48972,6 +49272,9 @@ export type PutLkeClusterAclErrors = {
      * If the cluster was not created or updated to enable the ACL feature, this request returns a 400 (Bad Request) error with an appropriate message, such as `Cluster does not support Control Plane ACL`.
      */
     400: {
+        /**
+         * Error details.
+         */
         errors: Array<{
             /**
              * The field in the request that caused this error. This may be a path, separated by periods in the case of nested fields. In some cases this may come back as `null` if the error is not specific to any single element of the request.
@@ -48987,6 +49290,9 @@ export type PutLkeClusterAclErrors = {
      * If the cluster does not exist, this request returns a 404 (Not Found) error.
      */
     404: {
+        /**
+         * Error details.
+         */
         errors: Array<{
             /**
              * The field in the request that caused this error. This may be a path, separated by periods in the case of nested fields. In some cases this may come back as `null` if the error is not specific to any single element of the request.
@@ -49069,6 +49375,20 @@ export type GetLkeClusterDashboardData = {
 };
 
 export type GetLkeClusterDashboardErrors = {
+    /**
+     * If the cluster is an LKE Enterprise cluster, this request returns a 503 (Service Unavailable) error.
+     */
+    503: {
+        /**
+         * Error details.
+         */
+        errors: Array<{
+            /**
+             * A string explaining that the Kubernetes Dashboard is not available for LKE Enterprise clusters.
+             */
+            reason: string;
+        }>;
+    };
     /**
      * See [Errors](https://techdocs.akamai.com/linode-api/reference/errors) for the range of possible error response codes.
      */
@@ -49480,7 +49800,7 @@ export type GetLkeClusterPoolsResponses = {
                 type: 'raw' | 'ext4';
             }>;
             /**
-             * __Beta__, __LKE Enterprise__ The `id` of the Cloud Firewall assigned to this node pool.
+             * __Beta__, __LKE Enterprise__, __Filterable__ The `id` of the Cloud Firewall assigned to this node pool.
              */
             firewall_id: number;
             /**
@@ -49488,7 +49808,7 @@ export type GetLkeClusterPoolsResponses = {
              */
             id: number;
             /**
-             * __Beta__ The Kubernetes version used for the worker nodes within this node pool.
+             * __Beta__, __LKE Enterprise__, __Filterable__ The Kubernetes version used for the worker nodes within this node pool.
              *
              * > 🚧
              * >
@@ -49516,9 +49836,7 @@ export type GetLkeClusterPoolsResponses = {
              *
              * > 🚧
              * >
-             * > - This field is available as part of the beta API. Call the URL with the `apiVersion` path parameter set to `v4beta`.
-             * >
-             * > - The `cannot_delete_with_subresources` form of lock that's available with other resources does not apply to an LKE node pool.
+             * > The `cannot_delete_with_subresources` form of lock that's available with other resources does not apply to an LKE node pool.
              */
             readonly locks: Array<'cannot_delete'>;
             /**
@@ -49576,7 +49894,7 @@ export type GetLkeClusterPoolsResponses = {
              */
             type: string;
             /**
-             * __Beta__ Determines when the worker nodes within this node pool upgrade to the latest selected Kubernetes version after the cluster has been upgraded. This field is required for LKE Enterprise clusters is not supported for non-Enterprise clusters. Supported values are:
+             * __Beta__, __LKE Enterprise__, __Filterable__ Determines when the worker nodes within this node pool upgrade to the latest selected Kubernetes version after the cluster has been upgraded. This field is required for LKE Enterprise clusters is not supported for non-Enterprise clusters. Supported values are:
              *
              * - `rolling_update`: Immediately triggers a recycle of this node pool when the Kubernetes version is updated.
              * - `on_recycle` (default): Doesn't trigger any immediate recycle. New worker nodes are created with the new Kubernetes version. Existing worker nodes will be upgraded when a recycle is manually triggered.
@@ -49673,7 +49991,7 @@ export type PostLkeClusterPoolsData = {
             type?: 'raw' | 'ext4';
         }>;
         /**
-         * __Beta__, __LKE Enterprise__ The `id` of the Cloud Firewall that you wish to assign to this node pool. Review [Recommended firewall settings](https://techdocs.akamai.com/cloud-computing/docs/lke-network-firewall-details#recommended-firewall-settings) to learn which rules should be configured within your firewall for compatibility with LKE.
+         * __Beta__, __LKE Enterprise__, __Filterable__ The `id` of the Cloud Firewall that you wish to assign to this node pool. Review [Recommended firewall settings](https://techdocs.akamai.com/cloud-computing/docs/lke-network-firewall-details#recommended-firewall-settings) to learn which rules should be configured within your firewall for compatibility with LKE.
          *
          * > 🚧
          * >
@@ -49681,7 +49999,7 @@ export type PostLkeClusterPoolsData = {
          */
         firewall_id?: number;
         /**
-         * __Beta__, __LKE Enterprise__ The LKE-specific Kubernetes version to use for the worker nodes within this node pool. This field is required when creating node pools on LKE Enterprise clusters.
+         * __Beta__, __LKE Enterprise__, __Filterable__ The LKE-specific Kubernetes version to use for the worker nodes within this node pool. This field is required when creating node pools on LKE Enterprise clusters.
          *
          * > 🚧
          * >
@@ -49752,7 +50070,7 @@ export type PostLkeClusterPoolsData = {
          */
         type: string;
         /**
-         * __Beta__, __LKE Enterprise__ Determines when the worker nodes within this node pool upgrade to the latest selected Kubernetes version, after the cluster has been upgraded. This field is required when creating node pools on LKE Enterprise clusters.
+         * __Beta__, __LKE Enterprise__, __Filterable__ Determines when the worker nodes within this node pool upgrade to the latest selected Kubernetes version, after the cluster has been upgraded. This field is required when creating node pools on LKE Enterprise clusters.
          *
          * - `rolling_update`: Immediately triggers a recycle of this node pool when the Kubernetes version is updated.
          * - `on_recycle` (default): Doesn't trigger any immediate recycle. New worker nodes are created with the new Kubernetes version. Existing worker nodes will be upgraded when a recycle is manually triggered.
@@ -49862,7 +50180,7 @@ export type PostLkeClusterPoolsResponses = {
             type: 'raw' | 'ext4';
         }>;
         /**
-         * __Beta__, __LKE Enterprise__ The `id` of the Cloud Firewall assigned to this node pool.
+         * __Beta__, __LKE Enterprise__, __Filterable__ The `id` of the Cloud Firewall assigned to this node pool.
          */
         firewall_id: number;
         /**
@@ -49870,7 +50188,7 @@ export type PostLkeClusterPoolsResponses = {
          */
         id: number;
         /**
-         * __Beta__ The Kubernetes version used for the worker nodes within this node pool.
+         * __Beta__, __LKE Enterprise__, __Filterable__ The Kubernetes version used for the worker nodes within this node pool.
          *
          * > 🚧
          * >
@@ -49898,9 +50216,7 @@ export type PostLkeClusterPoolsResponses = {
          *
          * > 🚧
          * >
-         * > - This field is available as part of the beta API. Call the URL with the `apiVersion` path parameter set to `v4beta`.
-         * >
-         * > - The `cannot_delete_with_subresources` form of lock that's available with other resources does not apply to an LKE node pool.
+         * > The `cannot_delete_with_subresources` form of lock that's available with other resources does not apply to an LKE node pool.
          */
         readonly locks: Array<'cannot_delete'>;
         /**
@@ -49958,7 +50274,7 @@ export type PostLkeClusterPoolsResponses = {
          */
         type: string;
         /**
-         * __Beta__ Determines when the worker nodes within this node pool upgrade to the latest selected Kubernetes version after the cluster has been upgraded. This field is required for LKE Enterprise clusters is not supported for non-Enterprise clusters. Supported values are:
+         * __Beta__, __LKE Enterprise__, __Filterable__ Determines when the worker nodes within this node pool upgrade to the latest selected Kubernetes version after the cluster has been upgraded. This field is required for LKE Enterprise clusters is not supported for non-Enterprise clusters. Supported values are:
          *
          * - `rolling_update`: Immediately triggers a recycle of this node pool when the Kubernetes version is updated.
          * - `on_recycle` (default): Doesn't trigger any immediate recycle. New worker nodes are created with the new Kubernetes version. Existing worker nodes will be upgraded when a recycle is manually triggered.
@@ -50099,7 +50415,7 @@ export type GetLkeNodePoolResponses = {
             type: 'raw' | 'ext4';
         }>;
         /**
-         * __Beta__, __LKE Enterprise__ The `id` of the Cloud Firewall assigned to this node pool.
+         * __Beta__, __LKE Enterprise__, __Filterable__ The `id` of the Cloud Firewall assigned to this node pool.
          */
         firewall_id: number;
         /**
@@ -50107,7 +50423,7 @@ export type GetLkeNodePoolResponses = {
          */
         id: number;
         /**
-         * __Beta__ The Kubernetes version used for the worker nodes within this node pool.
+         * __Beta__, __LKE Enterprise__, __Filterable__ The Kubernetes version used for the worker nodes within this node pool.
          *
          * > 🚧
          * >
@@ -50135,9 +50451,7 @@ export type GetLkeNodePoolResponses = {
          *
          * > 🚧
          * >
-         * > - This field is available as part of the beta API. Call the URL with the `apiVersion` path parameter set to `v4beta`.
-         * >
-         * > - The `cannot_delete_with_subresources` form of lock that's available with other resources does not apply to an LKE node pool.
+         * > The `cannot_delete_with_subresources` form of lock that's available with other resources does not apply to an LKE node pool.
          */
         readonly locks: Array<'cannot_delete'>;
         /**
@@ -50195,7 +50509,7 @@ export type GetLkeNodePoolResponses = {
          */
         type: string;
         /**
-         * __Beta__ Determines when the worker nodes within this node pool upgrade to the latest selected Kubernetes version after the cluster has been upgraded. This field is required for LKE Enterprise clusters is not supported for non-Enterprise clusters. Supported values are:
+         * __Beta__, __LKE Enterprise__, __Filterable__ Determines when the worker nodes within this node pool upgrade to the latest selected Kubernetes version after the cluster has been upgraded. This field is required for LKE Enterprise clusters is not supported for non-Enterprise clusters. Supported values are:
          *
          * - `rolling_update`: Immediately triggers a recycle of this node pool when the Kubernetes version is updated.
          * - `on_recycle` (default): Doesn't trigger any immediate recycle. New worker nodes are created with the new Kubernetes version. Existing worker nodes will be upgraded when a recycle is manually triggered.
@@ -50262,6 +50576,20 @@ export type PutLkeNodePoolData = {
          */
         firewall_id?: number;
         /**
+         * __Beta__, __LKE Enterprise__, __Filterable__ The LKE-specific Kubernetes version to use for the worker nodes within this node pool. This field is required when creating node pools on LKE Enterprise clusters.
+         *
+         * > 🚧
+         * >
+         * > This field is available as part of the beta API and can only be used by accounts with access to LKE Enterprise. Call the URL with the `apiVersion` path parameter set to `v4beta`.
+         */
+        k8s_version?: string;
+        /**
+         * An optional label for this node pool. Labels can be up to 32 characters long, containing lowercase alphanumeric characters optionally interspersed with dashes.
+         *
+         * A node pool's label also cascades down to its nodes (Linodes). If a label is defined on the node pool, the label for each node is `<cluster-id>-<nodepool-label>-<hash>`. If not, the label is `<cluster-id>-<nodepool-id>-<hash>`.
+         */
+        label?: string;
+        /**
          * Key-value pairs added as labels to nodes in the node pool. Labels help classify your nodes and easily select subsets of objects. To learn more, review the [Labels and taints](https://techdocs.akamai.com/cloud-computing/docs/labels-and-taints) guide.
          *
          * **Label key:**
@@ -50314,6 +50642,17 @@ export type PutLkeNodePoolData = {
              */
             value: string;
         }>;
+        /**
+         * __Beta__, __LKE Enterprise__, __Filterable__ Determines when the worker nodes within this node pool upgrade to the latest selected Kubernetes version, after the cluster has been upgraded. This field is required when creating node pools on LKE Enterprise clusters.
+         *
+         * - `rolling_update`: Immediately triggers a recycle of this node pool when the Kubernetes version is updated.
+         * - `on_recycle` (default): Doesn't trigger any immediate recycle. New worker nodes are created with the new Kubernetes version. Existing worker nodes will be upgraded when a recycle is manually triggered.
+         *
+         * > 🚧
+         * >
+         * > This field is available as part of the beta API and can only be used by accounts with access to LKE Enterprise. Call the URL with the `apiVersion` path parameter set to `v4beta`.
+         */
+        update_strategy?: 'rolling_update' | 'on_recycle';
     };
     path: {
         /**
@@ -50393,7 +50732,7 @@ export type PutLkeNodePoolResponses = {
             type: 'raw' | 'ext4';
         }>;
         /**
-         * __Beta__, __LKE Enterprise__ The `id` of the Cloud Firewall assigned to this node pool.
+         * __Beta__, __LKE Enterprise__, __Filterable__ The `id` of the Cloud Firewall assigned to this node pool.
          */
         firewall_id: number;
         /**
@@ -50401,7 +50740,7 @@ export type PutLkeNodePoolResponses = {
          */
         id: number;
         /**
-         * __Beta__ The Kubernetes version used for the worker nodes within this node pool.
+         * __Beta__, __LKE Enterprise__, __Filterable__ The Kubernetes version used for the worker nodes within this node pool.
          *
          * > 🚧
          * >
@@ -50429,9 +50768,7 @@ export type PutLkeNodePoolResponses = {
          *
          * > 🚧
          * >
-         * > - This field is available as part of the beta API. Call the URL with the `apiVersion` path parameter set to `v4beta`.
-         * >
-         * > - The `cannot_delete_with_subresources` form of lock that's available with other resources does not apply to an LKE node pool.
+         * > The `cannot_delete_with_subresources` form of lock that's available with other resources does not apply to an LKE node pool.
          */
         readonly locks: Array<'cannot_delete'>;
         /**
@@ -50489,7 +50826,7 @@ export type PutLkeNodePoolResponses = {
          */
         type: string;
         /**
-         * __Beta__ Determines when the worker nodes within this node pool upgrade to the latest selected Kubernetes version after the cluster has been upgraded. This field is required for LKE Enterprise clusters is not supported for non-Enterprise clusters. Supported values are:
+         * __Beta__, __LKE Enterprise__, __Filterable__ Determines when the worker nodes within this node pool upgrade to the latest selected Kubernetes version after the cluster has been upgraded. This field is required for LKE Enterprise clusters is not supported for non-Enterprise clusters. Supported values are:
          *
          * - `rolling_update`: Immediately triggers a recycle of this node pool when the Kubernetes version is updated.
          * - `on_recycle` (default): Doesn't trigger any immediate recycle. New worker nodes are created with the new Kubernetes version. Existing worker nodes will be upgraded when a recycle is manually triggered.
@@ -52262,6 +52599,9 @@ export type GetLongviewTypesResponses = {
                  */
                 monthly: number;
             };
+            /**
+             * Details on specific region prices.
+             */
             region_prices: Array<{
                 /**
                  * Cost per hour for this region, in US dollars.
@@ -52423,6 +52763,9 @@ export type GetManagedContactsResponses = {
      * A paginated list of ManagedContacts.
      */
     200: {
+        /**
+         * A list of managed contacts.
+         */
         data: Array<{
             /**
              * The address to email this Contact to alert them of issues.
@@ -52868,6 +53211,9 @@ export type GetManagedCredentialsResponses = {
      * A paginated list of ManagedCredentials.
      */
     200: {
+        /**
+         * A list of managed credentials.
+         */
         data: Array<{
             /**
              * __Read-only__ This Credential's unique ID.
@@ -53283,6 +53629,9 @@ export type GetManagedIssuesResponses = {
      * A paginated list of open or ongoing Managed Issues.
      */
     200: {
+        /**
+         * A list of managed issues.
+         */
         data: Array<{
             /**
              * __Read-only__ When this Issue was created. Issues are created in response to issues detected with Managed Services, so this is also when the Issue was detected.
@@ -53457,6 +53806,9 @@ export type GetManagedLinodeSettingsResponses = {
      * A paginated list of Managed settings for your Linodes.
      */
     200: {
+        /**
+         * A list of managed settings for Linodes.
+         */
         data: Array<{
             /**
              * __Deprecated__, __Read-only__ The group of the Linode these Settings are for. This is for display purposes only.
@@ -53769,6 +54121,9 @@ export type GetManagedServicesResponses = {
      * A paginated list of Managed Services.
      */
     200: {
+        /**
+         * A list of managed services.
+         */
         data: Array<{
             /**
              * The URL at which this Service is monitored. URL parameters such as `?no-cache=1` are preserved. URL fragments/anchors such as `#monitor` are __not__ preserved.
@@ -54620,6 +54975,19 @@ export type GetNotificationChannelsResponses = {
      */
     200: {
         /**
+         * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
+         */
+        readonly page: number;
+        /**
+         * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
+         */
+        readonly pages: number;
+        /**
+         * __Read-only__ The total number of results.
+         */
+        readonly results: number;
+    } & {
+        /**
          * A list of objects returned for a response.
          */
         data: Array<{
@@ -54725,7 +55093,7 @@ export type GetNotificationChannelsResponses = {
                         tls_hostname?: string;
                     };
                     /**
-                     * Pairs of parameters used to optionally include custom headers in the request.
+                     * Custom headers to add to the request. You can use custom headers as additional validation to inform your webhook server that an alert notification comes from a valid source. To set up this authenticity validation, pass a secret value in a custom header and then check it against an expected value.
                      *
                      * > 📘
                      * >
@@ -54750,7 +55118,7 @@ export type GetNotificationChannelsResponses = {
                          */
                         name: string;
                         /**
-                         * The body content for the custom header to include in the request.
+                         * The custom header's value to include in the request.
                          */
                         value: string;
                     }>;
@@ -54789,18 +55157,6 @@ export type GetNotificationChannelsResponses = {
              */
             updated_by: string;
         }>;
-        /**
-         * __Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
-         */
-        readonly page: number;
-        /**
-         * __Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
-         */
-        readonly pages: number;
-        /**
-         * __Read-only__ The total number of results.
-         */
-        readonly results: number;
     };
 };
 
@@ -54889,7 +55245,7 @@ export type PostNotificationChannelData = {
                     tls_hostname?: string;
                 };
                 /**
-                 * Pairs of parameters used to optionally include custom headers in the request.
+                 * Custom headers to add to the request. You can use custom headers as additional validation to inform your webhook server that an alert notification comes from a valid source. To set up this authenticity validation, pass a secret value in a custom header and then check it against an expected value.
                  *
                  * > 📘
                  * >
@@ -54914,7 +55270,7 @@ export type PostNotificationChannelData = {
                      */
                     name: string;
                     /**
-                     * The body content for the custom header to include in the request.
+                     * The custom header's value to include in the request.
                      */
                     value: string;
                 }>;
@@ -55072,7 +55428,7 @@ export type PostNotificationChannelResponses = {
                     tls_hostname?: string;
                 };
                 /**
-                 * Pairs of parameters used to optionally include custom headers in the request.
+                 * Custom headers to add to the request. You can use custom headers as additional validation to inform your webhook server that an alert notification comes from a valid source. To set up this authenticity validation, pass a secret value in a custom header and then check it against an expected value.
                  *
                  * > 📘
                  * >
@@ -55097,7 +55453,7 @@ export type PostNotificationChannelResponses = {
                      */
                     name: string;
                     /**
-                     * The body content for the custom header to include in the request.
+                     * The custom header's value to include in the request.
                      */
                     value: string;
                 }>;
@@ -55198,7 +55554,7 @@ export type VerifyNotificationChannelData = {
                 tls_hostname?: string;
             };
             /**
-             * Pairs of parameters used to optionally include custom headers in the request.
+             * Custom headers to add to the request. You can use custom headers as additional validation to inform your webhook server that an alert notification comes from a valid source. To set up this authenticity validation, pass a secret value in a custom header and then check it against an expected value.
              *
              * > 📘
              * >
@@ -55223,7 +55579,7 @@ export type VerifyNotificationChannelData = {
                  */
                 name: string;
                 /**
-                 * The body content for the custom header to include in the request.
+                 * The custom header's value to include in the request.
                  */
                 value: string;
             }>;
@@ -55486,7 +55842,7 @@ export type GetNotificationChannelResponses = {
                     tls_hostname?: string;
                 };
                 /**
-                 * Pairs of parameters used to optionally include custom headers in the request.
+                 * Custom headers to add to the request. You can use custom headers as additional validation to inform your webhook server that an alert notification comes from a valid source. To set up this authenticity validation, pass a secret value in a custom header and then check it against an expected value.
                  *
                  * > 📘
                  * >
@@ -55511,7 +55867,7 @@ export type GetNotificationChannelResponses = {
                      */
                     name: string;
                     /**
-                     * The body content for the custom header to include in the request.
+                     * The custom header's value to include in the request.
                      */
                     value: string;
                 }>;
@@ -55629,7 +55985,7 @@ export type PutNotificationChannelData = {
                     tls_hostname?: string;
                 };
                 /**
-                 * Pairs of parameters used to optionally include custom headers in the request.
+                 * Custom headers to add to the request. You can use custom headers as additional validation to inform your webhook server that an alert notification comes from a valid source. To set up this authenticity validation, pass a secret value in a custom header and then check it against an expected value.
                  *
                  * > 📘
                  * >
@@ -55654,7 +56010,7 @@ export type PutNotificationChannelData = {
                      */
                     name: string;
                     /**
-                     * The body content for the custom header to include in the request.
+                     * The custom header's value to include in the request.
                      */
                     value: string;
                 }>;
@@ -55817,7 +56173,7 @@ export type PutNotificationChannelResponses = {
                     tls_hostname?: string;
                 };
                 /**
-                 * Pairs of parameters used to optionally include custom headers in the request.
+                 * Custom headers to add to the request. You can use custom headers as additional validation to inform your webhook server that an alert notification comes from a valid source. To set up this authenticity validation, pass a secret value in a custom header and then check it against an expected value.
                  *
                  * > 📘
                  * >
@@ -55842,7 +56198,7 @@ export type PutNotificationChannelResponses = {
                      */
                     name: string;
                     /**
-                     * The body content for the custom header to include in the request.
+                     * The custom header's value to include in the request.
                      */
                     value: string;
                 }>;
@@ -56353,6 +56709,10 @@ export type GetDashboardsAllResponses = {
                  */
                 readonly group_by: Array<string>;
                 /**
+                 * Whether a widget computes and displays the `Others` category, which aggregates remaining resources outside the `topN` results. When set to `false`, the widget displays only the `topN` values. The response returns `include_others` only when `topN` is configured.
+                 */
+                include_others: boolean;
+                /**
                  * The name of the widget. This is used for display purposes in Akamai Cloud Manager.
                  */
                 label: string;
@@ -56386,11 +56746,11 @@ export type GetDashboardsAllResponses = {
                  */
                 size: '6' | '12';
                 /**
-                 * Aggregation function for KPI and summary charts. Omitted for standard widgets.
+                 * Aggregation function for KPI and summary charts. Omitted for standard widgets. This can be `min` for the minimum, `max` for the maximum, `avg` for an average, or `sum` for a sum.
                  */
                 summary_level_aggregate_function: 'min' | 'max' | 'avg' | 'sum';
                 /**
-                 * The number of highest aggregated metric values to display on a chart. Appears only when a widget includes a top-N configuration.
+                 * The number of highest aggregated metric values to display on a chart. This appears only when a widget includes a `topN` configuration.
                  */
                 topN: number;
                 /**
@@ -56571,6 +56931,10 @@ export type GetDashboardsByIdResponses = {
              */
             readonly group_by: Array<string>;
             /**
+             * Whether a widget computes and displays the `Others` category, which aggregates remaining resources outside the `topN` results. When set to `false`, the widget displays only the `topN` values. The response returns `include_others` only when `topN` is configured.
+             */
+            include_others: boolean;
+            /**
              * The name of the widget. This is used for display purposes in Akamai Cloud Manager.
              */
             label: string;
@@ -56604,11 +56968,11 @@ export type GetDashboardsByIdResponses = {
              */
             size: '6' | '12';
             /**
-             * Aggregation function for KPI and summary charts. Omitted for standard widgets.
+             * Aggregation function for KPI and summary charts. Omitted for standard widgets. This can be `min` for the minimum, `max` for the maximum, `avg` for an average, or `sum` for a sum.
              */
             summary_level_aggregate_function: 'min' | 'max' | 'avg' | 'sum';
             /**
-             * The number of highest aggregated metric values to display on a chart. Appears only when a widget includes a top-N configuration.
+             * The number of highest aggregated metric values to display on a chart. This appears only when a widget includes a `topN` configuration.
              */
             topN: number;
             /**
@@ -59218,6 +59582,10 @@ export type GetDashboardsResponses = {
                  */
                 readonly group_by: Array<string>;
                 /**
+                 * Whether a widget computes and displays the `Others` category, which aggregates remaining resources outside the `topN` results. When set to `false`, the widget displays only the `topN` values. The response returns `include_others` only when `topN` is configured.
+                 */
+                include_others: boolean;
+                /**
                  * The name of the widget. This is used for display purposes in Akamai Cloud Manager.
                  */
                 label: string;
@@ -59251,11 +59619,11 @@ export type GetDashboardsResponses = {
                  */
                 size: '6' | '12';
                 /**
-                 * Aggregation function for KPI and summary charts. Omitted for standard widgets.
+                 * Aggregation function for KPI and summary charts. Omitted for standard widgets. This can be `min` for the minimum, `max` for the maximum, `avg` for an average, or `sum` for a sum.
                  */
                 summary_level_aggregate_function: 'min' | 'max' | 'avg' | 'sum';
                 /**
-                 * The number of highest aggregated metric values to display on a chart. Appears only when a widget includes a top-N configuration.
+                 * The number of highest aggregated metric values to display on a chart. This appears only when a widget includes a `topN` configuration.
                  */
                 topN: number;
                 /**
@@ -59497,6 +59865,14 @@ export type PostReadMetricData = {
          */
         group_by?: Array<string>;
         /**
+         * Whether to show precomputed summary values (`avg`, `max`, `min`, and `sum`), alongside time series data. Aggregations appear only when supported by the metric.
+         */
+        include_aggregations?: boolean;
+        /**
+         * Whether to include the `Others` series in the response. Use it together with `topN`. When set to `true`, the response includes the top series specified by `topN`, plus a separate `Others` series, which aggregates remaining series using `sum`.
+         */
+        include_others?: boolean;
+        /**
          * A list of metric objects, each specifying a metric name and its corresponding aggregation function.
          */
         metrics: Array<{
@@ -59522,11 +59898,15 @@ export type PostReadMetricData = {
              */
             value?: number;
         };
+        /**
+         * The number of top series to return, ranked by the selected aggregation function over the entire time range. Available only for services that support the `topN` configuration. You can also specify `include_others` to return the remaining series as a separate `Others` series.
+         */
+        topN?: number;
     } & {
         /**
          * Specifies a relative time duration for data queries. Queries begin immediately for the specified amount of time. You can specify a `relative_time_duration` or an `absolute_time_duration`, but not both.
          */
-        relative_time_duration: {
+        relative_time_duration?: {
             /**
              * The unit of time used for the relative duration to query metric data. Available values are `sec`, `min`, `hr`, and `days`.
              */
@@ -59581,6 +59961,14 @@ export type PostReadMetricData = {
          */
         group_by?: Array<string>;
         /**
+         * Whether to show precomputed summary values (`avg`, `max`, `min`, and `sum`), alongside time series data. Aggregations appear only when supported by the metric.
+         */
+        include_aggregations?: boolean;
+        /**
+         * Whether to include the `Others` series in the response. Use it together with `topN`. When set to `true`, the response includes the top series specified by `topN`, plus a separate `Others` series, which aggregates remaining series using `sum`.
+         */
+        include_others?: boolean;
+        /**
          * A list of metric objects, each specifying a metric name and its corresponding aggregation function.
          */
         metrics: Array<{
@@ -59606,6 +59994,10 @@ export type PostReadMetricData = {
              */
             value?: number;
         };
+        /**
+         * The number of top series to return, ranked by the selected aggregation function over the entire time range. Available only for services that support the `topN` configuration. You can also specify `include_others` to return the remaining series as a separate `Others` series.
+         */
+        topN?: number;
     } & {
         /**
          * Specifies an absolute time range for data queries. Queries begin and end at a specific time.
@@ -59616,7 +60008,7 @@ export type PostReadMetricData = {
          * >
          * > - You can specify a `relative_time_duration` or an `absolute_time_duration`, but not both.
          */
-        absolute_time_duration: {
+        absolute_time_duration?: {
             /**
              * The end time for querying data, in ISO 8601 format, using the UTC time zone.
              */
@@ -59667,6 +60059,14 @@ export type PostReadMetricData = {
          */
         group_by?: Array<string>;
         /**
+         * Whether to show precomputed summary values (`avg`, `max`, `min`, and `sum`), alongside time series data. Aggregations appear only when supported by the metric.
+         */
+        include_aggregations?: boolean;
+        /**
+         * Whether to include the `Others` series in the response. Use it together with `topN`. When set to `true`, the response includes the top series specified by `topN`, plus a separate `Others` series, which aggregates remaining series using `sum`.
+         */
+        include_others?: boolean;
+        /**
          * A list of metric objects, each specifying a metric name and its corresponding aggregation function.
          */
         metrics: Array<{
@@ -59692,11 +60092,15 @@ export type PostReadMetricData = {
              */
             value?: number;
         };
+        /**
+         * The number of top series to return, ranked by the selected aggregation function over the entire time range. Available only for services that support the `topN` configuration. You can also specify `include_others` to return the remaining series as a separate `Others` series.
+         */
+        topN?: number;
     } & {
         /**
          * Specifies a relative time duration for data queries. Queries begin immediately for the specified amount of time. You can specify a `relative_time_duration` or an `absolute_time_duration`, but not both.
          */
-        relative_time_duration: {
+        relative_time_duration?: {
             /**
              * The unit of time used for the relative duration to query metric data. Available values are `sec`, `min`, `hr`, and `days`.
              */
@@ -59747,6 +60151,14 @@ export type PostReadMetricData = {
          */
         group_by?: Array<string>;
         /**
+         * Whether to show precomputed summary values (`avg`, `max`, `min`, and `sum`), alongside time series data. Aggregations appear only when supported by the metric.
+         */
+        include_aggregations?: boolean;
+        /**
+         * Whether to include the `Others` series in the response. Use it together with `topN`. When set to `true`, the response includes the top series specified by `topN`, plus a separate `Others` series, which aggregates remaining series using `sum`.
+         */
+        include_others?: boolean;
+        /**
          * A list of metric objects, each specifying a metric name and its corresponding aggregation function.
          */
         metrics: Array<{
@@ -59772,6 +60184,10 @@ export type PostReadMetricData = {
              */
             value?: number;
         };
+        /**
+         * The number of top series to return, ranked by the selected aggregation function over the entire time range. Available only for services that support the `topN` configuration. You can also specify `include_others` to return the remaining series as a separate `Others` series.
+         */
+        topN?: number;
     } & {
         /**
          * Specifies an absolute time range for data queries. Queries begin and end at a specific time.
@@ -59782,7 +60198,7 @@ export type PostReadMetricData = {
          * >
          * > - You can specify a `relative_time_duration` or an `absolute_time_duration`, but not both.
          */
-        absolute_time_duration: {
+        absolute_time_duration?: {
             /**
              * The end time for querying data, in ISO 8601 format, using the UTC time zone.
              */
@@ -59828,13 +60244,43 @@ export type PostReadMetricError = PostReadMetricErrors[keyof PostReadMetricError
 
 export type PostReadMetricResponses = {
     /**
-     * Metrics returned.
+     * The response returned after the operation.
      */
     200: {
         /**
          * A collection of information for the metric.
          */
         data: {
+            /**
+             * Precomputed summary metric values for `avg`, `max`, `min`, and `sum` aggregations. Returned when `include_aggregations` is set to `true` in the request body and only for metrics that support aggregations.
+             */
+            aggregations: Array<{
+                /**
+                 * The name of the metric. Each Akamai Cloud Computing service has its own [specific metrics](https://techdocs.akamai.com/cloud-computing/docs/metrics-dimensions-parameters).
+                 */
+                metric: string;
+                /**
+                 * Summary metric values.
+                 */
+                stats: {
+                    /**
+                     * Summary metric value for the `avg` aggregation.
+                     */
+                    avg: number;
+                    /**
+                     * Summary metric value for the `max` aggregation.
+                     */
+                    max: number;
+                    /**
+                     * Summary metric value for the `min` aggregation.
+                     */
+                    min: number;
+                    /**
+                     * Summary metric value for the `sum` aggregation.
+                     */
+                    sum: number;
+                };
+            }>;
             /**
              * Pairs of a specific `metric` and its corresponding `values`.
              */
@@ -59843,7 +60289,122 @@ export type PostReadMetricResponses = {
                  * A mapping of labels where keys and values are strings representing details for the metric.
                  */
                 metric: {
-                    [key: string]: string;
+                    /**
+                     * The unique ID for the NodeBalancer's configuration.
+                     *
+                     * > 📘
+                     * >
+                     * > This is only included in a response if the `service_type` for the `entity_id` is `nodebalancer`, and the `metric_name` uses this dimension.
+                     */
+                    config_id: number;
+                    /**
+                     * The specific local disk on which I/O operations are being performed, for example, `/sda`, `/sdb`, and `/sdc`.
+                     *
+                     * > 📘
+                     * >
+                     * > This is only included in a response if the `service_type` for the `entity_id` is `linode`, and the `metric_name` uses this dimension.
+                     */
+                    disk_device: string;
+                    /**
+                     * The [S3 hostname](https://techdocs.akamai.com/cloud-computing/docs/object-storage-product-limits#supported-endpoint-types-by-region) of the Object Storage endpoint.
+                     *
+                     * > 📘
+                     * >
+                     * > This is only included in a response if the `service_type` for the `entity_id` is `objectstorage`, and the `metric_name` uses this dimension.
+                     */
+                    endpoint: string;
+                    /**
+                     * The unique identifier for a specific resource, displayed as a string. The format can vary, based on the Akamai Cloud Computing service. For example, if the resource is an LKE cluster this is a  numeric value. If it's an Object Storage bucket, the `entity_id` is a combination of alphanumeric characters and hyphens.
+                     */
+                    entity_id: string;
+                    /**
+                     * The unique ID for the virtual machine where the Block Storage volume lives.
+                     *
+                     * > 📘
+                     * >
+                     * > This is only included in a response if the `service_type` for the `entity_id` is `blockstorage`, and the `metric_name` uses this dimension.
+                     */
+                    linode_id: number;
+                    /**
+                     * The name of the metric. Each Akamai Cloud Computing service has its own [specific metrics](https://techdocs.akamai.com/cloud-computing/docs/metrics-dimensions-parameters).
+                     */
+                    metric_name: string;
+                    /**
+                     * The type of node in a Managed Databases cluster. This can be `primary` or `secondary`.
+                     *
+                     * > 📘
+                     * >
+                     * > This is only included in a response if the `service_type` for the `entity_id` is `dbaas`, and the `metric_name` uses this dimension.
+                     */
+                    node_type: 'primary' | 'secondary';
+                    /**
+                     * Indicates whether a disk is `read` or `write`.
+                     *
+                     * > 📘
+                     * >
+                     * > This is only included in a response if the `service_type` for the `entity_id` is `linode`, and the `metric_name` uses this dimension.
+                     */
+                    operation: 'read' | 'write';
+                    /**
+                     * Indicates if network traffic is public or private and inbound or outbound. This can be `publicin`, `publicout`, `privatein`, `privateout`.
+                     *
+                     * > 📘
+                     * >
+                     * > This is only included in a response if the `service_type` for the `entity_id` is `linode`, and the `metric_name` uses this dimension.
+                     */
+                    pattern: 'publicin' | 'publicout' | 'privatein' | 'privateout';
+                    /**
+                     * The inbound port that the NodeBalancer is listening on: 0-65535.
+                     *
+                     * > 📘
+                     * >
+                     * > This is only included in a response if the `service_type` for the `entity_id` is `nodebalancer`, and the `metric_name` uses this dimension.
+                     */
+                    port: number;
+                    /**
+                     * Indicates the protocol in place, based on the `service_type`:
+                     *
+                     * - `ipv4` or `ipv6`. The IP version in use. This variation of the dimension applies if the `service_type` for the `entity_id` is `linode`.
+                     *
+                     * - `tcp` or `udp`. The inbound protocol used by the `port`. This variation of the dimension applies if the `service_type` for the `entity_id` is `nodebalancer`.
+                     *
+                     * > 📘
+                     * >
+                     * > This is only included in a response if the `metric_name` uses this dimension.
+                     */
+                    protocol: 'ipv4' | 'ipv6' | 'tcp' | 'udp';
+                    /**
+                     * The type of request, `HEAD`, `GET`, `PUT`, `DELETE`, `LIST`, or `OTHER`.
+                     *
+                     * > 📘
+                     * >
+                     * > This is only included in a response if the `service_type` for the `entity_id` is `objectstorage`, and the `metric_name` uses this dimension.
+                     */
+                    request_type: 'HEAD' | 'GET' | 'PUT' | 'DELETE' | 'LIST' | 'OTHER';
+                    /**
+                     * The type of response, `2xx`, `rate_limited`, `quota_exceeded`, `4xx`, or `5xx`.
+                     *
+                     * > 📘
+                     * >
+                     * > This is only included in a response if the `service_type` for the `entity_id` is `objectstorage`, and the `metric_name` uses this dimension.
+                     */
+                    response_type: '2xx' | 'rate_limited' | 'quota_exceeded' | '4xx' | '5xx';
+                    /**
+                     * The HTTP status code indicating delivery success or failure, for example `2xx` for success, `3xx` for redirect, `4xx` for errors, and `5xx` for server unavailable.
+                     *
+                     * > 📘
+                     * >
+                     * > This is only included in a response if the `service_type` for the `entity_id` is `logs`, and the `metric_name` uses this dimension.
+                     */
+                    status_code: '2xx' | '3xx' | '4xx' | '5xx';
+                    /**
+                     * The type of local disk device, either `disk` for a standard disk or `swap` for a swap space.
+                     *
+                     * > 📘
+                     * >
+                     * > This is only included in a response if the `service_type` for the `entity_id` is `linode`, and the `metric_name` uses this dimension.
+                     */
+                    type: 'disk' | 'swap';
                 };
                 /**
                  * Pairs that consist of an epoch timestamp and a corresponding metric value.
@@ -62091,6 +62652,9 @@ export type GetNetworkTransferPricesResponses = {
      * A collection of network transfer prices.
      */
     200: {
+        /**
+         * Details for network transfer prices, including any region-specific rates.
+         */
         data: Array<{
             /**
              * __Read-only__ The ID representing the network transfer price.
@@ -62115,6 +62679,9 @@ export type GetNetworkTransferPricesResponses = {
                  */
                 monthly: number | null;
             };
+            /**
+             * Details on specific region prices.
+             */
             region_prices: Array<{
                 /**
                  * Cost per hour for this region, in US dollars.
@@ -62195,6 +62762,9 @@ export type GetFirewallsResponses = {
      * Returns an array of Firewalls.
      */
     200: {
+        /**
+         * Firewalls returned for the request.
+         */
         data: Array<{
             /**
              * __Filterable__, __Read-only__ When this Firewall was created.
@@ -62238,7 +62808,11 @@ export type GetFirewallsResponses = {
                     url: string;
                 } | null;
                 /**
-                 * The entity's type.
+                 * The entity's type:
+                 *
+                 * - `linode`: A Linode compute instance.
+                 * - `linode_interface`: A network Linode interface attached to a Linode compute instance.
+                 * - `nodebalancer`: A NodeBalancer service.
                  */
                 type: 'linode' | 'linode_interface' | 'nodebalancer';
                 /**
@@ -62273,6 +62847,10 @@ export type GetFirewallsResponses = {
              */
             rules: {
                 /**
+                 * __Read-only__ The total number of active firewall rules enforced by this firewall, used to track usage against system rule limits. This count includes standalone inbound and outbound rules plus the expanded rules from any referenced user-defined rulesets, while excluding rules from service-defined rulesets.
+                 */
+                readonly effective_rule_count?: number;
+                /**
                  * __Read-only__ The fingerprint is a 32-bit hash. It represents the firewall rules as an 8 character hex string. You can use `fingerprint` to compare rule versions.
                  */
                 readonly fingerprint?: string;
@@ -62281,7 +62859,10 @@ export type GetFirewallsResponses = {
                  */
                 inbound?: Array<{
                     /**
-                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                     *
+                     * - `ACCEPT`: Allows matching network traffic through the firewall.
+                     * - `DROP`: Discards matching network traffic.
                      */
                     action: 'ACCEPT' | 'DROP';
                     /**
@@ -62353,7 +62934,10 @@ export type GetFirewallsResponses = {
                  */
                 outbound?: Array<{
                     /**
-                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                     *
+                     * - `ACCEPT`: Allows matching network traffic through the firewall.
+                     * - `DROP`: Discards matching network traffic.
                      */
                     action: 'ACCEPT' | 'DROP';
                     /**
@@ -62460,7 +63044,10 @@ export type GetFirewallsResponses = {
 export type GetFirewallsResponse = GetFirewallsResponses[keyof GetFirewallsResponses];
 
 export type PostFirewallsData = {
-    body: {
+    /**
+     * Create Firewall request object.
+     */
+    body?: {
         /**
          * __Filterable__, __Read-only__ When this Firewall was created.
          */
@@ -62503,7 +63090,11 @@ export type PostFirewallsData = {
                 url?: string;
             } | null;
             /**
-             * The entity's type.
+             * The entity's type:
+             *
+             * - `linode`: A Linode compute instance.
+             * - `linode_interface`: A network Linode interface attached to a Linode compute instance.
+             * - `nodebalancer`: A NodeBalancer service.
              */
             type?: 'linode' | 'linode_interface' | 'nodebalancer';
             /**
@@ -62526,7 +63117,7 @@ export type PostFirewallsData = {
          * - Must be between 3 and 32 characters.
          * - Must be unique.
          */
-        label: string;
+        label?: string;
         /**
          * The inbound and outbound access rules to apply to the firewall.
          *
@@ -62536,7 +63127,11 @@ export type PostFirewallsData = {
          *
          * Multiple rules are applied in order. If two rules conflict, the first rule takes precedence. For example, if the first rule accepts inbound traffic from an address, and the second rule drops inbound traffic the same address, the first rule applies and inbound traffic from that address is accepted.
          */
-        rules: {
+        rules?: {
+            /**
+             * __Read-only__ The total number of active firewall rules enforced by this firewall, used to track usage against system rule limits. This count includes standalone inbound and outbound rules plus the expanded rules from any referenced user-defined rulesets, while excluding rules from service-defined rulesets.
+             */
+            readonly effective_rule_count?: number;
             /**
              * __Read-only__ The fingerprint is a 32-bit hash. It represents the firewall rules as an 8 character hex string. You can use `fingerprint` to compare rule versions.
              */
@@ -62546,7 +63141,10 @@ export type PostFirewallsData = {
              */
             inbound?: Array<{
                 /**
-                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                 *
+                 * - `ACCEPT`: Allows matching network traffic through the firewall.
+                 * - `DROP`: Discards matching network traffic.
                  */
                 action: 'ACCEPT' | 'DROP';
                 /**
@@ -62618,7 +63216,10 @@ export type PostFirewallsData = {
              */
             outbound?: Array<{
                 /**
-                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                 *
+                 * - `ACCEPT`: Allows matching network traffic through the firewall.
+                 * - `DROP`: Discards matching network traffic.
                  */
                 action: 'ACCEPT' | 'DROP';
                 /**
@@ -62734,22 +63335,37 @@ export type PostFirewallsData = {
              */
             nodebalancers?: Array<number>;
         };
-        rules: {
-            inbound?: unknown;
-            outbound?: unknown;
-        };
         /**
-         * __Filterable__ The firewall's label, for display purposes only.
-         *
-         * Firewall labels have the following constraints:
-         *
-         * - Must begin and end with an alphanumeric character.
-         * - May only consist of alphanumeric characters, hyphens (`-`), underscores (`_`) or periods (`.`).
-         * - Cannot have two hyphens (`--`), underscores (`__`) or periods (`..`) in a row.
-         * - Must be between 3 and 32 characters.
-         * - Must be unique.
+         * The inbound and outbound access rules to apply to this firewall.
          */
-        label: string;
+        rules: {
+            /**
+             * A list of inbound rules to apply to the firewall.
+             */
+            inbound?: Array<{
+                [key: string]: unknown;
+            }>;
+            /**
+             * The default behavior for inbound traffic that doesn't match any rule:
+             *
+             * - `ACCEPT`. Accepts all inbound traffic that does not match an inbound rule.
+             * - `DROP`. Drops all inbound traffic that does not match an inbound rule.
+             */
+            inbound_policy: 'ACCEPT' | 'DROP';
+            /**
+             * A list of outbound rules to apply to the firewall.
+             */
+            outbound?: Array<{
+                [key: string]: unknown;
+            }>;
+            /**
+             * The default behavior for outbound traffic that doesn't match any rule:
+             *
+             * - `ACCEPT`. Accepts all outbound traffic that does not match an outbound rule.
+             * - `DROP`. Drops all outbound traffic that does not match an outbound rule.
+             */
+            outbound_policy: 'ACCEPT' | 'DROP';
+        };
     };
     path?: never;
     query?: never;
@@ -62826,7 +63442,11 @@ export type PostFirewallsResponses = {
                 url: string;
             } | null;
             /**
-             * The entity's type.
+             * The entity's type:
+             *
+             * - `linode`: A Linode compute instance.
+             * - `linode_interface`: A network Linode interface attached to a Linode compute instance.
+             * - `nodebalancer`: A NodeBalancer service.
              */
             type: 'linode' | 'linode_interface' | 'nodebalancer';
             /**
@@ -62861,6 +63481,10 @@ export type PostFirewallsResponses = {
          */
         rules: {
             /**
+             * __Read-only__ The total number of active firewall rules enforced by this firewall, used to track usage against system rule limits. This count includes standalone inbound and outbound rules plus the expanded rules from any referenced user-defined rulesets, while excluding rules from service-defined rulesets.
+             */
+            readonly effective_rule_count?: number;
+            /**
              * __Read-only__ The fingerprint is a 32-bit hash. It represents the firewall rules as an 8 character hex string. You can use `fingerprint` to compare rule versions.
              */
             readonly fingerprint?: string;
@@ -62869,7 +63493,10 @@ export type PostFirewallsResponses = {
              */
             inbound?: Array<{
                 /**
-                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                 *
+                 * - `ACCEPT`: Allows matching network traffic through the firewall.
+                 * - `DROP`: Discards matching network traffic.
                  */
                 action: 'ACCEPT' | 'DROP';
                 /**
@@ -62941,7 +63568,10 @@ export type PostFirewallsResponses = {
              */
             outbound?: Array<{
                 /**
-                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                 *
+                 * - `ACCEPT`: Allows matching network traffic through the firewall.
+                 * - `DROP`: Discards matching network traffic.
                  */
                 action: 'ACCEPT' | 'DROP';
                 /**
@@ -63972,6 +64602,9 @@ export type GetFirewallTemplatesResponses = {
      * Returns a paginated list of firewall templates.
      */
     200: {
+        /**
+         * Firewall templates returned for the request.
+         */
         data: Array<{
             /**
              * The inbound and outbound access rules for the VPC firewall template.
@@ -63984,7 +64617,10 @@ export type GetFirewallTemplatesResponses = {
                  */
                 inbound: Array<{
                     /**
-                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                     *
+                     * - `ACCEPT`: Allows matching network traffic through the firewall.
+                     * - `DROP`: Discards matching network traffic.
                      */
                     action: 'ACCEPT' | 'DROP';
                     /**
@@ -64051,7 +64687,10 @@ export type GetFirewallTemplatesResponses = {
                  */
                 outbound: Array<{
                     /**
-                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                     *
+                     * - `ACCEPT`: Allows matching network traffic through the firewall.
+                     * - `DROP`: Discards matching network traffic.
                      */
                     action: 'ACCEPT' | 'DROP';
                     /**
@@ -64115,7 +64754,7 @@ export type GetFirewallTemplatesResponses = {
                 outbound_policy: 'ACCEPT' | 'DROP';
             };
             /**
-             * __Read-only__ The firewall template types available for VPC and public Linode interfaces.
+             * __Read-only__ The firewall template types available for VPC and public Linode interfaces are `vpc` and `public`.
              */
             readonly slug: 'vpc' | 'public';
         }>;
@@ -64144,16 +64783,7 @@ export type GetFirewallTemplateData = {
          */
         slug: 'vpc' | 'public';
     };
-    query?: {
-        /**
-         * The page of a collection to return.
-         */
-        page?: number;
-        /**
-         * The number of items to return per page.
-         */
-        page_size?: number;
-    };
+    query?: never;
     url: 'networking/firewalls/templates/{slug}';
 };
 
@@ -64196,7 +64826,10 @@ export type GetFirewallTemplateResponses = {
              */
             inbound: Array<{
                 /**
-                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                 *
+                 * - `ACCEPT`: Allows matching network traffic through the firewall.
+                 * - `DROP`: Discards matching network traffic.
                  */
                 action: 'ACCEPT' | 'DROP';
                 /**
@@ -64263,7 +64896,10 @@ export type GetFirewallTemplateResponses = {
              */
             outbound: Array<{
                 /**
-                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                 *
+                 * - `ACCEPT`: Allows matching network traffic through the firewall.
+                 * - `DROP`: Discards matching network traffic.
                  */
                 action: 'ACCEPT' | 'DROP';
                 /**
@@ -64327,7 +64963,7 @@ export type GetFirewallTemplateResponses = {
             outbound_policy: 'ACCEPT' | 'DROP';
         };
         /**
-         * __Read-only__ The firewall template types available for VPC and public Linode interfaces.
+         * __Read-only__ The firewall template types available for VPC and public Linode interfaces are `vpc` and `public`.
          */
         readonly slug: 'vpc' | 'public';
     };
@@ -64463,7 +65099,11 @@ export type GetFirewallResponses = {
                 url: string;
             } | null;
             /**
-             * The entity's type.
+             * The entity's type:
+             *
+             * - `linode`: A Linode compute instance.
+             * - `linode_interface`: A network Linode interface attached to a Linode compute instance.
+             * - `nodebalancer`: A NodeBalancer service.
              */
             type: 'linode' | 'linode_interface' | 'nodebalancer';
             /**
@@ -64498,6 +65138,10 @@ export type GetFirewallResponses = {
          */
         rules: {
             /**
+             * __Read-only__ The total number of active firewall rules enforced by this firewall, used to track usage against system rule limits. This count includes standalone inbound and outbound rules plus the expanded rules from any referenced user-defined rulesets, while excluding rules from service-defined rulesets.
+             */
+            readonly effective_rule_count?: number;
+            /**
              * __Read-only__ The fingerprint is a 32-bit hash. It represents the firewall rules as an 8 character hex string. You can use `fingerprint` to compare rule versions.
              */
             readonly fingerprint?: string;
@@ -64506,7 +65150,10 @@ export type GetFirewallResponses = {
              */
             inbound?: Array<{
                 /**
-                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                 *
+                 * - `ACCEPT`: Allows matching network traffic through the firewall.
+                 * - `DROP`: Discards matching network traffic.
                  */
                 action: 'ACCEPT' | 'DROP';
                 /**
@@ -64578,7 +65225,10 @@ export type GetFirewallResponses = {
              */
             outbound?: Array<{
                 /**
-                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                 *
+                 * - `ACCEPT`: Allows matching network traffic through the firewall.
+                 * - `DROP`: Discards matching network traffic.
                  */
                 action: 'ACCEPT' | 'DROP';
                 /**
@@ -64778,7 +65428,11 @@ export type PutFirewallResponses = {
                 url: string;
             } | null;
             /**
-             * The entity's type.
+             * The entity's type:
+             *
+             * - `linode`: A Linode compute instance.
+             * - `linode_interface`: A network Linode interface attached to a Linode compute instance.
+             * - `nodebalancer`: A NodeBalancer service.
              */
             type: 'linode' | 'linode_interface' | 'nodebalancer';
             /**
@@ -64813,6 +65467,10 @@ export type PutFirewallResponses = {
          */
         rules: {
             /**
+             * __Read-only__ The total number of active firewall rules enforced by this firewall, used to track usage against system rule limits. This count includes standalone inbound and outbound rules plus the expanded rules from any referenced user-defined rulesets, while excluding rules from service-defined rulesets.
+             */
+            readonly effective_rule_count?: number;
+            /**
              * __Read-only__ The fingerprint is a 32-bit hash. It represents the firewall rules as an 8 character hex string. You can use `fingerprint` to compare rule versions.
              */
             readonly fingerprint?: string;
@@ -64821,7 +65479,10 @@ export type PutFirewallResponses = {
              */
             inbound?: Array<{
                 /**
-                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                 *
+                 * - `ACCEPT`: Allows matching network traffic through the firewall.
+                 * - `DROP`: Discards matching network traffic.
                  */
                 action: 'ACCEPT' | 'DROP';
                 /**
@@ -64893,7 +65554,10 @@ export type PutFirewallResponses = {
              */
             outbound?: Array<{
                 /**
-                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                 *
+                 * - `ACCEPT`: Allows matching network traffic through the firewall.
+                 * - `DROP`: Discards matching network traffic.
                  */
                 action: 'ACCEPT' | 'DROP';
                 /**
@@ -65035,6 +65699,9 @@ export type GetFirewallDevicesResponses = {
      * A paginated list of Firewall Devices.
      */
     200: {
+        /**
+         * Firewall devices returned for the request.
+         */
         data: Array<{
             /**
              * __Filterable__, __Read-only__ When this device was created.
@@ -65069,7 +65736,7 @@ export type GetFirewallDevicesResponses = {
                      */
                     readonly parent_entity: string | null;
                     /**
-                     * A Linode interface’s `parent_entity` is a Linode.
+                     * A Linode interface’s `parent_entity` is a `linode`.
                      */
                     type: 'linode';
                     /**
@@ -65078,7 +65745,11 @@ export type GetFirewallDevicesResponses = {
                     url: string;
                 } | null;
                 /**
-                 * The entity's type.
+                 * The entity's type:
+                 *
+                 * - `linode`: A Linode Compute Instance.
+                 * - `nodebalancer`: A NodeBalancer.
+                 * - `linode_interface`: A Linode network interface.
                  */
                 type: 'linode' | 'nodebalancer' | 'linode_interface';
                 /**
@@ -65142,7 +65813,7 @@ export type PostFirewallDeviceData = {
              */
             readonly parent_entity?: string | null;
             /**
-             * A Linode interface’s `parent_entity` is a Linode.
+             * A Linode interface’s `parent_entity` is a `linode`.
              */
             type?: 'linode';
             /**
@@ -65151,7 +65822,11 @@ export type PostFirewallDeviceData = {
             url?: string;
         } | null;
         /**
-         * The entity's type.
+         * The entity's type:
+         *
+         * - `linode`: A Linode Compute Instance.
+         * - `nodebalancer`: A NodeBalancer.
+         * - `linode_interface`: A Linode network interface.
          */
         type: 'linode' | 'nodebalancer' | 'linode_interface';
         /**
@@ -65230,7 +65905,7 @@ export type PostFirewallDeviceResponses = {
                  */
                 readonly parent_entity: string | null;
                 /**
-                 * A Linode interface’s `parent_entity` is a Linode.
+                 * A Linode interface’s `parent_entity` is a `linode`.
                  */
                 type: 'linode';
                 /**
@@ -65239,7 +65914,11 @@ export type PostFirewallDeviceResponses = {
                 url: string;
             } | null;
             /**
-             * The entity's type.
+             * The entity's type:
+             *
+             * - `linode`: A Linode Compute Instance.
+             * - `nodebalancer`: A NodeBalancer.
+             * - `linode_interface`: A Linode network interface.
              */
             type: 'linode' | 'nodebalancer' | 'linode_interface';
             /**
@@ -65387,7 +66066,7 @@ export type GetFirewallDeviceResponses = {
                  */
                 readonly parent_entity: string | null;
                 /**
-                 * A Linode interface’s `parent_entity` is a Linode.
+                 * A Linode interface’s `parent_entity` is a `linode`.
                  */
                 type: 'linode';
                 /**
@@ -65396,7 +66075,11 @@ export type GetFirewallDeviceResponses = {
                 url: string;
             } | null;
             /**
-             * The entity's type.
+             * The entity's type:
+             *
+             * - `linode`: A Linode Compute Instance.
+             * - `nodebalancer`: A NodeBalancer.
+             * - `linode_interface`: A Linode network interface.
              */
             type: 'linode' | 'nodebalancer' | 'linode_interface';
             /**
@@ -65499,7 +66182,11 @@ export type GetFirewallRuleVersionsResponses = {
                 url: string;
             } | null;
             /**
-             * The entity's type.
+             * The entity's type:
+             *
+             * - `linode`: A Linode compute instance.
+             * - `linode_interface`: A network Linode interface attached to a Linode compute instance.
+             * - `nodebalancer`: A NodeBalancer service.
              */
             type: 'linode' | 'linode_interface' | 'nodebalancer';
             /**
@@ -65534,6 +66221,10 @@ export type GetFirewallRuleVersionsResponses = {
          */
         rules: {
             /**
+             * __Read-only__ The total number of active firewall rules enforced by this firewall, used to track usage against system rule limits. This count includes standalone inbound and outbound rules plus the expanded rules from any referenced user-defined rulesets, while excluding rules from service-defined rulesets.
+             */
+            readonly effective_rule_count?: number;
+            /**
              * __Read-only__ The fingerprint is a 32-bit hash. It represents the firewall rules as an 8 character hex string. You can use `fingerprint` to compare rule versions.
              */
             readonly fingerprint?: string;
@@ -65542,7 +66233,10 @@ export type GetFirewallRuleVersionsResponses = {
              */
             inbound?: Array<{
                 /**
-                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                 *
+                 * - `ACCEPT`: Allows matching network traffic through the firewall.
+                 * - `DROP`: Discards matching network traffic.
                  */
                 action: 'ACCEPT' | 'DROP';
                 /**
@@ -65614,7 +66308,10 @@ export type GetFirewallRuleVersionsResponses = {
              */
             outbound?: Array<{
                 /**
-                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                 *
+                 * - `ACCEPT`: Allows matching network traffic through the firewall.
+                 * - `DROP`: Discards matching network traffic.
                  */
                 action: 'ACCEPT' | 'DROP';
                 /**
@@ -65793,7 +66490,11 @@ export type GetFirewallRuleVersionResponses = {
                 url: string;
             } | null;
             /**
-             * The entity's type.
+             * The entity's type:
+             *
+             * - `linode`: A Linode compute instance.
+             * - `linode_interface`: A network Linode interface attached to a Linode compute instance.
+             * - `nodebalancer`: A NodeBalancer service.
              */
             type: 'linode' | 'linode_interface' | 'nodebalancer';
             /**
@@ -65828,6 +66529,10 @@ export type GetFirewallRuleVersionResponses = {
          */
         rules: {
             /**
+             * __Read-only__ The total number of active firewall rules enforced by this firewall, used to track usage against system rule limits. This count includes standalone inbound and outbound rules plus the expanded rules from any referenced user-defined rulesets, while excluding rules from service-defined rulesets.
+             */
+            readonly effective_rule_count?: number;
+            /**
              * __Read-only__ The fingerprint is a 32-bit hash. It represents the firewall rules as an 8 character hex string. You can use `fingerprint` to compare rule versions.
              */
             readonly fingerprint?: string;
@@ -65836,7 +66541,10 @@ export type GetFirewallRuleVersionResponses = {
              */
             inbound?: Array<{
                 /**
-                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                 *
+                 * - `ACCEPT`: Allows matching network traffic through the firewall.
+                 * - `DROP`: Discards matching network traffic.
                  */
                 action: 'ACCEPT' | 'DROP';
                 /**
@@ -65908,7 +66616,10 @@ export type GetFirewallRuleVersionResponses = {
              */
             outbound?: Array<{
                 /**
-                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                 * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                 *
+                 * - `ACCEPT`: Allows matching network traffic through the firewall.
+                 * - `DROP`: Discards matching network traffic.
                  */
                 action: 'ACCEPT' | 'DROP';
                 /**
@@ -66048,6 +66759,10 @@ export type GetFirewallRulesResponses = {
      */
     200: {
         /**
+         * __Read-only__ The total number of active firewall rules enforced by this firewall, used to track usage against system rule limits. This count includes standalone inbound and outbound rules plus the expanded rules from any referenced user-defined rulesets, while excluding rules from service-defined rulesets.
+         */
+        readonly effective_rule_count?: number;
+        /**
          * __Read-only__ The fingerprint is a 32-bit hash. It represents the firewall rules as an 8 character hex string. You can use `fingerprint` to compare rule versions.
          */
         readonly fingerprint?: string;
@@ -66056,7 +66771,10 @@ export type GetFirewallRulesResponses = {
          */
         inbound?: Array<{
             /**
-             * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+             * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+             *
+             * - `ACCEPT`: Allows matching network traffic through the firewall.
+             * - `DROP`: Discards matching network traffic.
              */
             action: 'ACCEPT' | 'DROP';
             /**
@@ -66128,7 +66846,10 @@ export type GetFirewallRulesResponses = {
          */
         outbound?: Array<{
             /**
-             * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+             * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+             *
+             * - `ACCEPT`: Allows matching network traffic through the firewall.
+             * - `DROP`: Discards matching network traffic.
              */
             action: 'ACCEPT' | 'DROP';
             /**
@@ -66205,7 +66926,14 @@ export type GetFirewallRulesResponses = {
 export type GetFirewallRulesResponse = GetFirewallRulesResponses[keyof GetFirewallRulesResponses];
 
 export type PutFirewallRulesData = {
+    /**
+     * The rules to update for this firewall.
+     */
     body?: {
+        /**
+         * __Read-only__ The total number of active firewall rules enforced by this firewall, used to track usage against system rule limits. This count includes standalone inbound and outbound rules plus the expanded rules from any referenced user-defined rulesets, while excluding rules from service-defined rulesets.
+         */
+        readonly effective_rule_count?: number;
         /**
          * __Read-only__ The fingerprint is a 32-bit hash. It represents the firewall rules as an 8 character hex string. You can use `fingerprint` to compare rule versions.
          */
@@ -66215,7 +66943,10 @@ export type PutFirewallRulesData = {
          */
         inbound?: Array<{
             /**
-             * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+             * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+             *
+             * - `ACCEPT`: Allows matching network traffic through the firewall.
+             * - `DROP`: Discards matching network traffic.
              */
             action: 'ACCEPT' | 'DROP';
             /**
@@ -66287,7 +67018,10 @@ export type PutFirewallRulesData = {
          */
         outbound?: Array<{
             /**
-             * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+             * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+             *
+             * - `ACCEPT`: Allows matching network traffic through the firewall.
+             * - `DROP`: Discards matching network traffic.
              */
             action: 'ACCEPT' | 'DROP';
             /**
@@ -66359,8 +67093,18 @@ export type PutFirewallRulesData = {
          */
         readonly version?: number;
     } & {
-        inbound?: unknown;
-        outbound?: unknown;
+        /**
+         * A list of inbound rules to apply to the firewall.
+         */
+        inbound?: Array<{
+            [key: string]: unknown;
+        }>;
+        /**
+         * A list of outbound rules to apply to the firewall.
+         */
+        outbound?: Array<{
+            [key: string]: unknown;
+        }>;
     };
     path: {
         /**
@@ -66407,6 +67151,10 @@ export type PutFirewallRulesResponses = {
      */
     200: {
         /**
+         * __Read-only__ The total number of active firewall rules enforced by this firewall, used to track usage against system rule limits. This count includes standalone inbound and outbound rules plus the expanded rules from any referenced user-defined rulesets, while excluding rules from service-defined rulesets.
+         */
+        readonly effective_rule_count?: number;
+        /**
          * __Read-only__ The fingerprint is a 32-bit hash. It represents the firewall rules as an 8 character hex string. You can use `fingerprint` to compare rule versions.
          */
         readonly fingerprint?: string;
@@ -66415,7 +67163,10 @@ export type PutFirewallRulesResponses = {
          */
         inbound?: Array<{
             /**
-             * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+             * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+             *
+             * - `ACCEPT`: Allows matching network traffic through the firewall.
+             * - `DROP`: Discards matching network traffic.
              */
             action: 'ACCEPT' | 'DROP';
             /**
@@ -66487,7 +67238,10 @@ export type PutFirewallRulesResponses = {
          */
         outbound?: Array<{
             /**
-             * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+             * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+             *
+             * - `ACCEPT`: Allows matching network traffic through the firewall.
+             * - `DROP`: Discards matching network traffic.
              */
             action: 'ACCEPT' | 'DROP';
             /**
@@ -66804,7 +67558,7 @@ export type GetIpsResponses = {
                  */
                 label: string;
                 /**
-                 * The type of entity.
+                 * The type of entity, either `linode`, `nodebalancer`, or `natgateway`.
                  */
                 type: 'linode' | 'nodebalancer' | 'natgateway';
                 /**
@@ -66868,7 +67622,7 @@ export type GetIpsResponses = {
                  * __Read-only__ The `id` of the VPC configured for this interface.
                  */
                 readonly vpc_id: number;
-            };
+            } | null;
         }>;
     };
 };
@@ -66957,7 +67711,7 @@ export type PostAllocateIpResponses = {
              */
             label: string;
             /**
-             * The type of entity.
+             * The type of entity, either `linode`, `nodebalancer`, or `natgateway`.
              */
             type: 'linode' | 'nodebalancer' | 'natgateway';
             /**
@@ -67031,7 +67785,7 @@ export type PostAllocateIpResponses = {
              * __Read-only__ The `id` of the VPC configured for this interface.
              */
             readonly vpc_id: number;
-        };
+        } | null;
     };
 };
 
@@ -67224,7 +67978,7 @@ export type GetIpResponses = {
              */
             label: string;
             /**
-             * The type of entity.
+             * The type of entity, either `linode`, `nodebalancer`, or `natgateway`.
              */
             type: 'linode' | 'nodebalancer' | 'natgateway';
             /**
@@ -67298,7 +68052,7 @@ export type GetIpResponses = {
              * __Read-only__ The `id` of the VPC configured for this interface.
              */
             readonly vpc_id: number;
-        };
+        } | null;
     };
 };
 
@@ -67374,7 +68128,7 @@ export type PutIpResponses = {
              */
             label: string;
             /**
-             * The type of entity.
+             * The type of entity, either `linode`, `nodebalancer`, or `natgateway`.
              */
             type: 'linode' | 'nodebalancer' | 'natgateway';
             /**
@@ -67448,7 +68202,7 @@ export type PutIpResponses = {
              * __Read-only__ The `id` of the VPC configured for this interface.
              */
             readonly vpc_id: number;
-        };
+        } | null;
     };
 };
 
@@ -67628,6 +68382,9 @@ export type GetIpv6PoolsResponses = {
      * The IPv6 pools on your Account.
      */
     200: {
+        /**
+         * IPv6 pools returned for the request.
+         */
         data: Array<{
             /**
              * The prefix length of the address. The total number of addresses that can be assigned from this range is calculated as 2<sup>(128 - prefix length)</sup>.
@@ -67707,6 +68464,9 @@ export type GetIpv6RangesResponses = {
      * The IPv6 ranges on your Account.
      */
     200: {
+        /**
+         * IPv6 ranges returned for the request.
+         */
         data: Array<{
             /**
              * The prefix length of the address. The total number of addresses that can be assigned from this range is calculated as 2<sup>(128 - prefix length)</sup>.
@@ -67969,9 +68729,12 @@ export type GetNatgatewaysResponses = {
      * A paginated list of NAT Gateways.
      */
     200: {
+        /**
+         * NAT Gateways on your account.
+         */
         data: Array<{
             /**
-             * __Filterable__, __Read-only__ The maximum number of auto-allocated IP addresses allowed for this NAT Gateway instance. Reflects the state of `use_autoscaling`.
+             * __Read-only__ The maximum number of auto-allocated IP addresses allowed for this NAT Gateway instance. Reflects the state of `use_autoscaling`.
              */
             readonly address_autoscale_max: number;
             /**
@@ -67979,34 +68742,18 @@ export type GetNatgatewaysResponses = {
              */
             addresses: Array<{
                 /**
-                 * A public IPv4 address routed through this NAT Gateway. The address must be reserved on your account, not currently in use, and located in the same region as the VPC.
+                 * The IP address.
                  */
                 address: string;
-                /**
-                 * __Read-only__ Indicates whether any internal interfaces are actively using this public IP address.
-                 *
-                 * This address can only be deleted from the NAT Gateway if `in_use` is `false`.
-                 */
-                readonly in_use?: boolean;
-                /**
-                 * __Read-only__ The total number of interfaces currently routed through this specific public IP address.
-                 *
-                 * To view the complete list of interfaces, run the [List Linode interfaces](https://techdocs.akamai.com/linode-api/reference/get-linode-interfaces) operation.
-                 */
-                readonly interface_count?: number;
-                /**
-                 * __Read-only__ The number of `portsets` currently assigned to interfaces behind this NAT Gateway, excluding system-reserved ports (`0`–`1023`).
-                 */
-                readonly portset_assignments?: number;
-                /**
-                 * __Read-only__ The total port capacity available across all public IP addresses assigned to this NAT Gateway.
-                 */
-                readonly portset_capacity?: number;
             }>;
             /**
-             * __Filterable__ Number of ports allocated per interface behind the NAT Gateway. Outbound traffic is tracked using isolated blocks of sequential ports called portsets. Assigning a larger portset allows a single Linode interface to open more concurrent connections, but decreases the total number of Linodes a single public IP address can support simultaneously.
+             * __Read-only__ The time the NAT Gateway was created.
+             */
+            readonly created: string;
+            /**
+             * Number of ports allocated per interface behind the NAT Gateway. Outbound traffic is tracked using isolated blocks of sequential ports called portsets. Assigning a larger portset allows a single Linode interface to open more concurrent connections, but decreases the total number of Linodes a single public IP address can support simultaneously.
              *
-             * The standard minimum size is `4096`. Values below `4096` require a specific account capability tag.
+             * Supported values are `64`, `128`, `256`, `512`, `1024`, `2048`, `4096`, `8192`, and `16384`. The standard minimum size is `4096`. Values below `4096` require a specific account capability tag.
              */
             default_ports_per_interface: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384;
             /**
@@ -68033,6 +68780,10 @@ export type GetNatgatewaysResponses = {
              */
             region: string;
             /**
+             * __Read-only__ The time the NAT Gateway was last updated.
+             */
+            readonly updated: string;
+            /**
              * __Write-only__ Indicates whether this NAT Gateway automatically adjusts its public IPv4 allocations based on traffic demands.
              * - `true`. The NAT Gateway automatically scales up to a maximum number of IPs (visible via `address_autoscale_max`). The `addresses` array must be left empty (`[]`) in the request.
              * - `false`. Public IPv4 addresses must be manually assigned and managed using the `addresses` array.
@@ -68051,6 +68802,14 @@ export type GetNatgatewaysResponses = {
                  * __Read-only__ The label of the VPC subnet.
                  */
                 readonly label: string;
+                /**
+                 * __Read-only__ The type of resource.
+                 */
+                readonly type: string;
+                /**
+                 * __Read-only__ The URL path to the VPC subnet.
+                 */
+                readonly url: string;
                 /**
                  * __Read-only__ The unique ID of the parent VPC.
                  */
@@ -68084,11 +68843,11 @@ export type GetNatgatewaysResponse = GetNatgatewaysResponses[keyof GetNatgateway
 
 export type PostNatgatewaysData = {
     /**
-     * An object describing a NAT Gateway belonging to the account.
+     * NAT Gateway Create request object.
      */
     body: {
         /**
-         * __Filterable__, __Read-only__ The maximum number of auto-allocated IP addresses allowed for this NAT Gateway instance. Reflects the state of `use_autoscaling`.
+         * __Read-only__ The maximum number of auto-allocated IP addresses allowed for this NAT Gateway instance. Reflects the state of `use_autoscaling`.
          */
         readonly address_autoscale_max?: number;
         /**
@@ -68096,34 +68855,18 @@ export type PostNatgatewaysData = {
          */
         addresses?: Array<{
             /**
-             * A public IPv4 address routed through this NAT Gateway. The address must be reserved on your account, not currently in use, and located in the same region as the VPC.
+             * The IP address.
              */
-            address: string;
-            /**
-             * __Read-only__ Indicates whether any internal interfaces are actively using this public IP address.
-             *
-             * This address can only be deleted from the NAT Gateway if `in_use` is `false`.
-             */
-            readonly in_use?: boolean;
-            /**
-             * __Read-only__ The total number of interfaces currently routed through this specific public IP address.
-             *
-             * To view the complete list of interfaces, run the [List Linode interfaces](https://techdocs.akamai.com/linode-api/reference/get-linode-interfaces) operation.
-             */
-            readonly interface_count?: number;
-            /**
-             * __Read-only__ The number of `portsets` currently assigned to interfaces behind this NAT Gateway, excluding system-reserved ports (`0`–`1023`).
-             */
-            readonly portset_assignments?: number;
-            /**
-             * __Read-only__ The total port capacity available across all public IP addresses assigned to this NAT Gateway.
-             */
-            readonly portset_capacity?: number;
+            address?: string;
         }>;
         /**
-         * __Filterable__ Number of ports allocated per interface behind the NAT Gateway. Outbound traffic is tracked using isolated blocks of sequential ports called portsets. Assigning a larger portset allows a single Linode interface to open more concurrent connections, but decreases the total number of Linodes a single public IP address can support simultaneously.
+         * __Read-only__ The time the NAT Gateway was created.
+         */
+        readonly created?: string;
+        /**
+         * Number of ports allocated per interface behind the NAT Gateway. Outbound traffic is tracked using isolated blocks of sequential ports called portsets. Assigning a larger portset allows a single Linode interface to open more concurrent connections, but decreases the total number of Linodes a single public IP address can support simultaneously.
          *
-         * The standard minimum size is `4096`. Values below `4096` require a specific account capability tag.
+         * Supported values are `64`, `128`, `256`, `512`, `1024`, `2048`, `4096`, `8192`, and `16384`. The standard minimum size is `4096`. Values below `4096` require a specific account capability tag.
          */
         default_ports_per_interface?: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384;
         /**
@@ -68136,7 +68879,7 @@ export type PostNatgatewaysData = {
          * - Needs to be unique among the account's NAT Gateways.
          * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
          */
-        label: string;
+        label?: string;
         /**
          * __Read-only__ The number of `portsets` currently assigned to interfaces behind this NAT Gateway, excluding system-reserved ports (`0`–`1023`).
          */
@@ -68148,7 +68891,11 @@ export type PostNatgatewaysData = {
         /**
          * __Filterable__ The region where the NAT Gateway is located. Must match the region of the VPC it connects to.
          */
-        region: string;
+        region?: string;
+        /**
+         * __Read-only__ The time the NAT Gateway was last updated.
+         */
+        readonly updated?: string;
         /**
          * __Write-only__ Indicates whether this NAT Gateway automatically adjusts its public IPv4 allocations based on traffic demands.
          * - `true`. The NAT Gateway automatically scales up to a maximum number of IPs (visible via `address_autoscale_max`). The `addresses` array must be left empty (`[]`) in the request.
@@ -68169,6 +68916,14 @@ export type PostNatgatewaysData = {
              */
             readonly label?: string;
             /**
+             * __Read-only__ The type of resource.
+             */
+            readonly type?: string;
+            /**
+             * __Read-only__ The URL path to the VPC subnet.
+             */
+            readonly url?: string;
+            /**
              * __Read-only__ The unique ID of the parent VPC.
              */
             readonly vpc_id?: number;
@@ -68181,6 +68936,8 @@ export type PostNatgatewaysData = {
          * __Write-only__ The unique ID of the VPC subnet to attach to this NAT Gateway upon creation. The targeted subnet must not contain Linodes using legacy interfaces.
          */
         vpc_subnet_id?: number;
+    } & {
+        [key: string]: unknown;
     };
     path?: never;
     query?: never;
@@ -68216,7 +68973,7 @@ export type PostNatgatewaysResponses = {
      */
     200: {
         /**
-         * __Filterable__, __Read-only__ The maximum number of auto-allocated IP addresses allowed for this NAT Gateway instance. Reflects the state of `use_autoscaling`.
+         * __Read-only__ The maximum number of auto-allocated IP addresses allowed for this NAT Gateway instance. Reflects the state of `use_autoscaling`.
          */
         readonly address_autoscale_max: number;
         /**
@@ -68224,34 +68981,18 @@ export type PostNatgatewaysResponses = {
          */
         addresses: Array<{
             /**
-             * A public IPv4 address routed through this NAT Gateway. The address must be reserved on your account, not currently in use, and located in the same region as the VPC.
+             * The IP address.
              */
             address: string;
-            /**
-             * __Read-only__ Indicates whether any internal interfaces are actively using this public IP address.
-             *
-             * This address can only be deleted from the NAT Gateway if `in_use` is `false`.
-             */
-            readonly in_use?: boolean;
-            /**
-             * __Read-only__ The total number of interfaces currently routed through this specific public IP address.
-             *
-             * To view the complete list of interfaces, run the [List Linode interfaces](https://techdocs.akamai.com/linode-api/reference/get-linode-interfaces) operation.
-             */
-            readonly interface_count?: number;
-            /**
-             * __Read-only__ The number of `portsets` currently assigned to interfaces behind this NAT Gateway, excluding system-reserved ports (`0`–`1023`).
-             */
-            readonly portset_assignments?: number;
-            /**
-             * __Read-only__ The total port capacity available across all public IP addresses assigned to this NAT Gateway.
-             */
-            readonly portset_capacity?: number;
         }>;
         /**
-         * __Filterable__ Number of ports allocated per interface behind the NAT Gateway. Outbound traffic is tracked using isolated blocks of sequential ports called portsets. Assigning a larger portset allows a single Linode interface to open more concurrent connections, but decreases the total number of Linodes a single public IP address can support simultaneously.
+         * __Read-only__ The time the NAT Gateway was created.
+         */
+        readonly created: string;
+        /**
+         * Number of ports allocated per interface behind the NAT Gateway. Outbound traffic is tracked using isolated blocks of sequential ports called portsets. Assigning a larger portset allows a single Linode interface to open more concurrent connections, but decreases the total number of Linodes a single public IP address can support simultaneously.
          *
-         * The standard minimum size is `4096`. Values below `4096` require a specific account capability tag.
+         * Supported values are `64`, `128`, `256`, `512`, `1024`, `2048`, `4096`, `8192`, and `16384`. The standard minimum size is `4096`. Values below `4096` require a specific account capability tag.
          */
         default_ports_per_interface: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384;
         /**
@@ -68278,6 +69019,10 @@ export type PostNatgatewaysResponses = {
          */
         region: string;
         /**
+         * __Read-only__ The time the NAT Gateway was last updated.
+         */
+        readonly updated: string;
+        /**
          * __Write-only__ Indicates whether this NAT Gateway automatically adjusts its public IPv4 allocations based on traffic demands.
          * - `true`. The NAT Gateway automatically scales up to a maximum number of IPs (visible via `address_autoscale_max`). The `addresses` array must be left empty (`[]`) in the request.
          * - `false`. Public IPv4 addresses must be manually assigned and managed using the `addresses` array.
@@ -68296,6 +69041,14 @@ export type PostNatgatewaysResponses = {
              * __Read-only__ The label of the VPC subnet.
              */
             readonly label: string;
+            /**
+             * __Read-only__ The type of resource.
+             */
+            readonly type: string;
+            /**
+             * __Read-only__ The URL path to the VPC subnet.
+             */
+            readonly url: string;
             /**
              * __Read-only__ The unique ID of the parent VPC.
              */
@@ -68350,15 +69103,15 @@ export type GetNatgatewaySettingsResponses = {
      */
     200: {
         /**
-         * The available sizes for outbound port ranges you can assign to each interface.
+         * __Beta__ The available sizes for outbound port ranges you can assign to each interface.
          */
         allowed_ports_per_interface: Array<number>;
         /**
-         * The maximum number of public IPv4 addresses the system can automatically allocate to a single NAT Gateway to handle increased outbound connections. Contact support to request a limit increase.
+         * __Beta__ The maximum number of public IPv4 addresses the system can automatically allocate to a single NAT Gateway to handle increased outbound connections. Contact support to request a limit increase.
          */
         maximum_autoscaling_addresses_per_natgateway: number;
         /**
-         * The maximum number of reserved public IPv4 addresses you can manually assign to a single NAT Gateway. Contact support to request a limit increase.
+         * __Beta__ The maximum number of reserved public IPv4 addresses you can manually assign to a single NAT Gateway. Contact support to request a limit increase.
          */
         maximum_reserved_addresses_per_natgateway: number;
     };
@@ -68401,13 +69154,16 @@ export type GetNatgatewayTypesResponses = {
      * Returns NAT Gateway product types and pricing.
      */
     200: {
+        /**
+         * Pricing and specifications for available NAT Gateway plans.
+         */
         data: Array<{
             /**
-             * The unique string identifier for this NAT Gateway service plan tier.
+             * __Filterable__ The unique string identifier for this NAT Gateway service plan tier.
              */
             id: string;
             /**
-             * The display name for this product type.
+             * __Filterable__ The display name for this product type.
              */
             label: string;
             /**
@@ -68534,7 +69290,7 @@ export type GetNatgatewayResponses = {
      */
     200: {
         /**
-         * __Filterable__, __Read-only__ The maximum number of auto-allocated IP addresses allowed for this NAT Gateway instance. Reflects the state of `use_autoscaling`.
+         * __Read-only__ The maximum number of auto-allocated IP addresses allowed for this NAT Gateway instance. Reflects the state of `use_autoscaling`.
          */
         readonly address_autoscale_max: number;
         /**
@@ -68542,34 +69298,18 @@ export type GetNatgatewayResponses = {
          */
         addresses: Array<{
             /**
-             * A public IPv4 address routed through this NAT Gateway. The address must be reserved on your account, not currently in use, and located in the same region as the VPC.
+             * The IP address.
              */
             address: string;
-            /**
-             * __Read-only__ Indicates whether any internal interfaces are actively using this public IP address.
-             *
-             * This address can only be deleted from the NAT Gateway if `in_use` is `false`.
-             */
-            readonly in_use?: boolean;
-            /**
-             * __Read-only__ The total number of interfaces currently routed through this specific public IP address.
-             *
-             * To view the complete list of interfaces, run the [List Linode interfaces](https://techdocs.akamai.com/linode-api/reference/get-linode-interfaces) operation.
-             */
-            readonly interface_count?: number;
-            /**
-             * __Read-only__ The number of `portsets` currently assigned to interfaces behind this NAT Gateway, excluding system-reserved ports (`0`–`1023`).
-             */
-            readonly portset_assignments?: number;
-            /**
-             * __Read-only__ The total port capacity available across all public IP addresses assigned to this NAT Gateway.
-             */
-            readonly portset_capacity?: number;
         }>;
         /**
-         * __Filterable__ Number of ports allocated per interface behind the NAT Gateway. Outbound traffic is tracked using isolated blocks of sequential ports called portsets. Assigning a larger portset allows a single Linode interface to open more concurrent connections, but decreases the total number of Linodes a single public IP address can support simultaneously.
+         * __Read-only__ The time the NAT Gateway was created.
+         */
+        readonly created: string;
+        /**
+         * Number of ports allocated per interface behind the NAT Gateway. Outbound traffic is tracked using isolated blocks of sequential ports called portsets. Assigning a larger portset allows a single Linode interface to open more concurrent connections, but decreases the total number of Linodes a single public IP address can support simultaneously.
          *
-         * The standard minimum size is `4096`. Values below `4096` require a specific account capability tag.
+         * Supported values are `64`, `128`, `256`, `512`, `1024`, `2048`, `4096`, `8192`, and `16384`. The standard minimum size is `4096`. Values below `4096` require a specific account capability tag.
          */
         default_ports_per_interface: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384;
         /**
@@ -68596,6 +69336,10 @@ export type GetNatgatewayResponses = {
          */
         region: string;
         /**
+         * __Read-only__ The time the NAT Gateway was last updated.
+         */
+        readonly updated: string;
+        /**
          * __Write-only__ Indicates whether this NAT Gateway automatically adjusts its public IPv4 allocations based on traffic demands.
          * - `true`. The NAT Gateway automatically scales up to a maximum number of IPs (visible via `address_autoscale_max`). The `addresses` array must be left empty (`[]`) in the request.
          * - `false`. Public IPv4 addresses must be manually assigned and managed using the `addresses` array.
@@ -68614,6 +69358,14 @@ export type GetNatgatewayResponses = {
              * __Read-only__ The label of the VPC subnet.
              */
             readonly label: string;
+            /**
+             * __Read-only__ The type of resource.
+             */
+            readonly type: string;
+            /**
+             * __Read-only__ The URL path to the VPC subnet.
+             */
+            readonly url: string;
             /**
              * __Read-only__ The unique ID of the parent VPC.
              */
@@ -68681,7 +69433,7 @@ export type PutNatgatewayResponses = {
      */
     200: {
         /**
-         * __Filterable__, __Read-only__ The maximum number of auto-allocated IP addresses allowed for this NAT Gateway instance. Reflects the state of `use_autoscaling`.
+         * __Read-only__ The maximum number of auto-allocated IP addresses allowed for this NAT Gateway instance. Reflects the state of `use_autoscaling`.
          */
         readonly address_autoscale_max: number;
         /**
@@ -68689,34 +69441,18 @@ export type PutNatgatewayResponses = {
          */
         addresses: Array<{
             /**
-             * A public IPv4 address routed through this NAT Gateway. The address must be reserved on your account, not currently in use, and located in the same region as the VPC.
+             * The IP address.
              */
             address: string;
-            /**
-             * __Read-only__ Indicates whether any internal interfaces are actively using this public IP address.
-             *
-             * This address can only be deleted from the NAT Gateway if `in_use` is `false`.
-             */
-            readonly in_use?: boolean;
-            /**
-             * __Read-only__ The total number of interfaces currently routed through this specific public IP address.
-             *
-             * To view the complete list of interfaces, run the [List Linode interfaces](https://techdocs.akamai.com/linode-api/reference/get-linode-interfaces) operation.
-             */
-            readonly interface_count?: number;
-            /**
-             * __Read-only__ The number of `portsets` currently assigned to interfaces behind this NAT Gateway, excluding system-reserved ports (`0`–`1023`).
-             */
-            readonly portset_assignments?: number;
-            /**
-             * __Read-only__ The total port capacity available across all public IP addresses assigned to this NAT Gateway.
-             */
-            readonly portset_capacity?: number;
         }>;
         /**
-         * __Filterable__ Number of ports allocated per interface behind the NAT Gateway. Outbound traffic is tracked using isolated blocks of sequential ports called portsets. Assigning a larger portset allows a single Linode interface to open more concurrent connections, but decreases the total number of Linodes a single public IP address can support simultaneously.
+         * __Read-only__ The time the NAT Gateway was created.
+         */
+        readonly created: string;
+        /**
+         * Number of ports allocated per interface behind the NAT Gateway. Outbound traffic is tracked using isolated blocks of sequential ports called portsets. Assigning a larger portset allows a single Linode interface to open more concurrent connections, but decreases the total number of Linodes a single public IP address can support simultaneously.
          *
-         * The standard minimum size is `4096`. Values below `4096` require a specific account capability tag.
+         * Supported values are `64`, `128`, `256`, `512`, `1024`, `2048`, `4096`, `8192`, and `16384`. The standard minimum size is `4096`. Values below `4096` require a specific account capability tag.
          */
         default_ports_per_interface: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384;
         /**
@@ -68743,6 +69479,10 @@ export type PutNatgatewayResponses = {
          */
         region: string;
         /**
+         * __Read-only__ The time the NAT Gateway was last updated.
+         */
+        readonly updated: string;
+        /**
          * __Write-only__ Indicates whether this NAT Gateway automatically adjusts its public IPv4 allocations based on traffic demands.
          * - `true`. The NAT Gateway automatically scales up to a maximum number of IPs (visible via `address_autoscale_max`). The `addresses` array must be left empty (`[]`) in the request.
          * - `false`. Public IPv4 addresses must be manually assigned and managed using the `addresses` array.
@@ -68761,6 +69501,14 @@ export type PutNatgatewayResponses = {
              * __Read-only__ The label of the VPC subnet.
              */
             readonly label: string;
+            /**
+             * __Read-only__ The type of resource.
+             */
+            readonly type: string;
+            /**
+             * __Read-only__ The URL path to the VPC subnet.
+             */
+            readonly url: string;
             /**
              * __Read-only__ The unique ID of the parent VPC.
              */
@@ -68819,6 +69567,9 @@ export type GetNatgatewayAddressesResponses = {
      * A paginated list of NAT Gateway IP addresses.
      */
     200: {
+        /**
+         * All public IPv4 addresses currently assigned to the specified NAT Gateway.
+         */
         data: Array<{
             /**
              * A public IPv4 address routed through this NAT Gateway. The address must be reserved on your account, not currently in use, and located in the same region as the VPC.
@@ -68836,6 +69587,10 @@ export type GetNatgatewayAddressesResponses = {
              * To view the complete list of interfaces, run the [List Linode interfaces](https://techdocs.akamai.com/linode-api/reference/get-linode-interfaces) operation.
              */
             readonly interface_count?: number;
+            /**
+             * __Read-only__ The relative API URL path to retrieve the list of interfaces currently routed through this public IPv4 address.
+             */
+            readonly interface_url?: string;
             /**
              * __Read-only__ The number of `portsets` currently assigned to interfaces behind this NAT Gateway, excluding system-reserved ports (`0`–`1023`).
              */
@@ -68883,6 +69638,10 @@ export type PostNatgatewayAddressData = {
          * To view the complete list of interfaces, run the [List Linode interfaces](https://techdocs.akamai.com/linode-api/reference/get-linode-interfaces) operation.
          */
         readonly interface_count?: number;
+        /**
+         * __Read-only__ The relative API URL path to retrieve the list of interfaces currently routed through this public IPv4 address.
+         */
+        readonly interface_url?: string;
         /**
          * __Read-only__ The number of `portsets` currently assigned to interfaces behind this NAT Gateway, excluding system-reserved ports (`0`–`1023`).
          */
@@ -68946,6 +69705,10 @@ export type PostNatgatewayAddressResponses = {
          * To view the complete list of interfaces, run the [List Linode interfaces](https://techdocs.akamai.com/linode-api/reference/get-linode-interfaces) operation.
          */
         readonly interface_count?: number;
+        /**
+         * __Read-only__ The relative API URL path to retrieve the list of interfaces currently routed through this public IPv4 address.
+         */
+        readonly interface_url?: string;
         /**
          * __Read-only__ The number of `portsets` currently assigned to interfaces behind this NAT Gateway, excluding system-reserved ports (`0`–`1023`).
          */
@@ -69070,6 +69833,10 @@ export type GetNatgatewayAddressResponses = {
          */
         readonly interface_count?: number;
         /**
+         * __Read-only__ The relative API URL path to retrieve the list of interfaces currently routed through this public IPv4 address.
+         */
+        readonly interface_url?: string;
+        /**
          * __Read-only__ The number of `portsets` currently assigned to interfaces behind this NAT Gateway, excluding system-reserved ports (`0`–`1023`).
          */
         readonly portset_assignments?: number;
@@ -69126,7 +69893,14 @@ export type GetNatgatewayAddressInterfacesResponses = {
      * Returns the active interfaces list.
      */
     200: {
+        /**
+         * Interfaces actively using this specific public NAT IP address.
+         */
         data: Array<{
+            /**
+             * __Read-only__ The public IPv4 address strings configured on the NAT Gateway used by this interface.
+             */
+            readonly addresses: Array<string>;
             /**
              * The unique identifier of the network interface instance.
              */
@@ -69210,6 +69984,9 @@ export type GetNatgatewayInterfacesResponses = {
      * A list of Linodes and Linode interfaces using the NAT Gateway.
      */
     200: {
+        /**
+         * Network interfaces assigned to the NAT Gateway.
+         */
         data: Array<{
             /**
              * The public IPv4 address strings configured on the NAT Gateway used by this interface.
@@ -69515,7 +70292,7 @@ export type GetReservedIpsResponses = {
                  */
                 label: string;
                 /**
-                 * The type of entity.
+                 * The type of entity, either `linode`, `nodebalancer`, or `natgateway`.
                  */
                 type: 'linode' | 'nodebalancer' | 'natgateway';
                 /**
@@ -69564,7 +70341,7 @@ export type GetReservedIpsResponses = {
              */
             readonly tags: Array<string>;
             /**
-             * __Read-only__ The type of address this is.
+             * __Read-only__ The type of address this is. Reserved IPs are public `ipv4` addresses.
              */
             readonly type: 'ipv4';
             /**
@@ -69651,7 +70428,7 @@ export type PostReservedIpResponses = {
              */
             label: string;
             /**
-             * The type of entity.
+             * The type of entity, either `linode`, `nodebalancer`, or `natgateway`.
              */
             type: 'linode' | 'nodebalancer' | 'natgateway';
             /**
@@ -69700,7 +70477,7 @@ export type PostReservedIpResponses = {
          */
         readonly tags: Array<string>;
         /**
-         * __Read-only__ The type of address this is.
+         * __Read-only__ The type of address this is. Reserved IPs are public `ipv4` addresses.
          */
         readonly type: 'ipv4';
         /**
@@ -69796,8 +70573,11 @@ export type GetReservedIpTypesResponses = {
                 /**
                  * The cost per month in U.S. dollars.
                  */
-                monthly: number;
+                monthly: number | null;
             };
+            /**
+             * Region-specific pricing.
+             */
             region_prices: Array<{
                 /**
                  * The cost per hour for this region in U.S. dollars.
@@ -69812,6 +70592,10 @@ export type GetReservedIpTypesResponses = {
                  */
                 monthly: number;
             }>;
+            /**
+             * __Read-only__ Reserved for future use.
+             */
+            readonly transfer: number | null;
         }>;
     };
 };
@@ -69921,7 +70705,7 @@ export type GetReservedIpResponses = {
              */
             label: string;
             /**
-             * The type of entity.
+             * The type of entity, either `linode`, `nodebalancer`, or `natgateway`.
              */
             type: 'linode' | 'nodebalancer' | 'natgateway';
             /**
@@ -69970,7 +70754,7 @@ export type GetReservedIpResponses = {
          */
         readonly tags: Array<string>;
         /**
-         * __Read-only__ The type of address this is.
+         * __Read-only__ The type of address this is. Reserved IPs are public `ipv4` addresses.
          */
         readonly type: 'ipv4';
         /**
@@ -70057,7 +70841,7 @@ export type PutReservedIpResponses = {
              */
             label: string;
             /**
-             * The type of entity.
+             * The type of entity, either `linode`, `nodebalancer`, or `natgateway`.
              */
             type: 'linode' | 'nodebalancer' | 'natgateway';
             /**
@@ -70106,7 +70890,7 @@ export type PutReservedIpResponses = {
          */
         readonly tags: Array<string>;
         /**
-         * __Read-only__ The type of address this is.
+         * __Read-only__ The type of address this is. Reserved IPs are public `ipv4` addresses.
          */
         readonly type: 'ipv4';
         /**
@@ -70311,6 +71095,9 @@ export type GetNodeBalancersResponses = {
      * A paginated list of NodeBalancers.
      */
     200: {
+        /**
+         * NodeBalancers returned for the request.
+         */
         data: Array<{
             /**
              * __Read-only__ The `backend_connectivity` setting determines how a NodeBalancer communicates with its backend nodes. You can't change this setting after creating the NodeBalancer, and all backend nodes must use IP addressing supported by the selected `backend_connectivity` type.
@@ -70407,7 +71194,7 @@ export type GetNodeBalancersResponses = {
                 readonly total: number | null;
             };
             /**
-             * __Read-only__ The type of NodeBalancer.
+             * __Read-only__ The type of NodeBalancer. The type of NodeBalancer. NodeBalancers are available in `premium` and `common` versions.
              */
             readonly type: 'common' | 'premium';
             /**
@@ -70455,7 +71242,11 @@ export type PostNodeBalancerData = {
          */
         configs?: Array<{
             /**
-             * The algorithm this UDP NodeBalancer uses to route traffic to backends.
+             * The algorithm this UDP NodeBalancer uses to route traffic to backends:
+             *
+             * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+             * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+             * - `ring_hash`: Each backend node is mapped into a circle by hashing its address. Each request is then routed clockwise around the ring to the nearest backend.
              */
             algorithm?: 'roundrobin' | 'leastconn' | 'ring_hash';
             /**
@@ -70538,7 +71329,11 @@ export type PostNodeBalancerData = {
                  */
                 readonly nodebalancer_id?: number;
                 /**
-                 * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer config.
+                 * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+                 *
+                 * - `unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+                 * - `UP`: The node is passing configured health checks and is actively serving requests.
+                 * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
                  */
                 readonly status?: 'unknown' | 'UP' | 'DOWN';
                 /**
@@ -70609,7 +71404,11 @@ export type PostNodeBalancerData = {
             readonly udp_session_timeout?: number;
         } | {
             /**
-             * The algorithm this TCP NodeBalancer uses to route traffic to backends.
+             * The algorithm this TCP NodeBalancer uses to route traffic to backends:
+             *
+             * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+             * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+             * - `source`: Ensures requests from the same client are routed to the same backend node.
              */
             algorithm?: 'roundrobin' | 'leastconn' | 'source';
             /**
@@ -70697,9 +71496,13 @@ export type PostNodeBalancerData = {
                  */
                 readonly nodebalancer_id?: number;
                 /**
-                 * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config.
+                 * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+                 *
+                 * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+                 * - `UP`: The node is passing configured health checks and is actively serving requests.
+                 * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
                  */
-                readonly status?: 'unknown' | 'UP' | 'DOWN';
+                readonly status?: 'Unknown' | 'UP' | 'DOWN';
                 /**
                  * Required for VPC backend nodes only. The VPC's subnet. To display information about your VPCs and their subnets, run the [List VPCs](https://techdocs.akamai.com/linode-api/reference/get-vpcs) operation.
                  */
@@ -70763,7 +71566,11 @@ export type PostNodeBalancerData = {
             readonly stickiness?: 'none' | 'table';
         } | {
             /**
-             * The algorithm this HTTP NodeBalancer uses for routing traffic to backends.
+             * The algorithm this HTTP NodeBalancer uses for routing traffic to backends:
+             *
+             * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+             * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+             * - `source`: Ensures requests from the same client are routed to the same backend node.
              */
             algorithm?: 'roundrobin' | 'leastconn' | 'source';
             /**
@@ -70851,9 +71658,13 @@ export type PostNodeBalancerData = {
                  */
                 readonly nodebalancer_id?: number;
                 /**
-                 * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config.
+                 * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+                 *
+                 * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+                 * - `UP`: The node is passing configured health checks and is actively serving requests.
+                 * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
                  */
-                readonly status?: 'unknown' | 'UP' | 'DOWN';
+                readonly status?: 'Unknown' | 'UP' | 'DOWN';
                 /**
                  * Required for VPC backend nodes only. The VPC's subnet. To display information about your VPCs and their subnets, run the [List VPCs](https://techdocs.akamai.com/linode-api/reference/get-vpcs) operation.
                  */
@@ -70914,7 +71725,11 @@ export type PostNodeBalancerData = {
             stickiness?: 'none' | 'table' | 'http_cookie';
         } | {
             /**
-             * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends.
+             * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends:
+             *
+             * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+             * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+             * - `source`: Ensures requests from the same client are routed to the same backend node.
              */
             algorithm?: 'roundrobin' | 'leastconn' | 'source';
             /**
@@ -71002,9 +71817,13 @@ export type PostNodeBalancerData = {
                  */
                 readonly nodebalancer_id?: number;
                 /**
-                 * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config.
+                 * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+                 *
+                 * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+                 * - `UP`: The node is passing configured health checks and is actively serving requests.
+                 * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
                  */
-                readonly status?: 'unknown' | 'UP' | 'DOWN';
+                readonly status?: 'Unknown' | 'UP' | 'DOWN';
                 /**
                  * Required for VPC backend nodes only. The VPC's subnet. To display information about your VPCs and their subnets, run the [List VPCs](https://techdocs.akamai.com/linode-api/reference/get-vpcs) operation.
                  */
@@ -71107,7 +71926,7 @@ export type PostNodeBalancerData = {
          */
         tags?: Array<string>;
         /**
-         * The type of NodeBalancer.
+         * The type of NodeBalancer. NodeBalancers are available in `premium` and `common` versions.
          */
         type?: 'common' | 'premium';
         /**
@@ -71230,7 +72049,7 @@ export type PostNodeBalancerResponses = {
             /**
              * The ID of the related LKE cluster.
              */
-            id: string;
+            id: number;
             /**
              * The label of the related LKE cluster.
              */
@@ -71270,7 +72089,7 @@ export type PostNodeBalancerResponses = {
             readonly total: number | null;
         };
         /**
-         * The type of NodeBalancer.
+         * The type of NodeBalancer. NodeBalancers are available in `premium` and `common` versions.
          */
         type: 'common' | 'premium';
         /**
@@ -71344,6 +72163,9 @@ export type GetNodeBalancerTypesResponses = {
                  */
                 monthly: number;
             };
+            /**
+             * Region-specific prices.
+             */
             region_prices: Array<{
                 /**
                  * Cost per hour for this region, in US dollars.
@@ -71563,7 +72385,7 @@ export type GetNodeBalancerResponses = {
             readonly total: number | null;
         };
         /**
-         * __Read-only__ The type of NodeBalancer.
+         * __Read-only__ The type of NodeBalancer. The type of NodeBalancer. NodeBalancers are available in `premium` and `common` versions.
          */
         readonly type: 'common' | 'premium';
         /**
@@ -71677,7 +72499,7 @@ export type PutNodeBalancerData = {
             readonly total?: number | null;
         };
         /**
-         * __Read-only__ The type of NodeBalancer.
+         * __Read-only__ The type of NodeBalancer. The type of NodeBalancer. NodeBalancers are available in `premium` and `common` versions.
          */
         readonly type?: 'common' | 'premium';
         /**
@@ -71820,7 +72642,7 @@ export type PutNodeBalancerResponses = {
             readonly total: number | null;
         };
         /**
-         * __Read-only__ The type of NodeBalancer.
+         * __Read-only__ The type of NodeBalancer. The type of NodeBalancer. NodeBalancers are available in `premium` and `common` versions.
          */
         readonly type: 'common' | 'premium';
         /**
@@ -71931,7 +72753,11 @@ export type GetNodeBalancerConfigsResponses = {
      */
     200: {
         /**
-         * The algorithm this UDP NodeBalancer uses to route traffic to backends.
+         * The algorithm this UDP NodeBalancer uses to route traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `ring_hash`: Each backend node is mapped into a circle by hashing its address. Each request is then routed clockwise around the ring to the nearest backend.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'ring_hash';
         /**
@@ -72041,7 +72867,11 @@ export type GetNodeBalancerConfigsResponses = {
         udp_session_timeout: number;
     } | {
         /**
-         * The algorithm this TCP NodeBalancer uses to route traffic to backends.
+         * The algorithm this TCP NodeBalancer uses to route traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -72138,14 +72968,19 @@ export type GetNodeBalancerConfigsResponses = {
          */
         ssl_key: string | null;
         /**
-         * Controls how session stickiness is handled on this port.
-         *
-         * Not applicable to TCP configurations.
+         * Controls how session stickiness is handled on this port:
+         * - `none`: Connections are always assigned a backend based on the configured algorithm.
+         * - `table`: Sessions from the same remote address are routed to the same backend.
+         * - `http_cookie`: Not applicable to TCP configurations; intended for HTTP/HTTPS configurations using cookie-based routing.
          */
         stickiness: 'none' | 'table' | 'http_cookie';
     } | {
         /**
-         * The algorithm this HTTP NodeBalancer uses for routing traffic to backends.
+         * The algorithm this HTTP NodeBalancer uses for routing traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -72247,7 +73082,11 @@ export type GetNodeBalancerConfigsResponses = {
         stickiness: 'none' | 'table' | 'http_cookie';
     } | {
         /**
-         * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends.
+         * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -72374,7 +73213,11 @@ export type GetNodeBalancerConfigsResponse = GetNodeBalancerConfigsResponses[key
 export type PostNodeBalancerConfigData = {
     body?: ({
         /**
-         * The algorithm this UDP NodeBalancer uses to route traffic to backends.
+         * The algorithm this UDP NodeBalancer uses to route traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `ring_hash`: Each backend node is mapped into a circle by hashing its address. Each request is then routed clockwise around the ring to the nearest backend.
          */
         algorithm?: 'roundrobin' | 'leastconn' | 'ring_hash';
         /**
@@ -72457,7 +73300,11 @@ export type PostNodeBalancerConfigData = {
              */
             readonly nodebalancer_id?: number;
             /**
-             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer config.
+             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+             *
+             * - `unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+             * - `UP`: The node is passing configured health checks and is actively serving requests.
+             * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
              */
             readonly status?: 'unknown' | 'UP' | 'DOWN';
             /**
@@ -72528,7 +73375,11 @@ export type PostNodeBalancerConfigData = {
         readonly udp_session_timeout?: number;
     } | {
         /**
-         * The algorithm this TCP NodeBalancer uses to route traffic to backends.
+         * The algorithm this TCP NodeBalancer uses to route traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm?: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -72616,9 +73467,13 @@ export type PostNodeBalancerConfigData = {
              */
             readonly nodebalancer_id?: number;
             /**
-             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config.
+             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+             *
+             * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+             * - `UP`: The node is passing configured health checks and is actively serving requests.
+             * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
              */
-            readonly status?: 'unknown' | 'UP' | 'DOWN';
+            readonly status?: 'Unknown' | 'UP' | 'DOWN';
             /**
              * Required for VPC backend nodes only. The VPC's subnet. To display information about your VPCs and their subnets, run the [List VPCs](https://techdocs.akamai.com/linode-api/reference/get-vpcs) operation.
              */
@@ -72682,7 +73537,11 @@ export type PostNodeBalancerConfigData = {
         readonly stickiness?: 'none' | 'table';
     } | {
         /**
-         * The algorithm this HTTP NodeBalancer uses for routing traffic to backends.
+         * The algorithm this HTTP NodeBalancer uses for routing traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm?: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -72770,9 +73629,13 @@ export type PostNodeBalancerConfigData = {
              */
             readonly nodebalancer_id?: number;
             /**
-             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config.
+             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+             *
+             * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+             * - `UP`: The node is passing configured health checks and is actively serving requests.
+             * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
              */
-            readonly status?: 'unknown' | 'UP' | 'DOWN';
+            readonly status?: 'Unknown' | 'UP' | 'DOWN';
             /**
              * Required for VPC backend nodes only. The VPC's subnet. To display information about your VPCs and their subnets, run the [List VPCs](https://techdocs.akamai.com/linode-api/reference/get-vpcs) operation.
              */
@@ -72833,7 +73696,11 @@ export type PostNodeBalancerConfigData = {
         stickiness?: 'none' | 'table' | 'http_cookie';
     } | {
         /**
-         * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends.
+         * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm?: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -72921,9 +73788,13 @@ export type PostNodeBalancerConfigData = {
              */
             readonly nodebalancer_id?: number;
             /**
-             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config.
+             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+             *
+             * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+             * - `UP`: The node is passing configured health checks and is actively serving requests.
+             * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
              */
-            readonly status?: 'unknown' | 'UP' | 'DOWN';
+            readonly status?: 'Unknown' | 'UP' | 'DOWN';
             /**
              * Required for VPC backend nodes only. The VPC's subnet. To display information about your VPCs and their subnets, run the [List VPCs](https://techdocs.akamai.com/linode-api/reference/get-vpcs) operation.
              */
@@ -73085,7 +73956,11 @@ export type PostNodeBalancerConfigResponses = {
      */
     200: {
         /**
-         * The algorithm this UDP NodeBalancer uses to route traffic to backends.
+         * The algorithm this UDP NodeBalancer uses to route traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `ring_hash`: Each backend node is mapped into a circle by hashing its address. Each request is then routed clockwise around the ring to the nearest backend.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'ring_hash';
         /**
@@ -73195,7 +74070,11 @@ export type PostNodeBalancerConfigResponses = {
         udp_session_timeout: number;
     } | {
         /**
-         * The algorithm this TCP NodeBalancer uses to route traffic to backends.
+         * The algorithm this TCP NodeBalancer uses to route traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -73292,14 +74171,19 @@ export type PostNodeBalancerConfigResponses = {
          */
         ssl_key: string | null;
         /**
-         * Controls how session stickiness is handled on this port.
-         *
-         * Not applicable to TCP configurations.
+         * Controls how session stickiness is handled on this port:
+         * - `none`: Connections are always assigned a backend based on the configured algorithm.
+         * - `table`: Sessions from the same remote address are routed to the same backend.
+         * - `http_cookie`: Not applicable to TCP configurations; intended for HTTP/HTTPS configurations using cookie-based routing.
          */
         stickiness: 'none' | 'table' | 'http_cookie';
     } | {
         /**
-         * The algorithm this HTTP NodeBalancer uses for routing traffic to backends.
+         * The algorithm this HTTP NodeBalancer uses for routing traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -73401,7 +74285,11 @@ export type PostNodeBalancerConfigResponses = {
         stickiness: 'none' | 'table' | 'http_cookie';
     } | {
         /**
-         * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends.
+         * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -73620,7 +74508,11 @@ export type GetNodeBalancerConfigResponses = {
      */
     200: {
         /**
-         * The algorithm this UDP NodeBalancer uses to route traffic to backends.
+         * The algorithm this UDP NodeBalancer uses to route traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `ring_hash`: Each backend node is mapped into a circle by hashing its address. Each request is then routed clockwise around the ring to the nearest backend.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'ring_hash';
         /**
@@ -73730,7 +74622,11 @@ export type GetNodeBalancerConfigResponses = {
         udp_session_timeout: number;
     } | {
         /**
-         * The algorithm this TCP NodeBalancer uses to route traffic to backends.
+         * The algorithm this TCP NodeBalancer uses to route traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -73827,14 +74723,19 @@ export type GetNodeBalancerConfigResponses = {
          */
         ssl_key: string | null;
         /**
-         * Controls how session stickiness is handled on this port.
-         *
-         * Not applicable to TCP configurations.
+         * Controls how session stickiness is handled on this port:
+         * - `none`: Connections are always assigned a backend based on the configured algorithm.
+         * - `table`: Sessions from the same remote address are routed to the same backend.
+         * - `http_cookie`: Not applicable to TCP configurations; intended for HTTP/HTTPS configurations using cookie-based routing.
          */
         stickiness: 'none' | 'table' | 'http_cookie';
     } | {
         /**
-         * The algorithm this HTTP NodeBalancer uses for routing traffic to backends.
+         * The algorithm this HTTP NodeBalancer uses for routing traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -73936,7 +74837,11 @@ export type GetNodeBalancerConfigResponses = {
         stickiness: 'none' | 'table' | 'http_cookie';
     } | {
         /**
-         * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends.
+         * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -74066,7 +74971,11 @@ export type PutNodeBalancerConfigData = {
      */
     body: {
         /**
-         * The algorithm this UDP NodeBalancer uses to route traffic to backends.
+         * The algorithm this UDP NodeBalancer uses to route traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `ring_hash`: Maps incoming connections to backends using consistent hashing, ensuring requests from the same session consistently land on the same backend.
          */
         algorithm?: 'roundrobin' | 'leastconn' | 'ring_hash';
         /**
@@ -74178,7 +75087,11 @@ export type PutNodeBalancerConfigData = {
         readonly udp_session_timeout?: number;
     } | {
         /**
-         * The algorithm this TCP NodeBalancer uses to route traffic to backends.
+         * The algorithm this TCP NodeBalancer uses to route traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm?: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -74285,7 +75198,11 @@ export type PutNodeBalancerConfigData = {
         readonly stickiness?: 'none' | 'table';
     } | {
         /**
-         * The algorithm this HTTP NodeBalancer uses for routing traffic to backends.
+         * The algorithm this HTTP NodeBalancer uses for routing traffic to backends:
+         *
+         * - `roundrobin`: Distributes incoming requests sequentially across healthy backend nodes.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Routes traffic based on a hash of the client IP address, directing repeated requests to the same backend node.
          */
         algorithm?: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -74389,7 +75306,11 @@ export type PutNodeBalancerConfigData = {
         stickiness?: 'none' | 'table' | 'http_cookie';
     } | {
         /**
-         * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends.
+         * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends:
+         *
+         * - `roundrobin`: Distributes incoming requests sequentially across healthy backend nodes.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Directs repeated requests to the same backend node.
          */
         algorithm?: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -74429,9 +75350,10 @@ export type PutNodeBalancerConfigData = {
          */
         check_timeout?: number;
         /**
-         * What ciphers to use for SSL connections served by this NodeBalancer.
+         * What ciphers to use for SSL connections served by this NodeBalancer:
          *
-         * - `legacy` is considered insecure and should only be used if necessary.
+         * - `recommended`: A secure, modern cipher suite balance.
+         * - `legacy`: Considered insecure and should only be used if necessary.
          */
         cipher_suite?: 'recommended' | 'legacy';
         /**
@@ -74553,7 +75475,11 @@ export type PutNodeBalancerConfigResponses = {
      */
     200: {
         /**
-         * The algorithm this UDP NodeBalancer uses to route traffic to backends.
+         * The algorithm this UDP NodeBalancer uses to route traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `ring_hash`: Each backend node is mapped into a circle by hashing its address. Each request is then routed clockwise around the ring to the nearest backend.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'ring_hash';
         /**
@@ -74663,7 +75589,11 @@ export type PutNodeBalancerConfigResponses = {
         udp_session_timeout: number;
     } | {
         /**
-         * The algorithm this TCP NodeBalancer uses to route traffic to backends.
+         * The algorithm this TCP NodeBalancer uses to route traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -74760,14 +75690,19 @@ export type PutNodeBalancerConfigResponses = {
          */
         ssl_key: string | null;
         /**
-         * Controls how session stickiness is handled on this port.
-         *
-         * Not applicable to TCP configurations.
+         * Controls how session stickiness is handled on this port:
+         * - `none`: Connections are always assigned a backend based on the configured algorithm.
+         * - `table`: Sessions from the same remote address are routed to the same backend.
+         * - `http_cookie`: Not applicable to TCP configurations; intended for HTTP/HTTPS configurations using cookie-based routing.
          */
         stickiness: 'none' | 'table' | 'http_cookie';
     } | {
         /**
-         * The algorithm this HTTP NodeBalancer uses for routing traffic to backends.
+         * The algorithm this HTTP NodeBalancer uses for routing traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -74869,7 +75804,11 @@ export type PutNodeBalancerConfigResponses = {
         stickiness: 'none' | 'table' | 'http_cookie';
     } | {
         /**
-         * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends.
+         * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -75080,7 +76019,10 @@ export type GetNodeBalancerConfigNodesResponses = {
              */
             readonly nodebalancer_id?: number;
             /**
-             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config.
+             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+             * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+             * - `UP`: The node is passing configured health checks and is actively serving requests.
+             * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
              */
             readonly status?: 'Unknown' | 'UP' | 'DOWN';
             /**
@@ -75117,7 +76059,11 @@ export type GetNodeBalancerConfigNodesResponses = {
              */
             readonly nodebalancer_id?: number;
             /**
-             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer config.
+             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+             *
+             * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+             * - `UP`: The node is passing configured health checks and is actively serving requests.
+             * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
              */
             readonly status?: 'Unknown' | 'UP' | 'DOWN';
             /**
@@ -75148,9 +76094,9 @@ export type GetNodeBalancerConfigNodesResponse = GetNodeBalancerConfigNodesRespo
 
 export type PostNodeBalancerNodeData = {
     /**
-     * A NodeBalancer node represents a single backend serving requests for a single port of a NodeBalancer. Nodes are tied to individual NodeBalancer configurations and route traffic over their private IPv4 address, IPv6 address, or VPC IPv4 address. If the same Linode is serving traffic for more than one port on the same NodeBalancer, one NodeBalancer node is required for each config (port) it should serve requests on.  For example, if you have four backends, and each should respond to both HTTP and HTTPS requests, you will need two NodeBalancer configs (port 80 and port 443) and four backends each, one for each of the Linodes serving requests for that port.
+     * NodeBalancer Node Create request object.
      */
-    body: {
+    body: ({
         /**
          * Backend nodes can be Linodes or Linodes within a VPC. The following IP types are supported:
          * - For non-VPC backend nodes with `backend_connectivity` set to `legacy`, use the private IPv4 address and port where the backend is accessible. Example: `192.168.255.42:443`.
@@ -75179,7 +76125,11 @@ export type PostNodeBalancerNodeData = {
          */
         readonly nodebalancer_id?: number;
         /**
-         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer config.
+         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+         *
+         * - `unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+         * - `UP`: The node is passing configured health checks and is actively serving requests.
+         * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
          */
         readonly status?: 'unknown' | 'UP' | 'DOWN';
         /**
@@ -75224,9 +76174,13 @@ export type PostNodeBalancerNodeData = {
          */
         readonly nodebalancer_id?: number;
         /**
-         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config.
+         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+         *
+         * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+         * - `UP`: The node is passing configured health checks and is actively serving requests.
+         * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
          */
-        readonly status?: 'unknown' | 'UP' | 'DOWN';
+        readonly status?: 'Unknown' | 'UP' | 'DOWN';
         /**
          * Required for VPC backend nodes only. The VPC's subnet. To display information about your VPCs and their subnets, run the [List VPCs](https://techdocs.akamai.com/linode-api/reference/get-vpcs) operation.
          */
@@ -75235,6 +76189,8 @@ export type PostNodeBalancerNodeData = {
          * Used when picking a backend to serve a request and is not pinned to a single backend yet. Nodes with a higher weight will receive more traffic.
          */
         weight?: number;
+    }) & {
+        [key: string]: unknown;
     };
     path: {
         /**
@@ -75308,7 +76264,10 @@ export type PostNodeBalancerNodeResponses = {
          */
         readonly nodebalancer_id?: number;
         /**
-         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config.
+         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+         * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+         * - `UP`: The node is passing configured health checks and is actively serving requests.
+         * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
          */
         readonly status?: 'Unknown' | 'UP' | 'DOWN';
         /**
@@ -75345,7 +76304,11 @@ export type PostNodeBalancerNodeResponses = {
          */
         readonly nodebalancer_id?: number;
         /**
-         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer config.
+         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+         *
+         * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+         * - `UP`: The node is passing configured health checks and is actively serving requests.
+         * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
          */
         readonly status?: 'Unknown' | 'UP' | 'DOWN';
         /**
@@ -75493,7 +76456,10 @@ export type GetNodeBalancerNodeResponses = {
          */
         readonly nodebalancer_id?: number;
         /**
-         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config.
+         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+         * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+         * - `UP`: The node is passing configured health checks and is actively serving requests.
+         * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
          */
         readonly status?: 'Unknown' | 'UP' | 'DOWN';
         /**
@@ -75530,7 +76496,11 @@ export type GetNodeBalancerNodeResponses = {
          */
         readonly nodebalancer_id?: number;
         /**
-         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer config.
+         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+         *
+         * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+         * - `UP`: The node is passing configured health checks and is actively serving requests.
+         * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
          */
         readonly status?: 'Unknown' | 'UP' | 'DOWN';
         /**
@@ -75579,7 +76549,11 @@ export type PutNodeBalancerNodeData = {
          */
         readonly nodebalancer_id?: number;
         /**
-         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer config.
+         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+         *
+         * - `unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+         * - `UP`: The node is passing configured health checks and is actively serving requests.
+         * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
          */
         readonly status?: 'unknown' | 'UP' | 'DOWN';
         /**
@@ -75624,9 +76598,13 @@ export type PutNodeBalancerNodeData = {
          */
         readonly nodebalancer_id?: number;
         /**
-         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config.
+         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+         *
+         * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+         * - `UP`: The node is passing configured health checks and is actively serving requests.
+         * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
          */
-        readonly status?: 'unknown' | 'UP' | 'DOWN';
+        readonly status?: 'Unknown' | 'UP' | 'DOWN';
         /**
          * Required for VPC backend nodes only. The VPC's subnet. To display information about your VPCs and their subnets, run the [List VPCs](https://techdocs.akamai.com/linode-api/reference/get-vpcs) operation.
          */
@@ -75712,7 +76690,10 @@ export type PutNodeBalancerNodeResponses = {
          */
         readonly nodebalancer_id?: number;
         /**
-         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config.
+         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+         * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+         * - `UP`: The node is passing configured health checks and is actively serving requests.
+         * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
          */
         readonly status?: 'Unknown' | 'UP' | 'DOWN';
         /**
@@ -75749,7 +76730,11 @@ export type PutNodeBalancerNodeResponses = {
          */
         readonly nodebalancer_id?: number;
         /**
-         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer config.
+         * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+         *
+         * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+         * - `UP`: The node is passing configured health checks and is actively serving requests.
+         * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
          */
         readonly status?: 'Unknown' | 'UP' | 'DOWN';
         /**
@@ -75768,7 +76753,11 @@ export type PutNodeBalancerNodeResponse = PutNodeBalancerNodeResponses[keyof Put
 export type PostRebuildNodeBalancerConfigData = {
     body: ({
         /**
-         * The algorithm this UDP NodeBalancer uses to route traffic to backends.
+         * The algorithm this UDP NodeBalancer uses to route traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `ring_hash`: Each backend node is mapped into a circle by hashing its address. Each request is then routed clockwise around the ring to the nearest backend.
          */
         algorithm?: 'roundrobin' | 'leastconn' | 'ring_hash';
         /**
@@ -75851,7 +76840,11 @@ export type PostRebuildNodeBalancerConfigData = {
              */
             readonly nodebalancer_id?: number;
             /**
-             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer config.
+             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+             *
+             * - `unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+             * - `UP`: The node is passing configured health checks and is actively serving requests.
+             * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
              */
             readonly status?: 'unknown' | 'UP' | 'DOWN';
             /**
@@ -75922,7 +76915,11 @@ export type PostRebuildNodeBalancerConfigData = {
         readonly udp_session_timeout?: number;
     } | {
         /**
-         * The algorithm this TCP NodeBalancer uses to route traffic to backends.
+         * The algorithm this TCP NodeBalancer uses to route traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm?: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -76010,9 +77007,13 @@ export type PostRebuildNodeBalancerConfigData = {
              */
             readonly nodebalancer_id?: number;
             /**
-             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config.
+             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+             *
+             * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+             * - `UP`: The node is passing configured health checks and is actively serving requests.
+             * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
              */
-            readonly status?: 'unknown' | 'UP' | 'DOWN';
+            readonly status?: 'Unknown' | 'UP' | 'DOWN';
             /**
              * Required for VPC backend nodes only. The VPC's subnet. To display information about your VPCs and their subnets, run the [List VPCs](https://techdocs.akamai.com/linode-api/reference/get-vpcs) operation.
              */
@@ -76076,7 +77077,11 @@ export type PostRebuildNodeBalancerConfigData = {
         readonly stickiness?: 'none' | 'table';
     } | {
         /**
-         * The algorithm this HTTP NodeBalancer uses for routing traffic to backends.
+         * The algorithm this HTTP NodeBalancer uses for routing traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm?: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -76164,9 +77169,13 @@ export type PostRebuildNodeBalancerConfigData = {
              */
             readonly nodebalancer_id?: number;
             /**
-             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config.
+             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+             *
+             * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+             * - `UP`: The node is passing configured health checks and is actively serving requests.
+             * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
              */
-            readonly status?: 'unknown' | 'UP' | 'DOWN';
+            readonly status?: 'Unknown' | 'UP' | 'DOWN';
             /**
              * Required for VPC backend nodes only. The VPC's subnet. To display information about your VPCs and their subnets, run the [List VPCs](https://techdocs.akamai.com/linode-api/reference/get-vpcs) operation.
              */
@@ -76227,7 +77236,11 @@ export type PostRebuildNodeBalancerConfigData = {
         stickiness?: 'none' | 'table' | 'http_cookie';
     } | {
         /**
-         * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends.
+         * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm?: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -76315,9 +77328,13 @@ export type PostRebuildNodeBalancerConfigData = {
              */
             readonly nodebalancer_id?: number;
             /**
-             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config.
+             * __Read-only__ The current status of this node, based on the configured checks of its NodeBalancer Config:
+             *
+             * - `Unknown`: The node's status has not yet been determined, usually because checks have not run yet.
+             * - `UP`: The node is passing configured health checks and is actively serving requests.
+             * - `DOWN`: The node is failing configured health checks and has been taken out of rotation.
              */
-            readonly status?: 'unknown' | 'UP' | 'DOWN';
+            readonly status?: 'Unknown' | 'UP' | 'DOWN';
             /**
              * Required for VPC backend nodes only. The VPC's subnet. To display information about your VPCs and their subnets, run the [List VPCs](https://techdocs.akamai.com/linode-api/reference/get-vpcs) operation.
              */
@@ -76483,7 +77500,11 @@ export type PostRebuildNodeBalancerConfigResponses = {
      */
     200: {
         /**
-         * The algorithm this UDP NodeBalancer uses to route traffic to backends.
+         * The algorithm this UDP NodeBalancer uses to route traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `ring_hash`: Each backend node is mapped into a circle by hashing its address. Each request is then routed clockwise around the ring to the nearest backend.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'ring_hash';
         /**
@@ -76593,7 +77614,11 @@ export type PostRebuildNodeBalancerConfigResponses = {
         udp_session_timeout: number;
     } | {
         /**
-         * The algorithm this TCP NodeBalancer uses to route traffic to backends.
+         * The algorithm this TCP NodeBalancer uses to route traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -76690,14 +77715,19 @@ export type PostRebuildNodeBalancerConfigResponses = {
          */
         ssl_key: string | null;
         /**
-         * Controls how session stickiness is handled on this port.
-         *
-         * Not applicable to TCP configurations.
+         * Controls how session stickiness is handled on this port:
+         * - `none`: Connections are always assigned a backend based on the configured algorithm.
+         * - `table`: Sessions from the same remote address are routed to the same backend.
+         * - `http_cookie`: Not applicable to TCP configurations; intended for HTTP/HTTPS configurations using cookie-based routing.
          */
         stickiness: 'none' | 'table' | 'http_cookie';
     } | {
         /**
-         * The algorithm this HTTP NodeBalancer uses for routing traffic to backends.
+         * The algorithm this HTTP NodeBalancer uses for routing traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -76799,7 +77829,11 @@ export type PostRebuildNodeBalancerConfigResponses = {
         stickiness: 'none' | 'table' | 'http_cookie';
     } | {
         /**
-         * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends.
+         * The algorithm this HTTPS NodeBalancer uses for routing traffic to backends:
+         *
+         * - `roundrobin`: Allocates incoming connections sequentially to each backend node in a round-robin cycle.
+         * - `leastconn`: Directs traffic to the backend node with the fewest active connections.
+         * - `source`: Ensures requests from the same client are routed to the same backend node.
          */
         algorithm: 'roundrobin' | 'leastconn' | 'source';
         /**
@@ -76976,6 +78010,9 @@ export type GetNodeBalancerFirewallsResponses = {
          */
         readonly results: number;
     } & {
+        /**
+         * Firewalls returned for the request.
+         */
         data: Array<{
             /**
              * __Filterable__, __Read-only__ When this Firewall was created.
@@ -77019,7 +78056,11 @@ export type GetNodeBalancerFirewallsResponses = {
                     url: string;
                 } | null;
                 /**
-                 * The entity's type.
+                 * The entity's type:
+                 *
+                 * - `linode`: A Linode compute instance.
+                 * - `linode_interface`: A network Linode interface attached to a Linode compute instance.
+                 * - `nodebalancer`: A NodeBalancer service.
                  */
                 type: 'linode' | 'linode_interface' | 'nodebalancer';
                 /**
@@ -77054,6 +78095,10 @@ export type GetNodeBalancerFirewallsResponses = {
              */
             rules: {
                 /**
+                 * __Read-only__ The total number of active firewall rules enforced by this firewall, used to track usage against system rule limits. This count includes standalone inbound and outbound rules plus the expanded rules from any referenced user-defined rulesets, while excluding rules from service-defined rulesets.
+                 */
+                readonly effective_rule_count?: number;
+                /**
                  * __Read-only__ The fingerprint is a 32-bit hash. It represents the firewall rules as an 8 character hex string. You can use `fingerprint` to compare rule versions.
                  */
                 readonly fingerprint?: string;
@@ -77062,7 +78107,10 @@ export type GetNodeBalancerFirewallsResponses = {
                  */
                 inbound?: Array<{
                     /**
-                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                     *
+                     * - `ACCEPT`: Allows matching network traffic through the firewall.
+                     * - `DROP`: Discards matching network traffic.
                      */
                     action: 'ACCEPT' | 'DROP';
                     /**
@@ -77134,7 +78182,10 @@ export type GetNodeBalancerFirewallsResponses = {
                  */
                 outbound?: Array<{
                     /**
-                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                     *
+                     * - `ACCEPT`: Allows matching network traffic through the firewall.
+                     * - `DROP`: Discards matching network traffic.
                      */
                     action: 'ACCEPT' | 'DROP';
                     /**
@@ -77298,6 +78349,9 @@ export type PutNodeBalancerFirewallsResponses = {
          */
         readonly results: number;
     } & {
+        /**
+         * Firewalls returned for the request.
+         */
         data: Array<{
             /**
              * __Filterable__, __Read-only__ When this Firewall was created.
@@ -77341,7 +78395,11 @@ export type PutNodeBalancerFirewallsResponses = {
                     url: string;
                 } | null;
                 /**
-                 * The entity's type.
+                 * The entity's type:
+                 *
+                 * - `linode`: A Linode compute instance.
+                 * - `linode_interface`: A network Linode interface attached to a Linode compute instance.
+                 * - `nodebalancer`: A NodeBalancer service.
                  */
                 type: 'linode' | 'linode_interface' | 'nodebalancer';
                 /**
@@ -77376,6 +78434,10 @@ export type PutNodeBalancerFirewallsResponses = {
              */
             rules: {
                 /**
+                 * __Read-only__ The total number of active firewall rules enforced by this firewall, used to track usage against system rule limits. This count includes standalone inbound and outbound rules plus the expanded rules from any referenced user-defined rulesets, while excluding rules from service-defined rulesets.
+                 */
+                readonly effective_rule_count?: number;
+                /**
                  * __Read-only__ The fingerprint is a 32-bit hash. It represents the firewall rules as an 8 character hex string. You can use `fingerprint` to compare rule versions.
                  */
                 readonly fingerprint?: string;
@@ -77384,7 +78446,10 @@ export type PutNodeBalancerFirewallsResponses = {
                  */
                 inbound?: Array<{
                     /**
-                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                     *
+                     * - `ACCEPT`: Allows matching network traffic through the firewall.
+                     * - `DROP`: Discards matching network traffic.
                      */
                     action: 'ACCEPT' | 'DROP';
                     /**
@@ -77456,7 +78521,10 @@ export type PutNodeBalancerFirewallsResponses = {
                  */
                 outbound?: Array<{
                     /**
-                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule.
+                     * Controls whether traffic is accepted or dropped by this rule. Overrides the Firewall's `inbound_policy` if this is an inbound rule, or the `outbound_policy` if this is an outbound rule:
+                     *
+                     * - `ACCEPT`: Allows matching network traffic through the firewall.
+                     * - `DROP`: Discards matching network traffic.
                      */
                     action: 'ACCEPT' | 'DROP';
                     /**
@@ -77591,25 +78659,25 @@ export type GetNodeBalancerStatsResponses = {
      */
     200: {
         /**
-         * The data returned about this NodeBalancers.
+         * The data returned about this NodeBalancer.
          */
         data: {
             /**
-             * An array of key/value pairs representing unix timestamp and reading for connections to this NodeBalancer.
+             * An array of timestamp and connection count pairs representing readings for connections to this NodeBalancer.
              */
-            connections: Array<number>;
+            connections: Array<Array<number>>;
             /**
              * Traffic statistics for this NodeBalancer.
              */
             traffic: {
                 /**
-                 * An array of key/value pairs representing unix timestamp and reading for inbound traffic.
+                 * An array of timestamp and reading pairs for inbound traffic.
                  */
-                in: Array<number>;
+                in: Array<Array<number>>;
                 /**
-                 * An array of key/value pairs representing unix timestamp and reading for outbound traffic.
+                 * An array of timestamp and reading pairs for outbound traffic.
                  */
-                out: Array<number>;
+                out: Array<Array<number>>;
             };
         };
         /**
@@ -77670,6 +78738,9 @@ export type GetNodeBalancerVpcsResponses = {
      * A paginated list of NodeBalancer VPC configurations.
      */
     200: {
+        /**
+         * NodeBalancer VPC configurations returned for the request.
+         */
         data: Array<{
             /**
              * __Read-only__ Identifies the VPC configuration for this NodeBalancer.
@@ -80288,6 +81359,9 @@ export type GetObjectStorageTransferResponses = {
      * Returns the amount of outbound data transfer used by your account's Object Storage buckets.
      */
     200: {
+        /**
+         * Region transfer details.
+         */
         region_transfers: Array<{
             /**
              * __Read-only__ The amount of your transfer pool that is billable this billing cycle for this Region.
@@ -80377,6 +81451,9 @@ export type GetObjectStorageTypesResponses = {
                  */
                 monthly: number | null;
             };
+            /**
+             * Region prices details.
+             */
             region_prices: Array<{
                 /**
                  * Cost per hour for this region, in US dollars.
@@ -81826,9 +82903,12 @@ export type GetDevicesError = GetDevicesErrors[keyof GetDevicesErrors];
 
 export type GetDevicesResponses = {
     /**
-     * Returns a paginated list of TrustedDevice objects.
+     * A paginated list of active trusted devices for your user
      */
     200: {
+        /**
+         * Details on a trusted device.
+         */
         data: Array<{
             /**
              * __Read-only__ When this Remember Me session was started.  This corresponds to the time of login with the "Remember Me" box checked.
@@ -83322,9 +84402,12 @@ export type GetPersonalAccessTokensError = GetPersonalAccessTokensErrors[keyof G
 
 export type GetPersonalAccessTokensResponses = {
     /**
-     * A paginated list of active tokens.
+     * A list of active tokens.
      */
     200: {
+        /**
+         * Details on an active token.
+         */
         data: Array<{
             /**
              * __Filterable__, __Read-only__ The date and time this token was created.
@@ -83752,6 +84835,9 @@ export type GetRegionsResponses = {
                  */
                 maximum_pgs_per_customer: number | null;
             };
+            /**
+             * The IP addresses for this region's DNS resolvers.
+             */
             resolvers: {
                 /**
                  * The IPv4 addresses for this region's DNS resolvers, separated by commas.
@@ -83764,6 +84850,10 @@ export type GetRegionsResponses = {
             };
             /**
              * __Filterable__ This region's site type. A `core` region indicates a traditional cloud computing [region](https://www.linode.com/docs/products/platform/get-started/guides/choose-a-data-center/#product-availability) that offers all compute services. A `distributed` region indicates sites that are globally dispersed to be closer to end users and workloads. These regions offer limited services.
+             *
+             * > 📘
+             * >
+             * > The `distributed` regions will be retired effective **December 31, 2026**. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
              */
             site_type: 'core' | 'distributed';
             /**
@@ -84014,6 +85104,9 @@ export type GetRegionResponses = {
              */
             maximum_pgs_per_customer: number | null;
         };
+        /**
+         * The IP addresses for this region's DNS resolvers.
+         */
         resolvers: {
             /**
              * The IPv4 addresses for this region's DNS resolvers, separated by commas.
@@ -84026,6 +85119,10 @@ export type GetRegionResponses = {
         };
         /**
          * __Filterable__ This region's site type. A `core` region indicates a traditional cloud computing [region](https://www.linode.com/docs/products/platform/get-started/guides/choose-a-data-center/#product-availability) that offers all compute services. A `distributed` region indicates sites that are globally dispersed to be closer to end users and workloads. These regions offer limited services.
+         *
+         * > 📘
+         * >
+         * > The `distributed` regions will be retired effective **December 31, 2026**. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
          */
         site_type: 'core' | 'distributed';
         /**
@@ -85222,7 +86319,7 @@ export type GetTaggedObjectsResponses = {
                      */
                     network_out: number;
                     /**
-                     * This applies to pre-defined, system-related alerts for the Linode, when using the Akamai Cloud Pulse (ACLP) alerts format.
+                     * __Limited availability__ This applies to pre-defined, system-related alerts for the Linode, when using the Akamai Cloud Pulse (ACLP) alerts format.
                      *
                      * > 📘
                      * >
@@ -85238,7 +86335,7 @@ export type GetTaggedObjectsResponses = {
                      */
                     transfer_quota: number;
                     /**
-                     * This applies to user-generated alerts for the Linode, [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) using the Akamai Cloud Pulse (ACLP) alert format.
+                     * __Limited availability__ This applies to user-generated alerts for the Linode, [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) using the Akamai Cloud Pulse (ACLP) alert format.
                      *
                      * > 📘
                      * >
@@ -85287,7 +86384,7 @@ export type GetTaggedObjectsResponses = {
                      */
                     network_out: number;
                     /**
-                     * Comprised of `id` values that represent system-related alerts for the Linode, for the ACLP alerts format. System-related alerts are pre-defined by Akamai for common events.
+                     * __Limited availability__ Comprised of `id` values that represent system-related alerts for the Linode, for the ACLP alerts format. System-related alerts are pre-defined by Akamai for common events.
                      *
                      * If this array is empty, `system_alerts` haven't been defined for the Linode.
                      */
@@ -85303,7 +86400,7 @@ export type GetTaggedObjectsResponses = {
                      */
                     transfer_quota: number;
                     /**
-                     * These `id` values that represent user-generated alerts for the Linode, in ACLP alerts format. User-generated alerts are manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account.
+                     * __Limited availability__ These `id` values that represent user-generated alerts for the Linode, in ACLP alerts format. User-generated alerts are manually [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type) by a user on your account.
                      *
                      * If this array is empty, `user_alerts` haven't been defined for the Linode.
                      */
@@ -85325,6 +86422,9 @@ export type GetTaggedObjectsResponses = {
                      * __Read-only__ The last successful backup time. Displayed as `null` if there was no previous backup.
                      */
                     readonly last_successful: string | null;
+                    /**
+                     * The schedule for taking backups.
+                     */
                     schedule: {
                         /**
                          * The day of the week that your Linode's weekly backup is taken, either `Scheduling` or a day of the week (`Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`). If not set manually, a day will be chosen for you. Backups are taken every day, but backups taken on this day are preferred when selecting backups to retain for a longer period. If you don't set this manually, when backups are initially enabled, this may come back as `Scheduling` until the `day` is automatically selected.
@@ -85470,6 +86570,10 @@ export type GetTaggedObjectsResponses = {
                 readonly region: string;
                 /**
                  * __Read-only__ The Linode region's site type. A `core` region indicates a traditional cloud computing [region](https://www.linode.com/docs/products/platform/get-started/guides/choose-a-data-center/#product-availability) that offers all compute services. A `distributed` region indicates sites that are globally dispersed to be closer to end users and workloads. These regions offer limited services.
+                 *
+                 * > 📘
+                 * >
+                 * > The `distributed` regions will be retired effective **December 31, 2026**. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
                  */
                 readonly site_type: 'core' | 'distributed';
                 /**
@@ -85789,7 +86893,7 @@ export type GetTaggedObjectsResponses = {
                     readonly total: number | null;
                 };
                 /**
-                 * __Read-only__ The type of NodeBalancer.
+                 * __Read-only__ The type of NodeBalancer. The type of NodeBalancer. NodeBalancers are available in `premium` and `common` versions.
                  */
                 readonly type: 'common' | 'premium';
                 /**
@@ -85814,7 +86918,7 @@ export type GetTaggedObjectsResponses = {
                      */
                     label: string;
                     /**
-                     * The type of entity.
+                     * The type of entity, either `linode`, `nodebalancer`, or `natgateway`.
                      */
                     type: 'linode' | 'nodebalancer' | 'natgateway';
                     /**
@@ -85863,7 +86967,7 @@ export type GetTaggedObjectsResponses = {
                  */
                 readonly tags: Array<string>;
                 /**
-                 * __Read-only__ The type of address this is.
+                 * __Read-only__ The type of address this is. Reserved IPs are public `ipv4` addresses.
                  */
                 readonly type: 'ipv4';
                 /**
@@ -86003,6 +87107,9 @@ export type GetVolumesResponses = {
      * The Block Storage volumes on your account are returned.
      */
     200: {
+        /**
+         * A list of volumes.
+         */
         data: Array<{
             /**
              * __Read-only__ When this volume was created.
@@ -86301,7 +87408,7 @@ export type GetVolumeQuotasResponses = {
              */
             quota_limit: number;
             /**
-             * The human-readable name of the Block Storage volume quota.
+             * The human-readable name of the Block Storage volume quota, either `Block Storage Capacity`, `Block Storage Volume Count`, or `Block Storage Attachment Count`.
              */
             quota_name: 'Block Storage Capacity' | 'Block Storage Volume Count' | 'Block Storage Attachment Count';
             /**
@@ -86400,7 +87507,7 @@ export type GetVolumeQuotaResponses = {
          */
         quota_limit: number;
         /**
-         * The human-readable name of the Block Storage volume quota.
+         * The human-readable name of the Block Storage volume quota, either `Block Storage Capacity`, `Block Storage Volume Count`, or `Block Storage Attachment Count`.
          */
         quota_name: 'Block Storage Capacity' | 'Block Storage Volume Count' | 'Block Storage Attachment Count';
         /**
@@ -86542,6 +87649,9 @@ export type GetVolumeTypesResponses = {
                  */
                 monthly: number;
             };
+            /**
+             * Region pricing details.
+             */
             region_prices: Array<{
                 /**
                  * Cost per hour for this region, in US dollars.
@@ -87474,13 +88584,14 @@ export type GetVpcsResponses = {
              * - When creating a VPC, if `ipv4` is `null` or omitted, the system applies the VPC's default ranges.
              * - When updating a VPC, if `ipv4` is `null` or omitted, existing ranges remain unchanged.
              * - If provided, the array must contain at least one range.
+             * - All ranges must fall within RFC 1918 private address space (`10.0.0.0/8`, `172.16.0.0/12`, or `192.168.0.0/17`).
              * - A single VPC can be configured with a maximum of 30 distinct IPv4 ranges.
-             * - Ranges can be defined with a prefix length anywhere from `/5` to `/30`.
-             * - Ranges must be unique and must not overlap with restricted ranges defined in `forbidden_ipv4_ranges`.
+             * - Ranges can be defined with a prefix length anywhere from `/8` to `/30`.
+             * - Ranges must be unique and must not overlap with restricted ranges defined in `forbidden_ipv4_ranges` (such as `192.168.128.0/17`).
              * - Ranges must be provided in canonical format with no host bits set. For example, `10.0.0.0/8` is valid, but `10.1.0.0/8` is rejected.
              * - Ranges must be fully aggregated. Overlapping ranges or sub-ranges already contained within a larger prefix are not allowed. For example, you can't provide both `10.0.0.0/8` and `10.1.0.0/24`.
              * - All subnet ranges must be contained within these VPC IPv4 ranges.
-             * - Changing the ranges for a VPC with Linodes is subject to a 15 minute cooldown measured from the last VPC update.
+             * - Changing the ranges for a VPC with Linodes is subject to a 15-minute cooldown measured from the last VPC update.
              */
             ipv4: Array<{
                 /**
@@ -87530,7 +88641,7 @@ export type GetVpcsResponses = {
                  */
                 readonly created: string;
                 /**
-                 * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+                 * __Read-only__ Managed databases assigned to the VPC Subnet.
                  */
                 readonly databases: Array<{
                     /**
@@ -87546,13 +88657,13 @@ export type GetVpcsResponses = {
                      */
                     readonly ipv6_ranges: Array<{
                         /**
-                         * The IPv6 address range in CIDR notation.
+                         * An IPv6 address range in CIDR notation.
                          */
                         range: string;
-                    }>;
+                    }> | null;
                 }>;
                 /**
-                 * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+                 * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
                  */
                 readonly id: number;
                 /**
@@ -87561,24 +88672,22 @@ export type GetVpcsResponses = {
                  * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
                  * - Allowed prefix lengths: 1-29.
                  * - The range must not overlap with 192.168.128.0/17.
-                 * - The range must not overlap with other Subnets on the same VPC.
+                 * - The range must not overlap with other subnets on the same VPC.
                  */
                 ipv4: string;
                 /**
-                 * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+                 * __Filterable__ The VPC subnet's label, for display purposes only.
                  *
                  * - Must be unique among the VPC's subnets.
                  * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
                  */
                 label: string;
                 /**
-                 * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-                 *
-                 * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+                 * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
                  */
                 readonly linodes: Array<{
                     /**
-                     * ID of a Linode assigned to the VPC Subnet.
+                     * ID of a Linode assigned to the VPC subnet.
                      */
                     id: number;
                     /**
@@ -87586,7 +88695,7 @@ export type GetVpcsResponses = {
                      */
                     interfaces: Array<{
                         /**
-                         * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                         * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                          */
                         active: boolean;
                         /**
@@ -87600,7 +88709,7 @@ export type GetVpcsResponses = {
                     }>;
                 }>;
                 /**
-                 * Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+                 * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
                  */
                 natgateway: {
                     /**
@@ -87617,7 +88726,7 @@ export type GetVpcsResponses = {
                     readonly label?: string;
                 } | null;
                 /**
-                 * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+                 * __Read-only__ NodeBalancers assigned to the VPC Subnet.
                  */
                 readonly nodebalancers: Array<{
                     /**
@@ -87643,7 +88752,7 @@ export type GetVpcsResponses = {
                  */
                 readonly updated: string | null;
                 /**
-                 * __Filterable__, __Read-only__ The network type for this VPC.
+                 * __Read-only__ The network type for this VPC.
                  *
                  * - `regular`. Standard VPC network for typical compute instances and managed services.
                  * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
@@ -87780,7 +88889,7 @@ export type GetVpcsResponses = {
                  */
                 readonly created: string;
                 /**
-                 * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+                 * __Read-only__ Managed databases assigned to the VPC Subnet.
                  */
                 readonly databases: Array<{
                     /**
@@ -87799,10 +88908,10 @@ export type GetVpcsResponses = {
                          * An IPv6 address range in CIDR notation.
                          */
                         range: string;
-                    } | null>;
+                    }> | null;
                 }>;
                 /**
-                 * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+                 * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
                  */
                 readonly id: number;
                 /**
@@ -87811,7 +88920,7 @@ export type GetVpcsResponses = {
                  * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
                  * - Allowed prefix lengths: 1-29.
                  * - The range must not overlap with 192.168.128.0/17.
-                 * - The range must not overlap with other Subnets on the same VPC.
+                 * - The range must not overlap with other subnets on the same VPC.
                  */
                 ipv4: string;
                 /**
@@ -87841,20 +88950,18 @@ export type GetVpcsResponses = {
                     range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
                 }>;
                 /**
-                 * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+                 * __Filterable__ The VPC subnet's label, for display purposes only.
                  *
                  * - Must be unique among the VPC's subnets.
-                 * - Can only contain alphanumeric characters and non-consecutive dashes (`-`).
+                 * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
                  */
                 label: string;
                 /**
-                 * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-                 *
-                 * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+                 * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
                  */
                 readonly linodes: Array<{
                     /**
-                     * ID of a Linode assigned to the VPC Subnet.
+                     * ID of a Linode assigned to the VPC subnet.
                      */
                     id: number;
                     /**
@@ -87862,7 +88969,7 @@ export type GetVpcsResponses = {
                      */
                     interfaces: Array<{
                         /**
-                         * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                         * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                          */
                         active: boolean;
                         /**
@@ -87876,7 +88983,24 @@ export type GetVpcsResponses = {
                     }>;
                 }>;
                 /**
-                 * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+                 * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+                 */
+                natgateway: {
+                    /**
+                     * __Read-only__ All public IPv4 address strings allocated to this gateway instance.
+                     */
+                    readonly addresses?: Array<string>;
+                    /**
+                     * The unique identifier of the attached NAT Gateway instance.
+                     */
+                    id: number;
+                    /**
+                     * __Read-only__ The user-defined display label for the assigned NAT Gateway.
+                     */
+                    readonly label?: string;
+                } | null;
+                /**
+                 * __Read-only__ NodeBalancers assigned to the VPC Subnet.
                  */
                 readonly nodebalancers: Array<{
                     /**
@@ -87902,7 +89026,7 @@ export type GetVpcsResponses = {
                  */
                 readonly updated: string | null;
                 /**
-                 * __Filterable__, __Read-only__ The network type for this VPC.
+                 * __Read-only__ The network type for this VPC.
                  *
                  * - `regular`. Standard VPC network for typical compute instances and managed services.
                  * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
@@ -87928,10 +89052,6 @@ export type GetVpcsResponse = GetVpcsResponses[keyof GetVpcsResponses];
 
 export type PostVpcData = {
     body: {
-        subnets?: {
-            [key: string]: unknown;
-        };
-    } & {
         /**
          * __Filterable__, __Read-only__ The date-time of VPC creation.
          */
@@ -87949,13 +89069,14 @@ export type PostVpcData = {
          * - When creating a VPC, if `ipv4` is `null` or omitted, the system applies the VPC's default ranges.
          * - When updating a VPC, if `ipv4` is `null` or omitted, existing ranges remain unchanged.
          * - If provided, the array must contain at least one range.
+         * - All ranges must fall within RFC 1918 private address space (`10.0.0.0/8`, `172.16.0.0/12`, or `192.168.0.0/17`).
          * - A single VPC can be configured with a maximum of 30 distinct IPv4 ranges.
-         * - Ranges can be defined with a prefix length anywhere from `/5` to `/30`.
-         * - Ranges must be unique and must not overlap with restricted ranges defined in `forbidden_ipv4_ranges`.
+         * - Ranges can be defined with a prefix length anywhere from `/8` to `/30`.
+         * - Ranges must be unique and must not overlap with restricted ranges defined in `forbidden_ipv4_ranges` (such as `192.168.128.0/17`).
          * - Ranges must be provided in canonical format with no host bits set. For example, `10.0.0.0/8` is valid, but `10.1.0.0/8` is rejected.
          * - Ranges must be fully aggregated. Overlapping ranges or sub-ranges already contained within a larger prefix are not allowed. For example, you can't provide both `10.0.0.0/8` and `10.1.0.0/24`.
          * - All subnet ranges must be contained within these VPC IPv4 ranges.
-         * - Changing the ranges for a VPC with Linodes is subject to a 15 minute cooldown measured from the last VPC update.
+         * - Changing the ranges for a VPC with Linodes is subject to a 15-minute cooldown measured from the last VPC update.
          */
         ipv4?: Array<{
             /**
@@ -88005,7 +89126,7 @@ export type PostVpcData = {
              */
             readonly created?: string;
             /**
-             * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+             * __Read-only__ Managed databases assigned to the VPC Subnet.
              */
             readonly databases?: Array<{
                 /**
@@ -88021,13 +89142,13 @@ export type PostVpcData = {
                  */
                 readonly ipv6_ranges?: Array<{
                     /**
-                     * The IPv6 address range in CIDR notation.
+                     * An IPv6 address range in CIDR notation.
                      */
                     range?: string;
-                }>;
+                }> | null;
             }>;
             /**
-             * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+             * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
              */
             readonly id?: number;
             /**
@@ -88036,24 +89157,22 @@ export type PostVpcData = {
              * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
              * - Allowed prefix lengths: 1-29.
              * - The range must not overlap with 192.168.128.0/17.
-             * - The range must not overlap with other Subnets on the same VPC.
+             * - The range must not overlap with other subnets on the same VPC.
              */
             ipv4?: string;
             /**
-             * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+             * __Filterable__ The VPC subnet's label, for display purposes only.
              *
              * - Must be unique among the VPC's subnets.
              * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
              */
             label?: string;
             /**
-             * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-             *
-             * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+             * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
              */
             readonly linodes?: Array<{
                 /**
-                 * ID of a Linode assigned to the VPC Subnet.
+                 * ID of a Linode assigned to the VPC subnet.
                  */
                 id?: number;
                 /**
@@ -88061,7 +89180,7 @@ export type PostVpcData = {
                  */
                 interfaces?: Array<{
                     /**
-                     * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                     * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                      */
                     active?: boolean;
                     /**
@@ -88075,7 +89194,7 @@ export type PostVpcData = {
                 }>;
             }>;
             /**
-             * Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+             * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
              */
             natgateway?: {
                 /**
@@ -88092,7 +89211,7 @@ export type PostVpcData = {
                 readonly label?: string;
             } | null;
             /**
-             * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+             * __Read-only__ NodeBalancers assigned to the VPC Subnet.
              */
             readonly nodebalancers?: Array<{
                 /**
@@ -88118,7 +89237,7 @@ export type PostVpcData = {
              */
             readonly updated?: string | null;
             /**
-             * __Filterable__, __Read-only__ The network type for this VPC.
+             * __Read-only__ The network type for this VPC.
              *
              * - `regular`. Standard VPC network for typical compute instances and managed services.
              * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
@@ -88255,7 +89374,7 @@ export type PostVpcData = {
              */
             readonly created?: string;
             /**
-             * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+             * __Read-only__ Managed databases assigned to the VPC Subnet.
              */
             readonly databases?: Array<{
                 /**
@@ -88274,10 +89393,10 @@ export type PostVpcData = {
                      * An IPv6 address range in CIDR notation.
                      */
                     range?: string;
-                } | null>;
+                }> | null;
             }>;
             /**
-             * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+             * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
              */
             readonly id?: number;
             /**
@@ -88286,7 +89405,7 @@ export type PostVpcData = {
              * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
              * - Allowed prefix lengths: 1-29.
              * - The range must not overlap with 192.168.128.0/17.
-             * - The range must not overlap with other Subnets on the same VPC.
+             * - The range must not overlap with other subnets on the same VPC.
              */
             ipv4?: string;
             /**
@@ -88316,10 +89435,289 @@ export type PostVpcData = {
                 range?: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
             }>;
             /**
+             * __Filterable__ The VPC subnet's label, for display purposes only.
+             *
+             * - Must be unique among the VPC's subnets.
+             * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
+             */
+            label?: string;
+            /**
+             * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
+             */
+            readonly linodes?: Array<{
+                /**
+                 * ID of a Linode assigned to the VPC subnet.
+                 */
+                id?: number;
+                /**
+                 * VPC purpose interfaces with the subnet's `subnet_id` assigned to the Linode.
+                 */
+                interfaces?: Array<{
+                    /**
+                     * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
+                     */
+                    active?: boolean;
+                    /**
+                     * The globally general entity identifier for the Linode configuration profile that includes the VPC. If this is a VPC Linode interface, the value is `null`.
+                     */
+                    config_id?: number | null;
+                    /**
+                     * ID of the interface.
+                     */
+                    id?: number;
+                }>;
+            }>;
+            /**
+             * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+             */
+            natgateway?: {
+                /**
+                 * __Read-only__ All public IPv4 address strings allocated to this gateway instance.
+                 */
+                readonly addresses?: Array<string>;
+                /**
+                 * The unique identifier of the attached NAT Gateway instance.
+                 */
+                id: number;
+                /**
+                 * __Read-only__ The user-defined display label for the assigned NAT Gateway.
+                 */
+                readonly label?: string;
+            } | null;
+            /**
+             * __Read-only__ NodeBalancers assigned to the VPC Subnet.
+             */
+            readonly nodebalancers?: Array<{
+                /**
+                 * ID of a NodeBalancer assigned to the VPC Subnet.
+                 */
+                id?: number;
+                /**
+                 * IPv4 range assigned to the NodeBalancer.
+                 */
+                ipv4_range?: string;
+                /**
+                 * __Read-only__ IPv6 ranges assigned to the NodeBalancers.
+                 */
+                readonly ipv6_ranges?: Array<{
+                    /**
+                     * An IPv6 address range in CIDR notation.
+                     */
+                    range?: string;
+                }> | null;
+            }>;
+            /**
+             * __Filterable__, __Read-only__ The date-time of the most recent VPC Subnet update.
+             */
+            readonly updated?: string | null;
+            /**
+             * __Read-only__ The network type for this VPC.
+             *
+             * - `regular`. Standard VPC network for typical compute instances and managed services.
+             * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
+             */
+            readonly vpc_type?: 'regular' | 'rdma';
+        }>;
+        /**
+         * __Filterable__, __Read-only__ The date-time of the most recent VPC update.
+         */
+        readonly updated?: string | null;
+        /**
+         * __Filterable__ The network type for this VPC.
+         *
+         * - `regular`. Standard VPC network for typical compute instances and managed services.
+         * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
+         */
+        vpc_type?: 'regular' | 'rdma';
+    } & {
+        /**
+         * Subnet configurations to include with the VPC.
+         */
+        subnets?: Array<({
+            /**
+             * __Filterable__, __Read-only__ The date-time of VPC Subnet creation.
+             */
+            readonly created?: string;
+            /**
+             * __Read-only__ Managed databases assigned to the VPC Subnet.
+             */
+            readonly databases?: Array<{
+                /**
+                 * ID of a managed database assigned to the VPC Subnet.
+                 */
+                id?: number;
+                /**
+                 * IPv4 range assigned to the database.
+                 */
+                ipv4_range?: string;
+                /**
+                 * __Read-only__ IPv6 ranges assigned to the database.
+                 */
+                readonly ipv6_ranges?: Array<{
+                    /**
+                     * An IPv6 address range in CIDR notation.
+                     */
+                    range?: string;
+                }> | null;
+            }>;
+            /**
+             * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
+             */
+            readonly id?: number;
+            /**
+             * IPv4 range in CIDR canonical form.
+             *
+             * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
+             * - Allowed prefix lengths: 1-29.
+             * - The range must not overlap with 192.168.128.0/17.
+             * - The range must not overlap with other subnets on the same VPC.
+             */
+            ipv4?: string;
+            /**
+             * __Filterable__ The VPC subnet's label, for display purposes only.
+             *
+             * - Must be unique among the VPC's subnets.
+             * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
+             */
+            label?: string;
+            /**
+             * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
+             */
+            readonly linodes?: Array<{
+                /**
+                 * ID of a Linode assigned to the VPC subnet.
+                 */
+                id?: number;
+                /**
+                 * VPC purpose interfaces with the subnet's `subnet_id` assigned to the Linode.
+                 */
+                interfaces?: Array<{
+                    /**
+                     * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
+                     */
+                    active?: boolean;
+                    /**
+                     * The globally general entity identifier for the Linode configuration profile that includes the VPC. If this is a VPC Linode interface, the value is `null`.
+                     */
+                    config_id?: number | null;
+                    /**
+                     * ID of the interface.
+                     */
+                    id?: number;
+                }>;
+            }>;
+            /**
+             * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+             */
+            natgateway?: {
+                /**
+                 * __Read-only__ All public IPv4 address strings allocated to this gateway instance.
+                 */
+                readonly addresses?: Array<string>;
+                /**
+                 * The unique identifier of the attached NAT Gateway instance.
+                 */
+                id: number;
+                /**
+                 * __Read-only__ The user-defined display label for the assigned NAT Gateway.
+                 */
+                readonly label?: string;
+            } | null;
+            /**
+             * __Read-only__ NodeBalancers assigned to the VPC Subnet.
+             */
+            readonly nodebalancers?: Array<{
+                /**
+                 * ID of a NodeBalancer assigned to the VPC Subnet.
+                 */
+                id?: number;
+                /**
+                 * IPv4 range assigned to the NodeBalancer.
+                 */
+                ipv4_range?: string;
+                /**
+                 * __Read-only__ IPv6 ranges assigned to the NodeBalancers.
+                 */
+                readonly ipv6_ranges?: Array<{
+                    /**
+                     * An IPv6 address range in CIDR notation.
+                     */
+                    range?: string;
+                }> | null;
+            }>;
+            /**
+             * __Filterable__, __Read-only__ The date-time of the most recent VPC Subnet update.
+             */
+            readonly updated?: string | null;
+            /**
+             * __Read-only__ The network type for this VPC.
+             *
+             * - `regular`. Standard VPC network for typical compute instances and managed services.
+             * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
+             */
+            readonly vpc_type?: 'regular' | 'rdma';
+        } | {
+            /**
+             * __Filterable__, __Read-only__ The date-time of VPC Subnet creation.
+             */
+            readonly created?: string;
+            /**
+             * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+             */
+            readonly databases?: Array<{
+                /**
+                 * ID of a managed database assigned to the VPC Subnet.
+                 */
+                id?: number;
+                /**
+                 * IPv4 range assigned to the database.
+                 */
+                ipv4_range?: string;
+                /**
+                 * __Read-only__ IPv6 ranges assigned to the database.
+                 */
+                readonly ipv6_ranges?: Array<{
+                    /**
+                     * An IPv6 address range in CIDR notation.
+                     */
+                    range?: string;
+                }> | null;
+            }>;
+            /**
+             * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+             */
+            readonly id?: number;
+            /**
+             * The IPv6 prefix for the subnet of a `regular` VPC. Options include:
+             *
+             * - The IPv6 prefix in CIDR notation (such as `2001:db8:115:200::/54`) within the VPC's allocated IPv6 space. Ensure that this new subnet prefix does not overlap with any existing prefixes owned by other subnets on the same VPC.
+             * - The default `auto` allows the system to automatically allocate an IPv6 prefix. This results in the allocation of a `/56` prefix if the VPC has enough aligned, and unallocated space within its prefixes for the request.
+             * - A prefix length preceded by a slash (such as `/56`). This results in the allocation of a prefix of the specified length.
+             *
+             * Optionally, you can specify an `allocation_range` to constrain the area from which the system can allocate the subnet. If you provide an `allocation_range`, the `range` must be any size starting from the VPC prefix length down to `/62`. The final assigned prefix will be within both the VPC's CIDR block and the `allocation_range`, and must fit entirely within the smallest of the two ranges.
+             *
+             * Once an IPv6 prefix is assigned to a subnet, it can't be changed. To modify the prefix, delete and recreate the subnet.
+             */
+            ipv6?: Array<{
+                /**
+                 * An IPv6 CIDR block that limits where the subnet can be allocated. It must overlap with the VPC's CIDR block. The `range` must be contained within the smallest of `allocation_range` and the VPC's range.
+                 */
+                allocation_range?: string;
+                /**
+                 * The range to allocate:
+                 * - A specific IPv6 CIDR, such as `2001:db8::/64`,
+                 * - The string `"auto"` (default),
+                 * - A prefix length from `/52` to `/62` to request an auto-assigned range of that size.
+                 *
+                 * If `allocation_range` is set, then `range` must be a prefix length.
+                 */
+                range?: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+            }>;
+            /**
              * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
              *
              * - Must be unique among the VPC's subnets.
-             * - Can only contain alphanumeric characters and non-consecutive dashes (`-`).
+             * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
              */
             label?: string;
             /**
@@ -88383,18 +89781,158 @@ export type PostVpcData = {
              * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
              */
             readonly vpc_type?: 'regular' | 'rdma';
+        } | {
+            /**
+             * __Filterable__, __Read-only__ The date-time of VPC Subnet creation.
+             */
+            readonly created?: string;
+            /**
+             * __Read-only__ Managed databases assigned to the VPC Subnet.
+             */
+            readonly databases?: Array<{
+                /**
+                 * ID of a managed database assigned to the VPC Subnet.
+                 */
+                id?: number;
+                /**
+                 * IPv4 range assigned to the database.
+                 */
+                ipv4_range?: string;
+                /**
+                 * __Read-only__ IPv6 ranges assigned to the database.
+                 */
+                readonly ipv6_ranges?: Array<{
+                    /**
+                     * An IPv6 address range in CIDR notation.
+                     */
+                    range?: string;
+                }> | null;
+            }>;
+            /**
+             * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
+             */
+            readonly id?: number;
+            /**
+             * IPv4 range in CIDR canonical form.
+             *
+             * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
+             * - Allowed prefix lengths: 1-29.
+             * - The range must not overlap with 192.168.128.0/17.
+             * - The range must not overlap with other subnets on the same VPC.
+             */
+            ipv4?: string;
+            /**
+             * The IPv6 prefix for the subnet of a `regular` VPC. Options include:
+             *
+             * - The IPv6 prefix in CIDR notation (such as `2001:db8:115:200::/54`) within the VPC's allocated IPv6 space. Ensure that this new subnet prefix doesn't overlap with any existing prefixes owned by other subnets on the same VPC.
+             * - The default `auto` allows the system to automatically allocate an IPv6 prefix. This results in the allocation of a `/56` prefix if the VPC has enough aligned, and unallocated space within its prefixes for the request.
+             * - A prefix length preceded by a slash (such as `/56`). This results in the allocation of a prefix of the specified length.
+             *
+             * Optionally, you can specify an `allocation_range` to constrain the area from which the system can allocate the subnet. If you provide an `allocation_range`, the `range` must be any size starting from the VPC prefix length down to `/62`. The final assigned prefix will be within both the VPC's CIDR block and the `allocation_range`, and must fit entirely within the smallest of the two ranges.
+             *
+             * Once an IPv6 prefix is assigned to a subnet, it can't be changed. To modify the prefix, delete and recreate the subnet.
+             */
+            ipv6?: Array<{
+                /**
+                 * An IPv6 CIDR block that limits where the subnet can be allocated. It must overlap with the VPC's CIDR block. The `range` must be contained within the smallest of `allocation_range` and the VPC's range.
+                 */
+                allocation_range?: string;
+                /**
+                 * The range to allocate:
+                 * - A specific IPv6 CIDR, such as `2001:db8::/64`,
+                 * - The string `"auto"` (default),
+                 * - A prefix length from `/52` to `/62` to request an auto-assigned range of that size.
+                 *
+                 * If `allocation_range` is set, then `range` must be a prefix length.
+                 */
+                range?: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+            }>;
+            /**
+             * __Filterable__ The VPC subnet's label, for display purposes only.
+             *
+             * - Must be unique among the VPC's subnets.
+             * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
+             */
+            label?: string;
+            /**
+             * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
+             */
+            readonly linodes?: Array<{
+                /**
+                 * ID of a Linode assigned to the VPC subnet.
+                 */
+                id?: number;
+                /**
+                 * VPC purpose interfaces with the subnet's `subnet_id` assigned to the Linode.
+                 */
+                interfaces?: Array<{
+                    /**
+                     * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
+                     */
+                    active?: boolean;
+                    /**
+                     * The globally general entity identifier for the Linode configuration profile that includes the VPC. If this is a VPC Linode interface, the value is `null`.
+                     */
+                    config_id?: number | null;
+                    /**
+                     * ID of the interface.
+                     */
+                    id?: number;
+                }>;
+            }>;
+            /**
+             * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+             */
+            natgateway?: {
+                /**
+                 * __Read-only__ All public IPv4 address strings allocated to this gateway instance.
+                 */
+                readonly addresses?: Array<string>;
+                /**
+                 * The unique identifier of the attached NAT Gateway instance.
+                 */
+                id: number;
+                /**
+                 * __Read-only__ The user-defined display label for the assigned NAT Gateway.
+                 */
+                readonly label?: string;
+            } | null;
+            /**
+             * __Read-only__ NodeBalancers assigned to the VPC Subnet.
+             */
+            readonly nodebalancers?: Array<{
+                /**
+                 * ID of a NodeBalancer assigned to the VPC Subnet.
+                 */
+                id?: number;
+                /**
+                 * IPv4 range assigned to the NodeBalancer.
+                 */
+                ipv4_range?: string;
+                /**
+                 * __Read-only__ IPv6 ranges assigned to the NodeBalancers.
+                 */
+                readonly ipv6_ranges?: Array<{
+                    /**
+                     * An IPv6 address range in CIDR notation.
+                     */
+                    range?: string;
+                }> | null;
+            }>;
+            /**
+             * __Filterable__, __Read-only__ The date-time of the most recent VPC Subnet update.
+             */
+            readonly updated?: string | null;
+            /**
+             * __Read-only__ The network type for this VPC.
+             *
+             * - `regular`. Standard VPC network for typical compute instances and managed services.
+             * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
+             */
+            readonly vpc_type?: 'regular' | 'rdma';
+        }) & {
+            [key: string]: unknown;
         }>;
-        /**
-         * __Filterable__, __Read-only__ The date-time of the most recent VPC update.
-         */
-        readonly updated?: string | null;
-        /**
-         * __Filterable__ The network type for this VPC.
-         *
-         * - `regular`. Standard VPC network for typical compute instances and managed services.
-         * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
-         */
-        vpc_type?: 'regular' | 'rdma';
     };
     path?: never;
     query?: never;
@@ -88446,13 +89984,14 @@ export type PostVpcResponses = {
          * - When creating a VPC, if `ipv4` is `null` or omitted, the system applies the VPC's default ranges.
          * - When updating a VPC, if `ipv4` is `null` or omitted, existing ranges remain unchanged.
          * - If provided, the array must contain at least one range.
+         * - All ranges must fall within RFC 1918 private address space (`10.0.0.0/8`, `172.16.0.0/12`, or `192.168.0.0/17`).
          * - A single VPC can be configured with a maximum of 30 distinct IPv4 ranges.
-         * - Ranges can be defined with a prefix length anywhere from `/5` to `/30`.
-         * - Ranges must be unique and must not overlap with restricted ranges defined in `forbidden_ipv4_ranges`.
+         * - Ranges can be defined with a prefix length anywhere from `/8` to `/30`.
+         * - Ranges must be unique and must not overlap with restricted ranges defined in `forbidden_ipv4_ranges` (such as `192.168.128.0/17`).
          * - Ranges must be provided in canonical format with no host bits set. For example, `10.0.0.0/8` is valid, but `10.1.0.0/8` is rejected.
          * - Ranges must be fully aggregated. Overlapping ranges or sub-ranges already contained within a larger prefix are not allowed. For example, you can't provide both `10.0.0.0/8` and `10.1.0.0/24`.
          * - All subnet ranges must be contained within these VPC IPv4 ranges.
-         * - Changing the ranges for a VPC with Linodes is subject to a 15 minute cooldown measured from the last VPC update.
+         * - Changing the ranges for a VPC with Linodes is subject to a 15-minute cooldown measured from the last VPC update.
          */
         ipv4: Array<{
             /**
@@ -88502,7 +90041,7 @@ export type PostVpcResponses = {
              */
             readonly created: string;
             /**
-             * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+             * __Read-only__ Managed databases assigned to the VPC Subnet.
              */
             readonly databases: Array<{
                 /**
@@ -88518,13 +90057,13 @@ export type PostVpcResponses = {
                  */
                 readonly ipv6_ranges: Array<{
                     /**
-                     * The IPv6 address range in CIDR notation.
+                     * An IPv6 address range in CIDR notation.
                      */
                     range: string;
-                }>;
+                }> | null;
             }>;
             /**
-             * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+             * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
              */
             readonly id: number;
             /**
@@ -88533,24 +90072,22 @@ export type PostVpcResponses = {
              * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
              * - Allowed prefix lengths: 1-29.
              * - The range must not overlap with 192.168.128.0/17.
-             * - The range must not overlap with other Subnets on the same VPC.
+             * - The range must not overlap with other subnets on the same VPC.
              */
             ipv4: string;
             /**
-             * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+             * __Filterable__ The VPC subnet's label, for display purposes only.
              *
              * - Must be unique among the VPC's subnets.
              * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
              */
             label: string;
             /**
-             * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-             *
-             * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+             * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
              */
             readonly linodes: Array<{
                 /**
-                 * ID of a Linode assigned to the VPC Subnet.
+                 * ID of a Linode assigned to the VPC subnet.
                  */
                 id: number;
                 /**
@@ -88558,7 +90095,7 @@ export type PostVpcResponses = {
                  */
                 interfaces: Array<{
                     /**
-                     * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                     * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                      */
                     active: boolean;
                     /**
@@ -88572,7 +90109,7 @@ export type PostVpcResponses = {
                 }>;
             }>;
             /**
-             * Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+             * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
              */
             natgateway: {
                 /**
@@ -88589,7 +90126,7 @@ export type PostVpcResponses = {
                 readonly label?: string;
             } | null;
             /**
-             * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+             * __Read-only__ NodeBalancers assigned to the VPC Subnet.
              */
             readonly nodebalancers: Array<{
                 /**
@@ -88615,7 +90152,7 @@ export type PostVpcResponses = {
              */
             readonly updated: string | null;
             /**
-             * __Filterable__, __Read-only__ The network type for this VPC.
+             * __Read-only__ The network type for this VPC.
              *
              * - `regular`. Standard VPC network for typical compute instances and managed services.
              * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
@@ -88752,7 +90289,7 @@ export type PostVpcResponses = {
              */
             readonly created: string;
             /**
-             * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+             * __Read-only__ Managed databases assigned to the VPC Subnet.
              */
             readonly databases: Array<{
                 /**
@@ -88771,10 +90308,10 @@ export type PostVpcResponses = {
                      * An IPv6 address range in CIDR notation.
                      */
                     range: string;
-                } | null>;
+                }> | null;
             }>;
             /**
-             * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+             * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
              */
             readonly id: number;
             /**
@@ -88783,7 +90320,7 @@ export type PostVpcResponses = {
              * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
              * - Allowed prefix lengths: 1-29.
              * - The range must not overlap with 192.168.128.0/17.
-             * - The range must not overlap with other Subnets on the same VPC.
+             * - The range must not overlap with other subnets on the same VPC.
              */
             ipv4: string;
             /**
@@ -88813,20 +90350,18 @@ export type PostVpcResponses = {
                 range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
             }>;
             /**
-             * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+             * __Filterable__ The VPC subnet's label, for display purposes only.
              *
              * - Must be unique among the VPC's subnets.
-             * - Can only contain alphanumeric characters and non-consecutive dashes (`-`).
+             * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
              */
             label: string;
             /**
-             * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-             *
-             * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+             * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
              */
             readonly linodes: Array<{
                 /**
-                 * ID of a Linode assigned to the VPC Subnet.
+                 * ID of a Linode assigned to the VPC subnet.
                  */
                 id: number;
                 /**
@@ -88834,7 +90369,7 @@ export type PostVpcResponses = {
                  */
                 interfaces: Array<{
                     /**
-                     * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                     * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                      */
                     active: boolean;
                     /**
@@ -88848,7 +90383,24 @@ export type PostVpcResponses = {
                 }>;
             }>;
             /**
-             * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+             * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+             */
+            natgateway: {
+                /**
+                 * __Read-only__ All public IPv4 address strings allocated to this gateway instance.
+                 */
+                readonly addresses?: Array<string>;
+                /**
+                 * The unique identifier of the attached NAT Gateway instance.
+                 */
+                id: number;
+                /**
+                 * __Read-only__ The user-defined display label for the assigned NAT Gateway.
+                 */
+                readonly label?: string;
+            } | null;
+            /**
+             * __Read-only__ NodeBalancers assigned to the VPC Subnet.
              */
             readonly nodebalancers: Array<{
                 /**
@@ -88874,7 +90426,7 @@ export type PostVpcResponses = {
              */
             readonly updated: string | null;
             /**
-             * __Filterable__, __Read-only__ The network type for this VPC.
+             * __Read-only__ The network type for this VPC.
              *
              * - `regular`. Standard VPC network for typical compute instances and managed services.
              * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
@@ -89040,7 +90592,7 @@ export type GetVpcsIpsResponses = {
              */
             readonly nat_1_1: string | null;
             /**
-             * Information about the NAT Gateway associated with this VPC IP address's subnet. Returns `null` if the IP address doesn't belong to a subnet assigned to a NAT Gateway.
+             * __Beta__ Information about the NAT Gateway associated with this VPC IP address's subnet. Returns `null` if the IP address doesn't belong to a subnet assigned to a NAT Gateway.
              */
             natgateway: {
                 /**
@@ -89329,13 +90881,14 @@ export type GetVpcResponses = {
          * - When creating a VPC, if `ipv4` is `null` or omitted, the system applies the VPC's default ranges.
          * - When updating a VPC, if `ipv4` is `null` or omitted, existing ranges remain unchanged.
          * - If provided, the array must contain at least one range.
+         * - All ranges must fall within RFC 1918 private address space (`10.0.0.0/8`, `172.16.0.0/12`, or `192.168.0.0/17`).
          * - A single VPC can be configured with a maximum of 30 distinct IPv4 ranges.
-         * - Ranges can be defined with a prefix length anywhere from `/5` to `/30`.
-         * - Ranges must be unique and must not overlap with restricted ranges defined in `forbidden_ipv4_ranges`.
+         * - Ranges can be defined with a prefix length anywhere from `/8` to `/30`.
+         * - Ranges must be unique and must not overlap with restricted ranges defined in `forbidden_ipv4_ranges` (such as `192.168.128.0/17`).
          * - Ranges must be provided in canonical format with no host bits set. For example, `10.0.0.0/8` is valid, but `10.1.0.0/8` is rejected.
          * - Ranges must be fully aggregated. Overlapping ranges or sub-ranges already contained within a larger prefix are not allowed. For example, you can't provide both `10.0.0.0/8` and `10.1.0.0/24`.
          * - All subnet ranges must be contained within these VPC IPv4 ranges.
-         * - Changing the ranges for a VPC with Linodes is subject to a 15 minute cooldown measured from the last VPC update.
+         * - Changing the ranges for a VPC with Linodes is subject to a 15-minute cooldown measured from the last VPC update.
          */
         ipv4: Array<{
             /**
@@ -89385,7 +90938,7 @@ export type GetVpcResponses = {
              */
             readonly created: string;
             /**
-             * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+             * __Read-only__ Managed databases assigned to the VPC Subnet.
              */
             readonly databases: Array<{
                 /**
@@ -89401,13 +90954,13 @@ export type GetVpcResponses = {
                  */
                 readonly ipv6_ranges: Array<{
                     /**
-                     * The IPv6 address range in CIDR notation.
+                     * An IPv6 address range in CIDR notation.
                      */
                     range: string;
-                }>;
+                }> | null;
             }>;
             /**
-             * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+             * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
              */
             readonly id: number;
             /**
@@ -89416,24 +90969,22 @@ export type GetVpcResponses = {
              * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
              * - Allowed prefix lengths: 1-29.
              * - The range must not overlap with 192.168.128.0/17.
-             * - The range must not overlap with other Subnets on the same VPC.
+             * - The range must not overlap with other subnets on the same VPC.
              */
             ipv4: string;
             /**
-             * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+             * __Filterable__ The VPC subnet's label, for display purposes only.
              *
              * - Must be unique among the VPC's subnets.
              * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
              */
             label: string;
             /**
-             * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-             *
-             * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+             * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
              */
             readonly linodes: Array<{
                 /**
-                 * ID of a Linode assigned to the VPC Subnet.
+                 * ID of a Linode assigned to the VPC subnet.
                  */
                 id: number;
                 /**
@@ -89441,7 +90992,7 @@ export type GetVpcResponses = {
                  */
                 interfaces: Array<{
                     /**
-                     * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                     * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                      */
                     active: boolean;
                     /**
@@ -89455,7 +91006,7 @@ export type GetVpcResponses = {
                 }>;
             }>;
             /**
-             * Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+             * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
              */
             natgateway: {
                 /**
@@ -89472,7 +91023,7 @@ export type GetVpcResponses = {
                 readonly label?: string;
             } | null;
             /**
-             * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+             * __Read-only__ NodeBalancers assigned to the VPC Subnet.
              */
             readonly nodebalancers: Array<{
                 /**
@@ -89498,7 +91049,7 @@ export type GetVpcResponses = {
              */
             readonly updated: string | null;
             /**
-             * __Filterable__, __Read-only__ The network type for this VPC.
+             * __Read-only__ The network type for this VPC.
              *
              * - `regular`. Standard VPC network for typical compute instances and managed services.
              * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
@@ -89635,7 +91186,7 @@ export type GetVpcResponses = {
              */
             readonly created: string;
             /**
-             * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+             * __Read-only__ Managed databases assigned to the VPC Subnet.
              */
             readonly databases: Array<{
                 /**
@@ -89654,10 +91205,10 @@ export type GetVpcResponses = {
                      * An IPv6 address range in CIDR notation.
                      */
                     range: string;
-                } | null>;
+                }> | null;
             }>;
             /**
-             * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+             * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
              */
             readonly id: number;
             /**
@@ -89666,7 +91217,7 @@ export type GetVpcResponses = {
              * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
              * - Allowed prefix lengths: 1-29.
              * - The range must not overlap with 192.168.128.0/17.
-             * - The range must not overlap with other Subnets on the same VPC.
+             * - The range must not overlap with other subnets on the same VPC.
              */
             ipv4: string;
             /**
@@ -89696,20 +91247,18 @@ export type GetVpcResponses = {
                 range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
             }>;
             /**
-             * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+             * __Filterable__ The VPC subnet's label, for display purposes only.
              *
              * - Must be unique among the VPC's subnets.
-             * - Can only contain alphanumeric characters and non-consecutive dashes (`-`).
+             * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
              */
             label: string;
             /**
-             * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-             *
-             * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+             * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
              */
             readonly linodes: Array<{
                 /**
-                 * ID of a Linode assigned to the VPC Subnet.
+                 * ID of a Linode assigned to the VPC subnet.
                  */
                 id: number;
                 /**
@@ -89717,7 +91266,7 @@ export type GetVpcResponses = {
                  */
                 interfaces: Array<{
                     /**
-                     * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                     * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                      */
                     active: boolean;
                     /**
@@ -89731,7 +91280,24 @@ export type GetVpcResponses = {
                 }>;
             }>;
             /**
-             * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+             * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+             */
+            natgateway: {
+                /**
+                 * __Read-only__ All public IPv4 address strings allocated to this gateway instance.
+                 */
+                readonly addresses?: Array<string>;
+                /**
+                 * The unique identifier of the attached NAT Gateway instance.
+                 */
+                id: number;
+                /**
+                 * __Read-only__ The user-defined display label for the assigned NAT Gateway.
+                 */
+                readonly label?: string;
+            } | null;
+            /**
+             * __Read-only__ NodeBalancers assigned to the VPC Subnet.
              */
             readonly nodebalancers: Array<{
                 /**
@@ -89757,7 +91323,7 @@ export type GetVpcResponses = {
              */
             readonly updated: string | null;
             /**
-             * __Filterable__, __Read-only__ The network type for this VPC.
+             * __Read-only__ The network type for this VPC.
              *
              * - `regular`. Standard VPC network for typical compute instances and managed services.
              * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
@@ -89794,13 +91360,14 @@ export type PutVpcData = {
          * - When creating a VPC, if `ipv4` is `null` or omitted, the system applies the VPC's default ranges.
          * - When updating a VPC, if `ipv4` is `null` or omitted, existing ranges remain unchanged.
          * - If provided, the array must contain at least one range.
+         * - All ranges must fall within RFC 1918 private address space (`10.0.0.0/8`, `172.16.0.0/12`, or `192.168.0.0/17`).
          * - A single VPC can be configured with a maximum of 30 distinct IPv4 ranges.
-         * - Ranges can be defined with a prefix length anywhere from `/5` to `/30`.
-         * - Ranges must be unique and must not overlap with restricted ranges defined in `forbidden_ipv4_ranges`.
+         * - Ranges can be defined with a prefix length anywhere from `/8` to `/30`.
+         * - Ranges must be unique and must not overlap with restricted ranges defined in `forbidden_ipv4_ranges` (such as `192.168.128.0/17`).
          * - Ranges must be provided in canonical format with no host bits set. For example, `10.0.0.0/8` is valid, but `10.1.0.0/8` is rejected.
          * - Ranges must be fully aggregated. Overlapping ranges or sub-ranges already contained within a larger prefix are not allowed. For example, you can't provide both `10.0.0.0/8` and `10.1.0.0/24`.
          * - All subnet ranges must be contained within these VPC IPv4 ranges.
-         * - Changing the ranges for a VPC with Linodes is subject to a 15 minute cooldown measured from the last VPC update.
+         * - Changing the ranges for a VPC with Linodes is subject to a 15-minute cooldown measured from the last VPC update.
          */
         ipv4?: Array<{
             /**
@@ -89871,13 +91438,14 @@ export type PutVpcResponses = {
          * - When creating a VPC, if `ipv4` is `null` or omitted, the system applies the VPC's default ranges.
          * - When updating a VPC, if `ipv4` is `null` or omitted, existing ranges remain unchanged.
          * - If provided, the array must contain at least one range.
+         * - All ranges must fall within RFC 1918 private address space (`10.0.0.0/8`, `172.16.0.0/12`, or `192.168.0.0/17`).
          * - A single VPC can be configured with a maximum of 30 distinct IPv4 ranges.
-         * - Ranges can be defined with a prefix length anywhere from `/5` to `/30`.
-         * - Ranges must be unique and must not overlap with restricted ranges defined in `forbidden_ipv4_ranges`.
+         * - Ranges can be defined with a prefix length anywhere from `/8` to `/30`.
+         * - Ranges must be unique and must not overlap with restricted ranges defined in `forbidden_ipv4_ranges` (such as `192.168.128.0/17`).
          * - Ranges must be provided in canonical format with no host bits set. For example, `10.0.0.0/8` is valid, but `10.1.0.0/8` is rejected.
          * - Ranges must be fully aggregated. Overlapping ranges or sub-ranges already contained within a larger prefix are not allowed. For example, you can't provide both `10.0.0.0/8` and `10.1.0.0/24`.
          * - All subnet ranges must be contained within these VPC IPv4 ranges.
-         * - Changing the ranges for a VPC with Linodes is subject to a 15 minute cooldown measured from the last VPC update.
+         * - Changing the ranges for a VPC with Linodes is subject to a 15-minute cooldown measured from the last VPC update.
          */
         ipv4: Array<{
             /**
@@ -89927,7 +91495,7 @@ export type PutVpcResponses = {
              */
             readonly created: string;
             /**
-             * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+             * __Read-only__ Managed databases assigned to the VPC Subnet.
              */
             readonly databases: Array<{
                 /**
@@ -89943,13 +91511,13 @@ export type PutVpcResponses = {
                  */
                 readonly ipv6_ranges: Array<{
                     /**
-                     * The IPv6 address range in CIDR notation.
+                     * An IPv6 address range in CIDR notation.
                      */
                     range: string;
-                }>;
+                }> | null;
             }>;
             /**
-             * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+             * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
              */
             readonly id: number;
             /**
@@ -89958,24 +91526,22 @@ export type PutVpcResponses = {
              * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
              * - Allowed prefix lengths: 1-29.
              * - The range must not overlap with 192.168.128.0/17.
-             * - The range must not overlap with other Subnets on the same VPC.
+             * - The range must not overlap with other subnets on the same VPC.
              */
             ipv4: string;
             /**
-             * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+             * __Filterable__ The VPC subnet's label, for display purposes only.
              *
              * - Must be unique among the VPC's subnets.
              * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
              */
             label: string;
             /**
-             * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-             *
-             * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+             * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
              */
             readonly linodes: Array<{
                 /**
-                 * ID of a Linode assigned to the VPC Subnet.
+                 * ID of a Linode assigned to the VPC subnet.
                  */
                 id: number;
                 /**
@@ -89983,7 +91549,7 @@ export type PutVpcResponses = {
                  */
                 interfaces: Array<{
                     /**
-                     * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                     * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                      */
                     active: boolean;
                     /**
@@ -89997,7 +91563,7 @@ export type PutVpcResponses = {
                 }>;
             }>;
             /**
-             * Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+             * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
              */
             natgateway: {
                 /**
@@ -90014,7 +91580,7 @@ export type PutVpcResponses = {
                 readonly label?: string;
             } | null;
             /**
-             * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+             * __Read-only__ NodeBalancers assigned to the VPC Subnet.
              */
             readonly nodebalancers: Array<{
                 /**
@@ -90040,7 +91606,7 @@ export type PutVpcResponses = {
              */
             readonly updated: string | null;
             /**
-             * __Filterable__, __Read-only__ The network type for this VPC.
+             * __Read-only__ The network type for this VPC.
              *
              * - `regular`. Standard VPC network for typical compute instances and managed services.
              * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
@@ -90177,7 +91743,7 @@ export type PutVpcResponses = {
              */
             readonly created: string;
             /**
-             * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+             * __Read-only__ Managed databases assigned to the VPC Subnet.
              */
             readonly databases: Array<{
                 /**
@@ -90196,10 +91762,10 @@ export type PutVpcResponses = {
                      * An IPv6 address range in CIDR notation.
                      */
                     range: string;
-                } | null>;
+                }> | null;
             }>;
             /**
-             * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+             * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
              */
             readonly id: number;
             /**
@@ -90208,7 +91774,7 @@ export type PutVpcResponses = {
              * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
              * - Allowed prefix lengths: 1-29.
              * - The range must not overlap with 192.168.128.0/17.
-             * - The range must not overlap with other Subnets on the same VPC.
+             * - The range must not overlap with other subnets on the same VPC.
              */
             ipv4: string;
             /**
@@ -90238,20 +91804,18 @@ export type PutVpcResponses = {
                 range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
             }>;
             /**
-             * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+             * __Filterable__ The VPC subnet's label, for display purposes only.
              *
              * - Must be unique among the VPC's subnets.
-             * - Can only contain alphanumeric characters and non-consecutive dashes (`-`).
+             * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
              */
             label: string;
             /**
-             * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-             *
-             * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+             * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
              */
             readonly linodes: Array<{
                 /**
-                 * ID of a Linode assigned to the VPC Subnet.
+                 * ID of a Linode assigned to the VPC subnet.
                  */
                 id: number;
                 /**
@@ -90259,7 +91823,7 @@ export type PutVpcResponses = {
                  */
                 interfaces: Array<{
                     /**
-                     * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                     * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                      */
                     active: boolean;
                     /**
@@ -90273,7 +91837,24 @@ export type PutVpcResponses = {
                 }>;
             }>;
             /**
-             * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+             * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+             */
+            natgateway: {
+                /**
+                 * __Read-only__ All public IPv4 address strings allocated to this gateway instance.
+                 */
+                readonly addresses?: Array<string>;
+                /**
+                 * The unique identifier of the attached NAT Gateway instance.
+                 */
+                id: number;
+                /**
+                 * __Read-only__ The user-defined display label for the assigned NAT Gateway.
+                 */
+                readonly label?: string;
+            } | null;
+            /**
+             * __Read-only__ NodeBalancers assigned to the VPC Subnet.
              */
             readonly nodebalancers: Array<{
                 /**
@@ -90299,7 +91880,7 @@ export type PutVpcResponses = {
              */
             readonly updated: string | null;
             /**
-             * __Filterable__, __Read-only__ The network type for this VPC.
+             * __Read-only__ The network type for this VPC.
              *
              * - `regular`. Standard VPC network for typical compute instances and managed services.
              * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
@@ -90384,6 +91965,9 @@ export type GetVpcIpsResponses = {
          */
         readonly results: number;
     } & {
+        /**
+         * VPC IP addresses returned for the request.
+         */
         data?: Array<{
             /**
              * __Filterable__, __Read-only__ Returns `true` if the VPC interface is in use.
@@ -90422,7 +92006,7 @@ export type GetVpcIpsResponses = {
              */
             readonly nat_1_1: string | null;
             /**
-             * Information about the NAT Gateway associated with this VPC IP address's subnet. Returns `null` if the IP address doesn't belong to a subnet assigned to a NAT Gateway.
+             * __Beta__ Information about the NAT Gateway associated with this VPC IP address's subnet. Returns `null` if the IP address doesn't belong to a subnet assigned to a NAT Gateway.
              */
             natgateway: {
                 /**
@@ -90526,6 +92110,9 @@ export type GetVpcIpv6sResponses = {
          */
         readonly results: number;
     } & {
+        /**
+         * VPC IP addresses returned for the request.
+         */
         data?: Array<{
             /**
              * __Filterable__, __Read-only__ Indicates if the VPC interface is in use.
@@ -90684,7 +92271,7 @@ export type GetVpcSubnetsResponses = {
              */
             readonly created: string;
             /**
-             * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+             * __Read-only__ Managed databases assigned to the VPC Subnet.
              */
             readonly databases: Array<{
                 /**
@@ -90700,13 +92287,13 @@ export type GetVpcSubnetsResponses = {
                  */
                 readonly ipv6_ranges: Array<{
                     /**
-                     * The IPv6 address range in CIDR notation.
+                     * An IPv6 address range in CIDR notation.
                      */
                     range: string;
-                }>;
+                }> | null;
             }>;
             /**
-             * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+             * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
              */
             readonly id: number;
             /**
@@ -90715,24 +92302,22 @@ export type GetVpcSubnetsResponses = {
              * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
              * - Allowed prefix lengths: 1-29.
              * - The range must not overlap with 192.168.128.0/17.
-             * - The range must not overlap with other Subnets on the same VPC.
+             * - The range must not overlap with other subnets on the same VPC.
              */
             ipv4: string;
             /**
-             * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+             * __Filterable__ The VPC subnet's label, for display purposes only.
              *
              * - Must be unique among the VPC's subnets.
              * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
              */
             label: string;
             /**
-             * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-             *
-             * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+             * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
              */
             readonly linodes: Array<{
                 /**
-                 * ID of a Linode assigned to the VPC Subnet.
+                 * ID of a Linode assigned to the VPC subnet.
                  */
                 id: number;
                 /**
@@ -90740,7 +92325,7 @@ export type GetVpcSubnetsResponses = {
                  */
                 interfaces: Array<{
                     /**
-                     * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                     * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                      */
                     active: boolean;
                     /**
@@ -90754,7 +92339,7 @@ export type GetVpcSubnetsResponses = {
                 }>;
             }>;
             /**
-             * Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+             * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
              */
             natgateway: {
                 /**
@@ -90771,7 +92356,7 @@ export type GetVpcSubnetsResponses = {
                 readonly label?: string;
             } | null;
             /**
-             * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+             * __Read-only__ NodeBalancers assigned to the VPC Subnet.
              */
             readonly nodebalancers: Array<{
                 /**
@@ -90797,7 +92382,7 @@ export type GetVpcSubnetsResponses = {
              */
             readonly updated: string | null;
             /**
-             * __Filterable__, __Read-only__ The network type for this VPC.
+             * __Read-only__ The network type for this VPC.
              *
              * - `regular`. Standard VPC network for typical compute instances and managed services.
              * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
@@ -90934,7 +92519,7 @@ export type GetVpcSubnetsResponses = {
              */
             readonly created: string;
             /**
-             * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+             * __Read-only__ Managed databases assigned to the VPC Subnet.
              */
             readonly databases: Array<{
                 /**
@@ -90953,10 +92538,10 @@ export type GetVpcSubnetsResponses = {
                      * An IPv6 address range in CIDR notation.
                      */
                     range: string;
-                } | null>;
+                }> | null;
             }>;
             /**
-             * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+             * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
              */
             readonly id: number;
             /**
@@ -90965,7 +92550,7 @@ export type GetVpcSubnetsResponses = {
              * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
              * - Allowed prefix lengths: 1-29.
              * - The range must not overlap with 192.168.128.0/17.
-             * - The range must not overlap with other Subnets on the same VPC.
+             * - The range must not overlap with other subnets on the same VPC.
              */
             ipv4: string;
             /**
@@ -90995,20 +92580,18 @@ export type GetVpcSubnetsResponses = {
                 range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
             }>;
             /**
-             * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+             * __Filterable__ The VPC subnet's label, for display purposes only.
              *
              * - Must be unique among the VPC's subnets.
-             * - Can only contain alphanumeric characters and non-consecutive dashes (`-`).
+             * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
              */
             label: string;
             /**
-             * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-             *
-             * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+             * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
              */
             readonly linodes: Array<{
                 /**
-                 * ID of a Linode assigned to the VPC Subnet.
+                 * ID of a Linode assigned to the VPC subnet.
                  */
                 id: number;
                 /**
@@ -91016,7 +92599,7 @@ export type GetVpcSubnetsResponses = {
                  */
                 interfaces: Array<{
                     /**
-                     * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                     * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                      */
                     active: boolean;
                     /**
@@ -91030,7 +92613,24 @@ export type GetVpcSubnetsResponses = {
                 }>;
             }>;
             /**
-             * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+             * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+             */
+            natgateway: {
+                /**
+                 * __Read-only__ All public IPv4 address strings allocated to this gateway instance.
+                 */
+                readonly addresses?: Array<string>;
+                /**
+                 * The unique identifier of the attached NAT Gateway instance.
+                 */
+                id: number;
+                /**
+                 * __Read-only__ The user-defined display label for the assigned NAT Gateway.
+                 */
+                readonly label?: string;
+            } | null;
+            /**
+             * __Read-only__ NodeBalancers assigned to the VPC Subnet.
              */
             readonly nodebalancers: Array<{
                 /**
@@ -91056,7 +92656,7 @@ export type GetVpcSubnetsResponses = {
              */
             readonly updated: string | null;
             /**
-             * __Filterable__, __Read-only__ The network type for this VPC.
+             * __Read-only__ The network type for this VPC.
              *
              * - `regular`. Standard VPC network for typical compute instances and managed services.
              * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
@@ -91079,20 +92679,33 @@ export type PostVpcSubnetData = {
          * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
          * - Allowed prefix lengths: 1-29.
          * - The range must not overlap with 192.168.128.0/17.
-         * - The range must not overlap with other Subnets on the same VPC.
+         * - The range must not overlap with other subnets on the same VPC.
          */
         ipv4: string;
         /**
-         * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+         * __Filterable__ The VPC subnet's label, for display purposes only.
          *
          * - Must be unique among the VPC's subnets.
          * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
          */
         label: string;
         /**
-         * The unique identifier of the attached NAT Gateway instance.
+         * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
          */
-        natgateway?: number;
+        natgateway?: {
+            /**
+             * __Read-only__ All public IPv4 address strings allocated to this gateway instance.
+             */
+            readonly addresses?: Array<string>;
+            /**
+             * The unique identifier of the attached NAT Gateway instance.
+             */
+            id: number;
+            /**
+             * __Read-only__ The user-defined display label for the assigned NAT Gateway.
+             */
+            readonly label?: string;
+        } | null;
     } | {
         /**
          * The IPv6 prefix for the subnet of a `regular` VPC. Options include:
@@ -91134,7 +92747,7 @@ export type PostVpcSubnetData = {
          * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
          * - Allowed prefix lengths: 1-29.
          * - The range must not overlap with 192.168.128.0/17.
-         * - The range must not overlap with other Subnets on the same VPC.
+         * - The range must not overlap with other subnets on the same VPC.
          */
         ipv4: string;
         /**
@@ -91164,12 +92777,29 @@ export type PostVpcSubnetData = {
             range?: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
         }>;
         /**
-         * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+         * __Filterable__ The VPC subnet's label, for display purposes only.
          *
          * - Must be unique among the VPC's subnets.
-         * - Can only contain alphanumeric characters and non-consecutive dashes (`-`).
+         * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
          */
         label: string;
+        /**
+         * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+         */
+        natgateway?: {
+            /**
+             * __Read-only__ All public IPv4 address strings allocated to this gateway instance.
+             */
+            readonly addresses?: Array<string>;
+            /**
+             * The unique identifier of the attached NAT Gateway instance.
+             */
+            id: number;
+            /**
+             * __Read-only__ The user-defined display label for the assigned NAT Gateway.
+             */
+            readonly label?: string;
+        } | null;
     };
     path: {
         /**
@@ -91214,7 +92844,7 @@ export type PostVpcSubnetResponses = {
          */
         readonly created: string;
         /**
-         * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+         * __Read-only__ Managed databases assigned to the VPC Subnet.
          */
         readonly databases: Array<{
             /**
@@ -91230,13 +92860,13 @@ export type PostVpcSubnetResponses = {
              */
             readonly ipv6_ranges: Array<{
                 /**
-                 * The IPv6 address range in CIDR notation.
+                 * An IPv6 address range in CIDR notation.
                  */
                 range: string;
-            }>;
+            }> | null;
         }>;
         /**
-         * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+         * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
          */
         readonly id: number;
         /**
@@ -91245,24 +92875,22 @@ export type PostVpcSubnetResponses = {
          * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
          * - Allowed prefix lengths: 1-29.
          * - The range must not overlap with 192.168.128.0/17.
-         * - The range must not overlap with other Subnets on the same VPC.
+         * - The range must not overlap with other subnets on the same VPC.
          */
         ipv4: string;
         /**
-         * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+         * __Filterable__ The VPC subnet's label, for display purposes only.
          *
          * - Must be unique among the VPC's subnets.
          * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
          */
         label: string;
         /**
-         * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-         *
-         * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+         * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
          */
         readonly linodes: Array<{
             /**
-             * ID of a Linode assigned to the VPC Subnet.
+             * ID of a Linode assigned to the VPC subnet.
              */
             id: number;
             /**
@@ -91270,7 +92898,7 @@ export type PostVpcSubnetResponses = {
              */
             interfaces: Array<{
                 /**
-                 * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                 * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                  */
                 active: boolean;
                 /**
@@ -91284,7 +92912,7 @@ export type PostVpcSubnetResponses = {
             }>;
         }>;
         /**
-         * Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+         * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
          */
         natgateway: {
             /**
@@ -91301,7 +92929,7 @@ export type PostVpcSubnetResponses = {
             readonly label?: string;
         } | null;
         /**
-         * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+         * __Read-only__ NodeBalancers assigned to the VPC Subnet.
          */
         readonly nodebalancers: Array<{
             /**
@@ -91327,7 +92955,7 @@ export type PostVpcSubnetResponses = {
          */
         readonly updated: string | null;
         /**
-         * __Filterable__, __Read-only__ The network type for this VPC.
+         * __Read-only__ The network type for this VPC.
          *
          * - `regular`. Standard VPC network for typical compute instances and managed services.
          * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
@@ -91464,7 +93092,7 @@ export type PostVpcSubnetResponses = {
          */
         readonly created: string;
         /**
-         * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+         * __Read-only__ Managed databases assigned to the VPC Subnet.
          */
         readonly databases: Array<{
             /**
@@ -91483,10 +93111,10 @@ export type PostVpcSubnetResponses = {
                  * An IPv6 address range in CIDR notation.
                  */
                 range: string;
-            } | null>;
+            }> | null;
         }>;
         /**
-         * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+         * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
          */
         readonly id: number;
         /**
@@ -91495,7 +93123,7 @@ export type PostVpcSubnetResponses = {
          * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
          * - Allowed prefix lengths: 1-29.
          * - The range must not overlap with 192.168.128.0/17.
-         * - The range must not overlap with other Subnets on the same VPC.
+         * - The range must not overlap with other subnets on the same VPC.
          */
         ipv4: string;
         /**
@@ -91525,20 +93153,18 @@ export type PostVpcSubnetResponses = {
             range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
         }>;
         /**
-         * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+         * __Filterable__ The VPC subnet's label, for display purposes only.
          *
          * - Must be unique among the VPC's subnets.
-         * - Can only contain alphanumeric characters and non-consecutive dashes (`-`).
+         * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
          */
         label: string;
         /**
-         * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-         *
-         * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+         * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
          */
         readonly linodes: Array<{
             /**
-             * ID of a Linode assigned to the VPC Subnet.
+             * ID of a Linode assigned to the VPC subnet.
              */
             id: number;
             /**
@@ -91546,7 +93172,7 @@ export type PostVpcSubnetResponses = {
              */
             interfaces: Array<{
                 /**
-                 * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                 * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                  */
                 active: boolean;
                 /**
@@ -91560,7 +93186,24 @@ export type PostVpcSubnetResponses = {
             }>;
         }>;
         /**
-         * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+         * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+         */
+        natgateway: {
+            /**
+             * __Read-only__ All public IPv4 address strings allocated to this gateway instance.
+             */
+            readonly addresses?: Array<string>;
+            /**
+             * The unique identifier of the attached NAT Gateway instance.
+             */
+            id: number;
+            /**
+             * __Read-only__ The user-defined display label for the assigned NAT Gateway.
+             */
+            readonly label?: string;
+        } | null;
+        /**
+         * __Read-only__ NodeBalancers assigned to the VPC Subnet.
          */
         readonly nodebalancers: Array<{
             /**
@@ -91586,7 +93229,7 @@ export type PostVpcSubnetResponses = {
          */
         readonly updated: string | null;
         /**
-         * __Filterable__, __Read-only__ The network type for this VPC.
+         * __Read-only__ The network type for this VPC.
          *
          * - `regular`. Standard VPC network for typical compute instances and managed services.
          * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
@@ -91696,7 +93339,7 @@ export type GetVpcSubnetResponses = {
          */
         readonly created: string;
         /**
-         * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+         * __Read-only__ Managed databases assigned to the VPC Subnet.
          */
         readonly databases: Array<{
             /**
@@ -91712,13 +93355,13 @@ export type GetVpcSubnetResponses = {
              */
             readonly ipv6_ranges: Array<{
                 /**
-                 * The IPv6 address range in CIDR notation.
+                 * An IPv6 address range in CIDR notation.
                  */
                 range: string;
-            }>;
+            }> | null;
         }>;
         /**
-         * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+         * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
          */
         readonly id: number;
         /**
@@ -91727,24 +93370,22 @@ export type GetVpcSubnetResponses = {
          * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
          * - Allowed prefix lengths: 1-29.
          * - The range must not overlap with 192.168.128.0/17.
-         * - The range must not overlap with other Subnets on the same VPC.
+         * - The range must not overlap with other subnets on the same VPC.
          */
         ipv4: string;
         /**
-         * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+         * __Filterable__ The VPC subnet's label, for display purposes only.
          *
          * - Must be unique among the VPC's subnets.
          * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
          */
         label: string;
         /**
-         * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-         *
-         * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+         * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
          */
         readonly linodes: Array<{
             /**
-             * ID of a Linode assigned to the VPC Subnet.
+             * ID of a Linode assigned to the VPC subnet.
              */
             id: number;
             /**
@@ -91752,7 +93393,7 @@ export type GetVpcSubnetResponses = {
              */
             interfaces: Array<{
                 /**
-                 * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                 * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                  */
                 active: boolean;
                 /**
@@ -91766,7 +93407,7 @@ export type GetVpcSubnetResponses = {
             }>;
         }>;
         /**
-         * Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+         * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
          */
         natgateway: {
             /**
@@ -91783,7 +93424,7 @@ export type GetVpcSubnetResponses = {
             readonly label?: string;
         } | null;
         /**
-         * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+         * __Read-only__ NodeBalancers assigned to the VPC Subnet.
          */
         readonly nodebalancers: Array<{
             /**
@@ -91809,7 +93450,7 @@ export type GetVpcSubnetResponses = {
          */
         readonly updated: string | null;
         /**
-         * __Filterable__, __Read-only__ The network type for this VPC.
+         * __Read-only__ The network type for this VPC.
          *
          * - `regular`. Standard VPC network for typical compute instances and managed services.
          * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
@@ -91946,7 +93587,7 @@ export type GetVpcSubnetResponses = {
          */
         readonly created: string;
         /**
-         * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+         * __Read-only__ Managed databases assigned to the VPC Subnet.
          */
         readonly databases: Array<{
             /**
@@ -91965,10 +93606,10 @@ export type GetVpcSubnetResponses = {
                  * An IPv6 address range in CIDR notation.
                  */
                 range: string;
-            } | null>;
+            }> | null;
         }>;
         /**
-         * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+         * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
          */
         readonly id: number;
         /**
@@ -91977,7 +93618,7 @@ export type GetVpcSubnetResponses = {
          * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
          * - Allowed prefix lengths: 1-29.
          * - The range must not overlap with 192.168.128.0/17.
-         * - The range must not overlap with other Subnets on the same VPC.
+         * - The range must not overlap with other subnets on the same VPC.
          */
         ipv4: string;
         /**
@@ -92007,20 +93648,18 @@ export type GetVpcSubnetResponses = {
             range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
         }>;
         /**
-         * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+         * __Filterable__ The VPC subnet's label, for display purposes only.
          *
          * - Must be unique among the VPC's subnets.
-         * - Can only contain alphanumeric characters and non-consecutive dashes (`-`).
+         * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
          */
         label: string;
         /**
-         * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-         *
-         * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+         * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
          */
         readonly linodes: Array<{
             /**
-             * ID of a Linode assigned to the VPC Subnet.
+             * ID of a Linode assigned to the VPC subnet.
              */
             id: number;
             /**
@@ -92028,7 +93667,7 @@ export type GetVpcSubnetResponses = {
              */
             interfaces: Array<{
                 /**
-                 * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                 * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                  */
                 active: boolean;
                 /**
@@ -92042,7 +93681,24 @@ export type GetVpcSubnetResponses = {
             }>;
         }>;
         /**
-         * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+         * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+         */
+        natgateway: {
+            /**
+             * __Read-only__ All public IPv4 address strings allocated to this gateway instance.
+             */
+            readonly addresses?: Array<string>;
+            /**
+             * The unique identifier of the attached NAT Gateway instance.
+             */
+            id: number;
+            /**
+             * __Read-only__ The user-defined display label for the assigned NAT Gateway.
+             */
+            readonly label?: string;
+        } | null;
+        /**
+         * __Read-only__ NodeBalancers assigned to the VPC Subnet.
          */
         readonly nodebalancers: Array<{
             /**
@@ -92068,7 +93724,7 @@ export type GetVpcSubnetResponses = {
          */
         readonly updated: string | null;
         /**
-         * __Filterable__, __Read-only__ The network type for this VPC.
+         * __Read-only__ The network type for this VPC.
          *
          * - `regular`. Standard VPC network for typical compute instances and managed services.
          * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
@@ -92085,16 +93741,29 @@ export type PutVpcSubnetData = {
      */
     body: {
         /**
-         * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+         * __Filterable__ The VPC subnet's label, for display purposes only.
          *
          * - Must be unique among the VPC's subnets.
-         * - Can only contain alphanumeric characters and non-consecutive dashes (`-`).
+         * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
          */
         label?: string;
         /**
-         * The unique identifier of the attached NAT Gateway instance.
+         * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
          */
-        natgateway?: number;
+        natgateway?: {
+            /**
+             * __Read-only__ All public IPv4 address strings allocated to this gateway instance.
+             */
+            readonly addresses?: Array<string>;
+            /**
+             * The unique identifier of the attached NAT Gateway instance.
+             */
+            id: number;
+            /**
+             * __Read-only__ The user-defined display label for the assigned NAT Gateway.
+             */
+            readonly label?: string;
+        } | null;
     };
     path: {
         /**
@@ -92143,7 +93812,7 @@ export type PutVpcSubnetResponses = {
          */
         readonly created: string;
         /**
-         * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+         * __Read-only__ Managed databases assigned to the VPC Subnet.
          */
         readonly databases: Array<{
             /**
@@ -92159,13 +93828,13 @@ export type PutVpcSubnetResponses = {
              */
             readonly ipv6_ranges: Array<{
                 /**
-                 * The IPv6 address range in CIDR notation.
+                 * An IPv6 address range in CIDR notation.
                  */
                 range: string;
-            }>;
+            }> | null;
         }>;
         /**
-         * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+         * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
          */
         readonly id: number;
         /**
@@ -92174,24 +93843,22 @@ export type PutVpcSubnetResponses = {
          * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
          * - Allowed prefix lengths: 1-29.
          * - The range must not overlap with 192.168.128.0/17.
-         * - The range must not overlap with other Subnets on the same VPC.
+         * - The range must not overlap with other subnets on the same VPC.
          */
         ipv4: string;
         /**
-         * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+         * __Filterable__ The VPC subnet's label, for display purposes only.
          *
          * - Must be unique among the VPC's subnets.
          * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
          */
         label: string;
         /**
-         * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-         *
-         * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+         * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
          */
         readonly linodes: Array<{
             /**
-             * ID of a Linode assigned to the VPC Subnet.
+             * ID of a Linode assigned to the VPC subnet.
              */
             id: number;
             /**
@@ -92199,7 +93866,7 @@ export type PutVpcSubnetResponses = {
              */
             interfaces: Array<{
                 /**
-                 * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                 * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                  */
                 active: boolean;
                 /**
@@ -92213,7 +93880,7 @@ export type PutVpcSubnetResponses = {
             }>;
         }>;
         /**
-         * Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+         * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
          */
         natgateway: {
             /**
@@ -92230,7 +93897,7 @@ export type PutVpcSubnetResponses = {
             readonly label?: string;
         } | null;
         /**
-         * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+         * __Read-only__ NodeBalancers assigned to the VPC Subnet.
          */
         readonly nodebalancers: Array<{
             /**
@@ -92256,7 +93923,7 @@ export type PutVpcSubnetResponses = {
          */
         readonly updated: string | null;
         /**
-         * __Filterable__, __Read-only__ The network type for this VPC.
+         * __Read-only__ The network type for this VPC.
          *
          * - `regular`. Standard VPC network for typical compute instances and managed services.
          * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.
@@ -92393,7 +94060,7 @@ export type PutVpcSubnetResponses = {
          */
         readonly created: string;
         /**
-         * __Read-only__ An array of managed databases assigned to the VPC Subnet.
+         * __Read-only__ Managed databases assigned to the VPC Subnet.
          */
         readonly databases: Array<{
             /**
@@ -92412,10 +94079,10 @@ export type PutVpcSubnetResponses = {
                  * An IPv6 address range in CIDR notation.
                  */
                 range: string;
-            } | null>;
+            }> | null;
         }>;
         /**
-         * __Filterable__, __Read-only__ The unique ID of the VPC Subnet.
+         * __Filterable__, __Read-only__ The unique ID of the VPC subnet.
          */
         readonly id: number;
         /**
@@ -92424,7 +94091,7 @@ export type PutVpcSubnetResponses = {
          * - The range must belong to a private address space as defined in [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918).
          * - Allowed prefix lengths: 1-29.
          * - The range must not overlap with 192.168.128.0/17.
-         * - The range must not overlap with other Subnets on the same VPC.
+         * - The range must not overlap with other subnets on the same VPC.
          */
         ipv4: string;
         /**
@@ -92454,20 +94121,18 @@ export type PutVpcSubnetResponses = {
             range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
         }>;
         /**
-         * __Filterable__ The VPC subnet's unique label that is used as an identifier for the VPC subnet.
+         * __Filterable__ The VPC subnet's label, for display purposes only.
          *
          * - Must be unique among the VPC's subnets.
-         * - Can only contain alphanumeric characters and non-consecutive dashes (`-`).
+         * - Can only contain ASCII letters, numbers, and dashes (`-`). You can't use two consecutive dashes (`--`).
          */
         label: string;
         /**
-         * __Read-only__ An array of Linode IDs assigned to the VPC Subnet.
-         *
-         * A Linode is assigned to a VPC Subnet if it has a Configuration Profile with a `vpc` purpose interface with the subnet's `subnet_id`. Even if the Configuration Profile is not active, meaning the Linode does not have access to the Subnet, the Linode still appears in this array.
+         * __Read-only__ An array of Linode IDs assigned to the VPC subnet.
          */
         readonly linodes: Array<{
             /**
-             * ID of a Linode assigned to the VPC Subnet.
+             * ID of a Linode assigned to the VPC subnet.
              */
             id: number;
             /**
@@ -92475,7 +94140,7 @@ export type PutVpcSubnetResponses = {
              */
             interfaces: Array<{
                 /**
-                 * Returns `true` if the Interface is in use, meaning that the Linode was powered on using the Configuration Profile to which the Interface belongs. Otherwise returns `false`.
+                 * Returns `true` if the interface is in use, meaning that the Linode was powered on using the configuration profile to which the interface belongs. Otherwise returns `false`.
                  */
                 active: boolean;
                 /**
@@ -92489,7 +94154,24 @@ export type PutVpcSubnetResponses = {
             }>;
         }>;
         /**
-         * __Read-only__ An array of NodeBalancers assigned to the VPC Subnet.
+         * __Beta__ Information about the NAT Gateway attached to this interface's subnet. This field returns `null` if no NAT Gateway is attached to the subnet.
+         */
+        natgateway: {
+            /**
+             * __Read-only__ All public IPv4 address strings allocated to this gateway instance.
+             */
+            readonly addresses?: Array<string>;
+            /**
+             * The unique identifier of the attached NAT Gateway instance.
+             */
+            id: number;
+            /**
+             * __Read-only__ The user-defined display label for the assigned NAT Gateway.
+             */
+            readonly label?: string;
+        } | null;
+        /**
+         * __Read-only__ NodeBalancers assigned to the VPC Subnet.
          */
         readonly nodebalancers: Array<{
             /**
@@ -92515,7 +94197,7 @@ export type PutVpcSubnetResponses = {
          */
         readonly updated: string | null;
         /**
-         * __Filterable__, __Read-only__ The network type for this VPC.
+         * __Read-only__ The network type for this VPC.
          *
          * - `regular`. Standard VPC network for typical compute instances and managed services.
          * - `rdma`. High-speed network dedicated strictly to GPUDirect RDMA clusters.

@@ -1712,7 +1712,7 @@ export const getTransfer = <ThrowOnError extends boolean = true>(options?: Optio
  *
  * > RBAC Identity and Access
  * >
- * > If Identity and Access is enabled on your account, the *restricted* users have the `account_admin` role and *restricted* users have [specific roles assigned to them](https://techdocs.akamai.com/linode-api/reference/get-iam-users-role-permissions). To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
+ * > If Identity and Access is enabled on your account, *unrestricted* users have the `account_admin` role and *restricted* users have [specific roles assigned to them](https://techdocs.akamai.com/linode-api/reference/get-iam-users-role-permissions). To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
  *
  *
  * **Permissions and scopes**
@@ -1747,7 +1747,7 @@ export const getUsers = <ThrowOnError extends boolean = true>(options?: Options<
  *
  * > RBAC Identity and Access
  * >
- * > If Identity and Access is enabled on your account, the *restricted* user is assigned the `account_admin` role and for *restricted* users you need follow this operation with [assigning roles to the user](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions). To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
+ * > If Identity and Access is enabled on your account, *unrestricted* users are assigned the `account_admin` role. For *restricted* users, run this operation before [assigning roles to the user](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions). To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
  *
  *
  * **Permissions and scopes**
@@ -1834,7 +1834,7 @@ export const getUser = <ThrowOnError extends boolean = true>(options: Options<Ge
  *
  * > RBAC Identity and Access
  * >
- * > If Identity and Access is enabled on your account, the *restricted* users have the `account_admin` role and *restricted* users have specific roles assigned to them. To update the role assignment, run the [Update a user's access level](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions) operation instead. To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
+ * > If Identity and Access is enabled on your account, *unrestricted* users have the `account_admin` role and *restricted* users have specific roles assigned to them. To update the role assignment, run the [Update a user's access level](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions) operation instead. To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
  *
  *
  * __Parent and child accounts__
@@ -1959,7 +1959,7 @@ export const getBetaProgram = <ThrowOnError extends boolean = true>(options: Opt
 /**
  * List Managed Databases engines
  *
- * Display all available Managed Databases engine types and versions. Use an engine's `id` to create a new Managed Databases instance.
+ * Display all available Managed Databases engine types and versions, and details on their availability. Use an engine's `id` to create a new Managed Databases instance.
  *
  *
  * **Permissions and scopes**
@@ -1979,7 +1979,7 @@ export const getDatabasesEngines = <ThrowOnError extends boolean = true>(options
 /**
  * Get a Managed Databases engine
  *
- * Display information for a single Managed Databases engine type and version. Run the [List Managed Databases engines](https://techdocs.akamai.com/linode-api/reference/get-databases-engines) operation and store the `id` for the applicable database engine.
+ * Display information for a single Managed Databases engine type, version, and its availability. Run the [List Managed Databases engines](https://techdocs.akamai.com/linode-api/reference/get-databases-engines) operation and store the `id` for the applicable database engine.
  *
  *
  * **Permissions and scopes**
@@ -5291,6 +5291,10 @@ export const getLinodeInstances = <ThrowOnError extends boolean = true>(options?
  *
  * - You can create a Linode in any available regions. Run the [List regions](https://techdocs.akamai.com/linode-api/reference/get-regions) operation to see what's available.
  *
+ * >
+ * >
+ * > We continuously evaluate our product and platform offerings to ensure we’re meeting the needs of our customers. After careful consideration, we’ve made the decision to retire the *Akamai Distributed Compute* regions, effective December 31, 2026. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
+ *
  * - You need to provide at least one authentication mechanism for disk access: a `root_pass`, `authorized_keys`, or `authorized_users`, with the latter two offering SSH protection.
  *
  * - To fight spam, Akamai restricts outbound connections on ports 25, 465, and 587 on all Linodes. For more information, see our guide on [Running a Mail Server](https://www.linode.com/docs/guides/running-a-mail-server/).
@@ -7909,7 +7913,7 @@ export const deleteLkeClusterNode = <ThrowOnError extends boolean = true>(option
  * - Roles: `lkecluster_viewer`
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
- * - Scopes: `lke:read_write`
+ * - Scopes: `lke:read_only`
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -8213,7 +8217,7 @@ export const deleteLkeServiceToken = <ThrowOnError extends boolean = true>(optio
 /**
  * List LKE Kubernetes versions (any tier)
  *
- * List LKE Kubernetes versions available for deployment to a Kubernetes cluster (any tier).
+ * __Beta__ List LKE Kubernetes versions available for deployment to a Kubernetes cluster (any tier).
  *
  *
  * **Permissions and scopes**
@@ -8238,7 +8242,7 @@ export const getLkeTiersVersions = <ThrowOnError extends boolean = true>(options
 /**
  * Get an LKE Kubernetes version (any tier)
  *
- * View an LKE Kubernetes version available for deployment to a Kubernetes cluster (any tier)
+ * __Beta__ View an LKE Kubernetes version available for deployment to a Kubernetes cluster (any tier).
  *
  *
  * **Permissions and scopes**
@@ -9435,7 +9439,7 @@ export const postNotificationChannel = <ThrowOnError extends boolean = true>(opt
  *
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
- * - Scopes: `monitor:read`
+ * - Scopes: `monitor:read_only`
  */
 export const verifyNotificationChannel = <ThrowOnError extends boolean = true>(options: Options<VerifyNotificationChannelData, ThrowOnError>) => (options.client ?? client).post<VerifyNotificationChannelResponses, VerifyNotificationChannelErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
@@ -10423,14 +10427,14 @@ export const getFirewalls = <ThrowOnError extends boolean = true>(options?: Opti
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postFirewalls = <ThrowOnError extends boolean = true>(options: Options<PostFirewallsData, ThrowOnError>) => (options.client ?? client).post<PostFirewallsResponses, PostFirewallsErrors, ThrowOnError, 'data'>({
+export const postFirewalls = <ThrowOnError extends boolean = true>(options?: Options<PostFirewallsData, ThrowOnError>) => (options?.client ?? client).post<PostFirewallsResponses, PostFirewallsErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'networking/firewalls',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options.headers
+        ...options?.headers
     }
 });
 
@@ -11468,7 +11472,7 @@ export const deleteIpv6Range = <ThrowOnError extends boolean = true>(options: Op
  *
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
- * - Scopes: `ips:read`
+ * - Scopes: `ips:read_only`
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -11482,7 +11486,7 @@ export const getIpv6Range = <ThrowOnError extends boolean = true>(options: Optio
 /**
  * List NAT Gateways
  *
- * Returns a list of NAT Gateways on your account.
+ * __Beta__ Returns a list of NAT Gateways on your account.
  *
  *
  * **Permissions and scopes**
@@ -11505,7 +11509,7 @@ export const getNatgateways = <ThrowOnError extends boolean = true>(options?: Op
 /**
  * Create a NAT Gateway
  *
- * Creates a NAT Gateway to let Linodes in a VPC connect to the public internet and receive responses, without allowing incoming connections from external hosts. NAT Gateway uses shared ports and allows multiple Linodes to share a single public IPv4 address (a *one-to-many NAT* setup).
+ * __Beta__ Creates a NAT Gateway to let Linodes in a VPC connect to the public internet and receive responses, without allowing incoming connections from external hosts. NAT Gateway uses shared ports and allows multiple Linodes to share a single public IPv4 address (a *one-to-many NAT* setup).
  *
  * Only `region` and `label` are required to create a NAT Gateway. Defaults are available and recommended for other fields.
  *
@@ -11534,7 +11538,7 @@ export const postNatgateways = <ThrowOnError extends boolean = true>(options: Op
 /**
  * Get NAT Gateway account settings
  *
- * Returns account-wide limits, capability rules, and sizing boundaries for your NAT Gateways.
+ * __Beta__ Returns account-wide limits, capability rules, and sizing boundaries for your NAT Gateways.
  *
  *
  * **Permissions and scopes**
@@ -11557,7 +11561,7 @@ export const getNatgatewaySettings = <ThrowOnError extends boolean = true>(optio
 /**
  * List NAT Gateway types
  *
- * Returns pricing and specifications for available NAT Gateway plans.
+ * __Beta__ Returns pricing and specifications for available NAT Gateway plans.
  *
  *
  * **Permissions and scopes**
@@ -11580,7 +11584,7 @@ export const getNatgatewayTypes = <ThrowOnError extends boolean = true>(options?
 /**
  * Delete a NAT Gateway
  *
- * Deletes a specified NAT Gateway from your account.
+ * __Beta__ Deletes a specified NAT Gateway from your account.
  *
  * The NAT Gateway must not be attached to any active VPC subnets. If it's currently handling traffic or attached, the deletion request fails.
  * - Upon deletion, any manually assigned, pre-reserved public IPv4 addresses are automatically detached but remain reserved in your account pool, generating a `reserved_ip_unassign` action.
@@ -11607,7 +11611,7 @@ export const deleteNatgateway = <ThrowOnError extends boolean = true>(options: O
 /**
  * Get a NAT Gateway
  *
- * Returns a NAT Gateway on your account.
+ * __Beta__ Returns a NAT Gateway on your account.
  *
  *
  * **Permissions and scopes**
@@ -11630,7 +11634,7 @@ export const getNatgateway = <ThrowOnError extends boolean = true>(options: Opti
 /**
  * Update NAT Gateway label
  *
- * Updates a NAT Gateway's label.
+ * __Beta__ Updates a NAT Gateway's label.
  *
  *
  * **Permissions and scopes**
@@ -11657,7 +11661,7 @@ export const putNatgateway = <ThrowOnError extends boolean = true>(options: Opti
 /**
  * List a NAT Gateway's IP addresses
  *
- * Returns a paginated list of all public IPv4 addresses currently assigned to the specified NAT Gateway.
+ * __Beta__ Returns a paginated list of all public IPv4 addresses currently assigned to the specified NAT Gateway.
  *
  *
  * **Permissions and scopes**
@@ -11680,7 +11684,7 @@ export const getNatgatewayAddresses = <ThrowOnError extends boolean = true>(opti
 /**
  * Add a NAT Gateway IP address
  *
- * Attaches a specific, pre-reserved public IPv4 address to an existing NAT Gateway.
+ * __Beta__ Attaches a specific, pre-reserved public IPv4 address to an existing NAT Gateway.
  *
  * - The NAT Gateway can't have autoscaling enabled (`use_autoscaling` must be `false`).
  * - The IP address you are adding must already be reserved in your account. It can't be in use by another service and it must be in the same region as the VPC.
@@ -11712,7 +11716,7 @@ export const postNatgatewayAddress = <ThrowOnError extends boolean = true>(optio
 /**
  * Remove a NAT Gateway IP address
  *
- * Removes a specific public IPv4 address from an existing NAT Gateway and returns it to your account's unassigned pool.
+ * __Beta__ Removes a specific public IPv4 address from an existing NAT Gateway and returns it to your account's unassigned pool.
  *
  * - The NAT Gateway must exist and can't have autoscaling enabled.
  * - The specified public IP address must be assigned to the targeted NAT Gateway.
@@ -11739,7 +11743,7 @@ export const deleteNatgatewayAddress = <ThrowOnError extends boolean = true>(opt
 /**
  * Get a NAT Gateway IP address
  *
- * Returns use, capacity and assignment information for a single public IPv4 address assigned to a specified NAT Gateway.
+ * __Beta__ Returns use, capacity and assignment information for a single public IPv4 address assigned to a specified NAT Gateway.
  *
  *
  * **Permissions and scopes**
@@ -11762,7 +11766,7 @@ export const getNatgatewayAddress = <ThrowOnError extends boolean = true>(option
 /**
  * List interfaces using a NAT Gateway IP
  *
- * Returns a paginated list of interfaces actively using this specific public NAT IP address.
+ * __Beta__ Returns a paginated list of interfaces actively using this specific public NAT IP address.
  *
  *
  * **Permissions and scopes**
@@ -11785,7 +11789,7 @@ export const getNatgatewayAddressInterfaces = <ThrowOnError extends boolean = tr
 /**
  * List NAT Gateway interfaces
  *
- * Returns a list of network interfaces assigned to the specified NAT Gateway.
+ * __Beta__ Returns a list of network interfaces assigned to the specified NAT Gateway.
  *
  *
  * **Permissions and scopes**
@@ -14741,6 +14745,10 @@ export const putPersonalAccessToken = <ThrowOnError extends boolean = true>(opti
  *
  * Lists the regions available for Linode services. Not all services are guaranteed to be available in all regions.
  *
+ * >
+ * >
+ * > We continuously evaluate our product and platform offerings to ensure we’re meeting the needs of our customers. After careful consideration, we’ve made the decision to retire the *Akamai Distributed Compute* regions, effective December 31, 2026. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
+ *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getRegions = <ThrowOnError extends boolean = true>(options?: Options<GetRegionsData, ThrowOnError>) => (options?.client ?? client).get<GetRegionsResponses, GetRegionsErrors, ThrowOnError, 'data'>({
@@ -14753,6 +14761,10 @@ export const getRegions = <ThrowOnError extends boolean = true>(options?: Option
  * List regions' availability
  *
  * Returns availability data for all regions.
+ *
+ * >
+ * >
+ * > We continuously evaluate our product and platform offerings to ensure we’re meeting the needs of our customers. After careful consideration, we’ve made the decision to retire the *Akamai Distributed Compute* regions, effective December 31, 2026. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14780,6 +14792,10 @@ export const getRegionsVpcAvailability = <ThrowOnError extends boolean = true>(o
  *
  * Returns a single Region.
  *
+ * >
+ * >
+ * > We continuously evaluate our product and platform offerings to ensure we’re meeting the needs of our customers. After careful consideration, we’ve made the decision to retire the *Akamai Distributed Compute* regions, effective December 31, 2026. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
+ *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getRegion = <ThrowOnError extends boolean = true>(options: Options<GetRegionData, ThrowOnError>) => (options.client ?? client).get<GetRegionResponses, GetRegionErrors, ThrowOnError, 'data'>({
@@ -14792,6 +14808,10 @@ export const getRegion = <ThrowOnError extends boolean = true>(options: Options<
  * Get a region's availability
  *
  * Returns availability data for a single Region.
+ *
+ * >
+ * >
+ * > We continuously evaluate our product and platform offerings to ensure we’re meeting the needs of our customers. After careful consideration, we’ve made the decision to retire the *Akamai Distributed Compute* regions, effective December 31, 2026. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15469,6 +15489,9 @@ export const postResizeVolume = <ThrowOnError extends boolean = true>(options: O
  *
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `view_vpc`
+ * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+ *
+ * - Scopes: `vpc:read_only`
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15494,6 +15517,7 @@ export const getVpcs = <ThrowOnError extends boolean = true>(options?: Options<G
  * By default, a VPC initializes with a standard set of private IPv4 ranges if the `ipv4` field is omitted or `null`. Use the [List VPC default and forbidden IPv4 ranges](https://techdocs.akamai.com/linode-api/reference/get-vpcs-default-ranges) operation to view `default_ipv4_ranges`.
  *
  * You can optionally specify up to 30 custom IPv4 ranges (CIDRs) at the VPC level. These ranges serve as the global address pool for the entire VPC, unlike subnet ranges, which apply only to individual subnets. All subnets within the VPC must be contained within these defined ranges. Custom ranges must be provided in canonical, aggregated form and cannot overlap with forbidden infrastructure ranges. Run the [List VPC default and forbidden IPv4 ranges](https://techdocs.akamai.com/linode-api/reference/get-vpcs-default-ranges) operation to view `forbidden_ipv4_ranges`. If you're specifying the VPC's IPv4 range, consider the following:
+ * - All custom ranges must fall within RFC 1918 private address space (`10.0.0.0/8`, `172.16.0.0/12`, or `192.168.0.0/17`). Any non-private or public address ranges are rejected.
  * - The array must contain at least one range. This array represents the desired final state of the VPC's IPv4 space.
  * - All ranges must be provided in canonical format with no host bits set. For example, `10.0.0.0/8` is valid, but `10.1.0.0/8` is rejected.
  * - Ranges must be fully aggregated. Overlapping ranges or sub-ranges already contained within a larger prefix are not allowed. For example, you can't provide both `10.0.0.0/8` and `10.1.0.0/24`.
@@ -15538,6 +15562,8 @@ export const postVpc = <ThrowOnError extends boolean = true>(options: Options<Po
  *
  * Returns the default and forbidden IPv4 address ranges for VPCs.
  *
+ * Configurable IPv4 ranges are restricted to RFC 1918 private address space; `10.0.0.0/8`, `172.16.0.0/12`, and `192.168.0.0/17`.
+ *
  *
  * **Permissions and scopes**
  *
@@ -15547,7 +15573,7 @@ export const postVpc = <ThrowOnError extends boolean = true>(options: Options<Po
  * - Permissions: `view_vpc`
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
- * - Scopes: `default-ranges:read_only`
+ * - Scopes: `vpc:read_only`
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -15676,12 +15702,14 @@ export const getVpc = <ThrowOnError extends boolean = true>(options: Options<Get
  * Update an existing VPC. A successful request triggers a `vpc_update` event.
  *
  * You can add, update, and delete IPv4 ranges (CIDRs) for an existing VPC. If `ipv4` is omitted or `null`, existing ranges remain unchanged. If you're updating the VPC's IPv4 ranges, consider the following:
+ * - All ranges must fall within RFC 1918 private address space (`10.0.0.0/8`, `172.16.0.0/12`, or `192.168.0.0/17`). Non-private or public address ranges are rejected.
  * - The array must contain at least one range. This array represents the desired final state of the VPC's IPv4 space.
  * - All ranges must be provided in canonical format with no host bits set. For example, `10.0.0.0/8` is valid, but `10.1.0.0/8` is rejected.
  * - Ranges must be fully aggregated. Overlapping ranges or sub-ranges already contained within a larger prefix are not allowed. For example, you can't provide both `10.0.0.0/8` and `10.1.0.0/24`.
- * - The system automatically sorts the IPv4 ranges using standard Python network sorting logic, the primary sort is by network address, and then by prefix length.
+ * - Ranges can't overlap with restricted infrastructure ranges defined in `forbidden_ipv4_ranges` (such as `192.168.128.0/17`).
+ * - The system automatically sorts the IPv4 ranges using standard Python network sorting logic: primary sort is by network address, then by prefix length.
  * - Removal of ranges is only permitted if all existing subnets remain fully contained within the new range set.
- * - A change of IPv4 ranges for a VPC with Linodes is subject to a 15 minute cooldown measured from the last VPC update.
+ * - A change of IPv4 ranges for a VPC with Linodes is subject to a 15-minute cooldown measured from the last VPC update.
  *
  * To update a VPC's subnet, run the [Update a VPC subnet](https://techdocs.akamai.com/linode-api/reference/put-vpc-subnet) operation.
  *

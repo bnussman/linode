@@ -2416,7 +2416,7 @@ export const getUsersQueryKey = (options?: Options<GetUsersData>) => createQuery
  *
  * > RBAC Identity and Access
  * >
- * > If Identity and Access is enabled on your account, the *restricted* users have the `account_admin` role and *restricted* users have [specific roles assigned to them](https://techdocs.akamai.com/linode-api/reference/get-iam-users-role-permissions). To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
+ * > If Identity and Access is enabled on your account, *unrestricted* users have the `account_admin` role and *restricted* users have [specific roles assigned to them](https://techdocs.akamai.com/linode-api/reference/get-iam-users-role-permissions). To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
  *
  *
  * **Permissions and scopes**
@@ -2454,7 +2454,7 @@ export const getUsersInfiniteQueryKey = (options?: Options<GetUsersData>): Query
  *
  * > RBAC Identity and Access
  * >
- * > If Identity and Access is enabled on your account, the *restricted* users have the `account_admin` role and *restricted* users have [specific roles assigned to them](https://techdocs.akamai.com/linode-api/reference/get-iam-users-role-permissions). To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
+ * > If Identity and Access is enabled on your account, *unrestricted* users have the `account_admin` role and *restricted* users have [specific roles assigned to them](https://techdocs.akamai.com/linode-api/reference/get-iam-users-role-permissions). To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
  *
  *
  * **Permissions and scopes**
@@ -2503,7 +2503,7 @@ export const getUsersInfiniteOptions = (options?: Options<GetUsersData>) => infi
  *
  * > RBAC Identity and Access
  * >
- * > If Identity and Access is enabled on your account, the *restricted* user is assigned the `account_admin` role and for *restricted* users you need follow this operation with [assigning roles to the user](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions). To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
+ * > If Identity and Access is enabled on your account, *unrestricted* users are assigned the `account_admin` role. For *restricted* users, run this operation before [assigning roles to the user](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions). To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
  *
  *
  * **Permissions and scopes**
@@ -2599,7 +2599,7 @@ export const getUserOptions = (options: Options<GetUserData>) => queryOptions<Ge
  *
  * > RBAC Identity and Access
  * >
- * > If Identity and Access is enabled on your account, the *restricted* users have the `account_admin` role and *restricted* users have specific roles assigned to them. To update the role assignment, run the [Update a user's access level](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions) operation instead. To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
+ * > If Identity and Access is enabled on your account, *unrestricted* users have the `account_admin` role and *restricted* users have specific roles assigned to them. To update the role assignment, run the [Update a user's access level](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions) operation instead. To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
  *
  *
  * __Parent and child accounts__
@@ -2771,7 +2771,7 @@ export const getDatabasesEnginesQueryKey = (options?: Options<GetDatabasesEngine
 /**
  * List Managed Databases engines
  *
- * Display all available Managed Databases engine types and versions. Use an engine's `id` to create a new Managed Databases instance.
+ * Display all available Managed Databases engine types and versions, and details on their availability. Use an engine's `id` to create a new Managed Databases instance.
  *
  *
  * **Permissions and scopes**
@@ -2797,7 +2797,7 @@ export const getDatabasesEnginesInfiniteQueryKey = (options?: Options<GetDatabas
 /**
  * List Managed Databases engines
  *
- * Display all available Managed Databases engine types and versions. Use an engine's `id` to create a new Managed Databases instance.
+ * Display all available Managed Databases engine types and versions, and details on their availability. Use an engine's `id` to create a new Managed Databases instance.
  *
  *
  * **Permissions and scopes**
@@ -2834,7 +2834,7 @@ export const getDatabasesEngineQueryKey = (options: Options<GetDatabasesEngineDa
 /**
  * Get a Managed Databases engine
  *
- * Display information for a single Managed Databases engine type and version. Run the [List Managed Databases engines](https://techdocs.akamai.com/linode-api/reference/get-databases-engines) operation and store the `id` for the applicable database engine.
+ * Display information for a single Managed Databases engine type, version, and its availability. Run the [List Managed Databases engines](https://techdocs.akamai.com/linode-api/reference/get-databases-engines) operation and store the `id` for the applicable database engine.
  *
  *
  * **Permissions and scopes**
@@ -2860,7 +2860,7 @@ export const getDatabasesEngineInfiniteQueryKey = (options: Options<GetDatabases
 /**
  * Get a Managed Databases engine
  *
- * Display information for a single Managed Databases engine type and version. Run the [List Managed Databases engines](https://techdocs.akamai.com/linode-api/reference/get-databases-engines) operation and store the `id` for the applicable database engine.
+ * Display information for a single Managed Databases engine type, version, and its availability. Run the [List Managed Databases engines](https://techdocs.akamai.com/linode-api/reference/get-databases-engines) operation and store the `id` for the applicable database engine.
  *
  *
  * **Permissions and scopes**
@@ -7154,6 +7154,10 @@ export const getLinodeInstancesInfiniteOptions = (options?: Options<GetLinodeIns
  *
  * - You can create a Linode in any available regions. Run the [List regions](https://techdocs.akamai.com/linode-api/reference/get-regions) operation to see what's available.
  *
+ * >
+ * >
+ * > We continuously evaluate our product and platform offerings to ensure we’re meeting the needs of our customers. After careful consideration, we’ve made the decision to retire the *Akamai Distributed Compute* regions, effective December 31, 2026. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
+ *
  * - You need to provide at least one authentication mechanism for disk access: a `root_pass`, `authorized_keys`, or `authorized_users`, with the latter two offering SSH protection.
  *
  * - To fight spam, Akamai restricts outbound connections on ports 25, 465, and 587 on all Linodes. For more information, see our guide on [Running a Mail Server](https://www.linode.com/docs/guides/running-a-mail-server/).
@@ -10302,7 +10306,7 @@ export const getLkeClusterNodeQueryKey = (options: Options<GetLkeClusterNodeData
  * - Roles: `lkecluster_viewer`
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
- * - Scopes: `lke:read_write`
+ * - Scopes: `lke:read_only`
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -10641,7 +10645,7 @@ export const getLkeTiersVersionsQueryKey = (options: Options<GetLkeTiersVersions
 /**
  * List LKE Kubernetes versions (any tier)
  *
- * List LKE Kubernetes versions available for deployment to a Kubernetes cluster (any tier).
+ * __Beta__ List LKE Kubernetes versions available for deployment to a Kubernetes cluster (any tier).
  *
  *
  * **Permissions and scopes**
@@ -10671,7 +10675,7 @@ export const getLkeTiersVersionQueryKey = (options: Options<GetLkeTiersVersionDa
 /**
  * Get an LKE Kubernetes version (any tier)
  *
- * View an LKE Kubernetes version available for deployment to a Kubernetes cluster (any tier)
+ * __Beta__ View an LKE Kubernetes version available for deployment to a Kubernetes cluster (any tier).
  *
  *
  * **Permissions and scopes**
@@ -12271,7 +12275,7 @@ export const postNotificationChannelMutation = (options?: Partial<Options<PostNo
  *
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
- * - Scopes: `monitor:read`
+ * - Scopes: `monitor:read_only`
  */
 export const verifyNotificationChannelMutation = (options?: Partial<Options<VerifyNotificationChannelData>>): UseMutationOptions<VerifyNotificationChannelResponse, VerifyNotificationChannelError, Options<VerifyNotificationChannelData>> => {
     const mutationOptions: UseMutationOptions<VerifyNotificationChannelResponse, VerifyNotificationChannelError, Options<VerifyNotificationChannelData>> = {
@@ -13841,50 +13845,6 @@ export const getFirewallTemplateOptions = (options: Options<GetFirewallTemplateD
     queryKey: getFirewallTemplateQueryKey(options)
 });
 
-export const getFirewallTemplateInfiniteQueryKey = (options: Options<GetFirewallTemplateData>): QueryKey<Options<GetFirewallTemplateData>> => createQueryKey('getFirewallTemplate', options, true);
-
-/**
- * Get a firewall template
- *
- * Gets a `vpc` or `public` firewall template you can use with Linode VPC and public interfaces. Firewall templates come with some protection rules already configured.
- *
- * The public interface's firewall template allows for login with SSH, and regular networking control data. You should further strengthen these rules by limiting the allowed IPv4 and IPv6 ranges.
- *
- * The VPC interface's firewall template allows for login with SSH, regular networking control data, and inbound traffic from the VPC address space. You should further strengthen these rules by limiting the allowed IPv4 and IPv6 ranges.
- *
- *
- * **Permissions and scopes**
- *
- * To call this operation, you need the following:
- *
- * - **Identity and access permissions**. This operation is internet-facing. No permissions are required.
- * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
- *
- * - Scopes: `firewall:read_only`
- *
- * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
- */
-export const getFirewallTemplateInfiniteOptions = (options: Options<GetFirewallTemplateData>) => infiniteQueryOptions<GetFirewallTemplateResponse, GetFirewallTemplateError, InfiniteData<GetFirewallTemplateResponse>, QueryKey<Options<GetFirewallTemplateData>>, number | Pick<QueryKey<Options<GetFirewallTemplateData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
-// @ts-ignore
-{
-    queryFn: async ({ pageParam, queryKey, signal }) => {
-        // @ts-ignore
-        const page: Pick<QueryKey<Options<GetFirewallTemplateData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
-            query: {
-                page: pageParam
-            }
-        };
-        const params = createInfiniteParams(queryKey, page);
-        return await getFirewallTemplate({
-            ...options,
-            ...params,
-            signal,
-            throwOnError: true
-        });
-    },
-    queryKey: getFirewallTemplateInfiniteQueryKey(options)
-});
-
 /**
  * Delete a firewall
  *
@@ -14850,7 +14810,7 @@ export const getIpv6RangeQueryKey = (options: Options<GetIpv6RangeData>) => crea
  *
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
- * - Scopes: `ips:read`
+ * - Scopes: `ips:read_only`
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -14869,7 +14829,7 @@ export const getNatgatewaysQueryKey = (options?: Options<GetNatgatewaysData>) =>
 /**
  * List NAT Gateways
  *
- * Returns a list of NAT Gateways on your account.
+ * __Beta__ Returns a list of NAT Gateways on your account.
  *
  *
  * **Permissions and scopes**
@@ -14895,7 +14855,7 @@ export const getNatgatewaysOptions = (options?: Options<GetNatgatewaysData>) => 
 /**
  * Create a NAT Gateway
  *
- * Creates a NAT Gateway to let Linodes in a VPC connect to the public internet and receive responses, without allowing incoming connections from external hosts. NAT Gateway uses shared ports and allows multiple Linodes to share a single public IPv4 address (a *one-to-many NAT* setup).
+ * __Beta__ Creates a NAT Gateway to let Linodes in a VPC connect to the public internet and receive responses, without allowing incoming connections from external hosts. NAT Gateway uses shared ports and allows multiple Linodes to share a single public IPv4 address (a *one-to-many NAT* setup).
  *
  * Only `region` and `label` are required to create a NAT Gateway. Defaults are available and recommended for other fields.
  *
@@ -14926,7 +14886,7 @@ export const getNatgatewaySettingsQueryKey = (options?: Options<GetNatgatewaySet
 /**
  * Get NAT Gateway account settings
  *
- * Returns account-wide limits, capability rules, and sizing boundaries for your NAT Gateways.
+ * __Beta__ Returns account-wide limits, capability rules, and sizing boundaries for your NAT Gateways.
  *
  *
  * **Permissions and scopes**
@@ -14954,7 +14914,7 @@ export const getNatgatewayTypesQueryKey = (options?: Options<GetNatgatewayTypesD
 /**
  * List NAT Gateway types
  *
- * Returns pricing and specifications for available NAT Gateway plans.
+ * __Beta__ Returns pricing and specifications for available NAT Gateway plans.
  *
  *
  * **Permissions and scopes**
@@ -14980,7 +14940,7 @@ export const getNatgatewayTypesOptions = (options?: Options<GetNatgatewayTypesDa
 /**
  * Delete a NAT Gateway
  *
- * Deletes a specified NAT Gateway from your account.
+ * __Beta__ Deletes a specified NAT Gateway from your account.
  *
  * The NAT Gateway must not be attached to any active VPC subnets. If it's currently handling traffic or attached, the deletion request fails.
  * - Upon deletion, any manually assigned, pre-reserved public IPv4 addresses are automatically detached but remain reserved in your account pool, generating a `reserved_ip_unassign` action.
@@ -15013,7 +14973,7 @@ export const getNatgatewayQueryKey = (options: Options<GetNatgatewayData>) => cr
 /**
  * Get a NAT Gateway
  *
- * Returns a NAT Gateway on your account.
+ * __Beta__ Returns a NAT Gateway on your account.
  *
  *
  * **Permissions and scopes**
@@ -15039,7 +14999,7 @@ export const getNatgatewayOptions = (options: Options<GetNatgatewayData>) => que
 /**
  * Update NAT Gateway label
  *
- * Updates a NAT Gateway's label.
+ * __Beta__ Updates a NAT Gateway's label.
  *
  *
  * **Permissions and scopes**
@@ -15068,7 +15028,7 @@ export const getNatgatewayAddressesQueryKey = (options: Options<GetNatgatewayAdd
 /**
  * List a NAT Gateway's IP addresses
  *
- * Returns a paginated list of all public IPv4 addresses currently assigned to the specified NAT Gateway.
+ * __Beta__ Returns a paginated list of all public IPv4 addresses currently assigned to the specified NAT Gateway.
  *
  *
  * **Permissions and scopes**
@@ -15094,7 +15054,7 @@ export const getNatgatewayAddressesOptions = (options: Options<GetNatgatewayAddr
 /**
  * Add a NAT Gateway IP address
  *
- * Attaches a specific, pre-reserved public IPv4 address to an existing NAT Gateway.
+ * __Beta__ Attaches a specific, pre-reserved public IPv4 address to an existing NAT Gateway.
  *
  * - The NAT Gateway can't have autoscaling enabled (`use_autoscaling` must be `false`).
  * - The IP address you are adding must already be reserved in your account. It can't be in use by another service and it must be in the same region as the VPC.
@@ -15126,7 +15086,7 @@ export const postNatgatewayAddressMutation = (options?: Partial<Options<PostNatg
 /**
  * Remove a NAT Gateway IP address
  *
- * Removes a specific public IPv4 address from an existing NAT Gateway and returns it to your account's unassigned pool.
+ * __Beta__ Removes a specific public IPv4 address from an existing NAT Gateway and returns it to your account's unassigned pool.
  *
  * - The NAT Gateway must exist and can't have autoscaling enabled.
  * - The specified public IP address must be assigned to the targeted NAT Gateway.
@@ -15159,7 +15119,7 @@ export const getNatgatewayAddressQueryKey = (options: Options<GetNatgatewayAddre
 /**
  * Get a NAT Gateway IP address
  *
- * Returns use, capacity and assignment information for a single public IPv4 address assigned to a specified NAT Gateway.
+ * __Beta__ Returns use, capacity and assignment information for a single public IPv4 address assigned to a specified NAT Gateway.
  *
  *
  * **Permissions and scopes**
@@ -15187,7 +15147,7 @@ export const getNatgatewayAddressInterfacesQueryKey = (options: Options<GetNatga
 /**
  * List interfaces using a NAT Gateway IP
  *
- * Returns a paginated list of interfaces actively using this specific public NAT IP address.
+ * __Beta__ Returns a paginated list of interfaces actively using this specific public NAT IP address.
  *
  *
  * **Permissions and scopes**
@@ -15215,7 +15175,7 @@ export const getNatgatewayInterfacesQueryKey = (options: Options<GetNatgatewayIn
 /**
  * List NAT Gateway interfaces
  *
- * Returns a list of network interfaces assigned to the specified NAT Gateway.
+ * __Beta__ Returns a list of network interfaces assigned to the specified NAT Gateway.
  *
  *
  * **Permissions and scopes**
@@ -18931,6 +18891,10 @@ export const getRegionsQueryKey = (options?: Options<GetRegionsData>) => createQ
  *
  * Lists the regions available for Linode services. Not all services are guaranteed to be available in all regions.
  *
+ * >
+ * >
+ * > We continuously evaluate our product and platform offerings to ensure we’re meeting the needs of our customers. After careful consideration, we’ve made the decision to retire the *Akamai Distributed Compute* regions, effective December 31, 2026. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
+ *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getRegionsOptions = (options?: Options<GetRegionsData>) => queryOptions<GetRegionsResponse, GetRegionsError, GetRegionsResponse, ReturnType<typeof getRegionsQueryKey>>({
@@ -18949,6 +18913,10 @@ export const getRegionsAvailabilityQueryKey = (options?: Options<GetRegionsAvail
  * List regions' availability
  *
  * Returns availability data for all regions.
+ *
+ * >
+ * >
+ * > We continuously evaluate our product and platform offerings to ensure we’re meeting the needs of our customers. After careful consideration, we’ve made the decision to retire the *Akamai Distributed Compute* regions, effective December 31, 2026. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -18988,6 +18956,10 @@ export const getRegionQueryKey = (options: Options<GetRegionData>) => createQuer
  *
  * Returns a single Region.
  *
+ * >
+ * >
+ * > We continuously evaluate our product and platform offerings to ensure we’re meeting the needs of our customers. After careful consideration, we’ve made the decision to retire the *Akamai Distributed Compute* regions, effective December 31, 2026. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
+ *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
 export const getRegionOptions = (options: Options<GetRegionData>) => queryOptions<GetRegionResponse, GetRegionError, GetRegionResponse, ReturnType<typeof getRegionQueryKey>>({
@@ -19006,6 +18978,10 @@ export const getRegionAvailabilityQueryKey = (options: Options<GetRegionAvailabi
  * Get a region's availability
  *
  * Returns availability data for a single Region.
+ *
+ * >
+ * >
+ * > We continuously evaluate our product and platform offerings to ensure we’re meeting the needs of our customers. After careful consideration, we’ve made the decision to retire the *Akamai Distributed Compute* regions, effective December 31, 2026. You need to move your services out of these regions before then. Any services remaining in the above regions after then will be permanently deleted.
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -20004,6 +19980,9 @@ export const getVpcsQueryKey = (options?: Options<GetVpcsData>) => createQueryKe
  *
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `view_vpc`
+ * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+ *
+ * - Scopes: `vpc:read_only`
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -20033,6 +20012,9 @@ export const getVpcsInfiniteQueryKey = (options?: Options<GetVpcsData>): QueryKe
  *
  * - **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
  * - Permissions: `view_vpc`
+ * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+ *
+ * - Scopes: `vpc:read_only`
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -20072,6 +20054,7 @@ export const getVpcsInfiniteOptions = (options?: Options<GetVpcsData>) => infini
  * By default, a VPC initializes with a standard set of private IPv4 ranges if the `ipv4` field is omitted or `null`. Use the [List VPC default and forbidden IPv4 ranges](https://techdocs.akamai.com/linode-api/reference/get-vpcs-default-ranges) operation to view `default_ipv4_ranges`.
  *
  * You can optionally specify up to 30 custom IPv4 ranges (CIDRs) at the VPC level. These ranges serve as the global address pool for the entire VPC, unlike subnet ranges, which apply only to individual subnets. All subnets within the VPC must be contained within these defined ranges. Custom ranges must be provided in canonical, aggregated form and cannot overlap with forbidden infrastructure ranges. Run the [List VPC default and forbidden IPv4 ranges](https://techdocs.akamai.com/linode-api/reference/get-vpcs-default-ranges) operation to view `forbidden_ipv4_ranges`. If you're specifying the VPC's IPv4 range, consider the following:
+ * - All custom ranges must fall within RFC 1918 private address space (`10.0.0.0/8`, `172.16.0.0/12`, or `192.168.0.0/17`). Any non-private or public address ranges are rejected.
  * - The array must contain at least one range. This array represents the desired final state of the VPC's IPv4 space.
  * - All ranges must be provided in canonical format with no host bits set. For example, `10.0.0.0/8` is valid, but `10.1.0.0/8` is rejected.
  * - Ranges must be fully aggregated. Overlapping ranges or sub-ranges already contained within a larger prefix are not allowed. For example, you can't provide both `10.0.0.0/8` and `10.1.0.0/24`.
@@ -20118,6 +20101,8 @@ export const getVpcsDefaultRangesQueryKey = (options?: Options<GetVpcsDefaultRan
  *
  * Returns the default and forbidden IPv4 address ranges for VPCs.
  *
+ * Configurable IPv4 ranges are restricted to RFC 1918 private address space; `10.0.0.0/8`, `172.16.0.0/12`, and `192.168.0.0/17`.
+ *
  *
  * **Permissions and scopes**
  *
@@ -20127,7 +20112,7 @@ export const getVpcsDefaultRangesQueryKey = (options?: Options<GetVpcsDefaultRan
  * - Permissions: `view_vpc`
  * - **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
  *
- * - Scopes: `default-ranges:read_only`
+ * - Scopes: `vpc:read_only`
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
@@ -20368,12 +20353,14 @@ export const getVpcOptions = (options: Options<GetVpcData>) => queryOptions<GetV
  * Update an existing VPC. A successful request triggers a `vpc_update` event.
  *
  * You can add, update, and delete IPv4 ranges (CIDRs) for an existing VPC. If `ipv4` is omitted or `null`, existing ranges remain unchanged. If you're updating the VPC's IPv4 ranges, consider the following:
+ * - All ranges must fall within RFC 1918 private address space (`10.0.0.0/8`, `172.16.0.0/12`, or `192.168.0.0/17`). Non-private or public address ranges are rejected.
  * - The array must contain at least one range. This array represents the desired final state of the VPC's IPv4 space.
  * - All ranges must be provided in canonical format with no host bits set. For example, `10.0.0.0/8` is valid, but `10.1.0.0/8` is rejected.
  * - Ranges must be fully aggregated. Overlapping ranges or sub-ranges already contained within a larger prefix are not allowed. For example, you can't provide both `10.0.0.0/8` and `10.1.0.0/24`.
- * - The system automatically sorts the IPv4 ranges using standard Python network sorting logic, the primary sort is by network address, and then by prefix length.
+ * - Ranges can't overlap with restricted infrastructure ranges defined in `forbidden_ipv4_ranges` (such as `192.168.128.0/17`).
+ * - The system automatically sorts the IPv4 ranges using standard Python network sorting logic: primary sort is by network address, then by prefix length.
  * - Removal of ranges is only permitted if all existing subnets remain fully contained within the new range set.
- * - A change of IPv4 ranges for a VPC with Linodes is subject to a 15 minute cooldown measured from the last VPC update.
+ * - A change of IPv4 ranges for a VPC with Linodes is subject to a 15-minute cooldown measured from the last VPC update.
  *
  * To update a VPC's subnet, run the [Update a VPC subnet](https://techdocs.akamai.com/linode-api/reference/put-vpc-subnet) operation.
  *
