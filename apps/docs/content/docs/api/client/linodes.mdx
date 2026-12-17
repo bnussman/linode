@@ -1,0 +1,2683 @@
+---
+title: Linodes
+description: API client functions for Linodes.
+---
+
+### `getBackup`
+
+Get a backup
+
+Returns information about a Backup.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode_backup`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getBackup } from "@bnussman/linode-api";
+
+const data = await getBackup({
+  path: {
+    linodeId: 1,
+    backupId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getBackups`
+
+List backups
+
+Returns information about this Linode's available backups.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getBackups } from "@bnussman/linode-api";
+
+const data = await getBackups({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getKernel`
+
+Get a kernel
+
+Returns information about a single kernel on a Linode.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getKernel } from "@bnussman/linode-api";
+
+const data = await getKernel({
+  path: {
+    kernelId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getKernels`
+
+List kernels
+
+Lists available kernels on your Linodes.
+
+>
+>
+> With the extensive list of available kernels, keep [pagination](https://techdocs.akamai.com/linode-api/reference/pagination) controls in mind when managing responses to this operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getKernels } from "@bnussman/linode-api";
+
+const data = await getKernels();
+
+console.log(data);
+```
+
+
+### `getLinodeConfig`
+
+Get a configuration profile
+
+Returns information about a specific configuration profile.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode_config_profile`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeConfig } from "@bnussman/linode-api";
+
+const data = await getLinodeConfig({
+  path: {
+    linodeId: 1,
+    configId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeConfigInterface`
+
+Get a configuration profile interface
+
+Returns a single configuration profile interface.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode_config_profile_interface`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeConfigInterface } from "@bnussman/linode-api";
+
+const data = await getLinodeConfigInterface({
+  path: {
+    linodeId: 1,
+    configId: 1,
+    interfaceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeConfigInterfaces`
+
+List configuration profile interfaces
+
+Returns all configuration profile interfaces assigned to a specific configuration profile, on a specific Linode.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode_config_profile_interface`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeConfigInterfaces } from "@bnussman/linode-api";
+
+const data = await getLinodeConfigInterfaces({
+  path: {
+    linodeId: 1,
+    configId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeConfigs`
+
+List configuration profiles
+
+Lists configuration profiles associated with a Linode.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeConfigs } from "@bnussman/linode-api";
+
+const data = await getLinodeConfigs({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeDisk`
+
+Get a disk
+
+View information for a specific disk assigned to a Linode.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode_disk`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeDisk } from "@bnussman/linode-api";
+
+const data = await getLinodeDisk({
+  path: {
+    linodeId: 1,
+    diskId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeDisks`
+
+List disks
+
+View information for disks associated with this Linode.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode_disk`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeDisks } from "@bnussman/linode-api";
+
+const data = await getLinodeDisks({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeFirewalls`
+
+List a Linode's firewalls
+
+View Firewall information for Firewalls assigned to this Linode.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_linode_firewalls`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeFirewalls } from "@bnussman/linode-api";
+
+const data = await getLinodeFirewalls({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeInstance`
+
+Get a Linode
+
+Get a specific Linode based on its unique `id`.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeInstance } from "@bnussman/linode-api";
+
+const data = await getLinodeInstance({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeInstances`
+
+List Linodes
+
+Returns all Linodes you have permission to view.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeInstances } from "@bnussman/linode-api";
+
+const data = await getLinodeInstances();
+
+console.log(data);
+```
+
+
+### `getLinodeInterface`
+
+Get a Linode interface
+
+Returns an interface assigned to a specific Linode.
+
+If this is a VPC interface on a subnet with an active NAT Gateway, the response payload includes a nested `natgateway` object under `vpc.ipv4` indicating its translation parameters.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeInterface } from "@bnussman/linode-api";
+
+const data = await getLinodeInterface({
+  path: {
+    linodeId: 1,
+    interfaceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeInterfaceFirewalls`
+
+List Linode interface firewalls
+
+Lists firewalls assigned to an interface.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeInterfaceFirewalls } from "@bnussman/linode-api";
+
+const data = await getLinodeInterfaceFirewalls({
+  path: {
+    linodeId: 1,
+    interfaceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeInterfaceHistory`
+
+List a Linode's network interface history
+
+__Beta__ Lists the history of network interfaces by version for a Linode. This operation is for Linode interfaces, and not for legacy configuration profile interfaces.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeInterfaceHistory } from "@bnussman/linode-api";
+
+const data = await getLinodeInterfaceHistory({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeInterfaces`
+
+List Linode interfaces
+
+This operation returns all interfaces assigned to a specific Linode. They list in the order they were created. On the Linode, interfaces also list in this order, and are typically named `eth0`, `eth1`, `eth2`, and so on. The MAC address is the most reliable method to identify an interface. The Linode needs to use `interfaces` and not configuration profile interfaces. Run [Get account settings](https://techdocs.akamai.com/linode-api/reference/get-account-settings) to see if Linode interfaces are supported.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeInterfaces } from "@bnussman/linode-api";
+
+const data = await getLinodeInterfaces({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeInterfaceSettings`
+
+List Linode interface settings
+
+Lists a Linode's interface settings, including Network Helper and default route settings. This operation is for Linode interfaces, not for legacy configuration profile interfaces.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeInterfaceSettings } from "@bnussman/linode-api";
+
+const data = await getLinodeInterfaceSettings({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeIp`
+
+Get a Linode's IP address
+
+Returns information about a single IPv4 or IPv6 address associated with this Linode.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeIp } from "@bnussman/linode-api";
+
+const data = await getLinodeIp({
+  path: {
+    linodeId: 1,
+    address: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeIps`
+
+Get networking information
+
+Returns networking information for a single Linode.
+
+>
+>
+> If the target Linode has several configuration profiles that include a Virtual Private Cloud (VPC) interface, the response lists address information for all of the VPCs.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeIps } from "@bnussman/linode-api";
+
+const data = await getLinodeIps({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeNodeBalancers`
+
+List Linode NodeBalancers
+
+Returns a list of NodeBalancers that are assigned to this Linode and readable by the requesting User.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_linode_nodebalancers`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeNodeBalancers } from "@bnussman/linode-api";
+
+const data = await getLinodeNodeBalancers({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeStats`
+
+Get daily Linode statistics
+
+Returns CPU, IO, IPv4, and IPv6 statistics for your Linode for the past 24 hours.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode_stats`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+
+
+```ts twoslash
+import { getLinodeStats } from "@bnussman/linode-api";
+
+const data = await getLinodeStats({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeStatsByYearMonth`
+
+Get a month's Linode statistics
+
+Returns CPU, IO, IPv4, and IPv6 statistics for your Linode for a specific month. If the `&#123;year&#125;` and `&#123;month&#125;` are set to the current month, the API returns statistics for the past 30 days.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode_monthly_stats`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+
+
+```ts twoslash
+import { getLinodeStatsByYearMonth } from "@bnussman/linode-api";
+
+const data = await getLinodeStatsByYearMonth({
+  path: {
+    linodeId: 1,
+    year: 1,
+    month: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeTransfer`
+
+Get this month's network transfer stats
+
+Returns a Linode's network transfer pool statistics for the current month.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode_monthly_network_transfer_stats`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeTransfer } from "@bnussman/linode-api";
+
+const data = await getLinodeTransfer({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeTransferByYearMonth`
+
+Get monthly network transfer stats
+
+Returns a Linode's network transfer pool statistics for a specific month. If the `&#123;year&#125;` and `&#123;month&#125;` are set to the current month, the API returns statistics for the past 30 days.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+
+
+```ts twoslash
+import { getLinodeTransferByYearMonth } from "@bnussman/linode-api";
+
+const data = await getLinodeTransferByYearMonth({
+  path: {
+    linodeId: 1,
+    year: 1,
+    month: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeType`
+
+Get a type
+
+Returns information about a specific Linode type, including pricing and specifications. This is used when [creating](https://techdocs.akamai.com/linode-api/reference/post-linode-instance) or [resizing](https://techdocs.akamai.com/linode-api/reference/post-resize-linode-instance) Linodes.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeType } from "@bnussman/linode-api";
+
+const data = await getLinodeType({
+  path: {
+    typeId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLinodeTypes`
+
+List types
+
+Returns Linode types, including pricing and specifications for each. Use these when [creating](https://techdocs.akamai.com/linode-api/reference/post-linode-instance) or [resizing](https://techdocs.akamai.com/linode-api/reference/post-resize-linode-instance) Linodes.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeTypes } from "@bnussman/linode-api";
+
+const data = await getLinodeTypes();
+
+console.log(data);
+```
+
+
+### `postAddLinodeConfig`
+
+Create a configuration profile
+
+Adds a new configuration profile to a Linode. Configuration profiles define the kernel, devices, and how much memory a Linode boots with.
+
+>
+>
+> This operation is for legacy configuration profiles only, and not [Linode interfaces](https://techdocs.akamai.com/linode-api/reference/post-linode-interface).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_linode_config_profile`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postAddLinodeConfig } from "@bnussman/linode-api";
+
+const data = await postAddLinodeConfig({
+  path: {
+    linodeId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `postAddLinodeDisk`
+
+Create a disk
+
+Add a new disk to an existing Linode. You can create an empty disk to manually configure it later. You can also target a stored `image` to build the disk using a pre-configured file system--either through an image you've [created](https://techdocs.akamai.com/linode-api/reference/post-image) or via a StackScript. Consider these points when creating a new disk:
+
+**General**
+
+- A Linode can have up to 50 disks.
+
+- You need to provide at least one authentication mechanism for disk access: a `root_pass`, `authorized_keys`, or `authorized_users`, with the latter two offering SSH protection.
+
+**Empty disks**
+
+- To do this, don't include the `image`, `filesystem`, `stackscript_id`, or `stackscript_data` fields.
+
+- An empty disk still requires a `label`.
+
+- The default file system for an empty disk is `ext4`.
+
+**Disks created from an `image`**
+
+- A created disk inherits both the `label` and the `filesystem` from the target `image`, unless you specify otherwise.
+
+- We offer an example workflow to [create a disk using a stored image](https://techdocs.akamai.com/linode-api/reference/deploy-an-image).
+
+**Disks created from a StackScript**
+
+- You can run [List StackScripts](https://techdocs.akamai.com/linode-api/reference/get-stack-scripts) to review available StackScripts.
+
+- You need to include a StackScript-compatible `image` when creating the disk. Run [Get a StackScript](https://techdocs.akamai.com/linode-api/reference/get-stack-script) to review available images.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_linode_disk`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postAddLinodeDisk } from "@bnussman/linode-api";
+
+const data = await postAddLinodeDisk({
+  path: {
+    linodeId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `postAddLinodeIp`
+
+Allocate an IPv4 address
+
+Allocates a public or private IPv4 address to a Linode. Public IP Addresses, after the one included with each Linode, incur an additional monthly charge. If you need an additional public IP Address you must request one - please [Open a support ticket](https://techdocs.akamai.com/linode-api/reference/post-ticket). You may not add more than one private IPv4 address to a single Linode.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postAddLinodeIp } from "@bnussman/linode-api";
+
+const data = await postAddLinodeIp({
+  path: {
+    linodeId: 1
+  },
+  body: {
+    public: true,
+    type: "ipv4"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postApplyFirewalls`
+
+Apply a Linode's firewalls
+
+Reapply assigned firewalls to a Linode in case they were not applied successfully.
+
+The `firewall_apply` event indicates if the firewalls were applied.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `apply_linode_firewalls`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postApplyFirewalls } from "@bnussman/linode-api";
+
+const data = await postApplyFirewalls({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postBootLinodeInstance`
+
+Boot a Linode
+
+Boots a Linode you have permission to modify.
+
+If the Linode is using config profiles, and no parameters are given, a config profile is chosen for this boot based on the following criteria:
+- If there is only one config profile for this Linode, it will be used.
+- If there is more than one config profile, the last booted config will be used.
+- If there is more than one config profile and none were the last to be booted (because the Linode was never booted or the last booted config was deleted) an error will be returned.
+
+If the Linode is using Linode interfaces, where `interface_generation` is set as `linode`, an error is returned if the Linode has to boot without any interface defined.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `boot_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postBootLinodeInstance } from "@bnussman/linode-api";
+
+const data = await postBootLinodeInstance({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postCancelBackups`
+
+Cancel backups
+
+Cancels the Backup service on the given Linode. Deletes all of this Linode's existing backups forever.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `cancel_linode_backups`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postCancelBackups } from "@bnussman/linode-api";
+
+const data = await postCancelBackups({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postCloneLinodeDisk`
+
+Clone a disk
+
+Copies a disk, byte-for-byte, into a new disk on the same Linode. The operation fails if the target doesn't have enough storage space. A Linode can have up to 50 disks.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `clone_linode_disk`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postCloneLinodeDisk } from "@bnussman/linode-api";
+
+const data = await postCloneLinodeDisk({
+  path: {
+    linodeId: 1,
+    diskId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postCloneLinodeInstance`
+
+Clone a Linode
+
+Clone your Linode's existing disks, configuration profiles, and interfaces to another Linode on your account. Consider these points before cloning a Linode:
+
+- Cloning to a new Linode incurs a charge on your account.
+
+- If cloning to an existing Linode, any actions currently running or queued need to finish before you can clone to it.
+
+- You can run up to five concurrent clone operations, from a single Linode. If you exceed this limit, you'll receive an HTTP 400 error.
+
+- For Linodes using Linode interfaces, the region where you want the clone to live also needs to support Linode interfaces. You can run the [GET a region](https://techdocs.akamai.com/linode-api/reference/get-region) operation to see what's supported. Your user's [account settings](https://techdocs.akamai.com/linode-api/reference/get-account-settings) also need ot be set to allow creation of Linodes with Linode interfaces.
+
+- Any [tags](https://techdocs.akamai.com/linode-api/reference/get-tags) you have set on your source Linode will be cloned to the target Linode.
+
+- If your source Linode is protected with a resource lock, the lock is _not included_ on the clone. You'll need to [add a new resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) if you want to protect the clone.
+
+- If the target Linode uses Metadata, with `has_user_data` set to `true`, you need to create the clone with `metadata.user_data` in the request.
+
+- If the target Linode has a `vpc` interface on its active legacy configuration profile, and it includes a `1:1 NAT`, the resulting clone is configured with an `any` 1:1 NAT. See the [VPC documentation](https://www.linode.com/docs/products/networking/vpc/#technical-specifications) guide for its specifications and limitations.
+
+- Only next generation network (NGN) data centers (regions) support VLANs. If a VLAN is attached to your Linode and you try to clone it to a non-NGN region, the clone won't start. If a Linode can't be cloned because of an incompatibility, you're prompted to select a different region or contact support. See the [VLANs Overview](https://www.linode.com/docs/products/networking/vlans/#technical-specifications) guide for more specifications and limitations.
+
+- Alerts settings for a Linode _are not_ carried through to the clone. This applies to both Akamai Cloud Pulse (ACLP) and legacy alerts formats. See [Clone a Linode and alerts](https://techdocs.akamai.com/linode-api/reference/linodes-and-alerts#cloning-a-cloud_vm-and-alerts) for more information.
+
+- When cloning an Advanced GPU Linode, any associated RDMA VPC interfaces are cloned along with the standard network interfaces. The new instance inherits the same interface structure, subnet associations, and fixed RDMA allocations as the source Linode. During cloning, the system ensures the new instance is assigned to a compute host with the necessary physical GPU and high-speed network resources that match the selected Linode plan.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `clone_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postCloneLinodeInstance } from "@bnussman/linode-api";
+
+const data = await postCloneLinodeInstance({
+  path: {
+    linodeId: 1
+  },
+  body: {
+    type: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postEnableBackups`
+
+Enable backups
+
+Enables backups for the specified Linode.
+
+>
+>
+> Backups aren't encrypted even when they're taken from an encrypted disk. When a backup is restored, and if encryption is enabled, the data stored on the disk is encrypted again.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `enable_linode_backups`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postEnableBackups } from "@bnussman/linode-api";
+
+const data = await postEnableBackups({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postLinodeConfigInterface`
+
+Add a configuration profile interface
+
+Creates and appends a single interface to the end of the `interfaces` array for an existing configuration profile. After you add the interface, you need to reboot the target Linode.
+
+- A successful request triggers a `linode_config_update` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+- Only one interface can be set as `primary`. Setting `primary` to `true` for an interface sets all other interfaces to `false`.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_linode_config_profile_interface`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postLinodeConfigInterface } from "@bnussman/linode-api";
+
+const data = await postLinodeConfigInterface({
+  path: {
+    linodeId: 1,
+    configId: 1
+  },
+  body: {
+    purpose: "public"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postLinodeConfigInterfaces`
+
+Reorder configuration profile interfaces
+
+Reorders the existing Interfaces of a Configuration Profile.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `reorder_linode_config_profile_interfaces`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postLinodeConfigInterfaces } from "@bnussman/linode-api";
+
+const data = await postLinodeConfigInterfaces({
+  path: {
+    linodeId: 1,
+    configId: 1
+  },
+  body: {
+    ids: []
+  }
+});
+
+console.log(data);
+```
+
+
+### `postLinodeInstance`
+
+Create a Linode
+
+Creates a new Linode instance on your account. This incurs a charge on your account.
+
+- There are several types of Linode you can choose from. Each provides a different size, processing potential, and cost. Run the [List Linode types](https://techdocs.akamai.com/linode-api/reference/get-linode-types) operation for information on each available type.
+
+- You can create a Linode in any available regions. Run the [List regions](https://techdocs.akamai.com/linode-api/reference/get-regions) operation to see what's available.
+
+- You need to provide at least one authentication mechanism for disk access: a `root_pass`, `authorized_keys`, or `authorized_users`, with the latter two offering SSH protection.
+
+- To fight spam, Akamai restricts outbound connections on ports 25, 465, and 587 on all Linodes. For more information, see our guide on [Running a Mail Server](https://www.linode.com/docs/guides/running-a-mail-server/).
+
+- To add or modify `tags` on a Linode, your account [user](https://techdocs.akamai.com/linode-api/reference/get-users) needs `read-write` access for **Linode instances** and **Tags** operations. Talk to your local account administrator about access management.
+
+There are several ways to create a Linode, using the objects available in this operation:
+
+**Use an Image**
+
+This includes using a Linode public image distribution or a private image that you created, based on another Linode.
+
+> There are tutorials
+>
+> We offer example API workflows you can follow for both [public image distributions](https://techdocs.akamai.com/linode-api/reference/create-a-linode-using-a-public-image) as well as [private images](https://techdocs.akamai.com/linode-api/reference/create-a-linode-using-a-private-image).
+
+**Use cloud-init**
+
+Our cloud-init solution with [Metadata](https://www.linode.com/docs/products/compute/compute-instances/guides/metadata/) automates system configuration and software installation by providing a base-64 encoded [cloud-config](https://www.linode.com/docs/products/compute/compute-instances/guides/metadata-cloud-config/) file.
+
+- You need a compatible image. To check for compatibility, run the [List images](https://techdocs.akamai.com/linode-api/reference/get-images) operation and check for `cloud-init` under `capabilities`.
+
+- This also requires a compatible region. Run the [List regions](https://techdocs.akamai.com/linode-api/reference/get-regions) operation and look for `Metadata` under `capabilities` for a specific `region`.
+
+**Use a StackScript**
+
+You can use a StackScript to automate deployment of new systems, through a customized script.
+
+> There's a tutorial
+>
+> We offer an example API workflow you can follow to create a new Linode [using a StackScript](https://techdocs.akamai.com/linode-api/reference/create-a-linode-using-a-stackscript).
+
+**Use a Linode backup**
+
+You can create a backup of an existing Linode and restore it to a new one.
+
+> There's a tutorial
+>
+> We offer an example API workflow you can follow to create a new Linode [using a backup](https://techdocs.akamai.com/linode-api/reference/create-a-linode-using-a-backup).
+
+**Create an empty Linode**
+
+- Use this operation to create a new one.
+
+- The Linode will remain `offline` and you need to manually start it. Run the [Boot a Linode](https://techdocs.akamai.com/linode-api/reference/post-boot-linode-instance) operation.
+
+- Manually create the Linode's [disks](https://techdocs.akamai.com/linode-api/reference/post-add-linode-disk) and [configuration profiles](https://techdocs.akamai.com/linode-api/reference/post-add-linode-config) (legacy) or [configuration profile interfaces](https://techdocs.akamai.com/linode-api/reference/post-linode-config-interface).
+
+>
+>
+> You should only use this method for advanced use cases.
+
+**Linodes and interfaces**
+
+Depending on your [account settings](https://techdocs.akamai.com/linode-api/reference/get-account-settings), you can choose between legacy configuration interfaces or Linode interfaces when creating a Linode. Only one type of interface is allowed per Linode. The `interface_generation` field lets you select one interface type for new Linodes when both legacy and Linode interfaces options are available on your account. If a Linode is configured with a Linode interface, legacy configuration interfaces can no longer be used on that Linode.
+
+**MTU**
+
+The Maximum Transmission Unit (MTU) is the largest packet size a network interface can send without splitting it into smaller pieces. Linode’s standard network interfaces, both on the host and inside your Linode, use an MTU of 1500 bytes. For RDMA interfaces, we support an MTU up to 8500 bytes. Configurations should not rely on values above 8500 bytes, as we can’t guarantee support beyond this limit. Because 1500 bytes is the default setting for most interfaces, you don’t need to configure anything manually unless you are using RDMA. To avoid fragmentation and performance issues, keep your packet size at 1500 bytes or less for standard interfaces, and at 8500 bytes or less for RDMA interfaces.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postLinodeInstance } from "@bnussman/linode-api";
+
+const data = await postLinodeInstance({
+  body: {
+    region: "example",
+    type: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postLinodeInterface`
+
+Add a Linode interface
+
+Creates an interface for a Linode. Unlike legacy interfaces attached to configuration profiles, this interface links directly to the Linode itself. You can create, update, or delete these interfaces only when the Linode is powered off or during its initial creation.
+
+Firewalls are applied to the Linode's VPC or public interface, rather than directly on the Linode. You can add, delete, or update these firewalls at any time. Firewalls are not applied to VLAN interfaces.
+
+A successful request triggers an `interface_create` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+You need to set one interface type: `vpc`, `public`, or `vlan`. Omit the others or set them to `null`.
+
+A Linode can have:
+
+- Only one `public` interface is allowed on a Linode.
+
+- Multiple `vlan` interfaces are allowed, provided that they belong to distinct VLANs, which have unique `vlan_labels`.
+
+- One `vpc` interface is allowed.
+
+- Multiple `rdma_vpc` interfaces. This operation doesn't support creating `rdma_vpc` interfaces. You must include all required RDMA VPC interfaces using the [Create a Linode](https://techdocs.akamai.com/linode-api/reference/post-linode-instance) operation.
+
+If you create a VPC interface within a subnet that has an active NAT Gateway, the system automatically allocates one outbound portset to this interface. If no portsets are free and the gateway has autoscaling enabled, the system automatically attempts to scale up and provision a new public IP for the gateway.
+
+>
+>
+> Configuration profile VPC interfaces can't be used on subnets with an active NAT Gateway.
+
+The Linode must be located in a region that supports Linode interfaces. Run [Get a region](https://techdocs.akamai.com/linode-api/reference/get-region) to see if interfaces are supported in that region.
+
+The Linode must be located in a region that supports Linode interfaces. Run [Get a region](https://techdocs.akamai.com/linode-api/reference/get-region) to see if interfaces are supported in that region.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postLinodeInterface } from "@bnussman/linode-api";
+
+const data = await postLinodeInterface({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postMigrateLinodeInstance`
+
+Migrate a Linode
+
+Use this operation to move a Linode. There are two types of migration you can perform:
+
+* **Migrate to a new data center**. This applies when you want to move your Linode from one data center to another. You need to include the desired `region` for the new data center in the request. Run the [List regions](https://techdocs.akamai.com/linode-api/reference/get-regions) operation to see all available regions and their feature capabilities. Also, see our [pricing page](https://www.akamai.com/cloud/pricing) for region-specific pricing, which applies after migration is complete.
+
+* **Initiate a pending host migration**. This applies to a migration that Akamai has scheduled for your Linode. Run the [List notifications](https://techdocs.akamai.com/linode-api/reference/get-notifications) operation to see any pending host migrations. When the migration begins, the API shuts down the Linode if it's not already off. If the migration initiated the shutdown, the API reboots the Linode when completed.
+
+Consider these points before starting any migration:
+
+- You can't migrate a Linode to a new data center when that Linode has a `vpc` purpose, legacy configuration interface or a VPC Linode interface. Either of these situations can only be migrated within the same data center. See the [VPC documentation](https://www.linode.com/docs/products/networking/vpc/#technical-specifications) guide for its specifications and limitations.
+
+- Only next generation network (NGN) data centers support VLANs. Run the [List regions](https://techdocs.akamai.com/linode-api/reference/get-regions) operation to view the capabilities of each data center. If a VLAN is attached to your Linode and you try to migrate or clone it to a non-NGN data center, the operation won't initiate. If a Linode can't be migrated or cloned because of an incompatibility, you'll be prompted to select a different data center or contact support.
+
+- NGN data centers don't support IPv6 `/116` pools or IP Failover. If you have these features enabled on your Linode and try to migrate to an NGN data center, the migration won't initiate. If a Linode can't be migrated because of an incompatibility, you'll be prompted to select a different data center or contact support. See the [VLANs Overview](https://www.linode.com/docs/products/networking/vlans/#technical-specifications) guide to view additional specifications and limitations.
+
+- If the Linode is using a public Linode interface, the destination region needs to also support Linode interfaces. Run the [List regions](https://techdocs.akamai.com/linode-api/reference/get-regions) operation to see their feature capabilities.
+
+- After migrating to a different data center, Linode public interfaces retain the same number of IP addresses, but the IP addresses themselves change.
+
+- Linodes using RDMA VPC interfaces can't be migrated to another data center or live-migrated.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `migrate_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postMigrateLinodeInstance } from "@bnussman/linode-api";
+
+const data = await postMigrateLinodeInstance({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postMutateLinodeInstance`
+
+Upgrade a Linode
+
+Linodes created with now-deprecated Types are entitled to a free upgrade to the next generation. A mutating Linode will be allocated any new resources the upgraded Type provides, and will be subsequently restarted if it was currently running. If any actions are currently running or queued, those actions must be completed first before you can initiate a mutate.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `upgrade_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postMutateLinodeInstance } from "@bnussman/linode-api";
+
+const data = await postMutateLinodeInstance({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postRebootLinodeInstance`
+
+Reboot a Linode
+
+Reboots a Linode you have permission to modify. If any actions are currently running or queued, those actions must be completed first before you can initiate a reboot.
+
+If the Linode is using Linode interfaces, where `interface_generation` is set as `linode`, an error is returned if the Linode has to reboot without any interface defined.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `reboot_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postRebootLinodeInstance } from "@bnussman/linode-api";
+
+const data = await postRebootLinodeInstance({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postRebuildLinodeInstance`
+
+Rebuild a Linode
+
+Rebuild an existing Linode. A rebuild shuts down the Linode, deletes all of its disks and configuration profiles, then deploys a new `image` to the Linode with the given attributes. Consider these points before rebuilding a Linode:
+
+- You need to supply an `image` for use in rebuilding the Linode. This can be a [private image](https://techdocs.akamai.com/linode-api/reference/create-a-linode-using-a-private-image) you've created or uploaded, or a [public image](https://techdocs.akamai.com/linode-api/reference/create-a-linode-using-a-public-image) we offer.
+
+- You need to provide at least one authentication mechanism for disk access: a `root_pass`, `authorized_keys`, or `authorized_users`, with the latter two offering SSH protection.
+
+- You can't rebuild a Linode that has a `cannot_delete` or `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
+
+- If your target Linode currently uses Metadata (`"has_user_data": true`), you should include `metadata.user_data` in the rebuild request to continue using the service.
+
+- Linode interfaces don't change during a rebuild.
+
+- Any alerts settings applied on a source Linode are also deleted during a rebuild. See [Rebuild a Linode and alerts](https://techdocs.akamai.com/linode-api/reference/linodes-and-alerts#rebuild-a-cloud_vm-and-alerts) for more information.
+
+- During a rebuild, you can `enable` or `disable` local disk encryption. If disk encryption is not included in the request, the previous `disk_encryption` value is used. You can't disable disk encryption if the target Linode is attached to a LKE nodepool.
+
+- You can resize the Linode to a different plan by including the `type` parameter, and setting it to a lesser plan. Consider the following points before resizing:
+
+- You can't have an outstanding balance on your account.
+
+- Resizing during a rebuild requires significantly more time.
+
+- If you resize, the Linode will be migrated to a new hardware host, while rebuilding without resizing keeps the same hardware host.
+
+- If any actions are currently running or queued for the Linode, you need to wait for them to complete.
+
+- The Linode can't be pending migration.
+
+- The Linode can't have more disk allocation than the new `type` supports. If this is the case, you need to delete or resize the disk to be smaller.
+
+- You can [resize a Linode](https://techdocs.akamai.com/linode-api/reference/post-resize-linode-instance) using a separate operation.
+
+- If you have Block Storage volumes [attached](https://techdocs.akamai.com/linode-api/reference/post-attach-volume) to the Linode, you can't resize it to a `type` that supports fewer volumes. You need to delete volumes from the Linode to meet the limit supported by the smaller `type`.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `rebuild_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postRebuildLinodeInstance } from "@bnussman/linode-api";
+
+const data = await postRebuildLinodeInstance({
+  path: {
+    linodeId: 1
+  },
+  body: {
+    image: "example",
+    root_pass: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postRescueLinodeInstance`
+
+Boot a Linode into rescue mode
+
+Rescue Mode is a safe environment for performing many system recovery and disk management tasks. Rescue Mode is based on the Finnix recovery distribution, a self-contained and bootable Linux distribution. You can also use Rescue Mode for tasks other than disaster recovery, such as formatting disks to use different file systems, copying data between disks, and downloading files from a disk via SSH and SFTP.
+
+Linodes with legacy configuration interfaces receive a public IP and boot into the recovery Linux distribution. Linodes with Linode interfaces still boot into recovery mode with the recovery Linux distribution, but they retain their original network interfaces and settings from before entering rescue mode.
+
+- Note that `sdh` is reserved and unavailable during rescue.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `rescue_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postRescueLinodeInstance } from "@bnussman/linode-api";
+
+const data = await postRescueLinodeInstance({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postResetDiskPassword`
+
+Reset a disk root password
+
+Resets the password of a disk.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `reset_linode_disk_root_password`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postResetDiskPassword } from "@bnussman/linode-api";
+
+const data = await postResetDiskPassword({
+  path: {
+    linodeId: 1,
+    diskId: 1
+  },
+  body: {
+    password: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postResetLinodePassword`
+
+Reset a Linode's root password
+
+Resets the root password for this Linode.
+
+- Your Linode must be [shut down](https://techdocs.akamai.com/linode-api/reference/post-shutdown-linode-instance) for a password reset to complete.
+- If your Linode has more than one disk (not counting its swap disk), run the [Reset a disk root password](https://techdocs.akamai.com/linode-api/reference/post-reset-disk-password) operation to update a specific disk's root password.
+- A `password_reset` event is generated when a root password reset is successful.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `password_reset_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postResetLinodePassword } from "@bnussman/linode-api";
+
+const data = await postResetLinodePassword({
+  path: {
+    linodeId: 1
+  },
+  body: {
+    root_pass: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postResizeDisk`
+
+Resize a disk
+
+Resizes a Disk.
+
+The Disk must not be in use. If the Disk is in use, the request will succeed but the resize will ultimately fail. For a request to succeed, the Linode must be shut down prior to resizing the Disk, or the Disk must not be assigned to the Linode's active Configuration Profile.
+
+If you are resizing the Disk to a smaller size, it cannot be made smaller than what is required by the total size of the files current on the Disk.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `resize_linode_disk`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postResizeDisk } from "@bnussman/linode-api";
+
+const data = await postResizeDisk({
+  path: {
+    linodeId: 1,
+    diskId: 1
+  },
+  body: {
+    size: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postResizeLinodeInstance`
+
+Resize a Linode
+
+Resize a Linode to a different plan (`type`). Consider these points before resizing:
+
+- You can't have an outstanding balance on your account.
+
+- If any actions are currently running or queued for the Linode, you need to wait for them to complete before you can resize it.
+
+- The Linode can't be pending migration.
+
+- The Linode can't have more disk allocation than what the new `type` supports. If this is the case, you need to delete or resize the disk to be smaller.
+
+- You can also resize a Linode when using the [Rebuild a Linode](https://techdocs.akamai.com/linode-api/reference/post-rebuild-linode-instance) operation.
+
+- If you have Block Storage volumes [attached](https://techdocs.akamai.com/linode-api/reference/post-attach-volume) to the Linode, you can't resize it to a `type` that supports fewer volumes. You need to delete volumes from the Linode to meet the limit supported by the smaller `type`.
+
+- If the Linode uses RDMA VPC interfaces, the target plan must have the same number of required RDMA VPC interfaces.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `resize_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postResizeLinodeInstance } from "@bnussman/linode-api";
+
+const data = await postResizeLinodeInstance({
+  path: {
+    linodeId: 1
+  },
+  body: {
+    type: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postRestoreBackup`
+
+Restore a backup
+
+Restores a Linode's backup to the specified Linode.
+
+- Backups can't be restored across regions.
+
+- You can only restore a successfully completed backup that is not under maintenance.
+
+- The Linode that the backup is being restored to can't be the target of a current backup.
+
+When you restore a backup, the restored disk is assigned the same [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) as the original disk. In most cases, this is acceptable and doesn't cause issues. However, if you try to mount both the original disk and the corresponding restore disk at the same time (by assigning them both to devices in your Configuration Profile's __Block Device Assignment__), you'll encounter a UUID "collision".
+
+When this happens, the system selects, and mounts, only one of the disks at random. This is because both disks are sharing the same UUID. Your instance _may fail to boot_ because the API can't tell which disk is root. If your system boots in this scenario, you won't see an immediate indication if you're booted into the restored disk or the original disk, and you'll be unable to access both disks at the same time.
+
+To avoid this, only restore a backup to the same Linode if you don't intend to mount them at the same time, or you're comfortable modifying UUIDs. If you need access to files on both the original disk and the restored disk simultaneously -- for example, if you need to copy files between them -- you should restore the backup to a separate Linode or [create](https://techdocs.akamai.com/linode-api/reference/post-linode-instance) a new Linode using the desired `backup_id`.
+
+To learn more about block device assignments and viewing your disks' UUIDs, see our guide on [Configuration Profiles](https://www.linode.com/docs/products/compute/compute-instances/guides/configuration-profiles/#block-device-assignment).
+
+>
+>
+> Backups aren't encrypted even when they're taken from an encrypted disk. When a backup is restored, and if encryption is enabled, the data stored on the disk is encrypted again.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `restore_linode_backup`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postRestoreBackup } from "@bnussman/linode-api";
+
+const data = await postRestoreBackup({
+  path: {
+    linodeId: 1,
+    backupId: 1
+  },
+  body: {
+    linode_id: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postShutdownLinodeInstance`
+
+Shut down a Linode
+
+Shuts down a Linode you have permission to modify. If any actions are currently running or queued, those actions must be completed first before you can initiate a shutdown.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `shutdown_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postShutdownLinodeInstance } from "@bnussman/linode-api";
+
+const data = await postShutdownLinodeInstance({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postSnapshot`
+
+Create a snapshot
+
+Creates a snapshot backup of a Linode.
+
+>
+>
+> - Backups aren't encrypted even when they're taken from an encrypted disk. When a backup is restored, and if encryption is enabled, the data stored on the disk is encrypted again.
+>
+> - If you already have a snapshot of this Linode, the previous snapshot will be deleted.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_linode_backup_snapshot`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postSnapshot } from "@bnussman/linode-api";
+
+const data = await postSnapshot({
+  path: {
+    linodeId: 1
+  },
+  body: {
+    label: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postUpgradeLinodeInterfaces`
+
+Upgrade to Linode interfaces
+
+Automatically upgrades all legacy config interfaces of a single configuration profile to Linode interfaces. A Linode interface is directly associated with the Linode, rather than being tied to a configuration profile.
+
+Firewalls are applied to the Linode interface, not directly to the Linode itself.
+
+> This upgrade is irreversible
+>
+> Once you upgrade a Linode to use Linode interfaces, you can't use legacy config interfaces. This means you can no longer use the Linode with any Linode products that require private IPs, such as NodeBalancer. You can use `dry_run` to preview the upgrade.
+
+Before upgrading interfaces, you can check the new Linode interface configuration by performing a dry run, where you set `dry_run` to `true` or omit it. A `dry_run` runs the upgrade logic and returns a JSON representation of what the interface configuration will be after the upgrade without committing any changes.
+
+When you run this operation with `dry_run` set to `false`, the following occurs:
+- It creates matching interfaces on the Linode based on the interfaces present on the `config_id`.
+- All firewalls are removed from the Linode. Any firewalls that were originally attached to the Linode are now applied to the public and VPC interfaces. Firewalls are not applied to VLAN interfaces. If the Linode has no firewalls attached, then default firewalls are not used.
+- If no legacy config interfaces are defined (`legacy_config`) in the `config_id`, a public interface is created using the public IPv4 assigned to the Linode. The same is the case if the Linode has no config defined.
+- For public interfaces, the Linode's current MAC address and SLAAC address are conserved. The MAC address won't change.
+- It deletes all legacy config interfaces from all configs.
+- It returns the list of interfaces for the Linode.
+
+Requirements:
+- The `config_id` for the legacy config interfaces can't use a public interface private IPv4 address.
+- The Linode needs a MAC address in the database if it's IPv6 enabled. If it doesn't, an error message tells you what to do.
+- The Linode must be in a region that supports Linode interfaces. Run [Get a region](https://techdocs.akamai.com/linode-api/reference/get-region).
+- Your account must allow creation of Linodes with Linode interfaces, run [Get account settings](https://techdocs.akamai.com/linode-api/reference/get-account-settings).
+- If the Linode has a user with a non-standard username, it can't be upgraded.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postUpgradeLinodeInterfaces } from "@bnussman/linode-api";
+
+const data = await postUpgradeLinodeInterfaces({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `putDisk`
+
+Update a disk
+
+Update a specific disk on a Linode.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_linode_disk`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putDisk } from "@bnussman/linode-api";
+
+const data = await putDisk({
+  path: {
+    linodeId: 1,
+    diskId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putLinodeConfig`
+
+Update a configuration profile
+
+Updates a configuration profile.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_linode_config_profile`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putLinodeConfig } from "@bnussman/linode-api";
+
+const data = await putLinodeConfig({
+  path: {
+    linodeId: 1,
+    configId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putLinodeConfigInterface`
+
+Update a configuration profile interface
+
+Update a `vpc` or `public` configuration profile interface for a specific configuration profile, on a specific Linode.
+
+- A successful request triggers a `linode_config_update` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+- Only certain attributes can be updated for a configuration profile interface. You need to [add](https://techdocs.akamai.com/linode-api/reference/post-linode-config-interface) a new configuration profile interface on your Linode if you need new values for any other attribute. Here are the supported objects, based on the interface's `purpose`:
+
+- `public`. The `primary` attribute.
+
+- `vpc`. The `ip_ranges`, `ipv6`, `ipv4`, or `primary` attributes.
+
+- You can't update a configuration profile with a `purpose` of `vlan`.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_linode_config_profile_interface`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putLinodeConfigInterface } from "@bnussman/linode-api";
+
+const data = await putLinodeConfigInterface({
+  path: {
+    linodeId: 1,
+    configId: 1,
+    interfaceId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putLinodeFirewalls`
+
+Update a Linode's firewalls
+
+Replace the current list of assigned firewalls with a new list, or provide an empty list to remove all firewalls from this Linode.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_linode_firewalls`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putLinodeFirewalls } from "@bnussman/linode-api";
+
+const data = await putLinodeFirewalls({
+  path: {
+    linodeId: 1
+  },
+  body: {
+    firewall_ids: []
+  }
+});
+
+console.log(data);
+```
+
+
+### `putLinodeInstance`
+
+Update a Linode
+
+Updates a Linode.
+
+> Updating `tags`?
+>
+> If you include the `tags` object in this operation to modify the Linode's tags, you need to include existing `tags` to maintain them. You can run the [List tagged objects](https://techdocs.akamai.com/linode-api/reference/get-tagged-objects) operation to view your Linode, based on its `label` and store its current `tags`.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putLinodeInstance } from "@bnussman/linode-api";
+
+const data = await putLinodeInstance({
+  path: {
+    linodeId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putLinodeInterface`
+
+Update a Linode interface
+
+Update the configuration of a Linode interface.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putLinodeInterface } from "@bnussman/linode-api";
+
+const data = await putLinodeInterface({
+  path: {
+    linodeId: 1,
+    interfaceId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putLinodeInterfaceSettings`
+
+Update Linode interface settings
+
+Updates Network Helper and default route settings on the Linode. Before enabling or disabling Network Helper, you need to power off the Linode.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putLinodeInterfaceSettings } from "@bnussman/linode-api";
+
+const data = await putLinodeInterfaceSettings({
+  path: {
+    linodeId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putLinodeIp`
+
+Update an IP address's RDNS for a Linode
+
+Updates the reverse DNS (RDNS) for a Linode's IP Address. This may be done for both IPv4 and IPv6 addresses.
+
+Setting the RDNS to `null` for a public IPv4 address, resets it to the default `ip.linodeusercontent.com` RDNS value.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putLinodeIp } from "@bnussman/linode-api";
+
+const data = await putLinodeIp({
+  path: {
+    linodeId: 1,
+    address: "example"
+  },
+  body: {
+    rdns: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteDisk`
+
+Delete a disk
+
+Delete a specific disk from a Linode.
+
+>
+>
+> Deleting a disk is a destructive action and can't be undone.
+
+You can't delete a disk on a Linode that has a `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_linode_disk`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteDisk } from "@bnussman/linode-api";
+
+const data = await deleteDisk({
+  path: {
+    linodeId: 1,
+    diskId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLinodeConfig`
+
+Delete a configuration profile
+
+Delete a specific configuration profile from the specified Linode.
+
+You can't delete a configuration profile from a Linode that has a `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_linode_config_profile`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLinodeConfig } from "@bnussman/linode-api";
+
+const data = await deleteLinodeConfig({
+  path: {
+    linodeId: 1,
+    configId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLinodeConfigInterface`
+
+Delete a configuration profile interface
+
+Deletes a configuration profile interface from a specific configuration profile, on a specific Linode. A successful request triggers a `linode_config_update` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+Consider these points before deleting a configuration profile interface:
+
+- You can't delete an active configuration profile interface. First, you need to shut down the associated Linode or restart it using another configuration profile.
+
+- You can't delete a configuration profile interface from a Linode that has a `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_linode_config_profile_interface`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLinodeConfigInterface } from "@bnussman/linode-api";
+
+const data = await deleteLinodeConfigInterface({
+  path: {
+    linodeId: 1,
+    configId: 1,
+    interfaceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLinodeInstance`
+
+Delete a Linode
+
+Deletes a Linode.
+
+>
+>
+> Deleting a Linode is a destructive action and can't be undone.
+
+Consider these points before deleting a Linode:
+
+- Any unreserved (ephemeral) IP addresses assigned to the Linode are given up. Reserved IP addresses remain on your account and available to assign to another Linode or NodeBalancer within the same region. Reserved IP fees remain active as long as the address is held on your account, regardless of its assignment status.
+
+- All disks, backups, configuration profiles, and interfaces assigned to the Linode are also are deleted.
+
+- Any Block Storage volumes assigned to the Linode are detached.
+
+- Billing for the Linode and its associated services stops. You're billed for time used within the billing period the Linode was active.
+
+- You can't delete a Linode that's currently being [cloned](https://techdocs.akamai.com/linode-api/reference/post-clone-linode-instance) or [restored from a backup](https://techdocs.akamai.com/linode-api/reference/post-restore-backup).
+
+- You can't delete a Linode that has a `cannot_delete` or `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLinodeInstance } from "@bnussman/linode-api";
+
+const data = await deleteLinodeInstance({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLinodeInterface`
+
+Delete a Linode interface
+
+Deletes a Linode interface on a specific Linode. Consider these points when deleting a Linode interface:
+
+- You can't delete an active interface. First, you need to shut down the associated Linode.
+
+- You can't delete a Linode interface from a Linode that has a `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
+
+- NAT Gateway downscaling (VPC interfaces only)
+
+- If you delete a VPC interface on a subnet with an active NAT Gateway, and it was the last active portset utilizing a specific IP address on an autoscaled NAT Gateway, that IP address is immediately deallocated and returned to the shared platform pool.
+- Because autoscaled NAT Gateway IPs are released automatically, you may permanently lose ownership of these public IP addresses when deleting VPC interfaces. If your external systems rely on allowlisting these specific egress IPs, configure your NAT Gateway to use manual address management.
+- Powering down or shutting down a Linode doesn't free its NAT Gateway portset. Outbound ports remain strictly reserved for the VPC interface while it exists. To free up the portset and trigger downscaling, you must explicitly delete the VPC interface.
+
+- You can't delete an individual RDMA VPC interface. These interfaces are structurally linked to specialized GPU plans. To remove an RDMA VPC interface, you need to delete the Linode instance entirely, which automatically removes its associated virtual attachments.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLinodeInterface } from "@bnussman/linode-api";
+
+const data = await deleteLinodeInterface({
+  path: {
+    linodeId: 1,
+    interfaceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLinodeIp`
+
+Delete an IPv4 address
+
+Deletes a public or private IPv4 address assigned to this Linode. Consider these points before deleting an IPv4 address:
+
+- A delete will fail if the target address is the Linode's last remaining public IPv4 address, or if the address has a 1:1 NAT with an active VPC subnet address.
+
+- You can't use this operation to delete an IPv4 address assigned to a Linode interface. Run the [update the Linode interface](https://techdocs.akamai.com/linode-api/reference/put-linode-interface) operation instead.
+
+- You can't delete an IPv4 address from a Linode that has a `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLinodeIp } from "@bnussman/linode-api";
+
+const data = await deleteLinodeIp({
+  path: {
+    linodeId: 1,
+    address: "example"
+  }
+});
+
+console.log(data);
+```
+

@@ -1,0 +1,455 @@
+---
+title: Linodes
+description: Query options for Linodes API operations.
+---
+
+### `getBackupOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getBackupOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getBackupOptions({
+  path: {
+    linodeId: 1,
+    backupId: 1
+  }
+}));
+```
+
+
+### `getBackupsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getBackupsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getBackupsOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getKernelOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getKernelOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getKernelOptions({
+  path: {
+    kernelId: "example"
+  }
+}));
+```
+
+
+### `getKernelsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getKernelsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getKernelsInfiniteOptions());
+```
+
+
+### `getKernelsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getKernelsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getKernelsOptions());
+```
+
+
+### `getLinodeConfigInterfaceOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeConfigInterfaceOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeConfigInterfaceOptions({
+  path: {
+    linodeId: 1,
+    configId: 1,
+    interfaceId: 1
+  }
+}));
+```
+
+
+### `getLinodeConfigInterfacesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeConfigInterfacesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeConfigInterfacesOptions({
+  path: {
+    linodeId: 1,
+    configId: 1
+  }
+}));
+```
+
+
+### `getLinodeConfigOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeConfigOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeConfigOptions({
+  path: {
+    linodeId: 1,
+    configId: 1
+  }
+}));
+```
+
+
+### `getLinodeConfigsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getLinodeConfigsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getLinodeConfigsInfiniteOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getLinodeConfigsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeConfigsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeConfigsOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getLinodeDiskOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeDiskOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeDiskOptions({
+  path: {
+    linodeId: 1,
+    diskId: 1
+  }
+}));
+```
+
+
+### `getLinodeDisksInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getLinodeDisksInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getLinodeDisksInfiniteOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getLinodeDisksOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeDisksOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeDisksOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getLinodeFirewallsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getLinodeFirewallsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getLinodeFirewallsInfiniteOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getLinodeFirewallsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeFirewallsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeFirewallsOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getLinodeInstanceOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeInstanceOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeInstanceOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getLinodeInstancesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getLinodeInstancesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getLinodeInstancesInfiniteOptions());
+```
+
+
+### `getLinodeInstancesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeInstancesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeInstancesOptions());
+```
+
+
+### `getLinodeInterfaceFirewallsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeInterfaceFirewallsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeInterfaceFirewallsOptions({
+  path: {
+    linodeId: 1,
+    interfaceId: 1
+  }
+}));
+```
+
+
+### `getLinodeInterfaceHistoryOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeInterfaceHistoryOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeInterfaceHistoryOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getLinodeInterfaceOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeInterfaceOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeInterfaceOptions({
+  path: {
+    linodeId: 1,
+    interfaceId: 1
+  }
+}));
+```
+
+
+### `getLinodeInterfaceSettingsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeInterfaceSettingsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeInterfaceSettingsOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getLinodeInterfacesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeInterfacesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeInterfacesOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getLinodeIpOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeIpOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeIpOptions({
+  path: {
+    linodeId: 1,
+    address: "example"
+  }
+}));
+```
+
+
+### `getLinodeIpsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeIpsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeIpsOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getLinodeNodeBalancersOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeNodeBalancersOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeNodeBalancersOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getLinodeStatsByYearMonthOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeStatsByYearMonthOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeStatsByYearMonthOptions({
+  path: {
+    linodeId: 1,
+    year: 1,
+    month: 1
+  }
+}));
+```
+
+
+### `getLinodeStatsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeStatsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeStatsOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getLinodeTransferByYearMonthOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeTransferByYearMonthOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeTransferByYearMonthOptions({
+  path: {
+    linodeId: 1,
+    year: 1,
+    month: 1
+  }
+}));
+```
+
+
+### `getLinodeTransferOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeTransferOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeTransferOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getLinodeTypeOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeTypeOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeTypeOptions({
+  path: {
+    typeId: "example"
+  }
+}));
+```
+
+
+### `getLinodeTypesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getLinodeTypesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getLinodeTypesInfiniteOptions());
+```
+
+
+### `getLinodeTypesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeTypesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeTypesOptions());
+```
+

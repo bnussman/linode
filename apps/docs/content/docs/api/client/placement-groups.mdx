@@ -1,0 +1,267 @@
+---
+title: Placement Groups
+description: API client functions for Placement Groups.
+---
+
+### `getPlacementGroup`
+
+Get a placement group
+
+View a specific placement group by ID.
+
+>
+>
+> Your user needs at least `read-only` [permission](https://techdocs.akamai.com/linode-api/reference/get-user-grants) to all Linodes included in a placement group to view it. If you don't have this access and call this operation, the API returns a 403 error. Talk to your local account administrator about managing permissions.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getPlacementGroup } from "@bnussman/linode-api";
+
+const data = await getPlacementGroup({
+  path: {
+    groupId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getPlacementGroups`
+
+List placement groups
+
+Returns a paginated list of placement groups you have permission to view.
+
+>
+>
+> Your user needs at least `read-only` [permission](https://techdocs.akamai.com/linode-api/reference/get-user-grants) to all Linodes included in a placement group to view it. Placement groups that contain Linodes that you don't have this permission for are left out of the response. If all placement groups contain Linodes that lack this permission, the API returns a 403 error. Talk to your local account administrator about managing permissions.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getPlacementGroups } from "@bnussman/linode-api";
+
+const data = await getPlacementGroups();
+
+console.log(data);
+```
+
+
+### `postGroupAddLinode`
+
+Assign a placement group
+
+Add a Linode to your placement group. Check out our [example API workflow](https://techdocs.akamai.com/linode-api/reference/create-a-placement-group) to create a placement group and add Linodes.
+
+>
+>
+> Your user needs the `add_linodes` [grant](https://techdocs.akamai.com/linode-api/reference/get-user-grants) and `read-write` [permission](https://techdocs.akamai.com/linode-api/reference/get-user-grants) to the Linodes you want to add to the group. Talk to your local account administrator about grant and permissions management.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postGroupAddLinode } from "@bnussman/linode-api";
+
+const data = await postGroupAddLinode({
+  path: {
+    groupId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `postGroupUnassign`
+
+Unassign a placement group
+
+Remove a Linode from your placement group.
+
+>
+>
+> To run this operation, your user needs the `add_linodes` [grant](https://techdocs.akamai.com/linode-api/reference/get-user-grants) and `read-write` [permission](https://techdocs.akamai.com/linode-api/reference/get-user-grants) to the Linodes you want to remove from the group. Talk to your local account administrator about grant and permissions management.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postGroupUnassign } from "@bnussman/linode-api";
+
+const data = await postGroupUnassign({
+  path: {
+    groupId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `postPlacementGroup`
+
+Create a placement group
+
+Creates a placement group on your account. Placement groups disperse your Linodes across physical machines (hosts) in one of our compute regions. Depending on your workload requirements, you may need your Linodes to follow specific strategies:
+
+- __Grouped-together model__. You may want them placed close together to reduce latency between Linodes that are used for an application or workload. Affinity placement groups follow this model.
+
+- __Spread-apart model__. You may want to disperse them across several hosts to support high availability, for example when required for failover. Anti-affinity placement groups follow this model.
+
+To run this operation, your user needs the `add_linodes` [grant](https://techdocs.akamai.com/linode-api/reference/get-user-grants). Talk to your local account administrator about grant management for your user.
+
+> There's a tutorial
+>
+> We offer an example API [workflow](https://techdocs.akamai.com/linode-api/reference/create-a-placement-group) you can follow to create a placement group and add Linodes to it.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postPlacementGroup } from "@bnussman/linode-api";
+
+const data = await postPlacementGroup({
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putPlacementGroup`
+
+Update a placement group
+
+Change the `label` for a specific placement group. This is the only value you can update. However, you can [add](https://techdocs.akamai.com/linode-api/reference/post-group-add-linode) more Linodes or [remove](https://techdocs.akamai.com/linode-api/reference/post-group-unassign) existing ones.
+
+>
+>
+> To update a placement group, your [user grants](https://techdocs.akamai.com/linode-api/reference/get-user-grants) need to include `read_write` permission to all of the Linodes in the group. Talk to your local account administrator about grant management for your user.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putPlacementGroup } from "@bnussman/linode-api";
+
+const data = await putPlacementGroup({
+  path: {
+    groupId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `deletePlacementGroup`
+
+Delete a placement group
+
+Deletes a placement group you have permission to `read_write`.
+
+- Deleting a placement group can't be undone.
+
+- All Linodes need to be [removed](https://techdocs.akamai.com/linode-api/reference/post-group-unassign) before you can delete a placement group.
+
+- If your placement group is non-compliant, you can't delete it. You need to wait for our help to bring it [compliant](https://www.linode.com/docs/products/compute/compute-instances/guides/placement-groups/#non-compliance-precedence).
+
+&lt;&lt;LB>>
+
+>
+>
+> To run this operation, your user needs the `add_linodes` [grant](https://techdocs.akamai.com/linode-api/reference/get-user-grants). Talk to your local account administrator about grant management for your user.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deletePlacementGroup } from "@bnussman/linode-api";
+
+const data = await deletePlacementGroup({
+  path: {
+    groupId: 1
+  }
+});
+
+console.log(data);
+```
+

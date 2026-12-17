@@ -1,0 +1,306 @@
+---
+title: Support
+description: Zod schemas for Support API operations.
+---
+
+### `getTicketRepliesResponseSchema`
+
+Returns a paginated list of support ticket replies.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        created_by: z.ZodReadonly<z.ZodString>;
+        description: z.ZodReadonly<z.ZodString>;
+        from_linode: z.ZodReadonly<z.ZodBoolean>;
+        gravatar_id: z.ZodReadonly<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26644](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26644)_
+
+### `getTicketResponseSchema`
+
+A support ticket opened from your account.
+
+```ts
+z.ZodObject<{
+    attachments: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    closable: z.ZodBoolean;
+    closed: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    description: z.ZodReadonly<z.ZodString>;
+    details: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        failure_category: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        repair_action: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>>;
+    entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        created: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodReadonly<z.ZodString>;
+        plan_type: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            database: "database";
+            domain: "domain";
+            firewall: "firewall";
+            linode: "linode";
+            lkecluster: "lkecluster";
+            managed_service: "managed_service";
+            nodebalancer: "nodebalancer";
+            vlan: "vlan";
+            volume: "volume";
+            vpc: "vpc";
+        }>>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>>;
+    gravatar_id: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    opened: z.ZodReadonly<z.ZodString>;
+    opened_by: z.ZodReadonly<z.ZodString>;
+    request_type: z.ZodReadonly<z.ZodEnum<{
+        account_request: "account_request";
+        feature_request: "feature_request";
+        information_request: "information_request";
+        service_issue: "service_issue";
+    }>>;
+    severity: z.ZodReadonly<z.ZodUnion<readonly [
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>,
+        z.ZodLiteral<4>
+    ]>>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        closed: "closed";
+        new: "new";
+        open: "open";
+    }>>;
+    summary: z.ZodReadonly<z.ZodString>;
+    updated: z.ZodReadonly<z.ZodString>;
+    updated_by: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26556](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26556)_
+
+### `getTicketsResponseSchema`
+
+Returns a paginated list of support tickets.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        attachments: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+        closable: z.ZodBoolean;
+        closed: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        description: z.ZodReadonly<z.ZodString>;
+        details: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            failure_category: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            repair_action: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        }, z.core.$strip>>>;
+        entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            created: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            id: z.ZodReadonly<z.ZodInt>;
+            label: z.ZodReadonly<z.ZodString>;
+            plan_type: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            type: z.ZodReadonly<z.ZodEnum<{
+                database: "database";
+                domain: "domain";
+                firewall: "firewall";
+                linode: "linode";
+                lkecluster: "lkecluster";
+                managed_service: "managed_service";
+                nodebalancer: "nodebalancer";
+                vlan: "vlan";
+                volume: "volume";
+                vpc: "vpc";
+            }>>;
+            url: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>>>;
+        gravatar_id: z.ZodReadonly<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        opened: z.ZodReadonly<z.ZodString>;
+        opened_by: z.ZodReadonly<z.ZodString>;
+        request_type: z.ZodReadonly<z.ZodEnum<{
+            account_request: "account_request";
+            feature_request: "feature_request";
+            information_request: "information_request";
+            service_issue: "service_issue";
+        }>>;
+        severity: z.ZodReadonly<z.ZodUnion<readonly [
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>,
+            z.ZodLiteral<4>
+        ]>>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            closed: "closed";
+            new: "new";
+            open: "open";
+        }>>;
+        summary: z.ZodReadonly<z.ZodString>;
+        updated: z.ZodReadonly<z.ZodString>;
+        updated_by: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26406](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26406)_
+
+### `postCloseTicketResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26630](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26630)_
+
+### `postTicketAttachmentResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26621](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26621)_
+
+### `postTicketReplyResponseSchema`
+
+An object representing a reply to a support ticket.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    created_by: z.ZodReadonly<z.ZodString>;
+    description: z.ZodReadonly<z.ZodString>;
+    from_linode: z.ZodReadonly<z.ZodBoolean>;
+    gravatar_id: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26669](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26669)_
+
+### `postTicketResponseSchema`
+
+A support ticket opened from your account.
+
+```ts
+z.ZodObject<{
+    attachments: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    closable: z.ZodBoolean;
+    closed: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    description: z.ZodReadonly<z.ZodString>;
+    entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodReadonly<z.ZodString>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            database: "database";
+            domain: "domain";
+            firewall: "firewall";
+            linode: "linode";
+            lkecluster: "lkecluster";
+            managed_service: "managed_service";
+            nodebalancer: "nodebalancer";
+            vlan: "vlan";
+            volume: "volume";
+            vpc: "vpc";
+        }>>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>>;
+    gravatar_id: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    opened: z.ZodReadonly<z.ZodString>;
+    opened_by: z.ZodReadonly<z.ZodString>;
+    request_type: z.ZodReadonly<z.ZodEnum<{
+        account_request: "account_request";
+        feature_request: "feature_request";
+        information_request: "information_request";
+        service_issue: "service_issue";
+    }>>;
+    severity: z.ZodReadonly<z.ZodUnion<readonly [
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>,
+        z.ZodLiteral<4>
+    ]>>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        closed: "closed";
+        new: "new";
+        open: "open";
+    }>>;
+    summary: z.ZodReadonly<z.ZodString>;
+    updated: z.ZodReadonly<z.ZodString>;
+    updated_by: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26501](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26501)_
+
+### `zPostTicketAttachmentBody`
+
+```ts
+z.ZodObject<{
+    file: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26610](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26610)_
+
+### `zPostTicketBody`
+
+An object representing a created support ticket that contains a question or issue and request for help from the Linode support team.
+
+```ts
+z.ZodObject<{
+    bucket: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    database_id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    description: z.ZodString;
+    domain_id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    firewall_id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    linode_id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    lkecluster_id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    longviewclient_id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    managed_issue: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+    nodebalancer_id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    region: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    request_type: z.ZodOptional<z.ZodEnum<{
+        account_request: "account_request";
+        feature_request: "feature_request";
+        information_request: "information_request";
+        service_issue: "service_issue";
+    }>>;
+    severity: z.ZodDefault<z.ZodOptional<z.ZodUnion<readonly [
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>,
+        z.ZodLiteral<4>
+    ]>>>;
+    summary: z.ZodString;
+    vlan: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    volume_id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    vpc_id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26468](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26468)_
+
+### `zPostTicketReplyBody`
+
+```ts
+z.ZodObject<{
+    description: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26658](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26658)_

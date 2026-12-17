@@ -1,0 +1,2043 @@
+---
+title: IAM
+description: TypeScript types for IAM API operations.
+---
+
+### `DeleteIdpConfigCertificateData`
+
+```ts
+{
+    body?: never;
+    path: {
+        idpConfigId: string;
+        certificateId: string;
+    };
+    query?: never;
+    url: 'iam/idp-configs/{idpConfigId}/certificates/{certificateId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27261](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27261)_
+
+### `DeleteIdpConfigCertificateError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27298](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27298)_
+
+### `DeleteIdpConfigCertificateErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27277](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27277)_
+
+### `DeleteIdpConfigCertificateResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27309](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27309)_
+
+### `DeleteIdpConfigCertificateResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27300](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27300)_
+
+### `DeleteIdpConfigData`
+
+```ts
+{
+    body?: never;
+    path: {
+        idpConfigId: string;
+    };
+    query?: never;
+    url: 'iam/idp-configs/{idpConfigId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26727](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26727)_
+
+### `DeleteIdpConfigError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26760](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26760)_
+
+### `DeleteIdpConfigErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26739](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26739)_
+
+### `DeleteIdpConfigResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26771](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26771)_
+
+### `DeleteIdpConfigResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26762](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26762)_
+
+### `GetDelegationProfileChildAccountData`
+
+```ts
+{
+    body?: never;
+    path: {
+        euuid: string;
+    };
+    query?: never;
+    url: 'iam/delegation/profile/child-accounts/{euuid}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26197](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26197)_
+
+### `GetDelegationProfileChildAccountError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26230](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26230)_
+
+### `GetDelegationProfileChildAccountErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26209](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26209)_
+
+### `GetDelegationProfileChildAccountResponse`
+
+```ts
+{
+    company: string;
+    euuid: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26248](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26248)_
+
+### `GetDelegationProfileChildAccountResponses`
+
+```ts
+{
+    200: {
+        company: string;
+        euuid: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26232](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26232)_
+
+### `GetIamDelegationAllChildAccountsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        users?: boolean;
+    };
+    url: 'iam/delegation/child-accounts';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25784](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25784)_
+
+### `GetIamDelegationAllChildAccountsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25817](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25817)_
+
+### `GetIamDelegationAllChildAccountsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25796](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25796)_
+
+### `GetIamDelegationAllChildAccountsResponse`
+
+```ts
+{
+    data: Array<{
+        company: string;
+        euuid: string;
+        users: Array<string>;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25856](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25856)_
+
+### `GetIamDelegationAllChildAccountsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            company: string;
+            euuid: string;
+            users: Array<string>;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25819](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25819)_
+
+### `GetIamDelegationChildAccountUsersData`
+
+```ts
+{
+    body?: never;
+    path: {
+        euuid: string;
+    };
+    query?: never;
+    url: 'iam/delegation/child-accounts/{euuid}/users';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25858](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25858)_
+
+### `GetIamDelegationChildAccountUsersError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25891](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25891)_
+
+### `GetIamDelegationChildAccountUsersErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25870](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25870)_
+
+### `GetIamDelegationChildAccountUsersResponse`
+
+```ts
+{
+    data: Array<string>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25917](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25917)_
+
+### `GetIamDelegationChildAccountUsersResponses`
+
+```ts
+{
+    200: {
+        data: Array<string>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25893](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25893)_
+
+### `GetIamDelegationDefaultRolePermissionsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'iam/delegation/default-role-permissions';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25985](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25985)_
+
+### `GetIamDelegationDefaultRolePermissionsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26013](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26013)_
+
+### `GetIamDelegationDefaultRolePermissionsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25992](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25992)_
+
+### `GetIamDelegationDefaultRolePermissionsResponse`
+
+```ts
+{
+    account_access: Array<'account_admin' | 'account_idp_admin' | 'account_idp_viewer' | 'account_event_viewer' | 'account_maintenance_viewer' | 'account_notification_viewer' | 'account_billing_viewer' | 'account_billing_admin' | 'account_billing_admin' | 'account_linode_creator' | 'account_oauth_client_viewer' | 'account_oauth_client_admin' | 'account_firewall_creator' | 'account_firewall_admin' | 'account_image_creator' | 'account_image_admin' | 'account_nodebalancer_creator' | 'account_maintenance_viewer' | 'account_volume_creator' | 'account_volume_admin' | 'volume_contributor' | 'account_vpc_admin' | 'account_vpc_viewer' | 'account_vpc_creator' | 'account_database_creator' | 'account_domain_creator' | 'account_longview_creator' | 'account_lkecluster_creator' | 'account_longview_subscription_admin' | 'account_placement_group_creator' | 'account_stackscript_creator' | 'account_domain_creator' | 'account_longview_creator'>;
+    entity_access: Array<{
+        id: number;
+        roles: Array<'linode_admin' | 'linode_contributor' | 'linode_viewer' | 'firewall_admin' | 'firewall_contributor' | 'firewall_viewer' | 'nodebalancer_admin' | 'nodebalancer_viewer' | 'vpc_admin' | 'vpc_viewer' | 'volume_admin' | 'volume_viewer' | 'image_admin' | 'image_viewer' | 'lkecluster_admin' | 'lkecluster_viewer' | 'domain_admin' | 'domain_viewer' | 'stackscript_admin' | 'stackscript_viewer' | 'database_admin' | 'database_viewer' | 'longview_admin' | 'longview_viewer'>;
+        type: 'linode' | 'firewall' | 'database' | 'domain' | 'image' | 'longview' | 'nodebalancer' | 'stackscript' | 'volume' | 'vpc';
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26044](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26044)_
+
+### `GetIamDelegationDefaultRolePermissionsResponses`
+
+```ts
+{
+    200: {
+        account_access: Array<'account_admin' | 'account_idp_admin' | 'account_idp_viewer' | 'account_event_viewer' | 'account_maintenance_viewer' | 'account_notification_viewer' | 'account_billing_viewer' | 'account_billing_admin' | 'account_billing_admin' | 'account_linode_creator' | 'account_oauth_client_viewer' | 'account_oauth_client_admin' | 'account_firewall_creator' | 'account_firewall_admin' | 'account_image_creator' | 'account_image_admin' | 'account_nodebalancer_creator' | 'account_maintenance_viewer' | 'account_volume_creator' | 'account_volume_admin' | 'volume_contributor' | 'account_vpc_admin' | 'account_vpc_viewer' | 'account_vpc_creator' | 'account_database_creator' | 'account_domain_creator' | 'account_longview_creator' | 'account_lkecluster_creator' | 'account_longview_subscription_admin' | 'account_placement_group_creator' | 'account_stackscript_creator' | 'account_domain_creator' | 'account_longview_creator'>;
+        entity_access: Array<{
+            id: number;
+            roles: Array<'linode_admin' | 'linode_contributor' | 'linode_viewer' | 'firewall_admin' | 'firewall_contributor' | 'firewall_viewer' | 'nodebalancer_admin' | 'nodebalancer_viewer' | 'vpc_admin' | 'vpc_viewer' | 'volume_admin' | 'volume_viewer' | 'image_admin' | 'image_viewer' | 'lkecluster_admin' | 'lkecluster_viewer' | 'domain_admin' | 'domain_viewer' | 'stackscript_admin' | 'stackscript_viewer' | 'database_admin' | 'database_viewer' | 'longview_admin' | 'longview_viewer'>;
+            type: 'linode' | 'firewall' | 'database' | 'domain' | 'image' | 'longview' | 'nodebalancer' | 'stackscript' | 'volume' | 'vpc';
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26015](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26015)_
+
+### `GetIamDelegationProfileChildAccountData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'iam/delegation/profile/child-accounts';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26132](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26132)_
+
+### `GetIamDelegationProfileChildAccountError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26160](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26160)_
+
+### `GetIamDelegationProfileChildAccountErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26139](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26139)_
+
+### `GetIamDelegationProfileChildAccountResponse`
+
+```ts
+{
+    data: Array<{
+        company?: string;
+        euuid?: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26195](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26195)_
+
+### `GetIamDelegationProfileChildAccountResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            company?: string;
+            euuid?: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26162](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26162)_
+
+### `GetIamDelegationUserChildAccountsData`
+
+```ts
+{
+    body?: never;
+    path: {
+        username: string;
+    };
+    query?: never;
+    url: 'iam/delegation/users/{username}/child-accounts';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26319](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26319)_
+
+### `GetIamDelegationUserChildAccountsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26352](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26352)_
+
+### `GetIamDelegationUserChildAccountsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26331](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26331)_
+
+### `GetIamDelegationUserChildAccountsResponse`
+
+```ts
+{
+    data: Array<{
+        company?: string;
+        euuid?: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26387](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26387)_
+
+### `GetIamDelegationUserChildAccountsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            company?: string;
+            euuid?: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26354](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26354)_
+
+### `GetIamUsersRolePermissionsData`
+
+```ts
+{
+    body?: never;
+    path: {
+        username: string;
+    };
+    query?: never;
+    url: 'iam/users/{username}/role-permissions';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27743](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27743)_
+
+### `GetIamUsersRolePermissionsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27776](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27776)_
+
+### `GetIamUsersRolePermissionsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27755](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27755)_
+
+### `GetIamUsersRolePermissionsResponse`
+
+```ts
+{
+    account_access: Array<'account_admin' | 'account_idp_admin' | 'account_idp_viewer' | 'account_event_viewer' | 'account_maintenance_viewer' | 'account_notification_viewer' | 'account_billing_viewer' | 'account_billing_admin' | 'account_billing_admin' | 'account_linode_creator' | 'account_oauth_client_viewer' | 'account_oauth_client_admin' | 'account_firewall_creator' | 'account_firewall_admin' | 'account_image_creator' | 'account_image_admin' | 'account_nodebalancer_creator' | 'account_maintenance_viewer' | 'account_volume_creator' | 'account_volume_admin' | 'volume_contributor' | 'account_vpc_admin' | 'account_vpc_viewer' | 'account_vpc_creator' | 'account_database_creator' | 'account_domain_creator' | 'account_longview_creator' | 'account_lkecluster_creator' | 'account_longview_subscription_admin' | 'account_placement_group_creator' | 'account_stackscript_creator' | 'account_domain_creator' | 'account_longview_creator'>;
+    entity_access: Array<{
+        id: number;
+        roles: Array<'linode_admin' | 'linode_contributor' | 'linode_viewer' | 'firewall_admin' | 'firewall_contributor' | 'firewall_viewer' | 'nodebalancer_admin' | 'nodebalancer_viewer' | 'vpc_admin' | 'vpc_viewer' | 'volume_admin' | 'volume_viewer' | 'image_admin' | 'image_viewer' | 'lkecluster_admin' | 'lkecluster_viewer' | 'domain_admin' | 'domain_viewer' | 'stackscript_admin' | 'stackscript_viewer' | 'database_admin' | 'database_viewer' | 'longview_admin' | 'longview_viewer'>;
+        type: 'linode' | 'firewall' | 'database' | 'domain' | 'image' | 'longview' | 'nodebalancer' | 'stackscript' | 'volume' | 'vpc';
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27807](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27807)_
+
+### `GetIamUsersRolePermissionsResponses`
+
+```ts
+{
+    200: {
+        account_access: Array<'account_admin' | 'account_idp_admin' | 'account_idp_viewer' | 'account_event_viewer' | 'account_maintenance_viewer' | 'account_notification_viewer' | 'account_billing_viewer' | 'account_billing_admin' | 'account_billing_admin' | 'account_linode_creator' | 'account_oauth_client_viewer' | 'account_oauth_client_admin' | 'account_firewall_creator' | 'account_firewall_admin' | 'account_image_creator' | 'account_image_admin' | 'account_nodebalancer_creator' | 'account_maintenance_viewer' | 'account_volume_creator' | 'account_volume_admin' | 'volume_contributor' | 'account_vpc_admin' | 'account_vpc_viewer' | 'account_vpc_creator' | 'account_database_creator' | 'account_domain_creator' | 'account_longview_creator' | 'account_lkecluster_creator' | 'account_longview_subscription_admin' | 'account_placement_group_creator' | 'account_stackscript_creator' | 'account_domain_creator' | 'account_longview_creator'>;
+        entity_access: Array<{
+            id: number;
+            roles: Array<'linode_admin' | 'linode_contributor' | 'linode_viewer' | 'firewall_admin' | 'firewall_contributor' | 'firewall_viewer' | 'nodebalancer_admin' | 'nodebalancer_viewer' | 'vpc_admin' | 'vpc_viewer' | 'volume_admin' | 'volume_viewer' | 'image_admin' | 'image_viewer' | 'lkecluster_admin' | 'lkecluster_viewer' | 'domain_admin' | 'domain_viewer' | 'stackscript_admin' | 'stackscript_viewer' | 'database_admin' | 'database_viewer' | 'longview_admin' | 'longview_viewer'>;
+            type: 'linode' | 'firewall' | 'database' | 'domain' | 'image' | 'longview' | 'nodebalancer' | 'stackscript' | 'volume' | 'vpc';
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27778](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27778)_
+
+### `GetIdpConfigCertificatesData`
+
+```ts
+{
+    body?: never;
+    path: {
+        idpConfigId: string;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'iam/idp-configs/{idpConfigId}/certificates';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27092](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27092)_
+
+### `GetIdpConfigCertificatesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27134](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27134)_
+
+### `GetIdpConfigCertificatesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27113](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27113)_
+
+### `GetIdpConfigCertificatesResponse`
+
+```ts
+{
+    data: Array<{
+        certificate: string;
+        readonly created: string;
+        readonly created_by: string;
+        readonly id: string;
+        readonly not_after: string;
+        readonly not_before: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27185](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27185)_
+
+### `GetIdpConfigCertificatesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            certificate: string;
+            readonly created: string;
+            readonly created_by: string;
+            readonly id: string;
+            readonly not_after: string;
+            readonly not_before: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27136](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27136)_
+
+### `GetIdpConfigData`
+
+```ts
+{
+    body?: never;
+    path: {
+        idpConfigId: string;
+    };
+    query?: never;
+    url: 'iam/idp-configs/{idpConfigId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26773](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26773)_
+
+### `GetIdpConfigError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26806](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26806)_
+
+### `GetIdpConfigErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26785](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26785)_
+
+### `GetIdpConfigResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly created_by: string;
+    enabled: boolean;
+    enforce: boolean;
+    readonly excluded_users_count: number;
+    readonly id: string;
+    readonly included_users_count: number;
+    label: string;
+    saml: {
+        entity_id: string;
+        identity_element: 'NAME_ID' | 'USER_ID_ATTRIBUTE';
+        idp_url: string;
+        public_certificates: Array<{
+            certificate: string;
+            readonly created: string;
+            readonly created_by: string;
+            readonly id: string;
+            readonly not_after: string;
+            readonly not_before: string;
+        }>;
+        user_id_attribute?: string;
+    };
+    readonly updated: string | null;
+    readonly updated_by: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26909](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26909)_
+
+### `GetIdpConfigResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly created_by: string;
+        enabled: boolean;
+        enforce: boolean;
+        readonly excluded_users_count: number;
+        readonly id: string;
+        readonly included_users_count: number;
+        label: string;
+        saml: {
+            entity_id: string;
+            identity_element: 'NAME_ID' | 'USER_ID_ATTRIBUTE';
+            idp_url: string;
+            public_certificates: Array<{
+                certificate: string;
+                readonly created: string;
+                readonly created_by: string;
+                readonly id: string;
+                readonly not_after: string;
+                readonly not_before: string;
+            }>;
+            user_id_attribute?: string;
+        };
+        readonly updated: string | null;
+        readonly updated_by: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26808](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26808)_
+
+### `GetIdpConfigsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'iam/idp-configs';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26389](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26389)_
+
+### `GetIdpConfigsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26426](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26426)_
+
+### `GetIdpConfigsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26405](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26405)_
+
+### `GetIdpConfigsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        readonly created_by: string;
+        enabled: boolean;
+        enforce: boolean;
+        readonly excluded_users_count: number;
+        readonly id: string;
+        readonly included_users_count: number;
+        label: string;
+        saml: {
+            entity_id: string;
+            identity_element: 'NAME_ID' | 'USER_ID_ATTRIBUTE';
+            idp_url: string;
+            public_certificates: Array<{
+                certificate: string;
+                readonly created: string;
+                readonly created_by: string;
+                readonly id: string;
+                readonly not_after: string;
+                readonly not_before: string;
+            }>;
+            user_id_attribute?: string;
+        };
+        readonly updated: string | null;
+        readonly updated_by: string | null;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26546](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26546)_
+
+### `GetIdpConfigsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            readonly created_by: string;
+            enabled: boolean;
+            enforce: boolean;
+            readonly excluded_users_count: number;
+            readonly id: string;
+            readonly included_users_count: number;
+            label: string;
+            saml: {
+                entity_id: string;
+                identity_element: 'NAME_ID' | 'USER_ID_ATTRIBUTE';
+                idp_url: string;
+                public_certificates: Array<{
+                    certificate: string;
+                    readonly created: string;
+                    readonly created_by: string;
+                    readonly id: string;
+                    readonly not_after: string;
+                    readonly not_before: string;
+                }>;
+                user_id_attribute?: string;
+            };
+            readonly updated: string | null;
+            readonly updated_by: string | null;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26428](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26428)_
+
+### `GetIdpConfigUsersExcludedData`
+
+```ts
+{
+    body?: never;
+    path: {
+        idpConfigId: string;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'iam/idp-configs/{idpConfigId}/users-excluded';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27311](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27311)_
+
+### `GetIdpConfigUsersExcludedError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27353](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27353)_
+
+### `GetIdpConfigUsersExcludedErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27332](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27332)_
+
+### `GetIdpConfigUsersExcludedResponse`
+
+```ts
+{
+    data: Array<{
+        id: string;
+        label: string;
+        type: string;
+        url: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27396](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27396)_
+
+### `GetIdpConfigUsersExcludedResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            id: string;
+            label: string;
+            type: string;
+            url: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27355](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27355)_
+
+### `GetIdpConfigUsersIncludedData`
+
+```ts
+{
+    body?: never;
+    path: {
+        idpConfigId: string;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'iam/idp-configs/{idpConfigId}/users-included';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27481](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27481)_
+
+### `GetIdpConfigUsersIncludedError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27523](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27523)_
+
+### `GetIdpConfigUsersIncludedErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27502](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27502)_
+
+### `GetIdpConfigUsersIncludedResponse`
+
+```ts
+{
+    data: Array<{
+        id: string;
+        label: string;
+        type: string;
+        url: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27566](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27566)_
+
+### `GetIdpConfigUsersIncludedResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            id: string;
+            label: string;
+            type: string;
+            url: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27525](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27525)_
+
+### `GetRolePermissionsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'iam/role-permissions';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27651](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27651)_
+
+### `GetRolePermissionsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27679](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27679)_
+
+### `GetRolePermissionsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27658](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27658)_
+
+### `GetRolePermissionsResponse`
+
+```ts
+{
+    account_access: Array<{
+        roles: Array<{
+            readonly description: string;
+            readonly name: 'account_admin' | 'account_viewer' | 'account_billing_admin' | 'account_billing_viewer' | 'account_event_viewer' | 'account_notification_viewer' | 'account_maintenance_viewer' | 'account_oauth_client_admin' | 'account_oauth_client_viewer' | 'account_linode_creator' | 'account_linode_admin' | 'linode_admin' | 'linode_contributor' | 'linode_viewer' | 'account_firewall_creator' | 'account_firewall_admin' | 'firewall_viewer' | 'firewall_contributor' | 'account_nodebalancer_creator' | 'nodebalancer_admin' | 'nodebalancer_viewer' | 'account_vpc_creator' | 'vpc_admin' | 'vpc_viewer' | 'account_volume_creator' | 'volume_admin' | 'volume_viewer' | 'account_image_creator' | 'image_admin' | 'image_viewer' | 'account_lkecluster_creator' | 'lkecluster_admin' | 'lkecluster_viewer' | 'account_domain_creator' | 'domain_admin' | 'domain_viewer' | 'account_stackscript_creator' | 'stackscript_admin' | 'stackscript_viewer' | 'account_database_creator' | 'database_admin' | 'database_viewer' | 'account_longview_creator' | 'account_longview_subscription_admin' | 'longview_admin' | 'longview_viewer';
+            permissions: Array<'accept_service_transfer' | 'acknowledge_account_agreement' | 'allocate_ip' | 'allocate_linode_ip_address' | 'answer_profile_security_questions' | 'apply_linode_firewalls' | 'assign_ips' | 'assign_ipv4' | 'attach_volume' | 'boot_linode' | 'cancel_account' | 'cancel_linode_backups' | 'cancel_service_transfer' | 'clone_linode_disk' | 'clone_linode' | 'clone_volume' | 'create_firewall_device' | 'create_firewall' | 'create_image' | 'create_ipv6_range' | 'create_linode_backup_snapshot' | 'create_linode_config_profile_interface' | 'create_linode_config_profile' | 'create_linode_disk' | 'create_linode' | 'create_nodebalancer_config_node' | 'create_nodebalancer_config' | 'create_nodebalancer' | 'create_oauth_client' | 'create_payment_method' | 'create_profile_pat' | 'create_profile_ssh_key' | 'create_profile_tfa_secret' | 'create_promo_code' | 'create_service_transfer' | 'create_user' | 'create_volume' | 'create_vpc_subnet' | 'create_vpc' | 'delete_firewall_device' | 'delete_firewall' | 'delete_image' | 'delete_ipv6_range' | 'delete_linode_config_profile_interface' | 'delete_linode_config_profile' | 'delete_linode_disk' | 'delete_linode_ip_address' | 'delete_linode' | 'delete_nodebalancer_config_node' | 'delete_nodebalancer_config' | 'delete_nodebalancer' | 'delete_oauth_client' | 'delete_payment_method' | 'delete_profile_pat' | 'delete_profile_phone_number' | 'delete_profile_ssh_key' | 'delete_user' | 'delete_vlan' | 'delete_volume' | 'delete_vpc_subnet' | 'delete_vpc' | 'detach_volume' | 'disable_profile_tfa' | 'enable_linode_backups' | 'enable_managed' | 'enable_profile_tfa' | 'enroll_beta_program' | 'is_account_admin' | 'list_account_agreements' | 'list_account_logins' | 'list_available_services' | 'list_billing_invoices' | 'list_billing_payments' | 'list_enrolled_beta_programs' | 'list_events' | 'list_firewall_devices' | 'list_firewall_rule_versions' | 'list_firewall_rules' | 'list_invoice_items' | 'list_ips' | 'list_ipv6_pools' | 'list_ipv6_ranges' | 'list_linode_firewalls' | 'list_linode_nodebalancers' | 'list_linode_volumes' | 'list_maintenances' | 'list_nodebalancer_firewalls' | 'list_notifications' | 'list_oauth_clients' | 'list_payment_methods' | 'list_profile_apps' | 'list_profile_devices' | 'list_profile_grants' | 'list_profile_logins' | 'list_profile_pats' | 'list_profile_security_questions' | 'list_profile_ssh_keys' | 'list_service_transfers' | 'list_user_grants' | 'list_vlans' | 'list_vpc_ip_addresses' | 'list_vpcs_ip_addresses' | 'make_payment' | 'mark_event_seen' | 'migrate_linode' | 'password_reset_linode' | 'reboot_linode' | 'rebuild_linode' | 'rebuild_nodebalancer_config' | 'reorder_linode_config_profile_interfaces' | 'replicate_image' | 'rescue_linode' | 'reset_linode_disk_root_password' | 'reset_oauth_client_secret' | 'resize_linode_disk' | 'resize_linode' | 'resize_volume' | 'restore_linode_backup' | 'revoke_profile_app' | 'revoke_profile_device' | 'send_profile_phone_number_verification_code' | 'set_default_payment_method' | 'share_ips' | 'share_ipv4' | 'shutdown_linode' | 'update_account_settings' | 'update_account' | 'update_firewall_rules' | 'update_firewall' | 'update_image' | 'update_ip_rdns' | 'update_linode_config_profile_interface' | 'update_linode_config_profile' | 'update_linode_disk' | 'update_linode_firewalls' | 'update_linode_ip_address' | 'update_linode' | 'update_nodebalancer_config_node' | 'update_nodebalancer_config' | 'update_nodebalancer_firewalls' | 'update_nodebalancer' | 'update_oauth_client_thumbnail' | 'update_oauth_client' | 'update_profile_pat' | 'update_profile_ssh_key' | 'update_profile' | 'update_user_grants' | 'update_user_preferences' | 'update_user' | 'update_volume' | 'update_vpc_subnet' | 'update_vpc' | 'upgrade_linode' | 'upload_image' | 'verify_profile_phone_number' | 'view_account_login' | 'view_account_settings' | 'view_account' | 'view_billing_invoice' | 'view_billing_payment' | 'view_enrolled_beta_program' | 'view_event' | 'view_firewall_device' | 'view_firewall_rule_version' | 'view_firewall' | 'view_image' | 'view_ip' | 'view_ipv6_range' | 'view_linode_backup' | 'view_linode_config_profile_interface' | 'view_linode_config_profile' | 'view_linode_disk' | 'view_linode_ip_address' | 'view_linode_monthly_network_transfer_stats' | 'view_linode_monthly_stats' | 'view_linode_network_transfer' | 'view_linode_networking_info' | 'view_linode_stats' | 'view_linode' | 'view_network_usage' | 'view_nodebalancer_config_node' | 'view_nodebalancer_config' | 'view_nodebalancer_statistics' | 'view_nodebalancer' | 'view_oauth_client_thumbnail' | 'view_oauth_client' | 'view_payment_method' | 'view_profile_app' | 'view_profile_device' | 'view_profile_login' | 'view_profile_pat' | 'view_profile_ssh_key' | 'view_profile' | 'view_region_available_service' | 'view_service_transfer' | 'view_user_preferences' | 'view_user' | 'view_volume' | 'view_vpc_subnet' | 'view_vpc'>;
+        }>;
+        type: 'account' | 'linode' | 'firewall' | 'database' | 'domain' | 'image' | 'longview' | 'nodebalancer' | 'stackscript' | 'volume' | 'vpc';
+    }>;
+    entity_access: Array<{
+        roles: Array<{
+            readonly description: string;
+            readonly name: 'linode_admin' | 'linode_contributor' | 'linode_viewer' | 'account_firewall_creator' | 'account_firewall_admin' | 'firewall_admin' | 'firewall_viewer' | 'firewall_contributor' | 'account_nodebalancer_creator' | 'nodebalancer_admin' | 'nodebalancer_viewer' | 'account_vpc_creator' | 'vpc_admin' | 'vpc_viewer' | 'account_volume_creator' | 'volume_admin' | 'volume_viewer' | 'account_image_creator' | 'image_admin' | 'image_viewer' | 'account_lkecluster_creator' | 'lkecluster_admin' | 'lkecluster_viewer' | 'account_domain_creator' | 'domain_admin' | 'domain_viewer' | 'account_stackscript_creator' | 'stackscript_admin' | 'stackscript_viewer' | 'account_database_creator' | 'database_admin' | 'database_viewer' | 'account_longview_creator' | 'account_longview_subscription_admin' | 'longview_admin' | 'longview_viewer';
+            permissions: Array<'accept_service_transfer' | 'acknowledge_account_agreement' | 'allocate_ip' | 'allocate_linode_ip_address' | 'answer_profile_security_questions' | 'apply_linode_firewalls' | 'assign_ips' | 'assign_ipv4' | 'attach_volume' | 'boot_linode' | 'cancel_account' | 'cancel_linode_backups' | 'cancel_service_transfer' | 'clone_linode_disk' | 'clone_linode' | 'clone_volume' | 'create_firewall_device' | 'create_firewall' | 'create_image' | 'create_ipv6_range' | 'create_linode_backup_snapshot' | 'create_linode_config_profile_interface' | 'create_linode_config_profile' | 'create_linode_disk' | 'create_linode' | 'create_nodebalancer_config_node' | 'create_nodebalancer_config' | 'create_nodebalancer' | 'create_oauth_client' | 'create_payment_method' | 'create_profile_pat' | 'create_profile_ssh_key' | 'create_profile_tfa_secret' | 'create_promo_code' | 'create_service_transfer' | 'create_user' | 'create_volume' | 'create_vpc_subnet' | 'create_vpc' | 'delete_firewall_device' | 'delete_firewall' | 'delete_image' | 'delete_ipv6_range' | 'delete_linode_config_profile_interface' | 'delete_linode_config_profile' | 'delete_linode_disk' | 'delete_linode_ip_address' | 'delete_linode' | 'delete_nodebalancer_config_node' | 'delete_nodebalancer_config' | 'delete_nodebalancer' | 'delete_oauth_client' | 'delete_payment_method' | 'delete_profile_pat' | 'delete_profile_phone_number' | 'delete_profile_ssh_key' | 'delete_user' | 'delete_vlan' | 'delete_volume' | 'delete_vpc_subnet' | 'delete_vpc' | 'detach_volume' | 'disable_profile_tfa' | 'enable_linode_backups' | 'enable_managed' | 'enable_profile_tfa' | 'enroll_beta_program' | 'is_account_admin' | 'list_account_agreements' | 'list_account_logins' | 'list_available_services' | 'list_billing_invoices' | 'list_billing_payments' | 'list_enrolled_beta_programs' | 'list_events' | 'list_firewall_devices' | 'list_firewall_rule_versions' | 'list_firewall_rules' | 'list_invoice_items' | 'list_ips' | 'list_ipv6_pools' | 'list_ipv6_ranges' | 'list_linode_firewalls' | 'list_linode_nodebalancers' | 'list_linode_volumes' | 'list_maintenances' | 'list_nodebalancer_firewalls' | 'list_notifications' | 'list_oauth_clients' | 'list_payment_methods' | 'list_profile_apps' | 'list_profile_devices' | 'list_profile_grants' | 'list_profile_logins' | 'list_profile_pats' | 'list_profile_security_questions' | 'list_profile_ssh_keys' | 'list_service_transfers' | 'list_user_grants' | 'list_vlans' | 'list_vpc_ip_addresses' | 'list_vpcs_ip_addresses' | 'make_payment' | 'mark_event_seen' | 'migrate_linode' | 'password_reset_linode' | 'reboot_linode' | 'rebuild_linode' | 'rebuild_nodebalancer_config' | 'reorder_linode_config_profile_interfaces' | 'replicate_image' | 'rescue_linode' | 'reset_linode_disk_root_password' | 'reset_oauth_client_secret' | 'resize_linode_disk' | 'resize_linode' | 'resize_volume' | 'restore_linode_backup' | 'revoke_profile_app' | 'revoke_profile_device' | 'send_profile_phone_number_verification_code' | 'set_default_payment_method' | 'share_ips' | 'share_ipv4' | 'shutdown_linode' | 'update_account_settings' | 'update_account' | 'update_firewall_rules' | 'update_firewall' | 'update_image' | 'update_ip_rdns' | 'update_linode_config_profile_interface' | 'update_linode_config_profile' | 'update_linode_disk' | 'update_linode_firewalls' | 'update_linode_ip_address' | 'update_linode' | 'update_nodebalancer_config_node' | 'update_nodebalancer_config' | 'update_nodebalancer_firewalls' | 'update_nodebalancer' | 'update_oauth_client_thumbnail' | 'update_oauth_client' | 'update_profile_pat' | 'update_profile_ssh_key' | 'update_profile' | 'update_user_grants' | 'update_user_preferences' | 'update_user' | 'update_volume' | 'update_vpc_subnet' | 'update_vpc' | 'upgrade_linode' | 'upload_image' | 'verify_profile_phone_number' | 'view_account_login' | 'view_account_settings' | 'view_account' | 'view_billing_invoice' | 'view_billing_payment' | 'view_enrolled_beta_program' | 'view_event' | 'view_firewall_device' | 'view_firewall_rule_version' | 'view_firewall' | 'view_image' | 'view_ip' | 'view_ipv6_range' | 'view_linode_backup' | 'view_linode_config_profile_interface' | 'view_linode_config_profile' | 'view_linode_disk' | 'view_linode_ip_address' | 'view_linode_monthly_network_transfer_stats' | 'view_linode_monthly_stats' | 'view_linode_network_transfer' | 'view_linode_networking_info' | 'view_linode_stats' | 'view_linode' | 'view_network_usage' | 'view_nodebalancer_config_node' | 'view_nodebalancer_config' | 'view_nodebalancer_statistics' | 'view_nodebalancer' | 'view_oauth_client_thumbnail' | 'view_oauth_client' | 'view_payment_method' | 'view_profile_app' | 'view_profile_device' | 'view_profile_login' | 'view_profile_pat' | 'view_profile_ssh_key' | 'view_profile' | 'view_region_available_service' | 'view_service_transfer' | 'view_user_preferences' | 'view_user' | 'view_volume' | 'view_vpc_subnet' | 'view_vpc'>;
+        }>;
+        type: 'linode' | 'firewall' | 'database' | 'domain' | 'image' | 'longview' | 'nodebalancer' | 'stackscript' | 'volume' | 'vpc';
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27741](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27741)_
+
+### `GetRolePermissionsResponses`
+
+```ts
+{
+    200: {
+        account_access: Array<{
+            roles: Array<{
+                readonly description: string;
+                readonly name: 'account_admin' | 'account_viewer' | 'account_billing_admin' | 'account_billing_viewer' | 'account_event_viewer' | 'account_notification_viewer' | 'account_maintenance_viewer' | 'account_oauth_client_admin' | 'account_oauth_client_viewer' | 'account_linode_creator' | 'account_linode_admin' | 'linode_admin' | 'linode_contributor' | 'linode_viewer' | 'account_firewall_creator' | 'account_firewall_admin' | 'firewall_viewer' | 'firewall_contributor' | 'account_nodebalancer_creator' | 'nodebalancer_admin' | 'nodebalancer_viewer' | 'account_vpc_creator' | 'vpc_admin' | 'vpc_viewer' | 'account_volume_creator' | 'volume_admin' | 'volume_viewer' | 'account_image_creator' | 'image_admin' | 'image_viewer' | 'account_lkecluster_creator' | 'lkecluster_admin' | 'lkecluster_viewer' | 'account_domain_creator' | 'domain_admin' | 'domain_viewer' | 'account_stackscript_creator' | 'stackscript_admin' | 'stackscript_viewer' | 'account_database_creator' | 'database_admin' | 'database_viewer' | 'account_longview_creator' | 'account_longview_subscription_admin' | 'longview_admin' | 'longview_viewer';
+                permissions: Array<'accept_service_transfer' | 'acknowledge_account_agreement' | 'allocate_ip' | 'allocate_linode_ip_address' | 'answer_profile_security_questions' | 'apply_linode_firewalls' | 'assign_ips' | 'assign_ipv4' | 'attach_volume' | 'boot_linode' | 'cancel_account' | 'cancel_linode_backups' | 'cancel_service_transfer' | 'clone_linode_disk' | 'clone_linode' | 'clone_volume' | 'create_firewall_device' | 'create_firewall' | 'create_image' | 'create_ipv6_range' | 'create_linode_backup_snapshot' | 'create_linode_config_profile_interface' | 'create_linode_config_profile' | 'create_linode_disk' | 'create_linode' | 'create_nodebalancer_config_node' | 'create_nodebalancer_config' | 'create_nodebalancer' | 'create_oauth_client' | 'create_payment_method' | 'create_profile_pat' | 'create_profile_ssh_key' | 'create_profile_tfa_secret' | 'create_promo_code' | 'create_service_transfer' | 'create_user' | 'create_volume' | 'create_vpc_subnet' | 'create_vpc' | 'delete_firewall_device' | 'delete_firewall' | 'delete_image' | 'delete_ipv6_range' | 'delete_linode_config_profile_interface' | 'delete_linode_config_profile' | 'delete_linode_disk' | 'delete_linode_ip_address' | 'delete_linode' | 'delete_nodebalancer_config_node' | 'delete_nodebalancer_config' | 'delete_nodebalancer' | 'delete_oauth_client' | 'delete_payment_method' | 'delete_profile_pat' | 'delete_profile_phone_number' | 'delete_profile_ssh_key' | 'delete_user' | 'delete_vlan' | 'delete_volume' | 'delete_vpc_subnet' | 'delete_vpc' | 'detach_volume' | 'disable_profile_tfa' | 'enable_linode_backups' | 'enable_managed' | 'enable_profile_tfa' | 'enroll_beta_program' | 'is_account_admin' | 'list_account_agreements' | 'list_account_logins' | 'list_available_services' | 'list_billing_invoices' | 'list_billing_payments' | 'list_enrolled_beta_programs' | 'list_events' | 'list_firewall_devices' | 'list_firewall_rule_versions' | 'list_firewall_rules' | 'list_invoice_items' | 'list_ips' | 'list_ipv6_pools' | 'list_ipv6_ranges' | 'list_linode_firewalls' | 'list_linode_nodebalancers' | 'list_linode_volumes' | 'list_maintenances' | 'list_nodebalancer_firewalls' | 'list_notifications' | 'list_oauth_clients' | 'list_payment_methods' | 'list_profile_apps' | 'list_profile_devices' | 'list_profile_grants' | 'list_profile_logins' | 'list_profile_pats' | 'list_profile_security_questions' | 'list_profile_ssh_keys' | 'list_service_transfers' | 'list_user_grants' | 'list_vlans' | 'list_vpc_ip_addresses' | 'list_vpcs_ip_addresses' | 'make_payment' | 'mark_event_seen' | 'migrate_linode' | 'password_reset_linode' | 'reboot_linode' | 'rebuild_linode' | 'rebuild_nodebalancer_config' | 'reorder_linode_config_profile_interfaces' | 'replicate_image' | 'rescue_linode' | 'reset_linode_disk_root_password' | 'reset_oauth_client_secret' | 'resize_linode_disk' | 'resize_linode' | 'resize_volume' | 'restore_linode_backup' | 'revoke_profile_app' | 'revoke_profile_device' | 'send_profile_phone_number_verification_code' | 'set_default_payment_method' | 'share_ips' | 'share_ipv4' | 'shutdown_linode' | 'update_account_settings' | 'update_account' | 'update_firewall_rules' | 'update_firewall' | 'update_image' | 'update_ip_rdns' | 'update_linode_config_profile_interface' | 'update_linode_config_profile' | 'update_linode_disk' | 'update_linode_firewalls' | 'update_linode_ip_address' | 'update_linode' | 'update_nodebalancer_config_node' | 'update_nodebalancer_config' | 'update_nodebalancer_firewalls' | 'update_nodebalancer' | 'update_oauth_client_thumbnail' | 'update_oauth_client' | 'update_profile_pat' | 'update_profile_ssh_key' | 'update_profile' | 'update_user_grants' | 'update_user_preferences' | 'update_user' | 'update_volume' | 'update_vpc_subnet' | 'update_vpc' | 'upgrade_linode' | 'upload_image' | 'verify_profile_phone_number' | 'view_account_login' | 'view_account_settings' | 'view_account' | 'view_billing_invoice' | 'view_billing_payment' | 'view_enrolled_beta_program' | 'view_event' | 'view_firewall_device' | 'view_firewall_rule_version' | 'view_firewall' | 'view_image' | 'view_ip' | 'view_ipv6_range' | 'view_linode_backup' | 'view_linode_config_profile_interface' | 'view_linode_config_profile' | 'view_linode_disk' | 'view_linode_ip_address' | 'view_linode_monthly_network_transfer_stats' | 'view_linode_monthly_stats' | 'view_linode_network_transfer' | 'view_linode_networking_info' | 'view_linode_stats' | 'view_linode' | 'view_network_usage' | 'view_nodebalancer_config_node' | 'view_nodebalancer_config' | 'view_nodebalancer_statistics' | 'view_nodebalancer' | 'view_oauth_client_thumbnail' | 'view_oauth_client' | 'view_payment_method' | 'view_profile_app' | 'view_profile_device' | 'view_profile_login' | 'view_profile_pat' | 'view_profile_ssh_key' | 'view_profile' | 'view_region_available_service' | 'view_service_transfer' | 'view_user_preferences' | 'view_user' | 'view_volume' | 'view_vpc_subnet' | 'view_vpc'>;
+            }>;
+            type: 'account' | 'linode' | 'firewall' | 'database' | 'domain' | 'image' | 'longview' | 'nodebalancer' | 'stackscript' | 'volume' | 'vpc';
+        }>;
+        entity_access: Array<{
+            roles: Array<{
+                readonly description: string;
+                readonly name: 'linode_admin' | 'linode_contributor' | 'linode_viewer' | 'account_firewall_creator' | 'account_firewall_admin' | 'firewall_admin' | 'firewall_viewer' | 'firewall_contributor' | 'account_nodebalancer_creator' | 'nodebalancer_admin' | 'nodebalancer_viewer' | 'account_vpc_creator' | 'vpc_admin' | 'vpc_viewer' | 'account_volume_creator' | 'volume_admin' | 'volume_viewer' | 'account_image_creator' | 'image_admin' | 'image_viewer' | 'account_lkecluster_creator' | 'lkecluster_admin' | 'lkecluster_viewer' | 'account_domain_creator' | 'domain_admin' | 'domain_viewer' | 'account_stackscript_creator' | 'stackscript_admin' | 'stackscript_viewer' | 'account_database_creator' | 'database_admin' | 'database_viewer' | 'account_longview_creator' | 'account_longview_subscription_admin' | 'longview_admin' | 'longview_viewer';
+                permissions: Array<'accept_service_transfer' | 'acknowledge_account_agreement' | 'allocate_ip' | 'allocate_linode_ip_address' | 'answer_profile_security_questions' | 'apply_linode_firewalls' | 'assign_ips' | 'assign_ipv4' | 'attach_volume' | 'boot_linode' | 'cancel_account' | 'cancel_linode_backups' | 'cancel_service_transfer' | 'clone_linode_disk' | 'clone_linode' | 'clone_volume' | 'create_firewall_device' | 'create_firewall' | 'create_image' | 'create_ipv6_range' | 'create_linode_backup_snapshot' | 'create_linode_config_profile_interface' | 'create_linode_config_profile' | 'create_linode_disk' | 'create_linode' | 'create_nodebalancer_config_node' | 'create_nodebalancer_config' | 'create_nodebalancer' | 'create_oauth_client' | 'create_payment_method' | 'create_profile_pat' | 'create_profile_ssh_key' | 'create_profile_tfa_secret' | 'create_promo_code' | 'create_service_transfer' | 'create_user' | 'create_volume' | 'create_vpc_subnet' | 'create_vpc' | 'delete_firewall_device' | 'delete_firewall' | 'delete_image' | 'delete_ipv6_range' | 'delete_linode_config_profile_interface' | 'delete_linode_config_profile' | 'delete_linode_disk' | 'delete_linode_ip_address' | 'delete_linode' | 'delete_nodebalancer_config_node' | 'delete_nodebalancer_config' | 'delete_nodebalancer' | 'delete_oauth_client' | 'delete_payment_method' | 'delete_profile_pat' | 'delete_profile_phone_number' | 'delete_profile_ssh_key' | 'delete_user' | 'delete_vlan' | 'delete_volume' | 'delete_vpc_subnet' | 'delete_vpc' | 'detach_volume' | 'disable_profile_tfa' | 'enable_linode_backups' | 'enable_managed' | 'enable_profile_tfa' | 'enroll_beta_program' | 'is_account_admin' | 'list_account_agreements' | 'list_account_logins' | 'list_available_services' | 'list_billing_invoices' | 'list_billing_payments' | 'list_enrolled_beta_programs' | 'list_events' | 'list_firewall_devices' | 'list_firewall_rule_versions' | 'list_firewall_rules' | 'list_invoice_items' | 'list_ips' | 'list_ipv6_pools' | 'list_ipv6_ranges' | 'list_linode_firewalls' | 'list_linode_nodebalancers' | 'list_linode_volumes' | 'list_maintenances' | 'list_nodebalancer_firewalls' | 'list_notifications' | 'list_oauth_clients' | 'list_payment_methods' | 'list_profile_apps' | 'list_profile_devices' | 'list_profile_grants' | 'list_profile_logins' | 'list_profile_pats' | 'list_profile_security_questions' | 'list_profile_ssh_keys' | 'list_service_transfers' | 'list_user_grants' | 'list_vlans' | 'list_vpc_ip_addresses' | 'list_vpcs_ip_addresses' | 'make_payment' | 'mark_event_seen' | 'migrate_linode' | 'password_reset_linode' | 'reboot_linode' | 'rebuild_linode' | 'rebuild_nodebalancer_config' | 'reorder_linode_config_profile_interfaces' | 'replicate_image' | 'rescue_linode' | 'reset_linode_disk_root_password' | 'reset_oauth_client_secret' | 'resize_linode_disk' | 'resize_linode' | 'resize_volume' | 'restore_linode_backup' | 'revoke_profile_app' | 'revoke_profile_device' | 'send_profile_phone_number_verification_code' | 'set_default_payment_method' | 'share_ips' | 'share_ipv4' | 'shutdown_linode' | 'update_account_settings' | 'update_account' | 'update_firewall_rules' | 'update_firewall' | 'update_image' | 'update_ip_rdns' | 'update_linode_config_profile_interface' | 'update_linode_config_profile' | 'update_linode_disk' | 'update_linode_firewalls' | 'update_linode_ip_address' | 'update_linode' | 'update_nodebalancer_config_node' | 'update_nodebalancer_config' | 'update_nodebalancer_firewalls' | 'update_nodebalancer' | 'update_oauth_client_thumbnail' | 'update_oauth_client' | 'update_profile_pat' | 'update_profile_ssh_key' | 'update_profile' | 'update_user_grants' | 'update_user_preferences' | 'update_user' | 'update_volume' | 'update_vpc_subnet' | 'update_vpc' | 'upgrade_linode' | 'upload_image' | 'verify_profile_phone_number' | 'view_account_login' | 'view_account_settings' | 'view_account' | 'view_billing_invoice' | 'view_billing_payment' | 'view_enrolled_beta_program' | 'view_event' | 'view_firewall_device' | 'view_firewall_rule_version' | 'view_firewall' | 'view_image' | 'view_ip' | 'view_ipv6_range' | 'view_linode_backup' | 'view_linode_config_profile_interface' | 'view_linode_config_profile' | 'view_linode_disk' | 'view_linode_ip_address' | 'view_linode_monthly_network_transfer_stats' | 'view_linode_monthly_stats' | 'view_linode_network_transfer' | 'view_linode_networking_info' | 'view_linode_stats' | 'view_linode' | 'view_network_usage' | 'view_nodebalancer_config_node' | 'view_nodebalancer_config' | 'view_nodebalancer_statistics' | 'view_nodebalancer' | 'view_oauth_client_thumbnail' | 'view_oauth_client' | 'view_payment_method' | 'view_profile_app' | 'view_profile_device' | 'view_profile_login' | 'view_profile_pat' | 'view_profile_ssh_key' | 'view_profile' | 'view_region_available_service' | 'view_service_transfer' | 'view_user_preferences' | 'view_user' | 'view_volume' | 'view_vpc_subnet' | 'view_vpc'>;
+            }>;
+            type: 'linode' | 'firewall' | 'database' | 'domain' | 'image' | 'longview' | 'nodebalancer' | 'stackscript' | 'volume' | 'vpc';
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27681](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27681)_
+
+### `Id`
+
+The unique identifier for the Beta program.
+
+```ts
+string
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:2312](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L2312)_
+
+### `PostIamDelegationProfileChildAccountTokenData`
+
+```ts
+{
+    body?: never;
+    path: {
+        euuid: string;
+    };
+    query?: never;
+    url: 'iam/delegation/profile/child-accounts/{euuid}/token';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26250](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26250)_
+
+### `PostIamDelegationProfileChildAccountTokenError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26283](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26283)_
+
+### `PostIamDelegationProfileChildAccountTokenErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26262](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26262)_
+
+### `PostIamDelegationProfileChildAccountTokenResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly expiry: string;
+    readonly id: number;
+    label: string;
+    readonly scopes: string;
+    readonly token: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26317](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26317)_
+
+### `PostIamDelegationProfileChildAccountTokenResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly expiry: string;
+        readonly id: number;
+        label: string;
+        readonly scopes: string;
+        readonly token: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26285](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26285)_
+
+### `PostIdpConfigCertificateData`
+
+```ts
+{
+    body: {
+        certificate: string;
+    };
+    path: {
+        idpConfigId: string;
+    };
+    query?: never;
+    url: 'iam/idp-configs/{idpConfigId}/certificates';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27187](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27187)_
+
+### `PostIdpConfigCertificateError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27225](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27225)_
+
+### `PostIdpConfigCertificateErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27204](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27204)_
+
+### `PostIdpConfigCertificateResponse`
+
+```ts
+{
+    certificate: string;
+    readonly created: string;
+    readonly created_by: string;
+    readonly id: string;
+    readonly not_after: string;
+    readonly not_before: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27259](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27259)_
+
+### `PostIdpConfigCertificateResponses`
+
+```ts
+{
+    200: {
+        certificate: string;
+        readonly created: string;
+        readonly created_by: string;
+        readonly id: string;
+        readonly not_after: string;
+        readonly not_before: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27227](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27227)_
+
+### `PostIdpConfigData`
+
+```ts
+{
+    body: {
+        enabled?: boolean;
+        enforce?: boolean;
+        label: string;
+        saml: {
+            entity_id: string;
+            identity_element: 'NAME_ID' | 'USER_ID_ATTRIBUTE';
+            idp_url: string;
+            public_certificates: Array<{
+                certificate: string;
+            }>;
+            user_id_attribute?: string;
+        };
+    };
+    path?: never;
+    query?: never;
+    url: 'iam/idp-configs';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26548](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26548)_
+
+### `PostIdpConfigError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26622](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26622)_
+
+### `PostIdpConfigErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26601](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26601)_
+
+### `PostIdpConfigResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly created_by: string;
+    enabled: boolean;
+    enforce: boolean;
+    readonly excluded_users_count: number;
+    readonly id: string;
+    readonly included_users_count: number;
+    label: string;
+    saml: {
+        entity_id: string;
+        identity_element: 'NAME_ID' | 'USER_ID_ATTRIBUTE';
+        idp_url: string;
+        public_certificates: Array<{
+            certificate: string;
+            readonly created: string;
+            readonly created_by: string;
+            readonly id: string;
+            readonly not_after: string;
+            readonly not_before: string;
+        }>;
+        user_id_attribute?: string;
+    };
+    readonly updated: string | null;
+    readonly updated_by: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26725](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26725)_
+
+### `PostIdpConfigResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly created_by: string;
+        enabled: boolean;
+        enforce: boolean;
+        readonly excluded_users_count: number;
+        readonly id: string;
+        readonly included_users_count: number;
+        label: string;
+        saml: {
+            entity_id: string;
+            identity_element: 'NAME_ID' | 'USER_ID_ATTRIBUTE';
+            idp_url: string;
+            public_certificates: Array<{
+                certificate: string;
+                readonly created: string;
+                readonly created_by: string;
+                readonly id: string;
+                readonly not_after: string;
+                readonly not_before: string;
+            }>;
+            user_id_attribute?: string;
+        };
+        readonly updated: string | null;
+        readonly updated_by: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26624](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26624)_
+
+### `PutIamDelegationChildAccountUsersData`
+
+```ts
+{
+    body: {
+        users?: Array<string>;
+    };
+    path: {
+        euuid: string;
+    };
+    query?: never;
+    url: 'iam/delegation/child-accounts/{euuid}/users';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25919](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25919)_
+
+### `PutIamDelegationChildAccountUsersError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25957](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25957)_
+
+### `PutIamDelegationChildAccountUsersErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25936](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25936)_
+
+### `PutIamDelegationChildAccountUsersResponse`
+
+```ts
+{
+    data: Array<string>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25983](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25983)_
+
+### `PutIamDelegationChildAccountUsersResponses`
+
+```ts
+{
+    200: {
+        data: Array<string>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25959](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25959)_
+
+### `PutIamDelegationDefaultRolePermissionsData`
+
+```ts
+{
+    body: {
+        account_access: Array<'account_admin' | 'account_idp_admin' | 'account_idp_viewer' | 'account_event_viewer' | 'account_maintenance_viewer' | 'account_notification_viewer' | 'account_billing_viewer' | 'account_billing_admin' | 'account_billing_admin' | 'account_linode_creator' | 'account_oauth_client_viewer' | 'account_oauth_client_admin' | 'account_firewall_creator' | 'account_firewall_admin' | 'account_image_creator' | 'account_image_admin' | 'account_nodebalancer_creator' | 'account_maintenance_viewer' | 'account_volume_creator' | 'account_volume_admin' | 'volume_contributor' | 'account_vpc_admin' | 'account_vpc_viewer' | 'account_vpc_creator' | 'account_database_creator' | 'account_domain_creator' | 'account_longview_creator' | 'account_lkecluster_creator' | 'account_longview_subscription_admin' | 'account_placement_group_creator' | 'account_stackscript_creator' | 'account_domain_creator' | 'account_longview_creator'>;
+        entity_access: Array<{
+            id: number;
+            roles: Array<'linode_admin' | 'linode_contributor' | 'linode_viewer' | 'firewall_admin' | 'firewall_contributor' | 'firewall_viewer' | 'nodebalancer_admin' | 'nodebalancer_viewer' | 'vpc_admin' | 'vpc_viewer' | 'volume_admin' | 'volume_viewer' | 'image_admin' | 'image_viewer' | 'lkecluster_admin' | 'lkecluster_viewer' | 'domain_admin' | 'domain_viewer' | 'stackscript_admin' | 'stackscript_viewer' | 'database_admin' | 'database_viewer' | 'longview_admin' | 'longview_viewer'>;
+            type: 'linode' | 'firewall' | 'database' | 'domain' | 'image' | 'longview' | 'nodebalancer' | 'stackscript' | 'volume' | 'vpc';
+        }>;
+    };
+    path?: never;
+    query?: never;
+    url: 'iam/delegation/default-role-permissions';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26046](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26046)_
+
+### `PutIamDelegationDefaultRolePermissionsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26099](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26099)_
+
+### `PutIamDelegationDefaultRolePermissionsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26078](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26078)_
+
+### `PutIamDelegationDefaultRolePermissionsResponse`
+
+```ts
+{
+    account_access: Array<'account_admin' | 'account_idp_admin' | 'account_idp_viewer' | 'account_event_viewer' | 'account_maintenance_viewer' | 'account_notification_viewer' | 'account_billing_viewer' | 'account_billing_admin' | 'account_billing_admin' | 'account_linode_creator' | 'account_oauth_client_viewer' | 'account_oauth_client_admin' | 'account_firewall_creator' | 'account_firewall_admin' | 'account_image_creator' | 'account_image_admin' | 'account_nodebalancer_creator' | 'account_maintenance_viewer' | 'account_volume_creator' | 'account_volume_admin' | 'volume_contributor' | 'account_vpc_admin' | 'account_vpc_viewer' | 'account_vpc_creator' | 'account_database_creator' | 'account_domain_creator' | 'account_longview_creator' | 'account_lkecluster_creator' | 'account_longview_subscription_admin' | 'account_placement_group_creator' | 'account_stackscript_creator' | 'account_domain_creator' | 'account_longview_creator'>;
+    entity_access: Array<{
+        id: number;
+        roles: Array<'linode_admin' | 'linode_contributor' | 'linode_viewer' | 'firewall_admin' | 'firewall_contributor' | 'firewall_viewer' | 'nodebalancer_admin' | 'nodebalancer_viewer' | 'vpc_admin' | 'vpc_viewer' | 'volume_admin' | 'volume_viewer' | 'image_admin' | 'image_viewer' | 'lkecluster_admin' | 'lkecluster_viewer' | 'domain_admin' | 'domain_viewer' | 'stackscript_admin' | 'stackscript_viewer' | 'database_admin' | 'database_viewer' | 'longview_admin' | 'longview_viewer'>;
+        type: 'linode' | 'firewall' | 'database' | 'domain' | 'image' | 'longview' | 'nodebalancer' | 'stackscript' | 'volume' | 'vpc';
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26130](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26130)_
+
+### `PutIamDelegationDefaultRolePermissionsResponses`
+
+```ts
+{
+    200: {
+        account_access: Array<'account_admin' | 'account_idp_admin' | 'account_idp_viewer' | 'account_event_viewer' | 'account_maintenance_viewer' | 'account_notification_viewer' | 'account_billing_viewer' | 'account_billing_admin' | 'account_billing_admin' | 'account_linode_creator' | 'account_oauth_client_viewer' | 'account_oauth_client_admin' | 'account_firewall_creator' | 'account_firewall_admin' | 'account_image_creator' | 'account_image_admin' | 'account_nodebalancer_creator' | 'account_maintenance_viewer' | 'account_volume_creator' | 'account_volume_admin' | 'volume_contributor' | 'account_vpc_admin' | 'account_vpc_viewer' | 'account_vpc_creator' | 'account_database_creator' | 'account_domain_creator' | 'account_longview_creator' | 'account_lkecluster_creator' | 'account_longview_subscription_admin' | 'account_placement_group_creator' | 'account_stackscript_creator' | 'account_domain_creator' | 'account_longview_creator'>;
+        entity_access: Array<{
+            id: number;
+            roles: Array<'linode_admin' | 'linode_contributor' | 'linode_viewer' | 'firewall_admin' | 'firewall_contributor' | 'firewall_viewer' | 'nodebalancer_admin' | 'nodebalancer_viewer' | 'vpc_admin' | 'vpc_viewer' | 'volume_admin' | 'volume_viewer' | 'image_admin' | 'image_viewer' | 'lkecluster_admin' | 'lkecluster_viewer' | 'domain_admin' | 'domain_viewer' | 'stackscript_admin' | 'stackscript_viewer' | 'database_admin' | 'database_viewer' | 'longview_admin' | 'longview_viewer'>;
+            type: 'linode' | 'firewall' | 'database' | 'domain' | 'image' | 'longview' | 'nodebalancer' | 'stackscript' | 'volume' | 'vpc';
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26101](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26101)_
+
+### `PutIamUsersRolePermissionsData`
+
+```ts
+{
+    body: {
+        account_access: Array<'account_admin' | 'account_idp_admin' | 'account_idp_viewer' | 'account_event_viewer' | 'account_maintenance_viewer' | 'account_notification_viewer' | 'account_billing_viewer' | 'account_billing_admin' | 'account_billing_admin' | 'account_linode_creator' | 'account_oauth_client_viewer' | 'account_oauth_client_admin' | 'account_firewall_creator' | 'account_firewall_admin' | 'account_image_creator' | 'account_image_admin' | 'account_nodebalancer_creator' | 'account_maintenance_viewer' | 'account_volume_creator' | 'account_volume_admin' | 'volume_contributor' | 'account_vpc_admin' | 'account_vpc_viewer' | 'account_vpc_creator' | 'account_database_creator' | 'account_domain_creator' | 'account_longview_creator' | 'account_lkecluster_creator' | 'account_longview_subscription_admin' | 'account_placement_group_creator' | 'account_stackscript_creator' | 'account_domain_creator' | 'account_longview_creator'>;
+        entity_access: Array<{
+            id: number;
+            roles: Array<'linode_admin' | 'linode_contributor' | 'linode_viewer' | 'firewall_admin' | 'firewall_contributor' | 'firewall_viewer' | 'nodebalancer_admin' | 'nodebalancer_viewer' | 'vpc_admin' | 'vpc_viewer' | 'volume_admin' | 'volume_viewer' | 'image_admin' | 'image_viewer' | 'lkecluster_admin' | 'lkecluster_viewer' | 'domain_admin' | 'domain_viewer' | 'stackscript_admin' | 'stackscript_viewer' | 'database_admin' | 'database_viewer' | 'longview_admin' | 'longview_viewer'>;
+            type: 'linode' | 'firewall' | 'database' | 'domain' | 'image' | 'longview' | 'nodebalancer' | 'stackscript' | 'volume' | 'vpc';
+        }>;
+    };
+    path: {
+        username: string;
+    };
+    query?: never;
+    url: 'iam/users/{username}/role-permissions';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27809](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27809)_
+
+### `PutIamUsersRolePermissionsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27867](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27867)_
+
+### `PutIamUsersRolePermissionsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27846](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27846)_
+
+### `PutIamUsersRolePermissionsResponse`
+
+```ts
+{
+    account_access: Array<'account_admin' | 'account_idp_admin' | 'account_idp_viewer' | 'account_event_viewer' | 'account_maintenance_viewer' | 'account_notification_viewer' | 'account_billing_viewer' | 'account_billing_admin' | 'account_billing_admin' | 'account_linode_creator' | 'account_oauth_client_viewer' | 'account_oauth_client_admin' | 'account_firewall_creator' | 'account_firewall_admin' | 'account_image_creator' | 'account_image_admin' | 'account_nodebalancer_creator' | 'account_maintenance_viewer' | 'account_volume_creator' | 'account_volume_admin' | 'volume_contributor' | 'account_vpc_admin' | 'account_vpc_viewer' | 'account_vpc_creator' | 'account_database_creator' | 'account_domain_creator' | 'account_longview_creator' | 'account_lkecluster_creator' | 'account_longview_subscription_admin' | 'account_placement_group_creator' | 'account_stackscript_creator' | 'account_domain_creator' | 'account_longview_creator'>;
+    entity_access: Array<{
+        id: number;
+        roles: Array<'linode_admin' | 'linode_contributor' | 'linode_viewer' | 'firewall_admin' | 'firewall_contributor' | 'firewall_viewer' | 'nodebalancer_admin' | 'nodebalancer_viewer' | 'vpc_admin' | 'vpc_viewer' | 'volume_admin' | 'volume_viewer' | 'image_admin' | 'image_viewer' | 'lkecluster_admin' | 'lkecluster_viewer' | 'domain_admin' | 'domain_viewer' | 'stackscript_admin' | 'stackscript_viewer' | 'database_admin' | 'database_viewer' | 'longview_admin' | 'longview_viewer'>;
+        type: 'linode' | 'firewall' | 'database' | 'domain' | 'image' | 'longview' | 'nodebalancer' | 'stackscript' | 'volume' | 'vpc';
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27898](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27898)_
+
+### `PutIamUsersRolePermissionsResponses`
+
+```ts
+{
+    200: {
+        account_access: Array<'account_admin' | 'account_idp_admin' | 'account_idp_viewer' | 'account_event_viewer' | 'account_maintenance_viewer' | 'account_notification_viewer' | 'account_billing_viewer' | 'account_billing_admin' | 'account_billing_admin' | 'account_linode_creator' | 'account_oauth_client_viewer' | 'account_oauth_client_admin' | 'account_firewall_creator' | 'account_firewall_admin' | 'account_image_creator' | 'account_image_admin' | 'account_nodebalancer_creator' | 'account_maintenance_viewer' | 'account_volume_creator' | 'account_volume_admin' | 'volume_contributor' | 'account_vpc_admin' | 'account_vpc_viewer' | 'account_vpc_creator' | 'account_database_creator' | 'account_domain_creator' | 'account_longview_creator' | 'account_lkecluster_creator' | 'account_longview_subscription_admin' | 'account_placement_group_creator' | 'account_stackscript_creator' | 'account_domain_creator' | 'account_longview_creator'>;
+        entity_access: Array<{
+            id: number;
+            roles: Array<'linode_admin' | 'linode_contributor' | 'linode_viewer' | 'firewall_admin' | 'firewall_contributor' | 'firewall_viewer' | 'nodebalancer_admin' | 'nodebalancer_viewer' | 'vpc_admin' | 'vpc_viewer' | 'volume_admin' | 'volume_viewer' | 'image_admin' | 'image_viewer' | 'lkecluster_admin' | 'lkecluster_viewer' | 'domain_admin' | 'domain_viewer' | 'stackscript_admin' | 'stackscript_viewer' | 'database_admin' | 'database_viewer' | 'longview_admin' | 'longview_viewer'>;
+            type: 'linode' | 'firewall' | 'database' | 'domain' | 'image' | 'longview' | 'nodebalancer' | 'stackscript' | 'volume' | 'vpc';
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27869](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27869)_
+
+### `PutIdpConfigData`
+
+```ts
+{
+    body: {
+        enabled?: boolean;
+        enforce?: boolean;
+        label?: string;
+        saml?: {
+            entity_id: string;
+            identity_element: 'NAME_ID' | 'USER_ID_ATTRIBUTE';
+            idp_url: string;
+            public_certificates: Array<{
+                certificate: string;
+            }>;
+            user_id_attribute?: string;
+        };
+    };
+    path: {
+        idpConfigId: string;
+    };
+    query?: never;
+    url: 'iam/idp-configs/{idpConfigId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26911](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26911)_
+
+### `PutIdpConfigError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26987](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26987)_
+
+### `PutIdpConfigErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26966](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26966)_
+
+### `PutIdpConfigResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly created_by: string;
+    enabled: boolean;
+    enforce: boolean;
+    readonly excluded_users_count: number;
+    readonly id: string;
+    readonly included_users_count: number;
+    label: string;
+    saml: {
+        entity_id: string;
+        identity_element: 'NAME_ID' | 'USER_ID_ATTRIBUTE';
+        idp_url: string;
+        public_certificates: Array<{
+            certificate: string;
+            readonly created: string;
+            readonly created_by: string;
+            readonly id: string;
+            readonly not_after: string;
+            readonly not_before: string;
+        }>;
+        user_id_attribute?: string;
+    };
+    readonly updated: string | null;
+    readonly updated_by: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27090](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27090)_
+
+### `PutIdpConfigResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly created_by: string;
+        enabled: boolean;
+        enforce: boolean;
+        readonly excluded_users_count: number;
+        readonly id: string;
+        readonly included_users_count: number;
+        label: string;
+        saml: {
+            entity_id: string;
+            identity_element: 'NAME_ID' | 'USER_ID_ATTRIBUTE';
+            idp_url: string;
+            public_certificates: Array<{
+                certificate: string;
+                readonly created: string;
+                readonly created_by: string;
+                readonly id: string;
+                readonly not_after: string;
+                readonly not_before: string;
+            }>;
+            user_id_attribute?: string;
+        };
+        readonly updated: string | null;
+        readonly updated_by: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:26989](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L26989)_
+
+### `PutIdpConfigUsersExcludedData`
+
+```ts
+{
+    body: {
+        usernames: Array<string>;
+    };
+    path: {
+        idpConfigId: string;
+    };
+    query?: never;
+    url: 'iam/idp-configs/{idpConfigId}/users-excluded';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27398](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27398)_
+
+### `PutIdpConfigUsersExcludedError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27436](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27436)_
+
+### `PutIdpConfigUsersExcludedErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27415](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27415)_
+
+### `PutIdpConfigUsersExcludedResponse`
+
+```ts
+{
+    data: Array<{
+        id: string;
+        label: string;
+        type: string;
+        url: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27479](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27479)_
+
+### `PutIdpConfigUsersExcludedResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            id: string;
+            label: string;
+            type: string;
+            url: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27438](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27438)_
+
+### `PutIdpConfigUsersIncludedData`
+
+```ts
+{
+    body: {
+        usernames: Array<string>;
+    };
+    path: {
+        idpConfigId: string;
+    };
+    query?: never;
+    url: 'iam/idp-configs/{idpConfigId}/users-included';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27568](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27568)_
+
+### `PutIdpConfigUsersIncludedError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27606](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27606)_
+
+### `PutIdpConfigUsersIncludedErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27585](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27585)_
+
+### `PutIdpConfigUsersIncludedResponse`
+
+```ts
+{
+    data: Array<{
+        id: string;
+        label: string;
+        type: string;
+        url: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27649](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27649)_
+
+### `PutIdpConfigUsersIncludedResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            id: string;
+            label: string;
+            type: string;
+            url: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27608](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27608)_

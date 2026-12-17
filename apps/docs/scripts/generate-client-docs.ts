@@ -1,7 +1,12 @@
-import { mkdir, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as ts from 'typescript/async';
+import { getOpenAPIGroup } from '../src/lib/openapi-groups';
+import {
+  findOperationSource,
+  getOperationSources,
+  writeGroupedDocs,
+} from './api-docs';
 import { getExampleArgument } from './example-values';
 
 interface SymbolSource {
@@ -13,6 +18,11 @@ const docsRoot = fileURLToPath(new URL('../', import.meta.url));
 const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
 const entryPoint = join(repositoryRoot, 'packages/api/src/index.ts');
 const referenceDirectory = join(docsRoot, 'src/components');
+const clientReferenceDirectory = join(
+  docsRoot,
+  'content/docs/api/client',
+);
+const httpMethodOrder = ['get', 'post', 'put', 'delete'] as const;
 const typeFlags =
   ts.SymbolFlags.Class |
   ts.SymbolFlags.Enum |
@@ -92,6 +102,17 @@ ${example ? `\`\`\`ts twoslash\n${example}\n\`\`\`` : ''}
 `;
 }
 
+function getHTTPMethodOrder(method: string): number {
+  const order = httpMethodOrder.findIndex(
+    (candidate) => candidate === method,
+  );
+  if (order === -1) {
+    throw new Error(`Unable to determine HTTP method: ${method}`);
+  }
+
+  return order;
+}
+
 export async function generateClientDocs(): Promise<void> {
   const api = new ts.API();
   let program: ts.Program | undefined;
@@ -145,18 +166,43 @@ export async function generateClientDocs(): Promise<void> {
       }
     }
 
-    const sections = await Promise.all(
-      symbols.map((symbol) =>
-        generateSymbolSection(symbol, checker, project),
-      ),
+    const operationSources = await getOperationSources();
+    const generatedSections = await Promise.all(
+      symbols.map(async (symbol) => {
+        const operation = findOperationSource(
+          symbol.name,
+          operationSources,
+        );
+        if (!operation) {
+          throw new Error(
+            `Unable to determine OpenAPI path for client function: ${symbol.name}`,
+          );
+        }
+
+        return {
+          name: symbol.name,
+          category: getOpenAPIGroup(operation.path),
+          method: operation.method,
+          section: await generateSymbolSection(symbol, checker, project),
+        };
+      }),
     );
 
-    await mkdir(referenceDirectory, { recursive: true });
-    await writeFile(
-      join(referenceDirectory, 'api-client-reference.mdx'),
-      `${sections.join('\n\n')}\n`,
-      'utf8',
-    );
+    generatedSections.sort((left, right) => {
+      const methodDifference =
+        getHTTPMethodOrder(left.method) - getHTTPMethodOrder(right.method);
+      return methodDifference || left.name.localeCompare(right.name);
+    });
+
+    await writeGroupedDocs({
+      description: (category) =>
+        `API client functions for ${category}.`,
+      indexComponent: 'api-client-reference-index.mdx',
+      pageDirectory: clientReferenceDirectory,
+      referenceDirectory,
+      route: '/docs/api/client',
+      sections: generatedSections,
+    });
   } finally {
     try {
       await program?.dispose();

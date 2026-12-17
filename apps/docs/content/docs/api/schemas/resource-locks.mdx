@@ -1,0 +1,136 @@
+---
+title: Resource Locks
+description: Zod schemas for Resource Locks API operations.
+---
+
+### `deleteResourceLockResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16356](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16356)_
+
+### `getResourceLockResponseSchema`
+
+Returns the specified resource lock.
+
+```ts
+z.ZodObject<{
+    entity: z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodEnum<{
+            linode: "linode";
+            lkecluster: "lkecluster";
+            lkenodepool: "lkenodepool";
+            nodebalancer: "nodebalancer";
+            volume: "volume";
+        }>;
+        url: z.ZodString;
+    }, z.core.$strip>;
+    id: z.ZodInt;
+    lock_type: z.ZodEnum<{
+        cannot_delete: "cannot_delete";
+        cannot_delete_with_subresources: "cannot_delete_with_subresources";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16365](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16365)_
+
+### `getResourceLocksResponseSchema`
+
+Returns a paginated list of resource locks.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        entity: z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodString;
+            type: z.ZodEnum<{
+                linode: "linode";
+                lkecluster: "lkecluster";
+                lkenodepool: "lkenodepool";
+                nodebalancer: "nodebalancer";
+                volume: "volume";
+            }>;
+            url: z.ZodString;
+        }, z.core.$strip>;
+        id: z.ZodInt;
+        lock_type: z.ZodEnum<{
+            cannot_delete: "cannot_delete";
+            cannot_delete_with_subresources: "cannot_delete_with_subresources";
+        }>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16287](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16287)_
+
+### `postResourceLockResponseSchema`
+
+The resource lock was created.
+
+```ts
+z.ZodObject<{
+    entity: z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodEnum<{
+            linode: "linode";
+            lkecluster: "lkecluster";
+            lkenodepool: "lkenodepool";
+            nodebalancer: "nodebalancer";
+            volume: "volume";
+        }>;
+        url: z.ZodString;
+    }, z.core.$strip>;
+    id: z.ZodInt;
+    lock_type: z.ZodEnum<{
+        cannot_delete: "cannot_delete";
+        cannot_delete_with_subresources: "cannot_delete_with_subresources";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16332](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16332)_
+
+### `zPostResourceLockBody`
+
+Resource lock settings to apply to a specific `entity_type` resource--a Linode Kubernetes Engine-related resource, such as an `lkecluster` or `lkenodepool`, or all other supported resources, including a `linode`, `nodebalancer`, or Block Storage `volume`.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        entity_id: z.ZodInt;
+        entity_type: z.ZodEnum<{
+            linode: "linode";
+            nodebalancer: "nodebalancer";
+            volume: "volume";
+        }>;
+        lock_type: z.ZodEnum<{
+            cannot_delete: "cannot_delete";
+            cannot_delete_with_subresources: "cannot_delete_with_subresources";
+        }>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        entity_id: z.ZodInt;
+        entity_type: z.ZodEnum<{
+            lkecluster: "lkecluster";
+            lkenodepool: "lkenodepool";
+        }>;
+        lock_type: z.ZodEnum<{
+            cannot_delete: "cannot_delete";
+        }>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16312](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16312)_

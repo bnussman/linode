@@ -1,0 +1,881 @@
+---
+title: NodeBalancers
+description: API client functions for NodeBalancers.
+---
+
+### `getNodeBalancer`
+
+Get a NodeBalancer
+
+Returns a single NodeBalancer you can access. Run the [List VPC configurations](https://techdocs.akamai.com/linode-api/reference/get-node-balancer-vpcs) operation to get the NodeBalancer's VPC configuration.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_nodebalancer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNodeBalancer } from "@bnussman/linode-api";
+
+const data = await getNodeBalancer({
+  path: {
+    nodeBalancerId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNodeBalancerBackendAcl`
+
+Get a NodeBalancer's backend IPv6 prefix
+
+Returns the backend IPv6 prefix allocated to this NodeBalancer. Use this value to configure inbound firewall rules on your backend Linodes, allowing return traffic from the NodeBalancer's backend source address.
+
+Run the [List NodeBalancers](https://techdocs.akamai.com/linode-api/reference/get-node-balancers) operation to get the NodeBalancer's `nodeBalancerId`.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_nodebalancer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNodeBalancerBackendAcl } from "@bnussman/linode-api";
+
+const data = await getNodeBalancerBackendAcl({
+  path: {
+    nodeBalancerId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNodeBalancerConfig`
+
+Get a config
+
+Returns configuration information for a single port of this NodeBalancer.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_nodebalancer_config`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNodeBalancerConfig } from "@bnussman/linode-api";
+
+const data = await getNodeBalancerConfig({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNodeBalancerConfigNodes`
+
+List nodes
+
+Returns a paginated list of NodeBalancer nodes associated with this Config. These are the backends that will be sent traffic for this port.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_nodebalancer_config_nodes`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNodeBalancerConfigNodes } from "@bnussman/linode-api";
+
+const data = await getNodeBalancerConfigNodes({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNodeBalancerConfigs`
+
+List configs
+
+Returns a paginated list of NodeBalancer Configs associated with this NodeBalancer. NodeBalancer Configs represent individual ports that this NodeBalancer will accept traffic on, one Config per port.
+
+For example, if you wanted to accept standard HTTP traffic, you would need a Config listening on port 80.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_nodebalancer_config`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNodeBalancerConfigs } from "@bnussman/linode-api";
+
+const data = await getNodeBalancerConfigs({
+  path: {
+    nodeBalancerId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNodeBalancerFirewalls`
+
+List NodeBalancer firewalls
+
+View information for Firewalls assigned to this NodeBalancer.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_nodebalancer_firewalls`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNodeBalancerFirewalls } from "@bnussman/linode-api";
+
+const data = await getNodeBalancerFirewalls({
+  path: {
+    nodeBalancerId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNodeBalancerNode`
+
+Get a NodeBalancer's node
+
+Returns information about a single Node, a backend for this NodeBalancer's configured port.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_nodebalancer_config_node`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNodeBalancerNode } from "@bnussman/linode-api";
+
+const data = await getNodeBalancerNode({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1,
+    nodeId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNodeBalancers`
+
+List NodeBalancers
+
+Returns a paginated list of NodeBalancers you have access to.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_nodebalancer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNodeBalancers } from "@bnussman/linode-api";
+
+const data = await getNodeBalancers();
+
+console.log(data);
+```
+
+
+### `getNodeBalancerStats`
+
+Get NodeBalancer statistics
+
+Returns detailed statistics about the requested NodeBalancer.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_nodebalancer_statistics`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_only`
+
+
+
+```ts twoslash
+import { getNodeBalancerStats } from "@bnussman/linode-api";
+
+const data = await getNodeBalancerStats({
+  path: {
+    nodeBalancerId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNodeBalancerTypes`
+
+List NodeBalancer types
+
+Returns NodeBalancer types and prices, including any region-specific rates.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNodeBalancerTypes } from "@bnussman/linode-api";
+
+const data = await getNodeBalancerTypes();
+
+console.log(data);
+```
+
+
+### `getNodeBalancerVpcConfig`
+
+Get a VPC configuration
+
+Returns a single VPC configuration for the NodeBalancer ID.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_nodebalancer_vpc_config`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNodeBalancerVpcConfig } from "@bnussman/linode-api";
+
+const data = await getNodeBalancerVpcConfig({
+  path: {
+    nodeBalancerId: 1,
+    nodeBalancerVpcConfigId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNodeBalancerVpcs`
+
+List VPC configurations
+
+Returns a paginated list of VPC configurations for the NodeBalancer.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_nodebalancer_vpc_configs`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNodeBalancerVpcs } from "@bnussman/linode-api";
+
+const data = await getNodeBalancerVpcs({
+  path: {
+    nodeBalancerId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postNodeBalancer`
+
+Create a NodeBalancer
+
+Creates a NodeBalancer in the requested Region. Only available in [regions](https://techdocs.akamai.com/linode-api/reference/get-regions) with "NodeBalancers" in their `capabilities`.
+
+NodeBalancers are available in premium and basic versions. The following table compares these options. Use this information to help determine which `type` best meets your application’s requirements for performance, scalability, and protocol support.
+
+### NodeBalancers comparison
+| Feature                                  | Basic (`common`)                               | Premium (`premium`)                     |
+|------------------------------------------|------------------------------------------------|-----------------------------------------|
+| Load balancing type                      | Connection termination                         | Connection termination                  |
+| Maximum inbound network bandwidth        | 10 Gbps                                        | 10 Gbps                                 |
+| Maximum backend nodes per configuration  | 1,000                                          | 2,000                                   |
+| Concurrent connections (TCP)             | 10,000                                         | 100,000                                 |
+| Infrastructure and performance           | Shared, may experience resource contention      | Dedicated for consistent, predictable capacity |
+| Backend connectivity                     | Private IPv4 (legacy), VPC (vpc), Public IPv6 (ipv6) | VPC (vpc), Public IPv6 (ipv6)     |
+| Frontend connectivity                    | IPv4, IPv6                                     | IPv4, IPv6                              |
+| Protocols                                | TCP, HTTP, HTTPS (1.1)                         | TCP, HTTP, HTTPS (1.1)                  |
+
+NodeBalancers require a port config with at least one backend node to start serving requests.
+
+When using the Linode CLI to create a NodeBalancer, first create a NodeBalancer without any configs. Then, create configs and nodes for that NodeBalancer with the respective [Create a config](https://techdocs.akamai.com/linode-api/reference/post-node-balancer-config) and [Create a node](https://techdocs.akamai.com/linode-api/reference/post-node-balancer-node) operations.
+
+After creating a NodeBalancer, account administrators can add a lock to prevent accidental NodeBalancer deletion by using the [Create a resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_nodebalancer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postNodeBalancer } from "@bnussman/linode-api";
+
+const data = await postNodeBalancer({
+  body: {
+    region: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postNodeBalancerConfig`
+
+Create a config
+
+Creates a NodeBalancer configuration, which allows the NodeBalancer to accept traffic on a new port. You will need to add NodeBalancer nodes to the new configuration before it can actually serve requests.
+
+>
+>
+> You can configure UDP on the same NodeBalancer that also uses TCP, HTTP, or HTTPS, but only when managing it through the API. If UDP is configured and you make changes to the TCP, HTTP or HTTPS settings in Cloud Manager, the existing UDP configuration will be overwritten. This is because Cloud Manager doesn't currently support UDP.
+
+After creating a NodeBalancer configuration, account administrators can run the [Create a resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) operation to prevent accidentally deleting configurations.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_nodebalancer_config`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postNodeBalancerConfig } from "@bnussman/linode-api";
+
+const data = await postNodeBalancerConfig({
+  path: {
+    nodeBalancerId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postNodeBalancerNode`
+
+Create a node
+
+Creates a backend node that can receive traffic for the NodeBalancer configuration. Requests are routed to backend nodes on the specified port based on their `status`. The configurable fields for the backend node depend on the chosen protocol and whether the node is located within a Linode VPC.
+
+After creating a NodeBalancer backend node, account administrators can add a lock to prevent accidental node deletion by using the [Create a resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) operation.
+
+>
+>
+> You can configure UDP on the same NodeBalancer that also uses TCP, HTTP, or HTTPS, but only when managing it through the API. If UDP is configured and you make changes to the TCP, HTTP or HTTPS settings in Cloud Manager, the existing UDP configuration will be overwritten. This is because Cloud Manager doesn't currently support UDP.
+
+> NodeBalancers `backend_connectivity`
+>
+> When you create a node, its `address` must match the `backend_connectivity` type. If they do not match, the system returns an error. For example, if a NodeBalancer has `backend_connectivity` set to `legacy`, which requires connectivity to backend nodes using a private IPv4 address, using a public IPv6 or VPC address will cause the operation to fail.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_nodebalancer_config_node`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postNodeBalancerNode } from "@bnussman/linode-api";
+
+const data = await postNodeBalancerNode({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `postRebuildNodeBalancerConfig`
+
+Rebuild a config
+
+Rebuilds a NodeBalancer config and its nodes that you have permission to modify.
+
+Use this operation to update a NodeBalancer's config and nodes with a single request.
+
+You can't rebuild a NodeBalancer config if it has a `cannot_delete_with_subresources` lock. Only account administrators can remove locks using the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
+
+>
+>
+> You can configure UDP on the same NodeBalancer that also uses TCP, HTTP, or HTTPS, but only when managing it through the API. If UDP is configured and you make changes to the TCP, HTTP or HTTPS settings in Cloud Manager, the existing UDP configuration will be overwritten. This is because Cloud Manager doesn't currently support UDP.
+
+> NodeBalancers `backend_connectivity`
+>
+> If you update a node’s `address` while rebuilding the configuration, the new address type must match the `backend_connectivity` type. Otherwise, the system returns an error. For example, if a node with a private IPv4 address has `backend_connectivity` set to `legacy`, updating the `address` to a public IPv6 address will cause the operation to fail.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `rebuild_nodebalancer_config`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postRebuildNodeBalancerConfig } from "@bnussman/linode-api";
+
+const data = await postRebuildNodeBalancerConfig({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1
+  },
+  body: {
+    nodes: []
+  }
+});
+
+console.log(data);
+```
+
+
+### `putNodeBalancer`
+
+Update a NodeBalancer
+
+Updates information about a NodeBalancer you can access.
+
+>
+>
+> You can configure UDP on the same NodeBalancer that also uses TCP, HTTP, or HTTPS, but only when managing it through the API. If UDP is configured and you make changes to the TCP, HTTP or HTTPS settings in Cloud Manager, the existing UDP configuration will be overwritten. This is because Cloud Manager doesn't currently support UDP.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_nodebalancer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putNodeBalancer } from "@bnussman/linode-api";
+
+const data = await putNodeBalancer({
+  path: {
+    nodeBalancerId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putNodeBalancerConfig`
+
+Update a config
+
+Updates the configuration for a single port on a NodeBalancer.
+
+>
+>
+> You can configure UDP on the same NodeBalancer that also uses TCP, HTTP, or HTTPS, but only when managing it through the API. If UDP is configured and you make changes to the TCP, HTTP or HTTPS settings in Cloud Manager, the existing UDP configuration will be overwritten. This is because Cloud Manager doesn't currently support UDP.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_nodebalancer_config`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putNodeBalancerConfig } from "@bnussman/linode-api";
+
+const data = await putNodeBalancerConfig({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putNodeBalancerFirewalls`
+
+Update a NodeBalancer's firewalls
+
+Replace the current list of assigned firewalls with a new list, or provide an empty list to remove all firewalls from this NodeBalancer.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_nodebalancer_firewalls`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putNodeBalancerFirewalls } from "@bnussman/linode-api";
+
+const data = await putNodeBalancerFirewalls({
+  path: {
+    nodeBalancerId: 1
+  },
+  body: {
+    firewall_ids: []
+  }
+});
+
+console.log(data);
+```
+
+
+### `putNodeBalancerNode`
+
+Update a node
+
+Updates information about a node, a backend for this NodeBalancer's configured port. The fields available for the backend node depend on the configuration's protocol, and if the backend node is in a VPC.
+
+>
+>
+> You can configure UDP on the same NodeBalancer that also uses TCP, HTTP, or HTTPS, but only when managing it through the API. If UDP is configured and you make changes to the TCP, HTTP or HTTPS settings in Cloud Manager, the existing UDP configuration will be overwritten. This is because Cloud Manager doesn't currently support UDP.
+
+> NodeBalancers `backend_connectivity`
+>
+> If you update a node’s `address`, it must match the `backend_connectivity` type. If they do not match, the system returns an error. For example, if a NodeBalancer has `backend_connectivity` set to `legacy`, which requires connectivity to backend nodes using a private IPv4 address, updating the address to a public IPv6 or VPC address will cause the operation to fail.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_nodebalancer_config_node`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putNodeBalancerNode } from "@bnussman/linode-api";
+
+const data = await putNodeBalancerNode({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1,
+    nodeId: "example"
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `deleteNodeBalancer`
+
+Delete a NodeBalancer
+
+Deletes a NodeBalancer.
+
+__This is a destructive action and cannot be undone.__
+
+A NodeBalancer can't be deleted if it has a `cannot_delete` or a `cannot_delete_with_subresources` lock. Only account administrators can remove locks using the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
+
+Deleting a NodeBalancer also deletes all associated configurations and nodes. However, the backend servers represented by these nodes are not changed or removed.
+
+When you delete a NodeBalancer, you lose access to the ephemeral IP addresses assigned to it. When a NodeBalancer is deleted, any assigned reserved IP remains on your account in an unassigned state, preserving the address for future use. Conversely, ephemeral IPs are released and can't be recovered.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_nodebalancer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteNodeBalancer } from "@bnussman/linode-api";
+
+const data = await deleteNodeBalancer({
+  path: {
+    nodeBalancerId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteNodeBalancerConfig`
+
+Delete a config
+
+Deletes the configuration for a port of this NodeBalancer.
+
+__This can't be undone.__
+
+A NodeBalancer configuration can't be deleted if it has a `cannot_delete_with_subresources` lock. Only account administrators can remove locks using the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
+
+Once completed, this NodeBalancer will no longer respond to requests on the given port. This also deletes all associated NodeBalancerNodes, but the Linodes they were routing traffic to will be unchanged and will not be removed.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_nodebalancer_config`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteNodeBalancerConfig } from "@bnussman/linode-api";
+
+const data = await deleteNodeBalancerConfig({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteNodeBalancerConfigNode`
+
+Delete a NodeBalancer's node
+
+Deletes a node from a configuration. This backend will no longer receive traffic for the configured port of this NodeBalancer.
+
+A NodeBalancer backend node can't be deleted if it has a `cannot_delete_with_subresources` lock. Only account administrators can remove locks using the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
+
+This does not change or remove the Linode whose address was used in the creation of this node.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_nodebalancer_config_node`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteNodeBalancerConfigNode } from "@bnussman/linode-api";
+
+const data = await deleteNodeBalancerConfigNode({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1,
+    nodeId: "example"
+  }
+});
+
+console.log(data);
+```
+

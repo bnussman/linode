@@ -1,0 +1,854 @@
+---
+title: Longview
+description: TypeScript types for Longview API operations.
+---
+
+### `DeleteLongviewClientData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clientId: number;
+    };
+    query?: never;
+    url: 'longview/clients/{clientId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51627](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51627)_
+
+### `DeleteLongviewClientError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51660](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51660)_
+
+### `DeleteLongviewClientErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51639](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51639)_
+
+### `DeleteLongviewClientResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51671](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51671)_
+
+### `DeleteLongviewClientResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51662](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51662)_
+
+### `GetLongviewClientData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clientId: number;
+    };
+    query?: never;
+    url: 'longview/clients/{clientId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51673](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51673)_
+
+### `GetLongviewClientError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51706](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51706)_
+
+### `GetLongviewClientErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51685](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51685)_
+
+### `GetLongviewClientResponse`
+
+```ts
+{
+    readonly api_key: string;
+    readonly apps: {
+        readonly apache: boolean;
+        readonly mysql: boolean;
+        readonly nginx: boolean;
+    };
+    readonly created: string;
+    readonly id: number;
+    readonly install_code: string;
+    label: string;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51761](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51761)_
+
+### `GetLongviewClientResponses`
+
+```ts
+{
+    200: {
+        readonly api_key: string;
+        readonly apps: {
+            readonly apache: boolean;
+            readonly mysql: boolean;
+            readonly nginx: boolean;
+        };
+        readonly created: string;
+        readonly id: number;
+        readonly install_code: string;
+        label: string;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51708](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51708)_
+
+### `GetLongviewClientsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'longview/clients';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51382](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51382)_
+
+### `GetLongviewClientsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51419](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51419)_
+
+### `GetLongviewClientsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51398](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51398)_
+
+### `GetLongviewClientsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly api_key: string;
+        readonly apps: {
+            readonly apache: boolean;
+            readonly mysql: boolean;
+            readonly nginx: boolean;
+        };
+        readonly created: string;
+        readonly id: number;
+        readonly install_code: string;
+        label: string;
+        readonly updated: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51491](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51491)_
+
+### `GetLongviewClientsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly api_key: string;
+            readonly apps: {
+                readonly apache: boolean;
+                readonly mysql: boolean;
+                readonly nginx: boolean;
+            };
+            readonly created: string;
+            readonly id: number;
+            readonly install_code: string;
+            label: string;
+            readonly updated: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51421](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51421)_
+
+### `GetLongviewPlanData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'longview/plan';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51902](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51902)_
+
+### `GetLongviewPlanError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51930](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51930)_
+
+### `GetLongviewPlanErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51909](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51909)_
+
+### `GetLongviewPlanResponse`
+
+```ts
+{
+    readonly clients_included: number;
+    readonly id: 'longview-3' | 'longview-10' | 'longview-40' | 'longview-100';
+    readonly label: string;
+    readonly price: {
+        readonly hourly: number;
+        readonly monthly: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51965](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51965)_
+
+### `GetLongviewPlanResponses`
+
+```ts
+{
+    200: {
+        readonly clients_included: number;
+        readonly id: 'longview-3' | 'longview-10' | 'longview-40' | 'longview-100';
+        readonly label: string;
+        readonly price: {
+            readonly hourly: number;
+            readonly monthly: number;
+        };
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51932](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51932)_
+
+### `GetLongviewSubscriptionData`
+
+```ts
+{
+    body?: never;
+    path: {
+        subscriptionId: 'longview-3' | 'longview-10' | 'longview-40' | 'longview-100';
+    };
+    query?: never;
+    url: 'longview/subscriptions/{subscriptionId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52131](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52131)_
+
+### `GetLongviewSubscriptionError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52164](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52164)_
+
+### `GetLongviewSubscriptionErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52143](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52143)_
+
+### `GetLongviewSubscriptionResponse`
+
+```ts
+{
+    readonly clients_included: number;
+    readonly id: 'longview-3' | 'longview-10' | 'longview-40' | 'longview-100';
+    readonly label: string;
+    readonly price: {
+        readonly hourly: number;
+        readonly monthly: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52199](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52199)_
+
+### `GetLongviewSubscriptionResponses`
+
+```ts
+{
+    200: {
+        readonly clients_included: number;
+        readonly id: 'longview-3' | 'longview-10' | 'longview-40' | 'longview-100';
+        readonly label: string;
+        readonly price: {
+            readonly hourly: number;
+            readonly monthly: number;
+        };
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52166](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52166)_
+
+### `GetLongviewSubscriptionsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'longview/subscriptions';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52040](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52040)_
+
+### `GetLongviewSubscriptionsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52077](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52077)_
+
+### `GetLongviewSubscriptionsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52056](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52056)_
+
+### `GetLongviewSubscriptionsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly clients_included: number;
+        readonly id: 'longview-3' | 'longview-10' | 'longview-40' | 'longview-100';
+        readonly label: string;
+        readonly price: {
+            readonly hourly: number;
+            readonly monthly: number;
+        };
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52129](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52129)_
+
+### `GetLongviewSubscriptionsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly clients_included: number;
+            readonly id: 'longview-3' | 'longview-10' | 'longview-40' | 'longview-100';
+            readonly label: string;
+            readonly price: {
+                readonly hourly: number;
+                readonly monthly: number;
+            };
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52079](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52079)_
+
+### `GetLongviewTypesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'longview/types';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52201](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52201)_
+
+### `GetLongviewTypesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52229](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52229)_
+
+### `GetLongviewTypesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52208](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52208)_
+
+### `GetLongviewTypesResponse`
+
+```ts
+{
+    data: Array<{
+        readonly id: string;
+        readonly label: string;
+        readonly price: {
+            hourly: number;
+            monthly: number;
+        };
+        region_prices: Array<{
+            hourly: number;
+            id: string;
+            monthly: number;
+        }>;
+        readonly transfer: number;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52297](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52297)_
+
+### `GetLongviewTypesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly id: string;
+            readonly label: string;
+            readonly price: {
+                hourly: number;
+                monthly: number;
+            };
+            region_prices: Array<{
+                hourly: number;
+                id: string;
+                monthly: number;
+            }>;
+            readonly transfer: number;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52231](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52231)_
+
+### `PostLongviewClientData`
+
+```ts
+{
+    body: {
+        readonly api_key?: string;
+        readonly apps?: {
+            readonly apache?: boolean;
+            readonly mysql?: boolean;
+            readonly nginx?: boolean;
+        };
+        readonly created?: string;
+        readonly id?: number;
+        readonly install_code?: string;
+        label?: string;
+        readonly updated?: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'longview/clients';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51493](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51493)_
+
+### `PostLongviewClientError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51570](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51570)_
+
+### `PostLongviewClientErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51549](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51549)_
+
+### `PostLongviewClientResponse`
+
+```ts
+{
+    readonly api_key: string;
+    readonly apps: {
+        readonly apache: boolean;
+        readonly mysql: boolean;
+        readonly nginx: boolean;
+    };
+    readonly created: string;
+    readonly id: number;
+    readonly install_code: string;
+    label: string;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51625](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51625)_
+
+### `PostLongviewClientResponses`
+
+```ts
+{
+    200: {
+        readonly api_key: string;
+        readonly apps: {
+            readonly apache: boolean;
+            readonly mysql: boolean;
+            readonly nginx: boolean;
+        };
+        readonly created: string;
+        readonly id: number;
+        readonly install_code: string;
+        label: string;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51572](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51572)_
+
+### `PutLongviewClientData`
+
+```ts
+{
+    body: {
+        readonly api_key?: string;
+        readonly apps?: {
+            readonly apache?: boolean;
+            readonly mysql?: boolean;
+            readonly nginx?: boolean;
+        };
+        readonly created?: string;
+        readonly id?: number;
+        readonly install_code?: string;
+        label?: string;
+        readonly updated?: string;
+    };
+    path: {
+        clientId: number;
+    };
+    query?: never;
+    url: 'longview/clients/{clientId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51763](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51763)_
+
+### `PutLongviewClientError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51845](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51845)_
+
+### `PutLongviewClientErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51824](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51824)_
+
+### `PutLongviewClientResponse`
+
+```ts
+{
+    readonly api_key: string;
+    readonly apps: {
+        readonly apache: boolean;
+        readonly mysql: boolean;
+        readonly nginx: boolean;
+    };
+    readonly created: string;
+    readonly id: number;
+    readonly install_code: string;
+    label: string;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51900](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51900)_
+
+### `PutLongviewClientResponses`
+
+```ts
+{
+    200: {
+        readonly api_key: string;
+        readonly apps: {
+            readonly apache: boolean;
+            readonly mysql: boolean;
+            readonly nginx: boolean;
+        };
+        readonly created: string;
+        readonly id: number;
+        readonly install_code: string;
+        label: string;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51847](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51847)_
+
+### `PutLongviewPlanData`
+
+```ts
+{
+    body: {
+        longview_subscription?: 'longview-3' | 'longview-10' | 'longview-40' | 'longview-100';
+    };
+    path?: never;
+    query?: never;
+    url: 'longview/plan';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51967](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51967)_
+
+### `PutLongviewPlanError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52003](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52003)_
+
+### `PutLongviewPlanErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51982](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51982)_
+
+### `PutLongviewPlanResponse`
+
+```ts
+{
+    readonly clients_included: number;
+    readonly id: 'longview-3' | 'longview-10' | 'longview-40' | 'longview-100';
+    readonly label: string;
+    readonly price: {
+        readonly hourly: number;
+        readonly monthly: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52038](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52038)_
+
+### `PutLongviewPlanResponses`
+
+```ts
+{
+    200: {
+        readonly clients_included: number;
+        readonly id: 'longview-3' | 'longview-10' | 'longview-40' | 'longview-100';
+        readonly label: string;
+        readonly price: {
+            readonly hourly: number;
+            readonly monthly: number;
+        };
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52005](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52005)_

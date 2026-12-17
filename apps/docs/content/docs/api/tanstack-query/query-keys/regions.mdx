@@ -1,0 +1,100 @@
+---
+title: Regions
+description: Query keys for Regions API operations.
+---
+
+### `getRegionAvailabilityQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getRegionAvailabilityQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRegionAvailabilityQueryKey({
+  path: {
+    regionId: "example"
+  }
+}),
+});
+```
+
+
+### `getRegionQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getRegionQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRegionQueryKey({
+  path: {
+    regionId: "example"
+  }
+}),
+});
+```
+
+
+### `getRegionsAvailabilityQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getRegionsAvailabilityQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRegionsAvailabilityQueryKey(),
+});
+```
+
+
+### `getRegionsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getRegionsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRegionsQueryKey(),
+});
+```
+
+
+### `getRegionsVpcAvailabilityQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getRegionsVpcAvailabilityQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRegionsVpcAvailabilityQueryKey(),
+});
+```
+
+
+### `getRegionVpcAvailabilityQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getRegionVpcAvailabilityQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRegionVpcAvailabilityQueryKey({
+  path: {
+    regionId: "example"
+  }
+}),
+});
+```
+

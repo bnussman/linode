@@ -1,0 +1,2235 @@
+---
+title: Networking
+description: API client functions for Networking.
+---
+
+### `getExpandedFirewallRules`
+
+List firewall rules with expanded Prefix Lists and Rule Sets
+
+Returns firewall rules with Rule Sets always expanded to explicit IPs or CIDRs, while Prefix Lists are either retained by name or expanded into the appropriate ipv4 or ipv6 arrays.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getExpandedFirewallRules } from "@bnussman/linode-api";
+
+const data = await getExpandedFirewallRules({
+  path: {
+    firewallId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getFirewall`
+
+Get a firewall
+
+Get a specific Firewall resource by its ID. The Firewall's Devices will not be returned in the response. Instead, run the [List firewall devices](https://techdocs.akamai.com/linode-api/reference/get-firewall-devices) operation to review them.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_firewall`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getFirewall } from "@bnussman/linode-api";
+
+const data = await getFirewall({
+  path: {
+    firewallId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getFirewallDevice`
+
+Get a firewall device
+
+Returns information for a Firewall Device, which assigns a Firewall to a service (referred to as the Device's `entity`).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_firewall_device`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getFirewallDevice } from "@bnussman/linode-api";
+
+const data = await getFirewallDevice({
+  path: {
+    firewallId: 1,
+    deviceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getFirewallDevices`
+
+List firewall devices
+
+Returns a paginated list of a firewall's devices. A firewall device assigns a firewall to a service (referred to as the device's `entity`).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_firewall`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getFirewallDevices } from "@bnussman/linode-api";
+
+const data = await getFirewallDevices({
+  path: {
+    firewallId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getFirewallRules`
+
+List firewall rules
+
+Returns the inbound and outbound rules for a firewall.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_firewall_rules`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getFirewallRules } from "@bnussman/linode-api";
+
+const data = await getFirewallRules({
+  path: {
+    firewallId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getFirewallRuleVersion`
+
+Get a firewall rule version
+
+Get a specific firewall rule version for an `enabled` or `disabled` firewall.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getFirewallRuleVersion } from "@bnussman/linode-api";
+
+const data = await getFirewallRuleVersion({
+  path: {
+    firewallId: 1,
+    version: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getFirewallRuleVersions`
+
+List firewall rule versions
+
+Lists the current and historical rules of the firewall (that is not deleted), using `version`. Whenever rules update, the `version` increments from `1`.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_firewall_rule_versions`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getFirewallRuleVersions } from "@bnussman/linode-api";
+
+const data = await getFirewallRuleVersions({
+  path: {
+    firewallId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getFirewalls`
+
+List firewalls
+
+Returns a paginated list of accessible Firewalls.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_firewall`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getFirewalls } from "@bnussman/linode-api";
+
+const data = await getFirewalls();
+
+console.log(data);
+```
+
+
+### `getFirewallSettings`
+
+List default firewalls
+
+Returns default firewalls for Linodes, Linode VPC and public interfaces, and NodeBalancers.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_default_firewalls`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getFirewallSettings } from "@bnussman/linode-api";
+
+const data = await getFirewallSettings();
+
+console.log(data);
+```
+
+
+### `getFirewallTemplate`
+
+Get a firewall template
+
+Gets a `vpc` or `public` firewall template you can use with Linode VPC and public interfaces. Firewall templates come with some protection rules already configured.
+
+The public interface's firewall template allows for login with SSH, and regular networking control data. You should further strengthen these rules by limiting the allowed IPv4 and IPv6 ranges.
+
+The VPC interface's firewall template allows for login with SSH, regular networking control data, and inbound traffic from the VPC address space. You should further strengthen these rules by limiting the allowed IPv4 and IPv6 ranges.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getFirewallTemplate } from "@bnussman/linode-api";
+
+const data = await getFirewallTemplate({
+  path: {
+    slug: "public"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getFirewallTemplates`
+
+List firewall templates
+
+Returns a paginated list of a firewall templates. There are firewall templates specifically for VPC interfaces and public interfaces. Firewall templates come with some protection rules already configured.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getFirewallTemplates } from "@bnussman/linode-api";
+
+const data = await getFirewallTemplates();
+
+console.log(data);
+```
+
+
+### `getIp`
+
+Get an IP address
+
+Returns information about a single IP Address on your Account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getIp } from "@bnussman/linode-api";
+
+const data = await getIp({
+  path: {
+    address: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getIps`
+
+List IP addresses
+
+Returns a paginated list of public IP addresses associated with your account. Private addresses are excluded.
+
+>
+>
+> if your application frequently accesses this operation and doesn't require IPv6 RDNS data, you can use the `skip_ipv6_rdns` query string to improve performance.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getIps } from "@bnussman/linode-api";
+
+const data = await getIps();
+
+console.log(data);
+```
+
+
+### `getIpv6Pools`
+
+List IPv6 pools
+
+Displays the IPv6 pools on your Account. A pool of IPv6 addresses are routed to all of your Linodes in a single [region](https://techdocs.akamai.com/linode-api/reference/get-regions). Any Linode on your Account may bring up any address in this pool at any time, with no external configuration required.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getIpv6Pools } from "@bnussman/linode-api";
+
+const data = await getIpv6Pools();
+
+console.log(data);
+```
+
+
+### `getIpv6Range`
+
+Get an IPv6 range
+
+View IPv6 range information.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getIpv6Range } from "@bnussman/linode-api";
+
+const data = await getIpv6Range({
+  path: {
+    range: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getIpv6Ranges`
+
+List IPv6 ranges
+
+Displays the IPv6 ranges on your Account.
+
+- An IPv6 range is a `/64` or `/56` block of IPv6 addresses routed to a single Linode in a given [region](https://techdocs.akamai.com/linode-api/reference/get-regions).
+
+- Your Linode is responsible for routing individual addresses in the range, or handling traffic for all the addresses in the range.
+
+- Run the [Create an IPv6 range](https://techdocs.akamai.com/linode-api/reference/post-ipv6-range) operation to add a `/64` or `/56` block of IPv6 addresses to your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getIpv6Ranges } from "@bnussman/linode-api";
+
+const data = await getIpv6Ranges();
+
+console.log(data);
+```
+
+
+### `getNatgateway`
+
+Get a NAT Gateway
+
+Returns a NAT Gateway on your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `natgateways:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNatgateway } from "@bnussman/linode-api";
+
+const data = await getNatgateway({
+  path: {
+    natgatewayId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNatgatewayAddress`
+
+Get a NAT Gateway IP address
+
+Returns use, capacity and assignment information for a single public IPv4 address assigned to a specified NAT Gateway.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `natgateways:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNatgatewayAddress } from "@bnussman/linode-api";
+
+const data = await getNatgatewayAddress({
+  path: {
+    natgatewayId: 1,
+    natgatewayAddress: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNatgatewayAddresses`
+
+List a NAT Gateway's IP addresses
+
+Returns a paginated list of all public IPv4 addresses currently assigned to the specified NAT Gateway.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `natgateways:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNatgatewayAddresses } from "@bnussman/linode-api";
+
+const data = await getNatgatewayAddresses({
+  path: {
+    natgatewayId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNatgatewayAddressInterfaces`
+
+List interfaces using a NAT Gateway IP
+
+Returns a paginated list of interfaces actively using this specific public NAT IP address.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `natgateways:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNatgatewayAddressInterfaces } from "@bnussman/linode-api";
+
+const data = await getNatgatewayAddressInterfaces({
+  path: {
+    natgatewayId: 1,
+    natgatewayAddress: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNatgatewayInterfaces`
+
+List NAT Gateway interfaces
+
+Returns a list of network interfaces assigned to the specified NAT Gateway.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `natgateways:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNatgatewayInterfaces } from "@bnussman/linode-api";
+
+const data = await getNatgatewayInterfaces({
+  path: {
+    natgatewayId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNatgateways`
+
+List NAT Gateways
+
+Returns a list of NAT Gateways on your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `natgateways:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNatgateways } from "@bnussman/linode-api";
+
+const data = await getNatgateways();
+
+console.log(data);
+```
+
+
+### `getNatgatewaySettings`
+
+Get NAT Gateway account settings
+
+Returns account-wide limits, capability rules, and sizing boundaries for your NAT Gateways.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `natgateways:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNatgatewaySettings } from "@bnussman/linode-api";
+
+const data = await getNatgatewaySettings();
+
+console.log(data);
+```
+
+
+### `getNatgatewayTypes`
+
+List NAT Gateway types
+
+Returns pricing and specifications for available NAT Gateway plans.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `natgateways:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNatgatewayTypes } from "@bnussman/linode-api";
+
+const data = await getNatgatewayTypes();
+
+console.log(data);
+```
+
+
+### `getNetworkTransferPrices`
+
+List network transfer prices
+
+Returns collection of network transfer prices, including any region-specific rates.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNetworkTransferPrices } from "@bnussman/linode-api";
+
+const data = await getNetworkTransferPrices();
+
+console.log(data);
+```
+
+
+### `getPrefixlist`
+
+Get a Prefix List
+
+Returns a Prefix List that can be referenced in firewall rules. Prefix Lists are named lists of CIDRs that can represent such things as subnets, VPC's, data center DNS resolvers or other service endpoints.
+
+Updates to a Prefix List are automatically applied to all rules that use it.
+
+Prefix List names start with `pl` and follow this format: `pl:&#123;scope&#125;:&#123;list&#125;:&#123;key&#125;`
+
+- **&#123;scope&#125;**: Can be blank (account-level scope) or set to `system` (platform-wide scope).
+- Prefix Lists with a blank scope must be unique within each account. For example, you can have different `pl::foo:bar` Prefix Lists in separate accounts. Prefix List names starting with `pl::` are always private.
+- Prefix Lists with `system` as the scope must be unique across the entire platform. For example, only one `pl:system:foo:bar` can exist platform-wide. Prefix List names starting with `pl:system:` are visible to all enabled customers on the platform.
+- **&#123;list&#125;**: Represents the platform service, such as `vpcs`.
+- **&#123;key&#125;**: Identifies the specific instance of the service element with endpoint addresses to be accessed. You may further subdivide &#123;key&#125; (e.g., adding `:staging` or `:test`).
+
+Special Prefix List names include `pl::vpcs:&lt;current>` and `pl::subnets:&lt;current>`. These are generated Prefix Lists that provide access to VPC or VPC subnet perimeter addresses. When used in firewall rules for IPv4 or IPv6 addresses and applied to a VPC interface, the Prefix List automatically adds the CIDRs for the VPC or VPC subnet perimeter to control access to the interface.
+
+**Examples of Prefix List names:**
+- VPC:
+- `pl::vpcs:&#123;vpc_id&#125;` (e.g., `pl::vpcs:101`)
+- `pl::subnets:&#123;subnet_id&#125;` (e.g., `pl::subnets:202`)
+- Special Prefix Lists:
+- `pl::vpcs:&lt;current>`
+- `pl::subnets:&lt;current>`
+- Object Storage:
+- `pl:system:object-storage:&#123;region&#125;` (e.g., `pl:system:object-storage:us-iad`)
+- `pl:system:object-storage:&#123;region&#125;:staging` (e.g., `pl:system:object-storage:no-osl-1:staging`)
+- DNS:
+- `pl:system:resolvers:&#123;region&#125;` (e.g., `pl:system:resolvers:us-iad`)
+- `pl:system:resolvers:&#123;region&#125;:staging` (e.g., `pl:system:resolvers:no-osl-1:staging`)
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `prefixlist:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getPrefixlist } from "@bnussman/linode-api";
+
+const data = await getPrefixlist({
+  path: {
+    prefixListId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getPrefixlists`
+
+List Prefix Lists
+
+Returns a paginated list of Prefix Lists.
+
+Prefix Lists are named lists of CIDRs that can represent subnets, VPCs, data center DNS resolvers, or other service endpoints. Cloud Firewall rules reference Prefix Lists, and any updates to a Prefix List automatically apply to all rules that use it.
+
+Prefix List names start with `pl` and follow this format: `pl:&#123;scope&#125;:&#123;list&#125;:&#123;key&#125;`
+
+- **&#123;scope&#125;**: Can be blank (account-level scope) or set to `system` (platform-wide scope).
+- Prefix Lists with a blank scope must be unique within each account. For example, you can have different `pl::foo:bar` Prefix Lists in separate accounts. Prefix List names starting with `pl::` are always private.
+- Prefix Lists with `system` as the scope must be unique across the entire platform. For example, only one `pl:system:foo:bar` can exist platform-wide. Prefix List names starting with `pl:system:` are visible to all enabled customers on the platform.
+- **&#123;list&#125;**: Represents the platform service, such as `vpcs`.
+- **&#123;key&#125;**: Identifies the specific instance of the service element with endpoint addresses to be accessed. You may further subdivide &#123;key&#125; (e.g., adding `:staging` or `:test`).
+
+Special Prefix List names include `pl::vpcs:&lt;current>` and `pl::subnets:&lt;current>`. These are generated Prefix Lists that provide access to VPC or VPC subnet perimeter addresses. When used in firewall rules for IPv4 or IPv6 addresses and applied to a VPC interface, the Prefix List automatically adds the CIDRs for the VPC or VPC subnet perimeter to control access to the interface.
+
+**Examples of Prefix List names:**
+- VPC:
+- `pl::vpcs:&#123;vpc_id&#125;` (e.g., `pl::vpcs:101`)
+- `pl::subnets:&#123;subnet_id&#125;` (e.g., `pl::subnets:202`)
+- Special Prefix Lists:
+- `pl::vpcs:&lt;current>`
+- `pl::subnets:&lt;current>`
+- Object Storage:
+- `pl:system:object-storage:&#123;region&#125;` (e.g., `pl:system:object-storage:us-iad`)
+- `pl:system:object-storage:&#123;region&#125;:staging` (e.g., `pl:system:object-storage:no-osl-1:staging`)
+- DNS:
+- `pl:system:resolvers:&#123;region&#125;` (e.g., `pl:system:resolvers:us-iad`)
+- `pl:system:resolvers:&#123;region&#125;:staging` (e.g., `pl:system:resolvers:no-osl-1:staging`)
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getPrefixlists } from "@bnussman/linode-api";
+
+const data = await getPrefixlists();
+
+console.log(data);
+```
+
+
+### `getReservedIp`
+
+Get a reserved IP address
+
+Returns information about a reserved IP address on your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getReservedIp } from "@bnussman/linode-api";
+
+const data = await getReservedIp({
+  path: {
+    address: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getReservedIps`
+
+List reserved IP addresses
+
+Returns a paginated list of reserved IP addresses on your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getReservedIps } from "@bnussman/linode-api";
+
+const data = await getReservedIps();
+
+console.log(data);
+```
+
+
+### `getReservedIpTypes`
+
+Get reserved IP pricing
+
+Returns pricing information for reserved IPs.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getReservedIpTypes } from "@bnussman/linode-api";
+
+const data = await getReservedIpTypes();
+
+console.log(data);
+```
+
+
+### `getRuleset`
+
+Get a Rule Set
+
+Returns the complete Rule Set definition, along with the `version`, `created`, `deleted`, and `updated` fields.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getRuleset } from "@bnussman/linode-api";
+
+const data = await getRuleset({
+  path: {
+    ruleSetId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getRulesets`
+
+List Rule Sets
+
+__Beta__ Returns a paginated list of Rule Sets.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getRulesets } from "@bnussman/linode-api";
+
+const data = await getRulesets();
+
+console.log(data);
+```
+
+
+### `getVlans`
+
+List VLANs
+
+Returns a list of all Virtual Local Area Networks (VLANs) on your account. VLANs provide a mechanism for secure communication between two or more Linodes that are assigned to the same VLAN, and are both within the same Layer 2 broadcast domain.
+
+For legacy configuration profile interfaces, you can use the following operations to create, attach, detach, and delete VLANs on a Linode:
+- [Create a Linode](https://techdocs.akamai.com/linode-api/reference/post-linode-instance)
+- [Create a config profile](https://techdocs.akamai.com/linode-api/reference/post-add-linode-config)
+- [Update a config profile](https://techdocs.akamai.com/linode-api/reference/put-linode-config)
+- [Update](https://techdocs.akamai.com/linode-api/reference/put-linode-config) the active Configuration Profile to remove the VLAN Interface, then [reboot](https://techdocs.akamai.com/linode-api/reference/post-reboot-linode-instance) the Linode.
+- [Create a config profile](https://techdocs.akamai.com/linode-api/reference/post-add-linode-config) without the VLAN Interface, then [reboot](https://techdocs.akamai.com/linode-api/reference/post-reboot-linode-instance) the Linode into the new Configuration Profile.
+- [Delete](https://techdocs.akamai.com/linode-api/reference/delete-linode-instance) the Linode.
+
+For Linode interfaces, you can use the following operations to create, attach, detach, and delete VLANs on a Linode:
+- [Create a Linode](https://techdocs.akamai.com/linode-api/reference/post-linode-instance)
+- [Add a Linode interface](https://techdocs.akamai.com/linode-api/reference/post-linode-interface)
+- [Update a Linode interface](put-linode-interface-settings)
+- [Delete a Linode interface](https://techdocs.akamai.com/linode-api/reference/delete-linode-interface) from a Linode.
+
+>
+>
+> - Only Next Generation Network (NGN) data centers support VLANs. Run the [List regions](https://techdocs.akamai.com/linode-api/reference/get-regions) operation to view the capabilities of data center regions. If a VLAN is attached to your Linode and you attempt to migrate or clone it to a non-NGN data center, the migration or cloning won't initiate. If a Linode cannot be migrated because of an incompatibility, you will be prompted to select a different data center or contact support.
+>
+> - See the [VLANs Overview](https://www.linode.com/docs/products/networking/vlans/#technical-specifications) to view additional specifications and limitations.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getVlans } from "@bnussman/linode-api";
+
+const data = await getVlans();
+
+console.log(data);
+```
+
+
+### `postAllocateIp`
+
+Allocate an IP address
+
+To manage your network configuration, you can allocate ephemeral or reserved IP addresses depending on your need for temporary or permanent connectivity. The Linode must be configured to support additional addresses. Before you allocate, [open a support ticket](https://techdocs.akamai.com/linode-api/reference/post-ticket) to request additional addresses.
+
+Ephemeral IPv4 addresses are temporary and tied directly to a specific resource rather than your account. They're typically recycled and returned to the pool once the associated resource is deleted.
+
+Reserved IPs are static, permanent addresses ideal for services requiring a consistent entry point. A reserved IP is permanently locked to the specific region where it was created. You can create a reserved IP independently of a Linode, allowing it to exist on your account with or without an active assignment, but it can only be assigned to resources within that same region. Charges apply as soon as a reserved IP is added to your account, regardless of whether it's assigned to a resource.
+
+>
+>
+> You can run this operation for Linodes with legacy configuration interfaces. You can't use it for Linodes with Linode interfaces. To allocate an IP for a Linode with Linode interfaces, use the [Add a Linode interface](https://techdocs.akamai.com/linode-api/reference/post-linode-interface) operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postAllocateIp } from "@bnussman/linode-api";
+
+const data = await postAllocateIp({
+  body: {
+    linode_id: 1,
+    public: true,
+    type: "ipv4"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postAssignIps`
+
+Assign IP addresses
+
+Assigns a set of IPv4 addresses and IPv6 ranges to Linodes within a single region. This operation lets you swap, shuffle, or reorganize IP addresses among your Linodes, and assign reserved IPs that aren't currently assigned to specific Linode instances.
+
+The following restrictions apply:
+
+- All addresses must be an IPv4 address or an IPv6 range you can access in the specified region. This includes unassigned reserved IP addresses belonging to your account.
+- If you specify a reserved IP, it must be reserved in your account. Assigning an unassigned reserved IP moves the IP from your account's general pool and becomes an assigned resource tied to a specific Linode interface. Using a reserved IP that you don't own results in a 400 error.
+- You can't swap an assigned reserved IP with a newly created ephemeral IP using this operation. To convert or toggle the status of an IP, use the [Update an IP address's RDNS and reserved setting](https://techdocs.akamai.com/linode-api/reference/put-ip) operation.
+- All Linodes need to have at least one public IPv4 address assigned.
+- Linodes that use Linode interfaces can't be assigned a private IPv4 address.
+- Linodes that use configuration profile interfaces may have a maximum of one assigned private IPv4 address.
+- Linodes are restricted to one assigned IPv6 range.
+- Shared IP addresses can't be swapped between Linodes.
+
+[Open a support ticket](https://techdocs.akamai.com/linode-api/reference/post-ticket) to request additional IPv4 addresses or IPv6 ranges beyond standard account limits.
+
+>
+>
+> Removing an IP address that has been set as a Managed Linode's `ssh.ip` causes the Managed Linode's SSH access settings to reset to their default values.
+
+To view and configure Managed Linode SSH settings, use the following operations:
+
+- [Get a Linode's managed settings](https://techdocs.akamai.com/linode-api/reference/get-managed-linode-setting)
+- [Update a Linode's managed settings](https://techdocs.akamai.com/linode-api/reference/put-managed-linode-setting)
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_write, linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postAssignIps } from "@bnussman/linode-api";
+
+const data = await postAssignIps({
+  body: {
+    assignments: [],
+    region: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postAssignIpv4S`
+
+Assign IPv4s to Linodes
+
+This operation is equivalent to [Assign IP addresses](https://techdocs.akamai.com/linode-api/reference/post-assign-ips).
+
+Assign multiple IPv4 addresses and/or IPv6 ranges to multiple Linodes in one Region. This allows swapping, shuffling, or otherwise reorganizing IPs to your Linodes.
+
+The following restrictions apply:
+
+- All Linodes involved must have at least one public IPv4 address after assignment.
+- For Linode interfaces, the Linode needs to have a public interface, and the address it receives can't be a private IPv4 address.
+- Linodes may have no more than one assigned private IPv4 address.
+- Linodes may have no more than one assigned IPv6 range.
+
+[Open a support ticket](https://techdocs.akamai.com/linode-api/reference/post-ticket) to request additional IPv4 addresses or IPv6 ranges beyond standard account limits.
+
+>
+>
+> Removing an IP address that has been set as a Managed Linode's `ssh.ip` causes the Managed Linode's SSH access settings to reset to their default values.
+
+To view and configure Managed Linode SSH settings, use the following operations:
+- [Get a Linode's managed settings](https://techdocs.akamai.com/linode-api/reference/get-managed-linode-setting)
+- [Update a Linode's managed settings](https://techdocs.akamai.com/linode-api/reference/put-managed-linode-setting)
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_write, linodes:read_write`
+
+
+
+```ts twoslash
+import { postAssignIpv4S } from "@bnussman/linode-api";
+
+const data = await postAssignIpv4S({
+  body: {
+    assignments: [],
+    region: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postFirewallDevice`
+
+Create a firewall device
+
+Creates a firewall device, which assigns a firewall to a service (referred to as the device's `entity`) and applies the firewall's rules to the device.
+
+- Currently, devices with `linode`, `linode_interface`, and `nodebalancer` entity types are accepted.
+- The `linode` type is not allowed for Linodes using Linode interfaces.
+- The `linode_interface` type is not allowed for legacy config interfaces. For VPC and public legacy config profile interfaces, the firewall is applied through the `linode` device.
+- The `linode_interface` type only supports regular Linode interfaces, (public or VPC Linode interfaces).
+
+- Firewalls only apply to inbound TCP traffic to NodeBalancers.
+
+- A firewall can be assigned to multiple services at a time.
+
+- A service can have one assigned firewall at a time.
+
+- Assigned Linodes must not have any ongoing live migrations.
+
+- A `firewall_device_add` event is generated when the firewall device is added successfully.
+
+- RDMA VPC interfaces don't support firewalls and can't be assigned to a firewall device.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_firewall_device`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postFirewallDevice } from "@bnussman/linode-api";
+
+const data = await postFirewallDevice({
+  path: {
+    firewallId: 1
+  },
+  body: {
+    id: 1,
+    type: "linode"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postFirewalls`
+
+Create a firewall
+
+Creates a Firewall to filter network traffic.
+
+- Use `rules` to create inbound and outbound access rules or reference Rule Sets. Rule versions increment from `1` whenever the firewall's `rules` change.
+
+- Use `devices` to assign a firewall to a service such as a Linode that is using legacy config profiles, a public Linode interface, a regular VPC Linode interface, or a NodeBalancer. The firewall’s rules are then applied to that service.
+
+- For Linodes using Linode interfaces, firewalls need to be assigned to `interfaces` and not the `linodes`. Firewall templates are available for both regular VPC Linode interfaces and public Linode interfaces, and come with pre-configured protection rules.
+
+- For Linodes using legacy configuration profiles, firewalls are applied through the Linode. Public and VPC interfaces are subject to the firewall rules, while VLAN interfaces are not.
+
+- Currently, firewalls can be assigned to Linodes with legacy configuration profiles, public or regular VPC Linode interfaces, and NodeBalancers.
+
+- The same firewall can be assigned to multiple services at a time.
+
+- Use `firewall_id` to assign a firewall when [creating a Linode](https://techdocs.akamai.com/linode-api/reference/post-linode-instance) or when [adding a Linode interface](https://techdocs.akamai.com/linode-api/reference/post-linode-interface).
+
+- A service can have one assigned firewall enabled at a time.
+
+- Assigned Linodes must not have any ongoing live migrations.
+
+- A `firewall_create` event is generated when this operation succeeds.
+
+- RDMA VPC interfaces don't support firewalls and can't be assigned a firewall.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_firewall`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postFirewalls } from "@bnussman/linode-api";
+
+const data = await postFirewalls({
+  body: {
+    label: "example",
+    rules: {
+      inbound_policy: "ACCEPT",
+      outbound_policy: "ACCEPT"
+    }
+  }
+});
+
+console.log(data);
+```
+
+
+### `postIpv6Range`
+
+Create an IPv6 range
+
+Creates an IPv6 Range and assigns it based on the provided Linode or route target IPv6 SLAAC address. See the `ipv6` property when running the [Get a Linode](https://techdocs.akamai.com/linode-api/reference/get-linode-instance) operation to view a Linode's IPv6 SLAAC address.
+
+- Either `linode_id` or `route_target` is required in a request.
+- `linode_id` and `route_target` are mutually exclusive. Submitting values for both properties in a request results in an error.
+- Upon a successful request, an IPv6 range is created in the [region](https://techdocs.akamai.com/linode-api/reference/get-regions) that corresponds to the provided `linode_id` or `route_target`.
+- Your Linode is responsible for routing individual addresses in the range, or handling traffic for all the addresses in the range.
+- Run the [Assign IP addresses](https://techdocs.akamai.com/linode-api/reference/post-assign-ips) operation to re-assign IPv6 Ranges to your Linodes.
+
+>
+>
+> - A Linode can only have one IPv6 range targeting its SLAAC address.
+> - An account can only have one IPv6 range in each [region](https://techdocs.akamai.com/linode-api/reference/get-regions).
+> - [Open a support ticket](https://techdocs.akamai.com/linode-api/reference/post-ticket) to request expansion of these restrictions.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_write, linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postIpv6Range } from "@bnussman/linode-api";
+
+const data = await postIpv6Range({
+  body: {
+    prefix_length: 56
+  }
+});
+
+console.log(data);
+```
+
+
+### `postNatgatewayAddress`
+
+Add a NAT Gateway IP address
+
+Attaches a specific, pre-reserved public IPv4 address to an existing NAT Gateway.
+
+- The NAT Gateway can't have autoscaling enabled (`use_autoscaling` must be `false`).
+- The IP address you are adding must already be reserved in your account. It can't be in use by another service and it must be in the same region as the VPC.
+- The operation fails if adding this address causes the NAT Gateway to exceed its maximum public IP allocation limit.
+- Upon successful assignment, ports 0-1023 on the new IP address are automatically reserved for system use.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `natgateways:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postNatgatewayAddress } from "@bnussman/linode-api";
+
+const data = await postNatgatewayAddress({
+  path: {
+    natgatewayId: 1
+  },
+  body: {
+    address: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postNatgateways`
+
+Create a NAT Gateway
+
+Creates a NAT Gateway to let Linodes in a VPC connect to the public internet and receive responses, without allowing incoming connections from external hosts. NAT Gateway uses shared ports and allows multiple Linodes to share a single public IPv4 address (a *one-to-many NAT* setup).
+
+Only `region` and `label` are required to create a NAT Gateway. Defaults are available and recommended for other fields.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `natgateways:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postNatgateways } from "@bnussman/linode-api";
+
+const data = await postNatgateways({
+  body: {
+    label: "example",
+    region: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postReservedIp`
+
+Reserve a public IPv4 address
+
+Reserve a public IPv4 address within a specific region for future assignment to a resource. Because Reserved IPs are tied to a specific datacenter's network infrastructure, they can't be moved across regions. However, they provide a persistent public entry point for your cloud infrastructure inside that region, independent of the underlying resource. Unlike ephemeral IPs that are recycled upon deletion, a reserved IP remains in your account until manually released.
+
+Benefits:
+- Rebuild or migrate Linodes and NodeBalancers without changing your public-facing IP.
+- Eliminates the need to update allowlists, firewall rules, automation scripts, or DNS records during deployments.
+- Maintain ownership of the address during failovers or maintenance windows when it may be temporarily unassigned.
+- Billed at a flat monthly rate per IP, regardless of assignment status. Unreserving an IP stops billing immediately and returns the address to the general pool, where it can't be recovered.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postReservedIp } from "@bnussman/linode-api";
+
+const data = await postReservedIp({
+  body: {
+    region: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postRuleset`
+
+Create a Rule Set
+
+Creates a Rule Set. A Rule Set is a named ordered set of Cloud Firewall rules. Rule Sets are designed to be reusable and are referenced in your Cloud Firewalls to help control access to network resources and services.
+
+- Rule Sets can be defined by users or managed services. Rule Sets created by a managed service cannot be modified, but you can view them. For example, LKE-E automatically creates and manages Rule Sets that allow cluster nodes to access necessary resources. You can review these rules, but LKE-E manages them for you.
+
+- Rule Sets capability is available for Linodes.
+
+- Rule Sets are versioned for auditing.
+
+- Rule Sets can be assigned to multiple firewalls, and each firewall can have multiple Rule Sets. However, Rule Sets can't reference other Rule Sets.
+
+- A `rulesets_add` event is generated when the firewall device is added successfully.
+
+- Prefix Lists can be referenced in Rule Sets.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postRuleset } from "@bnussman/linode-api";
+
+const data = await postRuleset();
+
+console.log(data);
+```
+
+
+### `postShareIps`
+
+Share IP addresses
+
+Configure shared IPs.
+
+IP sharing allows IP address reassignment (also referred to as IP failover) from one Linode to another if the primary Linode becomes unresponsive. This means that requests to the primary Linode's IP address can be automatically rerouted to secondary Linodes at the configured shared IP addresses.
+
+IP failover requires configuration of a [BGP based failover service](https://techdocs.akamai.com/cloud-computing/docs/configure-failover-on-a-compute-instance) within the internal system of the primary Linode.
+
+>
+>
+> A public IPv4 address can't be shared if:
+> - It's configured for a 1:1 NAT on a legacy configuration profile VPC interface or on a Linode VPC interface.
+> - It's actively assigned to a NAT Gateway.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_write, linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postShareIps } from "@bnussman/linode-api";
+
+const data = await postShareIps({
+  body: {
+    ips: [],
+    linode_id: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postShareIpv4S`
+
+Configure IPv4 sharing
+
+This operation is equivalent to [Share IP addresses](https://techdocs.akamai.com/linode-api/reference/post-share-ips).
+
+Configure shared IPs.
+
+IP sharing allows IP address reassignment (also referred to as IP failover) from one Linode to another if the primary Linode becomes unresponsive. This means that requests to the primary Linode's IP address can be automatically rerouted to secondary Linodes at the configured shared IP addresses.
+
+IP failover requires configuration of a [BGP based failover service](https://techdocs.akamai.com/cloud-computing/docs/configure-failover-on-a-compute-instance) within the internal system of the primary Linode.
+
+>
+>
+> A public IPv4 address can't be shared if it's configured for a 1:1 NAT on a legacy configuration profile VPC interface or on a Linode VPC interface.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_write, linodes:read_write`
+
+
+
+```ts twoslash
+import { postShareIpv4S } from "@bnussman/linode-api";
+
+const data = await postShareIpv4S({
+  body: {
+    ips: [],
+    linode_id: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `putFirewall`
+
+Update a firewall
+
+Updates information for a firewall.
+
+- Assigned Linodes must not have any ongoing live migrations.
+
+- If this operation changes a firewall's status, it generates a corresponding `firewall_enable` or `firewall_disable` event.
+
+This operation doesn't affect some parts of a firewall's configuration:
+
+- This operation doesn't set a firewall's devices. Instead, run the [Create a firewall device](https://techdocs.akamai.com/linode-api/reference/post-firewall-device) and [Delete a firewall device](https://techdocs.akamai.com/linode-api/reference/delete-firewall-device) operations to assign and remove this firewall from services.
+
+- A firewall's rules can't be changed with this operation. Instead, run the [Update firewall rules](https://techdocs.akamai.com/linode-api/reference/put-firewall-rules) operation to update your rules.
+
+- Use this operation to set a firewall's status to `enabled` or `disabled`.  But to set it to `deleted`, run the [Delete a firewall](https://techdocs.akamai.com/linode-api/reference/delete-firewall) operation.
+
+- An assigned default firewall can't be disabled.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_firewall`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putFirewall } from "@bnussman/linode-api";
+
+const data = await putFirewall({
+  path: {
+    firewallId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `putFirewallRules`
+
+Update firewall rules
+
+Updates the inbound and outbound rules for a firewall.
+
+- Assigned Linodes must not have any ongoing live migrations.
+
+- This operation replaces all of a firewall's `inbound` and `outbound` rules with the values specified in your request.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_firewall_rules`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putFirewallRules } from "@bnussman/linode-api";
+
+const data = await putFirewallRules({
+  path: {
+    firewallId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `putFirewallSettings`
+
+Update default firewalls
+
+You can update or add a default firewall to:
+
+- Linodes using legacy config profile interfaces
+
+- Linode VPC interfaces and Linode public interfaces
+
+- NodeBalancers
+
+If a firewall isn't provided during service creation, a default firewall is assigned, unless you have opted out of firewall protection.
+
+>
+>
+> Default firewalls on Linodes with Linode interfaces are applied to the interfaces, not the Linode itself.
+>
+> Default firewalls on Linodes with legacy configuration profile interfaces are applied directly to the Linode, not its interfaces.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_default_firewalls`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putFirewallSettings } from "@bnussman/linode-api";
+
+const data = await putFirewallSettings({
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putIp`
+
+Update an IP address
+
+Updates the configuration of an existing IP address. Use this operation to set Reverse DNS (RDNS) and to toggle the `reserved` status of an IPv4 address. You can update both the `reserved` status and the `rdns` field in a single request, if the IP is assigned to a Linode.
+
+__RDNS__:
+- Forward DNS must already be set up for reverse DNS to be applied.
+- If you set the `rdns` to `null` for public IPv4 addresses, it resets to the default `ip.linodeusercontent.com` RDNS value.
+- You can't set RDNS on an unassigned reserved IP. The IP must be assigned to a Linode to update its RDNS record.
+- If the IP address is assigned to a NAT Gateway, you can't configure reverse DNS. Setting the `rdns` property in your request payload under this condition will result in a 400 error.
+
+__Reserved IP__:
+- Setting `reserved` to `true` on an ephemeral IP converts it to a reserved IP.
+- Setting `reserved` to `false` on a reserved IP converts it to an ephemeral IP. If you convert an unassigned reserved IP to ephemeral, the IP is immediately released from your account. Unreserving this IP removes it from your reserved list and makes it unavailable to assign. This action can't be undone.
+- You can toggle the `reserved` status of IP addresses assigned to NAT Gateways.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putIp } from "@bnussman/linode-api";
+
+const data = await putIp({
+  path: {
+    address: "example"
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putNatgateway`
+
+Update NAT Gateway label
+
+Updates a NAT Gateway's label.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `natgateways:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putNatgateway } from "@bnussman/linode-api";
+
+const data = await putNatgateway({
+  path: {
+    natgatewayId: 1
+  },
+  body: {
+    label: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `putReservedIp`
+
+Update reserved IP address tags
+
+Replaces the current tags for the reserved IP address with the new set provided.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putReservedIp } from "@bnussman/linode-api";
+
+const data = await putReservedIp({
+  path: {
+    address: "example"
+  },
+  body: {
+    tags: []
+  }
+});
+
+console.log(data);
+```
+
+
+### `putRuleset`
+
+Update a Rule Set
+
+Updates the `label`, `description`, and `rules` for a Rule Set. If the Rule Set is successfully updated, the changes apply to all firewalls that reference it.
+
+- If the Rule Set's `label` or `description` fields are not provided in the update request, the existing values remain unchanged.
+
+- When updating the `rules`, you must include the entire final rules expression. This operation replaces all of a Rule Set's `inbound` and `outbound` with the values specified in your request.
+
+If the Rule Set was created by a managed service (`is_service_defined` is `true`), it can't be updated using a non-service account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putRuleset } from "@bnussman/linode-api";
+
+const data = await putRuleset({
+  path: {
+    ruleSetId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteFirewall`
+
+Delete a firewall
+
+Delete a firewall. This also removes all of the firewall's rules from any services the firewall was assigned to.
+
+- Assigned Linodes must not have any ongoing live migrations.
+
+- A `firewall_delete` event is generated when this operation returns successfully.
+
+- An assigned default firewall can't be deleted.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_firewall`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteFirewall } from "@bnussman/linode-api";
+
+const data = await deleteFirewall({
+  path: {
+    firewallId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteFirewallDevice`
+
+Delete a firewall device
+
+Removes a Firewall Device, which removes a Firewall from the service it was assigned to by the Device. This removes all of the Firewall's Rules from the service. If any other Firewalls have been assigned to the service, then those Rules remain in effect.
+
+- Assigned Linodes must not have any ongoing live migrations.
+
+- A `firewall_device_remove` Event is generated when the Firewall Device is removed successfully.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_firewall_device`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteFirewallDevice } from "@bnussman/linode-api";
+
+const data = await deleteFirewallDevice({
+  path: {
+    firewallId: 1,
+    deviceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteIpv6Range`
+
+Delete an IPv6 range
+
+Removes this IPv6 range from your account and disconnects the range from any assigned Linodes.
+
+>
+>
+> You can't delete shared IPv6 ranges. Contact Customer Support for assistance.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteIpv6Range } from "@bnussman/linode-api";
+
+const data = await deleteIpv6Range({
+  path: {
+    range: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteNatgateway`
+
+Delete a NAT Gateway
+
+Deletes a specified NAT Gateway from your account.
+
+The NAT Gateway must not be attached to any active VPC subnets. If it's currently handling traffic or attached, the deletion request fails.
+- Upon deletion, any manually assigned, pre-reserved public IPv4 addresses are automatically detached but remain reserved in your account pool, generating a `reserved_ip_unassign` action.
+- Any automatically scaled public IP addresses are permanently released back to the platform.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `natgateways:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteNatgateway } from "@bnussman/linode-api";
+
+const data = await deleteNatgateway({
+  path: {
+    natgatewayId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteNatgatewayAddress`
+
+Remove a NAT Gateway IP address
+
+Removes a specific public IPv4 address from an existing NAT Gateway and returns it to your account's unassigned pool.
+
+- The NAT Gateway must exist and can't have autoscaling enabled.
+- The specified public IP address must be assigned to the targeted NAT Gateway.
+- The address must be unused, and `in_use` must be `false`. If any active network interfaces are still routed through this address, the delete request fails.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `natgateways:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteNatgatewayAddress } from "@bnussman/linode-api";
+
+const data = await deleteNatgatewayAddress({
+  path: {
+    natgatewayId: 1,
+    natgatewayAddress: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteReservedIp`
+
+Unreserve an IP address
+
+Permanently removes the reserved IP address from your account and stops all associated charges. Once unreserved, the IP address can't be recovered.
+
+If you unreserve an IP address that is actively assigned to a NAT Gateway or a NodeBalancer:
+
+- The reservation is removed and billing stops. The IP address remains attached and actively used by the NAT Gateway.
+
+- NAT translation and outbound connectivity will not be interrupted. The IP simply transitions from a reserved state to an ephemeral state owned by the underlying platform service.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteReservedIp } from "@bnussman/linode-api";
+
+const data = await deleteReservedIp({
+  path: {
+    address: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteRuleset`
+
+Delete a Rule Set
+
+Deletes a Rule Set that belongs to your account and is not referenced by any Cloud Firewall. If the Rule Set is still in use, it is marked for deletion and will be deleted once all references are removed.
+
+If the Rule Set was created by a managed service (`is_service_defined` is `true`), it can't be deleted using a non-service account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteRuleset } from "@bnussman/linode-api";
+
+const data = await deleteRuleset({
+  path: {
+    ruleSetId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteVlan`
+
+Delete a VLAN
+
+This operation deletes a legacy configuration profile VLAN interface. To delete a Linode interface VLAN, use the [Delete a Linode interface](https://techdocs.akamai.com/linode-api/reference/delete-linode-interface) operation.
+
+You can't delete a VLAN if it's still attached to a Linode. There are a few ways to detach it:
+- [Update](https://techdocs.akamai.com/linode-api/reference/put-linode-config) the active configuration profile to remove the VLAN interface, then [reboot](https://techdocs.akamai.com/linode-api/reference/post-reboot-linode-instance) the Linode.
+- [Create a config profile](https://techdocs.akamai.com/linode-api/reference/post-add-linode-config) without the VLAN interface, then [reboot](https://techdocs.akamai.com/linode-api/reference/post-reboot-linode-instance) the Linode into the new configuration profile.
+- [Delete](https://techdocs.akamai.com/linode-api/reference/delete-linode-instance) the Linode.
+
+A successful request triggers a `vlan_delete` event.
+
+>
+>
+> VLANs without any attached Linodes are periodically cleaned up by the system.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteVlan } from "@bnussman/linode-api";
+
+const data = await deleteVlan({
+  path: {
+    label: "example",
+    regionId: "example"
+  }
+});
+
+console.log(data);
+```
+

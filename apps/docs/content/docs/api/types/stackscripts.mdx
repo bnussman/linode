@@ -1,0 +1,552 @@
+---
+title: StackScripts
+description: TypeScript types for StackScripts API operations.
+---
+
+### `DeleteStackScriptData`
+
+```ts
+{
+    body?: never;
+    path: {
+        stackscriptId: string;
+    };
+    query?: never;
+    url: 'linode/stackscripts/{stackscriptId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46886](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46886)_
+
+### `DeleteStackScriptError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46919](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46919)_
+
+### `DeleteStackScriptErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46898](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46898)_
+
+### `DeleteStackScriptResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46930](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46930)_
+
+### `DeleteStackScriptResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46921](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46921)_
+
+### `GetStackScriptData`
+
+```ts
+{
+    body?: never;
+    path: {
+        stackscriptId: string;
+    };
+    query?: never;
+    url: 'linode/stackscripts/{stackscriptId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46932](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46932)_
+
+### `GetStackScriptError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46965](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46965)_
+
+### `GetStackScriptErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46944](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46944)_
+
+### `GetStackScriptResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly deployments_active: number;
+    readonly deployments_total: number;
+    description: string;
+    readonly id: number;
+    images: Array<string>;
+    is_public: boolean;
+    label: string;
+    readonly mine: boolean;
+    rev_note: string;
+    script: string;
+    readonly updated: string;
+    readonly user_defined_fields: Array<{
+        readonly default?: string;
+        readonly example: string;
+        readonly label: string;
+        readonly manyOf?: string;
+        readonly name: string;
+        readonly oneOf?: string;
+    }>;
+    readonly user_gravatar_id: string;
+    readonly username: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:47062](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L47062)_
+
+### `GetStackScriptResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly deployments_active: number;
+        readonly deployments_total: number;
+        description: string;
+        readonly id: number;
+        images: Array<string>;
+        is_public: boolean;
+        label: string;
+        readonly mine: boolean;
+        rev_note: string;
+        script: string;
+        readonly updated: string;
+        readonly user_defined_fields: Array<{
+            readonly default?: string;
+            readonly example: string;
+            readonly label: string;
+            readonly manyOf?: string;
+            readonly name: string;
+            readonly oneOf?: string;
+        }>;
+        readonly user_gravatar_id: string;
+        readonly username: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46967](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46967)_
+
+### `GetStackScriptsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'linode/stackscripts';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46515](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46515)_
+
+### `GetStackScriptsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46552](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46552)_
+
+### `GetStackScriptsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46531](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46531)_
+
+### `GetStackScriptsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        readonly deployments_active: number;
+        readonly deployments_total: number;
+        description: string;
+        readonly id: number;
+        images: Array<string>;
+        is_public: boolean;
+        label: string;
+        readonly mine: boolean;
+        rev_note: string;
+        script: string;
+        readonly updated: string;
+        readonly user_defined_fields: Array<{
+            readonly default?: string;
+            readonly example: string;
+            readonly label: string;
+            readonly manyOf?: string;
+            readonly name: string;
+            readonly oneOf?: string;
+        }>;
+        readonly user_gravatar_id: string;
+        readonly username: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46666](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46666)_
+
+### `GetStackScriptsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            readonly deployments_active: number;
+            readonly deployments_total: number;
+            description: string;
+            readonly id: number;
+            images: Array<string>;
+            is_public: boolean;
+            label: string;
+            readonly mine: boolean;
+            rev_note: string;
+            script: string;
+            readonly updated: string;
+            readonly user_defined_fields: Array<{
+                readonly default?: string;
+                readonly example: string;
+                readonly label: string;
+                readonly manyOf?: string;
+                readonly name: string;
+                readonly oneOf?: string;
+            }>;
+            readonly user_gravatar_id: string;
+            readonly username: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46554](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46554)_
+
+### `PostAddStackScriptData`
+
+```ts
+{
+    body: {
+        readonly created?: string;
+        readonly deployments_active?: number;
+        readonly deployments_total?: number;
+        description?: string;
+        readonly id?: number;
+        images: Array<string>;
+        is_public?: boolean;
+        label: string;
+        readonly mine?: boolean;
+        rev_note?: string;
+        script: string;
+        readonly updated?: string;
+        readonly user_defined_fields?: Array<{
+            readonly default?: string;
+            readonly example: string;
+            readonly label: string;
+            readonly manyOf?: string;
+            readonly name: string;
+            readonly oneOf?: string;
+        }>;
+        readonly user_gravatar_id?: string;
+        readonly username?: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'linode/stackscripts';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46668](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46668)_
+
+### `PostAddStackScriptError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46787](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46787)_
+
+### `PostAddStackScriptErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46766](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46766)_
+
+### `PostAddStackScriptResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly deployments_active: number;
+    readonly deployments_total: number;
+    description: string;
+    readonly id: number;
+    images: Array<string>;
+    is_public: boolean;
+    label: string;
+    readonly mine: boolean;
+    rev_note: string;
+    script: string;
+    readonly updated: string;
+    readonly user_defined_fields: Array<{
+        readonly default?: string;
+        readonly example: string;
+        readonly label: string;
+        readonly manyOf?: string;
+        readonly name: string;
+        readonly oneOf?: string;
+    }>;
+    readonly user_gravatar_id: string;
+    readonly username: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46884](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46884)_
+
+### `PostAddStackScriptResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly deployments_active: number;
+        readonly deployments_total: number;
+        description: string;
+        readonly id: number;
+        images: Array<string>;
+        is_public: boolean;
+        label: string;
+        readonly mine: boolean;
+        rev_note: string;
+        script: string;
+        readonly updated: string;
+        readonly user_defined_fields: Array<{
+            readonly default?: string;
+            readonly example: string;
+            readonly label: string;
+            readonly manyOf?: string;
+            readonly name: string;
+            readonly oneOf?: string;
+        }>;
+        readonly user_gravatar_id: string;
+        readonly username: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46789](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46789)_
+
+### `PutStackScriptData`
+
+```ts
+{
+    body?: {
+        readonly created?: string;
+        readonly deployments_active?: number;
+        readonly deployments_total?: number;
+        description?: string;
+        readonly id?: number;
+        images?: Array<string>;
+        is_public?: boolean;
+        label?: string;
+        readonly mine?: boolean;
+        rev_note?: string;
+        script?: string;
+        readonly updated?: string;
+        readonly user_defined_fields?: Array<{
+            readonly default?: string;
+            readonly example: string;
+            readonly label: string;
+            readonly manyOf?: string;
+            readonly name: string;
+            readonly oneOf?: string;
+        }>;
+        readonly user_gravatar_id?: string;
+        readonly username?: string;
+    };
+    path: {
+        stackscriptId: string;
+    };
+    query?: never;
+    url: 'linode/stackscripts/{stackscriptId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:47064](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L47064)_
+
+### `PutStackScriptError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:47188](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L47188)_
+
+### `PutStackScriptErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:47167](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L47167)_
+
+### `PutStackScriptResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly deployments_active: number;
+    readonly deployments_total: number;
+    description: string;
+    readonly id: number;
+    images: Array<string>;
+    is_public: boolean;
+    label: string;
+    readonly mine: boolean;
+    rev_note: string;
+    script: string;
+    readonly updated: string;
+    readonly user_defined_fields: Array<{
+        readonly default?: string;
+        readonly example: string;
+        readonly label: string;
+        readonly manyOf?: string;
+        readonly name: string;
+        readonly oneOf?: string;
+    }>;
+    readonly user_gravatar_id: string;
+    readonly username: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:47285](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L47285)_
+
+### `PutStackScriptResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly deployments_active: number;
+        readonly deployments_total: number;
+        description: string;
+        readonly id: number;
+        images: Array<string>;
+        is_public: boolean;
+        label: string;
+        readonly mine: boolean;
+        rev_note: string;
+        script: string;
+        readonly updated: string;
+        readonly user_defined_fields: Array<{
+            readonly default?: string;
+            readonly example: string;
+            readonly label: string;
+            readonly manyOf?: string;
+            readonly name: string;
+            readonly oneOf?: string;
+        }>;
+        readonly user_gravatar_id: string;
+        readonly username: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:47190](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L47190)_

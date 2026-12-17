@@ -1,0 +1,76 @@
+---
+title: Regions
+description: Query options for Regions API operations.
+---
+
+### `getRegionAvailabilityOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getRegionAvailabilityOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getRegionAvailabilityOptions({
+  path: {
+    regionId: "example"
+  }
+}));
+```
+
+
+### `getRegionOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getRegionOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getRegionOptions({
+  path: {
+    regionId: "example"
+  }
+}));
+```
+
+
+### `getRegionsAvailabilityOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getRegionsAvailabilityOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getRegionsAvailabilityOptions());
+```
+
+
+### `getRegionsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getRegionsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getRegionsOptions());
+```
+
+
+### `getRegionsVpcAvailabilityOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getRegionsVpcAvailabilityOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getRegionsVpcAvailabilityOptions());
+```
+
+
+### `getRegionVpcAvailabilityOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getRegionVpcAvailabilityOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getRegionVpcAvailabilityOptions({
+  path: {
+    regionId: "example"
+  }
+}));
+```
+

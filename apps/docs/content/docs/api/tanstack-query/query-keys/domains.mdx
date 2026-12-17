@@ -1,0 +1,123 @@
+---
+title: Domains
+description: Query keys for Domains API operations.
+---
+
+### `getDomainQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDomainQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDomainQueryKey({
+  path: {
+    domainId: 1
+  }
+}),
+});
+```
+
+
+### `getDomainRecordQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDomainRecordQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDomainRecordQueryKey({
+  path: {
+    domainId: 1,
+    recordId: 1
+  }
+}),
+});
+```
+
+
+### `getDomainRecordsInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDomainRecordsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDomainRecordsInfiniteQueryKey({
+  path: {
+    domainId: 1
+  }
+}),
+});
+```
+
+
+### `getDomainRecordsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDomainRecordsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDomainRecordsQueryKey({
+  path: {
+    domainId: 1
+  }
+}),
+});
+```
+
+
+### `getDomainsInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDomainsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDomainsInfiniteQueryKey(),
+});
+```
+
+
+### `getDomainsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDomainsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDomainsQueryKey(),
+});
+```
+
+
+### `getDomainZoneQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDomainZoneQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDomainZoneQueryKey({
+  path: {
+    domainId: "example"
+  }
+}),
+});
+```
+

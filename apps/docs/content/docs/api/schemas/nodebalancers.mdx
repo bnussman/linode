@@ -1,0 +1,2770 @@
+---
+title: NodeBalancers
+description: Zod schemas for NodeBalancers API operations.
+---
+
+### `deleteNodeBalancerConfigNodeResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24026](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24026)_
+
+### `deleteNodeBalancerConfigResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:23377](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L23377)_
+
+### `deleteNodeBalancerResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22662](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22662)_
+
+### `getNodeBalancerBackendAclResponseSchema`
+
+Returns the backend IPv6 prefix allocated to this NodeBalancer.
+
+```ts
+z.ZodObject<{
+    backend_ipv6_prefix: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22778](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22778)_
+
+### `getNodeBalancerConfigNodesResponseSchema`
+
+A paginated list of NodeBalancer nodes.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodUnion<readonly [
+        z.ZodObject<{
+            address: z.ZodOptional<z.ZodString>;
+            config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            label: z.ZodOptional<z.ZodString>;
+            mode: z.ZodOptional<z.ZodEnum<{
+                accept: "accept";
+                backup: "backup";
+                drain: "drain";
+                reject: "reject";
+            }>>;
+            nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                DOWN: "DOWN";
+                UP: "UP";
+                Unknown: "Unknown";
+            }>>>;
+            vpc_config_id: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodInt>>>;
+            weight: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            address: z.ZodOptional<z.ZodString>;
+            config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            label: z.ZodOptional<z.ZodString>;
+            mode: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                none: "none";
+            }>>>;
+            nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                DOWN: "DOWN";
+                UP: "UP";
+                Unknown: "Unknown";
+            }>>>;
+            vpc_config_id: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodInt>>>;
+            weight: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>
+    ]>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:23890](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L23890)_
+
+### `getNodeBalancerConfigResponseSchema`
+
+NodeBalancer `config` options for each protocol.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            ring_hash: "ring_hash";
+            roundrobin: "roundrobin";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodBoolean;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodString;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodEnum<{
+            udp: "udp";
+        }>;
+        proxy_protocol: z.ZodString;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            none: "none";
+            session: "session";
+            source_ip: "source_ip";
+        }>>;
+        udp_check_port: z.ZodDefault<z.ZodInt>;
+        udp_session_timeout: z.ZodDefault<z.ZodInt>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodDefault<z.ZodBoolean>;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodString;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodEnum<{
+            tcp: "tcp";
+        }>;
+        proxy_protocol: z.ZodDefault<z.ZodEnum<{
+            none: "none";
+            v1: "v1";
+            v2: "v2";
+        }>>;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodDefault<z.ZodBoolean>;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodString;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodDefault<z.ZodEnum<{
+            http: "http";
+        }>>;
+        proxy_protocol: z.ZodDefault<z.ZodString>;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodDefault<z.ZodBoolean>;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodDefault<z.ZodEnum<{
+            legacy: "legacy";
+            recommended: "recommended";
+        }>>;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodEnum<{
+            https: "https";
+        }>;
+        proxy_protocol: z.ZodDefault<z.ZodString>;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:23387](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L23387)_
+
+### `getNodeBalancerConfigsResponseSchema`
+
+NodeBalancer `config` options for each protocol.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            ring_hash: "ring_hash";
+            roundrobin: "roundrobin";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodBoolean;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodString;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodEnum<{
+            udp: "udp";
+        }>;
+        proxy_protocol: z.ZodString;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            none: "none";
+            session: "session";
+            source_ip: "source_ip";
+        }>>;
+        udp_check_port: z.ZodDefault<z.ZodInt>;
+        udp_session_timeout: z.ZodDefault<z.ZodInt>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodDefault<z.ZodBoolean>;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodString;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodEnum<{
+            tcp: "tcp";
+        }>;
+        proxy_protocol: z.ZodDefault<z.ZodEnum<{
+            none: "none";
+            v1: "v1";
+            v2: "v2";
+        }>>;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodDefault<z.ZodBoolean>;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodString;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodDefault<z.ZodEnum<{
+            http: "http";
+        }>>;
+        proxy_protocol: z.ZodDefault<z.ZodString>;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodDefault<z.ZodBoolean>;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodDefault<z.ZodEnum<{
+            legacy: "legacy";
+            recommended: "recommended";
+        }>>;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodEnum<{
+            https: "https";
+        }>;
+        proxy_protocol: z.ZodDefault<z.ZodString>;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22794](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22794)_
+
+### `getNodeBalancerFirewallsResponseSchema`
+
+Returns a paginated list of Firewalls assigned to this NodeBalancer.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>, z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        entities: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+                id: z.ZodInt;
+                label: z.ZodString;
+                parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+                type: z.ZodEnum<{
+                    linode: "linode";
+                }>;
+                url: z.ZodString;
+            }, z.core.$strip>>>;
+            type: z.ZodEnum<{
+                linode: "linode";
+                linode_interface: "linode_interface";
+                nodebalancer: "nodebalancer";
+            }>;
+            url: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodString;
+        rules: z.ZodObject<{
+            fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            inbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+                z.ZodObject<{
+                    action: z.ZodEnum<{
+                        ACCEPT: "ACCEPT";
+                        DROP: "DROP";
+                    }>;
+                    addresses: z.ZodObject<{
+                        ipv4: z.ZodArray<z.ZodString>;
+                        ipv6: z.ZodArray<z.ZodString>;
+                    }, z.core.$strip>;
+                    description: z.ZodOptional<z.ZodString>;
+                    label: z.ZodOptional<z.ZodString>;
+                    ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    protocol: z.ZodUnion<readonly [
+                        z.ZodLiteral<"TCP">,
+                        z.ZodLiteral<"UDP">,
+                        z.ZodLiteral<"ICMP">,
+                        z.ZodLiteral<"IPENCAP">,
+                        z.ZodLiteral<"ALL">,
+                        z.ZodString
+                    ]>;
+                }, z.core.$strip>,
+                z.ZodObject<{
+                    ruleset: z.ZodInt;
+                }, z.core.$strip>
+            ]>>>;
+            inbound_policy: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+            outbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+                z.ZodObject<{
+                    action: z.ZodEnum<{
+                        ACCEPT: "ACCEPT";
+                        DROP: "DROP";
+                    }>;
+                    addresses: z.ZodObject<{
+                        ipv4: z.ZodArray<z.ZodString>;
+                        ipv6: z.ZodArray<z.ZodString>;
+                    }, z.core.$strip>;
+                    description: z.ZodOptional<z.ZodString>;
+                    label: z.ZodOptional<z.ZodString>;
+                    ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    protocol: z.ZodUnion<readonly [
+                        z.ZodLiteral<"TCP">,
+                        z.ZodLiteral<"UDP">,
+                        z.ZodLiteral<"ICMP">,
+                        z.ZodLiteral<"IPENCAP">,
+                        z.ZodLiteral<"ALL">,
+                        z.ZodString
+                    ]>;
+                }, z.core.$strip>,
+                z.ZodObject<{
+                    ruleset: z.ZodInt;
+                }, z.core.$strip>
+            ]>>>;
+            outbound_policy: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+            version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        }, z.core.$strip>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            deleted: "deleted";
+            disabled: "disabled";
+            enabled: "enabled";
+        }>>;
+        tags: z.ZodArray<z.ZodString>;
+        updated: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24585](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24585)_
+
+### `getNodeBalancerNodeResponseSchema`
+
+A NodeBalancer node represents a single backend serving requests for a single port on a NodeBalancer. Nodes are tied to NodeBalancer configurations, and serve traffic over their private IPv4 address, IPv6 address, or VPC IPv4 address. If the same Linode is serving traffic for more than one port on the same NodeBalancer, one NodeBalancer node is required for each config (port) it should serve requests on.  For example, if you have four backends, and each should respond to both HTTP and HTTPS requests, you will need two NodeBalancer configs (port 80 and port 443) and four backends each, one for each of the Linodes serving requests for that port.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        address: z.ZodOptional<z.ZodString>;
+        config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        label: z.ZodOptional<z.ZodString>;
+        mode: z.ZodOptional<z.ZodEnum<{
+            accept: "accept";
+            backup: "backup";
+            drain: "drain";
+            reject: "reject";
+        }>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            DOWN: "DOWN";
+            UP: "UP";
+            Unknown: "Unknown";
+        }>>>;
+        vpc_config_id: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodInt>>>;
+        weight: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        address: z.ZodOptional<z.ZodString>;
+        config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        label: z.ZodOptional<z.ZodString>;
+        mode: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            none: "none";
+        }>>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            DOWN: "DOWN";
+            UP: "UP";
+            Unknown: "Unknown";
+        }>>>;
+        vpc_config_id: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodInt>>>;
+        weight: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24037](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24037)_
+
+### `getNodeBalancerResponseSchema`
+
+NodeBalancer
+
+Linode's load balancing solution. Can handle multiple ports, SSL termination, and any number of backends. NodeBalancer ports are configured with NodeBalancer configs, and each config is given one or more NodeBalancer nodes that accepts traffic.  The traffic should be routed to the NodeBalancer's IP address, for the NodeBalancer to handle routing individual requests to backends.
+
+```ts
+z.ZodObject<{
+    backend_connectivity: z.ZodReadonly<z.ZodString>;
+    backend_ipv6_prefix: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    client_conn_throttle: z.ZodInt;
+    created: z.ZodReadonly<z.ZodString>;
+    hostname: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    ipv4: z.ZodReadonly<z.ZodString>;
+    ipv6: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    label: z.ZodString;
+    lke_cluster: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodReadonly<z.ZodString>;
+        url: z.ZodString;
+    }, z.core.$strip>>>;
+    locks: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodEnum<{
+        cannot_delete: "cannot_delete";
+        cannot_delete_with_subresources: "cannot_delete_with_subresources";
+    }>>>>;
+    region: z.ZodReadonly<z.ZodString>;
+    tags: z.ZodArray<z.ZodString>;
+    transfer: z.ZodReadonly<z.ZodObject<{
+        in: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+        out: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+        total: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+    }, z.core.$strip>>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        common: "common";
+        premium: "premium";
+    }>>;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22673](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22673)_
+
+### `getNodeBalancersResponseSchema`
+
+A paginated list of NodeBalancers.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        backend_connectivity: z.ZodReadonly<z.ZodString>;
+        backend_ipv6_prefix: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        client_conn_throttle: z.ZodInt;
+        created: z.ZodReadonly<z.ZodString>;
+        hostname: z.ZodReadonly<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        ipv4: z.ZodReadonly<z.ZodString>;
+        ipv6: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        label: z.ZodString;
+        lke_cluster: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodString;
+            type: z.ZodReadonly<z.ZodString>;
+            url: z.ZodString;
+        }, z.core.$strip>>>;
+        locks: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodEnum<{
+            cannot_delete: "cannot_delete";
+            cannot_delete_with_subresources: "cannot_delete_with_subresources";
+        }>>>>;
+        region: z.ZodReadonly<z.ZodString>;
+        tags: z.ZodArray<z.ZodString>;
+        transfer: z.ZodReadonly<z.ZodObject<{
+            in: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+            out: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+            total: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+        }, z.core.$strip>>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            common: "common";
+            premium: "premium";
+        }>>;
+        updated: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22313](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22313)_
+
+### `getNodeBalancerStatsResponseSchema`
+
+Stats for this NodeBalancer.
+
+```ts
+z.ZodObject<{
+    data: z.ZodObject<{
+        connections: z.ZodArray<z.ZodNumber>;
+        traffic: z.ZodObject<{
+            in: z.ZodArray<z.ZodNumber>;
+            out: z.ZodArray<z.ZodNumber>;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+    title: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24775](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24775)_
+
+### `getNodeBalancerTypesResponseSchema`
+
+A collection of NodeBalancer types.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodReadonly<z.ZodString>;
+        label: z.ZodReadonly<z.ZodString>;
+        price: z.ZodReadonly<z.ZodObject<{
+            hourly: z.ZodNumber;
+            monthly: z.ZodNumber;
+        }, z.core.$strip>>;
+        region_prices: z.ZodArray<z.ZodObject<{
+            hourly: z.ZodNumber;
+            id: z.ZodString;
+            monthly: z.ZodNumber;
+        }, z.core.$strip>>;
+        transfer: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22635](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22635)_
+
+### `getNodeBalancerVpcConfigResponseSchema`
+
+You can have only one `vpcs` in a NodeBalancer configuration. If your backend nodes are in a VPC, specify the VPC subnet and CIDR range. NodeBalancer routes traffic to backend VPC nodes through this subnet. The specified VPC subnet must exist within the same data center as the NodeBalancer, and the provided IP range must be contained within the subnet's CIDR block. All IP addresses within the specified range must be free and available for assignment. Once the NodeBalancer is created, its VPC can't be changed. Also, `backend_connectivity` must be set to `vpc`.
+
+```ts
+z.ZodObject<{
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    ipv4_range: z.ZodOptional<z.ZodString>;
+    ipv4_range_auto_assign: z.ZodDefault<z.ZodOptional<z.ZodNullable<z.ZodBoolean>>>;
+    nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    subnet_id: z.ZodInt;
+    vpc_id: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodInt>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24820](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24820)_
+
+### `getNodeBalancerVpcsResponseSchema`
+
+A paginated list of NodeBalancer VPC configurations.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        ipv4_range: z.ZodOptional<z.ZodString>;
+        ipv4_range_auto_assign: z.ZodDefault<z.ZodOptional<z.ZodNullable<z.ZodBoolean>>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodInt>>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24798](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24798)_
+
+### `postNodeBalancerConfigResponseSchema`
+
+NodeBalancer `config` options for each protocol.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            ring_hash: "ring_hash";
+            roundrobin: "roundrobin";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodBoolean;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodString;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodEnum<{
+            udp: "udp";
+        }>;
+        proxy_protocol: z.ZodString;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            none: "none";
+            session: "session";
+            source_ip: "source_ip";
+        }>>;
+        udp_check_port: z.ZodDefault<z.ZodInt>;
+        udp_session_timeout: z.ZodDefault<z.ZodInt>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodDefault<z.ZodBoolean>;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodString;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodEnum<{
+            tcp: "tcp";
+        }>;
+        proxy_protocol: z.ZodDefault<z.ZodEnum<{
+            none: "none";
+            v1: "v1";
+            v2: "v2";
+        }>>;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodDefault<z.ZodBoolean>;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodString;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodDefault<z.ZodEnum<{
+            http: "http";
+        }>>;
+        proxy_protocol: z.ZodDefault<z.ZodString>;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodDefault<z.ZodBoolean>;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodDefault<z.ZodEnum<{
+            legacy: "legacy";
+            recommended: "recommended";
+        }>>;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodEnum<{
+            https: "https";
+        }>;
+        proxy_protocol: z.ZodDefault<z.ZodString>;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:23208](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L23208)_
+
+### `postNodeBalancerNodeResponseSchema`
+
+A NodeBalancer node represents a single backend serving requests for a single port on a NodeBalancer. Nodes are tied to NodeBalancer configurations, and serve traffic over their private IPv4 address, IPv6 address, or VPC IPv4 address. If the same Linode is serving traffic for more than one port on the same NodeBalancer, one NodeBalancer node is required for each config (port) it should serve requests on.  For example, if you have four backends, and each should respond to both HTTP and HTTPS requests, you will need two NodeBalancer configs (port 80 and port 443) and four backends each, one for each of the Linodes serving requests for that port.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        address: z.ZodOptional<z.ZodString>;
+        config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        label: z.ZodOptional<z.ZodString>;
+        mode: z.ZodOptional<z.ZodEnum<{
+            accept: "accept";
+            backup: "backup";
+            drain: "drain";
+            reject: "reject";
+        }>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            DOWN: "DOWN";
+            UP: "UP";
+            Unknown: "Unknown";
+        }>>>;
+        vpc_config_id: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodInt>>>;
+        weight: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        address: z.ZodOptional<z.ZodString>;
+        config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        label: z.ZodOptional<z.ZodString>;
+        mode: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            none: "none";
+        }>>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            DOWN: "DOWN";
+            UP: "UP";
+            Unknown: "Unknown";
+        }>>>;
+        vpc_config_id: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodInt>>>;
+        weight: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:23979](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L23979)_
+
+### `postNodeBalancerResponseSchema`
+
+NodeBalancer
+
+Linode's load balancing solution. Can handle multiple ports, SSL termination, and any number of backends. NodeBalancer ports are configured with NodeBalancer configs, and each config is given one or more NodeBalancer nodes that accepts traffic.  The traffic should be routed to the NodeBalancer's IP address, for the NodeBalancer to handle routing individual requests to backends.
+
+```ts
+z.ZodObject<{
+    backend_connectivity: z.ZodReadonly<z.ZodString>;
+    backend_ipv6_prefix: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    client_conn_throttle: z.ZodInt;
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    hostname: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    ipv4: z.ZodReadonly<z.ZodString>;
+    ipv6: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    label: z.ZodString;
+    lke_cluster: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        id: z.ZodString;
+        label: z.ZodString;
+        type: z.ZodReadonly<z.ZodString>;
+        url: z.ZodString;
+    }, z.core.$strip>>>;
+    region: z.ZodReadonly<z.ZodString>;
+    tags: z.ZodArray<z.ZodString>;
+    transfer: z.ZodReadonly<z.ZodObject<{
+        in: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+        out: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+        total: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+    }, z.core.$strip>>;
+    type: z.ZodEnum<{
+        common: "common";
+        premium: "premium";
+    }>;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22605](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22605)_
+
+### `postRebuildNodeBalancerConfigResponseSchema`
+
+NodeBalancer `config` options for each protocol.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            ring_hash: "ring_hash";
+            roundrobin: "roundrobin";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodBoolean;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodString;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodEnum<{
+            udp: "udp";
+        }>;
+        proxy_protocol: z.ZodString;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            none: "none";
+            session: "session";
+            source_ip: "source_ip";
+        }>>;
+        udp_check_port: z.ZodDefault<z.ZodInt>;
+        udp_session_timeout: z.ZodDefault<z.ZodInt>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodDefault<z.ZodBoolean>;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodString;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodEnum<{
+            tcp: "tcp";
+        }>;
+        proxy_protocol: z.ZodDefault<z.ZodEnum<{
+            none: "none";
+            v1: "v1";
+            v2: "v2";
+        }>>;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodDefault<z.ZodBoolean>;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodString;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodDefault<z.ZodEnum<{
+            http: "http";
+        }>>;
+        proxy_protocol: z.ZodDefault<z.ZodString>;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodDefault<z.ZodBoolean>;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodDefault<z.ZodEnum<{
+            legacy: "legacy";
+            recommended: "recommended";
+        }>>;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodEnum<{
+            https: "https";
+        }>;
+        proxy_protocol: z.ZodDefault<z.ZodString>;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24417](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24417)_
+
+### `putNodeBalancerConfigResponseSchema`
+
+NodeBalancer `config` options for each protocol.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            ring_hash: "ring_hash";
+            roundrobin: "roundrobin";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodBoolean;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodString;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodEnum<{
+            udp: "udp";
+        }>;
+        proxy_protocol: z.ZodString;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            none: "none";
+            session: "session";
+            source_ip: "source_ip";
+        }>>;
+        udp_check_port: z.ZodDefault<z.ZodInt>;
+        udp_session_timeout: z.ZodDefault<z.ZodInt>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodDefault<z.ZodBoolean>;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodString;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodEnum<{
+            tcp: "tcp";
+        }>;
+        proxy_protocol: z.ZodDefault<z.ZodEnum<{
+            none: "none";
+            v1: "v1";
+            v2: "v2";
+        }>>;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodDefault<z.ZodBoolean>;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodString;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodDefault<z.ZodEnum<{
+            http: "http";
+        }>>;
+        proxy_protocol: z.ZodDefault<z.ZodString>;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>;
+        check: z.ZodDefault<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>;
+        check_attempts: z.ZodDefault<z.ZodInt>;
+        check_body: z.ZodString;
+        check_interval: z.ZodDefault<z.ZodInt>;
+        check_passive: z.ZodDefault<z.ZodBoolean>;
+        check_path: z.ZodString;
+        check_timeout: z.ZodDefault<z.ZodInt>;
+        cipher_suite: z.ZodDefault<z.ZodEnum<{
+            legacy: "legacy";
+            recommended: "recommended";
+        }>>;
+        id: z.ZodInt;
+        nodebalancer_id: z.ZodInt;
+        nodes_status: z.ZodObject<{
+            down: z.ZodInt;
+            up: z.ZodInt;
+        }, z.core.$strip>;
+        port: z.ZodDefault<z.ZodInt>;
+        protocol: z.ZodEnum<{
+            https: "https";
+        }>;
+        proxy_protocol: z.ZodDefault<z.ZodString>;
+        ssl_cert: z.ZodNullable<z.ZodString>;
+        ssl_commonname: z.ZodString;
+        ssl_fingerprint: z.ZodString;
+        ssl_key: z.ZodNullable<z.ZodString>;
+        stickiness: z.ZodDefault<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:23716](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L23716)_
+
+### `putNodeBalancerFirewallsResponseSchema`
+
+Returns a paginated list of Firewalls assigned to this NodeBalancer.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>, z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        entities: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+                id: z.ZodInt;
+                label: z.ZodString;
+                parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+                type: z.ZodEnum<{
+                    linode: "linode";
+                }>;
+                url: z.ZodString;
+            }, z.core.$strip>>>;
+            type: z.ZodEnum<{
+                linode: "linode";
+                linode_interface: "linode_interface";
+                nodebalancer: "nodebalancer";
+            }>;
+            url: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodString;
+        rules: z.ZodObject<{
+            fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            inbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+                z.ZodObject<{
+                    action: z.ZodEnum<{
+                        ACCEPT: "ACCEPT";
+                        DROP: "DROP";
+                    }>;
+                    addresses: z.ZodObject<{
+                        ipv4: z.ZodArray<z.ZodString>;
+                        ipv6: z.ZodArray<z.ZodString>;
+                    }, z.core.$strip>;
+                    description: z.ZodOptional<z.ZodString>;
+                    label: z.ZodOptional<z.ZodString>;
+                    ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    protocol: z.ZodUnion<readonly [
+                        z.ZodLiteral<"TCP">,
+                        z.ZodLiteral<"UDP">,
+                        z.ZodLiteral<"ICMP">,
+                        z.ZodLiteral<"IPENCAP">,
+                        z.ZodLiteral<"ALL">,
+                        z.ZodString
+                    ]>;
+                }, z.core.$strip>,
+                z.ZodObject<{
+                    ruleset: z.ZodInt;
+                }, z.core.$strip>
+            ]>>>;
+            inbound_policy: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+            outbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+                z.ZodObject<{
+                    action: z.ZodEnum<{
+                        ACCEPT: "ACCEPT";
+                        DROP: "DROP";
+                    }>;
+                    addresses: z.ZodObject<{
+                        ipv4: z.ZodArray<z.ZodString>;
+                        ipv6: z.ZodArray<z.ZodString>;
+                    }, z.core.$strip>;
+                    description: z.ZodOptional<z.ZodString>;
+                    label: z.ZodOptional<z.ZodString>;
+                    ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    protocol: z.ZodUnion<readonly [
+                        z.ZodLiteral<"TCP">,
+                        z.ZodLiteral<"UDP">,
+                        z.ZodLiteral<"ICMP">,
+                        z.ZodLiteral<"IPENCAP">,
+                        z.ZodLiteral<"ALL">,
+                        z.ZodString
+                    ]>;
+                }, z.core.$strip>,
+                z.ZodObject<{
+                    ruleset: z.ZodInt;
+                }, z.core.$strip>
+            ]>>>;
+            outbound_policy: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+            version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        }, z.core.$strip>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            deleted: "deleted";
+            disabled: "disabled";
+            enabled: "enabled";
+        }>>;
+        tags: z.ZodArray<z.ZodString>;
+        updated: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24686](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24686)_
+
+### `putNodeBalancerNodeResponseSchema`
+
+A NodeBalancer node represents a single backend serving requests for a single port on a NodeBalancer. Nodes are tied to NodeBalancer configurations, and serve traffic over their private IPv4 address, IPv6 address, or VPC IPv4 address. If the same Linode is serving traffic for more than one port on the same NodeBalancer, one NodeBalancer node is required for each config (port) it should serve requests on.  For example, if you have four backends, and each should respond to both HTTP and HTTPS requests, you will need two NodeBalancer configs (port 80 and port 443) and four backends each, one for each of the Linodes serving requests for that port.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        address: z.ZodOptional<z.ZodString>;
+        config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        label: z.ZodOptional<z.ZodString>;
+        mode: z.ZodOptional<z.ZodEnum<{
+            accept: "accept";
+            backup: "backup";
+            drain: "drain";
+            reject: "reject";
+        }>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            DOWN: "DOWN";
+            UP: "UP";
+            Unknown: "Unknown";
+        }>>>;
+        vpc_config_id: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodInt>>>;
+        weight: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        address: z.ZodOptional<z.ZodString>;
+        config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        label: z.ZodOptional<z.ZodString>;
+        mode: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            none: "none";
+        }>>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            DOWN: "DOWN";
+            UP: "UP";
+            Unknown: "Unknown";
+        }>>>;
+        vpc_config_id: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodInt>>>;
+        weight: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24125](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24125)_
+
+### `putNodeBalancerResponseSchema`
+
+NodeBalancer
+
+Linode's load balancing solution. Can handle multiple ports, SSL termination, and any number of backends. NodeBalancer ports are configured with NodeBalancer configs, and each config is given one or more NodeBalancer nodes that accepts traffic.  The traffic should be routed to the NodeBalancer's IP address, for the NodeBalancer to handle routing individual requests to backends.
+
+```ts
+z.ZodObject<{
+    backend_connectivity: z.ZodReadonly<z.ZodString>;
+    backend_ipv6_prefix: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    client_conn_throttle: z.ZodInt;
+    created: z.ZodReadonly<z.ZodString>;
+    hostname: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    ipv4: z.ZodReadonly<z.ZodString>;
+    ipv6: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    label: z.ZodString;
+    lke_cluster: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodReadonly<z.ZodString>;
+        url: z.ZodString;
+    }, z.core.$strip>>>;
+    locks: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodEnum<{
+        cannot_delete: "cannot_delete";
+        cannot_delete_with_subresources: "cannot_delete_with_subresources";
+    }>>>>;
+    region: z.ZodReadonly<z.ZodString>;
+    tags: z.ZodArray<z.ZodString>;
+    transfer: z.ZodReadonly<z.ZodObject<{
+        in: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+        out: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+        total: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+    }, z.core.$strip>>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        common: "common";
+        premium: "premium";
+    }>>;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22743](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22743)_
+
+### `zPostNodeBalancerBody`
+
+```ts
+z.ZodObject<{
+    backend_connectivity: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+        ipv6: "ipv6";
+        legacy: "legacy";
+        vpc: "vpc";
+    }>>>;
+    client_conn_throttle: z.ZodOptional<z.ZodInt>;
+    configs: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+        z.ZodObject<{
+            algorithm: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                leastconn: "leastconn";
+                ring_hash: "ring_hash";
+                roundrobin: "roundrobin";
+            }>>>;
+            check: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                connection: "connection";
+                http: "http";
+                http_body: "http_body";
+                none: "none";
+            }>>>;
+            check_attempts: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            check_body: z.ZodOptional<z.ZodString>;
+            check_interval: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            check_passive: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+            check_path: z.ZodOptional<z.ZodString>;
+            check_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            cipher_suite: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            nodes: z.ZodArray<z.ZodObject<{
+                address: z.ZodOptional<z.ZodString>;
+                config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+                id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+                label: z.ZodOptional<z.ZodString>;
+                mode: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                    none: "none";
+                }>>>;
+                nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+                status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                    DOWN: "DOWN";
+                    UP: "UP";
+                    unknown: "unknown";
+                }>>>;
+                subnet_id: z.ZodOptional<z.ZodInt>;
+                weight: z.ZodOptional<z.ZodInt>;
+            }, z.core.$strip>>;
+            nodes_status: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+                down: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+                up: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            }, z.core.$strip>>>;
+            port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                udp: "udp";
+            }>>>;
+            proxy_protocol: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            ssl_cert: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+            ssl_commonname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            ssl_fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            ssl_key: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+            stickiness: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                none: "none";
+                session: "session";
+                source_ip: "source_ip";
+            }>>>;
+            udp_check_port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            udp_session_timeout: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodInt>>>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            algorithm: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                leastconn: "leastconn";
+                roundrobin: "roundrobin";
+                source: "source";
+            }>>>;
+            check: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                connection: "connection";
+                http: "http";
+                http_body: "http_body";
+                none: "none";
+            }>>>;
+            check_attempts: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            check_body: z.ZodOptional<z.ZodString>;
+            check_interval: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            check_passive: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+            check_path: z.ZodOptional<z.ZodString>;
+            check_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            cipher_suite: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            nodes: z.ZodArray<z.ZodObject<{
+                address: z.ZodOptional<z.ZodString>;
+                config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+                id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+                label: z.ZodOptional<z.ZodString>;
+                mode: z.ZodOptional<z.ZodEnum<{
+                    accept: "accept";
+                    backup: "backup";
+                    drain: "drain";
+                    reject: "reject";
+                }>>;
+                nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+                status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                    DOWN: "DOWN";
+                    UP: "UP";
+                    unknown: "unknown";
+                }>>>;
+                subnet_id: z.ZodOptional<z.ZodInt>;
+                weight: z.ZodOptional<z.ZodInt>;
+            }, z.core.$strip>>;
+            nodes_status: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+                down: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+                up: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            }, z.core.$strip>>>;
+            port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                tcp: "tcp";
+            }>>>;
+            proxy_protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                none: "none";
+                v1: "v1";
+                v2: "v2";
+            }>>>;
+            ssl_cert: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+            ssl_commonname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            ssl_fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            ssl_key: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+            stickiness: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                none: "none";
+                table: "table";
+            }>>>>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            algorithm: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                leastconn: "leastconn";
+                roundrobin: "roundrobin";
+                source: "source";
+            }>>>;
+            check: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                connection: "connection";
+                http: "http";
+                http_body: "http_body";
+                none: "none";
+            }>>>;
+            check_attempts: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            check_body: z.ZodOptional<z.ZodString>;
+            check_interval: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            check_passive: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+            check_path: z.ZodOptional<z.ZodString>;
+            check_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            cipher_suite: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            nodes: z.ZodArray<z.ZodObject<{
+                address: z.ZodOptional<z.ZodString>;
+                config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+                id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+                label: z.ZodOptional<z.ZodString>;
+                mode: z.ZodOptional<z.ZodEnum<{
+                    accept: "accept";
+                    backup: "backup";
+                    drain: "drain";
+                    reject: "reject";
+                }>>;
+                nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+                status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                    DOWN: "DOWN";
+                    UP: "UP";
+                    unknown: "unknown";
+                }>>>;
+                subnet_id: z.ZodOptional<z.ZodInt>;
+                weight: z.ZodOptional<z.ZodInt>;
+            }, z.core.$strip>>;
+            nodes_status: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+                down: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+                up: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            }, z.core.$strip>>>;
+            port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                http: "http";
+            }>>>;
+            proxy_protocol: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodString>>>;
+            ssl_cert: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+            ssl_commonname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            ssl_fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            ssl_key: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+            stickiness: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                http_cookie: "http_cookie";
+                none: "none";
+                table: "table";
+            }>>>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            algorithm: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                leastconn: "leastconn";
+                roundrobin: "roundrobin";
+                source: "source";
+            }>>>;
+            check: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                connection: "connection";
+                http: "http";
+                http_body: "http_body";
+                none: "none";
+            }>>>;
+            check_attempts: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            check_body: z.ZodOptional<z.ZodString>;
+            check_interval: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            check_passive: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+            check_path: z.ZodOptional<z.ZodString>;
+            check_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            cipher_suite: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                legacy: "legacy";
+                recommended: "recommended";
+            }>>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            nodes: z.ZodArray<z.ZodObject<{
+                address: z.ZodOptional<z.ZodString>;
+                config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+                id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+                label: z.ZodOptional<z.ZodString>;
+                mode: z.ZodOptional<z.ZodEnum<{
+                    accept: "accept";
+                    backup: "backup";
+                    drain: "drain";
+                    reject: "reject";
+                }>>;
+                nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+                status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                    DOWN: "DOWN";
+                    UP: "UP";
+                    unknown: "unknown";
+                }>>>;
+                subnet_id: z.ZodOptional<z.ZodInt>;
+                weight: z.ZodOptional<z.ZodInt>;
+            }, z.core.$strip>>;
+            nodes_status: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+                down: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+                up: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            }, z.core.$strip>>>;
+            port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                https: "https";
+            }>>>;
+            proxy_protocol: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodString>>>;
+            ssl_cert: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            ssl_commonname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            ssl_fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            ssl_key: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            stickiness: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                http_cookie: "http_cookie";
+                none: "none";
+                table: "table";
+            }>>>;
+        }, z.core.$strip>
+    ]>>>;
+    firewall_id: z.ZodOptional<z.ZodInt>;
+    ipv4: z.ZodOptional<z.ZodString>;
+    label: z.ZodOptional<z.ZodString>;
+    region: z.ZodString;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    type: z.ZodOptional<z.ZodEnum<{
+        common: "common";
+        premium: "premium";
+    }>>;
+    vpcs: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        ipv4_range: z.ZodOptional<z.ZodString>;
+        ipv4_range_auto_assign: z.ZodDefault<z.ZodOptional<z.ZodNullable<z.ZodBoolean>>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodInt>>>;
+    }, z.core.$strip>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22346](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22346)_
+
+### `zPostNodeBalancerConfigBody`
+
+```ts
+z.ZodIntersection<z.ZodUnion<readonly [
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            leastconn: "leastconn";
+            ring_hash: "ring_hash";
+            roundrobin: "roundrobin";
+        }>>>;
+        check: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>>;
+        check_attempts: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_body: z.ZodOptional<z.ZodString>;
+        check_interval: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_passive: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+        check_path: z.ZodOptional<z.ZodString>;
+        check_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        cipher_suite: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodes: z.ZodArray<z.ZodObject<{
+            address: z.ZodOptional<z.ZodString>;
+            config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            label: z.ZodOptional<z.ZodString>;
+            mode: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                none: "none";
+            }>>>;
+            nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                DOWN: "DOWN";
+                UP: "UP";
+                unknown: "unknown";
+            }>>>;
+            subnet_id: z.ZodOptional<z.ZodInt>;
+            weight: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+        nodes_status: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+            down: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            up: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        }, z.core.$strip>>>;
+        port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            udp: "udp";
+        }>>>;
+        proxy_protocol: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_cert: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        ssl_commonname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_key: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        stickiness: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            none: "none";
+            session: "session";
+            source_ip: "source_ip";
+        }>>>;
+        udp_check_port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        udp_session_timeout: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodInt>>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>>;
+        check: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>>;
+        check_attempts: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_body: z.ZodOptional<z.ZodString>;
+        check_interval: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_passive: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        check_path: z.ZodOptional<z.ZodString>;
+        check_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        cipher_suite: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodes: z.ZodArray<z.ZodObject<{
+            address: z.ZodOptional<z.ZodString>;
+            config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            label: z.ZodOptional<z.ZodString>;
+            mode: z.ZodOptional<z.ZodEnum<{
+                accept: "accept";
+                backup: "backup";
+                drain: "drain";
+                reject: "reject";
+            }>>;
+            nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                DOWN: "DOWN";
+                UP: "UP";
+                unknown: "unknown";
+            }>>>;
+            subnet_id: z.ZodOptional<z.ZodInt>;
+            weight: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+        nodes_status: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+            down: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            up: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        }, z.core.$strip>>>;
+        port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            tcp: "tcp";
+        }>>>;
+        proxy_protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            none: "none";
+            v1: "v1";
+            v2: "v2";
+        }>>>;
+        ssl_cert: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        ssl_commonname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_key: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        stickiness: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            none: "none";
+            table: "table";
+        }>>>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>>;
+        check: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>>;
+        check_attempts: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_body: z.ZodOptional<z.ZodString>;
+        check_interval: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_passive: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        check_path: z.ZodOptional<z.ZodString>;
+        check_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        cipher_suite: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodes: z.ZodArray<z.ZodObject<{
+            address: z.ZodOptional<z.ZodString>;
+            config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            label: z.ZodOptional<z.ZodString>;
+            mode: z.ZodOptional<z.ZodEnum<{
+                accept: "accept";
+                backup: "backup";
+                drain: "drain";
+                reject: "reject";
+            }>>;
+            nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                DOWN: "DOWN";
+                UP: "UP";
+                unknown: "unknown";
+            }>>>;
+            subnet_id: z.ZodOptional<z.ZodInt>;
+            weight: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+        nodes_status: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+            down: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            up: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        }, z.core.$strip>>>;
+        port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            http: "http";
+        }>>>;
+        proxy_protocol: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodString>>>;
+        ssl_cert: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        ssl_commonname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_key: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        stickiness: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>>;
+        check: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>>;
+        check_attempts: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_body: z.ZodOptional<z.ZodString>;
+        check_interval: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_passive: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        check_path: z.ZodOptional<z.ZodString>;
+        check_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        cipher_suite: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            legacy: "legacy";
+            recommended: "recommended";
+        }>>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodes: z.ZodArray<z.ZodObject<{
+            address: z.ZodOptional<z.ZodString>;
+            config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            label: z.ZodOptional<z.ZodString>;
+            mode: z.ZodOptional<z.ZodEnum<{
+                accept: "accept";
+                backup: "backup";
+                drain: "drain";
+                reject: "reject";
+            }>>;
+            nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                DOWN: "DOWN";
+                UP: "UP";
+                unknown: "unknown";
+            }>>>;
+            subnet_id: z.ZodOptional<z.ZodInt>;
+            weight: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+        nodes_status: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+            down: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            up: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        }, z.core.$strip>>>;
+        port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            https: "https";
+        }>>>;
+        proxy_protocol: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodString>>>;
+        ssl_cert: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        ssl_commonname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_key: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        stickiness: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>>;
+    }, z.core.$strip>
+]>, z.ZodObject<{
+    nodes: z.ZodArray<z.ZodObject<{
+        address: z.ZodOptional<z.ZodString>;
+        id: z.ZodOptional<z.ZodInt>;
+        label: z.ZodOptional<z.ZodString>;
+        mode: z.ZodOptional<z.ZodEnum<{
+            accept: "accept";
+            backup: "backup";
+            drain: "drain";
+            reject: "reject";
+        }>>;
+        subnet_id: z.ZodOptional<z.ZodInt>;
+        weight: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22955](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22955)_
+
+### `zPostNodeBalancerNodeBody`
+
+A NodeBalancer node represents a single backend serving requests for a single port of a NodeBalancer. Nodes are tied to individual NodeBalancer configurations and route traffic over their private IPv4 address, IPv6 address, or VPC IPv4 address. If the same Linode is serving traffic for more than one port on the same NodeBalancer, one NodeBalancer node is required for each config (port) it should serve requests on.  For example, if you have four backends, and each should respond to both HTTP and HTTPS requests, you will need two NodeBalancer configs (port 80 and port 443) and four backends each, one for each of the Linodes serving requests for that port.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        address: z.ZodOptional<z.ZodString>;
+        config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        label: z.ZodOptional<z.ZodString>;
+        mode: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            none: "none";
+        }>>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            DOWN: "DOWN";
+            UP: "UP";
+            unknown: "unknown";
+        }>>>;
+        subnet_id: z.ZodOptional<z.ZodInt>;
+        weight: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        address: z.ZodOptional<z.ZodString>;
+        config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        label: z.ZodOptional<z.ZodString>;
+        mode: z.ZodOptional<z.ZodEnum<{
+            accept: "accept";
+            backup: "backup";
+            drain: "drain";
+            reject: "reject";
+        }>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            DOWN: "DOWN";
+            UP: "UP";
+            unknown: "unknown";
+        }>>>;
+        subnet_id: z.ZodOptional<z.ZodInt>;
+        weight: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:23933](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L23933)_
+
+### `zPostRebuildNodeBalancerConfigBody`
+
+```ts
+z.ZodIntersection<z.ZodUnion<readonly [
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            leastconn: "leastconn";
+            ring_hash: "ring_hash";
+            roundrobin: "roundrobin";
+        }>>>;
+        check: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>>;
+        check_attempts: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_body: z.ZodOptional<z.ZodString>;
+        check_interval: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_passive: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+        check_path: z.ZodOptional<z.ZodString>;
+        check_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        cipher_suite: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodes: z.ZodArray<z.ZodObject<{
+            address: z.ZodOptional<z.ZodString>;
+            config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            label: z.ZodOptional<z.ZodString>;
+            mode: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                none: "none";
+            }>>>;
+            nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                DOWN: "DOWN";
+                UP: "UP";
+                unknown: "unknown";
+            }>>>;
+            subnet_id: z.ZodOptional<z.ZodInt>;
+            weight: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+        nodes_status: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+            down: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            up: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        }, z.core.$strip>>>;
+        port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            udp: "udp";
+        }>>>;
+        proxy_protocol: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_cert: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        ssl_commonname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_key: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        stickiness: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            none: "none";
+            session: "session";
+            source_ip: "source_ip";
+        }>>>;
+        udp_check_port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        udp_session_timeout: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodInt>>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>>;
+        check: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>>;
+        check_attempts: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_body: z.ZodOptional<z.ZodString>;
+        check_interval: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_passive: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        check_path: z.ZodOptional<z.ZodString>;
+        check_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        cipher_suite: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodes: z.ZodArray<z.ZodObject<{
+            address: z.ZodOptional<z.ZodString>;
+            config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            label: z.ZodOptional<z.ZodString>;
+            mode: z.ZodOptional<z.ZodEnum<{
+                accept: "accept";
+                backup: "backup";
+                drain: "drain";
+                reject: "reject";
+            }>>;
+            nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                DOWN: "DOWN";
+                UP: "UP";
+                unknown: "unknown";
+            }>>>;
+            subnet_id: z.ZodOptional<z.ZodInt>;
+            weight: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+        nodes_status: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+            down: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            up: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        }, z.core.$strip>>>;
+        port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            tcp: "tcp";
+        }>>>;
+        proxy_protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            none: "none";
+            v1: "v1";
+            v2: "v2";
+        }>>>;
+        ssl_cert: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        ssl_commonname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_key: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        stickiness: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            none: "none";
+            table: "table";
+        }>>>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>>;
+        check: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>>;
+        check_attempts: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_body: z.ZodOptional<z.ZodString>;
+        check_interval: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_passive: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        check_path: z.ZodOptional<z.ZodString>;
+        check_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        cipher_suite: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodes: z.ZodArray<z.ZodObject<{
+            address: z.ZodOptional<z.ZodString>;
+            config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            label: z.ZodOptional<z.ZodString>;
+            mode: z.ZodOptional<z.ZodEnum<{
+                accept: "accept";
+                backup: "backup";
+                drain: "drain";
+                reject: "reject";
+            }>>;
+            nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                DOWN: "DOWN";
+                UP: "UP";
+                unknown: "unknown";
+            }>>>;
+            subnet_id: z.ZodOptional<z.ZodInt>;
+            weight: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+        nodes_status: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+            down: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            up: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        }, z.core.$strip>>>;
+        port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            http: "http";
+        }>>>;
+        proxy_protocol: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodString>>>;
+        ssl_cert: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        ssl_commonname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_key: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        stickiness: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>>;
+        check: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>>;
+        check_attempts: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_body: z.ZodOptional<z.ZodString>;
+        check_interval: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_passive: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        check_path: z.ZodOptional<z.ZodString>;
+        check_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        cipher_suite: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            legacy: "legacy";
+            recommended: "recommended";
+        }>>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodes: z.ZodArray<z.ZodObject<{
+            address: z.ZodOptional<z.ZodString>;
+            config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            label: z.ZodOptional<z.ZodString>;
+            mode: z.ZodOptional<z.ZodEnum<{
+                accept: "accept";
+                backup: "backup";
+                drain: "drain";
+                reject: "reject";
+            }>>;
+            nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                DOWN: "DOWN";
+                UP: "UP";
+                unknown: "unknown";
+            }>>>;
+            subnet_id: z.ZodOptional<z.ZodInt>;
+            weight: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+        nodes_status: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+            down: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            up: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        }, z.core.$strip>>>;
+        port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            https: "https";
+        }>>>;
+        proxy_protocol: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodString>>>;
+        ssl_cert: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        ssl_commonname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_key: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        stickiness: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>>;
+    }, z.core.$strip>
+]>, z.ZodObject<{
+    nodes: z.ZodArray<z.ZodObject<{
+        address: z.ZodOptional<z.ZodString>;
+        id: z.ZodOptional<z.ZodInt>;
+        label: z.ZodOptional<z.ZodString>;
+        mode: z.ZodOptional<z.ZodEnum<{
+            accept: "accept";
+            backup: "backup";
+            drain: "drain";
+            reject: "reject";
+        }>>;
+        subnet_id: z.ZodOptional<z.ZodInt>;
+        weight: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24163](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24163)_
+
+### `zPutNodeBalancerBody`
+
+NodeBalancer
+
+Linode's load balancing solution. Can handle multiple ports, SSL termination, and any number of backends. NodeBalancer ports are configured with NodeBalancer configs, and each config is given one or more NodeBalancer nodes that accepts traffic.  The traffic should be routed to the NodeBalancer's IP address, for the NodeBalancer to handle routing individual requests to backends.
+
+```ts
+z.ZodObject<{
+    backend_connectivity: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    backend_ipv6_prefix: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+    client_conn_throttle: z.ZodOptional<z.ZodInt>;
+    created: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    hostname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    ipv4: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    ipv6: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+    label: z.ZodOptional<z.ZodString>;
+    lke_cluster: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        id: z.ZodOptional<z.ZodInt>;
+        label: z.ZodOptional<z.ZodString>;
+        type: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        url: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>>>;
+    locks: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodEnum<{
+        cannot_delete: "cannot_delete";
+        cannot_delete_with_subresources: "cannot_delete_with_subresources";
+    }>>>>>;
+    region: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    transfer: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+        in: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodNumber>>>;
+        out: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodNumber>>>;
+        total: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodNumber>>>;
+    }, z.core.$strip>>>;
+    type: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+        common: "common";
+        premium: "premium";
+    }>>>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22706](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22706)_
+
+### `zPutNodeBalancerConfigBody`
+
+NodeBalancer `config` options for each protocol.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            leastconn: "leastconn";
+            ring_hash: "ring_hash";
+            roundrobin: "roundrobin";
+        }>>>;
+        check: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>>;
+        check_attempts: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_body: z.ZodOptional<z.ZodString>;
+        check_interval: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_passive: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+        check_path: z.ZodOptional<z.ZodString>;
+        check_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        cipher_suite: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodes_status: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+            down: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            up: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        }, z.core.$strip>>>;
+        port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            udp: "udp";
+        }>>>;
+        proxy_protocol: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_cert: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        ssl_commonname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_key: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        stickiness: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            none: "none";
+            session: "session";
+            source_ip: "source_ip";
+        }>>>;
+        udp_check_port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        udp_session_timeout: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodInt>>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>>;
+        check: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>>;
+        check_attempts: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_body: z.ZodOptional<z.ZodString>;
+        check_interval: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_passive: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        check_path: z.ZodOptional<z.ZodString>;
+        check_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        cipher_suite: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodes_status: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+            down: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            up: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        }, z.core.$strip>>>;
+        port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            tcp: "tcp";
+        }>>>;
+        proxy_protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            none: "none";
+            v1: "v1";
+            v2: "v2";
+        }>>>;
+        ssl_cert: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        ssl_commonname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_key: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        stickiness: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            none: "none";
+            table: "table";
+        }>>>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>>;
+        check: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>>;
+        check_attempts: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_body: z.ZodOptional<z.ZodString>;
+        check_interval: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_passive: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        check_path: z.ZodOptional<z.ZodString>;
+        check_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        cipher_suite: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodes_status: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+            down: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            up: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        }, z.core.$strip>>>;
+        port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            http: "http";
+        }>>>;
+        proxy_protocol: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodString>>>;
+        ssl_cert: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        ssl_commonname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_key: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        stickiness: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        algorithm: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            leastconn: "leastconn";
+            roundrobin: "roundrobin";
+            source: "source";
+        }>>>;
+        check: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            connection: "connection";
+            http: "http";
+            http_body: "http_body";
+            none: "none";
+        }>>>;
+        check_attempts: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_body: z.ZodOptional<z.ZodString>;
+        check_interval: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        check_passive: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        check_path: z.ZodOptional<z.ZodString>;
+        check_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        cipher_suite: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            legacy: "legacy";
+            recommended: "recommended";
+        }>>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        nodes_status: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+            down: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            up: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        }, z.core.$strip>>>;
+        port: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        protocol: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            https: "https";
+        }>>>;
+        proxy_protocol: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodString>>>;
+        ssl_cert: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        ssl_commonname: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        ssl_key: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        stickiness: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            http_cookie: "http_cookie";
+            none: "none";
+            table: "table";
+        }>>>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:23551](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L23551)_
+
+### `zPutNodeBalancerFirewallsBody`
+
+Replace or remove firewalls IDs assigned to a Linode or NodeBalancer.
+
+```ts
+z.ZodObject<{
+    firewall_ids: z.ZodArray<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24670](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24670)_
+
+### `zPutNodeBalancerNodeBody`
+
+A NodeBalancer node represents a single backend serving requests for a single port of a NodeBalancer. Nodes are tied to individual NodeBalancer configurations and route traffic over their private IPv4 address, IPv6 address, or VPC IPv4 address. If the same Linode is serving traffic for more than one port on the same NodeBalancer, one NodeBalancer node is required for each config (port) it should serve requests on.  For example, if you have four backends, and each should respond to both HTTP and HTTPS requests, you will need two NodeBalancer configs (port 80 and port 443) and four backends each, one for each of the Linodes serving requests for that port.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        address: z.ZodOptional<z.ZodString>;
+        config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        label: z.ZodOptional<z.ZodString>;
+        mode: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            none: "none";
+        }>>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            DOWN: "DOWN";
+            UP: "UP";
+            unknown: "unknown";
+        }>>>;
+        subnet_id: z.ZodOptional<z.ZodInt>;
+        weight: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        address: z.ZodOptional<z.ZodString>;
+        config_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        label: z.ZodOptional<z.ZodString>;
+        mode: z.ZodOptional<z.ZodEnum<{
+            accept: "accept";
+            backup: "backup";
+            drain: "drain";
+            reject: "reject";
+        }>>;
+        nodebalancer_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            DOWN: "DOWN";
+            UP: "UP";
+            unknown: "unknown";
+        }>>>;
+        subnet_id: z.ZodOptional<z.ZodInt>;
+        weight: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24078](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24078)_

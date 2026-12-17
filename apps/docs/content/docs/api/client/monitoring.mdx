@@ -1,0 +1,1258 @@
+---
+title: Monitoring
+description: API client functions for Monitoring.
+---
+
+### `getAlertDefinition`
+
+Get an alert definition
+
+__Limited availability__ Returns a specific alert definition.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getAlertDefinition } from "@bnussman/linode-api";
+
+const data = await getAlertDefinition({
+  path: {
+    serviceType: "example",
+    alertId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getAlertDefinitionEntities`
+
+List entities assigned to an alert definition
+
+__Limited availability__ Returns all entities for a specific alert definition used by a specific Akamai Cloud Computing service.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getAlertDefinitionEntities } from "@bnussman/linode-api";
+
+const data = await getAlertDefinitionEntities({
+  path: {
+    serviceType: "example",
+    alertId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getAlertDefinitions`
+
+List alert definitions
+
+__Limited availability__ Returns all available alert definitions on your account.
+
+>
+>
+> [Filtering](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) is supported for specific objects, labeled as **Filterable**. However, only the `+and` and `+or` operators are supported, and you can't nest filter operators.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getAlertDefinitions } from "@bnussman/linode-api";
+
+const data = await getAlertDefinitions();
+
+console.log(data);
+```
+
+
+### `getAlertDefinitionsForServiceType`
+
+List alert definitions for a service type
+
+__Limited availability__ Returns all available alert definitions for a specific service type.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getAlertDefinitionsForServiceType } from "@bnussman/linode-api";
+
+const data = await getAlertDefinitionsForServiceType({
+  path: {
+    serviceType: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDashboards`
+
+List dashboards for a service type
+
+__Limited availability__ Returns all available dashboards for a given service type.
+
+>
+>
+> This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDashboards } from "@bnussman/linode-api";
+
+const data = await getDashboards({
+  path: {
+    serviceType: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDashboardsAll`
+
+List dashboards
+
+__Limited availability__ Returns all available dashboards.
+
+>
+>
+> This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDashboardsAll } from "@bnussman/linode-api";
+
+const data = await getDashboardsAll();
+
+console.log(data);
+```
+
+
+### `getDashboardsById`
+
+Get a dashboard
+
+__Limited availability__ Returns a specific dashboard, based on its unique identifier.
+
+>
+>
+> This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDashboardsById } from "@bnussman/linode-api";
+
+const data = await getDashboardsById({
+  path: {
+    dashboardId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDestination`
+
+Get a destination
+
+Returns a specific logs destination. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDestination } from "@bnussman/linode-api";
+
+const data = await getDestination({
+  path: {
+    destinationId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDestinationHistory`
+
+Get a destination's history
+
+Returns all versions of a specific logs destination. Versions are listed in ascending order. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDestinationHistory } from "@bnussman/linode-api";
+
+const data = await getDestinationHistory({
+  path: {
+    destinationId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDestinations`
+
+List destinations
+
+Returns all available logs destinations. Destinations are used as sync points for log data. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDestinations } from "@bnussman/linode-api";
+
+const data = await getDestinations();
+
+console.log(data);
+```
+
+
+### `getMonitorInformation`
+
+List metrics for a service type
+
+__Limited availability__ Returns metrics for a specific service type.
+
+>
+>
+> - This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
+>
+> - For more details on the metrics available for each service, see the [Metrics reference](https://techdocs.akamai.com/cloud-computing/docs/metrics-dimensions-parameters).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getMonitorInformation } from "@bnussman/linode-api";
+
+const data = await getMonitorInformation({
+  path: {
+    serviceType: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getMonitorServices`
+
+List supported service types
+
+__Limited availability__ Returns a paginated list of all current supported service types.
+
+>
+>
+> This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getMonitorServices } from "@bnussman/linode-api";
+
+const data = await getMonitorServices();
+
+console.log(data);
+```
+
+
+### `getMonitorServicesForServiceType`
+
+Get details for a supported service type
+
+__Limited availability__ Returns details for a specific service type.
+
+>
+>
+> - This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
+>
+> - For more details on the metrics available for each service, see the [Metrics reference](https://techdocs.akamai.com/cloud-computing/docs/metrics-dimensions-parameters).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getMonitorServicesForServiceType } from "@bnussman/linode-api";
+
+const data = await getMonitorServicesForServiceType({
+  path: {
+    serviceType: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNotificationChannel`
+
+Get a notification channel
+
+__Limited availability__ Returns a specific monitoring alerts notification channel. A notification channel is the method of communication used to send a monitoring alert.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNotificationChannel } from "@bnussman/linode-api";
+
+const data = await getNotificationChannel({
+  path: {
+    channelId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNotificationChannelAlerts`
+
+List alerts for a notification channel
+
+__Limited availability__ Returns all monitoring alerts definitions that use a specific notification channel.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNotificationChannelAlerts } from "@bnussman/linode-api";
+
+const data = await getNotificationChannelAlerts({
+  path: {
+    channelId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getNotificationChannels`
+
+List notification channels
+
+__Limited availability__ Returns all of the monitoring alert notification channels available to your user. A notification channel is a method of communication used to send a monitoring alert.
+
+>
+>
+> [Filtering](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) is supported for specific objects, labeled as **Filterable**. However, only the `+and` and `+or` operators are supported, and you can't nest filter operators.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNotificationChannels } from "@bnussman/linode-api";
+
+const data = await getNotificationChannels();
+
+console.log(data);
+```
+
+
+### `getStream`
+
+Get a stream
+
+Returns a specific logs stream. Include the appropriate `streamId` as a path parameter. Run the [List streams](https://techdocs.akamai.com/linode-api/reference/get-streams) operation and store the `id` for the applicable one. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getStream } from "@bnussman/linode-api";
+
+const data = await getStream({
+  path: {
+    streamId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getStreamHistory`
+
+Get a stream's history
+
+Returns all versions of a specific logs stream. Include the appropriate `streamId` as a path parameter. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getStreamHistory } from "@bnussman/linode-api";
+
+const data = await getStreamHistory({
+  path: {
+    streamId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getStreams`
+
+List streams
+
+Returns all available streams used for log-tracking with your Akamai Cloud Computing services. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getStreams } from "@bnussman/linode-api";
+
+const data = await getStreams();
+
+console.log(data);
+```
+
+
+### `postAlertDefinitionForServiceType`
+
+Create an alert definition
+
+__Limited availability__ Create a new alert definition for a specific service type. Akamai refers to these as `user` alerts. Run the [List supported service types](https://techdocs.akamai.com/linode-api/reference/get-monitor-services) operation to see a list of services.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postAlertDefinitionForServiceType } from "@bnussman/linode-api";
+
+const data = await postAlertDefinitionForServiceType({
+  path: {
+    serviceType: "example"
+  },
+  body: {
+    channel_ids: [],
+    label: "example",
+    rule_criteria: {},
+    scope: "account",
+    severity: 0,
+    trigger_conditions: {}
+  }
+});
+
+console.log(data);
+```
+
+
+### `postCloneAlertDefinition`
+
+Clone an alert definition
+
+__Limited availability__ Clone an existing alert definition, for a specific service type. Run the [List alert definitions](https://techdocs.akamai.com/linode-api/reference/get-alert-definitions) operation to see all of your available definitions. These points apply to cloning:
+
+- You need to set a new `label` for the clone.
+
+- You can clone your custom `user` alert definitions and preset Akamai `system` alert definition. Cloning a `system` alert definition generates a `user` alert definition.
+
+- Leave out optional fields from the request to keep existing settings from the clone source. If you include a field that allows you to apply multiple values, you need to include any existing values to keep them. Run the [Get an alert definition](https://techdocs.akamai.com/linode-api/reference/get-alert-definition) operation to see the current settings for your source. If you leave an existing value out, it's removed from the clone.
+
+- You can't change the `scope` for a cloned alert definition:
+
+- If the clone source `scope` is `region`, you can modify the `region` array to add or remove new regions. Leave this array out to create a new alert definition in the same regions.
+
+- If the clone source `scope` is `entity`, you can add new `entity_ids` to include additional entities. To remove current entities, leave their `entity_id` out.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postCloneAlertDefinition } from "@bnussman/linode-api";
+
+const data = await postCloneAlertDefinition({
+  path: {
+    serviceType: "example",
+    alertId: 1
+  },
+  body: {
+    label: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postDestination`
+
+Create a destination
+
+Create a new destination to serve as a sync point for logs data. You need a destination, before you can create a stream. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+>
+>
+> By using this service, you acknowledge your obligations under the United States Department of Justice Bulk Sensitive Data Transaction Rule ("BSD Rule"). You also agree that you will not use the service to transfer, onward transfer, or otherwise make accessible any United States government-related data or bulk United States sensitive personal data to countries of concern or a covered person, as each of those terms and concepts are defined in the [BSD Rule](https://www.federalregister.gov/documents/2024/03/01/2024-04573/preventing-access-to-americans-bulk-sensitive-personal-data-and-united-states-government-related). Anyone using the service is solely responsible for compliance with the BSD Rule.
+
+> There's a tutorial
+>
+> We offer an example API [workflow](https://techdocs.akamai.com/linode-api/reference/configure-audit-log-delivery) you can follow to set up a stream and its destination.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postDestination } from "@bnussman/linode-api";
+
+const data = await postDestination({
+  body: {
+    details: {
+      access_key_id: "example",
+      access_key_secret: "example",
+      bucket_name: "example",
+      host: "example"
+    },
+    label: "example",
+    type: "akamai_object_storage"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postGetToken`
+
+Create a token for a service type
+
+__Limited availability__ Returns a token that authenticates requests for the entities within a specific service type. To see your currently supported services, run the [List supported service types](https://techdocs.akamai.com/linode-api/reference/get-monitor-services) operation. The token has a lifetime of six hours after you create it.
+
+>
+>
+> When creating this token for Object Storage metrics, the token is accessible to all users on your account.
+
+> There's a tutorial
+>
+> We offer an [example](https://techdocs.akamai.com/linode-api/reference/get-started#authenticate-monitor-api-operations) you can follow to generate this token.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postGetToken } from "@bnussman/linode-api";
+
+const data = await postGetToken({
+  path: {
+    serviceType: "example"
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `postNotificationChannel`
+
+Create a notification channel
+
+__Limited availability__ Create a new notification channel, to set up a communication method for a monitoring alert. This is referred to as a `user` channel and you can have a maximum of five on your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postNotificationChannel } from "@bnussman/linode-api";
+
+const data = await postNotificationChannel({
+  body: {
+    channel_type: "email",
+    details: {}
+  }
+});
+
+console.log(data);
+```
+
+
+### `postReadMetric`
+
+Get an entity's metrics
+
+__Limited availability__ Returns metrics information for the individual entities within a specific service type. This operation also requires an `authorization: Bearer` [token](https://techdocs.akamai.com/linode-api/reference/post-get-token) you've created for this `serviceType`.
+
+>
+>
+> - This operation uses a different URL and version from standard Linode API operations. Verify you're using the URL with the `monitor-api.linode.com` hostname and include `v2` (or `v2beta`) as the version in the URL.
+>
+> - For more details on the metrics available for each service, see the [Metrics reference](https://techdocs.akamai.com/cloud-computing/docs/metrics-dimensions-parameters).
+>
+> - This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
+
+
+
+```ts twoslash
+import { postReadMetric } from "@bnussman/linode-api";
+
+const data = await postReadMetric({
+  path: {
+    serviceType: "example"
+  },
+  body: {
+    entity_region: "example",
+    metrics: [],
+    relative_time_duration: {}
+  }
+});
+
+console.log(data);
+```
+
+
+### `postStream`
+
+Create a stream
+
+Create a new stream to track logs for an Akamai Cloud Computing service. Consider these points before creating a stream:
+
+- You first need to [create the destination](https://techdocs.akamai.com/linode-api/reference/post-destination) where you want to store log data.
+
+- By default, you can only set up a single stream for each audit log type. Talk to your account team if you need additional streams.
+
+- This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+>
+>
+> By using this service, you acknowledge your obligations under the United States Department of Justice Bulk Sensitive Data Transaction Rule ("BSD Rule"). You also agree that you will not use the service to transfer, onward transfer, or otherwise make accessible any United States government-related data or bulk United States sensitive personal data to countries of concern or a covered person, as each of those terms and concepts are defined in the [BSD Rule](https://www.federalregister.gov/documents/2024/03/01/2024-04573/preventing-access-to-americans-bulk-sensitive-personal-data-and-united-states-government-related). Anyone using the service is solely responsible for compliance with the BSD Rule.
+
+> There's a tutorial
+>
+> We offer an example API [workflow](https://techdocs.akamai.com/linode-api/reference/config-audit-log-delivery) you can follow to set up a stream and its destination.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postStream } from "@bnussman/linode-api";
+
+const data = await postStream({
+  body: {
+    destinations: [],
+    label: "example",
+    type: "audit_logs"
+  }
+});
+
+console.log(data);
+```
+
+
+### `verifyNotificationChannel`
+
+Verify a webhook notification channel
+
+Before you [create a notification channel](https://techdocs.akamai.com/linode-api/reference/post-notification-channel) that uses webhook as its `channel_type`, run this operation to verify your webhook configuration. If a request takes longer than two seconds to respond, it fails with an error.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read`
+
+
+
+```ts twoslash
+import { verifyNotificationChannel } from "@bnussman/linode-api";
+
+const data = await verifyNotificationChannel({
+  body: {
+    webhook: {
+      authentication: {
+        type: "basic"
+      },
+      endpoint_url: "example"
+    }
+  }
+});
+
+console.log(data);
+```
+
+
+### `putAlertDefinition`
+
+Update an alert definition
+
+__Limited availability__ Update an existing alert definition. You need `read_only` access to the [OAuth scope](https://techdocs.akamai.com/linode-api/reference/get-started#oauth-reference) for the selected `serviceType`. Only include the objects in the request that you want to update. Leave any object out of the request to leave it set as is.
+
+When updating an alert definition you've [created](https://techdocs.akamai.com/linode-api/reference/post-alert-definition-for-service-type), you can change the `status` to `enabled` or `disabled`. You can also modify the `label`, `description`, and `severity`. You can't update a `scope`, but you can update its applicable `entity_ids` or `regions`, as well as its `rule_criteria`, `trigger_conditions`, and `channel_ids` objects. If updating the `rule_criteria`, `channel_ids`, `entity_ids`, or `regions` fields, these points apply:
+
+- If you want to keep an existing item, you need to include it in the list.
+
+- If you want to remove an existing item, leave it out of the list.
+
+- To add a new item, include it in the list.
+
+- You can't pass an empty list to remove all items. This doesn't apply to the `entity_ids`, `regions`, or `dimension_filters` (in `rule_criteria`) list objects, because they are optional, while all other list objects are required.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putAlertDefinition } from "@bnussman/linode-api";
+
+const data = await putAlertDefinition({
+  path: {
+    serviceType: "example",
+    alertId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putDestination`
+
+Update a destination
+
+Update an existing logs destination. Include the appropriate `destinationId` as a path parameter. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+>
+>
+> By using this service, you acknowledge your obligations under the United States Department of Justice Bulk Sensitive Data Transaction Rule ("BSD Rule"). You also agree that you will not use the service to transfer, onward transfer, or otherwise make accessible any United States government-related data or bulk United States sensitive personal data to countries of concern or a covered person, as each of those terms and concepts are defined in the [BSD Rule](https://www.federalregister.gov/documents/2024/03/01/2024-04573/preventing-access-to-americans-bulk-sensitive-personal-data-and-united-states-government-related). Anyone using the service is solely responsible for compliance with the BSD Rule.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putDestination } from "@bnussman/linode-api";
+
+const data = await putDestination({
+  path: {
+    destinationId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putNotificationChannel`
+
+Update a notification channel
+
+__Limited availability__ Update an existing monitoring alert notification channel. A notification channel is the method of communication used to send a monitoring alert.
+
+>
+>
+> - To maintain existing settings in a notification channel, you need to provide them when updating an object. For example, if you have a `channel_type` of `email` with `johndoe` and `janedoe` currently set as `usernames`, you need to include them if you're updating the `usernames` object with a new value. Run the [Get notification channel](https://techdocs.akamai.com/linode-api/reference/get-notification-channel) operation and review the channel's existing settings.
+>
+> - If you're updating a notification channel to add a `channel_type` of `webhook`, run the [Verify a webhook notification channel](https://techdocs.akamai.com/linode-api/reference/verify-notification-channel) operation to validate your webhook configuration.
+>
+> - You can't change the `channel_type` for an existing notification channel.
+>
+> - You can't update the default notification channel, or a `system` notification channel.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putNotificationChannel } from "@bnussman/linode-api";
+
+const data = await putNotificationChannel({
+  path: {
+    channelId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putStream`
+
+Update a stream
+
+Update an existing logs stream. You can't update a stream's `type`. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+>
+>
+> By using this service, you acknowledge your obligations under the United States Department of Justice Bulk Sensitive Data Transaction Rule ("BSD Rule"). You also agree that you will not use the service to transfer, onward transfer, or otherwise make accessible any United States government-related data or bulk United States sensitive personal data to countries of concern or a covered person, as each of those terms and concepts are defined in the [BSD Rule](https://www.federalregister.gov/documents/2024/03/01/2024-04573/preventing-access-to-americans-bulk-sensitive-personal-data-and-united-states-government-related). Anyone using the service is solely responsible for compliance with the BSD Rule.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putStream } from "@bnussman/linode-api";
+
+const data = await putStream({
+  path: {
+    streamId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `deleteAlertDefinition`
+
+Delete an alert definition
+
+__Limited availability__ Delete a specific alert definition on your account.
+
+>
+>
+> - You need `read_only` access to the [OAuth scope](https://techdocs.akamai.com/linode-api/reference/get-started#oauth-reference) for the target `serviceType`.
+>
+> - An [alert definition](https://techdocs.akamai.com/linode-api/reference/get-alert-definitions) with a `type` of `system` can't be deleted.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteAlertDefinition } from "@bnussman/linode-api";
+
+const data = await deleteAlertDefinition({
+  path: {
+    serviceType: "example",
+    alertId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteDestination`
+
+Delete a destination
+
+Delete a specific logs destination. Include the appropriate `destinationId` as a path parameter. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management. You can't delete a destination that's part of an active logs stream:
+
+1. With your target `destinationId` stored, run the [List streams](https://techdocs.akamai.com/linode-api/reference/get-stream) operation and store the `id` for all streams that are using the destination.
+
+2. Run the [Update a stream](https://techdocs.akamai.com/linode-api/reference/put-stream) operation for each stored stream `id`, and remove the target destination.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteDestination } from "@bnussman/linode-api";
+
+const data = await deleteDestination({
+  path: {
+    destinationId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteNotificationChannel`
+
+Delete a notification channel
+
+__Limited availability__ Delete a specific monitoring alert notification channel with a `type` of `user`. You can't delete a `system` notification channel. You also can't delete a `user` channel that's actively used in an alert:
+
+1. Run the [List alerts for a notification channel](https://techdocs.akamai.com/linode-api/reference/get-notification-channel-alerts) operation, using the stored `channelId` for your notification channel.
+
+2. Store the `id` for each alert that uses the notification channel.
+
+3. Run the [Update an alert definition](https://techdocs.akamai.com/linode-api/reference/put-alert-definition) operation for each stored alert `id`. Include the `channel_ids` object in the request and ensure that the notification `channelId` is _left out_. This removes the notification channel from the alert definition.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteNotificationChannel } from "@bnussman/linode-api";
+
+const data = await deleteNotificationChannel({
+  path: {
+    channelId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteStream`
+
+Delete a stream
+
+Delete a specific logs stream. Include the appropriate `streamId` as a path parameter. Run the [List streams](https://techdocs.akamai.com/linode-api/reference/get-streams) operation and store the `id` for the applicable one. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteStream } from "@bnussman/linode-api";
+
+const data = await deleteStream({
+  path: {
+    streamId: 1
+  }
+});
+
+console.log(data);
+```
+

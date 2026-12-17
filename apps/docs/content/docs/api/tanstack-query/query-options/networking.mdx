@@ -1,0 +1,518 @@
+---
+title: Networking
+description: Query options for Networking API operations.
+---
+
+### `getExpandedFirewallRulesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getExpandedFirewallRulesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getExpandedFirewallRulesOptions({
+  path: {
+    firewallId: 1
+  }
+}));
+```
+
+
+### `getFirewallDeviceOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getFirewallDeviceOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getFirewallDeviceOptions({
+  path: {
+    firewallId: 1,
+    deviceId: 1
+  }
+}));
+```
+
+
+### `getFirewallDevicesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getFirewallDevicesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getFirewallDevicesInfiniteOptions({
+  path: {
+    firewallId: 1
+  }
+}));
+```
+
+
+### `getFirewallDevicesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getFirewallDevicesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getFirewallDevicesOptions({
+  path: {
+    firewallId: 1
+  }
+}));
+```
+
+
+### `getFirewallOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getFirewallOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getFirewallOptions({
+  path: {
+    firewallId: 1
+  }
+}));
+```
+
+
+### `getFirewallRulesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getFirewallRulesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getFirewallRulesOptions({
+  path: {
+    firewallId: 1
+  }
+}));
+```
+
+
+### `getFirewallRuleVersionOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getFirewallRuleVersionOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getFirewallRuleVersionOptions({
+  path: {
+    firewallId: 1,
+    version: 1
+  }
+}));
+```
+
+
+### `getFirewallRuleVersionsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getFirewallRuleVersionsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getFirewallRuleVersionsOptions({
+  path: {
+    firewallId: 1
+  }
+}));
+```
+
+
+### `getFirewallSettingsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getFirewallSettingsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getFirewallSettingsInfiniteOptions());
+```
+
+
+### `getFirewallSettingsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getFirewallSettingsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getFirewallSettingsOptions());
+```
+
+
+### `getFirewallsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getFirewallsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getFirewallsInfiniteOptions());
+```
+
+
+### `getFirewallsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getFirewallsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getFirewallsOptions());
+```
+
+
+### `getFirewallTemplateInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getFirewallTemplateInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getFirewallTemplateInfiniteOptions({
+  path: {
+    slug: "public"
+  }
+}));
+```
+
+
+### `getFirewallTemplateOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getFirewallTemplateOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getFirewallTemplateOptions({
+  path: {
+    slug: "public"
+  }
+}));
+```
+
+
+### `getFirewallTemplatesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getFirewallTemplatesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getFirewallTemplatesInfiniteOptions());
+```
+
+
+### `getFirewallTemplatesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getFirewallTemplatesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getFirewallTemplatesOptions());
+```
+
+
+### `getIpOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getIpOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getIpOptions({
+  path: {
+    address: "example"
+  }
+}));
+```
+
+
+### `getIpsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getIpsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getIpsOptions());
+```
+
+
+### `getIpv6PoolsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getIpv6PoolsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getIpv6PoolsInfiniteOptions());
+```
+
+
+### `getIpv6PoolsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getIpv6PoolsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getIpv6PoolsOptions());
+```
+
+
+### `getIpv6RangeOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getIpv6RangeOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getIpv6RangeOptions({
+  path: {
+    range: "example"
+  }
+}));
+```
+
+
+### `getIpv6RangesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getIpv6RangesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getIpv6RangesInfiniteOptions());
+```
+
+
+### `getIpv6RangesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getIpv6RangesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getIpv6RangesOptions());
+```
+
+
+### `getNatgatewayAddressesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNatgatewayAddressesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNatgatewayAddressesOptions({
+  path: {
+    natgatewayId: 1
+  }
+}));
+```
+
+
+### `getNatgatewayAddressInterfacesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNatgatewayAddressInterfacesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNatgatewayAddressInterfacesOptions({
+  path: {
+    natgatewayId: 1,
+    natgatewayAddress: "example"
+  }
+}));
+```
+
+
+### `getNatgatewayAddressOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNatgatewayAddressOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNatgatewayAddressOptions({
+  path: {
+    natgatewayId: 1,
+    natgatewayAddress: "example"
+  }
+}));
+```
+
+
+### `getNatgatewayInterfacesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNatgatewayInterfacesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNatgatewayInterfacesOptions({
+  path: {
+    natgatewayId: 1
+  }
+}));
+```
+
+
+### `getNatgatewayOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNatgatewayOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNatgatewayOptions({
+  path: {
+    natgatewayId: 1
+  }
+}));
+```
+
+
+### `getNatgatewaySettingsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNatgatewaySettingsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNatgatewaySettingsOptions());
+```
+
+
+### `getNatgatewaysOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNatgatewaysOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNatgatewaysOptions());
+```
+
+
+### `getNatgatewayTypesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNatgatewayTypesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNatgatewayTypesOptions());
+```
+
+
+### `getNetworkTransferPricesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNetworkTransferPricesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNetworkTransferPricesOptions());
+```
+
+
+### `getPrefixlistOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getPrefixlistOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getPrefixlistOptions({
+  path: {
+    prefixListId: 1
+  }
+}));
+```
+
+
+### `getPrefixlistsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getPrefixlistsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getPrefixlistsInfiniteOptions());
+```
+
+
+### `getPrefixlistsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getPrefixlistsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getPrefixlistsOptions());
+```
+
+
+### `getReservedIpOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getReservedIpOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getReservedIpOptions({
+  path: {
+    address: "example"
+  }
+}));
+```
+
+
+### `getReservedIpsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getReservedIpsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getReservedIpsOptions());
+```
+
+
+### `getReservedIpTypesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getReservedIpTypesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getReservedIpTypesOptions());
+```
+
+
+### `getRulesetOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getRulesetOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getRulesetOptions({
+  path: {
+    ruleSetId: 1
+  }
+}));
+```
+
+
+### `getRulesetsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getRulesetsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getRulesetsInfiniteOptions());
+```
+
+
+### `getRulesetsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getRulesetsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getRulesetsOptions());
+```
+
+
+### `getVlansInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getVlansInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getVlansInfiniteOptions());
+```
+
+
+### `getVlansOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getVlansOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getVlansOptions());
+```
+

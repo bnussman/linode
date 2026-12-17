@@ -1,0 +1,118 @@
+---
+title: Client
+description: HTTP client functions and runtime client export.
+---
+
+## Overview
+
+`@bnussman/linode-api` provides a highly configurable `fetch`-based HTTP client for interacting with the Linode API.
+
+
+## Usage
+
+```ts twoslash
+import { getAccount } from '@bnussman/linode-api';
+
+const account = await getAccount();
+
+console.log(account);
+```
+
+
+## Authentication
+
+The `auth` configuration option allows you to easily provide an authentication token to the client.
+
+```ts twoslash
+import { client } from '@bnussman/linode-api';
+
+client.setConfig({
+  auth() {
+    return '<token>';
+  },
+});
+```
+
+## Interceptors
+
+Configure request and response interceptors to modify requests or handle responses globally.
+
+### Request
+
+```ts twoslash
+import { client } from '@bnussman/linode-api';
+
+client.interceptors.request.use((request) => {
+  request.headers.set('Authorization', `Bearer ${localStorage.getItem('token')}`);
+
+  return request;
+});
+```
+
+### Response
+
+```ts twoslash
+import { client } from '@bnussman/linode-api';
+
+client.interceptors.response.use((response) => {
+  if (response.status === 401) {
+    // If the user is not authenticated, redirect them to the OAuth flow
+  }
+
+  return response;
+});
+```
+
+## Validation
+
+Runtime validation can be performed on request and response data using provided Zod schemas or your own schemas.
+
+```ts twoslash
+import { postLinodeInstance, zPostLinodeInstanceBody, postLinodeInstanceResponseSchema } from '@bnussman/linode-api'; 
+
+const linode = postLinodeInstance({
+  body: {
+    region: 'us-east',
+    type: 'g6-standard-1'
+  },
+  async requestValidator(data) {
+    return await zPostLinodeInstanceBody.parseAsync(data);
+  },
+  async responseValidator(data) {
+    return await postLinodeInstanceResponseSchema.parseAsync(data)
+  },
+});
+```
+
+## Further Configuration
+
+You can globally configure the client with `client.setConfig()`. 
+
+```ts twoslash
+import { client, type Options } from '@bnussman/linode-api';
+
+client.setConfig({
+  baseUrl: 'https://api.linode.com/v4beta',
+  auth() {
+    return '<token>';
+  },
+});
+```
+
+You can also pass configuration options to individual requests, which will override the global configuration.
+
+```ts twoslash
+import { getLinodeInstance } from '@bnussman/linode-api';
+
+const linode = getLinodeInstance({
+  baseUrl: 'https://api.linode.com/v4beta',
+  headers: {},
+  path: {
+    linodeId: 0
+  }
+});
+```
+
+## Reference
+
+<include>../../../../src/components/api-client-reference-index.mdx</include>

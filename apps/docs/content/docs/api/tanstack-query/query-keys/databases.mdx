@@ -1,0 +1,485 @@
+---
+title: Databases
+description: Query keys for Databases API operations.
+---
+
+### `getDatabasesEngineInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesEngineInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesEngineInfiniteQueryKey({
+  path: {
+    engineId: "example"
+  }
+}),
+});
+```
+
+
+### `getDatabasesEngineQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesEngineQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesEngineQueryKey({
+  path: {
+    engineId: "example"
+  }
+}),
+});
+```
+
+
+### `getDatabasesEnginesInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesEnginesInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesEnginesInfiniteQueryKey(),
+});
+```
+
+
+### `getDatabasesEnginesQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesEnginesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesEnginesQueryKey(),
+});
+```
+
+
+### `getDatabasesInstancesInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesInstancesInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesInstancesInfiniteQueryKey(),
+});
+```
+
+
+### `getDatabasesInstancesQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesInstancesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesInstancesQueryKey(),
+});
+```
+
+
+### `getDatabasesMysqlConfigQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesMysqlConfigQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesMysqlConfigQueryKey(),
+});
+```
+
+
+### `getDatabasesMysqlInstanceCredentialsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesMysqlInstanceCredentialsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesMysqlInstanceCredentialsQueryKey({
+  path: {
+    mysqlInstanceId: 1
+  }
+}),
+});
+```
+
+
+### `getDatabasesMysqlInstanceQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesMysqlInstanceQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesMysqlInstanceQueryKey({
+  path: {
+    mysqlInstanceId: 1
+  }
+}),
+});
+```
+
+
+### `getDatabasesMysqlInstancesInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesMysqlInstancesInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesMysqlInstancesInfiniteQueryKey(),
+});
+```
+
+
+### `getDatabasesMysqlInstancesQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesMysqlInstancesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesMysqlInstancesQueryKey(),
+});
+```
+
+
+### `getDatabasesMysqlInstanceSslQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesMysqlInstanceSslQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesMysqlInstanceSslQueryKey({
+  path: {
+    mysqlInstanceId: 1
+  }
+}),
+});
+```
+
+
+### `getDatabasesPostgresqlConfigQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesPostgresqlConfigQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesPostgresqlConfigQueryKey(),
+});
+```
+
+
+### `getDatabasesPostgreSqlConnPoolQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesPostgreSqlConnPoolQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesPostgreSqlConnPoolQueryKey({
+  path: {
+    postgresqlInstanceId: 1,
+    poolName: "example"
+  }
+}),
+});
+```
+
+
+### `getDatabasesPostgreSqlConnPoolsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesPostgreSqlConnPoolsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesPostgreSqlConnPoolsQueryKey({
+  path: {
+    postgresqlInstanceId: 1
+  }
+}),
+});
+```
+
+
+### `getDatabasesPostgreSqlInstanceCredentialsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesPostgreSqlInstanceCredentialsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesPostgreSqlInstanceCredentialsQueryKey({
+  path: {
+    postgresqlInstanceId: 1
+  }
+}),
+});
+```
+
+
+### `getDatabasesPostgreSqlInstanceQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesPostgreSqlInstanceQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesPostgreSqlInstanceQueryKey({
+  path: {
+    postgresqlInstanceId: 1
+  }
+}),
+});
+```
+
+
+### `getDatabasesPostgreSqlInstancesInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesPostgreSqlInstancesInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesPostgreSqlInstancesInfiniteQueryKey(),
+});
+```
+
+
+### `getDatabasesPostgreSqlInstancesQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesPostgreSqlInstancesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesPostgreSqlInstancesQueryKey(),
+});
+```
+
+
+### `getDatabasesPostgresqlInstanceSslQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesPostgresqlInstanceSslQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesPostgresqlInstanceSslQueryKey({
+  path: {
+    postgresqlInstanceId: 1
+  }
+}),
+});
+```
+
+
+### `getDatabasesTypeInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesTypeInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesTypeInfiniteQueryKey({
+  path: {
+    typeId: "example"
+  }
+}),
+});
+```
+
+
+### `getDatabasesTypeQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesTypeQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesTypeQueryKey({
+  path: {
+    typeId: "example"
+  }
+}),
+});
+```
+
+
+### `getDatabasesTypesInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesTypesInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesTypesInfiniteQueryKey(),
+});
+```
+
+
+### `getDatabasesTypesQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesTypesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesTypesQueryKey(),
+});
+```
+
+
+### `getDatabasesValkeyConfigQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesValkeyConfigQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesValkeyConfigQueryKey(),
+});
+```
+
+
+### `getDatabasesValkeyInstanceCredentialsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesValkeyInstanceCredentialsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesValkeyInstanceCredentialsQueryKey({
+  path: {
+    valkeyInstanceId: 1
+  }
+}),
+});
+```
+
+
+### `getDatabasesValkeyInstanceQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesValkeyInstanceQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesValkeyInstanceQueryKey({
+  path: {
+    valkeyInstanceId: 1
+  }
+}),
+});
+```
+
+
+### `getDatabasesValkeyInstancesInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesValkeyInstancesInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesValkeyInstancesInfiniteQueryKey(),
+});
+```
+
+
+### `getDatabasesValkeyInstancesQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesValkeyInstancesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesValkeyInstancesQueryKey(),
+});
+```
+
+
+### `getDatabasesValkeyInstanceSslQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDatabasesValkeyInstanceSslQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDatabasesValkeyInstanceSslQueryKey({
+  path: {
+    valkeyInstanceId: 1
+  }
+}),
+});
+```
+

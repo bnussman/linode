@@ -1,0 +1,2515 @@
+---
+title: Kubernetes
+description: TypeScript types for Kubernetes API operations.
+---
+
+### `DeleteLkeClusterAclData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/control_plane_acl';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48749](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48749)_
+
+### `DeleteLkeClusterAclError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+} | {
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+} | {
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48812](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48812)_
+
+### `DeleteLkeClusterAclErrors`
+
+```ts
+{
+    400: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+    404: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48761](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48761)_
+
+### `DeleteLkeClusterAclResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48823](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48823)_
+
+### `DeleteLkeClusterAclResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48814](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48814)_
+
+### `DeleteLkeClusterData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48256](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48256)_
+
+### `DeleteLkeClusterError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48289](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48289)_
+
+### `DeleteLkeClusterErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48268](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48268)_
+
+### `DeleteLkeClusterKubeconfigData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/kubeconfig';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49110](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49110)_
+
+### `DeleteLkeClusterKubeconfigError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49143](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49143)_
+
+### `DeleteLkeClusterKubeconfigErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49122](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49122)_
+
+### `DeleteLkeClusterKubeconfigResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49154](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49154)_
+
+### `DeleteLkeClusterKubeconfigResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49145](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49145)_
+
+### `DeleteLkeClusterNodeData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+        nodeId: string;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/nodes/{nodeId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49205](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49205)_
+
+### `DeleteLkeClusterNodeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49242](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49242)_
+
+### `DeleteLkeClusterNodeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49221](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49221)_
+
+### `DeleteLkeClusterNodeResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49253](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49253)_
+
+### `DeleteLkeClusterNodeResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49244](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49244)_
+
+### `DeleteLkeClusterResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48300](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48300)_
+
+### `DeleteLkeClusterResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48291](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48291)_
+
+### `DeleteLkeNodePoolData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+        poolId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/pools/{poolId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49970](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49970)_
+
+### `DeleteLkeNodePoolError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50007](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50007)_
+
+### `DeleteLkeNodePoolErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49986](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49986)_
+
+### `DeleteLkeNodePoolResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50018](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50018)_
+
+### `DeleteLkeNodePoolResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50009](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50009)_
+
+### `DeleteLkeServiceTokenData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/servicetoken';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50652](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50652)_
+
+### `DeleteLkeServiceTokenError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50685](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50685)_
+
+### `DeleteLkeServiceTokenErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50664](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50664)_
+
+### `DeleteLkeServiceTokenResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50696](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50696)_
+
+### `DeleteLkeServiceTokenResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50687](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50687)_
+
+### `GetLkeClusterAclData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/control_plane_acl';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48825](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48825)_
+
+### `GetLkeClusterAclError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+} | {
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+} | {
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48888](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48888)_
+
+### `GetLkeClusterAclErrors`
+
+```ts
+{
+    400: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+    404: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48837](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48837)_
+
+### `GetLkeClusterAclResponse`
+
+```ts
+{
+    acl: {
+        addresses: {
+            ipv4: Array<string>;
+            ipv6: Array<string>;
+        };
+        enabled: boolean;
+        'revision-id': string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48924](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48924)_
+
+### `GetLkeClusterAclResponses`
+
+```ts
+{
+    200: {
+        acl: {
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            enabled: boolean;
+            'revision-id': string;
+        };
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48890](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48890)_
+
+### `GetLkeClusterApiEndpointsData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/api-endpoints';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48683](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48683)_
+
+### `GetLkeClusterApiEndpointsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48716](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48716)_
+
+### `GetLkeClusterApiEndpointsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48695](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48695)_
+
+### `GetLkeClusterApiEndpointsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly endpoint: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48747](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48747)_
+
+### `GetLkeClusterApiEndpointsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly endpoint: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48718](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48718)_
+
+### `GetLkeClusterDashboardData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/dashboard';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49057](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49057)_
+
+### `GetLkeClusterDashboardError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49090](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49090)_
+
+### `GetLkeClusterDashboardErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49069](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49069)_
+
+### `GetLkeClusterDashboardResponse`
+
+```ts
+{
+    url: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49108](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49108)_
+
+### `GetLkeClusterDashboardResponses`
+
+```ts
+{
+    200: {
+        url: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49092](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49092)_
+
+### `GetLkeClusterData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48302](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48302)_
+
+### `GetLkeClusterError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48335](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48335)_
+
+### `GetLkeClusterErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48314](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48314)_
+
+### `GetLkeClusterKubeconfigData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/kubeconfig';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49156](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49156)_
+
+### `GetLkeClusterKubeconfigError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49189](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49189)_
+
+### `GetLkeClusterKubeconfigErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49168](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49168)_
+
+### `GetLkeClusterKubeconfigResponse`
+
+```ts
+{
+    readonly kubeconfig: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49203](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49203)_
+
+### `GetLkeClusterKubeconfigResponses`
+
+```ts
+{
+    200: {
+        readonly kubeconfig: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49191](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49191)_
+
+### `GetLkeClusterNodeData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+        nodeId: string;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/nodes/{nodeId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49255](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49255)_
+
+### `GetLkeClusterNodeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49292](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49292)_
+
+### `GetLkeClusterNodeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49271](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49271)_
+
+### `GetLkeClusterNodeResponse`
+
+```ts
+{
+    id: string;
+    instance_id: number | null;
+    pool_id: number;
+    status: 'ready' | 'not_ready';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49326](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49326)_
+
+### `GetLkeClusterNodeResponses`
+
+```ts
+{
+    200: {
+        id: string;
+        instance_id: number | null;
+        pool_id: number;
+        status: 'ready' | 'not_ready';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49294](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49294)_
+
+### `GetLkeClusterPoolsData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/pools';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49378](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49378)_
+
+### `GetLkeClusterPoolsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49411](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49411)_
+
+### `GetLkeClusterPoolsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49390](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49390)_
+
+### `GetLkeClusterPoolsResponse`
+
+```ts
+{
+    data: Array<{
+        autoscaler: {
+            enabled: boolean;
+            max: number;
+            min: number;
+        };
+        count: number;
+        disk_encryption: 'enabled' | 'disabled';
+        disks: Array<{
+            size: number;
+            type: 'raw' | 'ext4';
+        }>;
+        firewall_id: number;
+        id: number;
+        k8s_version: string;
+        label: string;
+        labels: {
+            [key: string]: string;
+        };
+        readonly locks: Array<'cannot_delete'>;
+        readonly nodes: Array<{
+            id: string;
+            instance_id: number | null;
+            pool_id: number;
+            status: 'ready' | 'not_ready';
+        }>;
+        tags: Array<string>;
+        taints: Array<{
+            effect?: 'NoSchedule' | 'PreferNoSchedule' | 'NoExecute';
+            key?: string;
+            value?: string;
+        }>;
+        type: string;
+        update_strategy: 'rolling_update' | 'on_recycle';
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49599](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49599)_
+
+### `GetLkeClusterPoolsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            autoscaler: {
+                enabled: boolean;
+                max: number;
+                min: number;
+            };
+            count: number;
+            disk_encryption: 'enabled' | 'disabled';
+            disks: Array<{
+                size: number;
+                type: 'raw' | 'ext4';
+            }>;
+            firewall_id: number;
+            id: number;
+            k8s_version: string;
+            label: string;
+            labels: {
+                [key: string]: string;
+            };
+            readonly locks: Array<'cannot_delete'>;
+            readonly nodes: Array<{
+                id: string;
+                instance_id: number | null;
+                pool_id: number;
+                status: 'ready' | 'not_ready';
+            }>;
+            tags: Array<string>;
+            taints: Array<{
+                effect?: 'NoSchedule' | 'PreferNoSchedule' | 'NoExecute';
+                key?: string;
+                value?: string;
+            }>;
+            type: string;
+            update_strategy: 'rolling_update' | 'on_recycle';
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49413](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49413)_
+
+### `GetLkeClusterResponse`
+
+```ts
+{
+    apl_enabled: boolean;
+    control_plane: {
+        audit_logs_enabled: boolean;
+        high_availability: boolean;
+        metrics_enabled: boolean;
+    };
+    readonly created: string;
+    readonly id: number;
+    k8s_version: string;
+    label: string;
+    readonly locks: Array<'cannot_delete'>;
+    region: string;
+    stack_type: 'ipv4' | 'ipv4-ipv6';
+    readonly status: 'ready';
+    subnet_id: number;
+    tags: Array<string>;
+    tier: 'standard' | 'enterprise';
+    readonly updated: string;
+    vpc_id: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48460](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48460)_
+
+### `GetLkeClusterResponses`
+
+```ts
+{
+    200: {
+        apl_enabled: boolean;
+        control_plane: {
+            audit_logs_enabled: boolean;
+            high_availability: boolean;
+            metrics_enabled: boolean;
+        };
+        readonly created: string;
+        readonly id: number;
+        k8s_version: string;
+        label: string;
+        readonly locks: Array<'cannot_delete'>;
+        region: string;
+        stack_type: 'ipv4' | 'ipv4-ipv6';
+        readonly status: 'ready';
+        subnet_id: number;
+        tags: Array<string>;
+        tier: 'standard' | 'enterprise';
+        readonly updated: string;
+        vpc_id: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48337](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48337)_
+
+### `GetLkeClustersData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'lke/clusters';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:47654](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L47654)_
+
+### `GetLkeClustersError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:47682](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L47682)_
+
+### `GetLkeClustersErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:47661](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L47661)_
+
+### `GetLkeClustersResponse`
+
+```ts
+{
+    data: Array<{
+        apl_enabled: boolean;
+        control_plane: {
+            audit_logs_enabled: boolean;
+            high_availability: boolean;
+            metrics_enabled: boolean;
+        };
+        readonly created: string;
+        readonly id: number;
+        k8s_version: string;
+        label: string;
+        readonly locks: Array<'cannot_delete'>;
+        region: string;
+        stack_type: 'ipv4' | 'ipv4-ipv6';
+        readonly status: 'ready';
+        subnet_id: number;
+        tags: Array<string>;
+        tier: 'standard' | 'enterprise';
+        readonly updated: string;
+        vpc_id: number;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:47824](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L47824)_
+
+### `GetLkeClustersResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            apl_enabled: boolean;
+            control_plane: {
+                audit_logs_enabled: boolean;
+                high_availability: boolean;
+                metrics_enabled: boolean;
+            };
+            readonly created: string;
+            readonly id: number;
+            k8s_version: string;
+            label: string;
+            readonly locks: Array<'cannot_delete'>;
+            region: string;
+            stack_type: 'ipv4' | 'ipv4-ipv6';
+            readonly status: 'ready';
+            subnet_id: number;
+            tags: Array<string>;
+            tier: 'standard' | 'enterprise';
+            readonly updated: string;
+            vpc_id: number;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:47684](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L47684)_
+
+### `GetLkeNodePoolData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+        poolId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/pools/{poolId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50020](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50020)_
+
+### `GetLkeNodePoolResponse`
+
+```ts
+{
+    autoscaler: {
+        enabled: boolean;
+        max: number;
+        min: number;
+    };
+    count: number;
+    disk_encryption: 'enabled' | 'disabled';
+    disks: Array<{
+        size: number;
+        type: 'raw' | 'ext4';
+    }>;
+    firewall_id: number;
+    id: number;
+    k8s_version: string;
+    label: string;
+    labels: {
+        [key: string]: string;
+    };
+    readonly locks: Array<'cannot_delete'>;
+    readonly nodes: Array<{
+        id: string;
+        instance_id: number | null;
+        pool_id: number;
+        status: 'ready' | 'not_ready';
+    }>;
+    tags: Array<string>;
+    taints: Array<{
+        effect?: 'NoSchedule' | 'PreferNoSchedule' | 'NoExecute';
+        key?: string;
+        value?: string;
+    }>;
+    type: string;
+    update_strategy: 'rolling_update' | 'on_recycle';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50205](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50205)_
+
+### `GetLkeNodePoolResponses`
+
+```ts
+{
+    200: {
+        autoscaler: {
+            enabled: boolean;
+            max: number;
+            min: number;
+        };
+        count: number;
+        disk_encryption: 'enabled' | 'disabled';
+        disks: Array<{
+            size: number;
+            type: 'raw' | 'ext4';
+        }>;
+        firewall_id: number;
+        id: number;
+        k8s_version: string;
+        label: string;
+        labels: {
+            [key: string]: string;
+        };
+        readonly locks: Array<'cannot_delete'>;
+        readonly nodes: Array<{
+            id: string;
+            instance_id: number | null;
+            pool_id: number;
+            status: 'ready' | 'not_ready';
+        }>;
+        tags: Array<string>;
+        taints: Array<{
+            effect?: 'NoSchedule' | 'PreferNoSchedule' | 'NoExecute';
+            key?: string;
+            value?: string;
+        }>;
+        type: string;
+        update_strategy: 'rolling_update' | 'on_recycle';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50036](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50036)_
+
+### `GetLkeTiersVersionData`
+
+```ts
+{
+    body?: never;
+    path: {
+        tier: 'standard' | 'enterprise';
+        version: string;
+    };
+    query?: never;
+    url: 'lke/tiers/{tier}/versions/{version}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50768](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50768)_
+
+### `GetLkeTiersVersionError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50805](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50805)_
+
+### `GetLkeTiersVersionErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50784](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50784)_
+
+### `GetLkeTiersVersionResponse`
+
+```ts
+{
+    id: string;
+    tier: 'standard' | 'enterprise';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50823](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50823)_
+
+### `GetLkeTiersVersionResponses`
+
+```ts
+{
+    200: {
+        id: string;
+        tier: 'standard' | 'enterprise';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50807](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50807)_
+
+### `GetLkeTiersVersionsData`
+
+```ts
+{
+    body?: never;
+    path: {
+        tier: 'standard' | 'enterprise';
+    };
+    query?: never;
+    url: 'lke/tiers/{tier}/versions';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50698](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50698)_
+
+### `GetLkeTiersVersionsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50731](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50731)_
+
+### `GetLkeTiersVersionsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50710](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50710)_
+
+### `GetLkeTiersVersionsResponse`
+
+```ts
+{
+    data: Array<{
+        id: string;
+        tier: 'standard' | 'enterprise';
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50766](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50766)_
+
+### `GetLkeTiersVersionsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            id: string;
+            tier: 'standard' | 'enterprise';
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50733](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50733)_
+
+### `GetLkeTypesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'lke/types';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50825](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50825)_
+
+### `GetLkeTypesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50853](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50853)_
+
+### `GetLkeTypesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50832](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50832)_
+
+### `GetLkeTypesResponse`
+
+```ts
+{
+    data: Array<{
+        readonly id: string;
+        readonly label: string;
+        readonly price: {
+            hourly: number;
+            monthly: number;
+        };
+        readonly region_prices: Array<{
+            hourly: number;
+            id: string;
+            monthly: number;
+        }>;
+        readonly transfer: number;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50926](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50926)_
+
+### `GetLkeTypesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly id: string;
+            readonly label: string;
+            readonly price: {
+                hourly: number;
+                monthly: number;
+            };
+            readonly region_prices: Array<{
+                hourly: number;
+                id: string;
+                monthly: number;
+            }>;
+            readonly transfer: number;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50855](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50855)_
+
+### `GetLkeVersionData`
+
+```ts
+{
+    body?: never;
+    path: {
+        version: string;
+    };
+    query?: never;
+    url: 'lke/versions/{version}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50989](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50989)_
+
+### `GetLkeVersionError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51022](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51022)_
+
+### `GetLkeVersionErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51001](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51001)_
+
+### `GetLkeVersionResponse`
+
+```ts
+{
+    readonly id: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51036](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51036)_
+
+### `GetLkeVersionResponses`
+
+```ts
+{
+    200: {
+        readonly id: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51024](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51024)_
+
+### `GetLkeVersionsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'lke/versions';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50928](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50928)_
+
+### `GetLkeVersionsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50956](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50956)_
+
+### `GetLkeVersionsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50935](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50935)_
+
+### `GetLkeVersionsResponse`
+
+```ts
+{
+    readonly data: Array<{
+        readonly id: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50987](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50987)_
+
+### `GetLkeVersionsResponses`
+
+```ts
+{
+    200: {
+        readonly data: Array<{
+            readonly id: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50958](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50958)_
+
+### `PostLkeClusterData`
+
+```ts
+{
+    body: {
+        apl_enabled?: boolean;
+        control_plane?: {
+            acl?: {
+                addresses?: {
+                    ipv4?: Array<string>;
+                    ipv6?: Array<string>;
+                };
+                enabled?: boolean;
+                'revision-id'?: string;
+            };
+            audit_logs_enabled?: boolean;
+            high_availability?: boolean;
+            metrics_enabled?: boolean;
+        };
+        k8s_version: string;
+        label: string;
+        node_pools: Array<{
+            autoscaler?: {
+                enabled?: boolean;
+                max?: number;
+                min?: number;
+            };
+            count: number;
+            disk_encryption?: 'enabled' | 'disabled';
+            disks?: Array<{
+                size?: number;
+                type?: 'raw' | 'ext4';
+            }>;
+            firewall_id?: number;
+            k8s_version?: string;
+            label?: string;
+            labels?: {
+                [key: string]: string;
+            };
+            tags?: Array<string>;
+            taints?: Array<{
+                effect: 'NoSchedule' | 'PreferNoSchedule' | 'NoExecute';
+                key: string;
+                value: string;
+            }>;
+            type: string;
+            update_strategy?: 'rolling_update' | 'on_recycle';
+        }>;
+        region: string;
+        stack_type?: 'ipv4' | 'ipv4-ipv6';
+        subnet_id?: number;
+        tags?: Array<string>;
+        tier?: 'standard' | 'enterprise';
+        vpc_id?: number;
+    };
+    path?: never;
+    query?: never;
+    url: 'lke/clusters';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:47826](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L47826)_
+
+### `PostLkeClusterError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48129](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48129)_
+
+### `PostLkeClusterErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48108](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48108)_
+
+### `PostLkeClusterNodeRecycleData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+        nodeId: string;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/nodes/{nodeId}/recycle';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49328](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49328)_
+
+### `PostLkeClusterNodeRecycleError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49365](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49365)_
+
+### `PostLkeClusterNodeRecycleErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49344](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49344)_
+
+### `PostLkeClusterNodeRecycleResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49376](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49376)_
+
+### `PostLkeClusterNodeRecycleResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49367](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49367)_
+
+### `PostLkeClusterPoolRecycleData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+        poolId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/pools/{poolId}/recycle';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50501](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50501)_
+
+### `PostLkeClusterPoolRecycleError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50538](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50538)_
+
+### `PostLkeClusterPoolRecycleErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50517](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50517)_
+
+### `PostLkeClusterPoolRecycleResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50549](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50549)_
+
+### `PostLkeClusterPoolRecycleResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50540](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50540)_
+
+### `PostLkeClusterPoolsData`
+
+```ts
+{
+    body: {
+        autoscaler?: {
+            enabled?: boolean;
+            max?: number;
+            min?: number;
+        };
+        count: number;
+        disk_encryption?: 'enabled' | 'disabled';
+        disks?: Array<{
+            size?: number;
+            type?: 'raw' | 'ext4';
+        }>;
+        firewall_id?: number;
+        k8s_version?: string;
+        label?: string;
+        labels?: {
+            [key: string]: string;
+        };
+        tags?: Array<string>;
+        taints?: Array<{
+            effect: 'NoSchedule' | 'PreferNoSchedule' | 'NoExecute';
+            key: string;
+            value: string;
+        }>;
+        type: string;
+        update_strategy?: 'rolling_update' | 'on_recycle';
+    } & {
+        [key: string]: unknown;
+    };
+    path: {
+        clusterId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/pools';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49601](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49601)_
+
+### `PostLkeClusterPoolsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49797](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49797)_
+
+### `PostLkeClusterPoolsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49776](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49776)_
+
+### `PostLkeClusterPoolsResponse`
+
+```ts
+{
+    autoscaler: {
+        enabled: boolean;
+        max: number;
+        min: number;
+    };
+    count: number;
+    disk_encryption: 'enabled' | 'disabled';
+    disks: Array<{
+        size: number;
+        type: 'raw' | 'ext4';
+    }>;
+    firewall_id: number;
+    id: number;
+    k8s_version: string;
+    label: string;
+    labels: {
+        [key: string]: string;
+    };
+    readonly locks: Array<'cannot_delete'>;
+    readonly nodes: Array<{
+        id: string;
+        instance_id: number | null;
+        pool_id: number;
+        status: 'ready' | 'not_ready';
+    }>;
+    tags: Array<string>;
+    taints: Array<{
+        effect?: 'NoSchedule' | 'PreferNoSchedule' | 'NoExecute';
+        key?: string;
+        value?: string;
+    }>;
+    type: string;
+    update_strategy: 'rolling_update' | 'on_recycle';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49968](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49968)_
+
+### `PostLkeClusterPoolsResponses`
+
+```ts
+{
+    200: {
+        autoscaler: {
+            enabled: boolean;
+            max: number;
+            min: number;
+        };
+        count: number;
+        disk_encryption: 'enabled' | 'disabled';
+        disks: Array<{
+            size: number;
+            type: 'raw' | 'ext4';
+        }>;
+        firewall_id: number;
+        id: number;
+        k8s_version: string;
+        label: string;
+        labels: {
+            [key: string]: string;
+        };
+        readonly locks: Array<'cannot_delete'>;
+        readonly nodes: Array<{
+            id: string;
+            instance_id: number | null;
+            pool_id: number;
+            status: 'ready' | 'not_ready';
+        }>;
+        tags: Array<string>;
+        taints: Array<{
+            effect?: 'NoSchedule' | 'PreferNoSchedule' | 'NoExecute';
+            key?: string;
+            value?: string;
+        }>;
+        type: string;
+        update_strategy: 'rolling_update' | 'on_recycle';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49799](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49799)_
+
+### `PostLkeClusterRecycleData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/recycle';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50551](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50551)_
+
+### `PostLkeClusterRecycleError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50584](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50584)_
+
+### `PostLkeClusterRecycleErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50563](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50563)_
+
+### `PostLkeClusterRecycleResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50595](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50595)_
+
+### `PostLkeClusterRecycleResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50586](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50586)_
+
+### `PostLkeClusterRegenerateData`
+
+```ts
+{
+    body?: {
+        kubeconfig?: boolean;
+        servicetoken?: boolean;
+    };
+    path: {
+        clusterId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/regenerate';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50597](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50597)_
+
+### `PostLkeClusterRegenerateError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50639](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50639)_
+
+### `PostLkeClusterRegenerateErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50618](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50618)_
+
+### `PostLkeClusterRegenerateResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50650](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50650)_
+
+### `PostLkeClusterRegenerateResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50641](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50641)_
+
+### `PostLkeClusterResponse`
+
+```ts
+{
+    apl_enabled: boolean;
+    control_plane: {
+        audit_logs_enabled: boolean;
+        high_availability: boolean;
+        metrics_enabled: boolean;
+    };
+    readonly created: string;
+    readonly id: number;
+    k8s_version: string;
+    label: string;
+    readonly locks: Array<'cannot_delete'>;
+    region: string;
+    stack_type: 'ipv4' | 'ipv4-ipv6';
+    readonly status: 'ready';
+    subnet_id: number;
+    tags: Array<string>;
+    tier: 'standard' | 'enterprise';
+    readonly updated: string;
+    vpc_id: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48254](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48254)_
+
+### `PostLkeClusterResponses`
+
+```ts
+{
+    200: {
+        apl_enabled: boolean;
+        control_plane: {
+            audit_logs_enabled: boolean;
+            high_availability: boolean;
+            metrics_enabled: boolean;
+        };
+        readonly created: string;
+        readonly id: number;
+        k8s_version: string;
+        label: string;
+        readonly locks: Array<'cannot_delete'>;
+        region: string;
+        stack_type: 'ipv4' | 'ipv4-ipv6';
+        readonly status: 'ready';
+        subnet_id: number;
+        tags: Array<string>;
+        tier: 'standard' | 'enterprise';
+        readonly updated: string;
+        vpc_id: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48131](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48131)_
+
+### `PutLkeClusterAclData`
+
+```ts
+{
+    body?: {
+        acl?: {
+            addresses?: {
+                ipv4?: Array<string>;
+                ipv6?: Array<string>;
+            };
+            enabled?: boolean;
+            'revision-id'?: string;
+        };
+    };
+    path: {
+        clusterId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/control_plane_acl';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48926](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48926)_
+
+### `PutLkeClusterAclError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+} | {
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+} | {
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49019](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49019)_
+
+### `PutLkeClusterAclErrors`
+
+```ts
+{
+    400: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+    404: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48968](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48968)_
+
+### `PutLkeClusterAclResponse`
+
+```ts
+{
+    acl: {
+        addresses: {
+            ipv4: Array<string>;
+            ipv6: Array<string>;
+        };
+        enabled: boolean;
+        'revision-id': string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49055](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49055)_
+
+### `PutLkeClusterAclResponses`
+
+```ts
+{
+    200: {
+        acl: {
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            enabled: boolean;
+            'revision-id': string;
+        };
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:49021](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L49021)_
+
+### `PutLkeClusterData`
+
+```ts
+{
+    body?: {
+        control_plane?: {
+            acl?: {
+                addresses?: {
+                    ipv4?: Array<string>;
+                    ipv6?: Array<string>;
+                };
+                enabled?: boolean;
+                'revision-id'?: string;
+            };
+            audit_logs_enabled?: boolean;
+            high_availability?: boolean;
+            metrics_enabled?: boolean;
+        };
+        k8s_version?: string;
+        label?: string;
+        tags?: Array<string>;
+    };
+    path: {
+        clusterId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48462](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48462)_
+
+### `PutLkeClusterResponse`
+
+```ts
+{
+    apl_enabled: boolean;
+    control_plane: {
+        audit_logs_enabled: boolean;
+        high_availability: boolean;
+        metrics_enabled: boolean;
+    };
+    readonly created: string;
+    readonly id: number;
+    k8s_version: string;
+    label: string;
+    readonly locks: Array<'cannot_delete'>;
+    region: string;
+    stack_type: 'ipv4' | 'ipv4-ipv6';
+    readonly status: 'ready';
+    subnet_id: number;
+    tags: Array<string>;
+    tier: 'standard' | 'enterprise';
+    readonly updated: string;
+    vpc_id: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48681](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48681)_
+
+### `PutLkeClusterResponses`
+
+```ts
+{
+    200: {
+        apl_enabled: boolean;
+        control_plane: {
+            audit_logs_enabled: boolean;
+            high_availability: boolean;
+            metrics_enabled: boolean;
+        };
+        readonly created: string;
+        readonly id: number;
+        k8s_version: string;
+        label: string;
+        readonly locks: Array<'cannot_delete'>;
+        region: string;
+        stack_type: 'ipv4' | 'ipv4-ipv6';
+        readonly status: 'ready';
+        subnet_id: number;
+        tags: Array<string>;
+        tier: 'standard' | 'enterprise';
+        readonly updated: string;
+        vpc_id: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:48558](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L48558)_
+
+### `PutLkeNodePoolData`
+
+```ts
+{
+    body?: {
+        autoscaler?: {
+            enabled?: boolean;
+            max?: number;
+            min?: number;
+        };
+        count?: number;
+        firewall_id?: number;
+        labels?: {
+            [key: string]: string;
+        };
+        tags?: Array<string>;
+        taints?: Array<{
+            effect: 'NoSchedule' | 'PreferNoSchedule' | 'NoExecute';
+            key: string;
+            value: string;
+        }>;
+    };
+    path: {
+        clusterId: number;
+        poolId: number;
+    };
+    query?: never;
+    url: 'lke/clusters/{clusterId}/pools/{poolId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50207](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50207)_
+
+### `PutLkeNodePoolResponse`
+
+```ts
+{
+    autoscaler: {
+        enabled: boolean;
+        max: number;
+        min: number;
+    };
+    count: number;
+    disk_encryption: 'enabled' | 'disabled';
+    disks: Array<{
+        size: number;
+        type: 'raw' | 'ext4';
+    }>;
+    firewall_id: number;
+    id: number;
+    k8s_version: string;
+    label: string;
+    labels: {
+        [key: string]: string;
+    };
+    readonly locks: Array<'cannot_delete'>;
+    readonly nodes: Array<{
+        id: string;
+        instance_id: number | null;
+        pool_id: number;
+        status: 'ready' | 'not_ready';
+    }>;
+    tags: Array<string>;
+    taints: Array<{
+        effect?: 'NoSchedule' | 'PreferNoSchedule' | 'NoExecute';
+        key?: string;
+        value?: string;
+    }>;
+    type: string;
+    update_strategy: 'rolling_update' | 'on_recycle';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50499](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50499)_
+
+### `PutLkeNodePoolResponses`
+
+```ts
+{
+    200: {
+        autoscaler: {
+            enabled: boolean;
+            max: number;
+            min: number;
+        };
+        count: number;
+        disk_encryption: 'enabled' | 'disabled';
+        disks: Array<{
+            size: number;
+            type: 'raw' | 'ext4';
+        }>;
+        firewall_id: number;
+        id: number;
+        k8s_version: string;
+        label: string;
+        labels: {
+            [key: string]: string;
+        };
+        readonly locks: Array<'cannot_delete'>;
+        readonly nodes: Array<{
+            id: string;
+            instance_id: number | null;
+            pool_id: number;
+            status: 'ready' | 'not_ready';
+        }>;
+        tags: Array<string>;
+        taints: Array<{
+            effect?: 'NoSchedule' | 'PreferNoSchedule' | 'NoExecute';
+            key?: string;
+            value?: string;
+        }>;
+        type: string;
+        update_strategy: 'rolling_update' | 'on_recycle';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:50330](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L50330)_

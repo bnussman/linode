@@ -1,0 +1,286 @@
+---
+title: NodeBalancers
+description: Query keys for NodeBalancers API operations.
+---
+
+### `getNodeBalancerBackendAclQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getNodeBalancerBackendAclQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNodeBalancerBackendAclQueryKey({
+  path: {
+    nodeBalancerId: 1
+  }
+}),
+});
+```
+
+
+### `getNodeBalancerConfigNodesInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getNodeBalancerConfigNodesInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNodeBalancerConfigNodesInfiniteQueryKey({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1
+  }
+}),
+});
+```
+
+
+### `getNodeBalancerConfigNodesQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getNodeBalancerConfigNodesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNodeBalancerConfigNodesQueryKey({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1
+  }
+}),
+});
+```
+
+
+### `getNodeBalancerConfigQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getNodeBalancerConfigQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNodeBalancerConfigQueryKey({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1
+  }
+}),
+});
+```
+
+
+### `getNodeBalancerConfigsInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getNodeBalancerConfigsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNodeBalancerConfigsInfiniteQueryKey({
+  path: {
+    nodeBalancerId: 1
+  }
+}),
+});
+```
+
+
+### `getNodeBalancerConfigsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getNodeBalancerConfigsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNodeBalancerConfigsQueryKey({
+  path: {
+    nodeBalancerId: 1
+  }
+}),
+});
+```
+
+
+### `getNodeBalancerFirewallsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getNodeBalancerFirewallsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNodeBalancerFirewallsQueryKey({
+  path: {
+    nodeBalancerId: 1
+  }
+}),
+});
+```
+
+
+### `getNodeBalancerNodeQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getNodeBalancerNodeQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNodeBalancerNodeQueryKey({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1,
+    nodeId: "example"
+  }
+}),
+});
+```
+
+
+### `getNodeBalancerQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getNodeBalancerQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNodeBalancerQueryKey({
+  path: {
+    nodeBalancerId: 1
+  }
+}),
+});
+```
+
+
+### `getNodeBalancersInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getNodeBalancersInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNodeBalancersInfiniteQueryKey(),
+});
+```
+
+
+### `getNodeBalancersQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getNodeBalancersQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNodeBalancersQueryKey(),
+});
+```
+
+
+### `getNodeBalancerStatsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getNodeBalancerStatsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNodeBalancerStatsQueryKey({
+  path: {
+    nodeBalancerId: 1
+  }
+}),
+});
+```
+
+
+### `getNodeBalancerTypesQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getNodeBalancerTypesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNodeBalancerTypesQueryKey(),
+});
+```
+
+
+### `getNodeBalancerVpcConfigQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getNodeBalancerVpcConfigQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNodeBalancerVpcConfigQueryKey({
+  path: {
+    nodeBalancerId: 1,
+    nodeBalancerVpcConfigId: 1
+  }
+}),
+});
+```
+
+
+### `getNodeBalancerVpcsInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getNodeBalancerVpcsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNodeBalancerVpcsInfiniteQueryKey({
+  path: {
+    nodeBalancerId: 1
+  }
+}),
+});
+```
+
+
+### `getNodeBalancerVpcsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getNodeBalancerVpcsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNodeBalancerVpcsQueryKey({
+  path: {
+    nodeBalancerId: 1
+  }
+}),
+});
+```
+

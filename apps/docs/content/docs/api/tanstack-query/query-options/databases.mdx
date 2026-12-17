@@ -1,0 +1,365 @@
+---
+title: Databases
+description: Query options for Databases API operations.
+---
+
+### `getDatabasesEngineInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getDatabasesEngineInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getDatabasesEngineInfiniteOptions({
+  path: {
+    engineId: "example"
+  }
+}));
+```
+
+
+### `getDatabasesEngineOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesEngineOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesEngineOptions({
+  path: {
+    engineId: "example"
+  }
+}));
+```
+
+
+### `getDatabasesEnginesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getDatabasesEnginesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getDatabasesEnginesInfiniteOptions());
+```
+
+
+### `getDatabasesEnginesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesEnginesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesEnginesOptions());
+```
+
+
+### `getDatabasesInstancesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getDatabasesInstancesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getDatabasesInstancesInfiniteOptions());
+```
+
+
+### `getDatabasesInstancesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesInstancesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesInstancesOptions());
+```
+
+
+### `getDatabasesMysqlConfigOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesMysqlConfigOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesMysqlConfigOptions());
+```
+
+
+### `getDatabasesMysqlInstanceCredentialsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesMysqlInstanceCredentialsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesMysqlInstanceCredentialsOptions({
+  path: {
+    mysqlInstanceId: 1
+  }
+}));
+```
+
+
+### `getDatabasesMysqlInstanceOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesMysqlInstanceOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesMysqlInstanceOptions({
+  path: {
+    mysqlInstanceId: 1
+  }
+}));
+```
+
+
+### `getDatabasesMysqlInstancesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getDatabasesMysqlInstancesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getDatabasesMysqlInstancesInfiniteOptions());
+```
+
+
+### `getDatabasesMysqlInstancesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesMysqlInstancesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesMysqlInstancesOptions());
+```
+
+
+### `getDatabasesMysqlInstanceSslOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesMysqlInstanceSslOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesMysqlInstanceSslOptions({
+  path: {
+    mysqlInstanceId: 1
+  }
+}));
+```
+
+
+### `getDatabasesPostgresqlConfigOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesPostgresqlConfigOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesPostgresqlConfigOptions());
+```
+
+
+### `getDatabasesPostgreSqlConnPoolOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesPostgreSqlConnPoolOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesPostgreSqlConnPoolOptions({
+  path: {
+    postgresqlInstanceId: 1,
+    poolName: "example"
+  }
+}));
+```
+
+
+### `getDatabasesPostgreSqlConnPoolsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesPostgreSqlConnPoolsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesPostgreSqlConnPoolsOptions({
+  path: {
+    postgresqlInstanceId: 1
+  }
+}));
+```
+
+
+### `getDatabasesPostgreSqlInstanceCredentialsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesPostgreSqlInstanceCredentialsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesPostgreSqlInstanceCredentialsOptions({
+  path: {
+    postgresqlInstanceId: 1
+  }
+}));
+```
+
+
+### `getDatabasesPostgreSqlInstanceOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesPostgreSqlInstanceOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesPostgreSqlInstanceOptions({
+  path: {
+    postgresqlInstanceId: 1
+  }
+}));
+```
+
+
+### `getDatabasesPostgreSqlInstancesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getDatabasesPostgreSqlInstancesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getDatabasesPostgreSqlInstancesInfiniteOptions());
+```
+
+
+### `getDatabasesPostgreSqlInstancesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesPostgreSqlInstancesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesPostgreSqlInstancesOptions());
+```
+
+
+### `getDatabasesPostgresqlInstanceSslOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesPostgresqlInstanceSslOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesPostgresqlInstanceSslOptions({
+  path: {
+    postgresqlInstanceId: 1
+  }
+}));
+```
+
+
+### `getDatabasesTypeInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getDatabasesTypeInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getDatabasesTypeInfiniteOptions({
+  path: {
+    typeId: "example"
+  }
+}));
+```
+
+
+### `getDatabasesTypeOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesTypeOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesTypeOptions({
+  path: {
+    typeId: "example"
+  }
+}));
+```
+
+
+### `getDatabasesTypesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getDatabasesTypesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getDatabasesTypesInfiniteOptions());
+```
+
+
+### `getDatabasesTypesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesTypesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesTypesOptions());
+```
+
+
+### `getDatabasesValkeyConfigOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesValkeyConfigOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesValkeyConfigOptions());
+```
+
+
+### `getDatabasesValkeyInstanceCredentialsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesValkeyInstanceCredentialsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesValkeyInstanceCredentialsOptions({
+  path: {
+    valkeyInstanceId: 1
+  }
+}));
+```
+
+
+### `getDatabasesValkeyInstanceOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesValkeyInstanceOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesValkeyInstanceOptions({
+  path: {
+    valkeyInstanceId: 1
+  }
+}));
+```
+
+
+### `getDatabasesValkeyInstancesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getDatabasesValkeyInstancesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getDatabasesValkeyInstancesInfiniteOptions());
+```
+
+
+### `getDatabasesValkeyInstancesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesValkeyInstancesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesValkeyInstancesOptions());
+```
+
+
+### `getDatabasesValkeyInstanceSslOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDatabasesValkeyInstanceSslOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDatabasesValkeyInstanceSslOptions({
+  path: {
+    valkeyInstanceId: 1
+  }
+}));
+```
+

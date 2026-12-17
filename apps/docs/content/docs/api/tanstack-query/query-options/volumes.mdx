@@ -1,0 +1,128 @@
+---
+title: Volumes
+description: Query options for Volumes API operations.
+---
+
+### `getLinodeVolumesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getLinodeVolumesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getLinodeVolumesInfiniteOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getLinodeVolumesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeVolumesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeVolumesOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+
+### `getVolumeInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getVolumeInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getVolumeInfiniteOptions({
+  path: {
+    volumeId: 1
+  }
+}));
+```
+
+
+### `getVolumeOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getVolumeOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getVolumeOptions({
+  path: {
+    volumeId: 1
+  }
+}));
+```
+
+
+### `getVolumeQuotaOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getVolumeQuotaOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getVolumeQuotaOptions({
+  path: {
+    quotaId: "example"
+  }
+}));
+```
+
+
+### `getVolumeQuotasOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getVolumeQuotasOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getVolumeQuotasOptions());
+```
+
+
+### `getVolumeQuotaUsageOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getVolumeQuotaUsageOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getVolumeQuotaUsageOptions({
+  path: {
+    quotaId: "example"
+  }
+}));
+```
+
+
+### `getVolumesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getVolumesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getVolumesInfiniteOptions());
+```
+
+
+### `getVolumesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getVolumesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getVolumesOptions());
+```
+
+
+### `getVolumeTypesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getVolumeTypesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getVolumeTypesOptions());
+```
+

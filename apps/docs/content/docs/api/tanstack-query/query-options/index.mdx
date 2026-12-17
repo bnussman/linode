@@ -1,0 +1,19 @@
+---
+title: Query Options
+description: Query options for use with TanStack Query.
+---
+
+`@bnussman/linode-api` provides typesafe TanStack Query _query options_ for API operations.
+
+## Usage
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getProfileOptions } from '@bnussman/linode-api';
+
+const { data, error, isLoading } = useQuery(getProfileOptions());
+```
+
+## Reference
+
+<include>../../../../../src/components/api-query-options-reference-index.mdx</include>

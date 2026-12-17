@@ -1,0 +1,184 @@
+---
+title: Profile
+description: Query options for Profile API operations.
+---
+
+### `getDevicesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDevicesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDevicesOptions());
+```
+
+
+### `getPersonalAccessTokenOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getPersonalAccessTokenOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getPersonalAccessTokenOptions({
+  path: {
+    tokenId: 1
+  }
+}));
+```
+
+
+### `getPersonalAccessTokensOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getPersonalAccessTokensOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getPersonalAccessTokensOptions());
+```
+
+
+### `getProfileAppOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getProfileAppOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getProfileAppOptions({
+  path: {
+    appId: 1
+  }
+}));
+```
+
+
+### `getProfileAppsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getProfileAppsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getProfileAppsInfiniteOptions());
+```
+
+
+### `getProfileAppsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getProfileAppsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getProfileAppsOptions());
+```
+
+
+### `getProfileGrantsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getProfileGrantsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getProfileGrantsOptions());
+```
+
+
+### `getProfileLoginOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getProfileLoginOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getProfileLoginOptions({
+  path: {
+    loginId: 1
+  }
+}));
+```
+
+
+### `getProfileLoginsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getProfileLoginsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getProfileLoginsOptions());
+```
+
+
+### `getProfileOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getProfileOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getProfileOptions());
+```
+
+
+### `getSecurityQuestionsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getSecurityQuestionsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSecurityQuestionsOptions());
+```
+
+
+### `getSshKeyOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getSshKeyOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSshKeyOptions({
+  path: {
+    sshKeyId: 1
+  }
+}));
+```
+
+
+### `getSshKeysInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getSshKeysInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getSshKeysInfiniteOptions());
+```
+
+
+### `getSshKeysOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getSshKeysOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSshKeysOptions());
+```
+
+
+### `getTrustedDeviceOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getTrustedDeviceOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getTrustedDeviceOptions({
+  path: {
+    deviceId: 1
+  }
+}));
+```
+
+
+### `getUserPreferencesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getUserPreferencesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getUserPreferencesOptions());
+```
+

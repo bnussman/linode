@@ -1,0 +1,3037 @@
+---
+title: VPC
+description: TypeScript types for VPC API operations.
+---
+
+### `DeleteVpcData`
+
+```ts
+{
+    body?: never;
+    path: {
+        vpcId: number;
+    };
+    query?: never;
+    url: 'vpcs/{vpcId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89227](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89227)_
+
+### `DeleteVpcError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89260](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89260)_
+
+### `DeleteVpcErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89239](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89239)_
+
+### `DeleteVpcResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89271](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89271)_
+
+### `DeleteVpcResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89262](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89262)_
+
+### `DeleteVpcSubnetData`
+
+```ts
+{
+    body?: never;
+    path: {
+        vpcId: number;
+        vpcSubnetId: number;
+    };
+    query?: never;
+    url: 'vpcs/{vpcId}/subnets/{vpcSubnetId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:91598](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L91598)_
+
+### `DeleteVpcSubnetError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:91635](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L91635)_
+
+### `DeleteVpcSubnetErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:91614](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L91614)_
+
+### `DeleteVpcSubnetResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:91646](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L91646)_
+
+### `DeleteVpcSubnetResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:91637](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L91637)_
+
+### `GetVpcData`
+
+```ts
+{
+    body?: never;
+    path: {
+        vpcId: number;
+    };
+    query?: never;
+    url: 'vpcs/{vpcId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89273](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89273)_
+
+### `GetVpcError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89306](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89306)_
+
+### `GetVpcErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89285](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89285)_
+
+### `GetVpcIpsData`
+
+```ts
+{
+    body?: never;
+    path: {
+        vpcId: number;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'vpcs/{vpcId}/ips';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:90323](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L90323)_
+
+### `GetVpcIpsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:90365](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L90365)_
+
+### `GetVpcIpsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:90344](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L90344)_
+
+### `GetVpcIpsResponse`
+
+```ts
+{
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+} & {
+    data?: Array<{
+        readonly active: boolean;
+        readonly address: string | null;
+        readonly address_range: string | null;
+        readonly config_id: number | null;
+        readonly database_id: number | null;
+        readonly gateway: string | null;
+        readonly interface_id: number | null;
+        readonly linode_id: number | null;
+        readonly nat_1_1: string | null;
+        natgateway: {
+            addresses: Array<string>;
+            id: number;
+        } | null;
+        readonly nodebalancer_id: number | null;
+        readonly prefix: number | null;
+        readonly region: string;
+        subnet_id: number;
+        readonly subnet_mask: string;
+        readonly vpc_id: number;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:90463](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L90463)_
+
+### `GetVpcIpsResponses`
+
+```ts
+{
+    200: {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    } & {
+        data?: Array<{
+            readonly active: boolean;
+            readonly address: string | null;
+            readonly address_range: string | null;
+            readonly config_id: number | null;
+            readonly database_id: number | null;
+            readonly gateway: string | null;
+            readonly interface_id: number | null;
+            readonly linode_id: number | null;
+            readonly nat_1_1: string | null;
+            natgateway: {
+                addresses: Array<string>;
+                id: number;
+            } | null;
+            readonly nodebalancer_id: number | null;
+            readonly prefix: number | null;
+            readonly region: string;
+            subnet_id: number;
+            readonly subnet_mask: string;
+            readonly vpc_id: number;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:90367](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L90367)_
+
+### `GetVpcIpv6sData`
+
+```ts
+{
+    body?: never;
+    path: {
+        vpcId: number;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'vpcs/{vpcId}/ipv6s';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:90465](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L90465)_
+
+### `GetVpcIpv6sError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:90507](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L90507)_
+
+### `GetVpcIpv6sErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:90486](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L90486)_
+
+### `GetVpcIpv6sResponse`
+
+```ts
+{
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+} & {
+    data?: Array<{
+        readonly active: boolean;
+        readonly address: string | null;
+        readonly address_range: string | null;
+        readonly config_id: number | null;
+        readonly database_id: number;
+        readonly gateway: string | null;
+        readonly interface_id: number;
+        readonly ipv6_addresses: Array<{
+            readonly slaac_address: string;
+        }>;
+        readonly ipv6_is_public: boolean;
+        readonly ipv6_range: string;
+        readonly linode_id: number;
+        readonly nat_1_1: string;
+        readonly nodebalancer_id: number;
+        readonly prefix: number | null;
+        readonly region: string;
+        subnet_id: number;
+        readonly subnet_mask: string;
+        readonly vpc_id: number;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:90612](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L90612)_
+
+### `GetVpcIpv6sResponses`
+
+```ts
+{
+    200: {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    } & {
+        data?: Array<{
+            readonly active: boolean;
+            readonly address: string | null;
+            readonly address_range: string | null;
+            readonly config_id: number | null;
+            readonly database_id: number;
+            readonly gateway: string | null;
+            readonly interface_id: number;
+            readonly ipv6_addresses: Array<{
+                readonly slaac_address: string;
+            }>;
+            readonly ipv6_is_public: boolean;
+            readonly ipv6_range: string;
+            readonly linode_id: number;
+            readonly nat_1_1: string;
+            readonly nodebalancer_id: number;
+            readonly prefix: number | null;
+            readonly region: string;
+            subnet_id: number;
+            readonly subnet_mask: string;
+            readonly vpc_id: number;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:90509](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L90509)_
+
+### `GetVpcResponse`
+
+```ts
+{
+    readonly created: string;
+    description: string;
+    readonly id: number;
+    ipv4: Array<{
+        range: string;
+    }> | null;
+    ipv6: Array<{
+        allocation_range: string | null;
+        range: string;
+    }>;
+    label: string;
+    region: string;
+    subnets: Array<{
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }>;
+        }>;
+        readonly id: number;
+        ipv4: string;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        natgateway: {
+            readonly addresses?: Array<string>;
+            id: number;
+            readonly label?: string;
+        } | null;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    } | {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly id: number;
+        ipv6: Array<{
+            allocation_range: string;
+            range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+        }>;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    } | {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            } | null>;
+        }>;
+        readonly id: number;
+        ipv4: string;
+        ipv6: Array<{
+            allocation_range: string;
+            range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+        }>;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    }>;
+    readonly updated: string | null;
+    vpc_type: 'regular' | 'rdma';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89779](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89779)_
+
+### `GetVpcResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        description: string;
+        readonly id: number;
+        ipv4: Array<{
+            range: string;
+        }> | null;
+        ipv6: Array<{
+            allocation_range: string | null;
+            range: string;
+        }>;
+        label: string;
+        region: string;
+        subnets: Array<{
+            readonly created: string;
+            readonly databases: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }>;
+            }>;
+            readonly id: number;
+            ipv4: string;
+            label: string;
+            readonly linodes: Array<{
+                id: number;
+                interfaces: Array<{
+                    active: boolean;
+                    config_id: number | null;
+                    id: number;
+                }>;
+            }>;
+            natgateway: {
+                readonly addresses?: Array<string>;
+                id: number;
+                readonly label?: string;
+            } | null;
+            readonly nodebalancers: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly updated: string | null;
+            readonly vpc_type: 'regular' | 'rdma';
+        } | {
+            readonly created: string;
+            readonly databases: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly id: number;
+            ipv6: Array<{
+                allocation_range: string;
+                range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+            }>;
+            label: string;
+            readonly linodes: Array<{
+                id: number;
+                interfaces: Array<{
+                    active: boolean;
+                    config_id: number | null;
+                    id: number;
+                }>;
+            }>;
+            readonly nodebalancers: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly updated: string | null;
+            readonly vpc_type: 'regular' | 'rdma';
+        } | {
+            readonly created: string;
+            readonly databases: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                } | null>;
+            }>;
+            readonly id: number;
+            ipv4: string;
+            ipv6: Array<{
+                allocation_range: string;
+                range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+            }>;
+            label: string;
+            readonly linodes: Array<{
+                id: number;
+                interfaces: Array<{
+                    active: boolean;
+                    config_id: number | null;
+                    id: number;
+                }>;
+            }>;
+            readonly nodebalancers: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly updated: string | null;
+            readonly vpc_type: 'regular' | 'rdma';
+        }>;
+        readonly updated: string | null;
+        vpc_type: 'regular' | 'rdma';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89308](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89308)_
+
+### `GetVpcsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'vpcs';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87400](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87400)_
+
+### `GetVpcsDefaultRangesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'vpcs/default-ranges';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:88898](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L88898)_
+
+### `GetVpcsDefaultRangesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:88926](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L88926)_
+
+### `GetVpcsDefaultRangesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:88905](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L88905)_
+
+### `GetVpcsDefaultRangesResponse`
+
+```ts
+{
+    default_ipv4_ranges: Array<string>;
+    forbidden_ipv4_ranges: Array<string>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:88944](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L88944)_
+
+### `GetVpcsDefaultRangesResponses`
+
+```ts
+{
+    200: {
+        default_ipv4_ranges: Array<string>;
+        forbidden_ipv4_ranges: Array<string>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:88928](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L88928)_
+
+### `GetVpcsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87437](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87437)_
+
+### `GetVpcsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87416](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87416)_
+
+### `GetVpcsIpsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'vpcs/ips';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:88946](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L88946)_
+
+### `GetVpcsIpsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:88983](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L88983)_
+
+### `GetVpcsIpsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:88962](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L88962)_
+
+### `GetVpcsIpsResponse`
+
+```ts
+{
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+} & {
+    data?: Array<{
+        readonly active: boolean;
+        readonly address: string | null;
+        readonly address_range: string | null;
+        readonly config_id: number | null;
+        readonly database_id: number | null;
+        readonly gateway: string | null;
+        readonly interface_id: number | null;
+        readonly linode_id: number | null;
+        readonly nat_1_1: string | null;
+        natgateway: {
+            addresses: Array<string>;
+            id: number;
+        } | null;
+        readonly nodebalancer_id: number | null;
+        readonly prefix: number | null;
+        readonly region: string;
+        subnet_id: number;
+        readonly subnet_mask: string;
+        readonly vpc_id: number;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89081](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89081)_
+
+### `GetVpcsIpsResponses`
+
+```ts
+{
+    200: {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    } & {
+        data?: Array<{
+            readonly active: boolean;
+            readonly address: string | null;
+            readonly address_range: string | null;
+            readonly config_id: number | null;
+            readonly database_id: number | null;
+            readonly gateway: string | null;
+            readonly interface_id: number | null;
+            readonly linode_id: number | null;
+            readonly nat_1_1: string | null;
+            natgateway: {
+                addresses: Array<string>;
+                id: number;
+            } | null;
+            readonly nodebalancer_id: number | null;
+            readonly prefix: number | null;
+            readonly region: string;
+            subnet_id: number;
+            readonly subnet_mask: string;
+            readonly vpc_id: number;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:88985](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L88985)_
+
+### `GetVpcsIpv6sData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'vpcs/ipv6s';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89083](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89083)_
+
+### `GetVpcsIpv6sError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89120](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89120)_
+
+### `GetVpcsIpv6sErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89099](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89099)_
+
+### `GetVpcsIpv6sResponse`
+
+```ts
+{
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+} & {
+    data?: Array<{
+        readonly active: boolean;
+        readonly address: string | null;
+        readonly address_range: string | null;
+        readonly config_id: number | null;
+        readonly database_id: number;
+        readonly gateway: string | null;
+        readonly interface_id: number;
+        readonly ipv6_addresses: Array<{
+            readonly slaac_address: string;
+        }>;
+        readonly ipv6_is_public: boolean;
+        readonly ipv6_range: string;
+        readonly linode_id: number;
+        readonly nat_1_1: string;
+        readonly nodebalancer_id: number;
+        readonly prefix: number | null;
+        readonly region: string;
+        subnet_id: number;
+        readonly subnet_mask: string;
+        readonly vpc_id: number;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89225](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89225)_
+
+### `GetVpcsIpv6sResponses`
+
+```ts
+{
+    200: {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    } & {
+        data?: Array<{
+            readonly active: boolean;
+            readonly address: string | null;
+            readonly address_range: string | null;
+            readonly config_id: number | null;
+            readonly database_id: number;
+            readonly gateway: string | null;
+            readonly interface_id: number;
+            readonly ipv6_addresses: Array<{
+                readonly slaac_address: string;
+            }>;
+            readonly ipv6_is_public: boolean;
+            readonly ipv6_range: string;
+            readonly linode_id: number;
+            readonly nat_1_1: string;
+            readonly nodebalancer_id: number;
+            readonly prefix: number | null;
+            readonly region: string;
+            subnet_id: number;
+            readonly subnet_mask: string;
+            readonly vpc_id: number;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89122](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89122)_
+
+### `GetVpcsResponse`
+
+```ts
+{
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+} & {
+    data?: Array<{
+        readonly created: string;
+        description: string;
+        readonly id: number;
+        ipv4: Array<{
+            range: string;
+        }> | null;
+        ipv6: Array<{
+            allocation_range: string | null;
+            range: string;
+        }>;
+        label: string;
+        region: string;
+        subnets: Array<{
+            readonly created: string;
+            readonly databases: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }>;
+            }>;
+            readonly id: number;
+            ipv4: string;
+            label: string;
+            readonly linodes: Array<{
+                id: number;
+                interfaces: Array<{
+                    active: boolean;
+                    config_id: number | null;
+                    id: number;
+                }>;
+            }>;
+            natgateway: {
+                readonly addresses?: Array<string>;
+                id: number;
+                readonly label?: string;
+            } | null;
+            readonly nodebalancers: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly updated: string | null;
+            readonly vpc_type: 'regular' | 'rdma';
+        } | {
+            readonly created: string;
+            readonly databases: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly id: number;
+            ipv6: Array<{
+                allocation_range: string;
+                range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+            }>;
+            label: string;
+            readonly linodes: Array<{
+                id: number;
+                interfaces: Array<{
+                    active: boolean;
+                    config_id: number | null;
+                    id: number;
+                }>;
+            }>;
+            readonly nodebalancers: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly updated: string | null;
+            readonly vpc_type: 'regular' | 'rdma';
+        } | {
+            readonly created: string;
+            readonly databases: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                } | null>;
+            }>;
+            readonly id: number;
+            ipv4: string;
+            ipv6: Array<{
+                allocation_range: string;
+                range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+            }>;
+            label: string;
+            readonly linodes: Array<{
+                id: number;
+                interfaces: Array<{
+                    active: boolean;
+                    config_id: number | null;
+                    id: number;
+                }>;
+            }>;
+            readonly nodebalancers: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly updated: string | null;
+            readonly vpc_type: 'regular' | 'rdma';
+        }>;
+        readonly updated: string | null;
+        vpc_type: 'regular' | 'rdma';
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87925](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87925)_
+
+### `GetVpcsResponses`
+
+```ts
+{
+    200: {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    } & {
+        data?: Array<{
+            readonly created: string;
+            description: string;
+            readonly id: number;
+            ipv4: Array<{
+                range: string;
+            }> | null;
+            ipv6: Array<{
+                allocation_range: string | null;
+                range: string;
+            }>;
+            label: string;
+            region: string;
+            subnets: Array<{
+                readonly created: string;
+                readonly databases: Array<{
+                    id: number;
+                    ipv4_range: string;
+                    readonly ipv6_ranges: Array<{
+                        range: string;
+                    }>;
+                }>;
+                readonly id: number;
+                ipv4: string;
+                label: string;
+                readonly linodes: Array<{
+                    id: number;
+                    interfaces: Array<{
+                        active: boolean;
+                        config_id: number | null;
+                        id: number;
+                    }>;
+                }>;
+                natgateway: {
+                    readonly addresses?: Array<string>;
+                    id: number;
+                    readonly label?: string;
+                } | null;
+                readonly nodebalancers: Array<{
+                    id: number;
+                    ipv4_range: string;
+                    readonly ipv6_ranges: Array<{
+                        range: string;
+                    }> | null;
+                }>;
+                readonly updated: string | null;
+                readonly vpc_type: 'regular' | 'rdma';
+            } | {
+                readonly created: string;
+                readonly databases: Array<{
+                    id: number;
+                    ipv4_range: string;
+                    readonly ipv6_ranges: Array<{
+                        range: string;
+                    }> | null;
+                }>;
+                readonly id: number;
+                ipv6: Array<{
+                    allocation_range: string;
+                    range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+                }>;
+                label: string;
+                readonly linodes: Array<{
+                    id: number;
+                    interfaces: Array<{
+                        active: boolean;
+                        config_id: number | null;
+                        id: number;
+                    }>;
+                }>;
+                readonly nodebalancers: Array<{
+                    id: number;
+                    ipv4_range: string;
+                    readonly ipv6_ranges: Array<{
+                        range: string;
+                    }> | null;
+                }>;
+                readonly updated: string | null;
+                readonly vpc_type: 'regular' | 'rdma';
+            } | {
+                readonly created: string;
+                readonly databases: Array<{
+                    id: number;
+                    ipv4_range: string;
+                    readonly ipv6_ranges: Array<{
+                        range: string;
+                    } | null>;
+                }>;
+                readonly id: number;
+                ipv4: string;
+                ipv6: Array<{
+                    allocation_range: string;
+                    range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+                }>;
+                label: string;
+                readonly linodes: Array<{
+                    id: number;
+                    interfaces: Array<{
+                        active: boolean;
+                        config_id: number | null;
+                        id: number;
+                    }>;
+                }>;
+                readonly nodebalancers: Array<{
+                    id: number;
+                    ipv4_range: string;
+                    readonly ipv6_ranges: Array<{
+                        range: string;
+                    }> | null;
+                }>;
+                readonly updated: string | null;
+                readonly vpc_type: 'regular' | 'rdma';
+            }>;
+            readonly updated: string | null;
+            vpc_type: 'regular' | 'rdma';
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87439](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87439)_
+
+### `GetVpcSubnetData`
+
+```ts
+{
+    body?: never;
+    path: {
+        vpcId: number;
+        vpcSubnetId: number;
+    };
+    query?: never;
+    url: 'vpcs/{vpcId}/subnets/{vpcSubnetId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:91648](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L91648)_
+
+### `GetVpcSubnetError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:91685](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L91685)_
+
+### `GetVpcSubnetErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:91664](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L91664)_
+
+### `GetVpcSubnetResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly databases: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        }>;
+    }>;
+    readonly id: number;
+    ipv4: string;
+    label: string;
+    readonly linodes: Array<{
+        id: number;
+        interfaces: Array<{
+            active: boolean;
+            config_id: number | null;
+            id: number;
+        }>;
+    }>;
+    natgateway: {
+        readonly addresses?: Array<string>;
+        id: number;
+        readonly label?: string;
+    } | null;
+    readonly nodebalancers: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        }> | null;
+    }>;
+    readonly updated: string | null;
+    readonly vpc_type: 'regular' | 'rdma';
+} | {
+    readonly created: string;
+    readonly databases: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        }> | null;
+    }>;
+    readonly id: number;
+    ipv6: Array<{
+        allocation_range: string;
+        range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+    }>;
+    label: string;
+    readonly linodes: Array<{
+        id: number;
+        interfaces: Array<{
+            active: boolean;
+            config_id: number | null;
+            id: number;
+        }>;
+    }>;
+    readonly nodebalancers: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        }> | null;
+    }>;
+    readonly updated: string | null;
+    readonly vpc_type: 'regular' | 'rdma';
+} | {
+    readonly created: string;
+    readonly databases: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        } | null>;
+    }>;
+    readonly id: number;
+    ipv4: string;
+    ipv6: Array<{
+        allocation_range: string;
+        range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+    }>;
+    label: string;
+    readonly linodes: Array<{
+        id: number;
+        interfaces: Array<{
+            active: boolean;
+            config_id: number | null;
+            id: number;
+        }>;
+    }>;
+    readonly nodebalancers: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        }> | null;
+    }>;
+    readonly updated: string | null;
+    readonly vpc_type: 'regular' | 'rdma';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:92078](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L92078)_
+
+### `GetVpcSubnetResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }>;
+        }>;
+        readonly id: number;
+        ipv4: string;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        natgateway: {
+            readonly addresses?: Array<string>;
+            id: number;
+            readonly label?: string;
+        } | null;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    } | {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly id: number;
+        ipv6: Array<{
+            allocation_range: string;
+            range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+        }>;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    } | {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            } | null>;
+        }>;
+        readonly id: number;
+        ipv4: string;
+        ipv6: Array<{
+            allocation_range: string;
+            range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+        }>;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:91687](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L91687)_
+
+### `GetVpcSubnetsData`
+
+```ts
+{
+    body?: never;
+    path: {
+        vpcId: number;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'vpcs/{vpcId}/subnets';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:90614](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L90614)_
+
+### `GetVpcSubnetsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:90656](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L90656)_
+
+### `GetVpcSubnetsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:90635](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L90635)_
+
+### `GetVpcSubnetsResponse`
+
+```ts
+{
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+} & {
+    data?: Array<{
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }>;
+        }>;
+        readonly id: number;
+        ipv4: string;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        natgateway: {
+            readonly addresses?: Array<string>;
+            id: number;
+            readonly label?: string;
+        } | null;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    } | {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly id: number;
+        ipv6: Array<{
+            allocation_range: string;
+            range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+        }>;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    } | {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            } | null>;
+        }>;
+        readonly id: number;
+        ipv4: string;
+        ipv6: Array<{
+            allocation_range: string;
+            range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+        }>;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:91067](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L91067)_
+
+### `GetVpcSubnetsResponses`
+
+```ts
+{
+    200: {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    } & {
+        data?: Array<{
+            readonly created: string;
+            readonly databases: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }>;
+            }>;
+            readonly id: number;
+            ipv4: string;
+            label: string;
+            readonly linodes: Array<{
+                id: number;
+                interfaces: Array<{
+                    active: boolean;
+                    config_id: number | null;
+                    id: number;
+                }>;
+            }>;
+            natgateway: {
+                readonly addresses?: Array<string>;
+                id: number;
+                readonly label?: string;
+            } | null;
+            readonly nodebalancers: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly updated: string | null;
+            readonly vpc_type: 'regular' | 'rdma';
+        } | {
+            readonly created: string;
+            readonly databases: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly id: number;
+            ipv6: Array<{
+                allocation_range: string;
+                range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+            }>;
+            label: string;
+            readonly linodes: Array<{
+                id: number;
+                interfaces: Array<{
+                    active: boolean;
+                    config_id: number | null;
+                    id: number;
+                }>;
+            }>;
+            readonly nodebalancers: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly updated: string | null;
+            readonly vpc_type: 'regular' | 'rdma';
+        } | {
+            readonly created: string;
+            readonly databases: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                } | null>;
+            }>;
+            readonly id: number;
+            ipv4: string;
+            ipv6: Array<{
+                allocation_range: string;
+                range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+            }>;
+            label: string;
+            readonly linodes: Array<{
+                id: number;
+                interfaces: Array<{
+                    active: boolean;
+                    config_id: number | null;
+                    id: number;
+                }>;
+            }>;
+            readonly nodebalancers: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly updated: string | null;
+            readonly vpc_type: 'regular' | 'rdma';
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:90658](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L90658)_
+
+### `PostVpcData`
+
+```ts
+{
+    body: {
+        subnets?: {
+            [key: string]: unknown;
+        };
+    } & {
+        readonly created?: string;
+        description?: string;
+        readonly id?: number;
+        ipv4?: Array<{
+            range?: string;
+        }> | null;
+        ipv6?: Array<{
+            allocation_range?: string | null;
+            range?: string;
+        }>;
+        label?: string;
+        region?: string;
+        subnets?: Array<{
+            readonly created?: string;
+            readonly databases?: Array<{
+                id?: number;
+                ipv4_range?: string;
+                readonly ipv6_ranges?: Array<{
+                    range?: string;
+                }>;
+            }>;
+            readonly id?: number;
+            ipv4?: string;
+            label?: string;
+            readonly linodes?: Array<{
+                id?: number;
+                interfaces?: Array<{
+                    active?: boolean;
+                    config_id?: number | null;
+                    id?: number;
+                }>;
+            }>;
+            natgateway?: {
+                readonly addresses?: Array<string>;
+                id: number;
+                readonly label?: string;
+            } | null;
+            readonly nodebalancers?: Array<{
+                id?: number;
+                ipv4_range?: string;
+                readonly ipv6_ranges?: Array<{
+                    range?: string;
+                }> | null;
+            }>;
+            readonly updated?: string | null;
+            readonly vpc_type?: 'regular' | 'rdma';
+        } | {
+            readonly created?: string;
+            readonly databases?: Array<{
+                id?: number;
+                ipv4_range?: string;
+                readonly ipv6_ranges?: Array<{
+                    range?: string;
+                }> | null;
+            }>;
+            readonly id?: number;
+            ipv6?: Array<{
+                allocation_range?: string;
+                range?: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+            }>;
+            label?: string;
+            readonly linodes?: Array<{
+                id?: number;
+                interfaces?: Array<{
+                    active?: boolean;
+                    config_id?: number | null;
+                    id?: number;
+                }>;
+            }>;
+            readonly nodebalancers?: Array<{
+                id?: number;
+                ipv4_range?: string;
+                readonly ipv6_ranges?: Array<{
+                    range?: string;
+                }> | null;
+            }>;
+            readonly updated?: string | null;
+            readonly vpc_type?: 'regular' | 'rdma';
+        } | {
+            readonly created?: string;
+            readonly databases?: Array<{
+                id?: number;
+                ipv4_range?: string;
+                readonly ipv6_ranges?: Array<{
+                    range?: string;
+                } | null>;
+            }>;
+            readonly id?: number;
+            ipv4?: string;
+            ipv6?: Array<{
+                allocation_range?: string;
+                range?: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+            }>;
+            label?: string;
+            readonly linodes?: Array<{
+                id?: number;
+                interfaces?: Array<{
+                    active?: boolean;
+                    config_id?: number | null;
+                    id?: number;
+                }>;
+            }>;
+            readonly nodebalancers?: Array<{
+                id?: number;
+                ipv4_range?: string;
+                readonly ipv6_ranges?: Array<{
+                    range?: string;
+                }> | null;
+            }>;
+            readonly updated?: string | null;
+            readonly vpc_type?: 'regular' | 'rdma';
+        }>;
+        readonly updated?: string | null;
+        vpc_type?: 'regular' | 'rdma';
+    };
+    path?: never;
+    query?: never;
+    url: 'vpcs';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87927](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87927)_
+
+### `PostVpcError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:88423](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L88423)_
+
+### `PostVpcErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:88402](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L88402)_
+
+### `PostVpcResponse`
+
+```ts
+{
+    readonly created: string;
+    description: string;
+    readonly id: number;
+    ipv4: Array<{
+        range: string;
+    }> | null;
+    ipv6: Array<{
+        allocation_range: string | null;
+        range: string;
+    }>;
+    label: string;
+    region: string;
+    subnets: Array<{
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }>;
+        }>;
+        readonly id: number;
+        ipv4: string;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        natgateway: {
+            readonly addresses?: Array<string>;
+            id: number;
+            readonly label?: string;
+        } | null;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    } | {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly id: number;
+        ipv6: Array<{
+            allocation_range: string;
+            range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+        }>;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    } | {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            } | null>;
+        }>;
+        readonly id: number;
+        ipv4: string;
+        ipv6: Array<{
+            allocation_range: string;
+            range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+        }>;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    }>;
+    readonly updated: string | null;
+    vpc_type: 'regular' | 'rdma';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:88896](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L88896)_
+
+### `PostVpcResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        description: string;
+        readonly id: number;
+        ipv4: Array<{
+            range: string;
+        }> | null;
+        ipv6: Array<{
+            allocation_range: string | null;
+            range: string;
+        }>;
+        label: string;
+        region: string;
+        subnets: Array<{
+            readonly created: string;
+            readonly databases: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }>;
+            }>;
+            readonly id: number;
+            ipv4: string;
+            label: string;
+            readonly linodes: Array<{
+                id: number;
+                interfaces: Array<{
+                    active: boolean;
+                    config_id: number | null;
+                    id: number;
+                }>;
+            }>;
+            natgateway: {
+                readonly addresses?: Array<string>;
+                id: number;
+                readonly label?: string;
+            } | null;
+            readonly nodebalancers: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly updated: string | null;
+            readonly vpc_type: 'regular' | 'rdma';
+        } | {
+            readonly created: string;
+            readonly databases: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly id: number;
+            ipv6: Array<{
+                allocation_range: string;
+                range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+            }>;
+            label: string;
+            readonly linodes: Array<{
+                id: number;
+                interfaces: Array<{
+                    active: boolean;
+                    config_id: number | null;
+                    id: number;
+                }>;
+            }>;
+            readonly nodebalancers: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly updated: string | null;
+            readonly vpc_type: 'regular' | 'rdma';
+        } | {
+            readonly created: string;
+            readonly databases: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                } | null>;
+            }>;
+            readonly id: number;
+            ipv4: string;
+            ipv6: Array<{
+                allocation_range: string;
+                range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+            }>;
+            label: string;
+            readonly linodes: Array<{
+                id: number;
+                interfaces: Array<{
+                    active: boolean;
+                    config_id: number | null;
+                    id: number;
+                }>;
+            }>;
+            readonly nodebalancers: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly updated: string | null;
+            readonly vpc_type: 'regular' | 'rdma';
+        }>;
+        readonly updated: string | null;
+        vpc_type: 'regular' | 'rdma';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:88425](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L88425)_
+
+### `PostVpcSubnetData`
+
+```ts
+{
+    body: {
+        ipv4: string;
+        label: string;
+        natgateway?: number;
+    } | {
+        ipv6: Array<{
+            allocation_range?: string;
+            range?: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+        }>;
+        label: string;
+    } | {
+        ipv4: string;
+        ipv6: Array<{
+            allocation_range?: string;
+            range?: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+        }>;
+        label: string;
+    };
+    path: {
+        vpcId: number;
+    };
+    query?: never;
+    url: 'vpcs/{vpcId}/subnets';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:91069](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L91069)_
+
+### `PostVpcSubnetError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:91203](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L91203)_
+
+### `PostVpcSubnetErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:91182](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L91182)_
+
+### `PostVpcSubnetResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly databases: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        }>;
+    }>;
+    readonly id: number;
+    ipv4: string;
+    label: string;
+    readonly linodes: Array<{
+        id: number;
+        interfaces: Array<{
+            active: boolean;
+            config_id: number | null;
+            id: number;
+        }>;
+    }>;
+    natgateway: {
+        readonly addresses?: Array<string>;
+        id: number;
+        readonly label?: string;
+    } | null;
+    readonly nodebalancers: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        }> | null;
+    }>;
+    readonly updated: string | null;
+    readonly vpc_type: 'regular' | 'rdma';
+} | {
+    readonly created: string;
+    readonly databases: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        }> | null;
+    }>;
+    readonly id: number;
+    ipv6: Array<{
+        allocation_range: string;
+        range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+    }>;
+    label: string;
+    readonly linodes: Array<{
+        id: number;
+        interfaces: Array<{
+            active: boolean;
+            config_id: number | null;
+            id: number;
+        }>;
+    }>;
+    readonly nodebalancers: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        }> | null;
+    }>;
+    readonly updated: string | null;
+    readonly vpc_type: 'regular' | 'rdma';
+} | {
+    readonly created: string;
+    readonly databases: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        } | null>;
+    }>;
+    readonly id: number;
+    ipv4: string;
+    ipv6: Array<{
+        allocation_range: string;
+        range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+    }>;
+    label: string;
+    readonly linodes: Array<{
+        id: number;
+        interfaces: Array<{
+            active: boolean;
+            config_id: number | null;
+            id: number;
+        }>;
+    }>;
+    readonly nodebalancers: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        }> | null;
+    }>;
+    readonly updated: string | null;
+    readonly vpc_type: 'regular' | 'rdma';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:91596](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L91596)_
+
+### `PostVpcSubnetResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }>;
+        }>;
+        readonly id: number;
+        ipv4: string;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        natgateway: {
+            readonly addresses?: Array<string>;
+            id: number;
+            readonly label?: string;
+        } | null;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    } | {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly id: number;
+        ipv6: Array<{
+            allocation_range: string;
+            range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+        }>;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    } | {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            } | null>;
+        }>;
+        readonly id: number;
+        ipv4: string;
+        ipv6: Array<{
+            allocation_range: string;
+            range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+        }>;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:91205](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L91205)_
+
+### `PutVpcData`
+
+```ts
+{
+    body: {
+        description?: string;
+        ipv4?: Array<{
+            range?: string;
+        }> | null;
+        label?: string;
+    };
+    path: {
+        vpcId: number;
+    };
+    query?: never;
+    url: 'vpcs/{vpcId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89781](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89781)_
+
+### `PutVpcError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89848](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89848)_
+
+### `PutVpcErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89827](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89827)_
+
+### `PutVpcResponse`
+
+```ts
+{
+    readonly created: string;
+    description: string;
+    readonly id: number;
+    ipv4: Array<{
+        range: string;
+    }> | null;
+    ipv6: Array<{
+        allocation_range: string | null;
+        range: string;
+    }>;
+    label: string;
+    region: string;
+    subnets: Array<{
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }>;
+        }>;
+        readonly id: number;
+        ipv4: string;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        natgateway: {
+            readonly addresses?: Array<string>;
+            id: number;
+            readonly label?: string;
+        } | null;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    } | {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly id: number;
+        ipv6: Array<{
+            allocation_range: string;
+            range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+        }>;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    } | {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            } | null>;
+        }>;
+        readonly id: number;
+        ipv4: string;
+        ipv6: Array<{
+            allocation_range: string;
+            range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+        }>;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    }>;
+    readonly updated: string | null;
+    vpc_type: 'regular' | 'rdma';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:90321](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L90321)_
+
+### `PutVpcResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        description: string;
+        readonly id: number;
+        ipv4: Array<{
+            range: string;
+        }> | null;
+        ipv6: Array<{
+            allocation_range: string | null;
+            range: string;
+        }>;
+        label: string;
+        region: string;
+        subnets: Array<{
+            readonly created: string;
+            readonly databases: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }>;
+            }>;
+            readonly id: number;
+            ipv4: string;
+            label: string;
+            readonly linodes: Array<{
+                id: number;
+                interfaces: Array<{
+                    active: boolean;
+                    config_id: number | null;
+                    id: number;
+                }>;
+            }>;
+            natgateway: {
+                readonly addresses?: Array<string>;
+                id: number;
+                readonly label?: string;
+            } | null;
+            readonly nodebalancers: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly updated: string | null;
+            readonly vpc_type: 'regular' | 'rdma';
+        } | {
+            readonly created: string;
+            readonly databases: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly id: number;
+            ipv6: Array<{
+                allocation_range: string;
+                range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+            }>;
+            label: string;
+            readonly linodes: Array<{
+                id: number;
+                interfaces: Array<{
+                    active: boolean;
+                    config_id: number | null;
+                    id: number;
+                }>;
+            }>;
+            readonly nodebalancers: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly updated: string | null;
+            readonly vpc_type: 'regular' | 'rdma';
+        } | {
+            readonly created: string;
+            readonly databases: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                } | null>;
+            }>;
+            readonly id: number;
+            ipv4: string;
+            ipv6: Array<{
+                allocation_range: string;
+                range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+            }>;
+            label: string;
+            readonly linodes: Array<{
+                id: number;
+                interfaces: Array<{
+                    active: boolean;
+                    config_id: number | null;
+                    id: number;
+                }>;
+            }>;
+            readonly nodebalancers: Array<{
+                id: number;
+                ipv4_range: string;
+                readonly ipv6_ranges: Array<{
+                    range: string;
+                }> | null;
+            }>;
+            readonly updated: string | null;
+            readonly vpc_type: 'regular' | 'rdma';
+        }>;
+        readonly updated: string | null;
+        vpc_type: 'regular' | 'rdma';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:89850](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L89850)_
+
+### `PutVpcSubnetData`
+
+```ts
+{
+    body: {
+        label?: string;
+        natgateway?: number;
+    };
+    path: {
+        vpcId: number;
+        vpcSubnetId: number;
+    };
+    query?: never;
+    url: 'vpcs/{vpcId}/subnets/{vpcSubnetId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:92080](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L92080)_
+
+### `PutVpcSubnetError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:92132](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L92132)_
+
+### `PutVpcSubnetErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:92111](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L92111)_
+
+### `PutVpcSubnetResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly databases: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        }>;
+    }>;
+    readonly id: number;
+    ipv4: string;
+    label: string;
+    readonly linodes: Array<{
+        id: number;
+        interfaces: Array<{
+            active: boolean;
+            config_id: number | null;
+            id: number;
+        }>;
+    }>;
+    natgateway: {
+        readonly addresses?: Array<string>;
+        id: number;
+        readonly label?: string;
+    } | null;
+    readonly nodebalancers: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        }> | null;
+    }>;
+    readonly updated: string | null;
+    readonly vpc_type: 'regular' | 'rdma';
+} | {
+    readonly created: string;
+    readonly databases: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        }> | null;
+    }>;
+    readonly id: number;
+    ipv6: Array<{
+        allocation_range: string;
+        range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+    }>;
+    label: string;
+    readonly linodes: Array<{
+        id: number;
+        interfaces: Array<{
+            active: boolean;
+            config_id: number | null;
+            id: number;
+        }>;
+    }>;
+    readonly nodebalancers: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        }> | null;
+    }>;
+    readonly updated: string | null;
+    readonly vpc_type: 'regular' | 'rdma';
+} | {
+    readonly created: string;
+    readonly databases: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        } | null>;
+    }>;
+    readonly id: number;
+    ipv4: string;
+    ipv6: Array<{
+        allocation_range: string;
+        range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+    }>;
+    label: string;
+    readonly linodes: Array<{
+        id: number;
+        interfaces: Array<{
+            active: boolean;
+            config_id: number | null;
+            id: number;
+        }>;
+    }>;
+    readonly nodebalancers: Array<{
+        id: number;
+        ipv4_range: string;
+        readonly ipv6_ranges: Array<{
+            range: string;
+        }> | null;
+    }>;
+    readonly updated: string | null;
+    readonly vpc_type: 'regular' | 'rdma';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:92525](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L92525)_
+
+### `PutVpcSubnetResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }>;
+        }>;
+        readonly id: number;
+        ipv4: string;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        natgateway: {
+            readonly addresses?: Array<string>;
+            id: number;
+            readonly label?: string;
+        } | null;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    } | {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly id: number;
+        ipv6: Array<{
+            allocation_range: string;
+            range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+        }>;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    } | {
+        readonly created: string;
+        readonly databases: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            } | null>;
+        }>;
+        readonly id: number;
+        ipv4: string;
+        ipv6: Array<{
+            allocation_range: string;
+            range: 'auto' | '/56' | '/52' | '/53' | '/54' | '/55' | '/57' | '/58' | '/59' | '/60' | '/61' | '/62';
+        }>;
+        label: string;
+        readonly linodes: Array<{
+            id: number;
+            interfaces: Array<{
+                active: boolean;
+                config_id: number | null;
+                id: number;
+            }>;
+        }>;
+        readonly nodebalancers: Array<{
+            id: number;
+            ipv4_range: string;
+            readonly ipv6_ranges: Array<{
+                range: string;
+            }> | null;
+        }>;
+        readonly updated: string | null;
+        readonly vpc_type: 'regular' | 'rdma';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:92134](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L92134)_

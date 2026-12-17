@@ -1,0 +1,502 @@
+---
+title: Regions
+description: TypeScript types for Regions API operations.
+---
+
+### `GetRegionAvailabilityData`
+
+```ts
+{
+    body?: never;
+    path: {
+        regionId: string;
+    };
+    query?: never;
+    url: 'regions/{regionId}/availability';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84038](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84038)_
+
+### `GetRegionAvailabilityError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84071](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84071)_
+
+### `GetRegionAvailabilityErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84050](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84050)_
+
+### `GetRegionAvailabilityResponse`
+
+```ts
+{
+    available: boolean;
+    plan: string;
+    region: string;
+}[]
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84093](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84093)_
+
+### `GetRegionAvailabilityResponses`
+
+```ts
+{
+    200: Array<{
+        available: boolean;
+        plan: string;
+        region: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84073](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84073)_
+
+### `GetRegionData`
+
+```ts
+{
+    body?: never;
+    path: {
+        regionId: string;
+    };
+    query?: never;
+    url: 'regions/{regionId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83925](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83925)_
+
+### `GetRegionError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83958](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83958)_
+
+### `GetRegionErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83937](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83937)_
+
+### `GetRegionResponse`
+
+```ts
+{
+    capabilities: Array<string>;
+    country: string;
+    id: string;
+    label: string;
+    monitors: {
+        alerts: Array<string>;
+        metrics: Array<string>;
+    };
+    placement_group_limits: {
+        maximum_linodes_per_flexible_pg: number | null;
+        maximum_linodes_per_pg: number | null;
+        maximum_pgs_per_customer: number | null;
+    };
+    resolvers: {
+        ipv4: string;
+        ipv6: string;
+    };
+    site_type: 'core' | 'distributed';
+    status: 'ok' | 'outage';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84036](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84036)_
+
+### `GetRegionResponses`
+
+```ts
+{
+    200: {
+        capabilities: Array<string>;
+        country: string;
+        id: string;
+        label: string;
+        monitors: {
+            alerts: Array<string>;
+            metrics: Array<string>;
+        };
+        placement_group_limits: {
+            maximum_linodes_per_flexible_pg: number | null;
+            maximum_linodes_per_pg: number | null;
+            maximum_pgs_per_customer: number | null;
+        };
+        resolvers: {
+            ipv4: string;
+            ipv6: string;
+        };
+        site_type: 'core' | 'distributed';
+        status: 'ok' | 'outage';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83960](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83960)_
+
+### `GetRegionsAvailabilityData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'regions/availability';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83789](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83789)_
+
+### `GetRegionsAvailabilityError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83817](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83817)_
+
+### `GetRegionsAvailabilityErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83796](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83796)_
+
+### `GetRegionsAvailabilityResponse`
+
+```ts
+{
+    data: Array<{
+        available: boolean;
+        plan: string;
+        region: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83856](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83856)_
+
+### `GetRegionsAvailabilityResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            available: boolean;
+            plan: string;
+            region: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83819](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83819)_
+
+### `GetRegionsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'regions';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83664](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83664)_
+
+### `GetRegionsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83692](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83692)_
+
+### `GetRegionsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83671](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83671)_
+
+### `GetRegionsResponse`
+
+```ts
+{
+    data: Array<{
+        capabilities: Array<string>;
+        country: string;
+        id: string;
+        label: string;
+        monitors: {
+            alerts: Array<string>;
+            metrics: Array<string>;
+        };
+        placement_group_limits: {
+            maximum_linodes_per_flexible_pg: number | null;
+            maximum_linodes_per_pg: number | null;
+            maximum_pgs_per_customer: number | null;
+        };
+        resolvers: {
+            ipv4: string;
+            ipv6: string;
+        };
+        site_type: 'core' | 'distributed';
+        status: 'ok' | 'outage';
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83787](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83787)_
+
+### `GetRegionsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            capabilities: Array<string>;
+            country: string;
+            id: string;
+            label: string;
+            monitors: {
+                alerts: Array<string>;
+                metrics: Array<string>;
+            };
+            placement_group_limits: {
+                maximum_linodes_per_flexible_pg: number | null;
+                maximum_linodes_per_pg: number | null;
+                maximum_pgs_per_customer: number | null;
+            };
+            resolvers: {
+                ipv4: string;
+                ipv6: string;
+            };
+            site_type: 'core' | 'distributed';
+            status: 'ok' | 'outage';
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83694](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83694)_
+
+### `GetRegionsVpcAvailabilityData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'regions/vpc-availability';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83858](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83858)_
+
+### `GetRegionsVpcAvailabilityError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83886](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83886)_
+
+### `GetRegionsVpcAvailabilityErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83865](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83865)_
+
+### `GetRegionsVpcAvailabilityResponse`
+
+```ts
+{
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+} & {
+    data?: Array<{
+        available: boolean;
+        available_ipv6_prefix_lengths: Array<40 | 44 | 48 | 52 | 60>;
+        region: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83923](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83923)_
+
+### `GetRegionsVpcAvailabilityResponses`
+
+```ts
+{
+    200: {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    } & {
+        data?: Array<{
+            available: boolean;
+            available_ipv6_prefix_lengths: Array<40 | 44 | 48 | 52 | 60>;
+            region: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83888](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83888)_
+
+### `GetRegionVpcAvailabilityData`
+
+```ts
+{
+    body?: never;
+    path: {
+        regionId: string;
+    };
+    query?: never;
+    url: 'regions/{regionId}/vpc-availability';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84095](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84095)_
+
+### `GetRegionVpcAvailabilityError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84128](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84128)_
+
+### `GetRegionVpcAvailabilityErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84107](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84107)_
+
+### `GetRegionVpcAvailabilityResponses`
+
+```ts
+{
+    200: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84130](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84130)_
+
+### `RegionIdPath`
+
+The abbreviated value ("slug") for the applicable data center. Run the [List regions](https://techdocs.akamai.com/linode-api/reference/get-regions) operation to view the slug for each data center.
+
+```ts
+string
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:4648](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L4648)_

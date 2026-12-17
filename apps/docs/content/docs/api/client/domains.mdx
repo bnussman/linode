@@ -1,0 +1,462 @@
+---
+title: Domains
+description: API client functions for Domains.
+---
+
+### `getDomain`
+
+Get a domain
+
+This is a single domain that you have registered in DNS Manager. For this domain record to resolve, you must own the domain and point your registrar at Akamai Cloud's nameservers. Akamai Cloud does not act as a registrar.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `domain_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `domains:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDomain } from "@bnussman/linode-api";
+
+const data = await getDomain({
+  path: {
+    domainId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDomainRecord`
+
+Get a domain record
+
+View a single record on this domain.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `domain_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `domains:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDomainRecord } from "@bnussman/linode-api";
+
+const data = await getDomainRecord({
+  path: {
+    domainId: 1,
+    recordId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDomainRecords`
+
+List domain records
+
+Returns a paginated list of Records configured on a Domain in Linode's DNS Manager.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `domain_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `domains:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDomainRecords } from "@bnussman/linode-api";
+
+const data = await getDomainRecords({
+  path: {
+    domainId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDomains`
+
+List domains
+
+This is a collection of Domains that you have registered in Linode's DNS Manager.  Linode is not a registrar, and in order for these to work you must own the domains and point your registrar at Linode's nameservers.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `domain_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `domains:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDomains } from "@bnussman/linode-api";
+
+const data = await getDomains();
+
+console.log(data);
+```
+
+
+### `getDomainZone`
+
+Get a domain zone file
+
+Returns the zone file for the last rendered zone for the specified domain.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `domain_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `domains:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDomainZone } from "@bnussman/linode-api";
+
+const data = await getDomainZone({
+  path: {
+    domainId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postCloneDomain`
+
+Clone a domain
+
+Clones a domain and all associated DNS records from a domain that is registered in DNS manager.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `domain_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `domains:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postCloneDomain } from "@bnussman/linode-api";
+
+const data = await postCloneDomain({
+  path: {
+    domainId: 1
+  },
+  body: {
+    domain: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postDomain`
+
+Create a domain
+
+Adds a new domain to DNS Manager. You must own the domain before adding it here. Be sure to point your registrar to our nameservers. Akamai Cloud does not act as a registrar.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `account_domain_creator`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `domains:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postDomain } from "@bnussman/linode-api";
+
+const data = await postDomain({
+  body: {
+    domain: "example",
+    type: "master"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postDomainRecord`
+
+Create a domain record
+
+Adds a new domain record to the zonefile this domain represents.
+
+Each domain can have up to 12,000 active records.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `account_domain_creator`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `domains:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postDomainRecord } from "@bnussman/linode-api";
+
+const data = await postDomainRecord({
+  path: {
+    domainId: 1
+  },
+  body: {
+    type: "A"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postImportDomain`
+
+Import a domain
+
+Imports a domain zone from a remote nameserver. Your nameserver must allow zone transfers (AXFR) from the following IPs:
+
+- 96.126.114.97
+- 96.126.114.98
+- 2600:3c00::5e
+- 2600:3c00::5f
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `domain_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `domains:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postImportDomain } from "@bnussman/linode-api";
+
+const data = await postImportDomain({
+  body: {
+    domain: "example",
+    remote_nameserver: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `putDomain`
+
+Update a domain
+
+Update information about a domain in DNS Manager.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `domain_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `domains:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putDomain } from "@bnussman/linode-api";
+
+const data = await putDomain({
+  path: {
+    domainId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putDomainRecord`
+
+Update a domain record
+
+Updates a single record on this domain.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `domain_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `domains:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putDomainRecord } from "@bnussman/linode-api";
+
+const data = await putDomainRecord({
+  path: {
+    domainId: 1,
+    recordId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `deleteDomain`
+
+Delete a domain
+
+Deletes a domain from DNS Manager. The domain will be removed from our nameservers shortly after this operation completes. This also deletes all associated domain records.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `domain_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `domains:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteDomain } from "@bnussman/linode-api";
+
+const data = await deleteDomain({
+  path: {
+    domainId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteDomainRecord`
+
+Delete a domain record
+
+Deletes a Record on this Domain.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `domain_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `domains:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteDomainRecord } from "@bnussman/linode-api";
+
+const data = await deleteDomainRecord({
+  path: {
+    domainId: 1,
+    recordId: 1
+  }
+});
+
+console.log(data);
+```
+

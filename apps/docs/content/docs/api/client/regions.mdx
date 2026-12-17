@@ -1,0 +1,130 @@
+---
+title: Regions
+description: API client functions for Regions.
+---
+
+### `getRegion`
+
+Get a region
+
+Returns a single Region.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getRegion } from "@bnussman/linode-api";
+
+const data = await getRegion({
+  path: {
+    regionId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getRegionAvailability`
+
+Get a region's availability
+
+Returns availability data for a single Region.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getRegionAvailability } from "@bnussman/linode-api";
+
+const data = await getRegionAvailability({
+  path: {
+    regionId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getRegions`
+
+List regions
+
+Lists the regions available for Linode services. Not all services are guaranteed to be available in all regions.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getRegions } from "@bnussman/linode-api";
+
+const data = await getRegions();
+
+console.log(data);
+```
+
+
+### `getRegionsAvailability`
+
+List regions' availability
+
+Returns availability data for all regions.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getRegionsAvailability } from "@bnussman/linode-api";
+
+const data = await getRegionsAvailability();
+
+console.log(data);
+```
+
+
+### `getRegionsVpcAvailability`
+
+List regions' VPC availability
+
+Returns VPC availability data for all regions.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getRegionsVpcAvailability } from "@bnussman/linode-api";
+
+const data = await getRegionsVpcAvailability();
+
+console.log(data);
+```
+
+
+### `getRegionVpcAvailability`
+
+Get a region's VPC availability
+
+Returns VPC availability data for a single region.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getRegionVpcAvailability } from "@bnussman/linode-api";
+
+const data = await getRegionVpcAvailability({
+  path: {
+    regionId: "example"
+  }
+});
+
+console.log(data);
+```
+

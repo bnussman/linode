@@ -1,0 +1,1758 @@
+---
+title: Databases
+description: API client functions for Databases.
+---
+
+### `getDatabasesEngine`
+
+Get a Managed Databases engine
+
+Display information for a single Managed Databases engine type and version. Run the [List Managed Databases engines](https://techdocs.akamai.com/linode-api/reference/get-databases-engines) operation and store the `id` for the applicable database engine.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesEngine } from "@bnussman/linode-api";
+
+const data = await getDatabasesEngine({
+  path: {
+    engineId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDatabasesEngines`
+
+List Managed Databases engines
+
+Display all available Managed Databases engine types and versions. Use an engine's `id` to create a new Managed Databases instance.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesEngines } from "@bnussman/linode-api";
+
+const data = await getDatabasesEngines();
+
+console.log(data);
+```
+
+
+### `getDatabasesInstances`
+
+List Managed Databases
+
+Display information for all Managed Databases accessible to your user, regardless of engine type.
+
+>
+>
+> For more detailed information, you can list Managed Databases, based on the `engine`, [MySQL](https://techdocs.akamai.com/linode-api/reference/get-databases-mysql-instances), [PostgreSQL](https://techdocs.akamai.com/linode-api/reference/get-databases-postgre-sql-instances), or [Valkey](https://techdocs.akamai.com/linode-api/reference/get-databases-valkey-instances).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_mysql_database, view_postgresql_database, view_valkey_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesInstances } from "@bnussman/linode-api";
+
+const data = await getDatabasesInstances();
+
+console.log(data);
+```
+
+
+### `getDatabasesMysqlConfig`
+
+List MySQL Managed Database advanced parameters
+
+All advanced parameters you can apply to a MySQL Managed Database, via our partner [Aiven](https://aiven.io/docs/products/mysql/reference/advanced-params).
+
+>
+>
+> Aiven may offer other parameters, but Akamai Managed Databases only supports the ones listed in this operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesMysqlConfig } from "@bnussman/linode-api";
+
+const data = await getDatabasesMysqlConfig();
+
+console.log(data);
+```
+
+
+### `getDatabasesMysqlInstance`
+
+Get a MySQL Managed Database
+
+Display information for a single, accessible MySQL Managed Database.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_mysql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesMysqlInstance } from "@bnussman/linode-api";
+
+const data = await getDatabasesMysqlInstance({
+  path: {
+    mysqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDatabasesMysqlInstanceCredentials`
+
+Get MySQL Managed Database credentials
+
+Display the root username and password for an accessible MySQL Managed Database. The database's status can't be `suspended`.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_mysql_database_credential`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesMysqlInstanceCredentials } from "@bnussman/linode-api";
+
+const data = await getDatabasesMysqlInstanceCredentials({
+  path: {
+    mysqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDatabasesMysqlInstances`
+
+List MySQL Managed Databases
+
+Display all accessible MySQL Managed Databases.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_mysql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesMysqlInstances } from "@bnussman/linode-api";
+
+const data = await getDatabasesMysqlInstances();
+
+console.log(data);
+```
+
+
+### `getDatabasesMysqlInstanceSsl`
+
+Get a MySQL Managed Database SSL certificate
+
+Display the SSL CA certificate for an accessible MySQL Managed Database.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_mysql_database_cert`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesMysqlInstanceSsl } from "@bnussman/linode-api";
+
+const data = await getDatabasesMysqlInstanceSsl({
+  path: {
+    mysqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDatabasesPostgresqlConfig`
+
+List PostgreSQL Managed Database advanced parameters
+
+All advanced parameters you can apply to a PostgreSQL Managed Database, via our partner [Aiven](https://aiven.io/docs/products/postgresql/reference/advanced-params).
+
+>
+>
+> Aiven may offer other parameters, but Akamai Managed Databases only supports the ones listed in this operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesPostgresqlConfig } from "@bnussman/linode-api";
+
+const data = await getDatabasesPostgresqlConfig();
+
+console.log(data);
+```
+
+
+### `getDatabasesPostgreSqlConnPool`
+
+Get a PostgreSQL connection pool
+
+Returns a specific connection pool for a PostgreSQL Managed Database.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_postgresql_database_connection_pools`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesPostgreSqlConnPool } from "@bnussman/linode-api";
+
+const data = await getDatabasesPostgreSqlConnPool({
+  path: {
+    postgresqlInstanceId: 1,
+    poolName: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDatabasesPostgreSqlConnPools`
+
+List PostgreSQL connection pools
+
+View all of the PGBouncer connection pools for a specific PostgreSQL Managed Database. PGBouncer is an advanced configuration setting you can assign to your database, through our partner [Aiven](https://aiven.io/docs/products/postgresql/reference/advanced-params#pgbouncer).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_postgresql_database_connection_pools`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesPostgreSqlConnPools } from "@bnussman/linode-api";
+
+const data = await getDatabasesPostgreSqlConnPools({
+  path: {
+    postgresqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDatabasesPostgreSqlInstance`
+
+Get a PostgreSQL Managed Database
+
+Display information for a single, accessible PostgreSQL Managed Database.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_postgresql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesPostgreSqlInstance } from "@bnussman/linode-api";
+
+const data = await getDatabasesPostgreSqlInstance({
+  path: {
+    postgresqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDatabasesPostgreSqlInstanceCredentials`
+
+Get PostgreSQL Managed Database credentials
+
+Display the root username and password for an accessible PostgreSQL Managed Database. The database's status can't be `suspended`.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_postgresql_database_credential`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesPostgreSqlInstanceCredentials } from "@bnussman/linode-api";
+
+const data = await getDatabasesPostgreSqlInstanceCredentials({
+  path: {
+    postgresqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDatabasesPostgreSqlInstances`
+
+List PostgreSQL Managed Databases
+
+Display all accessible PostgreSQL Managed Databases.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_postgresql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesPostgreSqlInstances } from "@bnussman/linode-api";
+
+const data = await getDatabasesPostgreSqlInstances();
+
+console.log(data);
+```
+
+
+### `getDatabasesPostgresqlInstanceSsl`
+
+Get a PostgreSQL Managed Database SSL certificate
+
+Display the SSL CA certificate for an accessible PostgreSQL Managed Database. The database's status can't be `suspended`.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_postgresql_database_cert`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesPostgresqlInstanceSsl } from "@bnussman/linode-api";
+
+const data = await getDatabasesPostgresqlInstanceSsl({
+  path: {
+    postgresqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDatabasesType`
+
+Get a Managed Databases type
+
+Display the details of a single Managed Databases node type. The type and number of nodes determine the resources and price of a Managed Databases instance. Run the [List Managed Databases type](https://techdocs.akamai.com/linode-api/reference/get-databases-types) operation and store the `id` for the applicable database node type.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesType } from "@bnussman/linode-api";
+
+const data = await getDatabasesType({
+  path: {
+    typeId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDatabasesTypes`
+
+List Managed Databases types
+
+Display all Managed Databases node types. The type and number of nodes determine the resources and price of a Managed Databases instance. Each database can have one node type. With a high availability database, all nodes are deployed according to the chosen type.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDatabasesTypes } from "@bnussman/linode-api";
+
+const data = await getDatabasesTypes();
+
+console.log(data);
+```
+
+
+### `getDatabasesValkeyConfig`
+
+List Valkey Managed Database advanced parameters
+
+__Limited availability__ Lists all advanced parameters you can apply to a Valkey Managed Database, via our partner [Aiven](https://aiven.io/docs/products/valkey/reference/advanced-params).
+
+>
+>
+> Aiven may offer other parameters, but Akamai Managed Databases only supports the ones listed in this operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `database_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+
+
+```ts twoslash
+import { getDatabasesValkeyConfig } from "@bnussman/linode-api";
+
+const data = await getDatabasesValkeyConfig();
+
+console.log(data);
+```
+
+
+### `getDatabasesValkeyInstance`
+
+Get a Valkey Managed Database
+
+__Limited availability__ Displays information for a single, accessible Valkey Managed Database.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `database_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+
+
+```ts twoslash
+import { getDatabasesValkeyInstance } from "@bnussman/linode-api";
+
+const data = await getDatabasesValkeyInstance({
+  path: {
+    valkeyInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDatabasesValkeyInstanceCredentials`
+
+Get Valkey Managed Database credentials
+
+__Limited availability__ Displays the root username and password for an accessible Valkey Managed Database. The database's status can't be `suspended`.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `database_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+
+
+```ts twoslash
+import { getDatabasesValkeyInstanceCredentials } from "@bnussman/linode-api";
+
+const data = await getDatabasesValkeyInstanceCredentials({
+  path: {
+    valkeyInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getDatabasesValkeyInstances`
+
+List Valkey Managed Databases
+
+__Limited availability__ Display all accessible Valkey Managed Databases.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `database_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+
+
+```ts twoslash
+import { getDatabasesValkeyInstances } from "@bnussman/linode-api";
+
+const data = await getDatabasesValkeyInstances();
+
+console.log(data);
+```
+
+
+### `getDatabasesValkeyInstanceSsl`
+
+Get a Valkey Managed Database SSL certificate
+
+__Limited availability__ Displays the SSL CA certificate for an accessible Valkey Managed Database. The database's status can't be `suspended`.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `database_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_only`
+
+
+
+```ts twoslash
+import { getDatabasesValkeyInstanceSsl } from "@bnussman/linode-api";
+
+const data = await getDatabasesValkeyInstanceSsl({
+  path: {
+    valkeyInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postDatabasesMysqlInstanceCredentialsReset`
+
+Reset MySQL Managed Database credentials
+
+Reset the root password for a MySQL Managed Database. A new root password is randomly generated and accessible with the [Get MySQL Managed Database credentials](https://techdocs.akamai.com/linode-api/reference/get-databases-mysql-instance-credentials) operation.
+
+- The database's status can't be `suspended`.
+
+- It may take several seconds for credentials to reset.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `reset__mysql_database_credential`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postDatabasesMysqlInstanceCredentialsReset } from "@bnussman/linode-api";
+
+const data = await postDatabasesMysqlInstanceCredentialsReset({
+  path: {
+    mysqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postDatabasesMysqlInstancePatch`
+
+Patch a MySQL Managed Database
+
+Apply security patches and updates to the underlying operating system of the MySQL Managed Database. This function runs during regular maintenance windows, which you can configure with the [Update a managed MySQL database](https://techdocs.akamai.com/linode-api/reference/put-databases-mysql-instance) operation.
+
+- The database's status can't be `suspended`.
+
+- If your database cluster is configured with a single node, downtime occurs during maintenance updates. Consider upgrading to a [high availability](https://techdocs.akamai.com/cloud-computing/docs/aiven-database-clusters#high-availability) plan to avoid any maintenance downtime.
+
+- Major upgrades are optional until the service reaches end of service, and can be done in place.
+
+- A successful request triggers a `database_upgrade` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `patch_mysql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postDatabasesMysqlInstancePatch } from "@bnussman/linode-api";
+
+const data = await postDatabasesMysqlInstancePatch({
+  path: {
+    mysqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postDatabasesMysqlInstances`
+
+Create or restore a MySQL Managed Database
+
+**Provision a MySQL Managed Database**
+
+Use this operation to create a new MySQL Managed Database.
+
+- New instances can take 10 to 15 minutes to deploy.
+
+- When you create a new MySQL Managed Database, our partner [Aiven](https://aiven.io/docs/platform/concepts/cloud-security#data-encryption) automatically enables disk encryption on each cluster.
+
+- All Managed Databases include automatic, daily backups. Up to seven backups are automatically stored for each Managed Database, providing restore points for each day of the past week.
+
+- All Managed Databases include automatic updates, which apply security patches to the underlying operating system of the MySQL Managed Database. Configure the maintenance window for these updates with the [Update a managed MySQL database](https://techdocs.akamai.com/linode-api/reference/put-databases-mysql-instance) operation.
+
+- If your database cluster is configured with a single node, downtime occurs during maintenance updates. You should adjust the window to match a time that's the least disruptive to your application and users. Also consider upgrading to a [high availability](https://techdocs.akamai.com/cloud-computing/docs/aiven-database-clusters#high-availability) plan to avoid any maintenance downtime.
+
+- Major upgrades are optional until the service reaches end of service, and can be done in place.
+
+- A successful request triggers a `database_create` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+- You can create a MySQL Managed Database in a VPC using the `private_network` object in the request.
+
+>
+>
+> Currently, VPC subnets associated with Managed Database instances don't automatically block outbound connections outside the subnet. To limit network exposure, you should configure Cloud Firewall rules to explicitly deny outbound connections beyond the intended subnet. For more details on configuring rules, see the [Cloud Firewall](https://techdocs.akamai.com/cloud-computing/docs/cloud-firewall) documentation.
+
+**Restore a MySQL Managed Database**
+
+Include the `fork` object in the request to target a backed-up database. The only required value is `source`. If you provide other values, the forked cluster will use those settings. You can't change `engine`.
+
+>
+>
+> Restoring from a backup creates a second running cluster, which incurs billing. Delete the first cluster after the restore is complete, to avoid this billing.
+
+> There's a tutorial
+>
+> We offer an example API workflow you can follow to [restore a Managed Database backup](https://techdocs.akamai.com/linode-api/reference/restore-a-managed-database-backup).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_mysql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postDatabasesMysqlInstances } from "@bnussman/linode-api";
+
+const data = await postDatabasesMysqlInstances({
+  body: {
+    engine: "example",
+    label: "example",
+    region: "example",
+    type: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postDatabasesPostgreSqlConnPools`
+
+Create a PostgreSQL connection pool
+
+Configure PGBouncer connection pool settings, using our partner [Aiven's specification](https://aiven.io/docs/products/postgresql/reference/advanced-params#pgbouncer). You can only create a connection pool on an active cluster in an existing PostgreSQL Managed Database. Run the [List PostgreSQL Managed Databases](https://techdocs.akamai.com/linode-api/reference/get-databases-postgre-sql-instances) operation, locate the desired database, and verify its `status` is not `suspended`. Then store both its `id`, as your `postgresqlInstanceId`, and its `label`.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_postgresql_database_connection_pools`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postDatabasesPostgreSqlConnPools } from "@bnussman/linode-api";
+
+const data = await postDatabasesPostgreSqlConnPools({
+  path: {
+    postgresqlInstanceId: 1
+  },
+  body: {
+    label: "example",
+    mode: "session",
+    size: 1,
+    username: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postDatabasesPostgreSqlInstanceCredentialsReset`
+
+Reset PostgreSQL Managed Database credentials
+
+Reset the root password for a PostgreSQL Managed Database. A new root password is randomly generated and accessible with the [Get PostgreSQL Managed Database credentials](https://techdocs.akamai.com/linode-api/reference/get-databases-postgre-sql-instance-credentials) operation.
+
+- The database's status can't be `suspended`.
+
+- It may take several seconds for credentials to reset.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `reset_postgresql_database_credential`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postDatabasesPostgreSqlInstanceCredentialsReset } from "@bnussman/linode-api";
+
+const data = await postDatabasesPostgreSqlInstanceCredentialsReset({
+  path: {
+    postgresqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postDatabasesPostgreSqlInstancePatch`
+
+Patch a PostgreSQL Managed Database
+
+Apply security patches and updates to the underlying operating system of the PostgreSQL Managed Database. This function runs during regular maintenance windows, which you can configure with the [Update a managed PostgreSQL database](https://techdocs.akamai.com/linode-api/reference/put-databases-postgre-sql-instance) operation.
+
+- The database's status can't be `suspended`.
+
+- If your database cluster is configured with a single node, downtime occurs during maintenance updates. Consider upgrading to a [high availability](https://techdocs.akamai.com/cloud-computing/docs/aiven-database-clusters#high-availability) plan to avoid any maintenance downtime.
+
+- Major upgrades are optional until the service reaches end of service, and can be done in place.
+
+- A successful request triggers a `database_upgrade` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `patch_postgresql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postDatabasesPostgreSqlInstancePatch } from "@bnussman/linode-api";
+
+const data = await postDatabasesPostgreSqlInstancePatch({
+  path: {
+    postgresqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postDatabasesPostgreSqlInstances`
+
+Create or restore a PostgreSQL Managed Database
+
+**Provision a PostgreSQL Managed Database**
+
+Use this operation to create a new PostgreSQL Managed Database.
+
+- New instances can take 10 to 15 minutes to deploy.
+
+- When you create a new PostgreSQL Managed Database, our partner [Aiven](https://aiven.io/docs/platform/concepts/cloud-security#data-encryption) automatically enables disk encryption on each cluster.
+
+- All Managed Databases include automatic, daily backups. Up to seven backups are automatically stored for each Managed Database, providing restore points for each day of the past week.
+
+- All Managed Databases include automatic updates, which apply security patches to the underlying operating system of the PostgreSQL Managed Database. Configure the maintenance window for these updates with the [Update a managed PostgreSQL database](https://techdocs.akamai.com/linode-api/reference/put-databases-postgre-sql-instance) operation.
+
+- If your database cluster is configured with a single node, downtime occurs during maintenance updates. Adjust the window to match a time that's the least disruptive to your application and users. Also consider upgrading to a [high availability](https://techdocs.akamai.com/cloud-computing/docs/aiven-database-clusters#high-availability) plan to avoid any maintenance downtime.
+
+- Major upgrades are optional until the service reaches end of service, and can be done in place.
+
+- A successful request triggers a `database_create` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+- You can create a PostgreSQL Managed Database in a VPC using the `private_network` object in the request.
+
+>
+>
+> Currently, VPC subnets associated with Managed Database instances don't automatically block outbound connections outside the subnet. To limit network exposure, you should configure Cloud Firewall rules to explicitly deny outbound connections beyond the intended subnet. For more details on configuring rules, see the [Cloud Firewall](https://techdocs.akamai.com/cloud-computing/docs/cloud-firewall) documentation.
+
+**Restore a PostgreSQL Managed Database**
+
+Include the `fork` object in the request to target a backed-up database. The only required value is `source`. If you provide other values, the forked cluster will use those settings. You can't change `engine`.
+
+>
+>
+> Restoring from a backup creates a second running cluster, which incurs billing. Delete the first cluster after the restore is complete, to avoid this billing.
+
+> There's a tutorial
+>
+> We offer an example API workflow you can follow to [restore a Managed Database backup](https://techdocs.akamai.com/linode-api/reference/restore-a-managed-database-backup).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_postgresql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postDatabasesPostgreSqlInstances } from "@bnussman/linode-api";
+
+const data = await postDatabasesPostgreSqlInstances({
+  body: {
+    engine: "example",
+    label: "example",
+    region: "example",
+    type: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postDatabasesValkeyInstanceCredentialsReset`
+
+Reset Valkey Managed Database credentials
+
+__Limited availability__ Resets the root password for a Valkey Managed Database. A new root password is randomly generated and accessible with the [Get Valkey Managed Database credentials](https://techdocs.akamai.com/linode-api/reference/get-databases-valkey-instance-credentials) operation.
+
+- The database's status can't be `suspended`.
+
+- It may take several seconds for credentials to reset.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `database_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+
+
+```ts twoslash
+import { postDatabasesValkeyInstanceCredentialsReset } from "@bnussman/linode-api";
+
+const data = await postDatabasesValkeyInstanceCredentialsReset({
+  path: {
+    valkeyInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postDatabasesValkeyInstancePatch`
+
+Patch a Valkey Managed Database
+
+__Limited availability__ Applies security patches and updates to the underlying operating system of the Valkey Managed Database. This function runs during regular maintenance windows, which you can configure with the [Update a Valkey Managed Database](https://techdocs.akamai.com/linode-api/reference/put-databases-valkey-instance) operation.
+
+- The database's status can't be `suspended`.
+
+- If your database cluster is configured with a single node, downtime occurs during maintenance updates. Consider upgrading to a [high availability](https://techdocs.akamai.com/cloud-computing/docs/aiven-database-clusters#high-availability) plan to avoid any maintenance downtime.
+
+- Major upgrades are optional until the service reaches end of service, and can be done in place.
+
+- A successful request triggers a `database_upgrade` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `database_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+
+
+```ts twoslash
+import { postDatabasesValkeyInstancePatch } from "@bnussman/linode-api";
+
+const data = await postDatabasesValkeyInstancePatch({
+  path: {
+    valkeyInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postDatabasesValkeyInstances`
+
+Create or restore a Valkey Managed Database
+
+__Limited availability__ Creates or restores a Valkey Managed Database.
+
+- New instances can take 10 to 15 minutes to deploy.
+
+- When you create a new Valkey Managed Database, our partner [Aiven](https://aiven.io/docs/platform/concepts/cloud-security#data-encryption) automatically enables disk encryption on each cluster.
+
+- Valkey databases automatically back up data every 12 hours and support configurable data persistence using Redis Database Backup (RDB). To change the default 12 hours to 24 hours, set the `backup_hour` parameter in the `engine_config` object. It may take another backup cycle for the new backup time to be applied.
+
+- All Managed Databases include automatic updates, which apply security patches to the underlying operating system of the Valkey Managed Database. Configure the maintenance window for these updates with the [Update a Valkey Managed Database](https://techdocs.akamai.com/linode-api/reference/put-databases-valkey-instance) operation.
+
+- If your database cluster is configured with a single node, downtime occurs during maintenance updates. Adjust the window to match a time that's the least disruptive to your application and users. Also consider upgrading to a [high availability](https://techdocs.akamai.com/cloud-computing/docs/aiven-database-clusters#high-availability) plan to avoid any maintenance downtime.
+
+- Major upgrades are optional until the service reaches end of service, and can be done in place.
+
+- A successful request triggers a `database_create` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+- You can create a Valkey Managed Database in a VPC using the `private_network` object in the request.
+
+**Restore a Valkey Managed Database**
+
+Include the `fork` object in the request to target a backed-up database. The only required value is `source`. If you provide other values, the forked cluster will use those settings. You can't change `engine`.
+
+>
+>
+> Restoring from a backup creates a second running cluster, which incurs billing. Delete the first cluster after the restore is complete, to avoid this billing.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `account_database_creator`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+
+
+```ts twoslash
+import { postDatabasesValkeyInstances } from "@bnussman/linode-api";
+
+const data = await postDatabasesValkeyInstances({
+  body: {
+    engine: "example",
+    label: "example",
+    region: "example",
+    type: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `resumeDatabasesMysqlInstance`
+
+Resume a MySQL Managed Database
+
+Resume a suspended MySQL Managed Database from your account. This resumes billing for the cluster.
+
+- The database's status needs to be `suspended`.
+
+- A successful request triggers a `database_resume` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `resume_mysql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { resumeDatabasesMysqlInstance } from "@bnussman/linode-api";
+
+const data = await resumeDatabasesMysqlInstance({
+  path: {
+    mysqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `resumeDatabasesPostgreSqlInstance`
+
+Resume a PostgreSQL Managed Database
+
+Resume a suspended PostgreSQL Managed Database from your account. This resumes billing for the cluster.
+
+- The database's status needs to be `suspended`.
+
+- A successful request triggers a `database_resume` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `resume_postgresql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { resumeDatabasesPostgreSqlInstance } from "@bnussman/linode-api";
+
+const data = await resumeDatabasesPostgreSqlInstance({
+  path: {
+    postgresqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `resumeDatabasesValkeyInstance`
+
+Resume a Valkey Managed Database
+
+__Limited availability__ Resumes a suspended Valkey Managed Database from your account. This resumes billing for the cluster.
+
+- The database's status needs to be `suspended`.
+
+- A successful request triggers a `database_resume` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `resume_valkey_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+
+
+```ts twoslash
+import { resumeDatabasesValkeyInstance } from "@bnussman/linode-api";
+
+const data = await resumeDatabasesValkeyInstance({
+  path: {
+    valkeyInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `suspendDatabasesMysqlInstance`
+
+Suspend a MySQL Managed Database
+
+Suspend a MySQL Managed Database from your account, releasing idle resources and keeping only necessary data. All service data is lost if there are no backups available. This halts billing for the cluster.
+
+- Akamai deletes suspended clusters after 180 days.
+
+- A successful request triggers a `database_update` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `suspend_mysql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { suspendDatabasesMysqlInstance } from "@bnussman/linode-api";
+
+const data = await suspendDatabasesMysqlInstance({
+  path: {
+    mysqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `suspendDatabasesPostgreSqlInstance`
+
+Suspend a PostgreSQL Managed Database
+
+Suspend a PostgreSQL Managed Database from your account, releasing idle resources and keeping only necessary data. All service data is lost if there are no backups available. This halts billing for the cluster.
+
+- Akamai deletes suspended clusters after 180 days.
+
+- A successful request triggers a `database_suspend` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `suspend_postgresql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { suspendDatabasesPostgreSqlInstance } from "@bnussman/linode-api";
+
+const data = await suspendDatabasesPostgreSqlInstance({
+  path: {
+    postgresqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `suspendDatabasesValkeyInstance`
+
+Suspend a Valkey Managed Database
+
+__Limited availability__ Suspends a Valkey Managed Database from your account, releasing idle resources and keeping only necessary data. All service data is lost if there are no backups available. This halts billing for the cluster.
+
+- Akamai deletes suspended clusters after 180 days.
+
+- A successful request triggers a `database_suspend` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `suspend_valkey_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+
+
+```ts twoslash
+import { suspendDatabasesValkeyInstance } from "@bnussman/linode-api";
+
+const data = await suspendDatabasesValkeyInstance({
+  path: {
+    valkeyInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `putDatabasesMysqlInstance`
+
+Update a MySQL Managed Database
+
+Make changes to an existing MySQL Managed Database.
+
+- The database's status can't be `suspended`.
+
+- New values set in the `allow_list` overwrite existing values. To keep existing values, run the [List MySQL Managed Databases](https://techdocs.akamai.com/linode-api/reference/get-databases-mysql-instances) operation, store the `allow_list` addresses from the response, and include them with any new addresses in this operation.
+
+- Updates to your `allow_list` may take a short time to complete, making this operation inappropriate for rapid successive updates.
+
+- Also allows resizing the database cluster to a larger one.
+
+- All Managed Databases include automatic updates, which apply security patches to the underlying operating system of the Managed MySQL Database. Use the `updates` object in this operation to modify the maintenance window for these updates.
+
+- If your database cluster is configured with a single node, downtime occurs during maintenance updates. Use the `updates` object to adjust the window to match a time that's the least disruptive to your application and users. Also consider upgrading to a [high availability](https://techdocs.akamai.com/cloud-computing/docs/aiven-database-clusters#high-availability) plan to avoid any maintenance downtime.
+
+- Major upgrades are optional until the service reaches end of service, and can be done in place.
+
+- You can't update `engine_config` advanced parameter settings for a suspended database. You'll need to [resume](https://techdocs.akamai.com/linode-api/reference/resume-databases-mysql-instance) it first.
+
+- A successful request triggers a `database_update` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+- You can update an existing MySQL Managed Database to move it to a Virtual Private Cloud (VPC) using the `private_network` object in the request.
+
+>
+>
+> Currently, VPC subnets associated with Managed Database instances don't automatically block outbound connections outside the subnet. To limit network exposure, you should configure Cloud Firewall rules to explicitly deny outbound connections beyond the intended subnet. For more details on configuring rules, see the [Cloud Firewall](https://techdocs.akamai.com/cloud-computing/docs/cloud-firewall) documentation.
+
+- This operation is asynchronous. The 200 response body with the `provisioning` and `updating` status may contain legacy values.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_mysql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putDatabasesMysqlInstance } from "@bnussman/linode-api";
+
+const data = await putDatabasesMysqlInstance({
+  path: {
+    mysqlInstanceId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putDatabasesPostgreSqlConnPool`
+
+Update a PostgreSQL connection pool
+
+Update PGBouncer connection pool settings for a PostgreSQL Managed Database, using our partner [Aiven's specification](https://aiven.io/docs/products/postgresql/reference/advanced-params#pgbouncer).
+
+>
+>
+> This operation can cause sudden closure of an in-use connection pool.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_postgresql_database_connection_pools`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putDatabasesPostgreSqlConnPool } from "@bnussman/linode-api";
+
+const data = await putDatabasesPostgreSqlConnPool({
+  path: {
+    postgresqlInstanceId: 1,
+    poolName: "example"
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putDatabasesPostgreSqlInstance`
+
+Update a PostgreSQL Managed Database
+
+Make changes to an existing PostgreSQL Managed Database.
+
+- The database's status can't be `suspended`.
+
+- New values set in the `allow_list` overwrite existing values. To keep existing values, run the [List PostgreSQL Managed Databases](https://techdocs.akamai.com/linode-api/reference/get-databases-postgre-sql-instances) operation, store the `allow_list` addresses from the response, and include them with any new addresses in this operation.
+
+- Updates to your `allow_list` may take a short period of time to complete, making this operation inappropriate for rapid successive updates.
+
+- Also allows resizing the database cluster to a larger one.
+
+- All Managed Databases include automatic updates, which apply security patches to the underlying operating system of the Managed PostgreSQL Database. Use the `updates` object in this operation to modify the maintenance window for these updates.
+
+- If your database cluster is configured with a single node, downtime occurs during maintenance updates. Use the `updates` object to adjust the window to match a time that's the least disruptive to your application and users. Also consider upgrading to a [high availability](https://techdocs.akamai.com/cloud-computing/docs/aiven-database-clusters#high-availability) plan to avoid any maintenance downtime.
+
+- Major upgrades are optional until the service reaches end of service, and can be done in place.
+
+- You can't update `engine_config` advanced parameter settings for a suspended database. You'll need to [resume](https://techdocs.akamai.com/linode-api/reference/resume-databases-postgre-sql-instance) it first.
+
+- A successful request triggers a `database_update` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+- You can update an existing PostgreSQL Managed Database to move it to a Virtual Private Cloud (VPC) using the `private_network` object in the request.
+
+>
+>
+> Currently, VPC subnets associated with Managed Database instances don't automatically block outbound connections outside the subnet. To limit network exposure, you should configure Cloud Firewall rules to explicitly deny outbound connections beyond the intended subnet. For more details on configuring rules, see the [Cloud Firewall](https://techdocs.akamai.com/cloud-computing/docs/cloud-firewall) documentation.
+
+- This operation is asynchronous. The 200 response body with the `provisioning` and `updating` status may contain legacy values.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_postgresql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putDatabasesPostgreSqlInstance } from "@bnussman/linode-api";
+
+const data = await putDatabasesPostgreSqlInstance({
+  path: {
+    postgresqlInstanceId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putDatabasesValkeyInstance`
+
+Update a Valkey Managed Database
+
+__Limited availability__ Updates an existing Valkey Managed Database. All values added in the request body overwrite the current cluster settings. Remaining values don't change.
+
+- The database's status can't be `suspended`. This applies also to  `engine_config` advanced parameter settings for a suspended database. You need to [resume](https://techdocs.akamai.com/linode-api/reference/resume-databases-valkey-instance) it first.
+
+- Updates to your `allow_list` may take a short period of time to complete, making this operation inappropriate for rapid successive updates.
+
+- You can resize the database cluster to a larger one.
+
+- All Managed Databases include automatic updates, which apply security patches to the underlying operating system of the Managed Valkey Database. Use the `updates` object in this operation to modify the maintenance window for these updates.
+
+- If your database cluster is configured with a single node, downtime occurs during maintenance updates. Use the `updates` object to adjust the window to match a time that's the least disruptive to your application and users. Also consider upgrading to a [high availability](https://techdocs.akamai.com/cloud-computing/docs/aiven-database-clusters#high-availability) plan to avoid any maintenance downtime.
+
+- Major upgrades are optional until the service reaches end of service, and can be done in place.
+
+- A successful request triggers a `database_update` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+- You can update an existing Valkey Managed Database to move it to a Virtual Private Cloud (VPC) using the `private_network` object in the request.
+
+>
+>
+> Currently, VPC subnets associated with Managed Database instances don't automatically block outbound connections outside the subnet. To limit network exposure, you should configure Cloud Firewall rules to explicitly deny outbound connections beyond the intended subnet. For more details on configuring rules, see the [Cloud Firewall](https://techdocs.akamai.com/cloud-computing/docs/cloud-firewall) documentation.
+
+- This operation is asynchronous. The 200 response body with the `provisioning` and `updating` status may contain legacy values.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `database_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+
+
+```ts twoslash
+import { putDatabasesValkeyInstance } from "@bnussman/linode-api";
+
+const data = await putDatabasesValkeyInstance({
+  path: {
+    valkeyInstanceId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `deleteDatabasesMysqlInstance`
+
+Delete a MySQL Managed Database
+
+Deletes a MySQL Managed Database from your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_mysql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteDatabasesMysqlInstance } from "@bnussman/linode-api";
+
+const data = await deleteDatabasesMysqlInstance({
+  path: {
+    mysqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteDatabasesPostgreSqlConnPool`
+
+Delete a PostgreSQL connection pool
+
+Delete a specific connection pool from a PostgreSQL Managed Database.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_postgresql_database_connection_pools`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteDatabasesPostgreSqlConnPool } from "@bnussman/linode-api";
+
+const data = await deleteDatabasesPostgreSqlConnPool({
+  path: {
+    postgresqlInstanceId: 1,
+    poolName: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteDatabasesPostgreSqlInstance`
+
+Delete a PostgreSQL Managed Database
+
+Deletes a PostgreSQL Managed Database from your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_postgresql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteDatabasesPostgreSqlInstance } from "@bnussman/linode-api";
+
+const data = await deleteDatabasesPostgreSqlInstance({
+  path: {
+    postgresqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteDatabasesValkeyInstance`
+
+Delete a Valkey Managed Database
+
+__Limited availability__ Deletes a Valkey Managed Database from your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_valkey_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+
+
+```ts twoslash
+import { deleteDatabasesValkeyInstance } from "@bnussman/linode-api";
+
+const data = await deleteDatabasesValkeyInstance({
+  path: {
+    valkeyInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+

@@ -1,0 +1,191 @@
+---
+title: Kubernetes
+description: Query options for Kubernetes API operations.
+---
+
+### `getLkeClusterAclOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLkeClusterAclOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeClusterAclOptions({
+  path: {
+    clusterId: 1
+  }
+}));
+```
+
+
+### `getLkeClusterApiEndpointsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLkeClusterApiEndpointsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeClusterApiEndpointsOptions({
+  path: {
+    clusterId: 1
+  }
+}));
+```
+
+
+### `getLkeClusterDashboardOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLkeClusterDashboardOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeClusterDashboardOptions({
+  path: {
+    clusterId: 1
+  }
+}));
+```
+
+
+### `getLkeClusterKubeconfigOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLkeClusterKubeconfigOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeClusterKubeconfigOptions({
+  path: {
+    clusterId: 1
+  }
+}));
+```
+
+
+### `getLkeClusterNodeOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLkeClusterNodeOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeClusterNodeOptions({
+  path: {
+    clusterId: 1,
+    nodeId: "example"
+  }
+}));
+```
+
+
+### `getLkeClusterOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLkeClusterOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeClusterOptions({
+  path: {
+    clusterId: 1
+  }
+}));
+```
+
+
+### `getLkeClusterPoolsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLkeClusterPoolsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeClusterPoolsOptions({
+  path: {
+    clusterId: 1
+  }
+}));
+```
+
+
+### `getLkeClustersOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLkeClustersOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeClustersOptions());
+```
+
+
+### `getLkeNodePoolOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLkeNodePoolOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeNodePoolOptions({
+  path: {
+    clusterId: 1,
+    poolId: 1
+  }
+}));
+```
+
+
+### `getLkeTiersVersionOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLkeTiersVersionOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeTiersVersionOptions({
+  path: {
+    tier: "enterprise",
+    version: "example"
+  }
+}));
+```
+
+
+### `getLkeTiersVersionsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLkeTiersVersionsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeTiersVersionsOptions({
+  path: {
+    tier: "enterprise"
+  }
+}));
+```
+
+
+### `getLkeTypesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLkeTypesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeTypesOptions());
+```
+
+
+### `getLkeVersionOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLkeVersionOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeVersionOptions({
+  path: {
+    version: "example"
+  }
+}));
+```
+
+
+### `getLkeVersionsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getLkeVersionsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeVersionsOptions());
+```
+

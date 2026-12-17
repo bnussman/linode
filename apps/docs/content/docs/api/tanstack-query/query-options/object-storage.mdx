@@ -1,0 +1,260 @@
+---
+title: Object Storage
+description: Query options for Object Storage API operations.
+---
+
+### `getObjectStorageBucketAccessOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageBucketAccessOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageBucketAccessOptions({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+}));
+```
+
+
+### `getObjectStorageBucketAclOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageBucketAclOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageBucketAclOptions({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  },
+  query: {
+    name: "example"
+  }
+}));
+```
+
+
+### `getObjectStorageBucketContentOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageBucketContentOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageBucketContentOptions({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+}));
+```
+
+
+### `getObjectStorageBucketinClusterOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageBucketinClusterOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageBucketinClusterOptions({
+  path: {
+    regionId: "example"
+  }
+}));
+```
+
+
+### `getObjectStorageBucketOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageBucketOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageBucketOptions({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+}));
+```
+
+
+### `getObjectStorageBucketsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageBucketsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageBucketsOptions());
+```
+
+
+### `getObjectStorageClusterOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageClusterOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageClusterOptions({
+  path: {
+    clusterId: "example"
+  }
+}));
+```
+
+
+### `getObjectStorageClustersOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageClustersOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageClustersOptions());
+```
+
+
+### `getObjectStorageEndpointsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageEndpointsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageEndpointsOptions());
+```
+
+
+### `getObjectStorageGlobalQuotaOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageGlobalQuotaOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageGlobalQuotaOptions({
+  path: {
+    objGlobalQuotaId: "keys"
+  }
+}));
+```
+
+
+### `getObjectStorageGlobalQuotasOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageGlobalQuotasOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageGlobalQuotasOptions());
+```
+
+
+### `getObjectStorageGlobalQuotaUsageOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageGlobalQuotaUsageOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageGlobalQuotaUsageOptions({
+  path: {
+    objGlobalQuotaId: "keys"
+  }
+}));
+```
+
+
+### `getObjectStorageKeyOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageKeyOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageKeyOptions({
+  path: {
+    keyId: 1
+  }
+}));
+```
+
+
+### `getObjectStorageKeysOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageKeysOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageKeysOptions());
+```
+
+
+### `getObjectStorageQuotaOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageQuotaOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageQuotaOptions({
+  path: {
+    objQuotaId: "example"
+  }
+}));
+```
+
+
+### `getObjectStorageQuotasOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageQuotasOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageQuotasOptions());
+```
+
+
+### `getObjectStorageQuotaUsageOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageQuotaUsageOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageQuotaUsageOptions({
+  path: {
+    objQuotaId: "example"
+  }
+}));
+```
+
+
+### `getObjectStorageSslOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageSslOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageSslOptions({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+}));
+```
+
+
+### `getObjectStorageTransferOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageTransferOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageTransferOptions());
+```
+
+
+### `getObjectStorageTypesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getObjectStorageTypesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getObjectStorageTypesOptions());
+```
+

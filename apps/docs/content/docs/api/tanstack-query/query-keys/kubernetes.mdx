@@ -1,0 +1,247 @@
+---
+title: Kubernetes
+description: Query keys for Kubernetes API operations.
+---
+
+### `getLkeClusterAclQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLkeClusterAclQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLkeClusterAclQueryKey({
+  path: {
+    clusterId: 1
+  }
+}),
+});
+```
+
+
+### `getLkeClusterApiEndpointsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLkeClusterApiEndpointsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLkeClusterApiEndpointsQueryKey({
+  path: {
+    clusterId: 1
+  }
+}),
+});
+```
+
+
+### `getLkeClusterDashboardQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLkeClusterDashboardQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLkeClusterDashboardQueryKey({
+  path: {
+    clusterId: 1
+  }
+}),
+});
+```
+
+
+### `getLkeClusterKubeconfigQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLkeClusterKubeconfigQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLkeClusterKubeconfigQueryKey({
+  path: {
+    clusterId: 1
+  }
+}),
+});
+```
+
+
+### `getLkeClusterNodeQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLkeClusterNodeQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLkeClusterNodeQueryKey({
+  path: {
+    clusterId: 1,
+    nodeId: "example"
+  }
+}),
+});
+```
+
+
+### `getLkeClusterPoolsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLkeClusterPoolsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLkeClusterPoolsQueryKey({
+  path: {
+    clusterId: 1
+  }
+}),
+});
+```
+
+
+### `getLkeClusterQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLkeClusterQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLkeClusterQueryKey({
+  path: {
+    clusterId: 1
+  }
+}),
+});
+```
+
+
+### `getLkeClustersQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLkeClustersQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLkeClustersQueryKey(),
+});
+```
+
+
+### `getLkeNodePoolQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLkeNodePoolQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLkeNodePoolQueryKey({
+  path: {
+    clusterId: 1,
+    poolId: 1
+  }
+}),
+});
+```
+
+
+### `getLkeTiersVersionQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLkeTiersVersionQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLkeTiersVersionQueryKey({
+  path: {
+    tier: "enterprise",
+    version: "example"
+  }
+}),
+});
+```
+
+
+### `getLkeTiersVersionsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLkeTiersVersionsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLkeTiersVersionsQueryKey({
+  path: {
+    tier: "enterprise"
+  }
+}),
+});
+```
+
+
+### `getLkeTypesQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLkeTypesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLkeTypesQueryKey(),
+});
+```
+
+
+### `getLkeVersionQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLkeVersionQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLkeVersionQueryKey({
+  path: {
+    version: "example"
+  }
+}),
+});
+```
+
+
+### `getLkeVersionsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLkeVersionsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLkeVersionsQueryKey(),
+});
+```
+

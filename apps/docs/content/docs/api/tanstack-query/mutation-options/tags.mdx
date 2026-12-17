@@ -1,0 +1,24 @@
+---
+title: Tags
+description: Mutation options for Tags API operations.
+---
+
+### `deleteTagMutation`
+
+```ts twoslash
+import { useMutation } from '@tanstack/react-query';
+import { deleteTagMutation } from '@bnussman/linode-api';
+
+const { mutateAsync, isPending, error } = useMutation(deleteTagMutation());
+```
+
+
+### `postTagMutation`
+
+```ts twoslash
+import { useMutation } from '@tanstack/react-query';
+import { postTagMutation } from '@bnussman/linode-api';
+
+const { mutateAsync, isPending, error } = useMutation(postTagMutation());
+```
+

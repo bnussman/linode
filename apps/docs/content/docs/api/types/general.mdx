@@ -1,0 +1,644 @@
+---
+title: General
+description: TypeScript types for General API operations.
+---
+
+### `AddedEmptyObj`
+
+The API responds with an empty object.
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:207](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L207)_
+
+### `ApiVersionPath`
+
+Call either the `v4` URL, or `v4beta` for operations still in Beta.
+
+```ts
+"v4" | "v4beta"
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:4583](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L4583)_
+
+### `BetaId`
+
+The unique identifier for the Beta program.
+
+```ts
+string
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:4588](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L4588)_
+
+### `CreateClientConfig`
+
+The `createClientConfig()` function will be called on client initialization
+and the returned object will become the client's initial configuration.
+
+You may want to initialize your client this way instead of calling
+`setConfig()`. This is useful for example if you're using Next.js
+to ensure your client always has the correct values.
+
+```ts
+(override?: Config<ClientOptions & T>) => Config<Required<ClientOptions> & T>
+```
+
+_Source: [packages/api/src/generated/client.gen.ts:4](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/client.gen.ts#L4)_
+
+### `Description`
+
+__Read-only__ Additional details regarding the Beta program.
+
+```ts
+string | null
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:1475](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L1475)_
+
+### `Eeuid`
+
+The child account to look up. You can run the [List child accounts](https://techdocs.akamai.com/linode-api/reference/get-child-accounts) operation to find the applicable account and store its `euuid` as your `euuId`.
+
+```ts
+string
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:4593](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L4593)_
+
+### `Email`
+
+This user's email address. Akamai uses this address for account management communications.
+
+```ts
+string
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:1480](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L1480)_
+
+### `Ended`
+
+__Filterable__, __Read-only__ The date-time that the Beta program ended. A value of `null` indicates that the Beta program is ongoing.
+
+```ts
+string | null
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:1485](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L1485)_
+
+### `ErrorObject`
+
+An object for describing a single error that occurred during the processing of a request.
+
+```ts
+{
+    field: string;
+    reason: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:1551](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L1551)_
+
+### `Filter`
+
+A TypeScript type representing the Linode API v4 X-Filter header value
+
+```ts
+LinodeFilter[] | LinodeFilter
+```
+
+_Source: [packages/api/src/filter.ts:19](https://github.com/bnussman/linode/blob/main/packages/api/src/filter.ts#L19)_
+
+### `FilterConditionTypes`
+
+```ts
+FilterConditionTypes
+```
+
+_Source: [packages/api/src/filter.ts:1](https://github.com/bnussman/linode/blob/main/packages/api/src/filter.ts#L1)_
+
+### `GetProfileTfaOptionalUsersResponse`
+
+```ts
+{
+    data: Array<{
+        url: string;
+        username: string;
+    }>;
+    page: number;
+    pages: number;
+    results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:2002](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L2002)_
+
+### `GooglePayData`
+
+Google Pay
+
+Google Pay information.
+
+```ts
+{
+    readonly card_type: string;
+    readonly expiry: string;
+    readonly last_four: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:2030](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L2030)_
+
+### `Grant`
+
+Represents the level of access a restricted user has to a specific resource on the account.
+
+```ts
+{
+    id: number;
+    readonly label: string;
+    permissions: 'read_only' | 'read_write';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:2050](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L2050)_
+
+### `GrantWritable`
+
+Represents the level of access a restricted user has to a specific resource on the account.
+
+```ts
+{
+    id: number;
+    permissions: 'read_only' | 'read_write';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:4139](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L4139)_
+
+### `Label`
+
+__Filterable__, __Read-only__ The name of the Beta program.
+
+```ts
+string
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:2412](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L2412)_
+
+### `LastLogin`
+
+__Read-only__ Details on this user's last login attempt. Returned as `null` if this user hasn't attempted a login since it was created. You can run the [List user logins](https://techdocs.akamai.com/linode-api/reference/get-account-logins) operation for additional login information.
+
+```ts
+{
+    readonly login_datetime: string;
+    readonly status: 'successful' | 'failed';
+} | null
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:2417](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L2417)_
+
+### `LoginIdPath`
+
+The ID of the login object to access.
+
+```ts
+number
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:4613](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L4613)_
+
+### `OauthClient`
+
+A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
+
+```ts
+{
+    readonly id: string;
+    label: string;
+    public: boolean;
+    redirect_uri: string;
+    readonly secret: string;
+    readonly status: 'active' | 'disabled' | 'suspended';
+    readonly thumbnail_url: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:2609](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L2609)_
+
+### `OauthClientIdPath`
+
+The OAuth Client ID to look up.
+
+```ts
+string
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:4618](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L4618)_
+
+### `OauthClientWritable`
+
+A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
+
+```ts
+{
+    label: string;
+    public: boolean;
+    redirect_uri: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:4364](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L4364)_
+
+### `Options`
+
+```ts
+{
+    cache?: RequestCache;
+    credentials?: RequestCredentials;
+    integrity?: string;
+    keepalive?: boolean;
+    mode?: RequestMode;
+    priority?: RequestPriority;
+    redirect?: RequestRedirect;
+    referrer?: string;
+    referrerPolicy?: ReferrerPolicy;
+    signal?: AbortSignal | null;
+    window?: null;
+    auth?: ((auth: import("./client").Auth) => Promise<import("./core/auth.gen").AuthToken> | import("./core/auth.gen").AuthToken) | import("./core/auth.gen").AuthToken;
+    bodySerializer?: import("./core/bodySerializer.gen").BodySerializer | null;
+    headers?: RequestInit['headers'] | Record<string, string | number | boolean | (string | number | boolean)[] | null | undefined | unknown>;
+    method?: Uppercase<import("./core/types.gen").HttpMethod>;
+    querySerializer?: import("./core/bodySerializer.gen").QuerySerializer | import("./client").QuerySerializerOptions;
+    requestValidator?: (data: unknown) => Promise<unknown>;
+    responseTransformer?: (data: unknown) => Promise<unknown>;
+    responseValidator?: (data: unknown) => Promise<unknown>;
+    onRequest?: (url: string, init: RequestInit) => Promise<Request>;
+    onSseError?: (error: unknown) => void;
+    onSseEvent?: ((event: import("./core/serverSentEvents.gen").StreamEvent<TResponse>) => void) | undefined;
+    sseDefaultRetryDelay?: number;
+    sseMaxRetryAttempts?: number;
+    sseMaxRetryDelay?: number;
+    baseUrl?: unknown;
+    fetch?: typeof fetch;
+    next?: never;
+    parseAs?: 'arrayBuffer' | 'auto' | 'blob' | 'formData' | 'json' | 'stream' | 'text';
+    responseStyle?: import("./client").ResponseStyle;
+    throwOnError?: ThrowOnError | undefined;
+    security?: ReadonlyArray<import("./client").Auth>;
+} & ([
+    TData
+] extends [
+    never
+] ? unknown : Omit<TData, "url">) & {
+    client?: Client;
+    meta?: Record<string, unknown>;
+}
+```
+
+_Source: [packages/api/src/generated/sdk.gen.ts:5](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/sdk.gen.ts#L5)_
+
+### `Page`
+
+__Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
+
+```ts
+number
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:2643](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L2643)_
+
+### `PageOffset`
+
+The page of a collection to return.
+
+```ts
+number
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:4623](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L4623)_
+
+### `Pages`
+
+__Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
+
+```ts
+number
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:2648](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L2648)_
+
+### `PageSize`
+
+The number of items to return per page.
+
+```ts
+number
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:4628](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L4628)_
+
+### `PasswordCreated`
+
+__Read-only__ When this user's current password was created. You initially create a password during the account sign-up process, and you can update it using the [Reset Password](https://login.linode.com/forgot/password) webpage. Returned as `null` if this user doesn't have a password set.
+
+```ts
+string | null
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:2653](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L2653)_
+
+### `PaypalExecute`
+
+An object representing an execution of Payment to PayPal to capture the funds and credit your Linode Account.
+
+```ts
+{
+    payer_id: string;
+    payment_id: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:2944](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L2944)_
+
+### `Promotion`
+
+Promotions generally offer a set amount of credit that can be used toward your Linode services, and the promotion expires after a specified date. As well, a monthly cap on the promotional offer is set.
+
+Simply put, a promotion offers a certain amount of credit  month, until either the expiration date is passed, or until the total promotional credit is used, whichever comes first.
+
+```ts
+{
+    credit_monthly_cap: string;
+    credit_remaining: string;
+    description: string;
+    expire_dt: string;
+    image_url: string;
+    service_type: 'all' | 'backup' | 'blockstorage' | 'db_mysql' | 'ip_v4' | 'linode' | 'linode_disk' | 'linode_memory' | 'longview' | 'managed' | 'nodebalancer' | 'objectstorage' | 'placement_group' | 'transfer_tx';
+    summary: string;
+    this_month_credit_remaining: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:2982](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L2982)_
+
+### `PropertiesEntities`
+
+A collection of the services to include in this transfer request, separated by type.
+
+```ts
+{
+    linodes: Array<number>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3022](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3022)_
+
+### `PropertiesId`
+
+__Read-only__ The OAuth Client ID.  This is used to identify the client, and is a publicly known value (it is not a secret).
+
+```ts
+string
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3032](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3032)_
+
+### `PropertiesLabel`
+
+__Filterable__ The name of this application.  This will be presented to users when they are asked to grant it access to their Account.
+
+```ts
+string
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3037](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3037)_
+
+### `ProxyUserToken`
+
+The token generated manually for a child account so its proxy user can access the API and CLI without going through an OAuth login.
+
+```ts
+{
+    readonly created: string;
+    readonly expiry: string;
+    readonly id: number;
+    label: string;
+    readonly scopes: string;
+    readonly token: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3042](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3042)_
+
+### `ProxyUserTokenWritable`
+
+The token generated manually for a child account so its proxy user can access the API and CLI without going through an OAuth login.
+
+```ts
+{
+    label: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:4534](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L4534)_
+
+### `Public`
+
+__Filterable__ If this is a public or private OAuth Client.  Public clients have a slightly different authentication workflow than private clients.  See the [OAuth spec](https://oauth.net/2/) for more details.
+
+```ts
+boolean
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3072](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3072)_
+
+### `PutProfileTfaOptionalUsersRequest`
+
+The request data to modify which users can optionally use two-factor authentication (2FA) regardless of the account-level policy.
+
+```ts
+{
+    usernames: Array<string>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3077](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3077)_
+
+### `PutProfileTfaOptionalUsersResponse`
+
+```ts
+{
+    tfa_optional_users_count: number;
+    url: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3087](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3087)_
+
+### `QueryKey`
+
+```ts
+[
+    Pick<TOptions, "baseUrl" | "body" | "headers" | "path" | "query"> & {
+        _id: string;
+        _infinite?: boolean;
+        tags?: ReadonlyArray<string>;
+    }
+]
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7)_
+
+### `RedirectUri`
+
+The location a successful log in from [login.linode.com](https://login.linode.com) should be redirected to for this client.  The receiver of this redirect should be ready to accept an OAuth exchange code and finish the OAuth exchange.
+
+```ts
+string
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3098](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3098)_
+
+### `Restricted`
+
+Defines user access to account. If `false`, the user is assigned the `account_admin` role. If `true`, the user's access is limited to selected roles.
+
+```ts
+boolean
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3103](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3103)_
+
+### `Results`
+
+__Read-only__ The total number of results.
+
+```ts
+number
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3108](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3108)_
+
+### `Started`
+
+__Filterable__, __Read-only__ The start date-time of the Beta program.
+
+```ts
+string
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3181](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3181)_
+
+### `Status`
+
+__Read-only__ The status of this application, either `active` (default), `disabled`, or `suspended`.
+
+```ts
+"active" | "disabled" | "suspended"
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3186](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3186)_
+
+### `ThumbnailUrl`
+
+__Read-only__ The URL where this client's thumbnail may be viewed, or `null` if this client does not have a thumbnail set.
+
+```ts
+string | null
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3196](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3196)_
+
+### `TokenPathFaf66B58`
+
+The UUID of the Entity Transfer.
+
+```ts
+string
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:4658](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L4658)_
+
+### `VerifiedPhoneNumber`
+
+__Read-only__ The [verified](https://techdocs.akamai.com/linode-api/reference/post-profile-phone-number-verify) phone number for this user profile. Returned as `null` if the user doesn't have a verified phone number.
+
+```ts
+string | null
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3334](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3334)_
+
+### `XFilter`
+
+Specifies the `X-Filter` header JSON object's filtering and sort criteria.
+
+```ts
+{
+    [key: string]: string;
+} | {
+    '+and': Array<{
+        [key: string]: string;
+    }>;
+    '+contains': string;
+    '+gt': number;
+    '+gte': number;
+    '+lt': number;
+    '+lte': number;
+    '+neq': string;
+    '+or': Array<{
+        [key: string]: string;
+    }>;
+    '+order': 'asc' | 'desc';
+    '+order_by': string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3339](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3339)_
+
+### `XFilterCriteria`
+
+Simple filter
+
+Specify the name of the data field and the accompanying value.
+
+```ts
+{
+    [key: string]: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3391](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3391)_
+
+### `XFilterHeader`
+
+Specifies the `X-Filter` header JSON object's filtering and sort criteria.
+
+```ts
+{
+    [key: string]: string;
+} | {
+    '+and'?: Array<{
+        [key: string]: string;
+    }>;
+    '+contains'?: string;
+    '+gt'?: number;
+    '+gte'?: number;
+    '+lt'?: number;
+    '+lte'?: number;
+    '+neq'?: string;
+    '+or'?: Array<{
+        [key: string]: string;
+    }>;
+    '+order'?: 'asc' | 'desc';
+    '+order_by'?: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:4668](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L4668)_

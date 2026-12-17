@@ -1,0 +1,329 @@
+---
+title: Tags
+description: Zod schemas for Tags API operations.
+---
+
+### `deleteTagResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26718](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26718)_
+
+### `getTaggedObjectsResponseSchema`
+
+A paginated list of objects, organized by type, that have been tagged with the requested tag.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        data: z.ZodUnion<readonly [
+            z.ZodObject<{
+                alerts: z.ZodUnion<readonly [
+                    z.ZodObject<{
+                        cpu: z.ZodInt;
+                        io: z.ZodInt;
+                        network_in: z.ZodInt;
+                        network_out: z.ZodInt;
+                        system_alerts: z.ZodArray<z.ZodInt>;
+                        transfer_quota: z.ZodInt;
+                        user_alerts: z.ZodArray<z.ZodInt>;
+                    }, z.core.$strip>,
+                    z.ZodObject<{
+                        cpu: z.ZodInt;
+                        io: z.ZodInt;
+                        network_in: z.ZodInt;
+                        network_out: z.ZodInt;
+                        system_alerts: z.ZodArray<z.ZodInt>;
+                        transfer_quota: z.ZodInt;
+                        user_alerts: z.ZodArray<z.ZodInt>;
+                    }, z.core.$strip>
+                ]>;
+                backups: z.ZodObject<{
+                    available: z.ZodReadonly<z.ZodBoolean>;
+                    enabled: z.ZodReadonly<z.ZodBoolean>;
+                    last_successful: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+                    schedule: z.ZodObject<{
+                        day: z.ZodEnum<{
+                            Friday: "Friday";
+                            Monday: "Monday";
+                            Saturday: "Saturday";
+                            Scheduling: "Scheduling";
+                            Sunday: "Sunday";
+                            Thursday: "Thursday";
+                            Tuesday: "Tuesday";
+                            Wednesday: "Wednesday";
+                        }>;
+                        window: z.ZodEnum<{
+                            Scheduling: "Scheduling";
+                            W0: "W0";
+                            W10: "W10";
+                            W12: "W12";
+                            W14: "W14";
+                            W16: "W16";
+                            W18: "W18";
+                            W2: "W2";
+                            W20: "W20";
+                            W22: "W22";
+                            W4: "W4";
+                            W6: "W6";
+                            W8: "W8";
+                        }>;
+                    }, z.core.$strip>;
+                }, z.core.$strip>;
+                capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+                created: z.ZodReadonly<z.ZodString>;
+                disk_encryption: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+                    disabled: "disabled";
+                    enabled: "enabled";
+                }>>>;
+                group: z.ZodString;
+                has_user_data: z.ZodReadonly<z.ZodBoolean>;
+                host_uuid: z.ZodReadonly<z.ZodString>;
+                hypervisor: z.ZodReadonly<z.ZodEnum<{
+                    kvm: "kvm";
+                }>>;
+                id: z.ZodReadonly<z.ZodInt>;
+                image: z.ZodNullable<z.ZodString>;
+                interface_generation: z.ZodReadonly<z.ZodEnum<{
+                    legacy_config: "legacy_config";
+                    linode: "linode";
+                }>>;
+                ipv4: z.ZodReadonly<z.ZodArray<z.ZodIPv4>>;
+                ipv6: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+                label: z.ZodString;
+                lke_cluster_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+                locks: z.ZodArray<z.ZodEnum<{
+                    cannot_delete: "cannot_delete";
+                    cannot_delete_with_subresources: "cannot_delete_with_subresources";
+                }>>;
+                maintenance_policy: z.ZodReadonly<z.ZodEnum<{
+                    "linode/migrate": "linode/migrate";
+                    "linode/power_off_on": "linode/power_off_on";
+                }>>;
+                placement_group: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+                    id: z.ZodInt;
+                    label: z.ZodString;
+                    migrating_to: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+                    placement_group_policy: z.ZodEnum<{
+                        flexible: "flexible";
+                        strict: "strict";
+                    }>;
+                    placement_group_type: z.ZodReadonly<z.ZodEnum<{
+                        "anti_affinity:local": "anti_affinity:local";
+                    }>>;
+                }, z.core.$strip>>>;
+                region: z.ZodReadonly<z.ZodString>;
+                site_type: z.ZodReadonly<z.ZodEnum<{
+                    core: "core";
+                    distributed: "distributed";
+                }>>;
+                specs: z.ZodReadonly<z.ZodObject<{
+                    accelerated_devices: z.ZodReadonly<z.ZodInt>;
+                    disk: z.ZodReadonly<z.ZodInt>;
+                    gpus: z.ZodReadonly<z.ZodInt>;
+                    memory: z.ZodReadonly<z.ZodInt>;
+                    transfer: z.ZodReadonly<z.ZodInt>;
+                    vcpus: z.ZodReadonly<z.ZodInt>;
+                }, z.core.$strip>>;
+                status: z.ZodReadonly<z.ZodEnum<{
+                    billing_suspension: "billing_suspension";
+                    booting: "booting";
+                    busy: "busy";
+                    cloning: "cloning";
+                    deleting: "deleting";
+                    migrating: "migrating";
+                    offline: "offline";
+                    provisioning: "provisioning";
+                    rebooting: "rebooting";
+                    rebuilding: "rebuilding";
+                    restoring: "restoring";
+                    running: "running";
+                    shutting_down: "shutting_down";
+                    stopped: "stopped";
+                }>>;
+                tags: z.ZodArray<z.ZodString>;
+                type: z.ZodReadonly<z.ZodString>;
+                updated: z.ZodReadonly<z.ZodString>;
+                watchdog_enabled: z.ZodBoolean;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                axfr_ips: z.ZodArray<z.ZodString>;
+                description: z.ZodNullable<z.ZodString>;
+                domain: z.ZodString;
+                expire_sec: z.ZodDefault<z.ZodInt>;
+                group: z.ZodNullable<z.ZodString>;
+                id: z.ZodReadonly<z.ZodInt>;
+                master_ips: z.ZodArray<z.ZodString>;
+                refresh_sec: z.ZodDefault<z.ZodInt>;
+                retry_sec: z.ZodDefault<z.ZodInt>;
+                soa_email: z.ZodEmail;
+                status: z.ZodDefault<z.ZodEnum<{
+                    active: "active";
+                    disabled: "disabled";
+                }>>;
+                tags: z.ZodArray<z.ZodString>;
+                ttl_sec: z.ZodDefault<z.ZodInt>;
+                type: z.ZodEnum<{
+                    master: "master";
+                    slave: "slave";
+                }>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                created: z.ZodReadonly<z.ZodString>;
+                encryption: z.ZodReadonly<z.ZodEnum<{
+                    disabled: "disabled";
+                    enabled: "enabled";
+                }>>;
+                filesystem_path: z.ZodReadonly<z.ZodString>;
+                hardware_type: z.ZodReadonly<z.ZodEnum<{
+                    hdd: "hdd";
+                    nvme: "nvme";
+                }>>;
+                id: z.ZodReadonly<z.ZodInt>;
+                io_ready: z.ZodReadonly<z.ZodBoolean>;
+                label: z.ZodString;
+                linode_id: z.ZodNullable<z.ZodInt>;
+                linode_label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+                locks: z.ZodArray<z.ZodEnum<{
+                    cannot_delete: "cannot_delete";
+                    cannot_delete_with_subresources: "cannot_delete_with_subresources";
+                }>>;
+                region: z.ZodString;
+                size: z.ZodInt;
+                status: z.ZodReadonly<z.ZodEnum<{
+                    active: "active";
+                    creating: "creating";
+                    key_rotating: "key_rotating";
+                    resizing: "resizing";
+                }>>;
+                tags: z.ZodArray<z.ZodString>;
+                updated: z.ZodReadonly<z.ZodString>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                backend_connectivity: z.ZodReadonly<z.ZodString>;
+                backend_ipv6_prefix: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+                client_conn_throttle: z.ZodInt;
+                created: z.ZodReadonly<z.ZodString>;
+                hostname: z.ZodReadonly<z.ZodString>;
+                id: z.ZodReadonly<z.ZodInt>;
+                ipv4: z.ZodReadonly<z.ZodString>;
+                ipv6: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+                label: z.ZodString;
+                lke_cluster: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+                    id: z.ZodInt;
+                    label: z.ZodString;
+                    type: z.ZodReadonly<z.ZodString>;
+                    url: z.ZodString;
+                }, z.core.$strip>>>;
+                locks: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodEnum<{
+                    cannot_delete: "cannot_delete";
+                    cannot_delete_with_subresources: "cannot_delete_with_subresources";
+                }>>>>;
+                region: z.ZodReadonly<z.ZodString>;
+                tags: z.ZodArray<z.ZodString>;
+                transfer: z.ZodReadonly<z.ZodObject<{
+                    in: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+                    out: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+                    total: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+                }, z.core.$strip>>;
+                type: z.ZodReadonly<z.ZodEnum<{
+                    common: "common";
+                    premium: "premium";
+                }>>;
+                updated: z.ZodReadonly<z.ZodString>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                address: z.ZodReadonly<z.ZodString>;
+                assigned_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+                    id: z.ZodInt;
+                    label: z.ZodString;
+                    type: z.ZodEnum<{
+                        linode: "linode";
+                        natgateway: "natgateway";
+                        nodebalancer: "nodebalancer";
+                    }>;
+                    url: z.ZodString;
+                }, z.core.$strip>>>;
+                gateway: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+                interface_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+                linode_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+                prefix: z.ZodReadonly<z.ZodInt>;
+                public: z.ZodReadonly<z.ZodBoolean>;
+                rdns: z.ZodNullable<z.ZodString>;
+                region: z.ZodReadonly<z.ZodString>;
+                reserved: z.ZodReadonly<z.ZodBoolean>;
+                subnet_mask: z.ZodReadonly<z.ZodString>;
+                tags: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+                type: z.ZodReadonly<z.ZodEnum<{
+                    ipv4: "ipv4";
+                }>>;
+                vpc_nat_1_1: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+                    address: z.ZodIPv4;
+                    subnet_id: z.ZodInt;
+                    vpc_id: z.ZodReadonly<z.ZodInt>;
+                }, z.core.$strip>>>;
+            }, z.core.$strip>
+        ]>;
+        type: z.ZodEnum<{
+            domain: "domain";
+            linode: "linode";
+            nodebalancer: "nodebalancer";
+            reserved_ipv4_address: "reserved_ipv4_address";
+            volume: "volume";
+        }>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26732](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26732)_
+
+### `getTagsResponseSchema`
+
+A paginated list of tags.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        label: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26686](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26686)_
+
+### `postTagResponseSchema`
+
+A tag you've created to apply to objects on your account. Tags are for organizational purposes only.
+
+```ts
+z.ZodObject<{
+    label: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26707](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26707)_
+
+### `zPostTagBody`
+
+```ts
+z.ZodObject<{
+    domains: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+    label: z.ZodString;
+    linodes: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+    nodebalancers: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+    reserved_ipv4_addresses: z.ZodOptional<z.ZodArray<z.ZodIPv4>>;
+    volumes: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26695](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26695)_

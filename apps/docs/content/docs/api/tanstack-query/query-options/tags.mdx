@@ -1,0 +1,52 @@
+---
+title: Tags
+description: Query options for Tags API operations.
+---
+
+### `getTaggedObjectsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getTaggedObjectsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getTaggedObjectsInfiniteOptions({
+  path: {
+    tagLabel: "example"
+  }
+}));
+```
+
+
+### `getTaggedObjectsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getTaggedObjectsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getTaggedObjectsOptions({
+  path: {
+    tagLabel: "example"
+  }
+}));
+```
+
+
+### `getTagsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getTagsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getTagsInfiniteOptions());
+```
+
+
+### `getTagsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getTagsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getTagsOptions());
+```
+

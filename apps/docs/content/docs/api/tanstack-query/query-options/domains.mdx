@@ -1,0 +1,95 @@
+---
+title: Domains
+description: Query options for Domains API operations.
+---
+
+### `getDomainOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDomainOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDomainOptions({
+  path: {
+    domainId: 1
+  }
+}));
+```
+
+
+### `getDomainRecordOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDomainRecordOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDomainRecordOptions({
+  path: {
+    domainId: 1,
+    recordId: 1
+  }
+}));
+```
+
+
+### `getDomainRecordsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getDomainRecordsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getDomainRecordsInfiniteOptions({
+  path: {
+    domainId: 1
+  }
+}));
+```
+
+
+### `getDomainRecordsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDomainRecordsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDomainRecordsOptions({
+  path: {
+    domainId: 1
+  }
+}));
+```
+
+
+### `getDomainsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getDomainsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getDomainsInfiniteOptions());
+```
+
+
+### `getDomainsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDomainsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDomainsOptions());
+```
+
+
+### `getDomainZoneOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDomainZoneOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDomainZoneOptions({
+  path: {
+    domainId: "example"
+  }
+}));
+```
+

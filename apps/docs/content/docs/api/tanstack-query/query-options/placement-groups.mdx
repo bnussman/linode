@@ -1,0 +1,38 @@
+---
+title: Placement Groups
+description: Query options for Placement Groups API operations.
+---
+
+### `getPlacementGroupOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getPlacementGroupOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getPlacementGroupOptions({
+  path: {
+    groupId: 1
+  }
+}));
+```
+
+
+### `getPlacementGroupsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getPlacementGroupsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getPlacementGroupsInfiniteOptions());
+```
+
+
+### `getPlacementGroupsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getPlacementGroupsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getPlacementGroupsOptions());
+```
+

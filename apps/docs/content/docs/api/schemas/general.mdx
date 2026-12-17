@@ -1,0 +1,5404 @@
+---
+title: General
+description: Zod schemas for General API operations.
+---
+
+### `addedEmptyObjSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:93](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L93)_
+
+### `apiVersionPathSchema`
+
+Call either the `v4` URL, or `v4beta` for operations still in Beta.
+
+```ts
+z.ZodEnum<{
+    v4: "v4";
+    v4beta: "v4beta";
+}>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2338](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2338)_
+
+### `betaIdSchema`
+
+The unique identifier for the Beta program.
+
+```ts
+z.ZodString
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2343](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2343)_
+
+### `descriptionSchema`
+
+__Read-only__ Additional details regarding the Beta program.
+
+```ts
+z.ZodNullable<z.ZodReadonly<z.ZodString>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:565](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L565)_
+
+### `eeuidSchema`
+
+The child account to look up. You can run the [List child accounts](https://techdocs.akamai.com/linode-api/reference/get-child-accounts) operation to find the applicable account and store its `euuid` as your `euuId`.
+
+```ts
+z.ZodString
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2348](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2348)_
+
+### `emailSchema`
+
+This user's email address. Akamai uses this address for account management communications.
+
+```ts
+z.ZodEmail
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:570](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L570)_
+
+### `endedSchema`
+
+__Filterable__, __Read-only__ The date-time that the Beta program ended. A value of `null` indicates that the Beta program is ongoing.
+
+```ts
+z.ZodNullable<z.ZodReadonly<z.ZodString>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:575](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L575)_
+
+### `errorObjectSchema`
+
+An object for describing a single error that occurred during the processing of a request.
+
+```ts
+z.ZodObject<{
+    field: z.ZodString;
+    reason: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:609](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L609)_
+
+### `getProfileTfaOptionalUsersResponseSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        url: z.ZodURL;
+        username: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodInt;
+    pages: z.ZodInt;
+    results: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1206](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1206)_
+
+### `googlePayDataSchema`
+
+Google Pay
+
+Google Pay information.
+
+```ts
+z.ZodObject<{
+    card_type: z.ZodReadonly<z.ZodString>;
+    expiry: z.ZodReadonly<z.ZodString>;
+    last_four: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1221](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1221)_
+
+### `grantSchema`
+
+Represents the level of access a restricted user has to a specific resource on the account.
+
+```ts
+z.ZodObject<{
+    id: z.ZodInt;
+    label: z.ZodReadonly<z.ZodString>;
+    permissions: z.ZodEnum<{
+        read_only: "read_only";
+        read_write: "read_write";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1230](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1230)_
+
+### `grantWritableSchema`
+
+Represents the level of access a restricted user has to a specific resource on the account.
+
+```ts
+z.ZodObject<{
+    id: z.ZodInt;
+    permissions: z.ZodEnum<{
+        read_only: "read_only";
+        read_write: "read_write";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2169](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2169)_
+
+### `labelSchema`
+
+__Filterable__, __Read-only__ The name of the Beta program.
+
+```ts
+z.ZodReadonly<z.ZodString>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1346](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1346)_
+
+### `lastLoginSchema`
+
+__Read-only__ Details on this user's last login attempt. Returned as `null` if this user hasn't attempted a login since it was created. You can run the [List user logins](https://techdocs.akamai.com/linode-api/reference/get-account-logins) operation for additional login information.
+
+```ts
+z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+    login_datetime: z.ZodReadonly<z.ZodString>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        failed: "failed";
+        successful: "successful";
+    }>>;
+}, z.core.$strip>>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1351](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1351)_
+
+### `loginIdPathSchema`
+
+The ID of the login object to access.
+
+```ts
+z.ZodInt
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2368](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2368)_
+
+### `oauthClientIdPathSchema`
+
+The OAuth Client ID to look up.
+
+```ts
+z.ZodString
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2373](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2373)_
+
+### `oauthClientSchema`
+
+A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
+
+```ts
+z.ZodObject<{
+    id: z.ZodReadonly<z.ZodString>;
+    label: z.ZodString;
+    public: z.ZodDefault<z.ZodBoolean>;
+    redirect_uri: z.ZodString;
+    secret: z.ZodReadonly<z.ZodString>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+        suspended: "suspended";
+    }>>;
+    thumbnail_url: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1455](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1455)_
+
+### `oauthClientWritableSchema`
+
+A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
+
+```ts
+z.ZodObject<{
+    label: z.ZodString;
+    public: z.ZodDefault<z.ZodBoolean>;
+    redirect_uri: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2241](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2241)_
+
+### `pageOffsetSchema`
+
+The page of a collection to return.
+
+```ts
+z.ZodDefault<z.ZodInt>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2378](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2378)_
+
+### `pageSchema`
+
+__Read-only__ The current [page](https://techdocs.akamai.com/linode-api/reference/pagination).
+
+```ts
+z.ZodReadonly<z.ZodInt>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1472](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1472)_
+
+### `pageSizeSchema`
+
+The number of items to return per page.
+
+```ts
+z.ZodDefault<z.ZodInt>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2383](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2383)_
+
+### `pagesSchema`
+
+__Read-only__ The total number of [pages](https://techdocs.akamai.com/linode-api/reference/pagination).
+
+```ts
+z.ZodReadonly<z.ZodInt>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1477](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1477)_
+
+### `passwordCreatedSchema`
+
+__Read-only__ When this user's current password was created. You initially create a password during the account sign-up process, and you can update it using the [Reset Password](https://login.linode.com/forgot/password) webpage. Returned as `null` if this user doesn't have a password set.
+
+```ts
+z.ZodNullable<z.ZodReadonly<z.ZodString>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1482](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1482)_
+
+### `paypalExecuteSchema`
+
+An object representing an execution of Payment to PayPal to capture the funds and credit your Linode Account.
+
+```ts
+z.ZodObject<{
+    payer_id: z.ZodString;
+    payment_id: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1603](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1603)_
+
+### `promotionSchema`
+
+Promotions generally offer a set amount of credit that can be used toward your Linode services, and the promotion expires after a specified date. As well, a monthly cap on the promotional offer is set.
+
+Simply put, a promotion offers a certain amount of credit  month, until either the expiration date is passed, or until the total promotional credit is used, whichever comes first.
+
+```ts
+z.ZodObject<{
+    credit_monthly_cap: z.ZodString;
+    credit_remaining: z.ZodString;
+    description: z.ZodString;
+    expire_dt: z.ZodString;
+    image_url: z.ZodString;
+    service_type: z.ZodEnum<{
+        all: "all";
+        backup: "backup";
+        blockstorage: "blockstorage";
+        db_mysql: "db_mysql";
+        ip_v4: "ip_v4";
+        linode: "linode";
+        linode_disk: "linode_disk";
+        linode_memory: "linode_memory";
+        longview: "longview";
+        managed: "managed";
+        nodebalancer: "nodebalancer";
+        objectstorage: "objectstorage";
+        placement_group: "placement_group";
+        transfer_tx: "transfer_tx";
+    }>;
+    summary: z.ZodString;
+    this_month_credit_remaining: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1625](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1625)_
+
+### `propertiesEntitiesSchema`
+
+A collection of the services to include in this transfer request, separated by type.
+
+```ts
+z.ZodObject<{
+    linodes: z.ZodArray<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1654](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1654)_
+
+### `propertiesIdSchema`
+
+__Read-only__ The OAuth Client ID.  This is used to identify the client, and is a publicly known value (it is not a secret).
+
+```ts
+z.ZodReadonly<z.ZodString>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1661](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1661)_
+
+### `propertiesLabelSchema`
+
+__Filterable__ The name of this application.  This will be presented to users when they are asked to grant it access to their Account.
+
+```ts
+z.ZodString
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1666](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1666)_
+
+### `proxyUserTokenSchema`
+
+The token generated manually for a child account so its proxy user can access the API and CLI without going through an OAuth login.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    expiry: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    scopes: z.ZodReadonly<z.ZodString>;
+    token: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1671](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1671)_
+
+### `proxyUserTokenWritableSchema`
+
+The token generated manually for a child account so its proxy user can access the API and CLI without going through an OAuth login.
+
+```ts
+z.ZodObject<{
+    label: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2310](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2310)_
+
+### `publicSchema`
+
+__Filterable__ If this is a public or private OAuth Client.  Public clients have a slightly different authentication workflow than private clients.  See the [OAuth spec](https://oauth.net/2/) for more details.
+
+```ts
+z.ZodDefault<z.ZodBoolean>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1683](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1683)_
+
+### `putProfileTfaOptionalUsersRequestSchema`
+
+The request data to modify which users can optionally use two-factor authentication (2FA) regardless of the account-level policy.
+
+```ts
+z.ZodObject<{
+    usernames: z.ZodArray<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1688](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1688)_
+
+### `putProfileTfaOptionalUsersResponseSchema`
+
+```ts
+z.ZodObject<{
+    tfa_optional_users_count: z.ZodInt;
+    url: z.ZodURL;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1692](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1692)_
+
+### `redirectUriSchema`
+
+The location a successful log in from [login.linode.com](https://login.linode.com) should be redirected to for this client.  The receiver of this redirect should be ready to accept an OAuth exchange code and finish the OAuth exchange.
+
+```ts
+z.ZodString
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1700](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1700)_
+
+### `restrictedSchema`
+
+Defines user access to account. If `false`, the user is assigned the `account_admin` role. If `true`, the user's access is limited to selected roles.
+
+```ts
+z.ZodBoolean
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1705](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1705)_
+
+### `resultsSchema`
+
+__Read-only__ The total number of results.
+
+```ts
+z.ZodReadonly<z.ZodInt>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1710](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1710)_
+
+### `startedSchema`
+
+__Filterable__, __Read-only__ The start date-time of the Beta program.
+
+```ts
+z.ZodReadonly<z.ZodString>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1753](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1753)_
+
+### `statusSchema`
+
+__Read-only__ The status of this application, either `active` (default), `disabled`, or `suspended`.
+
+```ts
+z.ZodReadonly<z.ZodEnum<{
+    active: "active";
+    disabled: "disabled";
+    suspended: "suspended";
+}>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1758](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1758)_
+
+### `thumbnailUrlSchema`
+
+__Read-only__ The URL where this client's thumbnail may be viewed, or `null` if this client does not have a thumbnail set.
+
+```ts
+z.ZodNullable<z.ZodReadonly<z.ZodString>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1772](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1772)_
+
+### `tokenPathFaf66B58Schema`
+
+The UUID of the Entity Transfer.
+
+```ts
+z.ZodUUID
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2413](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2413)_
+
+### `verifiedPhoneNumberSchema`
+
+__Read-only__ The [verified](https://techdocs.akamai.com/linode-api/reference/post-profile-phone-number-verify) phone number for this user profile. Returned as `null` if the user doesn't have a verified phone number.
+
+```ts
+z.ZodNullable<z.ZodReadonly<z.ZodString>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1835](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1835)_
+
+### `xFilterCriteriaSchema`
+
+Simple filter
+
+Specify the name of the data field and the accompanying value.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodString>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1861](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1861)_
+
+### `xFilterHeaderSchema`
+
+Specifies the `X-Filter` header JSON object's filtering and sort criteria.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodRecord<z.ZodString, z.ZodString>,
+    z.ZodObject<{
+        '+and': z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodString>>>;
+        '+contains': z.ZodOptional<z.ZodString>;
+        '+gt': z.ZodOptional<z.ZodNumber>;
+        '+gte': z.ZodOptional<z.ZodNumber>;
+        '+lt': z.ZodOptional<z.ZodNumber>;
+        '+lte': z.ZodOptional<z.ZodNumber>;
+        '+neq': z.ZodOptional<z.ZodString>;
+        '+or': z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodString>>>;
+        '+order': z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            asc: "asc";
+            desc: "desc";
+        }>>>;
+        '+order_by': z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2423](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2423)_
+
+### `xFilterSchema`
+
+Specifies the `X-Filter` header JSON object's filtering and sort criteria.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodRecord<z.ZodString, z.ZodString>,
+    z.ZodObject<{
+        '+and': z.ZodArray<z.ZodRecord<z.ZodString, z.ZodString>>;
+        '+contains': z.ZodString;
+        '+gt': z.ZodNumber;
+        '+gte': z.ZodNumber;
+        '+lt': z.ZodNumber;
+        '+lte': z.ZodNumber;
+        '+neq': z.ZodString;
+        '+or': z.ZodArray<z.ZodRecord<z.ZodString, z.ZodString>>;
+        '+order': z.ZodDefault<z.ZodEnum<{
+            asc: "asc";
+            desc: "desc";
+        }>>;
+        '+order_by': z.ZodString;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1840](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1840)_
+
+### `zDeleteAlertDefinitionPath`
+
+```ts
+z.ZodObject<{
+    serviceType: z.ZodString;
+    alertId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:18353](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L18353)_
+
+### `zDeleteClientPath`
+
+```ts
+z.ZodObject<{
+    clientId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3798](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3798)_
+
+### `zDeleteDatabasesMysqlInstancePath`
+
+```ts
+z.ZodObject<{
+    mysqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5595](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5595)_
+
+### `zDeleteDatabasesPostgreSqlConnPoolPath`
+
+```ts
+z.ZodObject<{
+    postgresqlInstanceId: z.ZodInt;
+    poolName: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7185](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7185)_
+
+### `zDeleteDatabasesPostgreSqlInstancePath`
+
+```ts
+z.ZodObject<{
+    postgresqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:6754](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L6754)_
+
+### `zDeleteDatabasesValkeyInstancePath`
+
+```ts
+z.ZodObject<{
+    valkeyInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7816](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7816)_
+
+### `zDeleteDestinationPath`
+
+```ts
+z.ZodObject<{
+    destinationId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19691](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19691)_
+
+### `zDeleteDiskPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    diskId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13209](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13209)_
+
+### `zDeleteDomainPath`
+
+```ts
+z.ZodObject<{
+    domainId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8204](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8204)_
+
+### `zDeleteDomainRecordPath`
+
+```ts
+z.ZodObject<{
+    domainId: z.ZodInt;
+    recordId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8434](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8434)_
+
+### `zDeleteEntityTransferPath`
+
+```ts
+z.ZodObject<{
+    token: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2877](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2877)_
+
+### `zDeleteFirewallDevicePath`
+
+```ts
+z.ZodObject<{
+    firewallId: z.ZodInt;
+    deviceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20929](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20929)_
+
+### `zDeleteFirewallPath`
+
+```ts
+z.ZodObject<{
+    firewallId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20657](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20657)_
+
+### `zDeleteIdpConfigCertificatePath`
+
+```ts
+z.ZodObject<{
+    idpConfigId: z.ZodUUID;
+    certificateId: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9153](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9153)_
+
+### `zDeleteIdpConfigPath`
+
+```ts
+z.ZodObject<{
+    idpConfigId: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9015](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9015)_
+
+### `zDeleteImagePath`
+
+```ts
+z.ZodObject<{
+    imageId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10877](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10877)_
+
+### `zDeleteIpv6RangePath`
+
+```ts
+z.ZodObject<{
+    range: z.ZodIPv6;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21657](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21657)_
+
+### `zDeleteLinodeConfigInterfacePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    configId: z.ZodInt;
+    interfaceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13005](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13005)_
+
+### `zDeleteLinodeConfigPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    configId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:12575](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L12575)_
+
+### `zDeleteLinodeInstancePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:11561](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L11561)_
+
+### `zDeleteLinodeInterfacePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    interfaceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13920](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13920)_
+
+### `zDeleteLinodeIpPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    address: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14575](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14575)_
+
+### `zDeleteLkeClusterAclPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15793](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15793)_
+
+### `zDeleteLkeClusterKubeconfigPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15863](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15863)_
+
+### `zDeleteLkeClusterNodePath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+    nodeId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15883](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15883)_
+
+### `zDeleteLkeClusterPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15691](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15691)_
+
+### `zDeleteLkeNodePoolPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+    poolId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16043](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16043)_
+
+### `zDeleteLkeServiceTokenPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16199](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16199)_
+
+### `zDeleteLongviewClientPath`
+
+```ts
+z.ZodObject<{
+    clientId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16443](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16443)_
+
+### `zDeleteManagedContactPath`
+
+```ts
+z.ZodObject<{
+    contactId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16709](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16709)_
+
+### `zDeleteManagedServicePath`
+
+```ts
+z.ZodObject<{
+    serviceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17066](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17066)_
+
+### `zDeleteNatgatewayAddressPath`
+
+```ts
+z.ZodObject<{
+    natgatewayId: z.ZodInt;
+    natgatewayAddress: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21970](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21970)_
+
+### `zDeleteNatgatewayPath`
+
+```ts
+z.ZodObject<{
+    natgatewayId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21827](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21827)_
+
+### `zDeleteNodeBalancerConfigNodePath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+    configId: z.ZodInt;
+    nodeId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24017](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24017)_
+
+### `zDeleteNodeBalancerConfigPath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+    configId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:23369](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L23369)_
+
+### `zDeleteNodeBalancerPath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22655](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22655)_
+
+### `zDeleteNotificationChannelPath`
+
+```ts
+z.ZodObject<{
+    channelId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17429](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17429)_
+
+### `zDeleteObjectStorageBucketPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+    bucket: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24922](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24922)_
+
+### `zDeleteObjectStorageKeyPath`
+
+```ts
+z.ZodObject<{
+    keyId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25336](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25336)_
+
+### `zDeleteObjectStorageSslPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+    bucket: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25111](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25111)_
+
+### `zDeletePaymentMethodPath`
+
+```ts
+z.ZodObject<{
+    paymentMethodId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3974](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3974)_
+
+### `zDeletePersonalAccessTokenPath`
+
+```ts
+z.ZodObject<{
+    tokenId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26234](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26234)_
+
+### `zDeletePlacementGroupPath`
+
+```ts
+z.ZodObject<{
+    groupId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25610](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25610)_
+
+### `zDeleteProfileAppPath`
+
+```ts
+z.ZodObject<{
+    appId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25849](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25849)_
+
+### `zDeleteReservedIpPath`
+
+```ts
+z.ZodObject<{
+    address: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22188](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22188)_
+
+### `zDeleteResourceLockPath`
+
+```ts
+z.ZodObject<{
+    resourceLockId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16349](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16349)_
+
+### `zDeleteRulesetPath`
+
+```ts
+z.ZodObject<{
+    ruleSetId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20403](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20403)_
+
+### `zDeleteServiceTransferPath`
+
+```ts
+z.ZodObject<{
+    token: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4223](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4223)_
+
+### `zDeleteSharegroupImagesharePath`
+
+```ts
+z.ZodObject<{
+    sharegroupId: z.ZodInt;
+    imageId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10629](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10629)_
+
+### `zDeleteSharegroupMemberTokenPath`
+
+```ts
+z.ZodObject<{
+    sharegroupId: z.ZodInt;
+    tokenUuid: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10750](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10750)_
+
+### `zDeleteSharegroupPath`
+
+```ts
+z.ZodObject<{
+    sharegroupId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10439](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10439)_
+
+### `zDeleteSharegroupTokenPath`
+
+```ts
+z.ZodObject<{
+    tokenUuid: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10293](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10293)_
+
+### `zDeleteSshKeyPath`
+
+```ts
+z.ZodObject<{
+    sshKeyId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26134](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26134)_
+
+### `zDeleteStackScriptPath`
+
+```ts
+z.ZodObject<{
+    stackscriptId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15373](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15373)_
+
+### `zDeleteStreamPath`
+
+```ts
+z.ZodObject<{
+    streamId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19895](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19895)_
+
+### `zDeleteTagPath`
+
+```ts
+z.ZodObject<{
+    tagLabel: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26711](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26711)_
+
+### `zDeleteTrustedDevicePath`
+
+```ts
+z.ZodObject<{
+    deviceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25892](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25892)_
+
+### `zDeleteUserPath`
+
+```ts
+z.ZodObject<{
+    username: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4468](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4468)_
+
+### `zDeleteVlanPath`
+
+```ts
+z.ZodObject<{
+    label: z.ZodString;
+    regionId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22295](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22295)_
+
+### `zDeleteVolumePath`
+
+```ts
+z.ZodObject<{
+    volumeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27139](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27139)_
+
+### `zDeleteVpcPath`
+
+```ts
+z.ZodObject<{
+    vpcId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27900](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27900)_
+
+### `zDeleteVpcSubnetPath`
+
+```ts
+z.ZodObject<{
+    vpcId: z.ZodInt;
+    vpcSubnetId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28648](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28648)_
+
+### `zGetAccountAvailabilityPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2642](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2642)_
+
+### `zGetAccountLoginPath`
+
+```ts
+z.ZodObject<{
+    loginId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3627](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3627)_
+
+### `zGetAlertDefinitionEntitiesPath`
+
+```ts
+z.ZodObject<{
+    serviceType: z.ZodString;
+    alertId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19066](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19066)_
+
+### `zGetAlertDefinitionPath`
+
+```ts
+z.ZodObject<{
+    serviceType: z.ZodString;
+    alertId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:18363](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L18363)_
+
+### `zGetAlertDefinitionsForServiceTypePath`
+
+```ts
+z.ZodObject<{
+    serviceType: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17941](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17941)_
+
+### `zGetAvailabilityQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2623](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2623)_
+
+### `zGetBackupPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    backupId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:12075](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L12075)_
+
+### `zGetBackupsPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:11905](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L11905)_
+
+### `zGetBetaProgramPath`
+
+```ts
+z.ZodObject<{
+    betaId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4801](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4801)_
+
+### `zGetBetaProgramsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4778](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4778)_
+
+### `zGetChildAccountPath`
+
+```ts
+z.ZodObject<{
+    euuId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2754](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2754)_
+
+### `zGetChildAccountsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2716](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2716)_
+
+### `zGetClientPath`
+
+```ts
+z.ZodObject<{
+    clientId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3807](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3807)_
+
+### `zGetClientsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3737](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3737)_
+
+### `zGetClientThumbnailPath`
+
+```ts
+z.ZodObject<{
+    clientId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3887](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3887)_
+
+### `zGetDashboardsByIdPath`
+
+```ts
+z.ZodObject<{
+    dashboardId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17819](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17819)_
+
+### `zGetDashboardsPath`
+
+```ts
+z.ZodObject<{
+    serviceType: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19089](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19089)_
+
+### `zGetDatabasesEnginePath`
+
+```ts
+z.ZodObject<{
+    engineId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4837](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4837)_
+
+### `zGetDatabasesEngineQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4841](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4841)_
+
+### `zGetDatabasesEnginesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4818](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4818)_
+
+### `zGetDatabasesInstancesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4855](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4855)_
+
+### `zGetDatabasesMysqlInstanceCredentialsPath`
+
+```ts
+z.ZodObject<{
+    mysqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5873](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5873)_
+
+### `zGetDatabasesMysqlInstancePath`
+
+```ts
+z.ZodObject<{
+    mysqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5604](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5604)_
+
+### `zGetDatabasesMysqlInstancesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5278](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5278)_
+
+### `zGetDatabasesMysqlInstanceSslPath`
+
+```ts
+z.ZodObject<{
+    mysqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5912](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5912)_
+
+### `zGetDatabasesPostgreSqlConnPoolPath`
+
+```ts
+z.ZodObject<{
+    postgresqlInstanceId: z.ZodInt;
+    poolName: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7195](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7195)_
+
+### `zGetDatabasesPostgreSqlConnPoolsPath`
+
+```ts
+z.ZodObject<{
+    postgresqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7127](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7127)_
+
+### `zGetDatabasesPostgreSqlInstanceCredentialsPath`
+
+```ts
+z.ZodObject<{
+    postgresqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7249](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7249)_
+
+### `zGetDatabasesPostgreSqlInstancePath`
+
+```ts
+z.ZodObject<{
+    postgresqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:6763](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L6763)_
+
+### `zGetDatabasesPostgreSqlInstancesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:6312](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L6312)_
+
+### `zGetDatabasesPostgresqlInstanceSslPath`
+
+```ts
+z.ZodObject<{
+    postgresqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7288](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7288)_
+
+### `zGetDatabasesTypePath`
+
+```ts
+z.ZodObject<{
+    typeId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7380](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7380)_
+
+### `zGetDatabasesTypeQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7384](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7384)_
+
+### `zGetDatabasesTypesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7308](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7308)_
+
+### `zGetDatabasesValkeyInstanceCredentialsPath`
+
+```ts
+z.ZodObject<{
+    valkeyInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8044](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8044)_
+
+### `zGetDatabasesValkeyInstancePath`
+
+```ts
+z.ZodObject<{
+    valkeyInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7825](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7825)_
+
+### `zGetDatabasesValkeyInstancesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7567](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7567)_
+
+### `zGetDatabasesValkeyInstanceSslPath`
+
+```ts
+z.ZodObject<{
+    valkeyInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8083](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8083)_
+
+### `zGetDelegationProfileChildAccountPath`
+
+```ts
+z.ZodObject<{
+    euuid: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8885](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8885)_
+
+### `zGetDestinationHistoryPath`
+
+```ts
+z.ZodObject<{
+    destinationId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19840](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19840)_
+
+### `zGetDestinationPath`
+
+```ts
+z.ZodObject<{
+    destinationId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19700](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19700)_
+
+### `zGetDomainPath`
+
+```ts
+z.ZodObject<{
+    domainId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8213](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8213)_
+
+### `zGetDomainRecordPath`
+
+```ts
+z.ZodObject<{
+    domainId: z.ZodInt;
+    recordId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8444](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8444)_
+
+### `zGetDomainRecordsPath`
+
+```ts
+z.ZodObject<{
+    domainId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8317](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8317)_
+
+### `zGetDomainRecordsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8321](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8321)_
+
+### `zGetDomainsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8103](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8103)_
+
+### `zGetDomainZonePath`
+
+```ts
+z.ZodObject<{
+    domainId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8539](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8539)_
+
+### `zGetEnrolledBetaProgramPath`
+
+```ts
+z.ZodObject<{
+    betaId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2689](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2689)_
+
+### `zGetEnrolledBetaProgramsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2655](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2655)_
+
+### `zGetEntityTransferPath`
+
+```ts
+z.ZodObject<{
+    token: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2886](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2886)_
+
+### `zGetEntityTransfersQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2817](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2817)_
+
+### `zGetEventPath`
+
+```ts
+z.ZodObject<{
+    eventId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3225](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3225)_
+
+### `zGetEventsHeaders`
+
+```ts
+z.ZodObject<{
+    'X-Filter': z.ZodOptional<z.ZodUnion<readonly [
+        z.ZodRecord<z.ZodString, z.ZodString>,
+        z.ZodObject<{
+            '+and': z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodString>>>;
+            '+contains': z.ZodOptional<z.ZodString>;
+            '+gt': z.ZodOptional<z.ZodNumber>;
+            '+gte': z.ZodOptional<z.ZodNumber>;
+            '+lt': z.ZodOptional<z.ZodNumber>;
+            '+lte': z.ZodOptional<z.ZodNumber>;
+            '+neq': z.ZodOptional<z.ZodString>;
+            '+or': z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodString>>>;
+            '+order': z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                asc: "asc";
+                desc: "desc";
+            }>>>;
+            '+order_by': z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>
+    ]>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2921](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2921)_
+
+### `zGetEventsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2939](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2939)_
+
+### `zGetExpandedFirewallRulesPath`
+
+```ts
+z.ZodObject<{
+    firewallId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21307](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21307)_
+
+### `zGetFirewallDevicePath`
+
+```ts
+z.ZodObject<{
+    firewallId: z.ZodInt;
+    deviceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20939](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20939)_
+
+### `zGetFirewallDevicesPath`
+
+```ts
+z.ZodObject<{
+    firewallId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20838](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20838)_
+
+### `zGetFirewallDevicesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20842](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20842)_
+
+### `zGetFirewallPath`
+
+```ts
+z.ZodObject<{
+    firewallId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20666](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20666)_
+
+### `zGetFirewallRulesPath`
+
+```ts
+z.ZodObject<{
+    firewallId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21137](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21137)_
+
+### `zGetFirewallRuleVersionPath`
+
+```ts
+z.ZodObject<{
+    firewallId: z.ZodInt;
+    version: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21053](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21053)_
+
+### `zGetFirewallRuleVersionsPath`
+
+```ts
+z.ZodObject<{
+    firewallId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20970](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20970)_
+
+### `zGetFirewallSettingsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20503](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20503)_
+
+### `zGetFirewallsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20045](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20045)_
+
+### `zGetFirewallTemplatePath`
+
+```ts
+z.ZodObject<{
+    slug: z.ZodEnum<{
+        public: "public";
+        vpc: "vpc";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20601](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20601)_
+
+### `zGetFirewallTemplateQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20605](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20605)_
+
+### `zGetFirewallTemplatesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20544](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20544)_
+
+### `zGetIamDelegationAllChildAccountsQuery`
+
+```ts
+z.ZodObject<{
+    users: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8576](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8576)_
+
+### `zGetIamDelegationChildAccountUsersPath`
+
+```ts
+z.ZodObject<{
+    euuid: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8594](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8594)_
+
+### `zGetIamDelegationUserChildAccountsPath`
+
+```ts
+z.ZodObject<{
+    username: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8913](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8913)_
+
+### `zGetIamUsersRolePermissionsPath`
+
+```ts
+z.ZodObject<{
+    username: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9788](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9788)_
+
+### `zGetIdpConfigCertificatesPath`
+
+```ts
+z.ZodObject<{
+    idpConfigId: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9107](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9107)_
+
+### `zGetIdpConfigCertificatesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9111](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9111)_
+
+### `zGetIdpConfigPath`
+
+```ts
+z.ZodObject<{
+    idpConfigId: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9024](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9024)_
+
+### `zGetIdpConfigsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8930](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8930)_
+
+### `zGetIdpConfigUsersExcludedPath`
+
+```ts
+z.ZodObject<{
+    idpConfigId: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9163](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9163)_
+
+### `zGetIdpConfigUsersExcludedQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9167](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9167)_
+
+### `zGetIdpConfigUsersIncludedPath`
+
+```ts
+z.ZodObject<{
+    idpConfigId: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9210](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9210)_
+
+### `zGetIdpConfigUsersIncludedQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9214](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9214)_
+
+### `zGetImagePath`
+
+```ts
+z.ZodObject<{
+    imageId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10886](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10886)_
+
+### `zGetImagesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10042](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10042)_
+
+### `zGetImagesSharegroupsImagePath`
+
+```ts
+z.ZodObject<{
+    imageId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:11139](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L11139)_
+
+### `zGetInvoiceItemsPath`
+
+```ts
+z.ZodObject<{
+    invoiceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3580](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3580)_
+
+### `zGetInvoiceItemsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3584](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3584)_
+
+### `zGetInvoicePath`
+
+```ts
+z.ZodObject<{
+    invoiceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3559](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3559)_
+
+### `zGetInvoicesHeaders`
+
+```ts
+z.ZodObject<{
+    'X-Filter': z.ZodOptional<z.ZodUnion<readonly [
+        z.ZodRecord<z.ZodString, z.ZodString>,
+        z.ZodObject<{
+            '+and': z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodString>>>;
+            '+contains': z.ZodOptional<z.ZodString>;
+            '+gt': z.ZodOptional<z.ZodNumber>;
+            '+gte': z.ZodOptional<z.ZodNumber>;
+            '+lt': z.ZodOptional<z.ZodNumber>;
+            '+lte': z.ZodOptional<z.ZodNumber>;
+            '+neq': z.ZodOptional<z.ZodString>;
+            '+or': z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodString>>>;
+            '+order': z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                asc: "asc";
+                desc: "desc";
+            }>>>;
+            '+order_by': z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>
+    ]>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3514](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3514)_
+
+### `zGetInvoicesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3532](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3532)_
+
+### `zGetIpPath`
+
+```ts
+z.ZodObject<{
+    address: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21485](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21485)_
+
+### `zGetIpsQuery`
+
+```ts
+z.ZodObject<{
+    skip_ipv6_rdns: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21357](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21357)_
+
+### `zGetIpv6PoolsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21603](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21603)_
+
+### `zGetIpv6RangePath`
+
+```ts
+z.ZodObject<{
+    range: z.ZodIPv6;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21666](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21666)_
+
+### `zGetIpv6RangesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21623](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21623)_
+
+### `zGetKernelPath`
+
+```ts
+z.ZodObject<{
+    kernelId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15261](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15261)_
+
+### `zGetKernelsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15237](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15237)_
+
+### `zGetLinodeConfigInterfacePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    configId: z.ZodInt;
+    interfaceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13016](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13016)_
+
+### `zGetLinodeConfigInterfacesPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    configId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:12870](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L12870)_
+
+### `zGetLinodeConfigPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    configId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:12585](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L12585)_
+
+### `zGetLinodeConfigsPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:12282](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L12282)_
+
+### `zGetLinodeConfigsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:12286](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L12286)_
+
+### `zGetLinodeDiskPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    diskId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13219](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13219)_
+
+### `zGetLinodeDisksPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13122](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13122)_
+
+### `zGetLinodeDisksQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13126](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13126)_
+
+### `zGetLinodeFirewallsPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13341](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13341)_
+
+### `zGetLinodeFirewallsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13345](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13345)_
+
+### `zGetLinodeInstancePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:11570](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L11570)_
+
+### `zGetLinodeInstancesHeaders`
+
+```ts
+z.ZodObject<{
+    'X-Filter': z.ZodOptional<z.ZodUnion<readonly [
+        z.ZodRecord<z.ZodString, z.ZodString>,
+        z.ZodObject<{
+            '+and': z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodString>>>;
+            '+contains': z.ZodOptional<z.ZodString>;
+            '+gt': z.ZodOptional<z.ZodNumber>;
+            '+gte': z.ZodOptional<z.ZodNumber>;
+            '+lt': z.ZodOptional<z.ZodNumber>;
+            '+lte': z.ZodOptional<z.ZodNumber>;
+            '+neq': z.ZodOptional<z.ZodString>;
+            '+or': z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodString>>>;
+            '+order': z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                asc: "asc";
+                desc: "desc";
+            }>>>;
+            '+order_by': z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>
+    ]>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:11164](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L11164)_
+
+### `zGetLinodeInstancesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:11182](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L11182)_
+
+### `zGetLinodeInterfaceFirewallsPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    interfaceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14242](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14242)_
+
+### `zGetLinodeInterfaceHistoryPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13849](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13849)_
+
+### `zGetLinodeInterfacePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    interfaceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13930](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13930)_
+
+### `zGetLinodeInterfaceSettingsPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13870](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13870)_
+
+### `zGetLinodeInterfacesPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13543](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13543)_
+
+### `zGetLinodeIpPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    address: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14585](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14585)_
+
+### `zGetLinodeIpsPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14331](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14331)_
+
+### `zGetLinodeNodeBalancersPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14704](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14704)_
+
+### `zGetLinodeStatsByYearMonthPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    year: z.ZodInt;
+    month: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15002](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15002)_
+
+### `zGetLinodeStatsPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14972](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14972)_
+
+### `zGetLinodeTransferByYearMonthPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    year: z.ZodInt;
+    month: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15047](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15047)_
+
+### `zGetLinodeTransferPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15034](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15034)_
+
+### `zGetLinodeTypePath`
+
+```ts
+z.ZodObject<{
+    typeId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15531](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15531)_
+
+### `zGetLinodeTypesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15474](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15474)_
+
+### `zGetLinodeVolumesPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15197](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15197)_
+
+### `zGetLinodeVolumesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15201](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15201)_
+
+### `zGetLkeClusterAclPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15802](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15802)_
+
+### `zGetLkeClusterApiEndpointsPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15777](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15777)_
+
+### `zGetLkeClusterDashboardPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15852](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15852)_
+
+### `zGetLkeClusterKubeconfigPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15872](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15872)_
+
+### `zGetLkeClusterNodePath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+    nodeId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15893](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15893)_
+
+### `zGetLkeClusterPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15700](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15700)_
+
+### `zGetLkeClusterPoolsPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15918](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15918)_
+
+### `zGetLkeNodePoolPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+    poolId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16053](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16053)_
+
+### `zGetLkeTiersVersionPath`
+
+```ts
+z.ZodObject<{
+    tier: z.ZodEnum<{
+        enterprise: "enterprise";
+        standard: "standard";
+    }>;
+    version: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16225](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16225)_
+
+### `zGetLkeTiersVersionsPath`
+
+```ts
+z.ZodObject<{
+    tier: z.ZodEnum<{
+        enterprise: "enterprise";
+        standard: "standard";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16208](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16208)_
+
+### `zGetLkeVersionPath`
+
+```ts
+z.ZodObject<{
+    version: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16273](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16273)_
+
+### `zGetLongviewClientPath`
+
+```ts
+z.ZodObject<{
+    clientId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16452](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16452)_
+
+### `zGetLongviewClientsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16382](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16382)_
+
+### `zGetLongviewSubscriptionPath`
+
+```ts
+z.ZodObject<{
+    subscriptionId: z.ZodEnum<{
+        "longview-10": "longview-10";
+        "longview-100": "longview-100";
+        "longview-3": "longview-3";
+        "longview-40": "longview-40";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16587](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16587)_
+
+### `zGetLongviewSubscriptionsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16559](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16559)_
+
+### `zGetManagedContactPath`
+
+```ts
+z.ZodObject<{
+    contactId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16718](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16718)_
+
+### `zGetManagedContactsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16654](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16654)_
+
+### `zGetManagedCredentialPath`
+
+```ts
+z.ZodObject<{
+    credentialId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16812](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16812)_
+
+### `zGetManagedCredentialsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16771](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16771)_
+
+### `zGetManagedIssuePath`
+
+```ts
+z.ZodObject<{
+    issueId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16895](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16895)_
+
+### `zGetManagedIssuesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16870](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16870)_
+
+### `zGetManagedLinodeSettingPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16939](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16939)_
+
+### `zGetManagedLinodeSettingsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16914](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16914)_
+
+### `zGetManagedServicePath`
+
+```ts
+z.ZodObject<{
+    serviceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17075](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17075)_
+
+### `zGetMonitorInformationHeaders`
+
+```ts
+z.ZodObject<{
+    'X-Filter': z.ZodOptional<z.ZodObject<{
+        '+and': z.ZodOptional<z.ZodArray<z.ZodObject<{
+            is_alertable: z.ZodOptional<z.ZodBoolean>;
+            metric_type: z.ZodOptional<z.ZodEnum<{
+                counter: "counter";
+                gauge: "gauge";
+                histogram: "histogram";
+                summary: "summary";
+            }>>;
+        }, z.core.$strip>>>;
+        '+or': z.ZodOptional<z.ZodArray<z.ZodObject<{
+            is_alertable: z.ZodOptional<z.ZodBoolean>;
+            metric_type: z.ZodOptional<z.ZodEnum<{
+                counter: "counter";
+                gauge: "gauge";
+                histogram: "histogram";
+                summary: "summary";
+            }>>;
+        }, z.core.$strip>>>;
+        is_alertable: z.ZodOptional<z.ZodBoolean>;
+        metric_type: z.ZodOptional<z.ZodEnum<{
+            counter: "counter";
+            gauge: "gauge";
+            histogram: "histogram";
+            summary: "summary";
+        }>>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19187](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19187)_
+
+### `zGetMonitorInformationPath`
+
+```ts
+z.ZodObject<{
+    serviceType: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19217](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19217)_
+
+### `zGetMonitorServicesForServiceTypePath`
+
+```ts
+z.ZodObject<{
+    serviceType: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17924](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17924)_
+
+### `zGetNatgatewayAddressesPath`
+
+```ts
+z.ZodObject<{
+    natgatewayId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21924](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21924)_
+
+### `zGetNatgatewayAddressInterfacesPath`
+
+```ts
+z.ZodObject<{
+    natgatewayId: z.ZodInt;
+    natgatewayAddress: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21996](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21996)_
+
+### `zGetNatgatewayAddressPath`
+
+```ts
+z.ZodObject<{
+    natgatewayId: z.ZodInt;
+    natgatewayAddress: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21980](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21980)_
+
+### `zGetNatgatewayInterfacesPath`
+
+```ts
+z.ZodObject<{
+    natgatewayId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22019](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22019)_
+
+### `zGetNatgatewayPath`
+
+```ts
+z.ZodObject<{
+    natgatewayId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21836](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21836)_
+
+### `zGetNodeBalancerBackendAclPath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22771](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22771)_
+
+### `zGetNodeBalancerConfigNodesPath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+    configId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:23877](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L23877)_
+
+### `zGetNodeBalancerConfigNodesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:23882](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L23882)_
+
+### `zGetNodeBalancerConfigPath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+    configId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:23379](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L23379)_
+
+### `zGetNodeBalancerConfigsPath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22782](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22782)_
+
+### `zGetNodeBalancerConfigsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22786](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22786)_
+
+### `zGetNodeBalancerFirewallsPath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24578](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24578)_
+
+### `zGetNodeBalancerNodePath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+    configId: z.ZodInt;
+    nodeId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24028](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24028)_
+
+### `zGetNodeBalancerPath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22664](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22664)_
+
+### `zGetNodeBalancersQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22305](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22305)_
+
+### `zGetNodeBalancerStatsPath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24768](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24768)_
+
+### `zGetNodeBalancerVpcConfigPath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+    nodeBalancerVpcConfigId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24812](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24812)_
+
+### `zGetNodeBalancerVpcsPath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24786](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24786)_
+
+### `zGetNodeBalancerVpcsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24790](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24790)_
+
+### `zGetNotificationChannelAlertsPath`
+
+```ts
+z.ZodObject<{
+    channelId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17593](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17593)_
+
+### `zGetNotificationChannelPath`
+
+```ts
+z.ZodObject<{
+    channelId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17438](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17438)_
+
+### `zGetObjectStorageBucketAccessPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+    bucket: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24957](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24957)_
+
+### `zGetObjectStorageBucketAclPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+    bucket: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25020](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25020)_
+
+### `zGetObjectStorageBucketAclQuery`
+
+```ts
+z.ZodObject<{
+    name: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25025](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25025)_
+
+### `zGetObjectStorageBucketContentPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+    bucket: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25064](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25064)_
+
+### `zGetObjectStorageBucketContentQuery`
+
+```ts
+z.ZodObject<{
+    marker: z.ZodOptional<z.ZodString>;
+    delimiter: z.ZodOptional<z.ZodString>;
+    prefix: z.ZodOptional<z.ZodString>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25069](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25069)_
+
+### `zGetObjectStorageBucketinClusterPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24893](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24893)_
+
+### `zGetObjectStorageBucketPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+    bucket: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24932](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24932)_
+
+### `zGetObjectStorageClusterPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25174](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25174)_
+
+### `zGetObjectStorageGlobalQuotaPath`
+
+```ts
+z.ZodObject<{
+    objGlobalQuotaId: z.ZodEnum<{
+        keys: "keys";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25226](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25226)_
+
+### `zGetObjectStorageGlobalQuotaUsagePath`
+
+```ts
+z.ZodObject<{
+    objGlobalQuotaId: z.ZodEnum<{
+        keys: "keys";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25243](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25243)_
+
+### `zGetObjectStorageKeyPath`
+
+```ts
+z.ZodObject<{
+    keyId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25345](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25345)_
+
+### `zGetObjectStorageQuotaPath`
+
+```ts
+z.ZodObject<{
+    objQuotaId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25452](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25452)_
+
+### `zGetObjectStorageQuotaUsagePath`
+
+```ts
+z.ZodObject<{
+    objQuotaId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25497](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25497)_
+
+### `zGetObjectStorageSslPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+    bucket: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25121](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25121)_
+
+### `zGetPaymentMethodPath`
+
+```ts
+z.ZodObject<{
+    paymentMethodId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3983](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3983)_
+
+### `zGetPaymentMethodsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3907](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3907)_
+
+### `zGetPaymentPath`
+
+```ts
+z.ZodObject<{
+    paymentId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4115](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4115)_
+
+### `zGetPaymentsHeaders`
+
+```ts
+z.ZodObject<{
+    'X-Filter': z.ZodOptional<z.ZodUnion<readonly [
+        z.ZodRecord<z.ZodString, z.ZodString>,
+        z.ZodObject<{
+            '+and': z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodString>>>;
+            '+contains': z.ZodOptional<z.ZodString>;
+            '+gt': z.ZodOptional<z.ZodNumber>;
+            '+gte': z.ZodOptional<z.ZodNumber>;
+            '+lt': z.ZodOptional<z.ZodNumber>;
+            '+lte': z.ZodOptional<z.ZodNumber>;
+            '+neq': z.ZodOptional<z.ZodString>;
+            '+or': z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodString>>>;
+            '+order': z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                asc: "asc";
+                desc: "desc";
+            }>>>;
+            '+order_by': z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>
+    ]>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4034](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4034)_
+
+### `zGetPaymentsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4052](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4052)_
+
+### `zGetPersonalAccessTokenPath`
+
+```ts
+z.ZodObject<{
+    tokenId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26243](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26243)_
+
+### `zGetPlacementGroupPath`
+
+```ts
+z.ZodObject<{
+    groupId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25619](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25619)_
+
+### `zGetPlacementGroupsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25545](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25545)_
+
+### `zGetPrefixlistPath`
+
+```ts
+z.ZodObject<{
+    prefixListId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22068](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22068)_
+
+### `zGetPrefixlistsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22042](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22042)_
+
+### `zGetProfileAppPath`
+
+```ts
+z.ZodObject<{
+    appId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25858](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25858)_
+
+### `zGetProfileAppsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25826](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25826)_
+
+### `zGetProfileLoginPath`
+
+```ts
+z.ZodObject<{
+    loginId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26006](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26006)_
+
+### `zGetRegionAvailabilityPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26381](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26381)_
+
+### `zGetRegionPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26352](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26352)_
+
+### `zGetRegionVpcAvailabilityPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26394](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26394)_
+
+### `zGetReservedIpPath`
+
+```ts
+z.ZodObject<{
+    address: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22197](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22197)_
+
+### `zGetResourceLockPath`
+
+```ts
+z.ZodObject<{
+    resourceLockId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16358](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16358)_
+
+### `zGetRulesetPath`
+
+```ts
+z.ZodObject<{
+    ruleSetId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20412](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20412)_
+
+### `zGetRulesetsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20300](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20300)_
+
+### `zGetServiceTransferPath`
+
+```ts
+z.ZodObject<{
+    token: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4232](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4232)_
+
+### `zGetServiceTransfersQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4163](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4163)_
+
+### `zGetSharegroupByTokenPath`
+
+```ts
+z.ZodObject<{
+    tokenUuid: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10357](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10357)_
+
+### `zGetSharegroupImagesByTokenPath`
+
+```ts
+z.ZodObject<{
+    tokenUuid: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10374](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10374)_
+
+### `zGetSharegroupImagesPath`
+
+```ts
+z.ZodObject<{
+    sharegroupId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10496](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10496)_
+
+### `zGetSharegroupMembersPath`
+
+```ts
+z.ZodObject<{
+    sharegroupId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10708](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10708)_
+
+### `zGetSharegroupMemberTokenPath`
+
+```ts
+z.ZodObject<{
+    sharegroupId: z.ZodInt;
+    tokenUuid: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10760](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10760)_
+
+### `zGetSharegroupPath`
+
+```ts
+z.ZodObject<{
+    sharegroupId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10448](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10448)_
+
+### `zGetSharegroupsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10190](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10190)_
+
+### `zGetSharegroupTokenPath`
+
+```ts
+z.ZodObject<{
+    tokenUuid: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10302](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10302)_
+
+### `zGetSshKeyPath`
+
+```ts
+z.ZodObject<{
+    sshKeyId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26143](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26143)_
+
+### `zGetSshKeysQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26094](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26094)_
+
+### `zGetStackScriptPath`
+
+```ts
+z.ZodObject<{
+    stackscriptId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15382](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15382)_
+
+### `zGetStackScriptsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15279](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15279)_
+
+### `zGetStreamHistoryPath`
+
+```ts
+z.ZodObject<{
+    streamId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19982](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19982)_
+
+### `zGetStreamPath`
+
+```ts
+z.ZodObject<{
+    streamId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19904](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19904)_
+
+### `zGetTaggedObjectsPath`
+
+```ts
+z.ZodObject<{
+    tagLabel: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26720](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26720)_
+
+### `zGetTaggedObjectsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26724](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26724)_
+
+### `zGetTagsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26678](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26678)_
+
+### `zGetTicketPath`
+
+```ts
+z.ZodObject<{
+    ticketId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26549](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26549)_
+
+### `zGetTicketRepliesPath`
+
+```ts
+z.ZodObject<{
+    ticketId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26632](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26632)_
+
+### `zGetTicketRepliesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26636](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26636)_
+
+### `zGetTicketsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26398](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26398)_
+
+### `zGetTrustedDevicePath`
+
+```ts
+z.ZodObject<{
+    deviceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25901](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25901)_
+
+### `zGetUserGrantsPath`
+
+```ts
+z.ZodObject<{
+    username: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4557](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4557)_
+
+### `zGetUserPath`
+
+```ts
+z.ZodObject<{
+    username: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4477](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4477)_
+
+### `zGetUsersQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4386](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4386)_
+
+### `zGetVlansQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22275](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22275)_
+
+### `zGetVolumeHeaders`
+
+```ts
+z.ZodObject<{
+    'X-Filter': z.ZodOptional<z.ZodUnion<readonly [
+        z.ZodRecord<z.ZodString, z.ZodString>,
+        z.ZodObject<{
+            '+and': z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodString>>>;
+            '+contains': z.ZodOptional<z.ZodString>;
+            '+gt': z.ZodOptional<z.ZodNumber>;
+            '+gte': z.ZodOptional<z.ZodNumber>;
+            '+lt': z.ZodOptional<z.ZodNumber>;
+            '+lte': z.ZodOptional<z.ZodNumber>;
+            '+neq': z.ZodOptional<z.ZodString>;
+            '+or': z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodString>>>;
+            '+order': z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                asc: "asc";
+                desc: "desc";
+            }>>>;
+            '+order_by': z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>
+    ]>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27148](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27148)_
+
+### `zGetVolumePath`
+
+```ts
+z.ZodObject<{
+    volumeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27166](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27166)_
+
+### `zGetVolumeQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27170](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27170)_
+
+### `zGetVolumeQuotaPath`
+
+```ts
+z.ZodObject<{
+    quotaId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27073](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27073)_
+
+### `zGetVolumeQuotaUsagePath`
+
+```ts
+z.ZodObject<{
+    quotaId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27104](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27104)_
+
+### `zGetVolumesHeaders`
+
+```ts
+z.ZodObject<{
+    'X-Filter': z.ZodOptional<z.ZodUnion<readonly [
+        z.ZodRecord<z.ZodString, z.ZodString>,
+        z.ZodObject<{
+            '+and': z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodString>>>;
+            '+contains': z.ZodOptional<z.ZodString>;
+            '+gt': z.ZodOptional<z.ZodNumber>;
+            '+gte': z.ZodOptional<z.ZodNumber>;
+            '+lt': z.ZodOptional<z.ZodNumber>;
+            '+lte': z.ZodOptional<z.ZodNumber>;
+            '+neq': z.ZodOptional<z.ZodString>;
+            '+or': z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodString>>>;
+            '+order': z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                asc: "asc";
+                desc: "desc";
+            }>>>;
+            '+order_by': z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>
+    ]>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26950](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26950)_
+
+### `zGetVolumesQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26968](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26968)_
+
+### `zGetVpcIpsPath`
+
+```ts
+z.ZodObject<{
+    vpcId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28228](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28228)_
+
+### `zGetVpcIpsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28232](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28232)_
+
+### `zGetVpcIpv6sPath`
+
+```ts
+z.ZodObject<{
+    vpcId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28268](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28268)_
+
+### `zGetVpcIpv6sQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28272](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28272)_
+
+### `zGetVpcPath`
+
+```ts
+z.ZodObject<{
+    vpcId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27909](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27909)_
+
+### `zGetVpcsIpsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27827](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27827)_
+
+### `zGetVpcsIpv6sQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27863](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27863)_
+
+### `zGetVpcsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27359](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27359)_
+
+### `zGetVpcSubnetPath`
+
+```ts
+z.ZodObject<{
+    vpcId: z.ZodInt;
+    vpcSubnetId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28658](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28658)_
+
+### `zGetVpcSubnetsPath`
+
+```ts
+z.ZodObject<{
+    vpcId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28309](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28309)_
+
+### `zGetVpcSubnetsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28313](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28313)_
+
+### `zPostAcceptEntityTransferPath`
+
+```ts
+z.ZodObject<{
+    token: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2912](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2912)_
+
+### `zPostAcceptServiceTransferPath`
+
+```ts
+z.ZodObject<{
+    token: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4258](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4258)_
+
+### `zPostAddLinodeConfigPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:12480](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L12480)_
+
+### `zPostAddLinodeDiskPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13180](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13180)_
+
+### `zPostAddLinodeIpPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14533](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14533)_
+
+### `zPostAlertDefinitionForServiceTypePath`
+
+```ts
+z.ZodObject<{
+    serviceType: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:18242](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L18242)_
+
+### `zPostApplyFirewallsPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13534](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13534)_
+
+### `zPostAttachVolumePath`
+
+```ts
+z.ZodObject<{
+    volumeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27246](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27246)_
+
+### `zPostBootLinodeInstancePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:12135](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L12135)_
+
+### `zPostCancelBackupsPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:12057](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L12057)_
+
+### `zPostChildAccountTokenPath`
+
+```ts
+z.ZodObject<{
+    euuId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2786](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2786)_
+
+### `zPostCloneAlertDefinitionPath`
+
+```ts
+z.ZodObject<{
+    serviceType: z.ZodString;
+    alertId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:18954](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L18954)_
+
+### `zPostCloneDomainPath`
+
+```ts
+z.ZodObject<{
+    domainId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8291](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8291)_
+
+### `zPostCloneLinodeDiskPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    diskId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13283](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13283)_
+
+### `zPostCloneLinodeInstancePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:12167](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L12167)_
+
+### `zPostCloneVolumePath`
+
+```ts
+z.ZodObject<{
+    volumeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27282](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27282)_
+
+### `zPostCloseTicketPath`
+
+```ts
+z.ZodObject<{
+    ticketId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26623](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26623)_
+
+### `zPostDatabasesMysqlInstanceCredentialsResetPath`
+
+```ts
+z.ZodObject<{
+    mysqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5885](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5885)_
+
+### `zPostDatabasesMysqlInstancePatchPath`
+
+```ts
+z.ZodObject<{
+    mysqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5894](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5894)_
+
+### `zPostDatabasesPostgreSqlConnPoolsPath`
+
+```ts
+z.ZodObject<{
+    postgresqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7166](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7166)_
+
+### `zPostDatabasesPostgreSqlInstanceCredentialsResetPath`
+
+```ts
+z.ZodObject<{
+    postgresqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7261](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7261)_
+
+### `zPostDatabasesPostgreSqlInstancePatchPath`
+
+```ts
+z.ZodObject<{
+    postgresqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7270](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7270)_
+
+### `zPostDatabasesValkeyInstanceCredentialsResetPath`
+
+```ts
+z.ZodObject<{
+    valkeyInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8056](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8056)_
+
+### `zPostDatabasesValkeyInstancePatchPath`
+
+```ts
+z.ZodObject<{
+    valkeyInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8065](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8065)_
+
+### `zPostDetachVolumePath`
+
+```ts
+z.ZodObject<{
+    volumeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27314](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27314)_
+
+### `zPostDisableManagedServicePath`
+
+```ts
+z.ZodObject<{
+    serviceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17155](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17155)_
+
+### `zPostDomainRecordPath`
+
+```ts
+z.ZodObject<{
+    domainId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8397](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8397)_
+
+### `zPostEnableBackupsPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:12066](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L12066)_
+
+### `zPostEnableManagedServicePath`
+
+```ts
+z.ZodObject<{
+    serviceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17183](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17183)_
+
+### `zPostEventSeenPath`
+
+```ts
+z.ZodObject<{
+    eventId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3505](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3505)_
+
+### `zPostFirewallDevicePath`
+
+```ts
+z.ZodObject<{
+    firewallId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20899](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20899)_
+
+### `zPostGetTokenPath`
+
+```ts
+z.ZodObject<{
+    serviceType: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19470](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19470)_
+
+### `zPostGroupAddLinodePath`
+
+```ts
+z.ZodObject<{
+    groupId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25686](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25686)_
+
+### `zPostGroupUnassignPath`
+
+```ts
+z.ZodObject<{
+    groupId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25713](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25713)_
+
+### `zPostIamDelegationProfileChildAccountTokenPath`
+
+```ts
+z.ZodObject<{
+    euuid: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8897](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8897)_
+
+### `zPostIdpConfigCertificatePath`
+
+```ts
+z.ZodObject<{
+    idpConfigId: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9137](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9137)_
+
+### `zPostLinodeConfigInterfacePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    configId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:12947](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L12947)_
+
+### `zPostLinodeConfigInterfacesPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    configId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:12995](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L12995)_
+
+### `zPostLinodeInterfacePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13737](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13737)_
+
+### `zPostLkeClusterNodeRecyclePath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+    nodeId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15908](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15908)_
+
+### `zPostLkeClusterPoolRecyclePath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+    poolId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16166](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16166)_
+
+### `zPostLkeClusterPoolsPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15998](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15998)_
+
+### `zPostLkeClusterRecyclePath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16176](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16176)_
+
+### `zPostLkeClusterRegeneratePath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16190](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16190)_
+
+### `zPostMakePaymentMethodDefaultPath`
+
+```ts
+z.ZodObject<{
+    paymentMethodId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4025](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4025)_
+
+### `zPostManagedCredentialRevokePath`
+
+```ts
+z.ZodObject<{
+    credentialId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16847](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16847)_
+
+### `zPostManagedCredentialUsernamePasswordPath`
+
+```ts
+z.ZodObject<{
+    credentialId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16861](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16861)_
+
+### `zPostMigrateLinodeInstancePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14682](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14682)_
+
+### `zPostMutateLinodeInstancePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14695](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14695)_
+
+### `zPostNatgatewayAddressPath`
+
+```ts
+z.ZodObject<{
+    natgatewayId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21955](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21955)_
+
+### `zPostNodeBalancerConfigPath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:23201](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L23201)_
+
+### `zPostNodeBalancerNodePath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+    configId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:23971](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L23971)_
+
+### `zPostObjectStorageBucketAccessPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+    bucket: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24989](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24989)_
+
+### `zPostObjectStorageObjectUrlPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+    bucket: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25098](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25098)_
+
+### `zPostObjectStorageSslPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+    bucket: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25141](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25141)_
+
+### `zPostReadMetricPath`
+
+```ts
+z.ZodObject<{
+    serviceType: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19435](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19435)_
+
+### `zPostRebootLinodeInstancePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14761](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14761)_
+
+### `zPostRebuildLinodeInstancePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14791](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14791)_
+
+### `zPostRebuildNodeBalancerConfigPath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+    configId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24409](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24409)_
+
+### `zPostReplicateImagePath`
+
+```ts
+z.ZodObject<{
+    imageId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:11070](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L11070)_
+
+### `zPostRescueLinodeInstancePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14939](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14939)_
+
+### `zPostResetClientSecretPath`
+
+```ts
+z.ZodObject<{
+    clientId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3866](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3866)_
+
+### `zPostResetDiskPasswordPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    diskId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13317](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13317)_
+
+### `zPostResetLinodePasswordPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14748](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14748)_
+
+### `zPostResizeDiskPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    diskId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13331](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13331)_
+
+### `zPostResizeLinodeInstancePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14954](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14954)_
+
+### `zPostResizeVolumePath`
+
+```ts
+z.ZodObject<{
+    volumeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27327](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27327)_
+
+### `zPostRestoreBackupPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    backupId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:12121](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L12121)_
+
+### `zPostSharegroupImagesPath`
+
+```ts
+z.ZodObject<{
+    sharegroupId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10569](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10569)_
+
+### `zPostSharegroupMembersPath`
+
+```ts
+z.ZodObject<{
+    sharegroupId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10734](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10734)_
+
+### `zPostShutdownLinodeInstancePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14963](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14963)_
+
+### `zPostSnapshotPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:12017](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L12017)_
+
+### `zPostTicketAttachmentPath`
+
+```ts
+z.ZodObject<{
+    ticketId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26614](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26614)_
+
+### `zPostTicketReplyPath`
+
+```ts
+z.ZodObject<{
+    ticketId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26662](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26662)_
+
+### `zPostUpgradeLinodeInterfacesPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15070](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15070)_
+
+### `zPostVpcSubnetPath`
+
+```ts
+z.ZodObject<{
+    vpcId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28510](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28510)_
+
+### `zPutAlertDefinitionPath`
+
+```ts
+z.ZodObject<{
+    serviceType: z.ZodString;
+    alertId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:18660](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L18660)_
+
+### `zPutClientPath`
+
+```ts
+z.ZodObject<{
+    clientId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3845](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3845)_
+
+### `zPutClientThumbnailPath`
+
+```ts
+z.ZodObject<{
+    clientId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3898](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3898)_
+
+### `zPutDatabasesMysqlInstancePath`
+
+```ts
+z.ZodObject<{
+    mysqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5770](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5770)_
+
+### `zPutDatabasesPostgreSqlConnPoolPath`
+
+```ts
+z.ZodObject<{
+    postgresqlInstanceId: z.ZodInt;
+    poolName: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7229](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7229)_
+
+### `zPutDatabasesPostgreSqlInstancePath`
+
+```ts
+z.ZodObject<{
+    postgresqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:6992](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L6992)_
+
+### `zPutDatabasesValkeyInstancePath`
+
+```ts
+z.ZodObject<{
+    valkeyInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7958](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7958)_
+
+### `zPutDestinationPath`
+
+```ts
+z.ZodObject<{
+    destinationId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19791](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19791)_
+
+### `zPutDiskPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    diskId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13253](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13253)_
+
+### `zPutDomainPath`
+
+```ts
+z.ZodObject<{
+    domainId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8261](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8261)_
+
+### `zPutDomainRecordPath`
+
+```ts
+z.ZodObject<{
+    domainId: z.ZodInt;
+    recordId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8501](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8501)_
+
+### `zPutFirewallPath`
+
+```ts
+z.ZodObject<{
+    firewallId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20755](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20755)_
+
+### `zPutFirewallRulesPath`
+
+```ts
+z.ZodObject<{
+    firewallId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21247](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21247)_
+
+### `zPutIamDelegationChildAccountUsersPath`
+
+```ts
+z.ZodObject<{
+    euuid: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8612](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8612)_
+
+### `zPutIamUsersRolePermissionsPath`
+
+```ts
+z.ZodObject<{
+    username: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9956](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9956)_
+
+### `zPutIdpConfigPath`
+
+```ts
+z.ZodObject<{
+    idpConfigId: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9073](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9073)_
+
+### `zPutIdpConfigUsersExcludedPath`
+
+```ts
+z.ZodObject<{
+    idpConfigId: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9191](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9191)_
+
+### `zPutIdpConfigUsersIncludedPath`
+
+```ts
+z.ZodObject<{
+    idpConfigId: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9238](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9238)_
+
+### `zPutImagePath`
+
+```ts
+z.ZodObject<{
+    imageId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10994](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10994)_
+
+### `zPutIpPath`
+
+```ts
+z.ZodObject<{
+    address: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21532](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21532)_
+
+### `zPutLinodeConfigInterfacePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    configId: z.ZodInt;
+    interfaceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13083](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13083)_
+
+### `zPutLinodeConfigPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    configId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:12774](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L12774)_
+
+### `zPutLinodeFirewallsPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13441](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13441)_
+
+### `zPutLinodeFirewallsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13445](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13445)_
+
+### `zPutLinodeInstancePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:11789](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L11789)_
+
+### `zPutLinodeInterfacePath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    interfaceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14118](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14118)_
+
+### `zPutLinodeInterfaceSettingsPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:13902](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L13902)_
+
+### `zPutLinodeIpPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+    address: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:14631](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L14631)_
+
+### `zPutLkeClusterAclPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15834](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15834)_
+
+### `zPutLkeClusterPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15748](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15748)_
+
+### `zPutLkeNodePoolPath`
+
+```ts
+z.ZodObject<{
+    clusterId: z.ZodInt;
+    poolId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16120](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16120)_
+
+### `zPutLongviewClientPath`
+
+```ts
+z.ZodObject<{
+    clientId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16490](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16490)_
+
+### `zPutManagedContactPath`
+
+```ts
+z.ZodObject<{
+    contactId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16752](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16752)_
+
+### `zPutManagedCredentialPath`
+
+```ts
+z.ZodObject<{
+    credentialId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16834](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16834)_
+
+### `zPutManagedLinodeSettingPath`
+
+```ts
+z.ZodObject<{
+    linodeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16973](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16973)_
+
+### `zPutManagedServicePath`
+
+```ts
+z.ZodObject<{
+    serviceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17127](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17127)_
+
+### `zPutNatgatewayPath`
+
+```ts
+z.ZodObject<{
+    natgatewayId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21882](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21882)_
+
+### `zPutNodeBalancerConfigPath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+    configId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:23708](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L23708)_
+
+### `zPutNodeBalancerFirewallsPath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24674](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24674)_
+
+### `zPutNodeBalancerFirewallsQuery`
+
+```ts
+z.ZodObject<{
+    page: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    page_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24678](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24678)_
+
+### `zPutNodeBalancerNodePath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+    configId: z.ZodInt;
+    nodeId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24116](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24116)_
+
+### `zPutNodeBalancerPath`
+
+```ts
+z.ZodObject<{
+    nodeBalancerId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22734](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22734)_
+
+### `zPutNotificationChannelPath`
+
+```ts
+z.ZodObject<{
+    channelId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17535](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17535)_
+
+### `zPutObjectStorageBucketAclPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+    bucket: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25054](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25054)_
+
+### `zPutObjectStorageKeyPath`
+
+```ts
+z.ZodObject<{
+    keyId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25381](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25381)_
+
+### `zPutPersonalAccessTokenPath`
+
+```ts
+z.ZodObject<{
+    tokenId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26271](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26271)_
+
+### `zPutPlacementGroupPath`
+
+```ts
+z.ZodObject<{
+    groupId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25651](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25651)_
+
+### `zPutReservedIpPath`
+
+```ts
+z.ZodObject<{
+    address: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22238](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22238)_
+
+### `zPutRulesetPath`
+
+```ts
+z.ZodObject<{
+    ruleSetId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20468](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20468)_
+
+### `zPutSharegroupImagesharePath`
+
+```ts
+z.ZodObject<{
+    sharegroupId: z.ZodInt;
+    imageId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10647](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10647)_
+
+### `zPutSharegroupMemberTokenPath`
+
+```ts
+z.ZodObject<{
+    sharegroupId: z.ZodInt;
+    tokenUuid: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10784](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10784)_
+
+### `zPutSharegroupPath`
+
+```ts
+z.ZodObject<{
+    sharegroupId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10476](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10476)_
+
+### `zPutSharegroupTokenPath`
+
+```ts
+z.ZodObject<{
+    tokenUuid: z.ZodUUID;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10333](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10333)_
+
+### `zPutSshKeyPath`
+
+```ts
+z.ZodObject<{
+    sshKeyId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26161](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26161)_
+
+### `zPutStackScriptPath`
+
+```ts
+z.ZodObject<{
+    stackscriptId: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15442](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15442)_
+
+### `zPutStorageBucketAccessPath`
+
+```ts
+z.ZodObject<{
+    regionId: z.ZodString;
+    bucket: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25010](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25010)_
+
+### `zPutStreamPath`
+
+```ts
+z.ZodObject<{
+    streamId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19948](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19948)_
+
+### `zPutUserGrantsPath`
+
+```ts
+z.ZodObject<{
+    username: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4702](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4702)_
+
+### `zPutUserPath`
+
+```ts
+z.ZodObject<{
+    username: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4529](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4529)_
+
+### `zPutVolumePath`
+
+```ts
+z.ZodObject<{
+    volumeId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27208](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27208)_
+
+### `zPutVpcPath`
+
+```ts
+z.ZodObject<{
+    vpcId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28074](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28074)_
+
+### `zPutVpcSubnetPath`
+
+```ts
+z.ZodObject<{
+    vpcId: z.ZodInt;
+    vpcSubnetId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28805](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28805)_

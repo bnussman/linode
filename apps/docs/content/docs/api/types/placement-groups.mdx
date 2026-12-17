@@ -1,0 +1,625 @@
+---
+title: Placement Groups
+description: TypeScript types for Placement Groups API operations.
+---
+
+### `DeletePlacementGroupData`
+
+```ts
+{
+    body?: never;
+    path: {
+        groupId: number;
+    };
+    query?: never;
+    url: 'placement/groups/{groupId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80714](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80714)_
+
+### `DeletePlacementGroupError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80747](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80747)_
+
+### `DeletePlacementGroupErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80726](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80726)_
+
+### `DeletePlacementGroupResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80758](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80758)_
+
+### `DeletePlacementGroupResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80749](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80749)_
+
+### `GetPlacementGroupData`
+
+```ts
+{
+    body?: never;
+    path: {
+        groupId: number;
+    };
+    query?: never;
+    url: 'placement/groups/{groupId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80760](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80760)_
+
+### `GetPlacementGroupResponse`
+
+```ts
+{
+    id: number;
+    is_compliant: boolean;
+    label: string;
+    members: Array<{
+        is_compliant: boolean;
+        readonly linode_id: number;
+    }>;
+    migrations: {
+        inbound: Array<{
+            readonly linode_id: number;
+        }>;
+        outbound: Array<{
+            readonly linode_id: number;
+        }>;
+    } | null;
+    placement_group_policy: 'strict' | 'flexible';
+    readonly placement_group_type: 'anti_affinity:local';
+    readonly region: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80860](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80860)_
+
+### `GetPlacementGroupResponses`
+
+```ts
+{
+    200: {
+        id: number;
+        is_compliant: boolean;
+        label: string;
+        members: Array<{
+            is_compliant: boolean;
+            readonly linode_id: number;
+        }>;
+        migrations: {
+            inbound: Array<{
+                readonly linode_id: number;
+            }>;
+            outbound: Array<{
+                readonly linode_id: number;
+            }>;
+        } | null;
+        placement_group_policy: 'strict' | 'flexible';
+        readonly placement_group_type: 'anti_affinity:local';
+        readonly region: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80772](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80772)_
+
+### `GetPlacementGroupsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'placement/groups';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80414](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80414)_
+
+### `GetPlacementGroupsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80451](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80451)_
+
+### `GetPlacementGroupsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80430](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80430)_
+
+### `GetPlacementGroupsResponse`
+
+```ts
+{
+    data: Array<{
+        id: number;
+        is_compliant: boolean;
+        label: string;
+        members: Array<{
+            is_compliant: boolean;
+            readonly linode_id: number;
+        }>;
+        migrations: {
+            inbound: Array<{
+                readonly linode_id: number;
+            }>;
+            outbound: Array<{
+                readonly linode_id: number;
+            }>;
+        } | null;
+        placement_group_policy: 'strict' | 'flexible';
+        readonly placement_group_type: 'anti_affinity:local';
+        readonly region: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80558](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80558)_
+
+### `GetPlacementGroupsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            id: number;
+            is_compliant: boolean;
+            label: string;
+            members: Array<{
+                is_compliant: boolean;
+                readonly linode_id: number;
+            }>;
+            migrations: {
+                inbound: Array<{
+                    readonly linode_id: number;
+                }>;
+                outbound: Array<{
+                    readonly linode_id: number;
+                }>;
+            } | null;
+            placement_group_policy: 'strict' | 'flexible';
+            readonly placement_group_type: 'anti_affinity:local';
+            readonly region: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80453](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80453)_
+
+### `PostGroupAddLinodeData`
+
+```ts
+{
+    body: {
+        linodes?: Array<number>;
+    };
+    path: {
+        groupId: number;
+    };
+    query?: never;
+    url: 'placement/groups/{groupId}/assign';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80995](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80995)_
+
+### `PostGroupAddLinodeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81036](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81036)_
+
+### `PostGroupAddLinodeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81015](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81015)_
+
+### `PostGroupAddLinodeResponse`
+
+```ts
+{
+    id: number;
+    is_compliant: boolean;
+    label: string;
+    members: Array<{
+        is_compliant: boolean;
+        readonly linode_id: number;
+    }>;
+    placement_group_policy: 'strict' | 'flexible';
+    readonly placement_group_type: 'anti_affinity:local';
+    readonly region: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81102](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81102)_
+
+### `PostGroupAddLinodeResponses`
+
+```ts
+{
+    200: {
+        id: number;
+        is_compliant: boolean;
+        label: string;
+        members: Array<{
+            is_compliant: boolean;
+            readonly linode_id: number;
+        }>;
+        placement_group_policy: 'strict' | 'flexible';
+        readonly placement_group_type: 'anti_affinity:local';
+        readonly region: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81038](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81038)_
+
+### `PostGroupUnassignData`
+
+```ts
+{
+    body: {
+        linodes?: Array<number>;
+    };
+    path: {
+        groupId: number;
+    };
+    query?: never;
+    url: 'placement/groups/{groupId}/unassign';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81104](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81104)_
+
+### `PostGroupUnassignError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81145](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81145)_
+
+### `PostGroupUnassignErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81124](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81124)_
+
+### `PostGroupUnassignResponse`
+
+```ts
+{
+    id: number;
+    is_compliant: boolean;
+    label: string;
+    members: Array<{
+        is_compliant: boolean;
+        readonly linode_id: number;
+    }>;
+    placement_group_policy: 'strict' | 'flexible';
+    readonly placement_group_type: 'anti_affinity:local';
+    readonly region: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81211](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81211)_
+
+### `PostGroupUnassignResponses`
+
+```ts
+{
+    200: {
+        id: number;
+        is_compliant: boolean;
+        label: string;
+        members: Array<{
+            is_compliant: boolean;
+            readonly linode_id: number;
+        }>;
+        placement_group_policy: 'strict' | 'flexible';
+        readonly placement_group_type: 'anti_affinity:local';
+        readonly region: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81147](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81147)_
+
+### `PostPlacementGroupData`
+
+```ts
+{
+    body: {
+        label?: string;
+        placement_group_policy?: 'strict' | 'flexible';
+        placement_group_type?: 'anti_affinity:local';
+        region?: string;
+    } & {
+        [key: string]: unknown;
+    };
+    path?: never;
+    query?: never;
+    url: 'placement/groups';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80560](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80560)_
+
+### `PostPlacementGroupError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80622](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80622)_
+
+### `PostPlacementGroupErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80601](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80601)_
+
+### `PostPlacementGroupResponse`
+
+```ts
+{
+    id: number;
+    is_compliant: boolean;
+    label: string;
+    members: Array<{
+        is_compliant: boolean;
+        readonly linode_id: number;
+    }>;
+    migrations: {
+        inbound: Array<{
+            readonly linode_id: number;
+        }>;
+        outbound: Array<{
+            readonly linode_id: number;
+        }>;
+    } | null;
+    placement_group_policy: 'strict' | 'flexible';
+    readonly placement_group_type: 'anti_affinity:local';
+    readonly region: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80712](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80712)_
+
+### `PostPlacementGroupResponses`
+
+```ts
+{
+    200: {
+        id: number;
+        is_compliant: boolean;
+        label: string;
+        members: Array<{
+            is_compliant: boolean;
+            readonly linode_id: number;
+        }>;
+        migrations: {
+            inbound: Array<{
+                readonly linode_id: number;
+            }>;
+            outbound: Array<{
+                readonly linode_id: number;
+            }>;
+        } | null;
+        placement_group_policy: 'strict' | 'flexible';
+        readonly placement_group_type: 'anti_affinity:local';
+        readonly region: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80624](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80624)_
+
+### `PutPlacementGroupData`
+
+```ts
+{
+    body: {
+        label?: string;
+    };
+    path: {
+        groupId: number;
+    };
+    query?: never;
+    url: 'placement/groups/{groupId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80862](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80862)_
+
+### `PutPlacementGroupError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80903](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80903)_
+
+### `PutPlacementGroupErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80882](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80882)_
+
+### `PutPlacementGroupResponse`
+
+```ts
+{
+    id: number;
+    is_compliant: boolean;
+    label: string;
+    members: Array<{
+        is_compliant: boolean;
+        readonly linode_id: number;
+    }>;
+    migrations: {
+        inbound: Array<{
+            readonly linode_id: number;
+        }>;
+        outbound: Array<{
+            readonly linode_id: number;
+        }>;
+    } | null;
+    placement_group_policy: 'strict' | 'flexible';
+    readonly placement_group_type: 'anti_affinity:local';
+    readonly region: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80993](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80993)_
+
+### `PutPlacementGroupResponses`
+
+```ts
+{
+    200: {
+        id: number;
+        is_compliant: boolean;
+        label: string;
+        members: Array<{
+            is_compliant: boolean;
+            readonly linode_id: number;
+        }>;
+        migrations: {
+            inbound: Array<{
+                readonly linode_id: number;
+            }>;
+            outbound: Array<{
+                readonly linode_id: number;
+            }>;
+        } | null;
+        placement_group_policy: 'strict' | 'flexible';
+        readonly placement_group_type: 'anti_affinity:local';
+        readonly region: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80905](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80905)_

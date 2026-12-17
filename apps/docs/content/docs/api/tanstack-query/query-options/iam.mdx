@@ -1,0 +1,218 @@
+---
+title: IAM
+description: Query options for IAM API operations.
+---
+
+### `getDelegationProfileChildAccountOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDelegationProfileChildAccountOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDelegationProfileChildAccountOptions({
+  path: {
+    euuid: "example"
+  }
+}));
+```
+
+
+### `getIamDelegationAllChildAccountsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getIamDelegationAllChildAccountsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getIamDelegationAllChildAccountsOptions());
+```
+
+
+### `getIamDelegationChildAccountUsersOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getIamDelegationChildAccountUsersOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getIamDelegationChildAccountUsersOptions({
+  path: {
+    euuid: "example"
+  }
+}));
+```
+
+
+### `getIamDelegationDefaultRolePermissionsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getIamDelegationDefaultRolePermissionsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getIamDelegationDefaultRolePermissionsOptions());
+```
+
+
+### `getIamDelegationProfileChildAccountOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getIamDelegationProfileChildAccountOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getIamDelegationProfileChildAccountOptions());
+```
+
+
+### `getIamDelegationUserChildAccountsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getIamDelegationUserChildAccountsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getIamDelegationUserChildAccountsOptions({
+  path: {
+    username: "example"
+  }
+}));
+```
+
+
+### `getIamUsersRolePermissionsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getIamUsersRolePermissionsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getIamUsersRolePermissionsOptions({
+  path: {
+    username: "example"
+  }
+}));
+```
+
+
+### `getIdpConfigCertificatesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getIdpConfigCertificatesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getIdpConfigCertificatesInfiniteOptions({
+  path: {
+    idpConfigId: "example"
+  }
+}));
+```
+
+
+### `getIdpConfigCertificatesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getIdpConfigCertificatesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getIdpConfigCertificatesOptions({
+  path: {
+    idpConfigId: "example"
+  }
+}));
+```
+
+
+### `getIdpConfigOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getIdpConfigOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getIdpConfigOptions({
+  path: {
+    idpConfigId: "example"
+  }
+}));
+```
+
+
+### `getIdpConfigsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getIdpConfigsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getIdpConfigsInfiniteOptions());
+```
+
+
+### `getIdpConfigsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getIdpConfigsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getIdpConfigsOptions());
+```
+
+
+### `getIdpConfigUsersExcludedInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getIdpConfigUsersExcludedInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getIdpConfigUsersExcludedInfiniteOptions({
+  path: {
+    idpConfigId: "example"
+  }
+}));
+```
+
+
+### `getIdpConfigUsersExcludedOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getIdpConfigUsersExcludedOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getIdpConfigUsersExcludedOptions({
+  path: {
+    idpConfigId: "example"
+  }
+}));
+```
+
+
+### `getIdpConfigUsersIncludedInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getIdpConfigUsersIncludedInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getIdpConfigUsersIncludedInfiniteOptions({
+  path: {
+    idpConfigId: "example"
+  }
+}));
+```
+
+
+### `getIdpConfigUsersIncludedOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getIdpConfigUsersIncludedOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getIdpConfigUsersIncludedOptions({
+  path: {
+    idpConfigId: "example"
+  }
+}));
+```
+
+
+### `getRolePermissionsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getRolePermissionsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getRolePermissionsOptions());
+```
+

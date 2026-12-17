@@ -1,0 +1,1151 @@
+---
+title: Images
+description: API client functions for Images.
+---
+
+### `getImage`
+
+Get an image
+
+Get information about a single image. An image can be one of two types:
+
+- **Public image**. The `id` for these images begins with `linode/`. These images are generally available to all users. To limit the response to public images, don't include [authentication](https://techdocs.akamai.com/linode-api/reference/get-started#authentication) when calling this operation.
+
+- **Private image**. The `id` for these images begins with `private/`. These images are account-specific and only accessible to users with appropriate permissions. To view private images, you need to include authentication when calling this operation. The response will also include public images.
+
+- **Shared image**. The `id` for these images begins with `shared/`. These are the images that are shared with the user.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_image`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getImage } from "@bnussman/linode-api";
+
+const data = await getImage({
+  path: {
+    imageId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getImages`
+
+List images
+
+Returns a paginated list of images. An image can be one of two types:
+
+- **Public image**. The `id` for these images begins with `linode/`. These images are generally available to all users. To limit the response to public images, don't include [authentication](https://techdocs.akamai.com/linode-api/reference/get-started#authentication) when calling this operation.
+
+- **Private image**. The `id` for these images begins with `private/`. These images are account-specific and only accessible to users with appropriate permissions. To view private images, you need to include authentication when calling this operation. The response includes both private and public images.
+
+- **Shared image**. The `id` for these images begins with `shared/`. These are the images that are shared with the user.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `Public images are Internet facing and private images require the view_image permission`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getImages } from "@bnussman/linode-api";
+
+const data = await getImages();
+
+console.log(data);
+```
+
+
+### `getImagesSharegroupsImage`
+
+List share groups by image
+
+__Beta__ Lists all owned share groups where a given private image is currently shared. This operation returns an empty list for shared and distribution image IDs.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getImagesSharegroupsImage } from "@bnussman/linode-api";
+
+const data = await getImagesSharegroupsImage({
+  path: {
+    imageId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getSharegroup`
+
+Get a share group
+
+__Beta__ Get information about an owned share group. Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group. If the `sharegroupId` in the request body belongs to a group you don't own, calling this API will result in a 404 error.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getSharegroup } from "@bnussman/linode-api";
+
+const data = await getSharegroup({
+  path: {
+    sharegroupId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getSharegroupByToken`
+
+Get a token's share group
+
+__Beta__ Gets details about a share group you're a member of.
+
+To get the `token_uuid`, run the [Get a token](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-token) or [Create a token](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-tokens) for the share group you want to join and share it with the group owner. You have to be accepted as a share group member before running this operation.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getSharegroupByToken } from "@bnussman/linode-api";
+
+const data = await getSharegroupByToken({
+  path: {
+    tokenUuid: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getSharegroupImages`
+
+List shared images by group
+
+__Beta__ Get the details about images shared in a particular group you own.
+
+- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getSharegroupImages } from "@bnussman/linode-api";
+
+const data = await getSharegroupImages({
+  path: {
+    sharegroupId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getSharegroupImagesByToken`
+
+List images by token
+
+__Beta__ Lists all the shared images a member can access within a share group, using a membership token. To get the `token_uuid`, run the [Get a token](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-token) operation.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getSharegroupImagesByToken } from "@bnussman/linode-api";
+
+const data = await getSharegroupImagesByToken({
+  path: {
+    tokenUuid: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getSharegroupMembers`
+
+List members by share group
+
+__Beta__ Get the details about all members in a particular share group you own.
+
+- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getSharegroupMembers } from "@bnussman/linode-api";
+
+const data = await getSharegroupMembers({
+  path: {
+    sharegroupId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getSharegroupMemberToken`
+
+Get a membership token
+
+__Beta__ Get details about a membership token as a share group owner. Run this operation to check the `status` of a pending membership request or a current group member.
+
+- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
+
+- Get the `token_uuid` from the user who wants to join your share group or run the [List members by share group](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-members) operation for details on current group members.
+
+- To get details about a token as a current or pending group member, run the [Get a token](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-token) operation.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getSharegroupMemberToken } from "@bnussman/linode-api";
+
+const data = await getSharegroupMemberToken({
+  path: {
+    sharegroupId: 1,
+    tokenUuid: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getSharegroups`
+
+List share groups
+
+__Beta__ Lists all owned groups with shared images.
+
+>
+>
+> This operation doesn't list groups you're a member of. Run [Get a token's share group](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-by-token) to find these share groups using your membership token.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getSharegroups } from "@bnussman/linode-api";
+
+const data = await getSharegroups();
+
+console.log(data);
+```
+
+
+### `getSharegroupToken`
+
+Get a token
+
+__Beta__ Get details about a membership token as a share group member. Run this operation to check the `status` of a pending membership request or your current group membership. To get the `token_uuid` value, run the [List tokens](https://techdocs.akamai.com/linode-api/reference/get-user-tokens) operation or [create a token](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-tokens) to generate one for the share group you want to join.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getSharegroupToken } from "@bnussman/linode-api";
+
+const data = await getSharegroupToken({
+  path: {
+    tokenUuid: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getUserTokens`
+
+List a user's tokens
+
+__Beta__ Get details about all the user's tokens.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getUserTokens } from "@bnussman/linode-api";
+
+const data = await getUserTokens();
+
+console.log(data);
+```
+
+
+### `postImage`
+
+Create an image
+
+Captures a private, gold image from a Linode disk and stores it for later use.
+
+> There's a tutorial
+>
+> This operation has specific requirements for use. Check out its [workflow](https://techdocs.akamai.com/linode-api/reference/capture-an-image) for details.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_image`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write, linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postImage } from "@bnussman/linode-api";
+
+const data = await postImage({
+  body: {
+    disk_id: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postReplicateImage`
+
+Replicate an image
+
+Target an existing image and replicate it to another compute region.
+
+>
+>
+> As part of our limited promotional period, image replicas are free of charge until November 1, 2025. After this date, replicas will be subject to our standard monthly rate of $0.10/GB. When replicas become billable, your monthly charge will be calculated using the value returned in `total_size`, divided by 100. [Learn more](https://www.linode.com/blog/compute/image-service-improvements-akamai-cdn/).
+
+- This is only available in a `region` that supports Object Storage, which stores the replicated image. Run the [List regions](https://techdocs.akamai.com/linode-api/reference/get-regions) operation to review a region's `capabilities`.
+
+- To replicate an image, it needs to have a `status` of `available`. Run the [List images](https://techdocs.akamai.com/linode-api/reference/get-images) operation to view an image's `status`.
+
+- To also keep the target image in its original compute region, you need to include that `region` in the request's data. If you leave it out, the API removes the image from that region. Run the [Get an image](https://techdocs.akamai.com/linode-api/reference/get-image) operation to see the `regions` where an image currently exists.
+
+- You can't include an empty array to delete all images. You need to provide at least one compute `region` where the image is `available`. Use the [Delete an image](https://techdocs.akamai.com/linode-api/reference/delete-image) operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `replicate_image`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postReplicateImage } from "@bnussman/linode-api";
+
+const data = await postReplicateImage({
+  path: {
+    imageId: "example"
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `postSharegroupImages`
+
+Add images to a share group
+
+__Beta__ Adds images to an existing group where you can share them with other members.
+
+- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
+
+- Run the [Get an image](https://techdocs.akamai.com/linode-api/reference/get-image) operation to see the existing images' `id` values. If needed, [Create an image](https://techdocs.akamai.com/linode-api/reference/post-image) or [Upload an image](https://techdocs.akamai.com/linode-api/reference/post-upload-image).
+
+- You can set a `label` and `description` for each image, visible to all group members. If omitted, the shared image keeps the original image's details. Note that when you [Update the original image](https://techdocs.akamai.com/linode-api/reference/put-image), it has no effect on a shared image's details within any groups.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postSharegroupImages } from "@bnussman/linode-api";
+
+const data = await postSharegroupImages({
+  path: {
+    sharegroupId: 1
+  },
+  body: {
+    images: []
+  }
+});
+
+console.log(data);
+```
+
+
+### `postSharegroupMembers`
+
+Add members to a share group
+
+__Beta__ Adds users to existing shared private image groups as a group owner.
+
+- Adding new members to share groups requires a single-use token. The user who wants to join a share group should run [Create a token](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-tokens) and share the `token` from the response with the group owner.
+
+- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postSharegroupMembers } from "@bnussman/linode-api";
+
+const data = await postSharegroupMembers({
+  path: {
+    sharegroupId: 1
+  },
+  body: {
+    label: "example",
+    token: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postSharegroups`
+
+Create a share group
+
+__Beta__ Creates a group to share images with other users.
+
+- Include existing `images` in the request or [Add images to a share group](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-images) later. Run the [Get an image](https://techdocs.akamai.com/linode-api/reference/get-image) operation to see the existing images' `id` values. If needed, [Create an image](https://techdocs.akamai.com/linode-api/reference/post-image) or [Upload an image](https://techdocs.akamai.com/linode-api/reference/post-upload-image).
+
+- You can set a `label` and `description` for the group and each image, visible to all group members.
+
+- If omitted, the shared image keeps the original `label` and `description`. Note that when you [Update the original image](https://techdocs.akamai.com/linode-api/reference/put-image), it has no effect on shared image's details within any groups.
+
+- Run the [Add members to a share group](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-members) to include other users in the group. Use the group's `uuid` from the response to [Create a token](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-tokens) for user authentication.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postSharegroups } from "@bnussman/linode-api";
+
+const data = await postSharegroups({
+  body: {
+    label: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postSharegroupTokens`
+
+Create a token
+
+__Beta__ Creates a single-use membership token for users who want to join a share group with custom images.
+
+- Before creating a token, get the share group's UUID from its owner. The owner can run [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) or [Get a share group](https://techdocs.akamai.com/linode-api/reference/get-sharegroup) to get the group's UUID. If needed, [Create a share group](https://techdocs.akamai.com/linode-api/reference/post-sharegroups) and share the UUID with the user.
+
+- Share the `token` from the response with the share group owner. The owner can later use the token to [Add members to a share group](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-members) and manage the users' membership within the group.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postSharegroupTokens } from "@bnussman/linode-api";
+
+const data = await postSharegroupTokens({
+  body: {
+    valid_for_sharegroup_uuid: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postUploadImage`
+
+Upload an image
+
+Creates a new private image container and returns a URL as the `upload_to` object in the response. Use this URL to upload your own disk image to the container.
+
+> There's a tutorial
+>
+> This operation has specific requirements for use. Check out its [workflow](https://techdocs.akamai.com/linode-api/reference/upload-an-image) for details.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `upload_image`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postUploadImage } from "@bnussman/linode-api";
+
+const data = await postUploadImage({
+  body: {
+    label: "example",
+    region: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `putImage`
+
+Update an image
+
+Updates a private image.
+
+>
+>
+> You can't update the `regions` with this operation. Use the [Replicate an image](https://techdocs.akamai.com/linode-api/reference/post-replicate-image) operation to modify the existing regions for your image.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_image`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putImage } from "@bnussman/linode-api";
+
+const data = await putImage({
+  path: {
+    imageId: "example"
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putSharegroup`
+
+Update a share group
+
+__Beta__ Updates the details of a share group you own. Run this operation to edit the `label` or `description` of a particular sharegroup.
+
+- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
+
+- You can update either of the fields, but when you provide a new `label`, make sure that it's not an empty string.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putSharegroup } from "@bnussman/linode-api";
+
+const data = await putSharegroup({
+  path: {
+    sharegroupId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putSharegroupImageshare`
+
+Update a shared image
+
+__Beta__ Updates the details of an image shared within a share group. Run this operation to edit the `label` and `description` of a particular shared image.
+
+- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group. To get the `imageId`, run the [List shared images by group](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-images) operation.
+
+- You can update either of the fields, but when you provide a new `label`, make sure that it's not an empty string.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putSharegroupImageshare } from "@bnussman/linode-api";
+
+const data = await putSharegroupImageshare({
+  path: {
+    sharegroupId: 1,
+    imageId: "example"
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putSharegroupMemberToken`
+
+Update a membership token
+
+__Beta__ Updates an existing membership token for a group owner. You can change each token's `label` that will be visible only to you, such as when you [Get members by share group](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-members).
+
+- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
+
+- Run the [List members by share group](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-members) operation to get the `token_uuid` for a current group member.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putSharegroupMemberToken } from "@bnussman/linode-api";
+
+const data = await putSharegroupMemberToken({
+  path: {
+    sharegroupId: 1,
+    tokenUuid: "example"
+  },
+  body: {
+    label: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `putSharegroupToken`
+
+Update a token
+
+__Beta__ Updates the `label` of an existing membership token for a share group member or a pending membership.
+
+To get the `token_uuid`, run the [List tokens](https://techdocs.akamai.com/linode-api/reference/get-user-tokens) or [Create a token](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-tokens) operation to generate one for the share group you want to join.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putSharegroupToken } from "@bnussman/linode-api";
+
+const data = await putSharegroupToken({
+  path: {
+    tokenUuid: "example"
+  },
+  body: {
+    label: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteImage`
+
+Delete an image
+
+Deletes a private image.
+
+>
+>
+> - You can't undo this delete action.
+>
+> - When you delete an image, all [replicated instances](https://techdocs.akamai.com/linode-api/reference/post-replicate-image) of that image are also deleted.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_image`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteImage } from "@bnussman/linode-api";
+
+const data = await deleteImage({
+  path: {
+    imageId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteSharegroup`
+
+Delete a share group
+
+__Beta__ Deletes an owned share group. All shared group members lose access to the images within the group upon deletion.
+
+- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteSharegroup } from "@bnussman/linode-api";
+
+const data = await deleteSharegroup({
+  path: {
+    sharegroupId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteSharegroupImageshare`
+
+Revoke access to a shared image
+
+__Beta__ Revokes access to a shared image within an owned group for all members.
+
+- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group. To get the `imageId`, run the [List shared images by group](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-images) operation.
+
+- To add a private image back to a share group, run the [Add images to a share group](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-images).
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteSharegroupImageshare } from "@bnussman/linode-api";
+
+const data = await deleteSharegroupImageshare({
+  path: {
+    sharegroupId: 1,
+    imageId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteSharegroupMemberToken`
+
+Revoke a membership token
+
+__Beta__ Revokes a membership token accepted into a share group. Members with `revoked` status immediately lose access to shared images, and can't deploy them anymore.
+
+- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
+
+- Run the [List members by share group](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-members) operation to get the `token_uuid` for a current group member. After revoking a membership, you can run this operation to check its status.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteSharegroupMemberToken } from "@bnussman/linode-api";
+
+const data = await deleteSharegroupMemberToken({
+  path: {
+    sharegroupId: 1,
+    tokenUuid: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteSharegroupToken`
+
+Delete a token
+
+__Beta__ Removes an existing membership token for a share group member or a pending membership.
+
+- To get the `token_uuid`, run the [List tokens](https://techdocs.akamai.com/linode-api/reference/get-user-tokens) operation.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteSharegroupToken } from "@bnussman/linode-api";
+
+const data = await deleteSharegroupToken({
+  path: {
+    tokenUuid: "example"
+  }
+});
+
+console.log(data);
+```
+

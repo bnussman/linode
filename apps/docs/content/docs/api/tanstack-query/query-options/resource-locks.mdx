@@ -1,0 +1,28 @@
+---
+title: Resource Locks
+description: Query options for Resource Locks API operations.
+---
+
+### `getResourceLockOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getResourceLockOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getResourceLockOptions({
+  path: {
+    resourceLockId: 1
+  }
+}));
+```
+
+
+### `getResourceLocksOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getResourceLocksOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getResourceLocksOptions());
+```
+

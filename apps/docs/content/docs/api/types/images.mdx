@@ -1,0 +1,2993 @@
+---
+title: Images
+description: TypeScript types for Images API operations.
+---
+
+### `DeleteImageData`
+
+```ts
+{
+    body?: never;
+    path: {
+        imageId: string;
+    };
+    query?: never;
+    url: 'images/{imageId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30641](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30641)_
+
+### `DeleteImageError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30674](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30674)_
+
+### `DeleteImageErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30653](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30653)_
+
+### `DeleteImageResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30685](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30685)_
+
+### `DeleteImageResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30676](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30676)_
+
+### `DeleteSharegroupData`
+
+```ts
+{
+    body?: never;
+    path: {
+        sharegroupId: number;
+    };
+    query?: never;
+    url: 'images/sharegroups/{sharegroupId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29216](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29216)_
+
+### `DeleteSharegroupError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29249](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29249)_
+
+### `DeleteSharegroupErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29228](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29228)_
+
+### `DeleteSharegroupImageshareData`
+
+```ts
+{
+    body?: never;
+    path: {
+        sharegroupId: number;
+        imageId: string;
+    };
+    query?: never;
+    url: 'images/sharegroups/{sharegroupId}/images/{imageId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29811](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29811)_
+
+### `DeleteSharegroupImageshareError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29848](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29848)_
+
+### `DeleteSharegroupImageshareErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29827](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29827)_
+
+### `DeleteSharegroupImageshareResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29859](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29859)_
+
+### `DeleteSharegroupImageshareResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29850](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29850)_
+
+### `DeleteSharegroupMemberTokenData`
+
+```ts
+{
+    body?: never;
+    path: {
+        sharegroupId: number;
+        tokenUuid: string;
+    };
+    query?: never;
+    url: 'images/sharegroups/{sharegroupId}/members/{tokenUuid}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30207](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30207)_
+
+### `DeleteSharegroupMemberTokenError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30244](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30244)_
+
+### `DeleteSharegroupMemberTokenErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30223](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30223)_
+
+### `DeleteSharegroupMemberTokenResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30255](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30255)_
+
+### `DeleteSharegroupMemberTokenResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30246](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30246)_
+
+### `DeleteSharegroupResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29260](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29260)_
+
+### `DeleteSharegroupResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29251](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29251)_
+
+### `DeleteSharegroupTokenData`
+
+```ts
+{
+    body?: never;
+    path: {
+        tokenUuid: string;
+    };
+    query?: never;
+    url: 'images/sharegroups/tokens/{tokenUuid}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28734](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28734)_
+
+### `DeleteSharegroupTokenError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28767](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28767)_
+
+### `DeleteSharegroupTokenErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28746](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28746)_
+
+### `DeleteSharegroupTokenResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28778](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28778)_
+
+### `DeleteSharegroupTokenResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28769](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28769)_
+
+### `GetImageData`
+
+```ts
+{
+    body?: never;
+    path: {
+        imageId: string;
+    };
+    query?: never;
+    url: 'images/{imageId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30687](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30687)_
+
+### `GetImageError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30720](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30720)_
+
+### `GetImageErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30699](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30699)_
+
+### `GetImageResponse`
+
+```ts
+{
+    readonly capabilities: Array<string>;
+    readonly created: string;
+    readonly created_by: string;
+    readonly deprecated: boolean;
+    description: string | null;
+    readonly eol: string | null;
+    readonly expiry: string | null;
+    readonly id: string;
+    image_sharing: {
+        shared_by: {
+            [key: string]: unknown;
+        } | null;
+        shared_with: {
+            sharegroup_count: number;
+            sharegroup_list_url: string;
+        };
+    } | {
+        shared_by: {
+            sharegroup_id: number;
+            sharegroup_label: string;
+            sharegroup_uuid: string;
+            source_image_id: string | null;
+            readonly source_image_label: string | null;
+        };
+        shared_with: {
+            [key: string]: unknown;
+        } | null;
+    };
+    readonly is_public: boolean;
+    is_shared: boolean | 'none';
+    label: string;
+    readonly regions: Array<{
+        region: string;
+        status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+    }>;
+    readonly size: number;
+    readonly status: 'creating' | 'pending_upload' | 'available';
+    tags: Array<string>;
+    readonly total_size: number;
+    readonly type: 'manual' | 'automatic' | 'shared';
+    readonly updated: string;
+    readonly vendor: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30886](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30886)_
+
+### `GetImageResponses`
+
+```ts
+{
+    200: {
+        readonly capabilities: Array<string>;
+        readonly created: string;
+        readonly created_by: string;
+        readonly deprecated: boolean;
+        description: string | null;
+        readonly eol: string | null;
+        readonly expiry: string | null;
+        readonly id: string;
+        image_sharing: {
+            shared_by: {
+                [key: string]: unknown;
+            } | null;
+            shared_with: {
+                sharegroup_count: number;
+                sharegroup_list_url: string;
+            };
+        } | {
+            shared_by: {
+                sharegroup_id: number;
+                sharegroup_label: string;
+                sharegroup_uuid: string;
+                source_image_id: string | null;
+                readonly source_image_label: string | null;
+            };
+            shared_with: {
+                [key: string]: unknown;
+            } | null;
+        };
+        readonly is_public: boolean;
+        is_shared: boolean | 'none';
+        label: string;
+        readonly regions: Array<{
+            region: string;
+            status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+        }>;
+        readonly size: number;
+        readonly status: 'creating' | 'pending_upload' | 'available';
+        tags: Array<string>;
+        readonly total_size: number;
+        readonly type: 'manual' | 'automatic' | 'shared';
+        readonly updated: string;
+        readonly vendor: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30722](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30722)_
+
+### `GetImagesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'images';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27900](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27900)_
+
+### `GetImagesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27937](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27937)_
+
+### `GetImagesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27916](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27916)_
+
+### `GetImagesResponse`
+
+```ts
+{
+    data: Array<{
+        readonly capabilities: Array<string>;
+        readonly created: string;
+        readonly created_by: string;
+        readonly deprecated: boolean;
+        description: string | null;
+        readonly eol: string | null;
+        readonly expiry: string | null;
+        readonly id: string;
+        image_sharing: {
+            shared_by: {
+                [key: string]: unknown;
+            } | null;
+            shared_with: {
+                sharegroup_count: number;
+                sharegroup_list_url: string;
+            };
+        } | {
+            shared_by: {
+                sharegroup_id: number;
+                sharegroup_label: string;
+                sharegroup_uuid: string;
+                source_image_id: string | null;
+                readonly source_image_label: string | null;
+            };
+            shared_with: {
+                [key: string]: unknown;
+            } | null;
+        };
+        readonly is_public: boolean;
+        is_shared: boolean | 'none';
+        label: string;
+        readonly regions: Array<{
+            region: string;
+            status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+        }>;
+        readonly size: number;
+        readonly status: 'creating' | 'pending_upload' | 'available';
+        tags: Array<string>;
+        readonly total_size: number;
+        readonly type: 'manual' | 'automatic' | 'shared';
+        readonly updated: string;
+        readonly vendor: string | null;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28117](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28117)_
+
+### `GetImagesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly capabilities: Array<string>;
+            readonly created: string;
+            readonly created_by: string;
+            readonly deprecated: boolean;
+            description: string | null;
+            readonly eol: string | null;
+            readonly expiry: string | null;
+            readonly id: string;
+            image_sharing: {
+                shared_by: {
+                    [key: string]: unknown;
+                } | null;
+                shared_with: {
+                    sharegroup_count: number;
+                    sharegroup_list_url: string;
+                };
+            } | {
+                shared_by: {
+                    sharegroup_id: number;
+                    sharegroup_label: string;
+                    sharegroup_uuid: string;
+                    source_image_id: string | null;
+                    readonly source_image_label: string | null;
+                };
+                shared_with: {
+                    [key: string]: unknown;
+                } | null;
+            };
+            readonly is_public: boolean;
+            is_shared: boolean | 'none';
+            label: string;
+            readonly regions: Array<{
+                region: string;
+                status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+            }>;
+            readonly size: number;
+            readonly status: 'creating' | 'pending_upload' | 'available';
+            tags: Array<string>;
+            readonly total_size: number;
+            readonly type: 'manual' | 'automatic' | 'shared';
+            readonly updated: string;
+            readonly vendor: string | null;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:27939](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L27939)_
+
+### `GetImagesSharegroupsImageData`
+
+```ts
+{
+    body?: never;
+    path: {
+        imageId: string;
+    };
+    query?: never;
+    url: 'images/{imageId}/sharegroups';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:31399](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L31399)_
+
+### `GetImagesSharegroupsImageError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:31432](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L31432)_
+
+### `GetImagesSharegroupsImageErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:31411](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L31411)_
+
+### `GetImagesSharegroupsImageResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        description: string | null;
+        readonly expiry: string | null;
+        id: number;
+        readonly images_count: number;
+        readonly is_suspended: boolean;
+        label: string;
+        readonly members_count: number;
+        readonly updated: string | null;
+        uuid: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:31496](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L31496)_
+
+### `GetImagesSharegroupsImageResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            description: string | null;
+            readonly expiry: string | null;
+            id: number;
+            readonly images_count: number;
+            readonly is_suspended: boolean;
+            label: string;
+            readonly members_count: number;
+            readonly updated: string | null;
+            uuid: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:31434](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L31434)_
+
+### `GetSharegroupByTokenData`
+
+```ts
+{
+    body?: never;
+    path: {
+        tokenUuid: string;
+    };
+    query?: never;
+    url: 'images/sharegroups/tokens/{tokenUuid}/sharegroup';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28960](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28960)_
+
+### `GetSharegroupByTokenError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28993](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28993)_
+
+### `GetSharegroupByTokenErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28972](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28972)_
+
+### `GetSharegroupByTokenResponse`
+
+```ts
+{
+    readonly created: string;
+    description: string | null;
+    readonly id: number;
+    readonly is_suspended: boolean;
+    label: string;
+    readonly updated: string | null;
+    readonly uuid: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29031](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29031)_
+
+### `GetSharegroupByTokenResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        description: string | null;
+        readonly id: number;
+        readonly is_suspended: boolean;
+        label: string;
+        readonly updated: string | null;
+        readonly uuid: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28995](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28995)_
+
+### `GetSharegroupData`
+
+```ts
+{
+    body?: never;
+    path: {
+        sharegroupId: number;
+    };
+    query?: never;
+    url: 'images/sharegroups/{sharegroupId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29262](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29262)_
+
+### `GetSharegroupError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29295](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29295)_
+
+### `GetSharegroupErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29274](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29274)_
+
+### `GetSharegroupImagesByTokenData`
+
+```ts
+{
+    body?: never;
+    path: {
+        tokenUuid: string;
+    };
+    query?: never;
+    url: 'images/sharegroups/tokens/{tokenUuid}/sharegroup/images';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29033](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29033)_
+
+### `GetSharegroupImagesByTokenError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29066](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29066)_
+
+### `GetSharegroupImagesByTokenErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29045](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29045)_
+
+### `GetSharegroupImagesByTokenResponse`
+
+```ts
+{
+    data: Array<{
+        readonly capabilities: Array<string>;
+        readonly created: string;
+        readonly created_by: string | null;
+        readonly deprecated: boolean;
+        description: string;
+        readonly eol: string | null;
+        readonly expiry: string | null;
+        readonly id: string;
+        readonly image_sharing: {
+            shared_by: {
+                readonly sharegroup_id: number;
+                sharegroup_label: string;
+                readonly sharegroup_uuid: string;
+                readonly source_image_id: string;
+                readonly source_image_label: string;
+            };
+            shared_with: {
+                [key: string]: unknown;
+            } | null;
+        };
+        readonly is_public: boolean;
+        is_shared: boolean | 'none';
+        label: string;
+        readonly regions: Array<{
+            region: string;
+            status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+        }>;
+        readonly size: number;
+        readonly status: 'creating' | 'pending_upload' | 'available';
+        readonly tags: Array<string>;
+        readonly total_size: number;
+        readonly type: 'manual' | 'automatic' | 'shared';
+        readonly updated: string | null;
+        readonly vendor: string | null;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29214](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29214)_
+
+### `GetSharegroupImagesByTokenResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly capabilities: Array<string>;
+            readonly created: string;
+            readonly created_by: string | null;
+            readonly deprecated: boolean;
+            description: string;
+            readonly eol: string | null;
+            readonly expiry: string | null;
+            readonly id: string;
+            readonly image_sharing: {
+                shared_by: {
+                    readonly sharegroup_id: number;
+                    sharegroup_label: string;
+                    readonly sharegroup_uuid: string;
+                    readonly source_image_id: string;
+                    readonly source_image_label: string;
+                };
+                shared_with: {
+                    [key: string]: unknown;
+                } | null;
+            };
+            readonly is_public: boolean;
+            is_shared: boolean | 'none';
+            label: string;
+            readonly regions: Array<{
+                region: string;
+                status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+            }>;
+            readonly size: number;
+            readonly status: 'creating' | 'pending_upload' | 'available';
+            readonly tags: Array<string>;
+            readonly total_size: number;
+            readonly type: 'manual' | 'automatic' | 'shared';
+            readonly updated: string | null;
+            readonly vendor: string | null;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29068](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29068)_
+
+### `GetSharegroupImagesData`
+
+```ts
+{
+    body?: never;
+    path: {
+        sharegroupId: number;
+    };
+    query?: never;
+    url: 'images/sharegroups/{sharegroupId}/images';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29444](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29444)_
+
+### `GetSharegroupImagesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29477](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29477)_
+
+### `GetSharegroupImagesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29456](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29456)_
+
+### `GetSharegroupImagesResponse`
+
+```ts
+{
+    data: Array<{
+        readonly capabilities: Array<string>;
+        readonly created: string;
+        readonly created_by: string | null;
+        readonly deprecated: boolean;
+        description: string;
+        readonly eol: string | null;
+        readonly expiry: string | null;
+        readonly id: string;
+        readonly image_sharing: {
+            shared_by: {
+                readonly sharegroup_id: number;
+                sharegroup_label: string;
+                readonly sharegroup_uuid: string;
+                readonly source_image_id: string;
+                readonly source_image_label: string;
+            };
+            shared_with: {
+                [key: string]: unknown;
+            } | null;
+        };
+        readonly is_public: boolean;
+        is_shared: boolean | 'none';
+        label: string;
+        readonly regions: Array<{
+            region: string;
+            status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+        }>;
+        readonly size: number;
+        readonly status: 'creating' | 'pending_upload' | 'available';
+        readonly tags: Array<string>;
+        readonly total_size: number;
+        readonly type: 'manual' | 'automatic' | 'shared';
+        readonly updated: string | null;
+        readonly vendor: string | null;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29625](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29625)_
+
+### `GetSharegroupImagesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly capabilities: Array<string>;
+            readonly created: string;
+            readonly created_by: string | null;
+            readonly deprecated: boolean;
+            description: string;
+            readonly eol: string | null;
+            readonly expiry: string | null;
+            readonly id: string;
+            readonly image_sharing: {
+                shared_by: {
+                    readonly sharegroup_id: number;
+                    sharegroup_label: string;
+                    readonly sharegroup_uuid: string;
+                    readonly source_image_id: string;
+                    readonly source_image_label: string;
+                };
+                shared_with: {
+                    [key: string]: unknown;
+                } | null;
+            };
+            readonly is_public: boolean;
+            is_shared: boolean | 'none';
+            label: string;
+            readonly regions: Array<{
+                region: string;
+                status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+            }>;
+            readonly size: number;
+            readonly status: 'creating' | 'pending_upload' | 'available';
+            readonly tags: Array<string>;
+            readonly total_size: number;
+            readonly type: 'manual' | 'automatic' | 'shared';
+            readonly updated: string | null;
+            readonly vendor: string | null;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29479](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29479)_
+
+### `GetSharegroupMembersData`
+
+```ts
+{
+    body?: never;
+    path: {
+        sharegroupId: number;
+    };
+    query?: never;
+    url: 'images/sharegroups/{sharegroupId}/members';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30046](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30046)_
+
+### `GetSharegroupMembersError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30079](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30079)_
+
+### `GetSharegroupMembersErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30058](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30058)_
+
+### `GetSharegroupMembersResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        readonly expiry: string | null;
+        label: string;
+        readonly status: 'active' | 'revoked';
+        readonly token_uuid: string;
+        readonly updated: string | null;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30127](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30127)_
+
+### `GetSharegroupMembersResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            readonly expiry: string | null;
+            label: string;
+            readonly status: 'active' | 'revoked';
+            readonly token_uuid: string;
+            readonly updated: string | null;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30081](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30081)_
+
+### `GetSharegroupMemberTokenData`
+
+```ts
+{
+    body?: never;
+    path: {
+        sharegroupId: number;
+        tokenUuid: string;
+    };
+    query?: never;
+    url: 'images/sharegroups/{sharegroupId}/members/{tokenUuid}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30257](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30257)_
+
+### `GetSharegroupMemberTokenError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30294](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30294)_
+
+### `GetSharegroupMemberTokenErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30273](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30273)_
+
+### `GetSharegroupMemberTokenResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly expiry: string | null;
+    label: string;
+    readonly status: 'active' | 'revoked';
+    readonly token_uuid: string;
+    readonly updated: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30328](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30328)_
+
+### `GetSharegroupMemberTokenResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly expiry: string | null;
+        label: string;
+        readonly status: 'active' | 'revoked';
+        readonly token_uuid: string;
+        readonly updated: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30296](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30296)_
+
+### `GetSharegroupResponse`
+
+```ts
+{
+    readonly created: string;
+    description: string | null;
+    readonly expiry: string | null;
+    readonly id: number;
+    readonly images_count: number;
+    readonly is_suspended: boolean;
+    label: string;
+    readonly members_count: number;
+    readonly updated: string | null;
+    readonly uuid: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29345](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29345)_
+
+### `GetSharegroupResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        description: string | null;
+        readonly expiry: string | null;
+        readonly id: number;
+        readonly images_count: number;
+        readonly is_suspended: boolean;
+        label: string;
+        readonly members_count: number;
+        readonly updated: string | null;
+        readonly uuid: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29297](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29297)_
+
+### `GetSharegroupsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'images/sharegroups';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28336](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28336)_
+
+### `GetSharegroupsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28373](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28373)_
+
+### `GetSharegroupsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28352](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28352)_
+
+### `GetSharegroupsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        description: string | null;
+        readonly expiry: string | null;
+        id: number;
+        readonly images_count: number;
+        readonly is_suspended: boolean;
+        label: string;
+        readonly members_count: number;
+        readonly updated: string | null;
+        uuid: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28437](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28437)_
+
+### `GetSharegroupsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            description: string | null;
+            readonly expiry: string | null;
+            id: number;
+            readonly images_count: number;
+            readonly is_suspended: boolean;
+            label: string;
+            readonly members_count: number;
+            readonly updated: string | null;
+            uuid: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28375](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28375)_
+
+### `GetSharegroupTokenData`
+
+```ts
+{
+    body?: never;
+    path: {
+        tokenUuid: string;
+    };
+    query?: never;
+    url: 'images/sharegroups/tokens/{tokenUuid}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28780](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28780)_
+
+### `GetSharegroupTokenError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28813](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28813)_
+
+### `GetSharegroupTokenErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28792](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28792)_
+
+### `GetSharegroupTokenResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly expiry: string | null;
+    label: string;
+    readonly sharegroup_label: string;
+    readonly sharegroup_uuid: string;
+    readonly status: 'pending' | 'active' | 'revoked' | 'expired';
+    readonly token_uuid: string;
+    readonly updated: string | null;
+    readonly valid_for_sharegroup_uuid: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28864](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28864)_
+
+### `GetSharegroupTokenResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly expiry: string | null;
+        label: string;
+        readonly sharegroup_label: string;
+        readonly sharegroup_uuid: string;
+        readonly status: 'pending' | 'active' | 'revoked' | 'expired';
+        readonly token_uuid: string;
+        readonly updated: string | null;
+        readonly valid_for_sharegroup_uuid: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28815](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28815)_
+
+### `GetUserTokensData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'images/sharegroups/tokens';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28545](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28545)_
+
+### `GetUserTokensError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28573](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28573)_
+
+### `GetUserTokensErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28552](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28552)_
+
+### `GetUserTokensResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        readonly expiry: string | null;
+        label: string;
+        readonly sharegroup_label: string;
+        readonly sharegroup_uuid: string;
+        readonly status: 'pending' | 'active' | 'revoked' | 'expired';
+        readonly token_uuid: string;
+        readonly updated: string | null;
+        readonly valid_for_sharegroup_uuid: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28638](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28638)_
+
+### `GetUserTokensResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            readonly expiry: string | null;
+            label: string;
+            readonly sharegroup_label: string;
+            readonly sharegroup_uuid: string;
+            readonly status: 'pending' | 'active' | 'revoked' | 'expired';
+            readonly token_uuid: string;
+            readonly updated: string | null;
+            readonly valid_for_sharegroup_uuid: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28575](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28575)_
+
+### `PostImageData`
+
+```ts
+{
+    body: {
+        cloud_init?: boolean;
+        description?: string;
+        disk_id: number;
+        label?: string;
+        tags?: Array<string>;
+    };
+    path?: never;
+    query?: never;
+    url: 'images';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28119](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28119)_
+
+### `PostImageError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28168](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28168)_
+
+### `PostImageErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28147](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28147)_
+
+### `PostImageResponse`
+
+```ts
+{
+    readonly capabilities: Array<string>;
+    readonly created: string;
+    readonly created_by: string;
+    readonly deprecated: boolean;
+    description: string | null;
+    readonly eol: string | null;
+    readonly expiry: string | null;
+    readonly id: string;
+    image_sharing: {
+        shared_by: {
+            [key: string]: unknown;
+        } | null;
+        shared_with: {
+            sharegroup_count: number;
+            sharegroup_list_url: string;
+        };
+    } | {
+        shared_by: {
+            sharegroup_id: number;
+            sharegroup_label: string;
+            sharegroup_uuid: string;
+            source_image_id: string | null;
+            readonly source_image_label: string | null;
+        };
+        shared_with: {
+            [key: string]: unknown;
+        } | null;
+    };
+    readonly is_public: boolean;
+    is_shared: boolean | 'none';
+    label: string;
+    readonly regions: Array<{
+        region: string;
+        status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+    }>;
+    readonly size: number;
+    readonly status: 'creating' | 'pending_upload' | 'available';
+    tags: Array<string>;
+    readonly total_size: number;
+    readonly type: 'manual' | 'automatic' | 'shared';
+    readonly updated: string;
+    readonly vendor: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28334](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28334)_
+
+### `PostImageResponses`
+
+```ts
+{
+    200: {
+        readonly capabilities: Array<string>;
+        readonly created: string;
+        readonly created_by: string;
+        readonly deprecated: boolean;
+        description: string | null;
+        readonly eol: string | null;
+        readonly expiry: string | null;
+        readonly id: string;
+        image_sharing: {
+            shared_by: {
+                [key: string]: unknown;
+            } | null;
+            shared_with: {
+                sharegroup_count: number;
+                sharegroup_list_url: string;
+            };
+        } | {
+            shared_by: {
+                sharegroup_id: number;
+                sharegroup_label: string;
+                sharegroup_uuid: string;
+                source_image_id: string | null;
+                readonly source_image_label: string | null;
+            };
+            shared_with: {
+                [key: string]: unknown;
+            } | null;
+        };
+        readonly is_public: boolean;
+        is_shared: boolean | 'none';
+        label: string;
+        readonly regions: Array<{
+            region: string;
+            status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+        }>;
+        readonly size: number;
+        readonly status: 'creating' | 'pending_upload' | 'available';
+        tags: Array<string>;
+        readonly total_size: number;
+        readonly type: 'manual' | 'automatic' | 'shared';
+        readonly updated: string;
+        readonly vendor: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28170](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28170)_
+
+### `PostReplicateImageData`
+
+```ts
+{
+    body: {
+        regions?: Array<string>;
+    };
+    path: {
+        imageId: string;
+    };
+    query?: never;
+    url: 'images/{imageId}/regions';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:31190](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L31190)_
+
+### `PostReplicateImageError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:31231](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L31231)_
+
+### `PostReplicateImageErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:31210](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L31210)_
+
+### `PostReplicateImageResponse`
+
+```ts
+{
+    readonly capabilities: Array<string>;
+    readonly created: string;
+    readonly created_by: string;
+    readonly deprecated: boolean;
+    description: string | null;
+    readonly eol: string | null;
+    readonly expiry: string | null;
+    readonly id: string;
+    image_sharing: {
+        shared_by: {
+            [key: string]: unknown;
+        } | null;
+        shared_with: {
+            sharegroup_count: number;
+            sharegroup_list_url: string;
+        };
+    } | {
+        shared_by: {
+            sharegroup_id: number;
+            sharegroup_label: string;
+            sharegroup_uuid: string;
+            source_image_id: string | null;
+            readonly source_image_label: string | null;
+        };
+        shared_with: {
+            [key: string]: unknown;
+        } | null;
+    };
+    readonly is_public: boolean;
+    is_shared: boolean | 'none';
+    label: string;
+    readonly regions: Array<{
+        region: string;
+        status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+    }>;
+    readonly size: number;
+    readonly status: 'creating' | 'pending_upload' | 'available';
+    tags: Array<string>;
+    readonly total_size: number;
+    readonly type: 'manual' | 'automatic' | 'shared';
+    readonly updated: string;
+    readonly vendor: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:31397](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L31397)_
+
+### `PostReplicateImageResponses`
+
+```ts
+{
+    200: {
+        readonly capabilities: Array<string>;
+        readonly created: string;
+        readonly created_by: string;
+        readonly deprecated: boolean;
+        description: string | null;
+        readonly eol: string | null;
+        readonly expiry: string | null;
+        readonly id: string;
+        image_sharing: {
+            shared_by: {
+                [key: string]: unknown;
+            } | null;
+            shared_with: {
+                sharegroup_count: number;
+                sharegroup_list_url: string;
+            };
+        } | {
+            shared_by: {
+                sharegroup_id: number;
+                sharegroup_label: string;
+                sharegroup_uuid: string;
+                source_image_id: string | null;
+                readonly source_image_label: string | null;
+            };
+            shared_with: {
+                [key: string]: unknown;
+            } | null;
+        };
+        readonly is_public: boolean;
+        is_shared: boolean | 'none';
+        label: string;
+        readonly regions: Array<{
+            region: string;
+            status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+        }>;
+        readonly size: number;
+        readonly status: 'creating' | 'pending_upload' | 'available';
+        tags: Array<string>;
+        readonly total_size: number;
+        readonly type: 'manual' | 'automatic' | 'shared';
+        readonly updated: string;
+        readonly vendor: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:31233](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L31233)_
+
+### `PostSharegroupImagesData`
+
+```ts
+{
+    body: {
+        images: Array<{
+            description?: string;
+            id: string;
+            label?: string;
+        }>;
+    };
+    path: {
+        sharegroupId: number;
+    };
+    query?: never;
+    url: 'images/sharegroups/{sharegroupId}/images';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29627](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29627)_
+
+### `PostSharegroupImagesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29675](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29675)_
+
+### `PostSharegroupImagesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29654](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29654)_
+
+### `PostSharegroupImagesResponse`
+
+```ts
+{
+    readonly capabilities: Array<string>;
+    readonly created: string;
+    readonly created_by: string | null;
+    readonly deprecated: boolean;
+    description: string;
+    readonly eol: string | null;
+    readonly expiry: string | null;
+    readonly id: string;
+    readonly image_sharing: {
+        shared_by: {
+            readonly sharegroup_id: number;
+            sharegroup_label: string;
+            readonly sharegroup_uuid: string;
+            readonly source_image_id: string;
+            readonly source_image_label: string;
+        };
+        shared_with: {
+            [key: string]: unknown;
+        } | null;
+    };
+    readonly is_public: boolean;
+    is_shared: boolean | 'none';
+    label: string;
+    readonly regions: Array<{
+        region: string;
+        status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+    }>;
+    readonly size: number;
+    readonly status: 'creating' | 'pending_upload' | 'available';
+    readonly tags: Array<string>;
+    readonly total_size: number;
+    readonly type: 'manual' | 'automatic' | 'shared';
+    readonly updated: string | null;
+    readonly vendor: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29809](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29809)_
+
+### `PostSharegroupImagesResponses`
+
+```ts
+{
+    200: {
+        readonly capabilities: Array<string>;
+        readonly created: string;
+        readonly created_by: string | null;
+        readonly deprecated: boolean;
+        description: string;
+        readonly eol: string | null;
+        readonly expiry: string | null;
+        readonly id: string;
+        readonly image_sharing: {
+            shared_by: {
+                readonly sharegroup_id: number;
+                sharegroup_label: string;
+                readonly sharegroup_uuid: string;
+                readonly source_image_id: string;
+                readonly source_image_label: string;
+            };
+            shared_with: {
+                [key: string]: unknown;
+            } | null;
+        };
+        readonly is_public: boolean;
+        is_shared: boolean | 'none';
+        label: string;
+        readonly regions: Array<{
+            region: string;
+            status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+        }>;
+        readonly size: number;
+        readonly status: 'creating' | 'pending_upload' | 'available';
+        readonly tags: Array<string>;
+        readonly total_size: number;
+        readonly type: 'manual' | 'automatic' | 'shared';
+        readonly updated: string | null;
+        readonly vendor: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29677](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29677)_
+
+### `PostSharegroupMembersData`
+
+```ts
+{
+    body: {
+        label: string;
+        token: string;
+    };
+    path: {
+        sharegroupId: number;
+    };
+    query?: never;
+    url: 'images/sharegroups/{sharegroupId}/members';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30129](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30129)_
+
+### `PostSharegroupMembersError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30171](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30171)_
+
+### `PostSharegroupMembersErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30150](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30150)_
+
+### `PostSharegroupMembersResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly expiry: string | null;
+    label: string;
+    readonly status: 'active' | 'revoked';
+    readonly token_uuid: string;
+    readonly updated: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30205](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30205)_
+
+### `PostSharegroupMembersResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly expiry: string | null;
+        label: string;
+        readonly status: 'active' | 'revoked';
+        readonly token_uuid: string;
+        readonly updated: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30173](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30173)_
+
+### `PostSharegroupsData`
+
+```ts
+{
+    body: {
+        description?: string;
+        images?: Array<{
+            description?: string;
+            id: string;
+            label?: string;
+        }>;
+        label: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'images/sharegroups';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28439](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28439)_
+
+### `PostSharegroupsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28493](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28493)_
+
+### `PostSharegroupsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28472](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28472)_
+
+### `PostSharegroupsResponse`
+
+```ts
+{
+    readonly created: string;
+    description: string | null;
+    readonly expiry: string | null;
+    readonly id: number;
+    readonly images_count: number;
+    readonly is_suspended: boolean;
+    label: string;
+    readonly members_count: number;
+    readonly updated: string | null;
+    readonly uuid: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28543](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28543)_
+
+### `PostSharegroupsResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        description: string | null;
+        readonly expiry: string | null;
+        readonly id: number;
+        readonly images_count: number;
+        readonly is_suspended: boolean;
+        label: string;
+        readonly members_count: number;
+        readonly updated: string | null;
+        readonly uuid: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28495](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28495)_
+
+### `PostSharegroupTokensData`
+
+```ts
+{
+    body: {
+        label?: string;
+        valid_for_sharegroup_uuid: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'images/sharegroups/tokens';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28640](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28640)_
+
+### `PostSharegroupTokensError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28677](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28677)_
+
+### `PostSharegroupTokensErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28656](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28656)_
+
+### `PostSharegroupTokensResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly expiry: string | null;
+    label: string | null;
+    readonly sharegroup_label: string;
+    readonly sharegroup_uuid: string;
+    readonly status: 'pending' | 'active' | 'revoked' | 'expired';
+    readonly token: string;
+    readonly token_uuid: string;
+    readonly updated: string | null;
+    readonly valid_for_sharegroup_uuid: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28732](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28732)_
+
+### `PostSharegroupTokensResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly expiry: string | null;
+        label: string | null;
+        readonly sharegroup_label: string;
+        readonly sharegroup_uuid: string;
+        readonly status: 'pending' | 'active' | 'revoked' | 'expired';
+        readonly token: string;
+        readonly token_uuid: string;
+        readonly updated: string | null;
+        readonly valid_for_sharegroup_uuid: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28679](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28679)_
+
+### `PostUploadImageData`
+
+```ts
+{
+    body: {
+        cloud_init?: boolean;
+        description?: string;
+        label: string;
+        region: string;
+        tags?: Array<string>;
+    };
+    path?: never;
+    query?: never;
+    url: 'images/upload';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30411](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30411)_
+
+### `PostUploadImageError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30464](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30464)_
+
+### `PostUploadImageErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30443](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30443)_
+
+### `PostUploadImageResponse`
+
+```ts
+{
+    image: {
+        readonly capabilities: Array<string>;
+        readonly created: string;
+        readonly created_by: string;
+        readonly deprecated: boolean;
+        description: string | null;
+        readonly eol: string | null;
+        readonly expiry: string | null;
+        readonly id: string;
+        image_sharing: {
+            shared_by: {
+                [key: string]: unknown;
+            } | null;
+            shared_with: {
+                sharegroup_count: number;
+                sharegroup_list_url: string;
+            };
+        } | {
+            shared_by: {
+                sharegroup_id: number;
+                sharegroup_label: string;
+                sharegroup_uuid: string;
+                source_image_id: string | null;
+                readonly source_image_label: string | null;
+            };
+            shared_with: {
+                [key: string]: unknown;
+            } | null;
+        };
+        readonly is_public: boolean;
+        is_shared: boolean | 'none';
+        label: string;
+        readonly regions: Array<{
+            region: string;
+            status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+        }>;
+        readonly size: number;
+        readonly status: 'creating' | 'pending_upload' | 'available';
+        tags: Array<string>;
+        readonly total_size: number;
+        readonly type: 'manual' | 'automatic' | 'shared';
+        readonly updated: string;
+        readonly vendor: string | null;
+    };
+    upload_to: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30639](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30639)_
+
+### `PostUploadImageResponses`
+
+```ts
+{
+    200: {
+        image: {
+            readonly capabilities: Array<string>;
+            readonly created: string;
+            readonly created_by: string;
+            readonly deprecated: boolean;
+            description: string | null;
+            readonly eol: string | null;
+            readonly expiry: string | null;
+            readonly id: string;
+            image_sharing: {
+                shared_by: {
+                    [key: string]: unknown;
+                } | null;
+                shared_with: {
+                    sharegroup_count: number;
+                    sharegroup_list_url: string;
+                };
+            } | {
+                shared_by: {
+                    sharegroup_id: number;
+                    sharegroup_label: string;
+                    sharegroup_uuid: string;
+                    source_image_id: string | null;
+                    readonly source_image_label: string | null;
+                };
+                shared_with: {
+                    [key: string]: unknown;
+                } | null;
+            };
+            readonly is_public: boolean;
+            is_shared: boolean | 'none';
+            label: string;
+            readonly regions: Array<{
+                region: string;
+                status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+            }>;
+            readonly size: number;
+            readonly status: 'creating' | 'pending_upload' | 'available';
+            tags: Array<string>;
+            readonly total_size: number;
+            readonly type: 'manual' | 'automatic' | 'shared';
+            readonly updated: string;
+            readonly vendor: string | null;
+        };
+        upload_to: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30466](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30466)_
+
+### `PutImageData`
+
+```ts
+{
+    body: {
+        readonly capabilities?: Array<string>;
+        readonly created?: string;
+        readonly created_by?: string;
+        readonly deprecated?: boolean;
+        description?: string | null;
+        readonly eol?: string | null;
+        readonly expiry?: string | null;
+        readonly id?: string;
+        readonly is_public?: boolean;
+        is_shared?: boolean | 'none';
+        label?: string;
+        readonly regions?: Array<{
+            region?: string;
+            status?: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+        }>;
+        readonly size?: number;
+        readonly status?: 'creating' | 'pending_upload' | 'available';
+        tags?: Array<string>;
+        readonly total_size?: number;
+        readonly type?: 'manual' | 'automatic';
+        readonly updated?: string;
+        readonly vendor?: string | null;
+    };
+    path: {
+        imageId: string;
+    };
+    query?: never;
+    url: 'images/{imageId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30888](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30888)_
+
+### `PutImageError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:31022](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L31022)_
+
+### `PutImageErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:31001](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L31001)_
+
+### `PutImageResponse`
+
+```ts
+{
+    readonly capabilities: Array<string>;
+    readonly created: string;
+    readonly created_by: string;
+    readonly deprecated: boolean;
+    description: string | null;
+    readonly eol: string | null;
+    readonly expiry: string | null;
+    readonly id: string;
+    image_sharing: {
+        shared_by: {
+            [key: string]: unknown;
+        } | null;
+        shared_with: {
+            sharegroup_count: number;
+            sharegroup_list_url: string;
+        };
+    } | {
+        shared_by: {
+            sharegroup_id: number;
+            sharegroup_label: string;
+            sharegroup_uuid: string;
+            source_image_id: string | null;
+            readonly source_image_label: string | null;
+        };
+        shared_with: {
+            [key: string]: unknown;
+        } | null;
+    };
+    readonly is_public: boolean;
+    is_shared: boolean | 'none';
+    label: string;
+    readonly regions: Array<{
+        region: string;
+        status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+    }>;
+    readonly size: number;
+    readonly status: 'creating' | 'pending_upload' | 'available';
+    tags: Array<string>;
+    readonly total_size: number;
+    readonly type: 'manual' | 'automatic' | 'shared';
+    readonly updated: string;
+    readonly vendor: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:31188](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L31188)_
+
+### `PutImageResponses`
+
+```ts
+{
+    200: {
+        readonly capabilities: Array<string>;
+        readonly created: string;
+        readonly created_by: string;
+        readonly deprecated: boolean;
+        description: string | null;
+        readonly eol: string | null;
+        readonly expiry: string | null;
+        readonly id: string;
+        image_sharing: {
+            shared_by: {
+                [key: string]: unknown;
+            } | null;
+            shared_with: {
+                sharegroup_count: number;
+                sharegroup_list_url: string;
+            };
+        } | {
+            shared_by: {
+                sharegroup_id: number;
+                sharegroup_label: string;
+                sharegroup_uuid: string;
+                source_image_id: string | null;
+                readonly source_image_label: string | null;
+            };
+            shared_with: {
+                [key: string]: unknown;
+            } | null;
+        };
+        readonly is_public: boolean;
+        is_shared: boolean | 'none';
+        label: string;
+        readonly regions: Array<{
+            region: string;
+            status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+        }>;
+        readonly size: number;
+        readonly status: 'creating' | 'pending_upload' | 'available';
+        tags: Array<string>;
+        readonly total_size: number;
+        readonly type: 'manual' | 'automatic' | 'shared';
+        readonly updated: string;
+        readonly vendor: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:31024](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L31024)_
+
+### `PutSharegroupData`
+
+```ts
+{
+    body: {
+        description?: string;
+        label?: string;
+    };
+    path: {
+        sharegroupId: number;
+    };
+    query?: never;
+    url: 'images/sharegroups/{sharegroupId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29347](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29347)_
+
+### `PutSharegroupError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29392](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29392)_
+
+### `PutSharegroupErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29371](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29371)_
+
+### `PutSharegroupImageshareData`
+
+```ts
+{
+    body: {
+        description?: string;
+        label?: string;
+    };
+    path: {
+        sharegroupId: number;
+        imageId: string;
+    };
+    query?: never;
+    url: 'images/sharegroups/{sharegroupId}/images/{imageId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29861](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29861)_
+
+### `PutSharegroupImageshareError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29910](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29910)_
+
+### `PutSharegroupImageshareErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29889](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29889)_
+
+### `PutSharegroupImageshareResponse`
+
+```ts
+{
+    readonly capabilities: Array<string>;
+    readonly created: string;
+    readonly created_by: string | null;
+    readonly deprecated: boolean;
+    description: string;
+    readonly eol: string | null;
+    readonly expiry: string | null;
+    readonly id: string;
+    readonly image_sharing: {
+        shared_by: {
+            readonly sharegroup_id: number;
+            sharegroup_label: string;
+            readonly sharegroup_uuid: string;
+            readonly source_image_id: string;
+            readonly source_image_label: string;
+        };
+        shared_with: {
+            [key: string]: unknown;
+        } | null;
+    };
+    readonly is_public: boolean;
+    is_shared: boolean | 'none';
+    label: string;
+    readonly regions: Array<{
+        region: string;
+        status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+    }>;
+    readonly size: number;
+    readonly status: 'creating' | 'pending_upload' | 'available';
+    readonly tags: Array<string>;
+    readonly total_size: number;
+    readonly type: 'manual' | 'automatic' | 'shared';
+    readonly updated: string | null;
+    readonly vendor: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30044](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30044)_
+
+### `PutSharegroupImageshareResponses`
+
+```ts
+{
+    200: {
+        readonly capabilities: Array<string>;
+        readonly created: string;
+        readonly created_by: string | null;
+        readonly deprecated: boolean;
+        description: string;
+        readonly eol: string | null;
+        readonly expiry: string | null;
+        readonly id: string;
+        readonly image_sharing: {
+            shared_by: {
+                readonly sharegroup_id: number;
+                sharegroup_label: string;
+                readonly sharegroup_uuid: string;
+                readonly source_image_id: string;
+                readonly source_image_label: string;
+            };
+            shared_with: {
+                [key: string]: unknown;
+            } | null;
+        };
+        readonly is_public: boolean;
+        is_shared: boolean | 'none';
+        label: string;
+        readonly regions: Array<{
+            region: string;
+            status: 'available' | 'creating' | 'pending' | 'pending deletion' | 'pending replication' | 'replicating';
+        }>;
+        readonly size: number;
+        readonly status: 'creating' | 'pending_upload' | 'available';
+        readonly tags: Array<string>;
+        readonly total_size: number;
+        readonly type: 'manual' | 'automatic' | 'shared';
+        readonly updated: string | null;
+        readonly vendor: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29912](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29912)_
+
+### `PutSharegroupMemberTokenData`
+
+```ts
+{
+    body: {
+        label: string;
+    };
+    path: {
+        sharegroupId: number;
+        tokenUuid: string;
+    };
+    query?: never;
+    url: 'images/sharegroups/{sharegroupId}/members/{tokenUuid}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30330](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30330)_
+
+### `PutSharegroupMemberTokenError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30375](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30375)_
+
+### `PutSharegroupMemberTokenErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30354](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30354)_
+
+### `PutSharegroupMemberTokenResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly expiry: string | null;
+    label: string;
+    readonly status: 'active' | 'revoked';
+    readonly token_uuid: string;
+    readonly updated: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30409](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30409)_
+
+### `PutSharegroupMemberTokenResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly expiry: string | null;
+        label: string;
+        readonly status: 'active' | 'revoked';
+        readonly token_uuid: string;
+        readonly updated: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:30377](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L30377)_
+
+### `PutSharegroupResponse`
+
+```ts
+{
+    readonly created: string;
+    description: string | null;
+    readonly expiry: string | null;
+    readonly id: number;
+    readonly images_count: number;
+    readonly is_suspended: boolean;
+    label: string;
+    readonly members_count: number;
+    readonly updated: string | null;
+    readonly uuid: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29442](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29442)_
+
+### `PutSharegroupResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        description: string | null;
+        readonly expiry: string | null;
+        readonly id: number;
+        readonly images_count: number;
+        readonly is_suspended: boolean;
+        label: string;
+        readonly members_count: number;
+        readonly updated: string | null;
+        readonly uuid: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:29394](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L29394)_
+
+### `PutSharegroupTokenData`
+
+```ts
+{
+    body: {
+        label: string;
+    };
+    path: {
+        tokenUuid: string;
+    };
+    query?: never;
+    url: 'images/sharegroups/tokens/{tokenUuid}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28866](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28866)_
+
+### `PutSharegroupTokenError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28907](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28907)_
+
+### `PutSharegroupTokenErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28886](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28886)_
+
+### `PutSharegroupTokenResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly expiry: string | null;
+    label: string;
+    readonly sharegroup_label: string;
+    readonly sharegroup_uuid: string;
+    readonly status: 'pending' | 'active' | 'revoked' | 'expired';
+    readonly token_uuid: string;
+    readonly updated: string | null;
+    readonly valid_for_sharegroup_uuid: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28958](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28958)_
+
+### `PutSharegroupTokenResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly expiry: string | null;
+        label: string;
+        readonly sharegroup_label: string;
+        readonly sharegroup_uuid: string;
+        readonly status: 'pending' | 'active' | 'revoked' | 'expired';
+        readonly token_uuid: string;
+        readonly updated: string | null;
+        readonly valid_for_sharegroup_uuid: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:28909](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L28909)_

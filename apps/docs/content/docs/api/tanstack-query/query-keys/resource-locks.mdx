@@ -1,0 +1,36 @@
+---
+title: Resource Locks
+description: Query keys for Resource Locks API operations.
+---
+
+### `getResourceLockQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getResourceLockQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getResourceLockQueryKey({
+  path: {
+    resourceLockId: 1
+  }
+}),
+});
+```
+
+
+### `getResourceLocksQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getResourceLocksQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getResourceLocksQueryKey(),
+});
+```
+

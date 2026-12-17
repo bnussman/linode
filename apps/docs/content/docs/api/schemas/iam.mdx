@@ -1,0 +1,1547 @@
+---
+title: IAM
+description: Zod schemas for IAM API operations.
+---
+
+### `deleteIdpConfigCertificateResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9161](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9161)_
+
+### `deleteIdpConfigResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9022](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9022)_
+
+### `getDelegationProfileChildAccountResponseSchema`
+
+Details of the child account.
+
+```ts
+z.ZodObject<{
+    company: z.ZodString;
+    euuid: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8892](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8892)_
+
+### `getIamDelegationAllChildAccountsResponseSchema`
+
+List of child accounts.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        company: z.ZodString;
+        euuid: z.ZodString;
+        users: z.ZodArray<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8583](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8583)_
+
+### `getIamDelegationChildAccountUsersResponseSchema`
+
+Users in the account delegation for the child account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodString>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8601](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8601)_
+
+### `getIamDelegationDefaultRolePermissionsResponseSchema`
+
+The user's access level.
+
+```ts
+z.ZodObject<{
+    account_access: z.ZodArray<z.ZodEnum<{
+        account_admin: "account_admin";
+        account_billing_admin: "account_billing_admin";
+        account_billing_viewer: "account_billing_viewer";
+        account_database_creator: "account_database_creator";
+        account_domain_creator: "account_domain_creator";
+        account_event_viewer: "account_event_viewer";
+        account_firewall_admin: "account_firewall_admin";
+        account_firewall_creator: "account_firewall_creator";
+        account_idp_admin: "account_idp_admin";
+        account_idp_viewer: "account_idp_viewer";
+        account_image_admin: "account_image_admin";
+        account_image_creator: "account_image_creator";
+        account_linode_creator: "account_linode_creator";
+        account_lkecluster_creator: "account_lkecluster_creator";
+        account_longview_creator: "account_longview_creator";
+        account_longview_subscription_admin: "account_longview_subscription_admin";
+        account_maintenance_viewer: "account_maintenance_viewer";
+        account_nodebalancer_creator: "account_nodebalancer_creator";
+        account_notification_viewer: "account_notification_viewer";
+        account_oauth_client_admin: "account_oauth_client_admin";
+        account_oauth_client_viewer: "account_oauth_client_viewer";
+        account_placement_group_creator: "account_placement_group_creator";
+        account_stackscript_creator: "account_stackscript_creator";
+        account_volume_admin: "account_volume_admin";
+        account_volume_creator: "account_volume_creator";
+        account_vpc_admin: "account_vpc_admin";
+        account_vpc_creator: "account_vpc_creator";
+        account_vpc_viewer: "account_vpc_viewer";
+        volume_contributor: "volume_contributor";
+    }>>;
+    entity_access: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        roles: z.ZodArray<z.ZodEnum<{
+            database_admin: "database_admin";
+            database_viewer: "database_viewer";
+            domain_admin: "domain_admin";
+            domain_viewer: "domain_viewer";
+            firewall_admin: "firewall_admin";
+            firewall_contributor: "firewall_contributor";
+            firewall_viewer: "firewall_viewer";
+            image_admin: "image_admin";
+            image_viewer: "image_viewer";
+            linode_admin: "linode_admin";
+            linode_contributor: "linode_contributor";
+            linode_viewer: "linode_viewer";
+            lkecluster_admin: "lkecluster_admin";
+            lkecluster_viewer: "lkecluster_viewer";
+            longview_admin: "longview_admin";
+            longview_viewer: "longview_viewer";
+            nodebalancer_admin: "nodebalancer_admin";
+            nodebalancer_viewer: "nodebalancer_viewer";
+            stackscript_admin: "stackscript_admin";
+            stackscript_viewer: "stackscript_viewer";
+            volume_admin: "volume_admin";
+            volume_viewer: "volume_viewer";
+            vpc_admin: "vpc_admin";
+            vpc_viewer: "vpc_viewer";
+        }>>;
+        type: z.ZodEnum<{
+            database: "database";
+            domain: "domain";
+            firewall: "firewall";
+            image: "image";
+            linode: "linode";
+            longview: "longview";
+            nodebalancer: "nodebalancer";
+            stackscript: "stackscript";
+            volume: "volume";
+            vpc: "vpc";
+        }>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8629](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8629)_
+
+### `getIamDelegationProfileChildAccountResponseSchema`
+
+List of child accounts you are part of account delegation for.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        company: z.ZodOptional<z.ZodString>;
+        euuid: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8875](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8875)_
+
+### `getIamDelegationUserChildAccountsResponseSchema`
+
+List of child accounts for which the user is part of the account delegation.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        company: z.ZodOptional<z.ZodString>;
+        euuid: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8920](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8920)_
+
+### `getIamUsersRolePermissionsResponseSchema`
+
+The user's access level.
+
+```ts
+z.ZodObject<{
+    account_access: z.ZodArray<z.ZodEnum<{
+        account_admin: "account_admin";
+        account_billing_admin: "account_billing_admin";
+        account_billing_viewer: "account_billing_viewer";
+        account_database_creator: "account_database_creator";
+        account_domain_creator: "account_domain_creator";
+        account_event_viewer: "account_event_viewer";
+        account_firewall_admin: "account_firewall_admin";
+        account_firewall_creator: "account_firewall_creator";
+        account_idp_admin: "account_idp_admin";
+        account_idp_viewer: "account_idp_viewer";
+        account_image_admin: "account_image_admin";
+        account_image_creator: "account_image_creator";
+        account_linode_creator: "account_linode_creator";
+        account_lkecluster_creator: "account_lkecluster_creator";
+        account_longview_creator: "account_longview_creator";
+        account_longview_subscription_admin: "account_longview_subscription_admin";
+        account_maintenance_viewer: "account_maintenance_viewer";
+        account_nodebalancer_creator: "account_nodebalancer_creator";
+        account_notification_viewer: "account_notification_viewer";
+        account_oauth_client_admin: "account_oauth_client_admin";
+        account_oauth_client_viewer: "account_oauth_client_viewer";
+        account_placement_group_creator: "account_placement_group_creator";
+        account_stackscript_creator: "account_stackscript_creator";
+        account_volume_admin: "account_volume_admin";
+        account_volume_creator: "account_volume_creator";
+        account_vpc_admin: "account_vpc_admin";
+        account_vpc_creator: "account_vpc_creator";
+        account_vpc_viewer: "account_vpc_viewer";
+        volume_contributor: "volume_contributor";
+    }>>;
+    entity_access: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        roles: z.ZodArray<z.ZodEnum<{
+            database_admin: "database_admin";
+            database_viewer: "database_viewer";
+            domain_admin: "domain_admin";
+            domain_viewer: "domain_viewer";
+            firewall_admin: "firewall_admin";
+            firewall_contributor: "firewall_contributor";
+            firewall_viewer: "firewall_viewer";
+            image_admin: "image_admin";
+            image_viewer: "image_viewer";
+            linode_admin: "linode_admin";
+            linode_contributor: "linode_contributor";
+            linode_viewer: "linode_viewer";
+            lkecluster_admin: "lkecluster_admin";
+            lkecluster_viewer: "lkecluster_viewer";
+            longview_admin: "longview_admin";
+            longview_viewer: "longview_viewer";
+            nodebalancer_admin: "nodebalancer_admin";
+            nodebalancer_viewer: "nodebalancer_viewer";
+            stackscript_admin: "stackscript_admin";
+            stackscript_viewer: "stackscript_viewer";
+            volume_admin: "volume_admin";
+            volume_viewer: "volume_viewer";
+            vpc_admin: "vpc_admin";
+            vpc_viewer: "vpc_viewer";
+        }>>;
+        type: z.ZodEnum<{
+            database: "database";
+            domain: "domain";
+            firewall: "firewall";
+            image: "image";
+            linode: "linode";
+            longview: "longview";
+            nodebalancer: "nodebalancer";
+            stackscript: "stackscript";
+            volume: "volume";
+            vpc: "vpc";
+        }>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9795](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9795)_
+
+### `getIdpConfigCertificatesResponseSchema`
+
+A paginated list of certificates associated with an external identity provider configuration.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        certificate: z.ZodString;
+        created: z.ZodReadonly<z.ZodString>;
+        created_by: z.ZodReadonly<z.ZodString>;
+        id: z.ZodReadonly<z.ZodUUID>;
+        not_after: z.ZodReadonly<z.ZodString>;
+        not_before: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9119](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9119)_
+
+### `getIdpConfigResponseSchema`
+
+An external identity provider configuration for SAML-based SSO on the account.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    created_by: z.ZodReadonly<z.ZodString>;
+    enabled: z.ZodBoolean;
+    enforce: z.ZodBoolean;
+    excluded_users_count: z.ZodReadonly<z.ZodInt>;
+    id: z.ZodReadonly<z.ZodUUID>;
+    included_users_count: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    saml: z.ZodObject<{
+        entity_id: z.ZodString;
+        identity_element: z.ZodEnum<{
+            NAME_ID: "NAME_ID";
+            USER_ID_ATTRIBUTE: "USER_ID_ATTRIBUTE";
+        }>;
+        idp_url: z.ZodURL;
+        public_certificates: z.ZodArray<z.ZodObject<{
+            certificate: z.ZodString;
+            created: z.ZodReadonly<z.ZodString>;
+            created_by: z.ZodReadonly<z.ZodString>;
+            id: z.ZodReadonly<z.ZodUUID>;
+            not_after: z.ZodReadonly<z.ZodString>;
+            not_before: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>>;
+        user_id_attribute: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    updated_by: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9031](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9031)_
+
+### `getIdpConfigsResponseSchema`
+
+A paginated list of external identity provider configurations for the account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        created_by: z.ZodReadonly<z.ZodString>;
+        enabled: z.ZodBoolean;
+        enforce: z.ZodBoolean;
+        excluded_users_count: z.ZodReadonly<z.ZodInt>;
+        id: z.ZodReadonly<z.ZodUUID>;
+        included_users_count: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodString;
+        saml: z.ZodObject<{
+            entity_id: z.ZodString;
+            identity_element: z.ZodEnum<{
+                NAME_ID: "NAME_ID";
+                USER_ID_ATTRIBUTE: "USER_ID_ATTRIBUTE";
+            }>;
+            idp_url: z.ZodURL;
+            public_certificates: z.ZodArray<z.ZodObject<{
+                certificate: z.ZodString;
+                created: z.ZodReadonly<z.ZodString>;
+                created_by: z.ZodReadonly<z.ZodString>;
+                id: z.ZodReadonly<z.ZodUUID>;
+                not_after: z.ZodReadonly<z.ZodString>;
+                not_before: z.ZodReadonly<z.ZodString>;
+            }, z.core.$strip>>;
+            user_id_attribute: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        updated_by: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8938](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8938)_
+
+### `getIdpConfigUsersExcludedResponseSchema`
+
+A paginated list of users determining SSO status.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        label: z.ZodString;
+        type: z.ZodString;
+        url: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9175](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9175)_
+
+### `getIdpConfigUsersIncludedResponseSchema`
+
+A paginated list of users determining SSO status.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        label: z.ZodString;
+        type: z.ZodString;
+        url: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9222](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9222)_
+
+### `getRolePermissionsResponseSchema`
+
+Available roles and their details.
+
+```ts
+z.ZodObject<{
+    account_access: z.ZodArray<z.ZodObject<{
+        roles: z.ZodArray<z.ZodObject<{
+            description: z.ZodReadonly<z.ZodString>;
+            name: z.ZodReadonly<z.ZodEnum<{
+                account_admin: "account_admin";
+                account_billing_admin: "account_billing_admin";
+                account_billing_viewer: "account_billing_viewer";
+                account_database_creator: "account_database_creator";
+                account_domain_creator: "account_domain_creator";
+                account_event_viewer: "account_event_viewer";
+                account_firewall_admin: "account_firewall_admin";
+                account_firewall_creator: "account_firewall_creator";
+                account_image_creator: "account_image_creator";
+                account_linode_admin: "account_linode_admin";
+                account_linode_creator: "account_linode_creator";
+                account_lkecluster_creator: "account_lkecluster_creator";
+                account_longview_creator: "account_longview_creator";
+                account_longview_subscription_admin: "account_longview_subscription_admin";
+                account_maintenance_viewer: "account_maintenance_viewer";
+                account_nodebalancer_creator: "account_nodebalancer_creator";
+                account_notification_viewer: "account_notification_viewer";
+                account_oauth_client_admin: "account_oauth_client_admin";
+                account_oauth_client_viewer: "account_oauth_client_viewer";
+                account_stackscript_creator: "account_stackscript_creator";
+                account_viewer: "account_viewer";
+                account_volume_creator: "account_volume_creator";
+                account_vpc_creator: "account_vpc_creator";
+                database_admin: "database_admin";
+                database_viewer: "database_viewer";
+                domain_admin: "domain_admin";
+                domain_viewer: "domain_viewer";
+                firewall_contributor: "firewall_contributor";
+                firewall_viewer: "firewall_viewer";
+                image_admin: "image_admin";
+                image_viewer: "image_viewer";
+                linode_admin: "linode_admin";
+                linode_contributor: "linode_contributor";
+                linode_viewer: "linode_viewer";
+                lkecluster_admin: "lkecluster_admin";
+                lkecluster_viewer: "lkecluster_viewer";
+                longview_admin: "longview_admin";
+                longview_viewer: "longview_viewer";
+                nodebalancer_admin: "nodebalancer_admin";
+                nodebalancer_viewer: "nodebalancer_viewer";
+                stackscript_admin: "stackscript_admin";
+                stackscript_viewer: "stackscript_viewer";
+                volume_admin: "volume_admin";
+                volume_viewer: "volume_viewer";
+                vpc_admin: "vpc_admin";
+                vpc_viewer: "vpc_viewer";
+            }>>;
+            permissions: z.ZodArray<z.ZodEnum<{
+                accept_service_transfer: "accept_service_transfer";
+                acknowledge_account_agreement: "acknowledge_account_agreement";
+                allocate_ip: "allocate_ip";
+                allocate_linode_ip_address: "allocate_linode_ip_address";
+                answer_profile_security_questions: "answer_profile_security_questions";
+                apply_linode_firewalls: "apply_linode_firewalls";
+                assign_ips: "assign_ips";
+                assign_ipv4: "assign_ipv4";
+                attach_volume: "attach_volume";
+                boot_linode: "boot_linode";
+                cancel_account: "cancel_account";
+                cancel_linode_backups: "cancel_linode_backups";
+                cancel_service_transfer: "cancel_service_transfer";
+                clone_linode: "clone_linode";
+                clone_linode_disk: "clone_linode_disk";
+                clone_volume: "clone_volume";
+                create_firewall: "create_firewall";
+                create_firewall_device: "create_firewall_device";
+                create_image: "create_image";
+                create_ipv6_range: "create_ipv6_range";
+                create_linode: "create_linode";
+                create_linode_backup_snapshot: "create_linode_backup_snapshot";
+                create_linode_config_profile: "create_linode_config_profile";
+                create_linode_config_profile_interface: "create_linode_config_profile_interface";
+                create_linode_disk: "create_linode_disk";
+                create_nodebalancer: "create_nodebalancer";
+                create_nodebalancer_config: "create_nodebalancer_config";
+                create_nodebalancer_config_node: "create_nodebalancer_config_node";
+                create_oauth_client: "create_oauth_client";
+                create_payment_method: "create_payment_method";
+                create_profile_pat: "create_profile_pat";
+                create_profile_ssh_key: "create_profile_ssh_key";
+                create_profile_tfa_secret: "create_profile_tfa_secret";
+                create_promo_code: "create_promo_code";
+                create_service_transfer: "create_service_transfer";
+                create_user: "create_user";
+                create_volume: "create_volume";
+                create_vpc: "create_vpc";
+                create_vpc_subnet: "create_vpc_subnet";
+                delete_firewall: "delete_firewall";
+                delete_firewall_device: "delete_firewall_device";
+                delete_image: "delete_image";
+                delete_ipv6_range: "delete_ipv6_range";
+                delete_linode: "delete_linode";
+                delete_linode_config_profile: "delete_linode_config_profile";
+                delete_linode_config_profile_interface: "delete_linode_config_profile_interface";
+                delete_linode_disk: "delete_linode_disk";
+                delete_linode_ip_address: "delete_linode_ip_address";
+                delete_nodebalancer: "delete_nodebalancer";
+                delete_nodebalancer_config: "delete_nodebalancer_config";
+                delete_nodebalancer_config_node: "delete_nodebalancer_config_node";
+                delete_oauth_client: "delete_oauth_client";
+                delete_payment_method: "delete_payment_method";
+                delete_profile_pat: "delete_profile_pat";
+                delete_profile_phone_number: "delete_profile_phone_number";
+                delete_profile_ssh_key: "delete_profile_ssh_key";
+                delete_user: "delete_user";
+                delete_vlan: "delete_vlan";
+                delete_volume: "delete_volume";
+                delete_vpc: "delete_vpc";
+                delete_vpc_subnet: "delete_vpc_subnet";
+                detach_volume: "detach_volume";
+                disable_profile_tfa: "disable_profile_tfa";
+                enable_linode_backups: "enable_linode_backups";
+                enable_managed: "enable_managed";
+                enable_profile_tfa: "enable_profile_tfa";
+                enroll_beta_program: "enroll_beta_program";
+                is_account_admin: "is_account_admin";
+                list_account_agreements: "list_account_agreements";
+                list_account_logins: "list_account_logins";
+                list_available_services: "list_available_services";
+                list_billing_invoices: "list_billing_invoices";
+                list_billing_payments: "list_billing_payments";
+                list_enrolled_beta_programs: "list_enrolled_beta_programs";
+                list_events: "list_events";
+                list_firewall_devices: "list_firewall_devices";
+                list_firewall_rule_versions: "list_firewall_rule_versions";
+                list_firewall_rules: "list_firewall_rules";
+                list_invoice_items: "list_invoice_items";
+                list_ips: "list_ips";
+                list_ipv6_pools: "list_ipv6_pools";
+                list_ipv6_ranges: "list_ipv6_ranges";
+                list_linode_firewalls: "list_linode_firewalls";
+                list_linode_nodebalancers: "list_linode_nodebalancers";
+                list_linode_volumes: "list_linode_volumes";
+                list_maintenances: "list_maintenances";
+                list_nodebalancer_firewalls: "list_nodebalancer_firewalls";
+                list_notifications: "list_notifications";
+                list_oauth_clients: "list_oauth_clients";
+                list_payment_methods: "list_payment_methods";
+                list_profile_apps: "list_profile_apps";
+                list_profile_devices: "list_profile_devices";
+                list_profile_grants: "list_profile_grants";
+                list_profile_logins: "list_profile_logins";
+                list_profile_pats: "list_profile_pats";
+                list_profile_security_questions: "list_profile_security_questions";
+                list_profile_ssh_keys: "list_profile_ssh_keys";
+                list_service_transfers: "list_service_transfers";
+                list_user_grants: "list_user_grants";
+                list_vlans: "list_vlans";
+                list_vpc_ip_addresses: "list_vpc_ip_addresses";
+                list_vpcs_ip_addresses: "list_vpcs_ip_addresses";
+                make_payment: "make_payment";
+                mark_event_seen: "mark_event_seen";
+                migrate_linode: "migrate_linode";
+                password_reset_linode: "password_reset_linode";
+                reboot_linode: "reboot_linode";
+                rebuild_linode: "rebuild_linode";
+                rebuild_nodebalancer_config: "rebuild_nodebalancer_config";
+                reorder_linode_config_profile_interfaces: "reorder_linode_config_profile_interfaces";
+                replicate_image: "replicate_image";
+                rescue_linode: "rescue_linode";
+                reset_linode_disk_root_password: "reset_linode_disk_root_password";
+                reset_oauth_client_secret: "reset_oauth_client_secret";
+                resize_linode: "resize_linode";
+                resize_linode_disk: "resize_linode_disk";
+                resize_volume: "resize_volume";
+                restore_linode_backup: "restore_linode_backup";
+                revoke_profile_app: "revoke_profile_app";
+                revoke_profile_device: "revoke_profile_device";
+                send_profile_phone_number_verification_code: "send_profile_phone_number_verification_code";
+                set_default_payment_method: "set_default_payment_method";
+                share_ips: "share_ips";
+                share_ipv4: "share_ipv4";
+                shutdown_linode: "shutdown_linode";
+                update_account: "update_account";
+                update_account_settings: "update_account_settings";
+                update_firewall: "update_firewall";
+                update_firewall_rules: "update_firewall_rules";
+                update_image: "update_image";
+                update_ip_rdns: "update_ip_rdns";
+                update_linode: "update_linode";
+                update_linode_config_profile: "update_linode_config_profile";
+                update_linode_config_profile_interface: "update_linode_config_profile_interface";
+                update_linode_disk: "update_linode_disk";
+                update_linode_firewalls: "update_linode_firewalls";
+                update_linode_ip_address: "update_linode_ip_address";
+                update_nodebalancer: "update_nodebalancer";
+                update_nodebalancer_config: "update_nodebalancer_config";
+                update_nodebalancer_config_node: "update_nodebalancer_config_node";
+                update_nodebalancer_firewalls: "update_nodebalancer_firewalls";
+                update_oauth_client: "update_oauth_client";
+                update_oauth_client_thumbnail: "update_oauth_client_thumbnail";
+                update_profile: "update_profile";
+                update_profile_pat: "update_profile_pat";
+                update_profile_ssh_key: "update_profile_ssh_key";
+                update_user: "update_user";
+                update_user_grants: "update_user_grants";
+                update_user_preferences: "update_user_preferences";
+                update_volume: "update_volume";
+                update_vpc: "update_vpc";
+                update_vpc_subnet: "update_vpc_subnet";
+                upgrade_linode: "upgrade_linode";
+                upload_image: "upload_image";
+                verify_profile_phone_number: "verify_profile_phone_number";
+                view_account: "view_account";
+                view_account_login: "view_account_login";
+                view_account_settings: "view_account_settings";
+                view_billing_invoice: "view_billing_invoice";
+                view_billing_payment: "view_billing_payment";
+                view_enrolled_beta_program: "view_enrolled_beta_program";
+                view_event: "view_event";
+                view_firewall: "view_firewall";
+                view_firewall_device: "view_firewall_device";
+                view_firewall_rule_version: "view_firewall_rule_version";
+                view_image: "view_image";
+                view_ip: "view_ip";
+                view_ipv6_range: "view_ipv6_range";
+                view_linode: "view_linode";
+                view_linode_backup: "view_linode_backup";
+                view_linode_config_profile: "view_linode_config_profile";
+                view_linode_config_profile_interface: "view_linode_config_profile_interface";
+                view_linode_disk: "view_linode_disk";
+                view_linode_ip_address: "view_linode_ip_address";
+                view_linode_monthly_network_transfer_stats: "view_linode_monthly_network_transfer_stats";
+                view_linode_monthly_stats: "view_linode_monthly_stats";
+                view_linode_network_transfer: "view_linode_network_transfer";
+                view_linode_networking_info: "view_linode_networking_info";
+                view_linode_stats: "view_linode_stats";
+                view_network_usage: "view_network_usage";
+                view_nodebalancer: "view_nodebalancer";
+                view_nodebalancer_config: "view_nodebalancer_config";
+                view_nodebalancer_config_node: "view_nodebalancer_config_node";
+                view_nodebalancer_statistics: "view_nodebalancer_statistics";
+                view_oauth_client: "view_oauth_client";
+                view_oauth_client_thumbnail: "view_oauth_client_thumbnail";
+                view_payment_method: "view_payment_method";
+                view_profile: "view_profile";
+                view_profile_app: "view_profile_app";
+                view_profile_device: "view_profile_device";
+                view_profile_login: "view_profile_login";
+                view_profile_pat: "view_profile_pat";
+                view_profile_ssh_key: "view_profile_ssh_key";
+                view_region_available_service: "view_region_available_service";
+                view_service_transfer: "view_service_transfer";
+                view_user: "view_user";
+                view_user_preferences: "view_user_preferences";
+                view_volume: "view_volume";
+                view_vpc: "view_vpc";
+                view_vpc_subnet: "view_vpc_subnet";
+            }>>;
+        }, z.core.$strip>>;
+        type: z.ZodEnum<{
+            account: "account";
+            database: "database";
+            domain: "domain";
+            firewall: "firewall";
+            image: "image";
+            linode: "linode";
+            longview: "longview";
+            nodebalancer: "nodebalancer";
+            stackscript: "stackscript";
+            volume: "volume";
+            vpc: "vpc";
+        }>;
+    }, z.core.$strip>>;
+    entity_access: z.ZodArray<z.ZodObject<{
+        roles: z.ZodArray<z.ZodObject<{
+            description: z.ZodReadonly<z.ZodString>;
+            name: z.ZodReadonly<z.ZodEnum<{
+                account_database_creator: "account_database_creator";
+                account_domain_creator: "account_domain_creator";
+                account_firewall_admin: "account_firewall_admin";
+                account_firewall_creator: "account_firewall_creator";
+                account_image_creator: "account_image_creator";
+                account_lkecluster_creator: "account_lkecluster_creator";
+                account_longview_creator: "account_longview_creator";
+                account_longview_subscription_admin: "account_longview_subscription_admin";
+                account_nodebalancer_creator: "account_nodebalancer_creator";
+                account_stackscript_creator: "account_stackscript_creator";
+                account_volume_creator: "account_volume_creator";
+                account_vpc_creator: "account_vpc_creator";
+                database_admin: "database_admin";
+                database_viewer: "database_viewer";
+                domain_admin: "domain_admin";
+                domain_viewer: "domain_viewer";
+                firewall_admin: "firewall_admin";
+                firewall_contributor: "firewall_contributor";
+                firewall_viewer: "firewall_viewer";
+                image_admin: "image_admin";
+                image_viewer: "image_viewer";
+                linode_admin: "linode_admin";
+                linode_contributor: "linode_contributor";
+                linode_viewer: "linode_viewer";
+                lkecluster_admin: "lkecluster_admin";
+                lkecluster_viewer: "lkecluster_viewer";
+                longview_admin: "longview_admin";
+                longview_viewer: "longview_viewer";
+                nodebalancer_admin: "nodebalancer_admin";
+                nodebalancer_viewer: "nodebalancer_viewer";
+                stackscript_admin: "stackscript_admin";
+                stackscript_viewer: "stackscript_viewer";
+                volume_admin: "volume_admin";
+                volume_viewer: "volume_viewer";
+                vpc_admin: "vpc_admin";
+                vpc_viewer: "vpc_viewer";
+            }>>;
+            permissions: z.ZodArray<z.ZodEnum<{
+                accept_service_transfer: "accept_service_transfer";
+                acknowledge_account_agreement: "acknowledge_account_agreement";
+                allocate_ip: "allocate_ip";
+                allocate_linode_ip_address: "allocate_linode_ip_address";
+                answer_profile_security_questions: "answer_profile_security_questions";
+                apply_linode_firewalls: "apply_linode_firewalls";
+                assign_ips: "assign_ips";
+                assign_ipv4: "assign_ipv4";
+                attach_volume: "attach_volume";
+                boot_linode: "boot_linode";
+                cancel_account: "cancel_account";
+                cancel_linode_backups: "cancel_linode_backups";
+                cancel_service_transfer: "cancel_service_transfer";
+                clone_linode: "clone_linode";
+                clone_linode_disk: "clone_linode_disk";
+                clone_volume: "clone_volume";
+                create_firewall: "create_firewall";
+                create_firewall_device: "create_firewall_device";
+                create_image: "create_image";
+                create_ipv6_range: "create_ipv6_range";
+                create_linode: "create_linode";
+                create_linode_backup_snapshot: "create_linode_backup_snapshot";
+                create_linode_config_profile: "create_linode_config_profile";
+                create_linode_config_profile_interface: "create_linode_config_profile_interface";
+                create_linode_disk: "create_linode_disk";
+                create_nodebalancer: "create_nodebalancer";
+                create_nodebalancer_config: "create_nodebalancer_config";
+                create_nodebalancer_config_node: "create_nodebalancer_config_node";
+                create_oauth_client: "create_oauth_client";
+                create_payment_method: "create_payment_method";
+                create_profile_pat: "create_profile_pat";
+                create_profile_ssh_key: "create_profile_ssh_key";
+                create_profile_tfa_secret: "create_profile_tfa_secret";
+                create_promo_code: "create_promo_code";
+                create_service_transfer: "create_service_transfer";
+                create_user: "create_user";
+                create_volume: "create_volume";
+                create_vpc: "create_vpc";
+                create_vpc_subnet: "create_vpc_subnet";
+                delete_firewall: "delete_firewall";
+                delete_firewall_device: "delete_firewall_device";
+                delete_image: "delete_image";
+                delete_ipv6_range: "delete_ipv6_range";
+                delete_linode: "delete_linode";
+                delete_linode_config_profile: "delete_linode_config_profile";
+                delete_linode_config_profile_interface: "delete_linode_config_profile_interface";
+                delete_linode_disk: "delete_linode_disk";
+                delete_linode_ip_address: "delete_linode_ip_address";
+                delete_nodebalancer: "delete_nodebalancer";
+                delete_nodebalancer_config: "delete_nodebalancer_config";
+                delete_nodebalancer_config_node: "delete_nodebalancer_config_node";
+                delete_oauth_client: "delete_oauth_client";
+                delete_payment_method: "delete_payment_method";
+                delete_profile_pat: "delete_profile_pat";
+                delete_profile_phone_number: "delete_profile_phone_number";
+                delete_profile_ssh_key: "delete_profile_ssh_key";
+                delete_user: "delete_user";
+                delete_vlan: "delete_vlan";
+                delete_volume: "delete_volume";
+                delete_vpc: "delete_vpc";
+                delete_vpc_subnet: "delete_vpc_subnet";
+                detach_volume: "detach_volume";
+                disable_profile_tfa: "disable_profile_tfa";
+                enable_linode_backups: "enable_linode_backups";
+                enable_managed: "enable_managed";
+                enable_profile_tfa: "enable_profile_tfa";
+                enroll_beta_program: "enroll_beta_program";
+                is_account_admin: "is_account_admin";
+                list_account_agreements: "list_account_agreements";
+                list_account_logins: "list_account_logins";
+                list_available_services: "list_available_services";
+                list_billing_invoices: "list_billing_invoices";
+                list_billing_payments: "list_billing_payments";
+                list_enrolled_beta_programs: "list_enrolled_beta_programs";
+                list_events: "list_events";
+                list_firewall_devices: "list_firewall_devices";
+                list_firewall_rule_versions: "list_firewall_rule_versions";
+                list_firewall_rules: "list_firewall_rules";
+                list_invoice_items: "list_invoice_items";
+                list_ips: "list_ips";
+                list_ipv6_pools: "list_ipv6_pools";
+                list_ipv6_ranges: "list_ipv6_ranges";
+                list_linode_firewalls: "list_linode_firewalls";
+                list_linode_nodebalancers: "list_linode_nodebalancers";
+                list_linode_volumes: "list_linode_volumes";
+                list_maintenances: "list_maintenances";
+                list_nodebalancer_firewalls: "list_nodebalancer_firewalls";
+                list_notifications: "list_notifications";
+                list_oauth_clients: "list_oauth_clients";
+                list_payment_methods: "list_payment_methods";
+                list_profile_apps: "list_profile_apps";
+                list_profile_devices: "list_profile_devices";
+                list_profile_grants: "list_profile_grants";
+                list_profile_logins: "list_profile_logins";
+                list_profile_pats: "list_profile_pats";
+                list_profile_security_questions: "list_profile_security_questions";
+                list_profile_ssh_keys: "list_profile_ssh_keys";
+                list_service_transfers: "list_service_transfers";
+                list_user_grants: "list_user_grants";
+                list_vlans: "list_vlans";
+                list_vpc_ip_addresses: "list_vpc_ip_addresses";
+                list_vpcs_ip_addresses: "list_vpcs_ip_addresses";
+                make_payment: "make_payment";
+                mark_event_seen: "mark_event_seen";
+                migrate_linode: "migrate_linode";
+                password_reset_linode: "password_reset_linode";
+                reboot_linode: "reboot_linode";
+                rebuild_linode: "rebuild_linode";
+                rebuild_nodebalancer_config: "rebuild_nodebalancer_config";
+                reorder_linode_config_profile_interfaces: "reorder_linode_config_profile_interfaces";
+                replicate_image: "replicate_image";
+                rescue_linode: "rescue_linode";
+                reset_linode_disk_root_password: "reset_linode_disk_root_password";
+                reset_oauth_client_secret: "reset_oauth_client_secret";
+                resize_linode: "resize_linode";
+                resize_linode_disk: "resize_linode_disk";
+                resize_volume: "resize_volume";
+                restore_linode_backup: "restore_linode_backup";
+                revoke_profile_app: "revoke_profile_app";
+                revoke_profile_device: "revoke_profile_device";
+                send_profile_phone_number_verification_code: "send_profile_phone_number_verification_code";
+                set_default_payment_method: "set_default_payment_method";
+                share_ips: "share_ips";
+                share_ipv4: "share_ipv4";
+                shutdown_linode: "shutdown_linode";
+                update_account: "update_account";
+                update_account_settings: "update_account_settings";
+                update_firewall: "update_firewall";
+                update_firewall_rules: "update_firewall_rules";
+                update_image: "update_image";
+                update_ip_rdns: "update_ip_rdns";
+                update_linode: "update_linode";
+                update_linode_config_profile: "update_linode_config_profile";
+                update_linode_config_profile_interface: "update_linode_config_profile_interface";
+                update_linode_disk: "update_linode_disk";
+                update_linode_firewalls: "update_linode_firewalls";
+                update_linode_ip_address: "update_linode_ip_address";
+                update_nodebalancer: "update_nodebalancer";
+                update_nodebalancer_config: "update_nodebalancer_config";
+                update_nodebalancer_config_node: "update_nodebalancer_config_node";
+                update_nodebalancer_firewalls: "update_nodebalancer_firewalls";
+                update_oauth_client: "update_oauth_client";
+                update_oauth_client_thumbnail: "update_oauth_client_thumbnail";
+                update_profile: "update_profile";
+                update_profile_pat: "update_profile_pat";
+                update_profile_ssh_key: "update_profile_ssh_key";
+                update_user: "update_user";
+                update_user_grants: "update_user_grants";
+                update_user_preferences: "update_user_preferences";
+                update_volume: "update_volume";
+                update_vpc: "update_vpc";
+                update_vpc_subnet: "update_vpc_subnet";
+                upgrade_linode: "upgrade_linode";
+                upload_image: "upload_image";
+                verify_profile_phone_number: "verify_profile_phone_number";
+                view_account: "view_account";
+                view_account_login: "view_account_login";
+                view_account_settings: "view_account_settings";
+                view_billing_invoice: "view_billing_invoice";
+                view_billing_payment: "view_billing_payment";
+                view_enrolled_beta_program: "view_enrolled_beta_program";
+                view_event: "view_event";
+                view_firewall: "view_firewall";
+                view_firewall_device: "view_firewall_device";
+                view_firewall_rule_version: "view_firewall_rule_version";
+                view_image: "view_image";
+                view_ip: "view_ip";
+                view_ipv6_range: "view_ipv6_range";
+                view_linode: "view_linode";
+                view_linode_backup: "view_linode_backup";
+                view_linode_config_profile: "view_linode_config_profile";
+                view_linode_config_profile_interface: "view_linode_config_profile_interface";
+                view_linode_disk: "view_linode_disk";
+                view_linode_ip_address: "view_linode_ip_address";
+                view_linode_monthly_network_transfer_stats: "view_linode_monthly_network_transfer_stats";
+                view_linode_monthly_stats: "view_linode_monthly_stats";
+                view_linode_network_transfer: "view_linode_network_transfer";
+                view_linode_networking_info: "view_linode_networking_info";
+                view_linode_stats: "view_linode_stats";
+                view_network_usage: "view_network_usage";
+                view_nodebalancer: "view_nodebalancer";
+                view_nodebalancer_config: "view_nodebalancer_config";
+                view_nodebalancer_config_node: "view_nodebalancer_config_node";
+                view_nodebalancer_statistics: "view_nodebalancer_statistics";
+                view_oauth_client: "view_oauth_client";
+                view_oauth_client_thumbnail: "view_oauth_client_thumbnail";
+                view_payment_method: "view_payment_method";
+                view_profile: "view_profile";
+                view_profile_app: "view_profile_app";
+                view_profile_device: "view_profile_device";
+                view_profile_login: "view_profile_login";
+                view_profile_pat: "view_profile_pat";
+                view_profile_ssh_key: "view_profile_ssh_key";
+                view_region_available_service: "view_region_available_service";
+                view_service_transfer: "view_service_transfer";
+                view_user: "view_user";
+                view_user_preferences: "view_user_preferences";
+                view_volume: "view_volume";
+                view_vpc: "view_vpc";
+                view_vpc_subnet: "view_vpc_subnet";
+            }>>;
+        }, z.core.$strip>>;
+        type: z.ZodEnum<{
+            database: "database";
+            domain: "domain";
+            firewall: "firewall";
+            image: "image";
+            linode: "linode";
+            longview: "longview";
+            nodebalancer: "nodebalancer";
+            stackscript: "stackscript";
+            volume: "volume";
+            vpc: "vpc";
+        }>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9260](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9260)_
+
+### `idSchema`
+
+The unique identifier for the Beta program.
+
+```ts
+z.ZodString
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1308](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1308)_
+
+### `postIamDelegationProfileChildAccountTokenResponseSchema`
+
+The token for a delegate user to manage a child account.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    expiry: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    scopes: z.ZodDefault<z.ZodReadonly<z.ZodString>>;
+    token: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8904](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8904)_
+
+### `postIdpConfigCertificateResponseSchema`
+
+A SAML public certificate associated with an external identity provider configuration.
+
+```ts
+z.ZodObject<{
+    certificate: z.ZodString;
+    created: z.ZodReadonly<z.ZodString>;
+    created_by: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodUUID>;
+    not_after: z.ZodReadonly<z.ZodString>;
+    not_before: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9144](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9144)_
+
+### `postIdpConfigResponseSchema`
+
+An external identity provider configuration for SAML-based SSO on the account.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    created_by: z.ZodReadonly<z.ZodString>;
+    enabled: z.ZodBoolean;
+    enforce: z.ZodBoolean;
+    excluded_users_count: z.ZodReadonly<z.ZodInt>;
+    id: z.ZodReadonly<z.ZodUUID>;
+    included_users_count: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    saml: z.ZodObject<{
+        entity_id: z.ZodString;
+        identity_element: z.ZodEnum<{
+            NAME_ID: "NAME_ID";
+            USER_ID_ATTRIBUTE: "USER_ID_ATTRIBUTE";
+        }>;
+        idp_url: z.ZodURL;
+        public_certificates: z.ZodArray<z.ZodObject<{
+            certificate: z.ZodString;
+            created: z.ZodReadonly<z.ZodString>;
+            created_by: z.ZodReadonly<z.ZodString>;
+            id: z.ZodReadonly<z.ZodUUID>;
+            not_after: z.ZodReadonly<z.ZodString>;
+            not_before: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>>;
+        user_id_attribute: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    updated_by: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8988](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8988)_
+
+### `putIamDelegationChildAccountUsersResponseSchema`
+
+Users in the account delegation for the child account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodString>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8619](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8619)_
+
+### `putIamDelegationDefaultRolePermissionsResponseSchema`
+
+The user's access level.
+
+```ts
+z.ZodObject<{
+    account_access: z.ZodArray<z.ZodEnum<{
+        account_admin: "account_admin";
+        account_billing_admin: "account_billing_admin";
+        account_billing_viewer: "account_billing_viewer";
+        account_database_creator: "account_database_creator";
+        account_domain_creator: "account_domain_creator";
+        account_event_viewer: "account_event_viewer";
+        account_firewall_admin: "account_firewall_admin";
+        account_firewall_creator: "account_firewall_creator";
+        account_idp_admin: "account_idp_admin";
+        account_idp_viewer: "account_idp_viewer";
+        account_image_admin: "account_image_admin";
+        account_image_creator: "account_image_creator";
+        account_linode_creator: "account_linode_creator";
+        account_lkecluster_creator: "account_lkecluster_creator";
+        account_longview_creator: "account_longview_creator";
+        account_longview_subscription_admin: "account_longview_subscription_admin";
+        account_maintenance_viewer: "account_maintenance_viewer";
+        account_nodebalancer_creator: "account_nodebalancer_creator";
+        account_notification_viewer: "account_notification_viewer";
+        account_oauth_client_admin: "account_oauth_client_admin";
+        account_oauth_client_viewer: "account_oauth_client_viewer";
+        account_placement_group_creator: "account_placement_group_creator";
+        account_stackscript_creator: "account_stackscript_creator";
+        account_volume_admin: "account_volume_admin";
+        account_volume_creator: "account_volume_creator";
+        account_vpc_admin: "account_vpc_admin";
+        account_vpc_creator: "account_vpc_creator";
+        account_vpc_viewer: "account_vpc_viewer";
+        volume_contributor: "volume_contributor";
+    }>>;
+    entity_access: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        roles: z.ZodArray<z.ZodEnum<{
+            database_admin: "database_admin";
+            database_viewer: "database_viewer";
+            domain_admin: "domain_admin";
+            domain_viewer: "domain_viewer";
+            firewall_admin: "firewall_admin";
+            firewall_contributor: "firewall_contributor";
+            firewall_viewer: "firewall_viewer";
+            image_admin: "image_admin";
+            image_viewer: "image_viewer";
+            linode_admin: "linode_admin";
+            linode_contributor: "linode_contributor";
+            linode_viewer: "linode_viewer";
+            lkecluster_admin: "lkecluster_admin";
+            lkecluster_viewer: "lkecluster_viewer";
+            longview_admin: "longview_admin";
+            longview_viewer: "longview_viewer";
+            nodebalancer_admin: "nodebalancer_admin";
+            nodebalancer_viewer: "nodebalancer_viewer";
+            stackscript_admin: "stackscript_admin";
+            stackscript_viewer: "stackscript_viewer";
+            volume_admin: "volume_admin";
+            volume_viewer: "volume_viewer";
+            vpc_admin: "vpc_admin";
+            vpc_viewer: "vpc_viewer";
+        }>>;
+        type: z.ZodEnum<{
+            database: "database";
+            domain: "domain";
+            firewall: "firewall";
+            image: "image";
+            linode: "linode";
+            longview: "longview";
+            nodebalancer: "nodebalancer";
+            stackscript: "stackscript";
+            volume: "volume";
+            vpc: "vpc";
+        }>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8793](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8793)_
+
+### `putIamUsersRolePermissionsResponseSchema`
+
+The user's access level.
+
+```ts
+z.ZodObject<{
+    account_access: z.ZodArray<z.ZodEnum<{
+        account_admin: "account_admin";
+        account_billing_admin: "account_billing_admin";
+        account_billing_viewer: "account_billing_viewer";
+        account_database_creator: "account_database_creator";
+        account_domain_creator: "account_domain_creator";
+        account_event_viewer: "account_event_viewer";
+        account_firewall_admin: "account_firewall_admin";
+        account_firewall_creator: "account_firewall_creator";
+        account_idp_admin: "account_idp_admin";
+        account_idp_viewer: "account_idp_viewer";
+        account_image_admin: "account_image_admin";
+        account_image_creator: "account_image_creator";
+        account_linode_creator: "account_linode_creator";
+        account_lkecluster_creator: "account_lkecluster_creator";
+        account_longview_creator: "account_longview_creator";
+        account_longview_subscription_admin: "account_longview_subscription_admin";
+        account_maintenance_viewer: "account_maintenance_viewer";
+        account_nodebalancer_creator: "account_nodebalancer_creator";
+        account_notification_viewer: "account_notification_viewer";
+        account_oauth_client_admin: "account_oauth_client_admin";
+        account_oauth_client_viewer: "account_oauth_client_viewer";
+        account_placement_group_creator: "account_placement_group_creator";
+        account_stackscript_creator: "account_stackscript_creator";
+        account_volume_admin: "account_volume_admin";
+        account_volume_creator: "account_volume_creator";
+        account_vpc_admin: "account_vpc_admin";
+        account_vpc_creator: "account_vpc_creator";
+        account_vpc_viewer: "account_vpc_viewer";
+        volume_contributor: "volume_contributor";
+    }>>;
+    entity_access: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        roles: z.ZodArray<z.ZodEnum<{
+            database_admin: "database_admin";
+            database_viewer: "database_viewer";
+            domain_admin: "domain_admin";
+            domain_viewer: "domain_viewer";
+            firewall_admin: "firewall_admin";
+            firewall_contributor: "firewall_contributor";
+            firewall_viewer: "firewall_viewer";
+            image_admin: "image_admin";
+            image_viewer: "image_viewer";
+            linode_admin: "linode_admin";
+            linode_contributor: "linode_contributor";
+            linode_viewer: "linode_viewer";
+            lkecluster_admin: "lkecluster_admin";
+            lkecluster_viewer: "lkecluster_viewer";
+            longview_admin: "longview_admin";
+            longview_viewer: "longview_viewer";
+            nodebalancer_admin: "nodebalancer_admin";
+            nodebalancer_viewer: "nodebalancer_viewer";
+            stackscript_admin: "stackscript_admin";
+            stackscript_viewer: "stackscript_viewer";
+            volume_admin: "volume_admin";
+            volume_viewer: "volume_viewer";
+            vpc_admin: "vpc_admin";
+            vpc_viewer: "vpc_viewer";
+        }>>;
+        type: z.ZodEnum<{
+            database: "database";
+            domain: "domain";
+            firewall: "firewall";
+            image: "image";
+            linode: "linode";
+            longview: "longview";
+            nodebalancer: "nodebalancer";
+            stackscript: "stackscript";
+            volume: "volume";
+            vpc: "vpc";
+        }>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9963](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9963)_
+
+### `putIdpConfigResponseSchema`
+
+An external identity provider configuration for SAML-based SSO on the account.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    created_by: z.ZodReadonly<z.ZodString>;
+    enabled: z.ZodBoolean;
+    enforce: z.ZodBoolean;
+    excluded_users_count: z.ZodReadonly<z.ZodInt>;
+    id: z.ZodReadonly<z.ZodUUID>;
+    included_users_count: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    saml: z.ZodObject<{
+        entity_id: z.ZodString;
+        identity_element: z.ZodEnum<{
+            NAME_ID: "NAME_ID";
+            USER_ID_ATTRIBUTE: "USER_ID_ATTRIBUTE";
+        }>;
+        idp_url: z.ZodURL;
+        public_certificates: z.ZodArray<z.ZodObject<{
+            certificate: z.ZodString;
+            created: z.ZodReadonly<z.ZodString>;
+            created_by: z.ZodReadonly<z.ZodString>;
+            id: z.ZodReadonly<z.ZodUUID>;
+            not_after: z.ZodReadonly<z.ZodString>;
+            not_before: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>>;
+        user_id_attribute: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    updated_by: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9080](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9080)_
+
+### `putIdpConfigUsersExcludedResponseSchema`
+
+A paginated list of users determining SSO status.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        label: z.ZodString;
+        type: z.ZodString;
+        url: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9198](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9198)_
+
+### `putIdpConfigUsersIncludedResponseSchema`
+
+A paginated list of users determining SSO status.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        label: z.ZodString;
+        type: z.ZodString;
+        url: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9245](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9245)_
+
+### `zPostIdpConfigBody`
+
+```ts
+z.ZodObject<{
+    enabled: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+    enforce: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+    label: z.ZodString;
+    saml: z.ZodObject<{
+        entity_id: z.ZodString;
+        identity_element: z.ZodEnum<{
+            NAME_ID: "NAME_ID";
+            USER_ID_ATTRIBUTE: "USER_ID_ATTRIBUTE";
+        }>;
+        idp_url: z.ZodURL;
+        public_certificates: z.ZodArray<z.ZodObject<{
+            certificate: z.ZodString;
+        }, z.core.$strip>>;
+        user_id_attribute: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8970](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8970)_
+
+### `zPostIdpConfigCertificateBody`
+
+```ts
+z.ZodObject<{
+    certificate: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9133](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9133)_
+
+### `zPutIamDelegationChildAccountUsersBody`
+
+```ts
+z.ZodObject<{
+    users: z.ZodOptional<z.ZodArray<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8608](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8608)_
+
+### `zPutIamDelegationDefaultRolePermissionsBody`
+
+The user's access level.
+
+```ts
+z.ZodObject<{
+    account_access: z.ZodArray<z.ZodEnum<{
+        account_admin: "account_admin";
+        account_billing_admin: "account_billing_admin";
+        account_billing_viewer: "account_billing_viewer";
+        account_database_creator: "account_database_creator";
+        account_domain_creator: "account_domain_creator";
+        account_event_viewer: "account_event_viewer";
+        account_firewall_admin: "account_firewall_admin";
+        account_firewall_creator: "account_firewall_creator";
+        account_idp_admin: "account_idp_admin";
+        account_idp_viewer: "account_idp_viewer";
+        account_image_admin: "account_image_admin";
+        account_image_creator: "account_image_creator";
+        account_linode_creator: "account_linode_creator";
+        account_lkecluster_creator: "account_lkecluster_creator";
+        account_longview_creator: "account_longview_creator";
+        account_longview_subscription_admin: "account_longview_subscription_admin";
+        account_maintenance_viewer: "account_maintenance_viewer";
+        account_nodebalancer_creator: "account_nodebalancer_creator";
+        account_notification_viewer: "account_notification_viewer";
+        account_oauth_client_admin: "account_oauth_client_admin";
+        account_oauth_client_viewer: "account_oauth_client_viewer";
+        account_placement_group_creator: "account_placement_group_creator";
+        account_stackscript_creator: "account_stackscript_creator";
+        account_volume_admin: "account_volume_admin";
+        account_volume_creator: "account_volume_creator";
+        account_vpc_admin: "account_vpc_admin";
+        account_vpc_creator: "account_vpc_creator";
+        account_vpc_viewer: "account_vpc_viewer";
+        volume_contributor: "volume_contributor";
+    }>>;
+    entity_access: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        roles: z.ZodArray<z.ZodEnum<{
+            database_admin: "database_admin";
+            database_viewer: "database_viewer";
+            domain_admin: "domain_admin";
+            domain_viewer: "domain_viewer";
+            firewall_admin: "firewall_admin";
+            firewall_contributor: "firewall_contributor";
+            firewall_viewer: "firewall_viewer";
+            image_admin: "image_admin";
+            image_viewer: "image_viewer";
+            linode_admin: "linode_admin";
+            linode_contributor: "linode_contributor";
+            linode_viewer: "linode_viewer";
+            lkecluster_admin: "lkecluster_admin";
+            lkecluster_viewer: "lkecluster_viewer";
+            longview_admin: "longview_admin";
+            longview_viewer: "longview_viewer";
+            nodebalancer_admin: "nodebalancer_admin";
+            nodebalancer_viewer: "nodebalancer_viewer";
+            stackscript_admin: "stackscript_admin";
+            stackscript_viewer: "stackscript_viewer";
+            volume_admin: "volume_admin";
+            volume_viewer: "volume_viewer";
+            vpc_admin: "vpc_admin";
+            vpc_viewer: "vpc_viewer";
+        }>>;
+        type: z.ZodEnum<{
+            database: "database";
+            domain: "domain";
+            firewall: "firewall";
+            image: "image";
+            linode: "linode";
+            longview: "longview";
+            nodebalancer: "nodebalancer";
+            stackscript: "stackscript";
+            volume: "volume";
+            vpc: "vpc";
+        }>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8711](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8711)_
+
+### `zPutIamUsersRolePermissionsBody`
+
+The user's access level.
+
+```ts
+z.ZodObject<{
+    account_access: z.ZodArray<z.ZodEnum<{
+        account_admin: "account_admin";
+        account_billing_admin: "account_billing_admin";
+        account_billing_viewer: "account_billing_viewer";
+        account_database_creator: "account_database_creator";
+        account_domain_creator: "account_domain_creator";
+        account_event_viewer: "account_event_viewer";
+        account_firewall_admin: "account_firewall_admin";
+        account_firewall_creator: "account_firewall_creator";
+        account_idp_admin: "account_idp_admin";
+        account_idp_viewer: "account_idp_viewer";
+        account_image_admin: "account_image_admin";
+        account_image_creator: "account_image_creator";
+        account_linode_creator: "account_linode_creator";
+        account_lkecluster_creator: "account_lkecluster_creator";
+        account_longview_creator: "account_longview_creator";
+        account_longview_subscription_admin: "account_longview_subscription_admin";
+        account_maintenance_viewer: "account_maintenance_viewer";
+        account_nodebalancer_creator: "account_nodebalancer_creator";
+        account_notification_viewer: "account_notification_viewer";
+        account_oauth_client_admin: "account_oauth_client_admin";
+        account_oauth_client_viewer: "account_oauth_client_viewer";
+        account_placement_group_creator: "account_placement_group_creator";
+        account_stackscript_creator: "account_stackscript_creator";
+        account_volume_admin: "account_volume_admin";
+        account_volume_creator: "account_volume_creator";
+        account_vpc_admin: "account_vpc_admin";
+        account_vpc_creator: "account_vpc_creator";
+        account_vpc_viewer: "account_vpc_viewer";
+        volume_contributor: "volume_contributor";
+    }>>;
+    entity_access: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        roles: z.ZodArray<z.ZodEnum<{
+            database_admin: "database_admin";
+            database_viewer: "database_viewer";
+            domain_admin: "domain_admin";
+            domain_viewer: "domain_viewer";
+            firewall_admin: "firewall_admin";
+            firewall_contributor: "firewall_contributor";
+            firewall_viewer: "firewall_viewer";
+            image_admin: "image_admin";
+            image_viewer: "image_viewer";
+            linode_admin: "linode_admin";
+            linode_contributor: "linode_contributor";
+            linode_viewer: "linode_viewer";
+            lkecluster_admin: "lkecluster_admin";
+            lkecluster_viewer: "lkecluster_viewer";
+            longview_admin: "longview_admin";
+            longview_viewer: "longview_viewer";
+            nodebalancer_admin: "nodebalancer_admin";
+            nodebalancer_viewer: "nodebalancer_viewer";
+            stackscript_admin: "stackscript_admin";
+            stackscript_viewer: "stackscript_viewer";
+            volume_admin: "volume_admin";
+            volume_viewer: "volume_viewer";
+            vpc_admin: "vpc_admin";
+            vpc_viewer: "vpc_viewer";
+        }>>;
+        type: z.ZodEnum<{
+            database: "database";
+            domain: "domain";
+            firewall: "firewall";
+            image: "image";
+            linode: "linode";
+            longview: "longview";
+            nodebalancer: "nodebalancer";
+            stackscript: "stackscript";
+            volume: "volume";
+            vpc: "vpc";
+        }>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9877](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9877)_
+
+### `zPutIdpConfigBody`
+
+```ts
+z.ZodObject<{
+    enabled: z.ZodOptional<z.ZodBoolean>;
+    enforce: z.ZodOptional<z.ZodBoolean>;
+    label: z.ZodOptional<z.ZodString>;
+    saml: z.ZodOptional<z.ZodObject<{
+        entity_id: z.ZodString;
+        identity_element: z.ZodEnum<{
+            NAME_ID: "NAME_ID";
+            USER_ID_ATTRIBUTE: "USER_ID_ATTRIBUTE";
+        }>;
+        idp_url: z.ZodURL;
+        public_certificates: z.ZodArray<z.ZodObject<{
+            certificate: z.ZodString;
+        }, z.core.$strip>>;
+        user_id_attribute: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9058](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9058)_
+
+### `zPutIdpConfigUsersExcludedBody`
+
+```ts
+z.ZodObject<{
+    usernames: z.ZodArray<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9187](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9187)_
+
+### `zPutIdpConfigUsersIncludedBody`
+
+```ts
+z.ZodObject<{
+    usernames: z.ZodArray<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:9234](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L9234)_

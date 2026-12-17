@@ -1,0 +1,497 @@
+---
+title: Volumes
+description: API client functions for Volumes.
+---
+
+### `getLinodeVolumes`
+
+List a Linode's volumes
+
+View the Block Storage volumes attached to this Linode.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_linode_volumes`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLinodeVolumes } from "@bnussman/linode-api";
+
+const data = await getLinodeVolumes({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getVolume`
+
+Get a volume
+
+Get information about a specific Block Storage volume.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_volume`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `volumes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getVolume } from "@bnussman/linode-api";
+
+const data = await getVolume({
+  path: {
+    volumeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getVolumeQuota`
+
+Get a volume quota
+
+Returns information about a specific Block Storage volume quota on your account. The response includes the effective quota limit, which incorporates any custom adjustments configured for your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_volume_quota`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `volumes:read_only`
+
+
+
+```ts twoslash
+import { getVolumeQuota } from "@bnussman/linode-api";
+
+const data = await getVolumeQuota({
+  path: {
+    quotaId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getVolumeQuotas`
+
+List volume quotas
+
+Returns the active Block Storage volume quotas applied to your account. For example, you may have a quota maximum for the number of volumes you can have in a region. The response includes the effective quota limit, which incorporates any custom adjustments configured for your account.
+
+
+>
+>
+> You can't combine parameters when [filtering](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) with this operation. Filter by a single parameter.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_volume_quotas`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `volumes:read_only`
+
+
+
+```ts twoslash
+import { getVolumeQuotas } from "@bnussman/linode-api";
+
+const data = await getVolumeQuotas();
+
+console.log(data);
+```
+
+
+### `getVolumeQuotaUsage`
+
+Get volume quota usage data
+
+Returns resource usage data for a specific Block Storage volume quota. This includes the maximum number of resources you can have for a region and the current usage for that resource.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_volume_quota_usage`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `volumes:read_only`
+
+
+
+```ts twoslash
+import { getVolumeQuotaUsage } from "@bnussman/linode-api";
+
+const data = await getVolumeQuotaUsage({
+  path: {
+    quotaId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getVolumes`
+
+List volumes
+
+Returns a paginated list of the Block Storage volumes that you have permission to view.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_volume`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `volumes:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getVolumes } from "@bnussman/linode-api";
+
+const data = await getVolumes();
+
+console.log(data);
+```
+
+
+### `getVolumeTypes`
+
+List volume types
+
+Returns Block Storage volume types and prices, including any region-specific rates.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getVolumeTypes } from "@bnussman/linode-api";
+
+const data = await getVolumeTypes();
+
+console.log(data);
+```
+
+
+### `postAttachVolume`
+
+Attach a volume
+
+Attach a Block Storage volume to an existing Linode.
+
+>
+>
+> - The volume and its target Linode need to exist in the same `region`. You can run the [List volumes](https://techdocs.akamai.com/linode-api/reference/get-volumes) and [List Linodes](https://techdocs.akamai.com/linode-api/reference/get-linode-instances) operations and review the `region` for each.
+>
+> - There's a maximum number of volumes that can be attached to a single Linode configuration. This number varies, based on the Linode's plan, with higher plan types supporting more volumes. The maximum follows a formula of the Linode plan's `total_ram / 1024`, with a minimum of 8 and a total maximum of 64 volumes. Rescue configurations support a maximum of 8.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `attach_volume`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `volumes:read_write, linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postAttachVolume } from "@bnussman/linode-api";
+
+const data = await postAttachVolume({
+  path: {
+    volumeId: 1
+  },
+  body: {
+    linode_id: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postCloneVolume`
+
+Clone a volume
+
+Target an existing Block Storage volume to create a new one. The resulting volume will be the same size and include the same data. A new volume will incur a charge on your account.
+
+>
+>
+> Only a volume with a `status` of `active` can be cloned. Run the [List volumes](https://techdocs.akamai.com/linode-api/reference/get-volumes) operation to view the `status` of each of your volumes.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `clone_volume`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `volumes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postCloneVolume } from "@bnussman/linode-api";
+
+const data = await postCloneVolume({
+  path: {
+    volumeId: 1
+  },
+  body: {
+    label: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postDetachVolume`
+
+Detach a volume
+
+Detach a Block Storage volume from a Linode. When you [delete](https://techdocs.akamai.com/linode-api/reference/delete-linode-instance) a Linode, any volumes attached to it are automatically detached.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `detach_volume`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `volumes:read_write, linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postDetachVolume } from "@bnussman/linode-api";
+
+const data = await postDetachVolume({
+  path: {
+    volumeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postResizeVolume`
+
+Resize a volume
+
+Increase the size of an existing Block Storage volume on your account.
+
+>
+>
+> - You can't decrease the size of an existing volume.
+>
+> - Only a volume with a `status` of `active` can be resized. Run the [List volumes](https://techdocs.akamai.com/linode-api/reference/get-volumes) operation to view the `status` of each of your volumes.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `resize_volume`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `volumes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postResizeVolume } from "@bnussman/linode-api";
+
+const data = await postResizeVolume({
+  path: {
+    volumeId: 1
+  },
+  body: {
+    size: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postVolume`
+
+Create a volume
+
+Creates a [Block Storage](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-block-storage) volume on your account. Creating a new volume accrues additional charges on your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_volume`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `volumes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postVolume } from "@bnussman/linode-api";
+
+const data = await postVolume({
+  body: {
+    label: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `putVolume`
+
+Update a volume
+
+Update a specific Block Storage volume.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_volume`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `volumes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putVolume } from "@bnussman/linode-api";
+
+const data = await putVolume({
+  path: {
+    volumeId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `deleteVolume`
+
+Delete a volume
+
+Delete a Block Storage volume. Some conditions apply when deleting a volume:
+
+- Deleting a volume can't be undone.
+
+- Deleting stops billing for the volume. You'll be billed for the time the volume was active during the current billing period.
+
+- You can't delete a volume that's attached to a Linode currently being [migrated](https://techdocs.akamai.com/linode-api/reference/post-migrate-linode-instance). You need to wait for the migration to complete.
+
+- You can't delete a volume that has a `cannot_delete` or `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_volume`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `volumes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteVolume } from "@bnussman/linode-api";
+
+const data = await deleteVolume({
+  path: {
+    volumeId: 1
+  }
+});
+
+console.log(data);
+```
+

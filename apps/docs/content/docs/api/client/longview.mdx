@@ -1,0 +1,324 @@
+---
+title: Longview
+description: API client functions for Longview.
+---
+
+### `getLongviewClient`
+
+Get a Longview client
+
+Returns a single Longview Client you can access.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `longview_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `longview:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLongviewClient } from "@bnussman/linode-api";
+
+const data = await getLongviewClient({
+  path: {
+    clientId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLongviewClients`
+
+List Longview clients
+
+Returns a paginated list of Longview Clients you have access to. Longview Client is used to monitor stats on your Linode with the help of the Longview Client application.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `longview_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `longview:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLongviewClients } from "@bnussman/linode-api";
+
+const data = await getLongviewClients();
+
+console.log(data);
+```
+
+
+### `getLongviewPlan`
+
+Get a Longview plan
+
+Get the details of your current Longview plan. If your current plan is Longview Free, this operation returns an empty set `&#123;&#125;`.
+
+To update your subscription plan, send a request to [Update a Longview plan](https://techdocs.akamai.com/linode-api/reference/put-longview-plan).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `longview_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `longview:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLongviewPlan } from "@bnussman/linode-api";
+
+const data = await getLongviewPlan();
+
+console.log(data);
+```
+
+
+### `getLongviewSubscription`
+
+Get a Longview subscription
+
+Get a specific Longview subscription plan.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `longview_admin`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLongviewSubscription } from "@bnussman/linode-api";
+
+const data = await getLongviewSubscription({
+  path: {
+    subscriptionId: "longview-10"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLongviewSubscriptions`
+
+List Longview subscriptions
+
+Returns a paginated list of available Longview subscriptions.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `longview_viewer`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLongviewSubscriptions } from "@bnussman/linode-api";
+
+const data = await getLongviewSubscriptions();
+
+console.log(data);
+```
+
+
+### `getLongviewTypes`
+
+List Longview types
+
+Returns Longview types and prices, including any region-specific rates.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `longview_viewer`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLongviewTypes } from "@bnussman/linode-api";
+
+const data = await getLongviewTypes();
+
+console.log(data);
+```
+
+
+### `postLongviewClient`
+
+Create a Longview client
+
+Creates a Longview Client.  This Client will not begin monitoring the status of your server until you configure the Longview Client application on your Linode using the returning `install_code` and `api_key`.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `account_longview_creator`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `longview:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postLongviewClient } from "@bnussman/linode-api";
+
+const data = await postLongviewClient({
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putLongviewClient`
+
+Update a Longview client
+
+Updates a Longview Client.  This cannot update how it monitors your server; use the Longview Client application on your Linode for monitoring configuration.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `longview_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `longview:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putLongviewClient } from "@bnussman/linode-api";
+
+const data = await putLongviewClient({
+  path: {
+    clientId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putLongviewPlan`
+
+Update a Longview plan
+
+Update your Longview plan to that of the given subscription ID. If the updated plan is Longview Free, this operation returns an empty set `&#123;&#125;`.
+
+You can send a request to the [List Longview subscriptions](https://techdocs.akamai.com/linode-api/reference/get-longview-subscriptions) operation to receive the details, including `id`'s, of each plan.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `account_longview_subscription_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `longview:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putLongviewPlan } from "@bnussman/linode-api";
+
+const data = await putLongviewPlan({
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `deleteLongviewClient`
+
+Delete a Longview client
+
+Deletes a Longview Client from your Account.
+
+__All information stored for this client will be lost.__
+
+This _does not_ uninstall the Longview Client application for your Linode - you must do that manually.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `longview_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `longview:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLongviewClient } from "@bnussman/linode-api";
+
+const data = await deleteLongviewClient({
+  path: {
+    clientId: 1
+  }
+});
+
+console.log(data);
+```
+

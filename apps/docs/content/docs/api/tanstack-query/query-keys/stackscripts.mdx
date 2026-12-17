@@ -1,0 +1,50 @@
+---
+title: StackScripts
+description: Query keys for StackScripts API operations.
+---
+
+### `getStackScriptQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getStackScriptQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getStackScriptQueryKey({
+  path: {
+    stackscriptId: "example"
+  }
+}),
+});
+```
+
+
+### `getStackScriptsInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getStackScriptsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getStackScriptsInfiniteQueryKey(),
+});
+```
+
+
+### `getStackScriptsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getStackScriptsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getStackScriptsQueryKey(),
+});
+```
+

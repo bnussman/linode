@@ -1,0 +1,124 @@
+---
+title: Longview
+description: Query keys for Longview API operations.
+---
+
+### `getLongviewClientQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLongviewClientQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLongviewClientQueryKey({
+  path: {
+    clientId: 1
+  }
+}),
+});
+```
+
+
+### `getLongviewClientsInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLongviewClientsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLongviewClientsInfiniteQueryKey(),
+});
+```
+
+
+### `getLongviewClientsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLongviewClientsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLongviewClientsQueryKey(),
+});
+```
+
+
+### `getLongviewPlanQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLongviewPlanQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLongviewPlanQueryKey(),
+});
+```
+
+
+### `getLongviewSubscriptionQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLongviewSubscriptionQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLongviewSubscriptionQueryKey({
+  path: {
+    subscriptionId: "longview-10"
+  }
+}),
+});
+```
+
+
+### `getLongviewSubscriptionsInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLongviewSubscriptionsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLongviewSubscriptionsInfiniteQueryKey(),
+});
+```
+
+
+### `getLongviewSubscriptionsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLongviewSubscriptionsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLongviewSubscriptionsQueryKey(),
+});
+```
+
+
+### `getLongviewTypesQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLongviewTypesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLongviewTypesQueryKey(),
+});
+```
+

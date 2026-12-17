@@ -1,0 +1,3763 @@
+---
+title: NodeBalancers
+description: TypeScript types for NodeBalancers API operations.
+---
+
+### `DeleteNodeBalancerConfigData`
+
+```ts
+{
+    body?: never;
+    path: {
+        nodeBalancerId: number;
+        configId: number;
+    };
+    query?: never;
+    url: 'nodebalancers/{nodeBalancerId}/configs/{configId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:73526](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L73526)_
+
+### `DeleteNodeBalancerConfigError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:73563](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L73563)_
+
+### `DeleteNodeBalancerConfigErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:73542](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L73542)_
+
+### `DeleteNodeBalancerConfigNodeData`
+
+```ts
+{
+    body?: never;
+    path: {
+        nodeBalancerId: number;
+        configId: number;
+        nodeId: string;
+    };
+    query?: never;
+    url: 'nodebalancers/{nodeBalancerId}/configs/{configId}/nodes/{nodeId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75362](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75362)_
+
+### `DeleteNodeBalancerConfigNodeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75403](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75403)_
+
+### `DeleteNodeBalancerConfigNodeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75382](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75382)_
+
+### `DeleteNodeBalancerConfigNodeResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75414](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75414)_
+
+### `DeleteNodeBalancerConfigNodeResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75405](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75405)_
+
+### `DeleteNodeBalancerConfigResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:73574](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L73574)_
+
+### `DeleteNodeBalancerConfigResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:73565](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L73565)_
+
+### `DeleteNodeBalancerData`
+
+```ts
+{
+    body?: never;
+    path: {
+        nodeBalancerId: number;
+    };
+    query?: never;
+    url: 'nodebalancers/{nodeBalancerId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71381](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71381)_
+
+### `DeleteNodeBalancerError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71414](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71414)_
+
+### `DeleteNodeBalancerErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71393](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71393)_
+
+### `DeleteNodeBalancerResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71425](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71425)_
+
+### `DeleteNodeBalancerResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71416](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71416)_
+
+### `GetNodeBalancerBackendAclData`
+
+```ts
+{
+    body?: never;
+    path: {
+        nodeBalancerId: number;
+    };
+    query?: never;
+    url: 'nodebalancers/{nodeBalancerId}/backend_acl';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71833](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71833)_
+
+### `GetNodeBalancerBackendAclError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71866](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71866)_
+
+### `GetNodeBalancerBackendAclErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71845](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71845)_
+
+### `GetNodeBalancerBackendAclResponse`
+
+```ts
+{
+    readonly backend_ipv6_prefix: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71880](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71880)_
+
+### `GetNodeBalancerBackendAclResponses`
+
+```ts
+{
+    200: {
+        readonly backend_ipv6_prefix: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71868](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71868)_
+
+### `GetNodeBalancerConfigData`
+
+```ts
+{
+    body?: never;
+    path: {
+        nodeBalancerId: number;
+        configId: number;
+    };
+    query?: never;
+    url: 'nodebalancers/{nodeBalancerId}/configs/{configId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:73576](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L73576)_
+
+### `GetNodeBalancerConfigError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:73613](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L73613)_
+
+### `GetNodeBalancerConfigErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:73592](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L73592)_
+
+### `GetNodeBalancerConfigNodesData`
+
+```ts
+{
+    body?: never;
+    path: {
+        nodeBalancerId: number;
+        configId: number;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'nodebalancers/{nodeBalancerId}/configs/{configId}/nodes';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:74994](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L74994)_
+
+### `GetNodeBalancerConfigNodesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75040](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75040)_
+
+### `GetNodeBalancerConfigNodesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75019](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75019)_
+
+### `GetNodeBalancerConfigNodesResponse`
+
+```ts
+{
+    data: Array<{
+        address?: string;
+        readonly config_id?: number;
+        readonly id?: number;
+        label?: string;
+        mode?: 'accept' | 'reject' | 'drain' | 'backup';
+        readonly nodebalancer_id?: number;
+        readonly status?: 'Unknown' | 'UP' | 'DOWN';
+        readonly vpc_config_id?: number | null;
+        weight?: number;
+    } | {
+        address?: string;
+        readonly config_id?: number;
+        readonly id?: number;
+        label?: string;
+        readonly mode?: 'none';
+        readonly nodebalancer_id?: number;
+        readonly status?: 'Unknown' | 'UP' | 'DOWN';
+        readonly vpc_config_id?: number | null;
+        weight?: number;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75145](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75145)_
+
+### `GetNodeBalancerConfigNodesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            address?: string;
+            readonly config_id?: number;
+            readonly id?: number;
+            label?: string;
+            mode?: 'accept' | 'reject' | 'drain' | 'backup';
+            readonly nodebalancer_id?: number;
+            readonly status?: 'Unknown' | 'UP' | 'DOWN';
+            readonly vpc_config_id?: number | null;
+            weight?: number;
+        } | {
+            address?: string;
+            readonly config_id?: number;
+            readonly id?: number;
+            label?: string;
+            readonly mode?: 'none';
+            readonly nodebalancer_id?: number;
+            readonly status?: 'Unknown' | 'UP' | 'DOWN';
+            readonly vpc_config_id?: number | null;
+            weight?: number;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75042](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75042)_
+
+### `GetNodeBalancerConfigResponse`
+
+```ts
+{
+    algorithm: 'roundrobin' | 'leastconn' | 'ring_hash';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: string;
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'udp';
+    proxy_protocol: string;
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'session' | 'source_ip';
+    udp_check_port: number;
+    udp_session_timeout: number;
+} | {
+    algorithm: 'roundrobin' | 'leastconn' | 'source';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: string;
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'tcp';
+    proxy_protocol: 'none' | 'v1' | 'v2';
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'table' | 'http_cookie';
+} | {
+    algorithm: 'roundrobin' | 'leastconn' | 'source';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: string;
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'http';
+    proxy_protocol: string;
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'table' | 'http_cookie';
+} | {
+    algorithm: 'roundrobin' | 'leastconn' | 'source';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: 'recommended' | 'legacy';
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'https';
+    proxy_protocol: string;
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'table' | 'http_cookie';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:74059](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L74059)_
+
+### `GetNodeBalancerConfigResponses`
+
+```ts
+{
+    200: {
+        algorithm: 'roundrobin' | 'leastconn' | 'ring_hash';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: string;
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'udp';
+        proxy_protocol: string;
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'session' | 'source_ip';
+        udp_check_port: number;
+        udp_session_timeout: number;
+    } | {
+        algorithm: 'roundrobin' | 'leastconn' | 'source';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: string;
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'tcp';
+        proxy_protocol: 'none' | 'v1' | 'v2';
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'table' | 'http_cookie';
+    } | {
+        algorithm: 'roundrobin' | 'leastconn' | 'source';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: string;
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'http';
+        proxy_protocol: string;
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'table' | 'http_cookie';
+    } | {
+        algorithm: 'roundrobin' | 'leastconn' | 'source';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: 'recommended' | 'legacy';
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'https';
+        proxy_protocol: string;
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'table' | 'http_cookie';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:73615](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L73615)_
+
+### `GetNodeBalancerConfigsData`
+
+```ts
+{
+    body?: never;
+    path: {
+        nodeBalancerId: number;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'nodebalancers/{nodeBalancerId}/configs';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71882](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71882)_
+
+### `GetNodeBalancerConfigsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71924](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71924)_
+
+### `GetNodeBalancerConfigsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71903](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71903)_
+
+### `GetNodeBalancerConfigsResponse`
+
+```ts
+{
+    algorithm: 'roundrobin' | 'leastconn' | 'ring_hash';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: string;
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'udp';
+    proxy_protocol: string;
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'session' | 'source_ip';
+    udp_check_port: number;
+    udp_session_timeout: number;
+} | {
+    algorithm: 'roundrobin' | 'leastconn' | 'source';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: string;
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'tcp';
+    proxy_protocol: 'none' | 'v1' | 'v2';
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'table' | 'http_cookie';
+} | {
+    algorithm: 'roundrobin' | 'leastconn' | 'source';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: string;
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'http';
+    proxy_protocol: string;
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'table' | 'http_cookie';
+} | {
+    algorithm: 'roundrobin' | 'leastconn' | 'source';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: 'recommended' | 'legacy';
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'https';
+    proxy_protocol: string;
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'table' | 'http_cookie';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:72370](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L72370)_
+
+### `GetNodeBalancerConfigsResponses`
+
+```ts
+{
+    200: {
+        algorithm: 'roundrobin' | 'leastconn' | 'ring_hash';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: string;
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'udp';
+        proxy_protocol: string;
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'session' | 'source_ip';
+        udp_check_port: number;
+        udp_session_timeout: number;
+    } | {
+        algorithm: 'roundrobin' | 'leastconn' | 'source';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: string;
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'tcp';
+        proxy_protocol: 'none' | 'v1' | 'v2';
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'table' | 'http_cookie';
+    } | {
+        algorithm: 'roundrobin' | 'leastconn' | 'source';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: string;
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'http';
+        proxy_protocol: string;
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'table' | 'http_cookie';
+    } | {
+        algorithm: 'roundrobin' | 'leastconn' | 'source';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: 'recommended' | 'legacy';
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'https';
+        proxy_protocol: string;
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'table' | 'http_cookie';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71926](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71926)_
+
+### `GetNodeBalancerData`
+
+```ts
+{
+    body?: never;
+    path: {
+        nodeBalancerId: number;
+    };
+    query?: never;
+    url: 'nodebalancers/{nodeBalancerId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71427](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71427)_
+
+### `GetNodeBalancerError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71460](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71460)_
+
+### `GetNodeBalancerErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71439](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71439)_
+
+### `GetNodeBalancerFirewallsData`
+
+```ts
+{
+    body?: never;
+    path: {
+        nodeBalancerId: number;
+    };
+    query?: never;
+    url: 'nodebalancers/{nodeBalancerId}/firewalls';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:76924](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L76924)_
+
+### `GetNodeBalancerFirewallsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:76957](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L76957)_
+
+### `GetNodeBalancerFirewallsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:76936](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L76936)_
+
+### `GetNodeBalancerFirewallsResponse`
+
+```ts
+{
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+} & {
+    data: Array<{
+        readonly created: string;
+        readonly entities: Array<{
+            id: number;
+            readonly label: string | null;
+            readonly parent_entity: {
+                id: number;
+                label: string;
+                readonly parent_entity: string | null;
+                type: 'linode';
+                url: string;
+            } | null;
+            type: 'linode' | 'linode_interface' | 'nodebalancer';
+            readonly url: string;
+        }>;
+        readonly id: number;
+        label: string;
+        rules: {
+            readonly fingerprint?: string;
+            inbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset: number;
+            }>;
+            inbound_policy: 'ACCEPT' | 'DROP';
+            outbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset: number;
+            }>;
+            outbound_policy: 'ACCEPT' | 'DROP';
+            readonly version?: number;
+        };
+        readonly status: 'enabled' | 'disabled' | 'deleted';
+        tags: Array<string>;
+        readonly updated: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77227](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77227)_
+
+### `GetNodeBalancerFirewallsResponses`
+
+```ts
+{
+    200: {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    } & {
+        data: Array<{
+            readonly created: string;
+            readonly entities: Array<{
+                id: number;
+                readonly label: string | null;
+                readonly parent_entity: {
+                    id: number;
+                    label: string;
+                    readonly parent_entity: string | null;
+                    type: 'linode';
+                    url: string;
+                } | null;
+                type: 'linode' | 'linode_interface' | 'nodebalancer';
+                readonly url: string;
+            }>;
+            readonly id: number;
+            label: string;
+            rules: {
+                readonly fingerprint?: string;
+                inbound?: Array<{
+                    action: 'ACCEPT' | 'DROP';
+                    addresses: {
+                        ipv4: Array<string>;
+                        ipv6: Array<string>;
+                    };
+                    description?: string;
+                    label?: string;
+                    ports?: string | null;
+                    protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+                } | {
+                    ruleset: number;
+                }>;
+                inbound_policy: 'ACCEPT' | 'DROP';
+                outbound?: Array<{
+                    action: 'ACCEPT' | 'DROP';
+                    addresses: {
+                        ipv4: Array<string>;
+                        ipv6: Array<string>;
+                    };
+                    description?: string;
+                    label?: string;
+                    ports?: string | null;
+                    protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+                } | {
+                    ruleset: number;
+                }>;
+                outbound_policy: 'ACCEPT' | 'DROP';
+                readonly version?: number;
+            };
+            readonly status: 'enabled' | 'disabled' | 'deleted';
+            tags: Array<string>;
+            readonly updated: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:76959](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L76959)_
+
+### `GetNodeBalancerNodeData`
+
+```ts
+{
+    body?: never;
+    path: {
+        nodeBalancerId: number;
+        configId: number;
+        nodeId: string;
+    };
+    query?: never;
+    url: 'nodebalancers/{nodeBalancerId}/configs/{configId}/nodes/{nodeId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75416](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75416)_
+
+### `GetNodeBalancerNodeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75457](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75457)_
+
+### `GetNodeBalancerNodeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75436](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75436)_
+
+### `GetNodeBalancerNodeResponse`
+
+```ts
+{
+    address?: string;
+    readonly config_id?: number;
+    readonly id?: number;
+    label?: string;
+    mode?: 'accept' | 'reject' | 'drain' | 'backup';
+    readonly nodebalancer_id?: number;
+    readonly status?: 'Unknown' | 'UP' | 'DOWN';
+    readonly vpc_config_id?: number | null;
+    weight?: number;
+} | {
+    address?: string;
+    readonly config_id?: number;
+    readonly id?: number;
+    label?: string;
+    readonly mode?: 'none';
+    readonly nodebalancer_id?: number;
+    readonly status?: 'Unknown' | 'UP' | 'DOWN';
+    readonly vpc_config_id?: number | null;
+    weight?: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75545](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75545)_
+
+### `GetNodeBalancerNodeResponses`
+
+```ts
+{
+    200: {
+        address?: string;
+        readonly config_id?: number;
+        readonly id?: number;
+        label?: string;
+        mode?: 'accept' | 'reject' | 'drain' | 'backup';
+        readonly nodebalancer_id?: number;
+        readonly status?: 'Unknown' | 'UP' | 'DOWN';
+        readonly vpc_config_id?: number | null;
+        weight?: number;
+    } | {
+        address?: string;
+        readonly config_id?: number;
+        readonly id?: number;
+        label?: string;
+        readonly mode?: 'none';
+        readonly nodebalancer_id?: number;
+        readonly status?: 'Unknown' | 'UP' | 'DOWN';
+        readonly vpc_config_id?: number | null;
+        weight?: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75459](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75459)_
+
+### `GetNodeBalancerResponse`
+
+```ts
+{
+    readonly backend_connectivity: string;
+    readonly backend_ipv6_prefix: string | null;
+    client_conn_throttle: number;
+    readonly created: string;
+    readonly hostname: string;
+    readonly id: number;
+    readonly ipv4: string;
+    readonly ipv6: string | null;
+    label: string;
+    readonly lke_cluster: {
+        id: number;
+        label: string;
+        readonly type: string;
+        url: string;
+    } | null;
+    readonly locks: Array<'cannot_delete_with_subresources' | 'cannot_delete'> | null;
+    readonly region: string;
+    tags: Array<string>;
+    readonly transfer: {
+        readonly in: number | null;
+        readonly out: number | null;
+        readonly total: number | null;
+    };
+    readonly type: 'common' | 'premium';
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71574](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71574)_
+
+### `GetNodeBalancerResponses`
+
+```ts
+{
+    200: {
+        readonly backend_connectivity: string;
+        readonly backend_ipv6_prefix: string | null;
+        client_conn_throttle: number;
+        readonly created: string;
+        readonly hostname: string;
+        readonly id: number;
+        readonly ipv4: string;
+        readonly ipv6: string | null;
+        label: string;
+        readonly lke_cluster: {
+            id: number;
+            label: string;
+            readonly type: string;
+            url: string;
+        } | null;
+        readonly locks: Array<'cannot_delete_with_subresources' | 'cannot_delete'> | null;
+        readonly region: string;
+        tags: Array<string>;
+        readonly transfer: {
+            readonly in: number | null;
+            readonly out: number | null;
+            readonly total: number | null;
+        };
+        readonly type: 'common' | 'premium';
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71462](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71462)_
+
+### `GetNodeBalancersData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'nodebalancers';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70268](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70268)_
+
+### `GetNodeBalancersError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70305](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70305)_
+
+### `GetNodeBalancersErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70284](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70284)_
+
+### `GetNodeBalancersResponse`
+
+```ts
+{
+    data: Array<{
+        readonly backend_connectivity: string;
+        readonly backend_ipv6_prefix: string | null;
+        client_conn_throttle: number;
+        readonly created: string;
+        readonly hostname: string;
+        readonly id: number;
+        readonly ipv4: string;
+        readonly ipv6: string | null;
+        label: string;
+        readonly lke_cluster: {
+            id: number;
+            label: string;
+            readonly type: string;
+            url: string;
+        } | null;
+        readonly locks: Array<'cannot_delete_with_subresources' | 'cannot_delete'> | null;
+        readonly region: string;
+        tags: Array<string>;
+        readonly transfer: {
+            readonly in: number | null;
+            readonly out: number | null;
+            readonly total: number | null;
+        };
+        readonly type: 'common' | 'premium';
+        readonly updated: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70431](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70431)_
+
+### `GetNodeBalancersResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly backend_connectivity: string;
+            readonly backend_ipv6_prefix: string | null;
+            client_conn_throttle: number;
+            readonly created: string;
+            readonly hostname: string;
+            readonly id: number;
+            readonly ipv4: string;
+            readonly ipv6: string | null;
+            label: string;
+            readonly lke_cluster: {
+                id: number;
+                label: string;
+                readonly type: string;
+                url: string;
+            } | null;
+            readonly locks: Array<'cannot_delete_with_subresources' | 'cannot_delete'> | null;
+            readonly region: string;
+            tags: Array<string>;
+            readonly transfer: {
+                readonly in: number | null;
+                readonly out: number | null;
+                readonly total: number | null;
+            };
+            readonly type: 'common' | 'premium';
+            readonly updated: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70307](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70307)_
+
+### `GetNodeBalancerStatsData`
+
+```ts
+{
+    body?: never;
+    path: {
+        nodeBalancerId: number;
+    };
+    query?: never;
+    url: 'nodebalancers/{nodeBalancerId}/stats';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77551](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77551)_
+
+### `GetNodeBalancerStatsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77584](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77584)_
+
+### `GetNodeBalancerStatsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77563](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77563)_
+
+### `GetNodeBalancerStatsResponse`
+
+```ts
+{
+    data: {
+        connections: Array<number>;
+        traffic: {
+            in: Array<number>;
+            out: Array<number>;
+        };
+    };
+    title: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77620](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77620)_
+
+### `GetNodeBalancerStatsResponses`
+
+```ts
+{
+    200: {
+        data: {
+            connections: Array<number>;
+            traffic: {
+                in: Array<number>;
+                out: Array<number>;
+            };
+        };
+        title: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77586](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77586)_
+
+### `GetNodeBalancerTypesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'nodebalancers/types';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71283](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71283)_
+
+### `GetNodeBalancerTypesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71311](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71311)_
+
+### `GetNodeBalancerTypesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71290](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71290)_
+
+### `GetNodeBalancerTypesResponse`
+
+```ts
+{
+    data: Array<{
+        readonly id: string;
+        readonly label: string;
+        readonly price: {
+            hourly: number;
+            monthly: number;
+        };
+        region_prices: Array<{
+            hourly: number;
+            id: string;
+            monthly: number;
+        }>;
+        readonly transfer: number;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71379](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71379)_
+
+### `GetNodeBalancerTypesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly id: string;
+            readonly label: string;
+            readonly price: {
+                hourly: number;
+                monthly: number;
+            };
+            region_prices: Array<{
+                hourly: number;
+                id: string;
+                monthly: number;
+            }>;
+            readonly transfer: number;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71313](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71313)_
+
+### `GetNodeBalancerVpcConfigData`
+
+```ts
+{
+    body?: never;
+    path: {
+        nodeBalancerId: number;
+        nodeBalancerVpcConfigId: number;
+    };
+    query?: never;
+    url: 'nodebalancers/{nodeBalancerId}/vpcs/{nodeBalancerVpcConfigId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77718](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77718)_
+
+### `GetNodeBalancerVpcConfigError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77755](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77755)_
+
+### `GetNodeBalancerVpcConfigErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77734](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77734)_
+
+### `GetNodeBalancerVpcConfigResponse`
+
+```ts
+{
+    readonly id?: number;
+    ipv4_range?: string;
+    ipv4_range_auto_assign?: boolean | null;
+    readonly nodebalancer_id?: number;
+    subnet_id: number;
+    readonly vpc_id?: number | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77793](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77793)_
+
+### `GetNodeBalancerVpcConfigResponses`
+
+```ts
+{
+    200: {
+        readonly id?: number;
+        ipv4_range?: string;
+        ipv4_range_auto_assign?: boolean | null;
+        readonly nodebalancer_id?: number;
+        subnet_id: number;
+        readonly vpc_id?: number | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77757](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77757)_
+
+### `GetNodeBalancerVpcsData`
+
+```ts
+{
+    body?: never;
+    path: {
+        nodeBalancerId: number;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'nodebalancers/{nodeBalancerId}/vpcs';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77622](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77622)_
+
+### `GetNodeBalancerVpcsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77664](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77664)_
+
+### `GetNodeBalancerVpcsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77643](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77643)_
+
+### `GetNodeBalancerVpcsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly id?: number;
+        ipv4_range?: string;
+        ipv4_range_auto_assign?: boolean | null;
+        readonly nodebalancer_id?: number;
+        subnet_id: number;
+        readonly vpc_id?: number | null;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77716](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77716)_
+
+### `GetNodeBalancerVpcsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly id?: number;
+            ipv4_range?: string;
+            ipv4_range_auto_assign?: boolean | null;
+            readonly nodebalancer_id?: number;
+            subnet_id: number;
+            readonly vpc_id?: number | null;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77666](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77666)_
+
+### `PostNodeBalancerConfigData`
+
+```ts
+{
+    body?: ({
+        algorithm?: 'roundrobin' | 'leastconn' | 'ring_hash';
+        check?: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts?: number;
+        check_body?: string;
+        check_interval?: number;
+        readonly check_passive?: boolean;
+        check_path?: string;
+        check_timeout?: number;
+        readonly cipher_suite?: string;
+        readonly id?: number;
+        readonly nodebalancer_id?: number;
+        nodes: Array<{
+            address?: string;
+            readonly config_id?: number;
+            readonly id?: number;
+            label?: string;
+            readonly mode?: 'none';
+            readonly nodebalancer_id?: number;
+            readonly status?: 'unknown' | 'UP' | 'DOWN';
+            subnet_id?: number;
+            weight?: number;
+        }>;
+        readonly nodes_status?: {
+            readonly down?: number;
+            readonly up?: number;
+        };
+        port?: number;
+        protocol?: 'udp';
+        readonly proxy_protocol?: string;
+        readonly ssl_cert?: string | null;
+        readonly ssl_commonname?: string;
+        readonly ssl_fingerprint?: string;
+        readonly ssl_key?: string | null;
+        stickiness?: 'none' | 'session' | 'source_ip';
+        udp_check_port?: number;
+        readonly udp_session_timeout?: number;
+    } | {
+        algorithm?: 'roundrobin' | 'leastconn' | 'source';
+        check?: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts?: number;
+        check_body?: string;
+        check_interval?: number;
+        check_passive?: boolean;
+        check_path?: string;
+        check_timeout?: number;
+        readonly cipher_suite?: string;
+        readonly id?: number;
+        readonly nodebalancer_id?: number;
+        nodes: Array<{
+            address?: string;
+            readonly config_id?: number;
+            readonly id?: number;
+            label?: string;
+            mode?: 'accept' | 'reject' | 'drain' | 'backup';
+            readonly nodebalancer_id?: number;
+            readonly status?: 'unknown' | 'UP' | 'DOWN';
+            subnet_id?: number;
+            weight?: number;
+        }>;
+        readonly nodes_status?: {
+            readonly down?: number;
+            readonly up?: number;
+        };
+        port?: number;
+        protocol?: 'tcp';
+        proxy_protocol?: 'none' | 'v1' | 'v2';
+        readonly ssl_cert?: string | null;
+        readonly ssl_commonname?: string;
+        readonly ssl_fingerprint?: string;
+        readonly ssl_key?: string | null;
+        readonly stickiness?: 'none' | 'table';
+    } | {
+        algorithm?: 'roundrobin' | 'leastconn' | 'source';
+        check?: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts?: number;
+        check_body?: string;
+        check_interval?: number;
+        check_passive?: boolean;
+        check_path?: string;
+        check_timeout?: number;
+        readonly cipher_suite?: string;
+        readonly id?: number;
+        readonly nodebalancer_id?: number;
+        nodes: Array<{
+            address?: string;
+            readonly config_id?: number;
+            readonly id?: number;
+            label?: string;
+            mode?: 'accept' | 'reject' | 'drain' | 'backup';
+            readonly nodebalancer_id?: number;
+            readonly status?: 'unknown' | 'UP' | 'DOWN';
+            subnet_id?: number;
+            weight?: number;
+        }>;
+        readonly nodes_status?: {
+            readonly down?: number;
+            readonly up?: number;
+        };
+        port?: number;
+        protocol?: 'http';
+        readonly proxy_protocol?: string;
+        readonly ssl_cert?: string | null;
+        readonly ssl_commonname?: string;
+        readonly ssl_fingerprint?: string;
+        readonly ssl_key?: string | null;
+        stickiness?: 'none' | 'table' | 'http_cookie';
+    } | {
+        algorithm?: 'roundrobin' | 'leastconn' | 'source';
+        check?: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts?: number;
+        check_body?: string;
+        check_interval?: number;
+        check_passive?: boolean;
+        check_path?: string;
+        check_timeout?: number;
+        cipher_suite?: 'recommended' | 'legacy';
+        readonly id?: number;
+        readonly nodebalancer_id?: number;
+        nodes: Array<{
+            address?: string;
+            readonly config_id?: number;
+            readonly id?: number;
+            label?: string;
+            mode?: 'accept' | 'reject' | 'drain' | 'backup';
+            readonly nodebalancer_id?: number;
+            readonly status?: 'unknown' | 'UP' | 'DOWN';
+            subnet_id?: number;
+            weight?: number;
+        }>;
+        readonly nodes_status?: {
+            readonly down?: number;
+            readonly up?: number;
+        };
+        port?: number;
+        protocol?: 'https';
+        readonly proxy_protocol?: string;
+        ssl_cert?: string | null;
+        readonly ssl_commonname?: string;
+        readonly ssl_fingerprint?: string;
+        ssl_key?: string | null;
+        stickiness?: 'none' | 'table' | 'http_cookie';
+    }) & {
+        nodes: Array<{
+            address?: string;
+            id?: number;
+            label?: string;
+            mode?: 'accept' | 'reject' | 'drain' | 'backup';
+            subnet_id?: number;
+            weight?: number;
+        }>;
+    };
+    path: {
+        nodeBalancerId: number;
+    };
+    query?: never;
+    url: 'nodebalancers/{nodeBalancerId}/configs';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:72372](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L72372)_
+
+### `PostNodeBalancerConfigError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:73078](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L73078)_
+
+### `PostNodeBalancerConfigErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:73057](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L73057)_
+
+### `PostNodeBalancerConfigResponse`
+
+```ts
+{
+    algorithm: 'roundrobin' | 'leastconn' | 'ring_hash';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: string;
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'udp';
+    proxy_protocol: string;
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'session' | 'source_ip';
+    udp_check_port: number;
+    udp_session_timeout: number;
+} | {
+    algorithm: 'roundrobin' | 'leastconn' | 'source';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: string;
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'tcp';
+    proxy_protocol: 'none' | 'v1' | 'v2';
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'table' | 'http_cookie';
+} | {
+    algorithm: 'roundrobin' | 'leastconn' | 'source';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: string;
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'http';
+    proxy_protocol: string;
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'table' | 'http_cookie';
+} | {
+    algorithm: 'roundrobin' | 'leastconn' | 'source';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: 'recommended' | 'legacy';
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'https';
+    proxy_protocol: string;
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'table' | 'http_cookie';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:73524](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L73524)_
+
+### `PostNodeBalancerConfigResponses`
+
+```ts
+{
+    200: {
+        algorithm: 'roundrobin' | 'leastconn' | 'ring_hash';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: string;
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'udp';
+        proxy_protocol: string;
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'session' | 'source_ip';
+        udp_check_port: number;
+        udp_session_timeout: number;
+    } | {
+        algorithm: 'roundrobin' | 'leastconn' | 'source';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: string;
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'tcp';
+        proxy_protocol: 'none' | 'v1' | 'v2';
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'table' | 'http_cookie';
+    } | {
+        algorithm: 'roundrobin' | 'leastconn' | 'source';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: string;
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'http';
+        proxy_protocol: string;
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'table' | 'http_cookie';
+    } | {
+        algorithm: 'roundrobin' | 'leastconn' | 'source';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: 'recommended' | 'legacy';
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'https';
+        proxy_protocol: string;
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'table' | 'http_cookie';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:73080](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L73080)_
+
+### `PostNodeBalancerData`
+
+```ts
+{
+    body: {
+        backend_connectivity?: 'legacy' | 'ipv6' | 'vpc';
+        client_conn_throttle?: number;
+        configs?: Array<{
+            algorithm?: 'roundrobin' | 'leastconn' | 'ring_hash';
+            check?: 'none' | 'connection' | 'http' | 'http_body';
+            check_attempts?: number;
+            check_body?: string;
+            check_interval?: number;
+            readonly check_passive?: boolean;
+            check_path?: string;
+            check_timeout?: number;
+            readonly cipher_suite?: string;
+            readonly id?: number;
+            readonly nodebalancer_id?: number;
+            nodes: Array<{
+                address?: string;
+                readonly config_id?: number;
+                readonly id?: number;
+                label?: string;
+                readonly mode?: 'none';
+                readonly nodebalancer_id?: number;
+                readonly status?: 'unknown' | 'UP' | 'DOWN';
+                subnet_id?: number;
+                weight?: number;
+            }>;
+            readonly nodes_status?: {
+                readonly down?: number;
+                readonly up?: number;
+            };
+            port?: number;
+            protocol?: 'udp';
+            readonly proxy_protocol?: string;
+            readonly ssl_cert?: string | null;
+            readonly ssl_commonname?: string;
+            readonly ssl_fingerprint?: string;
+            readonly ssl_key?: string | null;
+            stickiness?: 'none' | 'session' | 'source_ip';
+            udp_check_port?: number;
+            readonly udp_session_timeout?: number;
+        } | {
+            algorithm?: 'roundrobin' | 'leastconn' | 'source';
+            check?: 'none' | 'connection' | 'http' | 'http_body';
+            check_attempts?: number;
+            check_body?: string;
+            check_interval?: number;
+            check_passive?: boolean;
+            check_path?: string;
+            check_timeout?: number;
+            readonly cipher_suite?: string;
+            readonly id?: number;
+            readonly nodebalancer_id?: number;
+            nodes: Array<{
+                address?: string;
+                readonly config_id?: number;
+                readonly id?: number;
+                label?: string;
+                mode?: 'accept' | 'reject' | 'drain' | 'backup';
+                readonly nodebalancer_id?: number;
+                readonly status?: 'unknown' | 'UP' | 'DOWN';
+                subnet_id?: number;
+                weight?: number;
+            }>;
+            readonly nodes_status?: {
+                readonly down?: number;
+                readonly up?: number;
+            };
+            port?: number;
+            protocol?: 'tcp';
+            proxy_protocol?: 'none' | 'v1' | 'v2';
+            readonly ssl_cert?: string | null;
+            readonly ssl_commonname?: string;
+            readonly ssl_fingerprint?: string;
+            readonly ssl_key?: string | null;
+            readonly stickiness?: 'none' | 'table';
+        } | {
+            algorithm?: 'roundrobin' | 'leastconn' | 'source';
+            check?: 'none' | 'connection' | 'http' | 'http_body';
+            check_attempts?: number;
+            check_body?: string;
+            check_interval?: number;
+            check_passive?: boolean;
+            check_path?: string;
+            check_timeout?: number;
+            readonly cipher_suite?: string;
+            readonly id?: number;
+            readonly nodebalancer_id?: number;
+            nodes: Array<{
+                address?: string;
+                readonly config_id?: number;
+                readonly id?: number;
+                label?: string;
+                mode?: 'accept' | 'reject' | 'drain' | 'backup';
+                readonly nodebalancer_id?: number;
+                readonly status?: 'unknown' | 'UP' | 'DOWN';
+                subnet_id?: number;
+                weight?: number;
+            }>;
+            readonly nodes_status?: {
+                readonly down?: number;
+                readonly up?: number;
+            };
+            port?: number;
+            protocol?: 'http';
+            readonly proxy_protocol?: string;
+            readonly ssl_cert?: string | null;
+            readonly ssl_commonname?: string;
+            readonly ssl_fingerprint?: string;
+            readonly ssl_key?: string | null;
+            stickiness?: 'none' | 'table' | 'http_cookie';
+        } | {
+            algorithm?: 'roundrobin' | 'leastconn' | 'source';
+            check?: 'none' | 'connection' | 'http' | 'http_body';
+            check_attempts?: number;
+            check_body?: string;
+            check_interval?: number;
+            check_passive?: boolean;
+            check_path?: string;
+            check_timeout?: number;
+            cipher_suite?: 'recommended' | 'legacy';
+            readonly id?: number;
+            readonly nodebalancer_id?: number;
+            nodes: Array<{
+                address?: string;
+                readonly config_id?: number;
+                readonly id?: number;
+                label?: string;
+                mode?: 'accept' | 'reject' | 'drain' | 'backup';
+                readonly nodebalancer_id?: number;
+                readonly status?: 'unknown' | 'UP' | 'DOWN';
+                subnet_id?: number;
+                weight?: number;
+            }>;
+            readonly nodes_status?: {
+                readonly down?: number;
+                readonly up?: number;
+            };
+            port?: number;
+            protocol?: 'https';
+            readonly proxy_protocol?: string;
+            ssl_cert?: string | null;
+            readonly ssl_commonname?: string;
+            readonly ssl_fingerprint?: string;
+            ssl_key?: string | null;
+            stickiness?: 'none' | 'table' | 'http_cookie';
+        }>;
+        firewall_id?: number;
+        ipv4?: string;
+        label?: string;
+        region: string;
+        tags?: Array<string>;
+        type?: 'common' | 'premium';
+        vpcs?: Array<{
+            readonly id?: number;
+            ipv4_range?: string;
+            ipv4_range_auto_assign?: boolean | null;
+            readonly nodebalancer_id?: number;
+            subnet_id: number;
+            readonly vpc_id?: number | null;
+        }>;
+    };
+    path?: never;
+    query?: never;
+    url: 'nodebalancers';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70433](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70433)_
+
+### `PostNodeBalancerError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71171](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71171)_
+
+### `PostNodeBalancerErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71150](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71150)_
+
+### `PostNodeBalancerNodeData`
+
+```ts
+{
+    body: {
+        address?: string;
+        readonly config_id?: number;
+        readonly id?: number;
+        label?: string;
+        readonly mode?: 'none';
+        readonly nodebalancer_id?: number;
+        readonly status?: 'unknown' | 'UP' | 'DOWN';
+        subnet_id?: number;
+        weight?: number;
+    } | {
+        address?: string;
+        readonly config_id?: number;
+        readonly id?: number;
+        label?: string;
+        mode?: 'accept' | 'reject' | 'drain' | 'backup';
+        readonly nodebalancer_id?: number;
+        readonly status?: 'unknown' | 'UP' | 'DOWN';
+        subnet_id?: number;
+        weight?: number;
+    };
+    path: {
+        nodeBalancerId: number;
+        configId: number;
+    };
+    query?: never;
+    url: 'nodebalancers/{nodeBalancerId}/configs/{configId}/nodes';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75147](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75147)_
+
+### `PostNodeBalancerNodeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75272](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75272)_
+
+### `PostNodeBalancerNodeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75251](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75251)_
+
+### `PostNodeBalancerNodeResponse`
+
+```ts
+{
+    address?: string;
+    readonly config_id?: number;
+    readonly id?: number;
+    label?: string;
+    mode?: 'accept' | 'reject' | 'drain' | 'backup';
+    readonly nodebalancer_id?: number;
+    readonly status?: 'Unknown' | 'UP' | 'DOWN';
+    readonly vpc_config_id?: number | null;
+    weight?: number;
+} | {
+    address?: string;
+    readonly config_id?: number;
+    readonly id?: number;
+    label?: string;
+    readonly mode?: 'none';
+    readonly nodebalancer_id?: number;
+    readonly status?: 'Unknown' | 'UP' | 'DOWN';
+    readonly vpc_config_id?: number | null;
+    weight?: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75360](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75360)_
+
+### `PostNodeBalancerNodeResponses`
+
+```ts
+{
+    200: {
+        address?: string;
+        readonly config_id?: number;
+        readonly id?: number;
+        label?: string;
+        mode?: 'accept' | 'reject' | 'drain' | 'backup';
+        readonly nodebalancer_id?: number;
+        readonly status?: 'Unknown' | 'UP' | 'DOWN';
+        readonly vpc_config_id?: number | null;
+        weight?: number;
+    } | {
+        address?: string;
+        readonly config_id?: number;
+        readonly id?: number;
+        label?: string;
+        readonly mode?: 'none';
+        readonly nodebalancer_id?: number;
+        readonly status?: 'Unknown' | 'UP' | 'DOWN';
+        readonly vpc_config_id?: number | null;
+        weight?: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75274](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75274)_
+
+### `PostNodeBalancerResponse`
+
+```ts
+{
+    readonly backend_connectivity: string;
+    readonly backend_ipv6_prefix: string | null;
+    client_conn_throttle: number;
+    readonly created: string;
+    readonly hostname: string;
+    readonly id: number;
+    readonly ipv4: string;
+    readonly ipv6: string | null;
+    label: string;
+    readonly lke_cluster: {
+        id: string;
+        label: string;
+        readonly type: string;
+        url: string;
+    } | null;
+    readonly region: string;
+    tags: Array<string>;
+    readonly transfer: {
+        readonly in: number | null;
+        readonly out: number | null;
+        readonly total: number | null;
+    };
+    type: 'common' | 'premium';
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71281](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71281)_
+
+### `PostNodeBalancerResponses`
+
+```ts
+{
+    200: {
+        readonly backend_connectivity: string;
+        readonly backend_ipv6_prefix: string | null;
+        client_conn_throttle: number;
+        readonly created: string;
+        readonly hostname: string;
+        readonly id: number;
+        readonly ipv4: string;
+        readonly ipv6: string | null;
+        label: string;
+        readonly lke_cluster: {
+            id: string;
+            label: string;
+            readonly type: string;
+            url: string;
+        } | null;
+        readonly region: string;
+        tags: Array<string>;
+        readonly transfer: {
+            readonly in: number | null;
+            readonly out: number | null;
+            readonly total: number | null;
+        };
+        type: 'common' | 'premium';
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71173](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71173)_
+
+### `PostRebuildNodeBalancerConfigData`
+
+```ts
+{
+    body: ({
+        algorithm?: 'roundrobin' | 'leastconn' | 'ring_hash';
+        check?: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts?: number;
+        check_body?: string;
+        check_interval?: number;
+        readonly check_passive?: boolean;
+        check_path?: string;
+        check_timeout?: number;
+        readonly cipher_suite?: string;
+        readonly id?: number;
+        readonly nodebalancer_id?: number;
+        nodes: Array<{
+            address?: string;
+            readonly config_id?: number;
+            readonly id?: number;
+            label?: string;
+            readonly mode?: 'none';
+            readonly nodebalancer_id?: number;
+            readonly status?: 'unknown' | 'UP' | 'DOWN';
+            subnet_id?: number;
+            weight?: number;
+        }>;
+        readonly nodes_status?: {
+            readonly down?: number;
+            readonly up?: number;
+        };
+        port?: number;
+        protocol?: 'udp';
+        readonly proxy_protocol?: string;
+        readonly ssl_cert?: string | null;
+        readonly ssl_commonname?: string;
+        readonly ssl_fingerprint?: string;
+        readonly ssl_key?: string | null;
+        stickiness?: 'none' | 'session' | 'source_ip';
+        udp_check_port?: number;
+        readonly udp_session_timeout?: number;
+    } | {
+        algorithm?: 'roundrobin' | 'leastconn' | 'source';
+        check?: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts?: number;
+        check_body?: string;
+        check_interval?: number;
+        check_passive?: boolean;
+        check_path?: string;
+        check_timeout?: number;
+        readonly cipher_suite?: string;
+        readonly id?: number;
+        readonly nodebalancer_id?: number;
+        nodes: Array<{
+            address?: string;
+            readonly config_id?: number;
+            readonly id?: number;
+            label?: string;
+            mode?: 'accept' | 'reject' | 'drain' | 'backup';
+            readonly nodebalancer_id?: number;
+            readonly status?: 'unknown' | 'UP' | 'DOWN';
+            subnet_id?: number;
+            weight?: number;
+        }>;
+        readonly nodes_status?: {
+            readonly down?: number;
+            readonly up?: number;
+        };
+        port?: number;
+        protocol?: 'tcp';
+        proxy_protocol?: 'none' | 'v1' | 'v2';
+        readonly ssl_cert?: string | null;
+        readonly ssl_commonname?: string;
+        readonly ssl_fingerprint?: string;
+        readonly ssl_key?: string | null;
+        readonly stickiness?: 'none' | 'table';
+    } | {
+        algorithm?: 'roundrobin' | 'leastconn' | 'source';
+        check?: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts?: number;
+        check_body?: string;
+        check_interval?: number;
+        check_passive?: boolean;
+        check_path?: string;
+        check_timeout?: number;
+        readonly cipher_suite?: string;
+        readonly id?: number;
+        readonly nodebalancer_id?: number;
+        nodes: Array<{
+            address?: string;
+            readonly config_id?: number;
+            readonly id?: number;
+            label?: string;
+            mode?: 'accept' | 'reject' | 'drain' | 'backup';
+            readonly nodebalancer_id?: number;
+            readonly status?: 'unknown' | 'UP' | 'DOWN';
+            subnet_id?: number;
+            weight?: number;
+        }>;
+        readonly nodes_status?: {
+            readonly down?: number;
+            readonly up?: number;
+        };
+        port?: number;
+        protocol?: 'http';
+        readonly proxy_protocol?: string;
+        readonly ssl_cert?: string | null;
+        readonly ssl_commonname?: string;
+        readonly ssl_fingerprint?: string;
+        readonly ssl_key?: string | null;
+        stickiness?: 'none' | 'table' | 'http_cookie';
+    } | {
+        algorithm?: 'roundrobin' | 'leastconn' | 'source';
+        check?: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts?: number;
+        check_body?: string;
+        check_interval?: number;
+        check_passive?: boolean;
+        check_path?: string;
+        check_timeout?: number;
+        cipher_suite?: 'recommended' | 'legacy';
+        readonly id?: number;
+        readonly nodebalancer_id?: number;
+        nodes: Array<{
+            address?: string;
+            readonly config_id?: number;
+            readonly id?: number;
+            label?: string;
+            mode?: 'accept' | 'reject' | 'drain' | 'backup';
+            readonly nodebalancer_id?: number;
+            readonly status?: 'unknown' | 'UP' | 'DOWN';
+            subnet_id?: number;
+            weight?: number;
+        }>;
+        readonly nodes_status?: {
+            readonly down?: number;
+            readonly up?: number;
+        };
+        port?: number;
+        protocol?: 'https';
+        readonly proxy_protocol?: string;
+        ssl_cert?: string | null;
+        readonly ssl_commonname?: string;
+        readonly ssl_fingerprint?: string;
+        ssl_key?: string | null;
+        stickiness?: 'none' | 'table' | 'http_cookie';
+    }) & {
+        nodes: Array<{
+            address?: string;
+            id?: number;
+            label?: string;
+            mode?: 'accept' | 'reject' | 'drain' | 'backup';
+            subnet_id?: number;
+            weight?: number;
+        }>;
+    };
+    path: {
+        nodeBalancerId: number;
+        configId: number;
+    };
+    query?: never;
+    url: 'nodebalancers/{nodeBalancerId}/configs/{configId}/rebuild';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75766](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75766)_
+
+### `PostRebuildNodeBalancerConfigError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:76476](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L76476)_
+
+### `PostRebuildNodeBalancerConfigErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:76455](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L76455)_
+
+### `PostRebuildNodeBalancerConfigResponse`
+
+```ts
+{
+    algorithm: 'roundrobin' | 'leastconn' | 'ring_hash';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: string;
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'udp';
+    proxy_protocol: string;
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'session' | 'source_ip';
+    udp_check_port: number;
+    udp_session_timeout: number;
+} | {
+    algorithm: 'roundrobin' | 'leastconn' | 'source';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: string;
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'tcp';
+    proxy_protocol: 'none' | 'v1' | 'v2';
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'table' | 'http_cookie';
+} | {
+    algorithm: 'roundrobin' | 'leastconn' | 'source';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: string;
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'http';
+    proxy_protocol: string;
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'table' | 'http_cookie';
+} | {
+    algorithm: 'roundrobin' | 'leastconn' | 'source';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: 'recommended' | 'legacy';
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'https';
+    proxy_protocol: string;
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'table' | 'http_cookie';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:76922](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L76922)_
+
+### `PostRebuildNodeBalancerConfigResponses`
+
+```ts
+{
+    200: {
+        algorithm: 'roundrobin' | 'leastconn' | 'ring_hash';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: string;
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'udp';
+        proxy_protocol: string;
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'session' | 'source_ip';
+        udp_check_port: number;
+        udp_session_timeout: number;
+    } | {
+        algorithm: 'roundrobin' | 'leastconn' | 'source';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: string;
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'tcp';
+        proxy_protocol: 'none' | 'v1' | 'v2';
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'table' | 'http_cookie';
+    } | {
+        algorithm: 'roundrobin' | 'leastconn' | 'source';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: string;
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'http';
+        proxy_protocol: string;
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'table' | 'http_cookie';
+    } | {
+        algorithm: 'roundrobin' | 'leastconn' | 'source';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: 'recommended' | 'legacy';
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'https';
+        proxy_protocol: string;
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'table' | 'http_cookie';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:76478](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L76478)_
+
+### `PutNodeBalancerConfigData`
+
+```ts
+{
+    body: {
+        algorithm?: 'roundrobin' | 'leastconn' | 'ring_hash';
+        check?: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts?: number;
+        check_body?: string;
+        check_interval?: number;
+        readonly check_passive?: boolean;
+        check_path?: string;
+        check_timeout?: number;
+        readonly cipher_suite?: string;
+        readonly id?: number;
+        readonly nodebalancer_id?: number;
+        readonly nodes_status?: {
+            readonly down?: number;
+            readonly up?: number;
+        };
+        port?: number;
+        protocol?: 'udp';
+        readonly proxy_protocol?: string;
+        readonly ssl_cert?: string | null;
+        readonly ssl_commonname?: string;
+        readonly ssl_fingerprint?: string;
+        readonly ssl_key?: string | null;
+        stickiness?: 'none' | 'session' | 'source_ip';
+        udp_check_port?: number;
+        readonly udp_session_timeout?: number;
+    } | {
+        algorithm?: 'roundrobin' | 'leastconn' | 'source';
+        check?: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts?: number;
+        check_body?: string;
+        check_interval?: number;
+        check_passive?: boolean;
+        check_path?: string;
+        check_timeout?: number;
+        readonly cipher_suite?: string;
+        readonly id?: number;
+        readonly nodebalancer_id?: number;
+        readonly nodes_status?: {
+            readonly down?: number;
+            readonly up?: number;
+        };
+        port?: number;
+        protocol?: 'tcp';
+        proxy_protocol?: 'none' | 'v1' | 'v2';
+        readonly ssl_cert?: string | null;
+        readonly ssl_commonname?: string;
+        readonly ssl_fingerprint?: string;
+        readonly ssl_key?: string | null;
+        readonly stickiness?: 'none' | 'table';
+    } | {
+        algorithm?: 'roundrobin' | 'leastconn' | 'source';
+        check?: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts?: number;
+        check_body?: string;
+        check_interval?: number;
+        check_passive?: boolean;
+        check_path?: string;
+        check_timeout?: number;
+        readonly cipher_suite?: string;
+        readonly id?: number;
+        readonly nodebalancer_id?: number;
+        readonly nodes_status?: {
+            readonly down?: number;
+            readonly up?: number;
+        };
+        port?: number;
+        protocol?: 'http';
+        readonly proxy_protocol?: string;
+        readonly ssl_cert?: string | null;
+        readonly ssl_commonname?: string;
+        readonly ssl_fingerprint?: string;
+        readonly ssl_key?: string | null;
+        stickiness?: 'none' | 'table' | 'http_cookie';
+    } | {
+        algorithm?: 'roundrobin' | 'leastconn' | 'source';
+        check?: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts?: number;
+        check_body?: string;
+        check_interval?: number;
+        check_passive?: boolean;
+        check_path?: string;
+        check_timeout?: number;
+        cipher_suite?: 'recommended' | 'legacy';
+        readonly id?: number;
+        readonly nodebalancer_id?: number;
+        readonly nodes_status?: {
+            readonly down?: number;
+            readonly up?: number;
+        };
+        port?: number;
+        protocol?: 'https';
+        readonly proxy_protocol?: string;
+        ssl_cert?: string | null;
+        readonly ssl_commonname?: string;
+        readonly ssl_fingerprint?: string;
+        ssl_key?: string | null;
+        stickiness?: 'none' | 'table' | 'http_cookie';
+    };
+    path: {
+        nodeBalancerId: number;
+        configId: number;
+    };
+    query?: never;
+    url: 'nodebalancers/{nodeBalancerId}/configs/{configId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:74061](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L74061)_
+
+### `PutNodeBalancerConfigError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:74546](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L74546)_
+
+### `PutNodeBalancerConfigErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:74525](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L74525)_
+
+### `PutNodeBalancerConfigResponse`
+
+```ts
+{
+    algorithm: 'roundrobin' | 'leastconn' | 'ring_hash';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: string;
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'udp';
+    proxy_protocol: string;
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'session' | 'source_ip';
+    udp_check_port: number;
+    udp_session_timeout: number;
+} | {
+    algorithm: 'roundrobin' | 'leastconn' | 'source';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: string;
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'tcp';
+    proxy_protocol: 'none' | 'v1' | 'v2';
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'table' | 'http_cookie';
+} | {
+    algorithm: 'roundrobin' | 'leastconn' | 'source';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: string;
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'http';
+    proxy_protocol: string;
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'table' | 'http_cookie';
+} | {
+    algorithm: 'roundrobin' | 'leastconn' | 'source';
+    check: 'none' | 'connection' | 'http' | 'http_body';
+    check_attempts: number;
+    check_body: string;
+    check_interval: number;
+    check_passive: boolean;
+    check_path: string;
+    check_timeout: number;
+    cipher_suite: 'recommended' | 'legacy';
+    id: number;
+    nodebalancer_id: number;
+    nodes_status: {
+        down: number;
+        up: number;
+    };
+    port: number;
+    protocol: 'https';
+    proxy_protocol: string;
+    ssl_cert: string | null;
+    ssl_commonname: string;
+    ssl_fingerprint: string;
+    ssl_key: string | null;
+    stickiness: 'none' | 'table' | 'http_cookie';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:74992](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L74992)_
+
+### `PutNodeBalancerConfigResponses`
+
+```ts
+{
+    200: {
+        algorithm: 'roundrobin' | 'leastconn' | 'ring_hash';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: string;
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'udp';
+        proxy_protocol: string;
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'session' | 'source_ip';
+        udp_check_port: number;
+        udp_session_timeout: number;
+    } | {
+        algorithm: 'roundrobin' | 'leastconn' | 'source';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: string;
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'tcp';
+        proxy_protocol: 'none' | 'v1' | 'v2';
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'table' | 'http_cookie';
+    } | {
+        algorithm: 'roundrobin' | 'leastconn' | 'source';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: string;
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'http';
+        proxy_protocol: string;
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'table' | 'http_cookie';
+    } | {
+        algorithm: 'roundrobin' | 'leastconn' | 'source';
+        check: 'none' | 'connection' | 'http' | 'http_body';
+        check_attempts: number;
+        check_body: string;
+        check_interval: number;
+        check_passive: boolean;
+        check_path: string;
+        check_timeout: number;
+        cipher_suite: 'recommended' | 'legacy';
+        id: number;
+        nodebalancer_id: number;
+        nodes_status: {
+            down: number;
+            up: number;
+        };
+        port: number;
+        protocol: 'https';
+        proxy_protocol: string;
+        ssl_cert: string | null;
+        ssl_commonname: string;
+        ssl_fingerprint: string;
+        ssl_key: string | null;
+        stickiness: 'none' | 'table' | 'http_cookie';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:74548](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L74548)_
+
+### `PutNodeBalancerData`
+
+```ts
+{
+    body: {
+        readonly backend_connectivity?: string;
+        readonly backend_ipv6_prefix?: string | null;
+        client_conn_throttle?: number;
+        readonly created?: string;
+        readonly hostname?: string;
+        readonly id?: number;
+        readonly ipv4?: string;
+        readonly ipv6?: string | null;
+        label?: string;
+        readonly lke_cluster?: {
+            id?: number;
+            label?: string;
+            readonly type?: string;
+            url?: string;
+        } | null;
+        readonly locks?: Array<'cannot_delete_with_subresources' | 'cannot_delete'> | null;
+        readonly region?: string;
+        tags?: Array<string>;
+        readonly transfer?: {
+            readonly in?: number | null;
+            readonly out?: number | null;
+            readonly total?: number | null;
+        };
+        readonly type?: 'common' | 'premium';
+        readonly updated?: string;
+    };
+    path: {
+        nodeBalancerId: number;
+    };
+    query?: never;
+    url: 'nodebalancers/{nodeBalancerId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71576](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71576)_
+
+### `PutNodeBalancerError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71717](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71717)_
+
+### `PutNodeBalancerErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71696](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71696)_
+
+### `PutNodeBalancerFirewallsData`
+
+```ts
+{
+    body: {
+        firewall_ids: Array<number>;
+    };
+    path: {
+        nodeBalancerId: number;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'nodebalancers/{nodeBalancerId}/firewalls';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77229](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77229)_
+
+### `PutNodeBalancerFirewallsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77279](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77279)_
+
+### `PutNodeBalancerFirewallsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77258](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77258)_
+
+### `PutNodeBalancerFirewallsResponse`
+
+```ts
+{
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+} & {
+    data: Array<{
+        readonly created: string;
+        readonly entities: Array<{
+            id: number;
+            readonly label: string | null;
+            readonly parent_entity: {
+                id: number;
+                label: string;
+                readonly parent_entity: string | null;
+                type: 'linode';
+                url: string;
+            } | null;
+            type: 'linode' | 'linode_interface' | 'nodebalancer';
+            readonly url: string;
+        }>;
+        readonly id: number;
+        label: string;
+        rules: {
+            readonly fingerprint?: string;
+            inbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset: number;
+            }>;
+            inbound_policy: 'ACCEPT' | 'DROP';
+            outbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset: number;
+            }>;
+            outbound_policy: 'ACCEPT' | 'DROP';
+            readonly version?: number;
+        };
+        readonly status: 'enabled' | 'disabled' | 'deleted';
+        tags: Array<string>;
+        readonly updated: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77549](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77549)_
+
+### `PutNodeBalancerFirewallsResponses`
+
+```ts
+{
+    200: {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    } & {
+        data: Array<{
+            readonly created: string;
+            readonly entities: Array<{
+                id: number;
+                readonly label: string | null;
+                readonly parent_entity: {
+                    id: number;
+                    label: string;
+                    readonly parent_entity: string | null;
+                    type: 'linode';
+                    url: string;
+                } | null;
+                type: 'linode' | 'linode_interface' | 'nodebalancer';
+                readonly url: string;
+            }>;
+            readonly id: number;
+            label: string;
+            rules: {
+                readonly fingerprint?: string;
+                inbound?: Array<{
+                    action: 'ACCEPT' | 'DROP';
+                    addresses: {
+                        ipv4: Array<string>;
+                        ipv6: Array<string>;
+                    };
+                    description?: string;
+                    label?: string;
+                    ports?: string | null;
+                    protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+                } | {
+                    ruleset: number;
+                }>;
+                inbound_policy: 'ACCEPT' | 'DROP';
+                outbound?: Array<{
+                    action: 'ACCEPT' | 'DROP';
+                    addresses: {
+                        ipv4: Array<string>;
+                        ipv6: Array<string>;
+                    };
+                    description?: string;
+                    label?: string;
+                    ports?: string | null;
+                    protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+                } | {
+                    ruleset: number;
+                }>;
+                outbound_policy: 'ACCEPT' | 'DROP';
+                readonly version?: number;
+            };
+            readonly status: 'enabled' | 'disabled' | 'deleted';
+            tags: Array<string>;
+            readonly updated: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77281](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77281)_
+
+### `PutNodeBalancerNodeData`
+
+```ts
+{
+    body: {
+        address?: string;
+        readonly config_id?: number;
+        readonly id?: number;
+        label?: string;
+        readonly mode?: 'none';
+        readonly nodebalancer_id?: number;
+        readonly status?: 'unknown' | 'UP' | 'DOWN';
+        subnet_id?: number;
+        weight?: number;
+    } | {
+        address?: string;
+        readonly config_id?: number;
+        readonly id?: number;
+        label?: string;
+        mode?: 'accept' | 'reject' | 'drain' | 'backup';
+        readonly nodebalancer_id?: number;
+        readonly status?: 'unknown' | 'UP' | 'DOWN';
+        subnet_id?: number;
+        weight?: number;
+    };
+    path: {
+        nodeBalancerId: number;
+        configId: number;
+        nodeId: string;
+    };
+    query?: never;
+    url: 'nodebalancers/{nodeBalancerId}/configs/{configId}/nodes/{nodeId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75547](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75547)_
+
+### `PutNodeBalancerNodeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75676](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75676)_
+
+### `PutNodeBalancerNodeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75655](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75655)_
+
+### `PutNodeBalancerNodeResponse`
+
+```ts
+{
+    address?: string;
+    readonly config_id?: number;
+    readonly id?: number;
+    label?: string;
+    mode?: 'accept' | 'reject' | 'drain' | 'backup';
+    readonly nodebalancer_id?: number;
+    readonly status?: 'Unknown' | 'UP' | 'DOWN';
+    readonly vpc_config_id?: number | null;
+    weight?: number;
+} | {
+    address?: string;
+    readonly config_id?: number;
+    readonly id?: number;
+    label?: string;
+    readonly mode?: 'none';
+    readonly nodebalancer_id?: number;
+    readonly status?: 'Unknown' | 'UP' | 'DOWN';
+    readonly vpc_config_id?: number | null;
+    weight?: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75764](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75764)_
+
+### `PutNodeBalancerNodeResponses`
+
+```ts
+{
+    200: {
+        address?: string;
+        readonly config_id?: number;
+        readonly id?: number;
+        label?: string;
+        mode?: 'accept' | 'reject' | 'drain' | 'backup';
+        readonly nodebalancer_id?: number;
+        readonly status?: 'Unknown' | 'UP' | 'DOWN';
+        readonly vpc_config_id?: number | null;
+        weight?: number;
+    } | {
+        address?: string;
+        readonly config_id?: number;
+        readonly id?: number;
+        label?: string;
+        readonly mode?: 'none';
+        readonly nodebalancer_id?: number;
+        readonly status?: 'Unknown' | 'UP' | 'DOWN';
+        readonly vpc_config_id?: number | null;
+        weight?: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:75678](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L75678)_
+
+### `PutNodeBalancerResponse`
+
+```ts
+{
+    readonly backend_connectivity: string;
+    readonly backend_ipv6_prefix: string | null;
+    client_conn_throttle: number;
+    readonly created: string;
+    readonly hostname: string;
+    readonly id: number;
+    readonly ipv4: string;
+    readonly ipv6: string | null;
+    label: string;
+    readonly lke_cluster: {
+        id: number;
+        label: string;
+        readonly type: string;
+        url: string;
+    } | null;
+    readonly locks: Array<'cannot_delete_with_subresources' | 'cannot_delete'> | null;
+    readonly region: string;
+    tags: Array<string>;
+    readonly transfer: {
+        readonly in: number | null;
+        readonly out: number | null;
+        readonly total: number | null;
+    };
+    readonly type: 'common' | 'premium';
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71831](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71831)_
+
+### `PutNodeBalancerResponses`
+
+```ts
+{
+    200: {
+        readonly backend_connectivity: string;
+        readonly backend_ipv6_prefix: string | null;
+        client_conn_throttle: number;
+        readonly created: string;
+        readonly hostname: string;
+        readonly id: number;
+        readonly ipv4: string;
+        readonly ipv6: string | null;
+        label: string;
+        readonly lke_cluster: {
+            id: number;
+            label: string;
+            readonly type: string;
+            url: string;
+        } | null;
+        readonly locks: Array<'cannot_delete_with_subresources' | 'cannot_delete'> | null;
+        readonly region: string;
+        tags: Array<string>;
+        readonly transfer: {
+            readonly in: number | null;
+            readonly out: number | null;
+            readonly total: number | null;
+        };
+        readonly type: 'common' | 'premium';
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:71719](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L71719)_

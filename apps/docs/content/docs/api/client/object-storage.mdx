@@ -1,0 +1,1087 @@
+---
+title: Object Storage
+description: API client functions for Object Storage.
+---
+
+### `getObjectStorageBucket`
+
+Get an Object Storage bucket
+
+Returns a single Object Storage bucket.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+
+
+```ts twoslash
+import { getObjectStorageBucket } from "@bnussman/linode-api";
+
+const data = await getObjectStorageBucket({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getObjectStorageBucketAccess`
+
+Get CORS Object Storage bucket access (E0/E1)
+
+View the cross-origin resource sharing (CORS) and [S3 canned access control (ACL)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#canned-acl) settings for a specific Object Storage bucket.
+
+>
+>
+> You can use the S3 API to view more details on [CORS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enabling-cors-examples.html) or [S3 canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/managing-acls.html) settings.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+
+
+```ts twoslash
+import { getObjectStorageBucketAccess } from "@bnussman/linode-api";
+
+const data = await getObjectStorageBucketAccess({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getObjectStorageBucketAcl`
+
+Get an Object Storage object ACL configuration
+
+View a specific object's access control list (ACL) settings. ACLs define who can access your buckets and objects and specify the level of access granted to those users. See [Define access and permissions using ACLs (Access Control Lists)](https://techdocs.akamai.com/cloud-computing/docs/define-access-and-permissions-using-acls-access-control-lists).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+
+
+```ts twoslash
+import { getObjectStorageBucketAcl } from "@bnussman/linode-api";
+
+const data = await getObjectStorageBucketAcl({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  },
+  query: {
+    name: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getObjectStorageBucketContent`
+
+List Object Storage bucket contents
+
+Returns the contents of a bucket. The contents are paginated using a `marker`, that's the name of the last object on the previous page. Objects can also be filtered by `prefix` and `delimiter`. See [Filtering and sorting](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) for more information.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+
+
+```ts twoslash
+import { getObjectStorageBucketContent } from "@bnussman/linode-api";
+
+const data = await getObjectStorageBucketContent({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getObjectStorageBucketinCluster`
+
+List Object Storage buckets per region
+
+Returns a list of buckets on your account, in the specified region.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+
+
+```ts twoslash
+import { getObjectStorageBucketinCluster } from "@bnussman/linode-api";
+
+const data = await getObjectStorageBucketinCluster({
+  path: {
+    regionId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getObjectStorageBuckets`
+
+List Object Storage buckets
+
+Returns a paginated list of all Object Storage buckets available in your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+
+
+```ts twoslash
+import { getObjectStorageBuckets } from "@bnussman/linode-api";
+
+const data = await getObjectStorageBuckets();
+
+console.log(data);
+```
+
+
+### `getObjectStorageCluster`
+
+Get a cluster
+
+__Deprecated__ Returns a single Object Storage cluster.
+
+>
+>
+> This displays deprecated `clusterId` values that represent regions used with older versions of the API. It's maintained for backward compatibility. Run [Get a region](https://techdocs.akamai.com/linode-api/reference/get-region) instead.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getObjectStorageCluster } from "@bnussman/linode-api";
+
+const data = await getObjectStorageCluster({
+  path: {
+    clusterId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getObjectStorageClusters`
+
+List clusters
+
+__Deprecated__ Returns a paginated list of available Object Storage clusters.
+
+>
+>
+> This displays deprecated `clusterId` values that represent regions used with older versions of the API. It's maintained for backward compatibility. Run [List Object Storage endpoints](https://techdocs.akamai.com/linode-api/reference/get-object-storage-endpoints) instead.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getObjectStorageClusters } from "@bnussman/linode-api";
+
+const data = await getObjectStorageClusters();
+
+console.log(data);
+```
+
+
+### `getObjectStorageEndpoints`
+
+List Object Storage endpoints
+
+Returns a paginated list of all Object Storage [endpoints](https://techdocs.akamai.com/cloud-computing/docs/endpoint-types) available in your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getObjectStorageEndpoints } from "@bnussman/linode-api";
+
+const data = await getObjectStorageEndpoints();
+
+console.log(data);
+```
+
+
+### `getObjectStorageGlobalQuota`
+
+Get an Object Storage global quota
+
+Returns a specific Object Storage-related global quota on your account. The operation includes any quota overrides in the response.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getObjectStorageGlobalQuota } from "@bnussman/linode-api";
+
+const data = await getObjectStorageGlobalQuota({
+  path: {
+    objGlobalQuotaId: "keys"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getObjectStorageGlobalQuotas`
+
+List Object Storage global quotas
+
+Returns the active Object Storage-related global quotas applied to your account, such as the maximum number of access keys. The operation includes any quota overrides in the response.
+
+>
+>
+> You can't combine parameters when [filtering](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) with this operation. Only a single filterable parameter can be used.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getObjectStorageGlobalQuotas } from "@bnussman/linode-api";
+
+const data = await getObjectStorageGlobalQuotas();
+
+console.log(data);
+```
+
+
+### `getObjectStorageGlobalQuotaUsage`
+
+Get Object Storage global quota usage data
+
+Returns usage data for a specific global quota (`objGlobalQuotaId`). This includes the maximum number of resources permitted by the quota and your current usage for that resource.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getObjectStorageGlobalQuotaUsage } from "@bnussman/linode-api";
+
+const data = await getObjectStorageGlobalQuotaUsage({
+  path: {
+    objGlobalQuotaId: "keys"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getObjectStorageKey`
+
+Get an Object Storage access key customer key-based encryption
+
+Returns a single Object Storage access key.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getObjectStorageKey } from "@bnussman/linode-api";
+
+const data = await getObjectStorageKey({
+  path: {
+    keyId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getObjectStorageKeys`
+
+List Object Storage access keys
+
+Returns a paginated list of all Object Storage access keys on your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getObjectStorageKeys } from "@bnussman/linode-api";
+
+const data = await getObjectStorageKeys();
+
+console.log(data);
+```
+
+
+### `getObjectStorageQuota`
+
+Get an Object Storage quota
+
+Returns information about a specific Object Storage-related quota on your account. The operation includes any quota overrides in the response.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getObjectStorageQuota } from "@bnussman/linode-api";
+
+const data = await getObjectStorageQuota({
+  path: {
+    objQuotaId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getObjectStorageQuotas`
+
+List Object Storage quotas
+
+Returns the active Object Storage-related quotas applied to your account. For example, you may have a quota for the maximum number of buckets you can have on a single endpoint. The operation includes any quota overrides in the response.
+
+>
+>
+> You can't combine parameters when [filtering](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) with this operation. Only a single filterable parameter can be used.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getObjectStorageQuotas } from "@bnussman/linode-api";
+
+const data = await getObjectStorageQuotas();
+
+console.log(data);
+```
+
+
+### `getObjectStorageQuotaUsage`
+
+Get Object Storage quota usage data
+
+Returns usage data for a specific `objQuotaId`. This includes the maximum number of `objQuotaId` resources you can have for a single endpoint and the current usage for that resource.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getObjectStorageQuotaUsage } from "@bnussman/linode-api";
+
+const data = await getObjectStorageQuotaUsage({
+  path: {
+    objQuotaId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getObjectStorageSsl`
+
+Get a bucket's TLS/SSL certificate
+
+Whether this bucket has a corresponding TLS/SSL certificate that was uploaded by a user on your account.
+
+>
+>
+> TLS/SSL certificates are only supported with [legacy endpoints (E0 and E1)](https://techdocs.akamai.com/cloud-computing/docs/endpoint-types).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getObjectStorageSsl } from "@bnussman/linode-api";
+
+const data = await getObjectStorageSsl({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getObjectStorageTransfer`
+
+Get Object Storage transfer data
+
+The amount of outbound data transfer used by your account's Object Storage buckets. Object Storage adds 1 terabyte of outbound data transfer to your data transfer pool. See the [Pricing](https://techdocs.akamai.com/cloud-computing/docs/object-storage-pricing#network-transfer) guide for details on Object Storage transfer quotas.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getObjectStorageTransfer } from "@bnussman/linode-api";
+
+const data = await getObjectStorageTransfer();
+
+console.log(data);
+```
+
+
+### `getObjectStorageTypes`
+
+List Object Storage types
+
+Returns Object Storage types and prices, including any region-specific rates.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getObjectStorageTypes } from "@bnussman/linode-api";
+
+const data = await getObjectStorageTypes();
+
+console.log(data);
+```
+
+
+### `postCancelObjectStorage`
+
+Cancel Object Storage
+
+Cancel Object Storage on an Account.
+
+>
+>
+> This removes all buckets and their contents from your Account. This data is irretrievable once removed.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postCancelObjectStorage } from "@bnussman/linode-api";
+
+const data = await postCancelObjectStorage();
+
+console.log(data);
+```
+
+
+### `postObjectStorageBucket`
+
+Create an Object Storage bucket
+
+Creates an Object Storage bucket in the specified data center ([region](https://techdocs.akamai.com/linode-api/reference/get-regions)). If the bucket already exists on your account, this operation returns a 200 response with that bucket as if the API just created it.
+
+>
+>
+> - Between October 6, 2026 and November 16, 2026, server-side encryption with Akamai-managed keys (also referred to as "SSE-S3") will be enabled by default for all [E2 and E3 endpoints](https://techdocs.akamai.com/cloud-computing/docs/endpoint-types). You no longer need to manually [create an Object Storage access key](https://techdocs.akamai.com/linode-api/reference/post-object-storage-keys) (SSE-C) to apply encryption to your uploaded objects. However, if your workflow requires it, you can still manually create and apply these keys. See [Default encryption at rest (SSE-S3)](https://techdocs.akamai.com/linode-api/reference/default-encryption-at-rest-sse-s3) for complete details.
+>
+> - The request header sent in an Object Storage operation can't exceed eight KB in total size.
+>
+> - If your account has a negative balance, you can't access this operation.
+>
+> - The API still supports the `clusterId` equivalent (`us-west-1`) when setting a `region` for a new bucket, but you should use the `regionId` (`us-west`) instead.
+>
+> - This operation has specific [rate limits](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_write`
+
+
+
+```ts twoslash
+import { postObjectStorageBucket } from "@bnussman/linode-api";
+
+const data = await postObjectStorageBucket({
+  body: {
+    label: "example",
+    region: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postObjectStorageBucketAccess`
+
+Allow CORS access to an Object Storage bucket (E0/E1)
+
+Apply basic cross-origin resource sharing (CORS) and [S3 canned access control list (ACL)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#canned-acl) settings.
+
+>
+>
+> - CORS is only supported with [legacy endpoints (E0 and E1)](https://techdocs.akamai.com/cloud-computing/docs/endpoint-types).
+>
+> - The request header sent in an Object Storage operation can't exceed eight KB in total size.
+>
+> - You can use the S3 API for more fine-grained control of the [CORS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enabling-cors-examples.html) or [S3 canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/managing-acls.html) settings.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_write`
+
+
+
+```ts twoslash
+import { postObjectStorageBucketAccess } from "@bnussman/linode-api";
+
+const data = await postObjectStorageBucketAccess({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postObjectStorageKeys`
+
+Create an Object Storage access key
+
+Generates a new Object Storage access key and an associated secret key, for use with customer key-based encryption (SSE-C). The secret key is only displayed when the access key is generated and can't be viewed again. A successful request triggers an `obj_access_key_create` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+>
+>
+> - Between October 6, 2026 and November 16, 2026, server-side encryption with Akamai-managed keys (also referred to as "SSE-S3") will be enabled by default for all [E2 and E3 endpoints](https://techdocs.akamai.com/cloud-computing/docs/endpoint-types). If your workflow requires it, you can still manually create and apply SSE-C keys. These keys will take precedence over the default-created SSE-S3 keys. Existing SSE-C keys you've set up for your endpoints will still be valid. See [Default encryption at rest (SSE-S3)](https://techdocs.akamai.com/linode-api/reference/default-encryption-at-rest-sse-s3) for complete details.
+>
+> - If your account has a negative balance, you can't access this operation.
+>
+> - The request header sent in an Object Storage operation can't exceed eight KB in total size.
+>
+> - This operation has specific [rate limits](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
+
+**Unlimited vs. limited access keys**
+
+An unlimited access key grants full access to all of your buckets in each region you name, using the `regions` array. A limited access key lets you name specific buckets where you need to manage content, using the `bucket_access` array.
+
+> There's a tutorial
+>
+> We offer workflows for both an [unlimited access key](https://techdocs.akamai.com/linode-api/reference/create-an-unlimited-access-key) and a [limited access key](https://techdocs.akamai.com/linode-api/reference/create-a-limited-access-key).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postObjectStorageKeys } from "@bnussman/linode-api";
+
+const data = await postObjectStorageKeys();
+
+console.log(data);
+```
+
+
+### `postObjectStorageObjectUrl`
+
+Create a URL for an object
+
+Creates a pre-signed URL to access a single object in a bucket. Use it to share, create, or delete objects by using the appropriate HTTP method in your request body's `method` parameter.
+
+>
+>
+> The request header sent in an Object Storage operation can't exceed eight KB in total size.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_write`
+
+
+
+```ts twoslash
+import { postObjectStorageObjectUrl } from "@bnussman/linode-api";
+
+const data = await postObjectStorageObjectUrl({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  },
+  body: {
+    method: "example",
+    name: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postObjectStorageSsl`
+
+Add a TLS/SSL certificate to a bucket (E0/E1)
+
+Upload a TLS/SSL certificate and private key to be served when you visit your Object Storage bucket via HTTPS. Your TLS/SSL certificate and private key are encrypted and stored at rest.
+
+To replace an expired certificate, [delete your current certificates](https://techdocs.akamai.com/linode-api/reference/delete-object-storage-ssl) and upload a new one.
+
+>
+>
+> - TLS/SSL certificates are only supported with [legacy endpoints (E0 and E1)](https://techdocs.akamai.com/cloud-computing/docs/endpoint-types).
+>
+> - The request header sent in an Object Storage operation can't exceed eight KB in total size.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postObjectStorageSsl } from "@bnussman/linode-api";
+
+const data = await postObjectStorageSsl({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  },
+  body: {
+    certificate: "example",
+    private_key: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `putObjectStorageBucketAcl`
+
+Update an object's ACL configuration
+
+Update a specific object's access control list (ACL) settings. ACLs define who can access your buckets and objects, and specify the level of access granted to those users. See [Define access and permissions using ACLs (Access Control Lists)](https://techdocs.akamai.com/cloud-computing/docs/define-access-and-permissions-using-acls-access-control-lists).
+
+>
+>
+> The request header sent in an Object Storage operation can't exceed eight KB in total size.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_write`
+
+
+
+```ts twoslash
+import { putObjectStorageBucketAcl } from "@bnussman/linode-api";
+
+const data = await putObjectStorageBucketAcl({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  },
+  body: {
+    acl: "authenticated-read",
+    name: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `putObjectStorageKey`
+
+Update an Object Storage access key
+
+Updates an Object Storage customer-generated access key (SSE-C) on your account. A successful request triggers an `obj_access_key_update` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+>
+>
+> - The request header sent in an Object Storage operation can't exceed eight KB in total size.
+>
+> - This operation has specific [rate limits](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putObjectStorageKey } from "@bnussman/linode-api";
+
+const data = await putObjectStorageKey({
+  path: {
+    keyId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `putStorageBucketAccess`
+
+Update CORS access to an Object Storage bucket (E0/E1)
+
+Update basic cross-origin resource sharing (CORS) and [S3 canned access control list (ACL)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#canned-acl) settings.
+
+>
+>
+> - CORS is only supported with [legacy endpoints (E0 and E1)](https://techdocs.akamai.com/cloud-computing/docs/endpoint-types).
+>
+> - The request header sent in an Object Storage operation can't exceed eight KB in total size.
+>
+> - You can use the S3 API for more fine-grained control of the [CORS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enabling-cors-examples.html) or [S3 canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/managing-acls.html) settings.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_write`
+
+
+
+```ts twoslash
+import { putStorageBucketAccess } from "@bnussman/linode-api";
+
+const data = await putStorageBucketAccess({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteObjectStorageBucket`
+
+Remove an Object Storage bucket
+
+Removes a single bucket.
+
+>
+>
+> You need to remove all objects from a bucket before you can delete it. While you can delete a bucket using the [CLI](https://techdocs.akamai.com/cloud-computing/docs/using-s3cmd-with-object-storage#delete-a-bucket), this operation fails if the bucket contains too many objects. The best way to empty large buckets is to configure lifecycle policies. Set a policy to remove all objects, wait a day or more for the system to remove all objects, then delete the bucket. For more details, see [Lifecycle policies](https://techdocs.akamai.com/cloud-computing/docs/lifecycle-policies).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_write`
+
+
+
+```ts twoslash
+import { deleteObjectStorageBucket } from "@bnussman/linode-api";
+
+const data = await deleteObjectStorageBucket({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteObjectStorageKey`
+
+Revoke an Object Storage access key
+
+Revokes an Object Storage access key. Once revoked, the access key can no longer be used by third-party clients. A successful request triggers an `obj_access_key_delete` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+>
+>
+> This operation has specific [rate limits](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteObjectStorageKey } from "@bnussman/linode-api";
+
+const data = await deleteObjectStorageKey({
+  path: {
+    keyId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteObjectStorageSsl`
+
+Delete a bucket's TLS/SSL certificate
+
+Deletes this Object Storage bucket's user uploaded TLS/SSL certificate and private key.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteObjectStorageSsl } from "@bnussman/linode-api";
+
+const data = await deleteObjectStorageSsl({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+});
+
+console.log(data);
+```
+

@@ -1,0 +1,222 @@
+---
+title: NodeBalancers
+description: Query options for NodeBalancers API operations.
+---
+
+### `getNodeBalancerBackendAclOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNodeBalancerBackendAclOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNodeBalancerBackendAclOptions({
+  path: {
+    nodeBalancerId: 1
+  }
+}));
+```
+
+
+### `getNodeBalancerConfigNodesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getNodeBalancerConfigNodesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getNodeBalancerConfigNodesInfiniteOptions({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1
+  }
+}));
+```
+
+
+### `getNodeBalancerConfigNodesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNodeBalancerConfigNodesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNodeBalancerConfigNodesOptions({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1
+  }
+}));
+```
+
+
+### `getNodeBalancerConfigOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNodeBalancerConfigOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNodeBalancerConfigOptions({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1
+  }
+}));
+```
+
+
+### `getNodeBalancerConfigsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getNodeBalancerConfigsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getNodeBalancerConfigsInfiniteOptions({
+  path: {
+    nodeBalancerId: 1
+  }
+}));
+```
+
+
+### `getNodeBalancerConfigsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNodeBalancerConfigsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNodeBalancerConfigsOptions({
+  path: {
+    nodeBalancerId: 1
+  }
+}));
+```
+
+
+### `getNodeBalancerFirewallsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNodeBalancerFirewallsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNodeBalancerFirewallsOptions({
+  path: {
+    nodeBalancerId: 1
+  }
+}));
+```
+
+
+### `getNodeBalancerNodeOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNodeBalancerNodeOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNodeBalancerNodeOptions({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1,
+    nodeId: "example"
+  }
+}));
+```
+
+
+### `getNodeBalancerOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNodeBalancerOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNodeBalancerOptions({
+  path: {
+    nodeBalancerId: 1
+  }
+}));
+```
+
+
+### `getNodeBalancersInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getNodeBalancersInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getNodeBalancersInfiniteOptions());
+```
+
+
+### `getNodeBalancersOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNodeBalancersOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNodeBalancersOptions());
+```
+
+
+### `getNodeBalancerStatsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNodeBalancerStatsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNodeBalancerStatsOptions({
+  path: {
+    nodeBalancerId: 1
+  }
+}));
+```
+
+
+### `getNodeBalancerTypesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNodeBalancerTypesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNodeBalancerTypesOptions());
+```
+
+
+### `getNodeBalancerVpcConfigOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNodeBalancerVpcConfigOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNodeBalancerVpcConfigOptions({
+  path: {
+    nodeBalancerId: 1,
+    nodeBalancerVpcConfigId: 1
+  }
+}));
+```
+
+
+### `getNodeBalancerVpcsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getNodeBalancerVpcsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getNodeBalancerVpcsInfiniteOptions({
+  path: {
+    nodeBalancerId: 1
+  }
+}));
+```
+
+
+### `getNodeBalancerVpcsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNodeBalancerVpcsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNodeBalancerVpcsOptions({
+  path: {
+    nodeBalancerId: 1
+  }
+}));
+```
+

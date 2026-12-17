@@ -1,0 +1,168 @@
+---
+title: Volumes
+description: Query keys for Volumes API operations.
+---
+
+### `getLinodeVolumesInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLinodeVolumesInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLinodeVolumesInfiniteQueryKey({
+  path: {
+    linodeId: 1
+  }
+}),
+});
+```
+
+
+### `getLinodeVolumesQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getLinodeVolumesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getLinodeVolumesQueryKey({
+  path: {
+    linodeId: 1
+  }
+}),
+});
+```
+
+
+### `getVolumeInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getVolumeInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getVolumeInfiniteQueryKey({
+  path: {
+    volumeId: 1
+  }
+}),
+});
+```
+
+
+### `getVolumeQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getVolumeQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getVolumeQueryKey({
+  path: {
+    volumeId: 1
+  }
+}),
+});
+```
+
+
+### `getVolumeQuotaQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getVolumeQuotaQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getVolumeQuotaQueryKey({
+  path: {
+    quotaId: "example"
+  }
+}),
+});
+```
+
+
+### `getVolumeQuotasQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getVolumeQuotasQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getVolumeQuotasQueryKey(),
+});
+```
+
+
+### `getVolumeQuotaUsageQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getVolumeQuotaUsageQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getVolumeQuotaUsageQueryKey({
+  path: {
+    quotaId: "example"
+  }
+}),
+});
+```
+
+
+### `getVolumesInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getVolumesInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getVolumesInfiniteQueryKey(),
+});
+```
+
+
+### `getVolumesQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getVolumesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getVolumesQueryKey(),
+});
+```
+
+
+### `getVolumeTypesQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getVolumeTypesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getVolumeTypesQueryKey(),
+});
+```
+

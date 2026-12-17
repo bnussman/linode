@@ -1,0 +1,587 @@
+---
+title: VPC
+description: API client functions for VPC.
+---
+
+### `getVpc`
+
+Get a VPC
+
+Get information about a single VPC.
+
+The system automatically sorts the IPv4 ranges using standard Python network sorting logic, the primary sort is by network address, and then by prefix length.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_vpc`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getVpc } from "@bnussman/linode-api";
+
+const data = await getVpc({
+  path: {
+    vpcId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getVpcIps`
+
+List a VPC's IPv4 addresses
+
+Returns a paginated list of IPv4 addresses for a single VPC.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_vpc_ip_addresses`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getVpcIps } from "@bnussman/linode-api";
+
+const data = await getVpcIps({
+  path: {
+    vpcId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getVpcIpv6S`
+
+List a VPC's IPv6 addresses
+
+Returns a paginated list of IP addresses for a single VPC.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getVpcIpv6S } from "@bnussman/linode-api";
+
+const data = await getVpcIpv6S({
+  path: {
+    vpcId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getVpcs`
+
+List VPCs
+
+Display all VPCs on your account.
+
+The system automatically sorts the IPv4 ranges using standard Python network sorting logic, the primary sort is by network address, and then by prefix length.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_vpc`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getVpcs } from "@bnussman/linode-api";
+
+const data = await getVpcs();
+
+console.log(data);
+```
+
+
+### `getVpcsDefaultRanges`
+
+List VPC default and forbidden IPv4 ranges
+
+Returns the default and forbidden IPv4 address ranges for VPCs.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_vpc`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `default-ranges:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getVpcsDefaultRanges } from "@bnussman/linode-api";
+
+const data = await getVpcsDefaultRanges();
+
+console.log(data);
+```
+
+
+### `getVpcsIps`
+
+List VPC IPv4 addresses
+
+Returns a paginated list of all VPC IPv4 addresses and IPv4 address ranges on your account.
+
+If a subnet inside the target VPC uses a NAT Gateway, this operation includes those NAT public IP addresses within the response as part of the `natgateway`.
+
+>
+>
+> If a Linode has several configuration profiles that include a VPC interface, address information for all of them is listed in the response. Since VPCs can use the same address space, you may see duplicate IP addresses.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_vpcs_ip_addresses`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getVpcsIps } from "@bnussman/linode-api";
+
+const data = await getVpcsIps();
+
+console.log(data);
+```
+
+
+### `getVpcsIpv6S`
+
+List VPC IPv6 addresses
+
+Returns a paginated list of all VPC IPv6 addresses and IPv6 address ranges on your account.
+
+>
+>
+> If a Linode has several configuration profiles that include a VPC interface, address information for all of them is listed in the response. Since VPCs can use the same address space, you may see duplicate IP addresses.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getVpcsIpv6S } from "@bnussman/linode-api";
+
+const data = await getVpcsIpv6S();
+
+console.log(data);
+```
+
+
+### `getVpcSubnet`
+
+Get a VPC subnet
+
+Get information about a single VPC Subnet.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_vpc_subnet`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getVpcSubnet } from "@bnussman/linode-api";
+
+const data = await getVpcSubnet({
+  path: {
+    vpcId: 1,
+    vpcSubnetId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getVpcSubnets`
+
+List VPC subnets
+
+Get information about all VPC subnets associated with a VPC.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_vpc_subnet`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getVpcSubnets } from "@bnussman/linode-api";
+
+const data = await getVpcSubnets({
+  path: {
+    vpcId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postVpc`
+
+Create a VPC
+
+Create a new VPC and optionally define new subnets within it. A successful request triggers a `vpc_create` event, and `subnet_create` events for any created VPC subnets.
+
+You can create VPCs as either a `regular` network or a high-speed `rdma` network designed for GPUDirect RDMA clusters.
+
+If you define subnets during the creation of a VPC, you can optionally configure each subnet with an existing, compatible NAT Gateway by providing an `id`.
+
+- The NAT Gateway must reside in the same `region` as the new VPC, and it can't already be used by another subnet.
+- Active Linode interfaces added to a NAT-configured subnet automatically route outbound public internet traffic through the gateway, bypassing any legacy setup.
+
+By default, a VPC initializes with a standard set of private IPv4 ranges if the `ipv4` field is omitted or `null`. Use the [List VPC default and forbidden IPv4 ranges](https://techdocs.akamai.com/linode-api/reference/get-vpcs-default-ranges) operation to view `default_ipv4_ranges`.
+
+You can optionally specify up to 30 custom IPv4 ranges (CIDRs) at the VPC level. These ranges serve as the global address pool for the entire VPC, unlike subnet ranges, which apply only to individual subnets. All subnets within the VPC must be contained within these defined ranges. Custom ranges must be provided in canonical, aggregated form and cannot overlap with forbidden infrastructure ranges. Run the [List VPC default and forbidden IPv4 ranges](https://techdocs.akamai.com/linode-api/reference/get-vpcs-default-ranges) operation to view `forbidden_ipv4_ranges`. If you're specifying the VPC's IPv4 range, consider the following:
+- The array must contain at least one range. This array represents the desired final state of the VPC's IPv4 space.
+- All ranges must be provided in canonical format with no host bits set. For example, `10.0.0.0/8` is valid, but `10.1.0.0/8` is rejected.
+- Ranges must be fully aggregated. Overlapping ranges or sub-ranges already contained within a larger prefix are not allowed. For example, you can't provide both `10.0.0.0/8` and `10.1.0.0/24`.
+- The system automatically sorts the IPv4 ranges using standard Python network sorting logic, the primary sort is by network address, and then by prefix length.
+
+> Forbidden ranges
+>
+> Some specific IP ranges are reserved for internal VPC infrastructure and services such as DNS and route management. These ranges are blocked from being assigned as top-level VPC CIDRs to prevent routing conflicts. You can view these forbidden ranges by checking the `forbidden_ipv4_ranges` field.
+
+After you create a VPC, you can attach it to a Linode by assigning a VPC subnet to one of the Linode's network interfaces.
+
+You can also attach managed databases and NodeBalancers to a subnet belonging to a `regular` VPC type.
+
+You can create VPCs as either a `regular` network or a high-speed `rdma` network designed for GPUDirect RDMA clusters.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_vpc`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `vpc:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postVpc } from "@bnussman/linode-api";
+
+const data = await postVpc({
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `postVpcSubnet`
+
+Create a VPC subnet
+
+Create a VPC subnet within an existing VPC.
+
+A successful request triggers a `subnet_create` event.
+
+After you create a VPC subnet, you can attach it to a Linode by assigning the subnet to one of the Linode's network interfaces. You can also attach managed databases and NodeBalancers.
+
+If the subnet's VPC is an `rdma` network type, consider the following when creating a subnet:
+
+- Your account must include the required capability to create a subnet in an RDMA VPC.
+- RDMA subnets don't support routing outside the VPC or NAT gateways.
+- RDMA subnets currently support only IPv4 addressing.
+- You can't attach managed databases or NodeBalancers to an RDMA subnet. These subnets are dedicated exclusively to interconnected RDMA instance interfaces.
+
+After you create a VPC subnet, you can attach it to a Linode by attaching the subnet to one of the Linode's network interfaces.
+
+You can attach an existing NAT Gateway to the new subnet by specifying a NAT Gateway `id`.
+- If specified, outbound internet traffic from all attached Linodes within this subnet is automatically routed through the NAT Gateway.
+
+- Portsets remain allocated to an interface even when its Linode is shut down.
+
+- If a 1:1 NAT is explicitly assigned to a VPC interface in this subnet, traffic from that interface's primary VPC IP bypasses the NAT Gateway and routes through the 1:1 NAT instead.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_vpc_subnet`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `vpc:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postVpcSubnet } from "@bnussman/linode-api";
+
+const data = await postVpcSubnet({
+  path: {
+    vpcId: 1
+  },
+  body: {
+    ipv4: "example",
+    label: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `putVpc`
+
+Update a VPC
+
+Update an existing VPC. A successful request triggers a `vpc_update` event.
+
+You can add, update, and delete IPv4 ranges (CIDRs) for an existing VPC. If `ipv4` is omitted or `null`, existing ranges remain unchanged. If you're updating the VPC's IPv4 ranges, consider the following:
+- The array must contain at least one range. This array represents the desired final state of the VPC's IPv4 space.
+- All ranges must be provided in canonical format with no host bits set. For example, `10.0.0.0/8` is valid, but `10.1.0.0/8` is rejected.
+- Ranges must be fully aggregated. Overlapping ranges or sub-ranges already contained within a larger prefix are not allowed. For example, you can't provide both `10.0.0.0/8` and `10.1.0.0/24`.
+- The system automatically sorts the IPv4 ranges using standard Python network sorting logic, the primary sort is by network address, and then by prefix length.
+- Removal of ranges is only permitted if all existing subnets remain fully contained within the new range set.
+- A change of IPv4 ranges for a VPC with Linodes is subject to a 15 minute cooldown measured from the last VPC update.
+
+To update a VPC's subnet, run the [Update a VPC subnet](https://techdocs.akamai.com/linode-api/reference/put-vpc-subnet) operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_vpc`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `vpc:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putVpc } from "@bnussman/linode-api";
+
+const data = await putVpc({
+  path: {
+    vpcId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putVpcSubnet`
+
+Update a VPC subnet
+
+Update a VPC Subnet. A successful request triggers a `subnet_update` event.
+
+You can add, change, or remove a NAT Gateway for this subnet:
+
+- To add or change a NAT Gateway, specify its `id`. Outbound internet traffic for Linodes in the subnet will be routed through the designated gateway.
+- Interfaces with 1:1 NAT configured prefer to use 1:1 NAT on their primary VPC IP for egress traffic. Any additional VPC IPv4 addresses assigned to the interface will route outbound traffic through the NAT Gateway.
+- All active interfaces in the subnet consume one portset on the NAT Gateway, including those configured with 1:1 NAT. This ensures that removing 1:1 NAT later will not fail due to insufficient port space.
+- Portsets remain allocated to an interface even when its underlying compute node is powered off.
+- If the newly associated gateway does not have enough free portsets for every VPC interface on the subnet, it will attempt to autoscale (if enabled). If allocation still fails, the entire PUT request returns an error.
+- To detach a NAT Gateway, set `natgateway` to `null`. This action frees all active portset leases on the subnet, and Linodes that rely on the gateway for internet access will lose outbound connectivity.
+- The operation will be rejected if any existing Linodes in the target subnet use legacy configuration-style interfaces.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_vpc_subnet`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `vpc:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putVpcSubnet } from "@bnussman/linode-api";
+
+const data = await putVpcSubnet({
+  path: {
+    vpcId: 1,
+    vpcSubnetId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `deleteVpc`
+
+Delete a VPC
+
+Delete a single VPC and all of its subnets.
+
+- A successful request triggers a `vpc_delete` event and `subnet_delete` events for each deleted VPC subnet.
+- All of the VPC's subnets need to be eligible for deletion. You need to delete all network interfaces each subnet is assigned to. If those interfaces are active, you need to shut down the associated Linodes first. If any subnet can't be deleted, it prevents the VPC and its subnets from being deleted.
+- You can't delete a VPC if a NodeBalancer or a managed database is attached to one of its subnets.
+- A VPC can't be deleted if any of its subnets contain an active RDMA VPC interface. To remove an RDMA VPC interface from a subnet, you must either move the interface to a different subnet or delete the Linode instance it belongs to.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_vpc`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `vpc:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteVpc } from "@bnussman/linode-api";
+
+const data = await deleteVpc({
+  path: {
+    vpcId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteVpcSubnet`
+
+Delete a VPC subnet
+
+Delete a single VPC subnet. A successful request triggers a `subnet_delete` event.
+
+>
+>
+> You need to delete all network interfaces, managed databases, and NodeBalancers assigned to this subnet before you can delete it.
+>
+> - `public`, `vpc` and `vlan` interfaces: If interfaces are active, the associated Linode must be shut down before they can be removed.
+> - `rdma_vpc` interfaces: You can't delete an RDMA VPC interface directly. To remove RDMA VPC interfaces and delete an RDMA subnet, you must first delete the associated Linodes.
+>
+> For more information, see:
+>
+> - [Delete a Linode interface](https://techdocs.akamai.com/linode-api/reference/delete-linode-interface) and [Delete a configuration profile interface](https://techdocs.akamai.com/linode-api/reference/delete-linode-config-interface)
+> - [Delete a Linode](https://techdocs.akamai.com/linode-api/reference/delete-linode-instance)
+> - [Delete a MySQL Managed Database](https://techdocs.akamai.com/linode-api/reference/delete-databases-mysql-instance) and [Delete a PostgreSQL Managed Database](https://techdocs.akamai.com/linode-api/reference/delete-databases-postgre-sql-instance)
+> - [Delete a NodeBalancer](https://techdocs.akamai.com/linode-api/reference/delete-node-balancer)
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_vpc_subnet`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `vpc:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteVpcSubnet } from "@bnussman/linode-api";
+
+const data = await deleteVpcSubnet({
+  path: {
+    vpcId: 1,
+    vpcSubnetId: 1
+  }
+});
+
+console.log(data);
+```
+

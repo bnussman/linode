@@ -1,0 +1,259 @@
+---
+title: Placement Groups
+description: Zod schemas for Placement Groups API operations.
+---
+
+### `deletePlacementGroupResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25617](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25617)_
+
+### `getPlacementGroupResponseSchema`
+
+Returns a single placement group object.
+
+```ts
+z.ZodObject<{
+    id: z.ZodInt;
+    is_compliant: z.ZodBoolean;
+    label: z.ZodString;
+    members: z.ZodArray<z.ZodObject<{
+        is_compliant: z.ZodBoolean;
+        linode_id: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>;
+    migrations: z.ZodNullable<z.ZodObject<{
+        inbound: z.ZodArray<z.ZodObject<{
+            linode_id: z.ZodReadonly<z.ZodInt>;
+        }, z.core.$strip>>;
+        outbound: z.ZodArray<z.ZodObject<{
+            linode_id: z.ZodReadonly<z.ZodInt>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
+    placement_group_policy: z.ZodEnum<{
+        flexible: "flexible";
+        strict: "strict";
+    }>;
+    placement_group_type: z.ZodReadonly<z.ZodEnum<{
+        "anti_affinity:local": "anti_affinity:local";
+    }>>;
+    region: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25626](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25626)_
+
+### `getPlacementGroupsResponseSchema`
+
+Returns an array of all placement groups on your Account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        is_compliant: z.ZodBoolean;
+        label: z.ZodString;
+        members: z.ZodArray<z.ZodObject<{
+            is_compliant: z.ZodBoolean;
+            linode_id: z.ZodReadonly<z.ZodInt>;
+        }, z.core.$strip>>;
+        migrations: z.ZodNullable<z.ZodObject<{
+            inbound: z.ZodArray<z.ZodObject<{
+                linode_id: z.ZodReadonly<z.ZodInt>;
+            }, z.core.$strip>>;
+            outbound: z.ZodArray<z.ZodObject<{
+                linode_id: z.ZodReadonly<z.ZodInt>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>;
+        placement_group_policy: z.ZodEnum<{
+            flexible: "flexible";
+            strict: "strict";
+        }>;
+        placement_group_type: z.ZodReadonly<z.ZodEnum<{
+            "anti_affinity:local": "anti_affinity:local";
+        }>>;
+        region: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25553](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25553)_
+
+### `postGroupAddLinodeResponseSchema`
+
+The Linode was added successfully.
+
+```ts
+z.ZodObject<{
+    id: z.ZodInt;
+    is_compliant: z.ZodBoolean;
+    label: z.ZodString;
+    members: z.ZodArray<z.ZodObject<{
+        is_compliant: z.ZodBoolean;
+        linode_id: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>;
+    placement_group_policy: z.ZodEnum<{
+        flexible: "flexible";
+        strict: "strict";
+    }>;
+    placement_group_type: z.ZodReadonly<z.ZodEnum<{
+        "anti_affinity:local": "anti_affinity:local";
+    }>>;
+    region: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25693](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25693)_
+
+### `postGroupUnassignResponseSchema`
+
+The Linode was removed successfully.
+
+```ts
+z.ZodObject<{
+    id: z.ZodInt;
+    is_compliant: z.ZodBoolean;
+    label: z.ZodString;
+    members: z.ZodArray<z.ZodObject<{
+        is_compliant: z.ZodBoolean;
+        linode_id: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>;
+    placement_group_policy: z.ZodEnum<{
+        flexible: "flexible";
+        strict: "strict";
+    }>;
+    placement_group_type: z.ZodReadonly<z.ZodEnum<{
+        "anti_affinity:local": "anti_affinity:local";
+    }>>;
+    region: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25720](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25720)_
+
+### `postPlacementGroupResponseSchema`
+
+A new placement group is being created.
+
+```ts
+z.ZodObject<{
+    id: z.ZodInt;
+    is_compliant: z.ZodBoolean;
+    label: z.ZodString;
+    members: z.ZodArray<z.ZodObject<{
+        is_compliant: z.ZodBoolean;
+        linode_id: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>;
+    migrations: z.ZodNullable<z.ZodObject<{
+        inbound: z.ZodArray<z.ZodObject<{
+            linode_id: z.ZodReadonly<z.ZodInt>;
+        }, z.core.$strip>>;
+        outbound: z.ZodArray<z.ZodObject<{
+            linode_id: z.ZodReadonly<z.ZodInt>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
+    placement_group_policy: z.ZodEnum<{
+        flexible: "flexible";
+        strict: "strict";
+    }>;
+    placement_group_type: z.ZodReadonly<z.ZodEnum<{
+        "anti_affinity:local": "anti_affinity:local";
+    }>>;
+    region: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25589](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25589)_
+
+### `putPlacementGroupResponseSchema`
+
+The updated placement group.
+
+```ts
+z.ZodObject<{
+    id: z.ZodInt;
+    is_compliant: z.ZodBoolean;
+    label: z.ZodString;
+    members: z.ZodArray<z.ZodObject<{
+        is_compliant: z.ZodBoolean;
+        linode_id: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>;
+    migrations: z.ZodNullable<z.ZodObject<{
+        inbound: z.ZodArray<z.ZodObject<{
+            linode_id: z.ZodReadonly<z.ZodInt>;
+        }, z.core.$strip>>;
+        outbound: z.ZodArray<z.ZodObject<{
+            linode_id: z.ZodReadonly<z.ZodInt>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
+    placement_group_policy: z.ZodEnum<{
+        flexible: "flexible";
+        strict: "strict";
+    }>;
+    placement_group_type: z.ZodReadonly<z.ZodEnum<{
+        "anti_affinity:local": "anti_affinity:local";
+    }>>;
+    region: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25658](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25658)_
+
+### `zPostGroupAddLinodeBody`
+
+The Linodes included in a placement group.
+
+```ts
+z.ZodObject<{
+    linodes: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25682](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25682)_
+
+### `zPostGroupUnassignBody`
+
+The Linodes included in a placement group.
+
+```ts
+z.ZodObject<{
+    linodes: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25709](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25709)_
+
+### `zPostPlacementGroupBody`
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    label: z.ZodOptional<z.ZodString>;
+    placement_group_policy: z.ZodOptional<z.ZodEnum<{
+        flexible: "flexible";
+        strict: "strict";
+    }>>;
+    placement_group_type: z.ZodOptional<z.ZodEnum<{
+        "anti_affinity:local": "anti_affinity:local";
+    }>>;
+    region: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>, z.ZodRecord<z.ZodString, z.ZodUnknown>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25579](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25579)_
+
+### `zPutPlacementGroupBody`
+
+```ts
+z.ZodObject<{
+    label: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25647](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25647)_

@@ -1,0 +1,855 @@
+---
+title: Object Storage
+description: Zod schemas for Object Storage API operations.
+---
+
+### `deleteObjectStorageBucketResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24930](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24930)_
+
+### `deleteObjectStorageKeyResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25343](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25343)_
+
+### `deleteObjectStorageSslResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25119](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25119)_
+
+### `getObjectStorageBucketAccessResponseSchema`
+
+Access settings for the specific bucket.
+
+```ts
+z.ZodObject<{
+    acl: z.ZodEnum<{
+        "authenticated-read": "authenticated-read";
+        custom: "custom";
+        private: "private";
+        "public-read": "public-read";
+        "public-read-write": "public-read-write";
+    }>;
+    acl_xml: z.ZodString;
+    cors_enabled: z.ZodNullable<z.ZodBoolean>;
+    cors_xml: z.ZodNullable<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24965](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24965)_
+
+### `getObjectStorageBucketAclResponseSchema`
+
+The Object's canned ACL and policy.
+
+```ts
+z.ZodObject<{
+    acl: z.ZodEnum<{
+        "authenticated-read": "authenticated-read";
+        custom: "custom";
+        private: "private";
+        "public-read": "public-read";
+        "public-read-write": "public-read-write";
+    }>;
+    acl_xml: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25032](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25032)_
+
+### `getObjectStorageBucketContentResponseSchema`
+
+One page of the requested bucket's contents.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        etag: z.ZodString;
+        last_modified: z.ZodString;
+        name: z.ZodString;
+        owner: z.ZodString;
+        size: z.ZodInt;
+    }, z.core.$strip>>;
+    is_truncated: z.ZodBoolean;
+    next_marker: z.ZodNullable<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25079](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25079)_
+
+### `getObjectStorageBucketinClusterResponseSchema`
+
+A paginated list of buckets on your account in this region.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        cluster: z.ZodString;
+        created: z.ZodString;
+        endpoint_type: z.ZodEnum<{
+            E0: "E0";
+            E1: "E1";
+            E2: "E2";
+            E3: "E3";
+        }>;
+        hostname: z.ZodString;
+        label: z.ZodString;
+        objects: z.ZodInt;
+        region: z.ZodString;
+        s3_endpoint: z.ZodString;
+        size: z.ZodInt;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24900](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24900)_
+
+### `getObjectStorageBucketResponseSchema`
+
+An Object Storage bucket.
+
+```ts
+z.ZodObject<{
+    cluster: z.ZodString;
+    created: z.ZodString;
+    endpoint_type: z.ZodEnum<{
+        E0: "E0";
+        E1: "E1";
+        E2: "E2";
+        E3: "E3";
+    }>;
+    hostname: z.ZodString;
+    label: z.ZodString;
+    objects: z.ZodInt;
+    region: z.ZodString;
+    s3_endpoint: z.ZodString;
+    size: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24940](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24940)_
+
+### `getObjectStorageBucketsResponseSchema`
+
+A paginated list of buckets you own.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        cluster: z.ZodString;
+        created: z.ZodString;
+        endpoint_type: z.ZodEnum<{
+            E0: "E0";
+            E1: "E1";
+            E2: "E2";
+            E3: "E3";
+        }>;
+        hostname: z.ZodString;
+        label: z.ZodString;
+        objects: z.ZodInt;
+        region: z.ZodString;
+        s3_endpoint: z.ZodString;
+        size: z.ZodInt;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24832](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24832)_
+
+### `getObjectStorageClusterResponseSchema`
+
+An Object Storage Cluster.
+
+```ts
+z.ZodObject<{
+    domain: z.ZodString;
+    id: z.ZodString;
+    region: z.ZodString;
+    static_site_domain: z.ZodString;
+    status: z.ZodEnum<{
+        available: "available";
+        unavailable: "unavailable";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25181](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25181)_
+
+### `getObjectStorageClustersResponseSchema`
+
+A paginated list of available clusters.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        domain: z.ZodString;
+        id: z.ZodString;
+        region: z.ZodString;
+        static_site_domain: z.ZodString;
+        status: z.ZodEnum<{
+            available: "available";
+            unavailable: "unavailable";
+        }>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25161](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25161)_
+
+### `getObjectStorageEndpointsResponseSchema`
+
+A paginated list of endpoints you can access.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        endpoint_type: z.ZodEnum<{
+            E0: "E0";
+            E1: "E1";
+            E2: "E2";
+            E3: "E3";
+        }>;
+        region: z.ZodString;
+        s3_endpoint: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25192](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25192)_
+
+### `getObjectStorageGlobalQuotaResponseSchema`
+
+The current Object Storage-related quotas on your account.
+
+```ts
+z.ZodObject<{
+    description: z.ZodString;
+    has_usage: z.ZodBoolean;
+    quota_id: z.ZodString;
+    quota_limit: z.ZodInt;
+    quota_name: z.ZodEnum<{
+        "Number of Access Keys": "Number of Access Keys";
+    }>;
+    quota_type: z.ZodEnum<{
+        keys: "keys";
+    }>;
+    resource_metric: z.ZodEnum<{
+        key: "key";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25233](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25233)_
+
+### `getObjectStorageGlobalQuotasResponseSchema`
+
+A paginated list of Object Storage-related global quotas applied to your account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        description: z.ZodString;
+        has_usage: z.ZodBoolean;
+        quota_id: z.ZodString;
+        quota_limit: z.ZodInt;
+        quota_name: z.ZodEnum<{
+            "Number of Access Keys": "Number of Access Keys";
+        }>;
+        quota_type: z.ZodEnum<{
+            keys: "keys";
+        }>;
+        resource_metric: z.ZodEnum<{
+            key: "key";
+        }>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25211](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25211)_
+
+### `getObjectStorageGlobalQuotaUsageResponseSchema`
+
+Usage data for a specific Object Storage-related global quota on your account.
+
+```ts
+z.ZodObject<{
+    quota_limit: z.ZodInt;
+    usage: z.ZodNullable<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25250](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25250)_
+
+### `getObjectStorageKeyResponseSchema`
+
+A key used to validate requests to an S3 API.
+
+```ts
+z.ZodObject<{
+    access_key: z.ZodString;
+    bucket_access: z.ZodArray<z.ZodObject<{
+        bucket_name: z.ZodString;
+        cluster: z.ZodString;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+        region: z.ZodString;
+    }, z.core.$strip>>;
+    id: z.ZodInt;
+    label: z.ZodString;
+    limited: z.ZodBoolean;
+    regions: z.ZodArray<z.ZodObject<{
+        endpoint_type: z.ZodEnum<{
+            E0: "E0";
+            E1: "E1";
+            E2: "E2";
+            E3: "E3";
+        }>;
+        id: z.ZodString;
+        s3_endpoint: z.ZodString;
+    }, z.core.$strip>>;
+    secret_key: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25352](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25352)_
+
+### `getObjectStorageKeysResponseSchema`
+
+A paginated list of Object Storage Keys.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        access_key: z.ZodString;
+        bucket_access: z.ZodArray<z.ZodObject<{
+            bucket_name: z.ZodString;
+            cluster: z.ZodString;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+            region: z.ZodString;
+        }, z.core.$strip>>;
+        id: z.ZodInt;
+        label: z.ZodString;
+        limited: z.ZodBoolean;
+        regions: z.ZodArray<z.ZodObject<{
+            endpoint_type: z.ZodEnum<{
+                E0: "E0";
+                E1: "E1";
+                E2: "E2";
+                E3: "E3";
+            }>;
+            id: z.ZodString;
+            s3_endpoint: z.ZodString;
+        }, z.core.$strip>>;
+        secret_key: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25258](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25258)_
+
+### `getObjectStorageQuotaResponseSchema`
+
+An Object Storage-related quota on your account.
+
+```ts
+z.ZodObject<{
+    description: z.ZodString;
+    endpoint_type: z.ZodEnum<{
+        E0: "E0";
+        E1: "E1";
+        E2: "E2";
+        E3: "E3";
+    }>;
+    has_usage: z.ZodBoolean;
+    quota_id: z.ZodString;
+    quota_limit: z.ZodInt;
+    quota_name: z.ZodEnum<{
+        "Egress Throughput (per IP)": "Egress Throughput (per IP)";
+        "Egress Throughput (per endpoint)": "Egress Throughput (per endpoint)";
+        "Ingress Throughput (per IP)": "Ingress Throughput (per IP)";
+        "Ingress Throughput (per endpoint)": "Ingress Throughput (per endpoint)";
+        "Number of Buckets": "Number of Buckets";
+        "Number of Objects": "Number of Objects";
+        "Total Capacity": "Total Capacity";
+    }>;
+    quota_type: z.ZodEnum<{
+        "obj-buckets": "obj-buckets";
+        "obj-bytes": "obj-bytes";
+        "obj-objects": "obj-objects";
+        "obj-per-ip-egress-throughput": "obj-per-ip-egress-throughput";
+        "obj-per-ip-ingress-throughput": "obj-per-ip-ingress-throughput";
+        "obj-total-egress-throughput": "obj-total-egress-throughput";
+        "obj-total-ingress-throughput": "obj-total-ingress-throughput";
+    }>;
+    resource_metric: z.ZodEnum<{
+        bucket: "bucket";
+        byte: "byte";
+        byte_per_second: "byte_per_second";
+        object: "object";
+    }>;
+    s3_endpoint: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25459](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25459)_
+
+### `getObjectStorageQuotasResponseSchema`
+
+A paginated list of Object Storage-related quotas applied to your account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        description: z.ZodString;
+        endpoint_type: z.ZodEnum<{
+            E0: "E0";
+            E1: "E1";
+            E2: "E2";
+            E3: "E3";
+        }>;
+        has_usage: z.ZodBoolean;
+        quota_id: z.ZodString;
+        quota_limit: z.ZodInt;
+        quota_name: z.ZodEnum<{
+            "Egress Throughput (per IP)": "Egress Throughput (per IP)";
+            "Egress Throughput (per endpoint)": "Egress Throughput (per endpoint)";
+            "Ingress Throughput (per IP)": "Ingress Throughput (per IP)";
+            "Ingress Throughput (per endpoint)": "Ingress Throughput (per endpoint)";
+            "Number of Buckets": "Number of Buckets";
+            "Number of Objects": "Number of Objects";
+            "Total Capacity": "Total Capacity";
+        }>;
+        quota_type: z.ZodEnum<{
+            "obj-buckets": "obj-buckets";
+            "obj-bytes": "obj-bytes";
+            "obj-objects": "obj-objects";
+            "obj-per-ip-egress-throughput": "obj-per-ip-egress-throughput";
+            "obj-per-ip-ingress-throughput": "obj-per-ip-ingress-throughput";
+            "obj-total-egress-throughput": "obj-total-egress-throughput";
+            "obj-total-ingress-throughput": "obj-total-ingress-throughput";
+        }>;
+        resource_metric: z.ZodEnum<{
+            bucket: "bucket";
+            byte: "byte";
+            byte_per_second: "byte_per_second";
+            object: "object";
+        }>;
+        s3_endpoint: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25409](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25409)_
+
+### `getObjectStorageQuotaUsageResponseSchema`
+
+Usage data for a specific Object Storage-related quota on your account.
+
+```ts
+z.ZodObject<{
+    quota_limit: z.ZodInt;
+    usage: z.ZodNullable<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25504](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25504)_
+
+### `getObjectStorageSslResponseSchema`
+
+If this Object Storage bucket has a corresponding TLS/SSL Certificate.
+
+```ts
+z.ZodObject<{
+    ssl: z.ZodNullable<z.ZodReadonly<z.ZodBoolean>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25129](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25129)_
+
+### `getObjectStorageTransferResponseSchema`
+
+Returns the amount of outbound data transfer used by your account's Object Storage buckets.
+
+```ts
+z.ZodObject<{
+    region_transfers: z.ZodArray<z.ZodNullable<z.ZodObject<{
+        billable: z.ZodReadonly<z.ZodInt>;
+        id: z.ZodString;
+        quota: z.ZodReadonly<z.ZodInt>;
+        used: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>>;
+    used: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25512](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25512)_
+
+### `getObjectStorageTypesResponseSchema`
+
+A collection of Object Storage types.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodReadonly<z.ZodString>;
+        label: z.ZodReadonly<z.ZodString>;
+        price: z.ZodReadonly<z.ZodObject<{
+            hourly: z.ZodNumber;
+            monthly: z.ZodNullable<z.ZodNumber>;
+        }, z.core.$strip>>;
+        region_prices: z.ZodArray<z.ZodObject<{
+            hourly: z.ZodNumber;
+            id: z.ZodString;
+            monthly: z.ZodNullable<z.ZodNumber>;
+        }, z.core.$strip>>;
+        transfer: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25525](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25525)_
+
+### `postCancelObjectStorageResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25156](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25156)_
+
+### `postObjectStorageBucketAccessResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24997](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24997)_
+
+### `postObjectStorageBucketResponseSchema`
+
+An Object Storage bucket.
+
+```ts
+z.ZodObject<{
+    cluster: z.ZodString;
+    created: z.ZodString;
+    endpoint_type: z.ZodEnum<{
+        E0: "E0";
+        E1: "E1";
+        E2: "E2";
+        E3: "E3";
+    }>;
+    hostname: z.ZodString;
+    label: z.ZodString;
+    objects: z.ZodInt;
+    region: z.ZodString;
+    s3_endpoint: z.ZodString;
+    size: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24876](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24876)_
+
+### `postObjectStorageKeysResponseSchema`
+
+The settings necessary to create a new Object Storage access key.
+
+```ts
+z.ZodObject<{
+    access_key: z.ZodReadonly<z.ZodString>;
+    bucket_access: z.ZodNullable<z.ZodArray<z.ZodObject<{
+        bucket_name: z.ZodString;
+        cluster: z.ZodString;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+        region: z.ZodString;
+    }, z.core.$strip>>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    limited: z.ZodReadonly<z.ZodBoolean>;
+    regions: z.ZodArray<z.ZodObject<{
+        endpoint_type: z.ZodEnum<{
+            E0: "E0";
+            E1: "E1";
+            E2: "E2";
+            E3: "E3";
+        }>;
+        id: z.ZodString;
+        s3_endpoint: z.ZodString;
+    }, z.core.$strip>>;
+    secret_key: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25312](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25312)_
+
+### `postObjectStorageObjectUrlResponseSchema`
+
+The URL with which to access your object.
+
+```ts
+z.ZodObject<{
+    exists: z.ZodBoolean;
+    url: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25106](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25106)_
+
+### `postObjectStorageSslResponseSchema`
+
+If this Object Storage bucket has a corresponding TLS/SSL Certificate.
+
+```ts
+z.ZodObject<{
+    ssl: z.ZodNullable<z.ZodReadonly<z.ZodBoolean>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25149](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25149)_
+
+### `putObjectStorageBucketAclResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25062](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25062)_
+
+### `putObjectStorageKeyResponseSchema`
+
+An updated Object Storage key used for authentication.
+
+```ts
+z.ZodObject<{
+    access_key: z.ZodString;
+    id: z.ZodInt;
+    label: z.ZodString;
+    limited: z.ZodBoolean;
+    regions: z.ZodArray<z.ZodObject<{
+        endpoint_type: z.ZodEnum<{
+            E0: "E0";
+            E1: "E1";
+            E2: "E2";
+            E3: "E3";
+        }>;
+        id: z.ZodString;
+        s3_endpoint: z.ZodString;
+    }, z.core.$strip>>;
+    secret_key: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25388](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25388)_
+
+### `putStorageBucketAccessResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25018](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25018)_
+
+### `zPostObjectStorageBucketAccessBody`
+
+```ts
+z.ZodObject<{
+    acl: z.ZodOptional<z.ZodEnum<{
+        "authenticated-read": "authenticated-read";
+        custom: "custom";
+        private: "private";
+        "public-read": "public-read";
+        "public-read-write": "public-read-write";
+    }>>;
+    cors_enabled: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24978](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24978)_
+
+### `zPostObjectStorageBucketBody`
+
+```ts
+z.ZodObject<{
+    acl: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+        "authenticated-read": "authenticated-read";
+        private: "private";
+        "public-read": "public-read";
+        "public-read-write": "public-read-write";
+    }>>>;
+    cors_enabled: z.ZodOptional<z.ZodBoolean>;
+    endpoint_type: z.ZodOptional<z.ZodEnum<{
+        E0: "E0";
+        E1: "E1";
+        E2: "E2";
+        E3: "E3";
+    }>>;
+    label: z.ZodString;
+    region: z.ZodString;
+    s3_endpoint: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24854](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24854)_
+
+### `zPostObjectStorageKeysBody`
+
+The settings necessary to create a new Object Storage access key.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        bucket_access: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+            z.ZodObject<{
+                bucket_name: z.ZodOptional<z.ZodString>;
+                permissions: z.ZodOptional<z.ZodEnum<{
+                    read_only: "read_only";
+                    read_write: "read_write";
+                }>>;
+                region: z.ZodOptional<z.ZodString>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                bucket_name: z.ZodOptional<z.ZodString>;
+                cluster: z.ZodOptional<z.ZodString>;
+                permissions: z.ZodOptional<z.ZodEnum<{
+                    read_only: "read_only";
+                    read_write: "read_write";
+                }>>;
+            }, z.core.$strip>
+        ]>>>;
+        label: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        label: z.ZodOptional<z.ZodString>;
+        regions: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25290](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25290)_
+
+### `zPostObjectStorageObjectUrlBody`
+
+```ts
+z.ZodObject<{
+    content_type: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    expires_in: z.ZodDefault<z.ZodOptional<z.ZodNullable<z.ZodInt>>>;
+    method: z.ZodDefault<z.ZodString>;
+    name: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25091](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25091)_
+
+### `zPostObjectStorageSslBody`
+
+Upload a TLS/SSL certificate and private key to be served when you visit your Object Storage bucket via HTTPS.
+
+```ts
+z.ZodObject<{
+    certificate: z.ZodString;
+    private_key: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25136](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25136)_
+
+### `zPutObjectStorageBucketAclBody`
+
+```ts
+z.ZodObject<{
+    acl: z.ZodEnum<{
+        "authenticated-read": "authenticated-read";
+        custom: "custom";
+        private: "private";
+        "public-read": "public-read";
+        "public-read-write": "public-read-write";
+    }>;
+    name: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25043](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25043)_
+
+### `zPutObjectStorageKeyBody`
+
+```ts
+z.ZodObject<{
+    label: z.ZodOptional<z.ZodString>;
+    regions: z.ZodOptional<z.ZodArray<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25376](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25376)_
+
+### `zPutStorageBucketAccessBody`
+
+```ts
+z.ZodObject<{
+    acl: z.ZodOptional<z.ZodEnum<{
+        "authenticated-read": "authenticated-read";
+        custom: "custom";
+        private: "private";
+        "public-read": "public-read";
+        "public-read-write": "public-read-write";
+    }>>;
+    cors_enabled: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:24999](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L24999)_

@@ -1,0 +1,150 @@
+---
+title: Regions
+description: Zod schemas for Regions API operations.
+---
+
+### `getRegionAvailabilityResponseSchema`
+
+A list of objects returned for a response.
+
+```ts
+z.ZodArray<z.ZodObject<{
+    available: z.ZodBoolean;
+    plan: z.ZodString;
+    region: z.ZodString;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26388](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26388)_
+
+### `getRegionResponseSchema`
+
+An area where Linode services are available.
+
+```ts
+z.ZodObject<{
+    capabilities: z.ZodArray<z.ZodString>;
+    country: z.ZodString;
+    id: z.ZodString;
+    label: z.ZodString;
+    monitors: z.ZodObject<{
+        alerts: z.ZodArray<z.ZodString>;
+        metrics: z.ZodArray<z.ZodString>;
+    }, z.core.$strip>;
+    placement_group_limits: z.ZodObject<{
+        maximum_linodes_per_flexible_pg: z.ZodNullable<z.ZodInt>;
+        maximum_linodes_per_pg: z.ZodNullable<z.ZodInt>;
+        maximum_pgs_per_customer: z.ZodNullable<z.ZodInt>;
+    }, z.core.$strip>;
+    resolvers: z.ZodObject<{
+        ipv4: z.ZodString;
+        ipv6: z.ZodString;
+    }, z.core.$strip>;
+    site_type: z.ZodEnum<{
+        core: "core";
+        distributed: "distributed";
+    }>;
+    status: z.ZodEnum<{
+        ok: "ok";
+        outage: "outage";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26359](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26359)_
+
+### `getRegionsAvailabilityResponseSchema`
+
+Returns a Region Availability object.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        available: z.ZodBoolean;
+        plan: z.ZodString;
+        region: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26320](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26320)_
+
+### `getRegionsResponseSchema`
+
+Returns an array of regions.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        capabilities: z.ZodArray<z.ZodString>;
+        country: z.ZodString;
+        id: z.ZodString;
+        label: z.ZodString;
+        monitors: z.ZodObject<{
+            alerts: z.ZodArray<z.ZodString>;
+            metrics: z.ZodArray<z.ZodString>;
+        }, z.core.$strip>;
+        placement_group_limits: z.ZodObject<{
+            maximum_linodes_per_flexible_pg: z.ZodNullable<z.ZodInt>;
+            maximum_linodes_per_pg: z.ZodNullable<z.ZodInt>;
+            maximum_pgs_per_customer: z.ZodNullable<z.ZodInt>;
+        }, z.core.$strip>;
+        resolvers: z.ZodObject<{
+            ipv4: z.ZodString;
+            ipv6: z.ZodString;
+        }, z.core.$strip>;
+        site_type: z.ZodEnum<{
+            core: "core";
+            distributed: "distributed";
+        }>;
+        status: z.ZodEnum<{
+            ok: "ok";
+            outage: "outage";
+        }>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26290](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26290)_
+
+### `getRegionsVpcAvailabilityResponseSchema`
+
+Returns a region availability object.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>, z.ZodObject<{
+    data: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        available: z.ZodBoolean;
+        available_ipv6_prefix_lengths: z.ZodArray<z.ZodUnion<readonly [
+            z.ZodLiteral<40>,
+            z.ZodLiteral<44>,
+            z.ZodLiteral<48>,
+            z.ZodLiteral<52>,
+            z.ZodLiteral<60>
+        ]>>;
+        region: z.ZodString;
+    }, z.core.$strip>>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26334](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26334)_
+
+### `regionIdPathSchema`
+
+The abbreviated value ("slug") for the applicable data center. Run the [List regions](https://techdocs.akamai.com/linode-api/reference/get-regions) operation to view the slug for each data center.
+
+```ts
+z.ZodString
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2403](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2403)_

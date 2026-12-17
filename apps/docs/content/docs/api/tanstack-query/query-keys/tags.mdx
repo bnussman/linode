@@ -1,0 +1,68 @@
+---
+title: Tags
+description: Query keys for Tags API operations.
+---
+
+### `getTaggedObjectsInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getTaggedObjectsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getTaggedObjectsInfiniteQueryKey({
+  path: {
+    tagLabel: "example"
+  }
+}),
+});
+```
+
+
+### `getTaggedObjectsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getTaggedObjectsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getTaggedObjectsQueryKey({
+  path: {
+    tagLabel: "example"
+  }
+}),
+});
+```
+
+
+### `getTagsInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getTagsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getTagsInfiniteQueryKey(),
+});
+```
+
+
+### `getTagsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getTagsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getTagsQueryKey(),
+});
+```
+

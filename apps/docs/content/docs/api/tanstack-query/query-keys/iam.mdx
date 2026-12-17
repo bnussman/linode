@@ -1,0 +1,286 @@
+---
+title: IAM
+description: Query keys for IAM API operations.
+---
+
+### `getDelegationProfileChildAccountQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getDelegationProfileChildAccountQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDelegationProfileChildAccountQueryKey({
+  path: {
+    euuid: "example"
+  }
+}),
+});
+```
+
+
+### `getIamDelegationAllChildAccountsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getIamDelegationAllChildAccountsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIamDelegationAllChildAccountsQueryKey(),
+});
+```
+
+
+### `getIamDelegationChildAccountUsersQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getIamDelegationChildAccountUsersQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIamDelegationChildAccountUsersQueryKey({
+  path: {
+    euuid: "example"
+  }
+}),
+});
+```
+
+
+### `getIamDelegationDefaultRolePermissionsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getIamDelegationDefaultRolePermissionsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIamDelegationDefaultRolePermissionsQueryKey(),
+});
+```
+
+
+### `getIamDelegationProfileChildAccountQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getIamDelegationProfileChildAccountQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIamDelegationProfileChildAccountQueryKey(),
+});
+```
+
+
+### `getIamDelegationUserChildAccountsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getIamDelegationUserChildAccountsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIamDelegationUserChildAccountsQueryKey({
+  path: {
+    username: "example"
+  }
+}),
+});
+```
+
+
+### `getIamUsersRolePermissionsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getIamUsersRolePermissionsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIamUsersRolePermissionsQueryKey({
+  path: {
+    username: "example"
+  }
+}),
+});
+```
+
+
+### `getIdpConfigCertificatesInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigCertificatesInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigCertificatesInfiniteQueryKey({
+  path: {
+    idpConfigId: "example"
+  }
+}),
+});
+```
+
+
+### `getIdpConfigCertificatesQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigCertificatesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigCertificatesQueryKey({
+  path: {
+    idpConfigId: "example"
+  }
+}),
+});
+```
+
+
+### `getIdpConfigQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigQueryKey({
+  path: {
+    idpConfigId: "example"
+  }
+}),
+});
+```
+
+
+### `getIdpConfigsInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigsInfiniteQueryKey(),
+});
+```
+
+
+### `getIdpConfigsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigsQueryKey(),
+});
+```
+
+
+### `getIdpConfigUsersExcludedInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigUsersExcludedInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigUsersExcludedInfiniteQueryKey({
+  path: {
+    idpConfigId: "example"
+  }
+}),
+});
+```
+
+
+### `getIdpConfigUsersExcludedQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigUsersExcludedQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigUsersExcludedQueryKey({
+  path: {
+    idpConfigId: "example"
+  }
+}),
+});
+```
+
+
+### `getIdpConfigUsersIncludedInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigUsersIncludedInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigUsersIncludedInfiniteQueryKey({
+  path: {
+    idpConfigId: "example"
+  }
+}),
+});
+```
+
+
+### `getIdpConfigUsersIncludedQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigUsersIncludedQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigUsersIncludedQueryKey({
+  path: {
+    idpConfigId: "example"
+  }
+}),
+});
+```
+
+
+### `getRolePermissionsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getRolePermissionsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRolePermissionsQueryKey(),
+});
+```
+

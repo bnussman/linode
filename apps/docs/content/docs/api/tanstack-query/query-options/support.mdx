@@ -1,0 +1,66 @@
+---
+title: Support
+description: Query options for Support API operations.
+---
+
+### `getTicketOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getTicketOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getTicketOptions({
+  path: {
+    ticketId: 1
+  }
+}));
+```
+
+
+### `getTicketRepliesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getTicketRepliesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getTicketRepliesInfiniteOptions({
+  path: {
+    ticketId: 1
+  }
+}));
+```
+
+
+### `getTicketRepliesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getTicketRepliesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getTicketRepliesOptions({
+  path: {
+    ticketId: 1
+  }
+}));
+```
+
+
+### `getTicketsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getTicketsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getTicketsInfiniteOptions());
+```
+
+
+### `getTicketsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getTicketsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getTicketsOptions());
+```
+

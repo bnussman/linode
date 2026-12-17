@@ -1,0 +1,181 @@
+---
+title: Images
+description: Query options for Images API operations.
+---
+
+### `getImageOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getImageOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getImageOptions({
+  path: {
+    imageId: "example"
+  }
+}));
+```
+
+
+### `getImagesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getImagesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getImagesInfiniteOptions());
+```
+
+
+### `getImagesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getImagesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getImagesOptions());
+```
+
+
+### `getImagesSharegroupsImageOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getImagesSharegroupsImageOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getImagesSharegroupsImageOptions({
+  path: {
+    imageId: "example"
+  }
+}));
+```
+
+
+### `getSharegroupByTokenOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getSharegroupByTokenOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSharegroupByTokenOptions({
+  path: {
+    tokenUuid: "example"
+  }
+}));
+```
+
+
+### `getSharegroupImagesByTokenOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getSharegroupImagesByTokenOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSharegroupImagesByTokenOptions({
+  path: {
+    tokenUuid: "example"
+  }
+}));
+```
+
+
+### `getSharegroupImagesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getSharegroupImagesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSharegroupImagesOptions({
+  path: {
+    sharegroupId: 1
+  }
+}));
+```
+
+
+### `getSharegroupMembersOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getSharegroupMembersOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSharegroupMembersOptions({
+  path: {
+    sharegroupId: 1
+  }
+}));
+```
+
+
+### `getSharegroupMemberTokenOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getSharegroupMemberTokenOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSharegroupMemberTokenOptions({
+  path: {
+    sharegroupId: 1,
+    tokenUuid: "example"
+  }
+}));
+```
+
+
+### `getSharegroupOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getSharegroupOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSharegroupOptions({
+  path: {
+    sharegroupId: 1
+  }
+}));
+```
+
+
+### `getSharegroupsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getSharegroupsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getSharegroupsInfiniteOptions());
+```
+
+
+### `getSharegroupsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getSharegroupsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSharegroupsOptions());
+```
+
+
+### `getSharegroupTokenOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getSharegroupTokenOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSharegroupTokenOptions({
+  path: {
+    tokenUuid: "example"
+  }
+}));
+```
+
+
+### `getUserTokensOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getUserTokensOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getUserTokensOptions());
+```
+

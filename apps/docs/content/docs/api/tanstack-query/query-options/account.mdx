@@ -1,0 +1,582 @@
+---
+title: Account
+description: Query options for Account API operations.
+---
+
+### `getAccountAgreementsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getAccountAgreementsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getAccountAgreementsOptions());
+```
+
+
+### `getAccountAvailabilityOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getAccountAvailabilityOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getAccountAvailabilityOptions({
+  path: {
+    regionId: "example"
+  }
+}));
+```
+
+
+### `getAccountLoginOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getAccountLoginOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getAccountLoginOptions({
+  path: {
+    loginId: 1
+  }
+}));
+```
+
+
+### `getAccountLoginsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getAccountLoginsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getAccountLoginsOptions());
+```
+
+
+### `getAccountOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getAccountOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getAccountOptions());
+```
+
+
+### `getAccountSettingsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getAccountSettingsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getAccountSettingsOptions());
+```
+
+
+### `getAvailabilityInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getAvailabilityInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getAvailabilityInfiniteOptions());
+```
+
+
+### `getAvailabilityOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getAvailabilityOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getAvailabilityOptions());
+```
+
+
+### `getBetaProgramOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getBetaProgramOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getBetaProgramOptions({
+  path: {
+    betaId: "example"
+  }
+}));
+```
+
+
+### `getBetaProgramsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getBetaProgramsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getBetaProgramsInfiniteOptions());
+```
+
+
+### `getBetaProgramsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getBetaProgramsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getBetaProgramsOptions());
+```
+
+
+### `getChildAccountOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getChildAccountOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getChildAccountOptions({
+  path: {
+    euuId: "example"
+  }
+}));
+```
+
+
+### `getChildAccountsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getChildAccountsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getChildAccountsInfiniteOptions());
+```
+
+
+### `getChildAccountsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getChildAccountsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getChildAccountsOptions());
+```
+
+
+### `getClientOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getClientOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getClientOptions({
+  path: {
+    clientId: "example"
+  }
+}));
+```
+
+
+### `getClientsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getClientsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getClientsInfiniteOptions());
+```
+
+
+### `getClientsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getClientsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getClientsOptions());
+```
+
+
+### `getClientThumbnailOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getClientThumbnailOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getClientThumbnailOptions({
+  path: {
+    clientId: "example"
+  }
+}));
+```
+
+
+### `getEnrolledBetaProgramOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getEnrolledBetaProgramOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getEnrolledBetaProgramOptions({
+  path: {
+    betaId: "example"
+  }
+}));
+```
+
+
+### `getEnrolledBetaProgramsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getEnrolledBetaProgramsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getEnrolledBetaProgramsInfiniteOptions());
+```
+
+
+### `getEnrolledBetaProgramsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getEnrolledBetaProgramsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getEnrolledBetaProgramsOptions());
+```
+
+
+### `getEntitiesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getEntitiesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getEntitiesOptions());
+```
+
+
+### `getEntityTransferOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getEntityTransferOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getEntityTransferOptions({
+  path: {
+    token: "example"
+  }
+}));
+```
+
+
+### `getEntityTransfersInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getEntityTransfersInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getEntityTransfersInfiniteOptions());
+```
+
+
+### `getEntityTransfersOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getEntityTransfersOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getEntityTransfersOptions());
+```
+
+
+### `getEventOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getEventOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getEventOptions({
+  path: {
+    eventId: 1
+  }
+}));
+```
+
+
+### `getEventsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getEventsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getEventsInfiniteOptions());
+```
+
+
+### `getEventsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getEventsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getEventsOptions());
+```
+
+
+### `getInvoiceItemsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getInvoiceItemsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getInvoiceItemsInfiniteOptions({
+  path: {
+    invoiceId: 1
+  }
+}));
+```
+
+
+### `getInvoiceItemsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getInvoiceItemsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getInvoiceItemsOptions({
+  path: {
+    invoiceId: 1
+  }
+}));
+```
+
+
+### `getInvoiceOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getInvoiceOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getInvoiceOptions({
+  path: {
+    invoiceId: 1
+  }
+}));
+```
+
+
+### `getInvoicesInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getInvoicesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getInvoicesInfiniteOptions());
+```
+
+
+### `getInvoicesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getInvoicesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getInvoicesOptions());
+```
+
+
+### `getMaintenanceOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getMaintenanceOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getMaintenanceOptions());
+```
+
+
+### `getMaintenancePoliciesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getMaintenancePoliciesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getMaintenancePoliciesOptions());
+```
+
+
+### `getNotificationsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNotificationsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNotificationsOptions());
+```
+
+
+### `getPaymentMethodOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getPaymentMethodOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getPaymentMethodOptions({
+  path: {
+    paymentMethodId: 1
+  }
+}));
+```
+
+
+### `getPaymentMethodsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getPaymentMethodsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getPaymentMethodsInfiniteOptions());
+```
+
+
+### `getPaymentMethodsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getPaymentMethodsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getPaymentMethodsOptions());
+```
+
+
+### `getPaymentOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getPaymentOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getPaymentOptions({
+  path: {
+    paymentId: 1
+  }
+}));
+```
+
+
+### `getPaymentsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getPaymentsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getPaymentsInfiniteOptions());
+```
+
+
+### `getPaymentsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getPaymentsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getPaymentsOptions());
+```
+
+
+### `getServiceTransferOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getServiceTransferOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getServiceTransferOptions({
+  path: {
+    token: "example"
+  }
+}));
+```
+
+
+### `getServiceTransfersInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getServiceTransfersInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getServiceTransfersInfiniteOptions());
+```
+
+
+### `getServiceTransfersOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getServiceTransfersOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getServiceTransfersOptions());
+```
+
+
+### `getTfaOptionalUsersOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getTfaOptionalUsersOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getTfaOptionalUsersOptions());
+```
+
+
+### `getTransferOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getTransferOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getTransferOptions());
+```
+
+
+### `getUserGrantsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getUserGrantsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getUserGrantsOptions({
+  path: {
+    username: "example"
+  }
+}));
+```
+
+
+### `getUserOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getUserOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getUserOptions({
+  path: {
+    username: "example"
+  }
+}));
+```
+
+
+### `getUsersInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getUsersInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getUsersInfiniteOptions());
+```
+
+
+### `getUsersOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getUsersOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getUsersOptions());
+```
+

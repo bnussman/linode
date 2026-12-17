@@ -1,0 +1,5603 @@
+---
+title: Account
+description: Zod schemas for Account API operations.
+---
+
+### `accountAvailabilitySchema`
+
+Account Service Availability object.
+
+```ts
+z.ZodObject<{
+    available: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    region: z.ZodReadonly<z.ZodString>;
+    unavailable: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:61](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L61)_
+
+### `accountSchema`
+
+Account object.
+
+```ts
+z.ZodObject<{
+    active_promotions: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        credit_monthly_cap: z.ZodString;
+        credit_remaining: z.ZodString;
+        description: z.ZodString;
+        expire_dt: z.ZodString;
+        image_url: z.ZodString;
+        service_type: z.ZodEnum<{
+            all: "all";
+            backup: "backup";
+            blockstorage: "blockstorage";
+            db_mysql: "db_mysql";
+            ip_v4: "ip_v4";
+            linode: "linode";
+            linode_disk: "linode_disk";
+            linode_memory: "linode_memory";
+            longview: "longview";
+            managed: "managed";
+            nodebalancer: "nodebalancer";
+            objectstorage: "objectstorage";
+            placement_group: "placement_group";
+            transfer_tx: "transfer_tx";
+        }>;
+        summary: z.ZodString;
+        this_month_credit_remaining: z.ZodString;
+    }, z.core.$strip>>>;
+    active_since: z.ZodReadonly<z.ZodString>;
+    address_1: z.ZodString;
+    address_2: z.ZodString;
+    balance: z.ZodReadonly<z.ZodNumber>;
+    balance_uninvoiced: z.ZodReadonly<z.ZodNumber>;
+    billing_source: z.ZodReadonly<z.ZodEnum<{
+        akamai: "akamai";
+        linode: "linode";
+    }>>;
+    capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    city: z.ZodString;
+    company: z.ZodString;
+    country: z.ZodString;
+    credit_card: z.ZodReadonly<z.ZodObject<{
+        expiry: z.ZodNullable<z.ZodString>;
+        last_four: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    email: z.ZodString;
+    euuid: z.ZodReadonly<z.ZodString>;
+    first_name: z.ZodString;
+    last_name: z.ZodString;
+    phone: z.ZodString;
+    state: z.ZodString;
+    tax_id: z.ZodString;
+    zip: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8)_
+
+### `accountSettingsSchema`
+
+Account Settings object.
+
+```ts
+z.ZodObject<{
+    backups_enabled: z.ZodBoolean;
+    interfaces_for_new_linodes: z.ZodEnum<{
+        legacy_config_default_but_linode_allowed: "legacy_config_default_but_linode_allowed";
+        legacy_config_only: "legacy_config_only";
+        linode_default_but_legacy_config_allowed: "linode_default_but_legacy_config_allowed";
+        linode_only: "linode_only";
+    }>;
+    longview_subscription: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    maintenance_policy: z.ZodEnum<{
+        "linode/migrate": "linode/migrate";
+        "linode/power_off_on": "linode/power_off_on";
+    }>;
+    managed: z.ZodReadonly<z.ZodBoolean>;
+    network_helper: z.ZodBoolean;
+    object_storage: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+        suspended: "suspended";
+    }>>>;
+    tfa_enforced: z.ZodBoolean;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:70](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L70)_
+
+### `accountSettingsWritableSchema`
+
+Account Settings object.
+
+```ts
+z.ZodObject<{
+    backups_enabled: z.ZodBoolean;
+    interfaces_for_new_linodes: z.ZodEnum<{
+        legacy_config_default_but_linode_allowed: "legacy_config_default_but_linode_allowed";
+        legacy_config_only: "legacy_config_only";
+        linode_default_but_legacy_config_allowed: "linode_default_but_legacy_config_allowed";
+        linode_only: "linode_only";
+    }>;
+    maintenance_policy: z.ZodEnum<{
+        "linode/migrate": "linode/migrate";
+        "linode/power_off_on": "linode/power_off_on";
+    }>;
+    network_helper: z.ZodBoolean;
+    tfa_enforced: z.ZodBoolean;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1884](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1884)_
+
+### `accountWritableSchema`
+
+Account object.
+
+```ts
+z.ZodObject<{
+    address_1: z.ZodString;
+    address_2: z.ZodString;
+    city: z.ZodString;
+    company: z.ZodString;
+    country: z.ZodString;
+    email: z.ZodString;
+    first_name: z.ZodString;
+    last_name: z.ZodString;
+    phone: z.ZodString;
+    state: z.ZodString;
+    tax_id: z.ZodString;
+    zip: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1866](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1866)_
+
+### `addedGetAccountLogins200Schema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        datetime: z.ZodReadonly<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        ip: z.ZodReadonly<z.ZodString>;
+        restricted: z.ZodReadonly<z.ZodBoolean>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            failed: "failed";
+            successful: "successful";
+        }>>;
+        username: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:95](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L95)_
+
+### `addedGetAccountLogins200WritableSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodRecord<z.ZodString, z.ZodNever>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1897](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1897)_
+
+### `addedGetAvailability200Schema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        available: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+        region: z.ZodReadonly<z.ZodString>;
+        unavailable: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:109](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L109)_
+
+### `addedGetAvailability200WritableSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodRecord<z.ZodString, z.ZodNever>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1901](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1901)_
+
+### `addedGetChildAccounts200Schema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        active_since: z.ZodReadonly<z.ZodString>;
+        address_1: z.ZodString;
+        address_2: z.ZodString;
+        balance: z.ZodReadonly<z.ZodNumber>;
+        balance_uninvoiced: z.ZodReadonly<z.ZodNumber>;
+        billing_source: z.ZodReadonly<z.ZodEnum<{
+            external: "external";
+        }>>;
+        capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+        city: z.ZodString;
+        company: z.ZodString;
+        country: z.ZodString;
+        credit_card: z.ZodReadonly<z.ZodObject<{
+            expiry: z.ZodString;
+            last_four: z.ZodString;
+        }, z.core.$strip>>;
+        email: z.ZodString;
+        euuid: z.ZodReadonly<z.ZodString>;
+        first_name: z.ZodString;
+        last_name: z.ZodString;
+        phone: z.ZodString;
+        state: z.ZodString;
+        tax_id: z.ZodString;
+        zip: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:120](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L120)_
+
+### `addedGetChildAccounts200WritableSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        address_1: z.ZodString;
+        address_2: z.ZodString;
+        city: z.ZodString;
+        company: z.ZodString;
+        country: z.ZodString;
+        email: z.ZodString;
+        first_name: z.ZodString;
+        last_name: z.ZodString;
+        phone: z.ZodString;
+        state: z.ZodString;
+        tax_id: z.ZodString;
+        zip: z.ZodString;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1905](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1905)_
+
+### `addedGetClients200Schema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodReadonly<z.ZodString>;
+        label: z.ZodString;
+        public: z.ZodDefault<z.ZodBoolean>;
+        redirect_uri: z.ZodString;
+        secret: z.ZodReadonly<z.ZodString>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            active: "active";
+            disabled: "disabled";
+            suspended: "suspended";
+        }>>;
+        thumbnail_url: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:150](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L150)_
+
+### `addedGetClients200WritableSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        label: z.ZodString;
+        public: z.ZodDefault<z.ZodBoolean>;
+        redirect_uri: z.ZodString;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1922](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1922)_
+
+### `addedGetEnrolledBetaPrograms200Schema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        description: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        ended: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        enrolled: z.ZodReadonly<z.ZodString>;
+        id: z.ZodString;
+        label: z.ZodReadonly<z.ZodString>;
+        started: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:169](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L169)_
+
+### `addedGetEnrolledBetaPrograms200WritableSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1930](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1930)_
+
+### `addedGetEntityTransfers200Schema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodString;
+        entities: z.ZodObject<{
+            linodes: z.ZodArray<z.ZodInt>;
+        }, z.core.$strip>;
+        expiry: z.ZodString;
+        is_sender: z.ZodBoolean;
+        status: z.ZodEnum<{
+            accepted: "accepted";
+            canceled: "canceled";
+            completed: "completed";
+            failed: "failed";
+            pending: "pending";
+            stale: "stale";
+        }>;
+        token: z.ZodUUID;
+        updated: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:183](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L183)_
+
+### `addedGetEntityTransfers200WritableSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodString;
+        entities: z.ZodObject<{
+            linodes: z.ZodArray<z.ZodInt>;
+        }, z.core.$strip>;
+        expiry: z.ZodString;
+        is_sender: z.ZodBoolean;
+        status: z.ZodEnum<{
+            accepted: "accepted";
+            canceled: "canceled";
+            completed: "completed";
+            failed: "failed";
+            pending: "pending";
+            stale: "stale";
+        }>;
+        token: z.ZodUUID;
+        updated: z.ZodString;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1936](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1936)_
+
+### `addedGetInvoiceItems200Schema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        amount: z.ZodReadonly<z.ZodNumber>;
+        from: z.ZodReadonly<z.ZodString>;
+        label: z.ZodReadonly<z.ZodString>;
+        quantity: z.ZodReadonly<z.ZodInt>;
+        region: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        tax: z.ZodReadonly<z.ZodNumber>;
+        to: z.ZodReadonly<z.ZodString>;
+        total: z.ZodReadonly<z.ZodNumber>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            hourly: "hourly";
+            misc: "misc";
+        }>>;
+        unit_price: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:207](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L207)_
+
+### `addedGetInvoiceItems200WritableSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodRecord<z.ZodString, z.ZodNever>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1957](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1957)_
+
+### `addedGetInvoices200Schema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        billing_source: z.ZodReadonly<z.ZodEnum<{
+            akamai: "akamai";
+            linode: "linode";
+        }>>;
+        date: z.ZodReadonly<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodReadonly<z.ZodString>;
+        subtotal: z.ZodReadonly<z.ZodNumber>;
+        tax: z.ZodReadonly<z.ZodNumber>;
+        tax_summary: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            name: z.ZodString;
+            tax: z.ZodNumber;
+        }, z.core.$strip>>>;
+        total: z.ZodReadonly<z.ZodNumber>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:225](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L225)_
+
+### `addedGetInvoices200WritableSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodRecord<z.ZodString, z.ZodNever>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1961](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1961)_
+
+### `addedGetNotifications200Schema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        body: z.ZodNullable<z.ZodString>;
+        entity: z.ZodNullable<z.ZodObject<{
+            id: z.ZodNullable<z.ZodInt>;
+            label: z.ZodNullable<z.ZodString>;
+            type: z.ZodEnum<{
+                account: "account";
+                entity_transfer: "entity_transfer";
+                linode: "linode";
+                loadbalancers: "loadbalancers";
+                nodebalancer: "nodebalancer";
+                promotion: "promotion";
+                region: "region";
+                ticket: "ticket";
+                volume: "volume";
+            }>;
+            url: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>;
+        label: z.ZodString;
+        message: z.ZodString;
+        severity: z.ZodEnum<{
+            critical: "critical";
+            major: "major";
+            minor: "minor";
+        }>;
+        type: z.ZodEnum<{
+            maintenance: "maintenance";
+            maintenance_scheduled: "maintenance_scheduled";
+            migration_imminent: "migration_imminent";
+            migration_pending: "migration_pending";
+            migration_scheduled: "migration_scheduled";
+            notice: "notice";
+            outage: "outage";
+            payment_due: "payment_due";
+            promotion: "promotion";
+            reboot_scheduled: "reboot_scheduled";
+            security_reboot_maintenance_scheduled: "security_reboot_maintenance_scheduled";
+            tax_id_verifying: "tax_id_verifying";
+            ticket_abuse: "ticket_abuse";
+            ticket_important: "ticket_important";
+        }>;
+        until: z.ZodNullable<z.ZodString>;
+        when: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:244](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L244)_
+
+### `addedGetNotifications200WritableSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        body: z.ZodNullable<z.ZodString>;
+        entity: z.ZodNullable<z.ZodObject<{
+            id: z.ZodNullable<z.ZodInt>;
+            label: z.ZodNullable<z.ZodString>;
+            type: z.ZodEnum<{
+                account: "account";
+                entity_transfer: "entity_transfer";
+                linode: "linode";
+                loadbalancers: "loadbalancers";
+                nodebalancer: "nodebalancer";
+                promotion: "promotion";
+                region: "region";
+                ticket: "ticket";
+                volume: "volume";
+            }>;
+            url: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>;
+        label: z.ZodString;
+        message: z.ZodString;
+        severity: z.ZodEnum<{
+            critical: "critical";
+            major: "major";
+            minor: "minor";
+        }>;
+        type: z.ZodEnum<{
+            maintenance: "maintenance";
+            maintenance_scheduled: "maintenance_scheduled";
+            migration_imminent: "migration_imminent";
+            migration_pending: "migration_pending";
+            migration_scheduled: "migration_scheduled";
+            notice: "notice";
+            outage: "outage";
+            payment_due: "payment_due";
+            promotion: "promotion";
+            reboot_scheduled: "reboot_scheduled";
+            security_reboot_maintenance_scheduled: "security_reboot_maintenance_scheduled";
+            tax_id_verifying: "tax_id_verifying";
+            ticket_abuse: "ticket_abuse";
+            ticket_important: "ticket_important";
+        }>;
+        until: z.ZodNullable<z.ZodString>;
+        when: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1965](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1965)_
+
+### `addedGetPaymentMethods200Schema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodUnion<readonly [
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodString>;
+            data: z.ZodObject<{
+                card_type: z.ZodReadonly<z.ZodString>;
+                expiry: z.ZodReadonly<z.ZodString>;
+                last_four: z.ZodReadonly<z.ZodString>;
+            }, z.core.$strip>;
+            id: z.ZodInt;
+            is_default: z.ZodBoolean;
+            type: z.ZodEnum<{
+                credit_card: "credit_card";
+            }>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodString>;
+            data: z.ZodObject<{
+                card_type: z.ZodReadonly<z.ZodString>;
+                expiry: z.ZodReadonly<z.ZodString>;
+                last_four: z.ZodReadonly<z.ZodString>;
+            }, z.core.$strip>;
+            id: z.ZodInt;
+            is_default: z.ZodBoolean;
+            type: z.ZodEnum<{
+                google_pay: "google_pay";
+            }>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodString>;
+            data: z.ZodObject<{
+                email: z.ZodReadonly<z.ZodString>;
+                paypal_id: z.ZodReadonly<z.ZodString>;
+            }, z.core.$strip>;
+            id: z.ZodInt;
+            is_default: z.ZodBoolean;
+            type: z.ZodEnum<{
+                paypal: "paypal";
+            }>;
+        }, z.core.$strip>
+    ]>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:294](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L294)_
+
+### `addedGetPaymentMethods200WritableSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodUnion<readonly [
+        z.ZodObject<{
+            data: z.ZodRecord<z.ZodString, z.ZodNever>;
+            id: z.ZodInt;
+            is_default: z.ZodBoolean;
+            type: z.ZodEnum<{
+                credit_card: "credit_card";
+            }>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            data: z.ZodRecord<z.ZodString, z.ZodNever>;
+            id: z.ZodInt;
+            is_default: z.ZodBoolean;
+            type: z.ZodEnum<{
+                google_pay: "google_pay";
+            }>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            data: z.ZodRecord<z.ZodString, z.ZodNever>;
+            id: z.ZodInt;
+            is_default: z.ZodBoolean;
+            type: z.ZodEnum<{
+                paypal: "paypal";
+            }>;
+        }, z.core.$strip>
+    ]>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2012](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2012)_
+
+### `addedGetPayments200Schema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        date: z.ZodReadonly<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        usd: z.ZodReadonly<z.ZodNumber>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:334](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L334)_
+
+### `addedGetPayments200WritableSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodRecord<z.ZodString, z.ZodNever>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2035](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2035)_
+
+### `addedGetServiceTransfers200Schema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodString;
+        entities: z.ZodObject<{
+            linodes: z.ZodArray<z.ZodInt>;
+        }, z.core.$strip>;
+        expiry: z.ZodString;
+        is_sender: z.ZodBoolean;
+        status: z.ZodEnum<{
+            accepted: "accepted";
+            canceled: "canceled";
+            completed: "completed";
+            failed: "failed";
+            pending: "pending";
+            stale: "stale";
+        }>;
+        token: z.ZodUUID;
+        updated: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:345](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L345)_
+
+### `addedGetServiceTransfers200WritableSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodString;
+        entities: z.ZodObject<{
+            linodes: z.ZodArray<z.ZodInt>;
+        }, z.core.$strip>;
+        expiry: z.ZodString;
+        is_sender: z.ZodBoolean;
+        status: z.ZodEnum<{
+            accepted: "accepted";
+            canceled: "canceled";
+            completed: "completed";
+            failed: "failed";
+            pending: "pending";
+            stale: "stale";
+        }>;
+        token: z.ZodUUID;
+        updated: z.ZodString;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2039](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2039)_
+
+### `addedGetUsers200Schema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodIntersection<z.ZodObject<{
+        email: z.ZodEmail;
+        last_login: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            login_datetime: z.ZodReadonly<z.ZodString>;
+            status: z.ZodReadonly<z.ZodEnum<{
+                failed: "failed";
+                successful: "successful";
+            }>>;
+        }, z.core.$strip>>>;
+        password_created: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        restricted: z.ZodBoolean;
+        ssh_keys: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+        tfa_enabled: z.ZodReadonly<z.ZodBoolean>;
+        tfa_enforced: z.ZodBoolean;
+        user_type: z.ZodReadonly<z.ZodEnum<{
+            child: "child";
+            default: "default";
+            delegate: "delegate";
+            parent: "parent";
+        }>>;
+        username: z.ZodString;
+        verified_phone_number: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>, z.ZodObject<{
+        user_type: z.ZodReadonly<z.ZodEnum<{
+            child: "child";
+            default: "default";
+            delegate: "delegate";
+            parent: "parent";
+        }>>;
+    }, z.core.$strip>>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:369](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L369)_
+
+### `addedGetUsers200WritableSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        email: z.ZodEmail;
+        restricted: z.ZodBoolean;
+        tfa_enforced: z.ZodBoolean;
+        username: z.ZodString;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2060](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2060)_
+
+### `addedPostBetaProgramSchema`
+
+The unique identifier for the Beta program.
+
+```ts
+z.ZodObject<{
+    id: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:405](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L405)_
+
+### `addedPostCancelAccount200Schema`
+
+```ts
+z.ZodObject<{
+    survey_link: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:413](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L413)_
+
+### `addedPostCancelAccountSchema`
+
+```ts
+z.ZodObject<{
+    comments: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:409](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L409)_
+
+### `addedPostClientSchema`
+
+A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth client, a third-party developer may be given access to some or all of a user's account to deploy their application.
+
+```ts
+z.ZodObject<{
+    id: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    label: z.ZodString;
+    public: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+    redirect_uri: z.ZodString;
+    secret: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+        suspended: "suspended";
+    }>>>;
+    thumbnail_url: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:420](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L420)_
+
+### `addedPostClientWritableSchema`
+
+A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth client, a third-party developer may be given access to some or all of a user's account to deploy their application.
+
+```ts
+z.ZodObject<{
+    label: z.ZodString;
+    public: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+    redirect_uri: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2072](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2072)_
+
+### `addedPostEntityTransferSchema`
+
+```ts
+z.ZodObject<{
+    entities: z.ZodObject<{
+        linodes: z.ZodArray<z.ZodInt>;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:434](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L434)_
+
+### `addedPostPaymentMethodSchema`
+
+Payment method request object.
+
+```ts
+z.ZodObject<{
+    data: z.ZodObject<{
+        card_number: z.ZodString;
+        cvv: z.ZodString;
+        expiry_month: z.ZodInt;
+        expiry_year: z.ZodInt;
+    }, z.core.$strip>;
+    is_default: z.ZodBoolean;
+    type: z.ZodEnum<{
+        credit_card: "credit_card";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:453](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L453)_
+
+### `addedPostPaymentSchema`
+
+```ts
+z.ZodObject<{
+    payment_method_id: z.ZodInt;
+    usd: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:445](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L445)_
+
+### `addedPostPayPalPayment200Schema`
+
+```ts
+z.ZodObject<{
+    checkout_token: z.ZodReadonly<z.ZodString>;
+    payment_id: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:440](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L440)_
+
+### `addedPostPayPalPayment200WritableSchema`
+
+```ts
+z.ZodObject<{
+    payment_id: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2078](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2078)_
+
+### `addedPostPromoCreditSchema`
+
+```ts
+z.ZodObject<{
+    promo_code: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:464](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L464)_
+
+### `addedPostServiceTransferSchema`
+
+```ts
+z.ZodObject<{
+    entities: z.ZodObject<{
+        linodes: z.ZodArray<z.ZodInt>;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:468](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L468)_
+
+### `addedPostUserSchema`
+
+A user on your account. Unrestricted users can log in and access information about your account, while restricted users may only access entities or perform actions they've been granted access to.
+
+```ts
+z.ZodObject<{
+    email: z.ZodEmail;
+    last_login: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        login_datetime: z.ZodReadonly<z.ZodString>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            failed: "failed";
+            successful: "successful";
+        }>>;
+    }, z.core.$strip>>>>;
+    password_created: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+    restricted: z.ZodOptional<z.ZodBoolean>;
+    ssh_keys: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodString>>>;
+    tfa_enabled: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+    username: z.ZodString;
+    verified_phone_number: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:477](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L477)_
+
+### `addedPostUserWritableSchema`
+
+A user on your account. Unrestricted users can log in and access information about your account, while restricted users may only access entities or perform actions they've been granted access to.
+
+```ts
+z.ZodObject<{
+    email: z.ZodEmail;
+    restricted: z.ZodOptional<z.ZodBoolean>;
+    username: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2085](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2085)_
+
+### `agreementsSchema`
+
+Acknowledgment status for agreements on your account. When acknowledging any agreements, set them to `true` and omit any remainders.
+
+```ts
+z.ZodObject<{
+    billing_agreement: z.ZodBoolean;
+    eu_model: z.ZodBoolean;
+    master_service_agreement: z.ZodBoolean;
+    privacy_policy: z.ZodBoolean;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:494](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L494)_
+
+### `betaProgramEnrolledSchema`
+
+An object representing an enrolled Beta program for your account.
+
+```ts
+z.ZodObject<{
+    description: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    ended: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    enrolled: z.ZodReadonly<z.ZodString>;
+    id: z.ZodString;
+    label: z.ZodReadonly<z.ZodString>;
+    started: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:504](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L504)_
+
+### `betaProgramEnrolledWritableSchema`
+
+An object representing an enrolled Beta program for your account.
+
+```ts
+z.ZodObject<{
+    id: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2094](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2094)_
+
+### `childAccountSchema`
+
+Child account object.
+
+```ts
+z.ZodObject<{
+    active_since: z.ZodReadonly<z.ZodString>;
+    address_1: z.ZodString;
+    address_2: z.ZodString;
+    balance: z.ZodReadonly<z.ZodNumber>;
+    balance_uninvoiced: z.ZodReadonly<z.ZodNumber>;
+    billing_source: z.ZodReadonly<z.ZodEnum<{
+        external: "external";
+    }>>;
+    capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    city: z.ZodString;
+    company: z.ZodString;
+    country: z.ZodString;
+    credit_card: z.ZodReadonly<z.ZodObject<{
+        expiry: z.ZodString;
+        last_four: z.ZodString;
+    }, z.core.$strip>>;
+    email: z.ZodString;
+    euuid: z.ZodReadonly<z.ZodString>;
+    first_name: z.ZodString;
+    last_name: z.ZodString;
+    phone: z.ZodString;
+    state: z.ZodString;
+    tax_id: z.ZodString;
+    zip: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:516](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L516)_
+
+### `childAccountWritableSchema`
+
+Child account object.
+
+```ts
+z.ZodObject<{
+    address_1: z.ZodString;
+    address_2: z.ZodString;
+    city: z.ZodString;
+    company: z.ZodString;
+    country: z.ZodString;
+    email: z.ZodString;
+    first_name: z.ZodString;
+    last_name: z.ZodString;
+    phone: z.ZodString;
+    state: z.ZodString;
+    tax_id: z.ZodString;
+    zip: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2101](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2101)_
+
+### `creditCardDataSchema`
+
+Credit card
+
+Credit card information.
+
+```ts
+z.ZodObject<{
+    card_type: z.ZodReadonly<z.ZodString>;
+    expiry: z.ZodReadonly<z.ZodString>;
+    last_four: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:556](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L556)_
+
+### `creditCardSchema`
+
+An object representing the credit card information you have on file with Linode to make Payments against your Account.
+
+```ts
+z.ZodObject<{
+    card_number: z.ZodString;
+    cvv: z.ZodString;
+    expiry_month: z.ZodInt;
+    expiry_year: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:544](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L544)_
+
+### `deleteClientResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3805](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3805)_
+
+### `deleteEntityTransferResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2884](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2884)_
+
+### `deletePaymentMethodResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3981](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3981)_
+
+### `deleteServiceTransferResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4230](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4230)_
+
+### `deleteUserResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4475](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4475)_
+
+### `entitiesSchema`
+
+A collection of the entities to include in this transfer request, separated by type.
+
+```ts
+z.ZodObject<{
+    linodes: z.ZodArray<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:580](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L580)_
+
+### `entityTransferSchema`
+
+An object representing an Entity Transfer.
+
+```ts
+z.ZodObject<{
+    created: z.ZodString;
+    entities: z.ZodObject<{
+        linodes: z.ZodArray<z.ZodInt>;
+    }, z.core.$strip>;
+    expiry: z.ZodString;
+    is_sender: z.ZodBoolean;
+    status: z.ZodEnum<{
+        accepted: "accepted";
+        canceled: "canceled";
+        completed: "completed";
+        failed: "failed";
+        pending: "pending";
+        stale: "stale";
+    }>;
+    token: z.ZodUUID;
+    updated: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:587](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L587)_
+
+### `eventIdPath214Cd042Schema`
+
+The ID of the Event to designate as seen.
+
+```ts
+z.ZodInt
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2353](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2353)_
+
+### `eventIdPath39255FcfSchema`
+
+The ID of the Event.
+
+```ts
+z.ZodInt
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2358](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2358)_
+
+### `eventSchema`
+
+A specific event object. An event is an action taken against an entity related to your account. For example, if you boot a Linode, the system creates an event. The events returned depend on your user grants.
+
+```ts
+z.ZodObject<{
+    action: z.ZodReadonly<z.ZodEnum<{
+        account_agreement_eu_model: "account_agreement_eu_model";
+        account_promo_apply: "account_promo_apply";
+        account_settings_update: "account_settings_update";
+        account_update: "account_update";
+        backups_cancel: "backups_cancel";
+        backups_enable: "backups_enable";
+        backups_restore: "backups_restore";
+        community_like: "community_like";
+        community_mention: "community_mention";
+        community_question_reply: "community_question_reply";
+        credit_card_updated: "credit_card_updated";
+        database_backup_create: "database_backup_create";
+        database_backup_delete: "database_backup_delete";
+        database_backup_restore: "database_backup_restore";
+        database_create: "database_create";
+        database_create_failed: "database_create_failed";
+        database_credentials_reset: "database_credentials_reset";
+        database_delete: "database_delete";
+        database_low_disk_space: "database_low_disk_space";
+        database_migrate: "database_migrate";
+        database_resize: "database_resize";
+        database_resize_create: "database_resize_create";
+        database_resume: "database_resume";
+        database_scale: "database_scale";
+        database_suspend: "database_suspend";
+        database_update: "database_update";
+        database_update_failed: "database_update_failed";
+        database_upgrade: "database_upgrade";
+        disk_create: "disk_create";
+        disk_delete: "disk_delete";
+        disk_duplicate: "disk_duplicate";
+        disk_imagize: "disk_imagize";
+        disk_resize: "disk_resize";
+        disk_update: "disk_update";
+        dns_record_create: "dns_record_create";
+        dns_record_delete: "dns_record_delete";
+        dns_record_update: "dns_record_update";
+        dns_zone_create: "dns_zone_create";
+        dns_zone_delete: "dns_zone_delete";
+        dns_zone_import: "dns_zone_import";
+        dns_zone_update: "dns_zone_update";
+        entity_transfer_accept: "entity_transfer_accept";
+        entity_transfer_accept_recipient: "entity_transfer_accept_recipient";
+        entity_transfer_cancel: "entity_transfer_cancel";
+        entity_transfer_create: "entity_transfer_create";
+        entity_transfer_fail: "entity_transfer_fail";
+        entity_transfer_stale: "entity_transfer_stale";
+        firewall_apply: "firewall_apply";
+        firewall_create: "firewall_create";
+        firewall_delete: "firewall_delete";
+        firewall_device_add: "firewall_device_add";
+        firewall_device_remove: "firewall_device_remove";
+        firewall_disable: "firewall_disable";
+        firewall_enable: "firewall_enable";
+        firewall_rules_update: "firewall_rules_update";
+        firewall_ruleset_create: "firewall_ruleset_create";
+        firewall_ruleset_delete: "firewall_ruleset_delete";
+        firewall_ruleset_firewall_update: "firewall_ruleset_firewall_update";
+        firewall_ruleset_update: "firewall_ruleset_update";
+        firewall_update: "firewall_update";
+        host_reboot: "host_reboot";
+        image_delete: "image_delete";
+        image_update: "image_update";
+        image_upload: "image_upload";
+        interface_create: "interface_create";
+        interface_delete: "interface_delete";
+        interface_update: "interface_update";
+        ipaddress_update: "ipaddress_update";
+        ipv6pool_add: "ipv6pool_add";
+        ipv6pool_delete: "ipv6pool_delete";
+        lassie_reboot: "lassie_reboot";
+        linode_addip: "linode_addip";
+        linode_boot: "linode_boot";
+        linode_clone: "linode_clone";
+        linode_config_create: "linode_config_create";
+        linode_config_delete: "linode_config_delete";
+        linode_config_update: "linode_config_update";
+        linode_create: "linode_create";
+        linode_delete: "linode_delete";
+        linode_deleteip: "linode_deleteip";
+        linode_kvmify: "linode_kvmify";
+        linode_migrate: "linode_migrate";
+        linode_migrate_datacenter: "linode_migrate_datacenter";
+        linode_migrate_datacenter_create: "linode_migrate_datacenter_create";
+        linode_mutate: "linode_mutate";
+        linode_mutate_create: "linode_mutate_create";
+        linode_poweroff_on: "linode_poweroff_on";
+        linode_reboot: "linode_reboot";
+        linode_rebuild: "linode_rebuild";
+        linode_resize: "linode_resize";
+        linode_resize_create: "linode_resize_create";
+        linode_resize_warm_create: "linode_resize_warm_create";
+        linode_shutdown: "linode_shutdown";
+        linode_snapshot: "linode_snapshot";
+        linode_update: "linode_update";
+        lish_boot: "lish_boot";
+        lke_cluster_create: "lke_cluster_create";
+        lke_cluster_delete: "lke_cluster_delete";
+        lke_cluster_recycle: "lke_cluster_recycle";
+        lke_cluster_regenerate: "lke_cluster_regenerate";
+        lke_cluster_update: "lke_cluster_update";
+        lke_control_plane_acl_create: "lke_control_plane_acl_create";
+        lke_control_plane_acl_delete: "lke_control_plane_acl_delete";
+        lke_control_plane_acl_update: "lke_control_plane_acl_update";
+        lke_kubeconfig_regenerate: "lke_kubeconfig_regenerate";
+        lke_node_create: "lke_node_create";
+        lke_node_delete: "lke_node_delete";
+        lke_node_recycle: "lke_node_recycle";
+        lke_pool_create: "lke_pool_create";
+        lke_pool_delete: "lke_pool_delete";
+        lke_pool_recycle: "lke_pool_recycle";
+        lke_token_rotate: "lke_token_rotate";
+        longviewclient_create: "longviewclient_create";
+        longviewclient_delete: "longviewclient_delete";
+        longviewclient_update: "longviewclient_update";
+        managed_disabled: "managed_disabled";
+        managed_enabled: "managed_enabled";
+        managed_service_create: "managed_service_create";
+        managed_service_delete: "managed_service_delete";
+        natgateway_add_address: "natgateway_add_address";
+        natgateway_create: "natgateway_create";
+        natgateway_delete: "natgateway_delete";
+        natgateway_remove_address: "natgateway_remove_address";
+        natgateway_update: "natgateway_update";
+        nodebalancer_config_create: "nodebalancer_config_create";
+        nodebalancer_config_delete: "nodebalancer_config_delete";
+        nodebalancer_config_update: "nodebalancer_config_update";
+        nodebalancer_create: "nodebalancer_create";
+        nodebalancer_delete: "nodebalancer_delete";
+        nodebalancer_node_create: "nodebalancer_node_create";
+        nodebalancer_node_delete: "nodebalancer_node_delete";
+        nodebalancer_node_update: "nodebalancer_node_update";
+        nodebalancer_update: "nodebalancer_update";
+        oauth_client_create: "oauth_client_create";
+        oauth_client_delete: "oauth_client_delete";
+        oauth_client_secret_reset: "oauth_client_secret_reset";
+        oauth_client_update: "oauth_client_update";
+        obj_access_key_create: "obj_access_key_create";
+        obj_access_key_delete: "obj_access_key_delete";
+        obj_access_key_update: "obj_access_key_update";
+        password_reset: "password_reset";
+        payment_method_add: "payment_method_add";
+        payment_submitted: "payment_submitted";
+        placement_group_assign: "placement_group_assign";
+        placement_group_became_compliant: "placement_group_became_compliant";
+        placement_group_became_non_compliant: "placement_group_became_non_compliant";
+        placement_group_create: "placement_group_create";
+        placement_group_delete: "placement_group_delete";
+        placement_group_unassign: "placement_group_unassign";
+        placement_group_update: "placement_group_update";
+        profile_update: "profile_update";
+        reserved_ip_assign: "reserved_ip_assign";
+        reserved_ip_create: "reserved_ip_create";
+        reserved_ip_delete: "reserved_ip_delete";
+        reserved_ip_unassign: "reserved_ip_unassign";
+        reserved_ip_update: "reserved_ip_update";
+        stackscript_create: "stackscript_create";
+        stackscript_delete: "stackscript_delete";
+        stackscript_publicize: "stackscript_publicize";
+        stackscript_revise: "stackscript_revise";
+        stackscript_update: "stackscript_update";
+        subnet_create: "subnet_create";
+        subnet_delete: "subnet_delete";
+        subnet_update: "subnet_update";
+        tag_create: "tag_create";
+        tag_delete: "tag_delete";
+        tag_update: "tag_update";
+        tax_id_invalid: "tax_id_invalid";
+        tax_id_valid: "tax_id_valid";
+        tfa_disabled: "tfa_disabled";
+        tfa_enabled: "tfa_enabled";
+        ticket_attachment_upload: "ticket_attachment_upload";
+        ticket_create: "ticket_create";
+        ticket_update: "ticket_update";
+        token_create: "token_create";
+        token_delete: "token_delete";
+        token_update: "token_update";
+        user_create: "user_create";
+        user_delete: "user_delete";
+        user_ssh_key_add: "user_ssh_key_add";
+        user_ssh_key_delete: "user_ssh_key_delete";
+        user_ssh_key_update: "user_ssh_key_update";
+        user_update: "user_update";
+        vlan_attach: "vlan_attach";
+        vlan_detach: "vlan_detach";
+        volume_attach: "volume_attach";
+        volume_clone: "volume_clone";
+        volume_create: "volume_create";
+        volume_delete: "volume_delete";
+        volume_detach: "volume_detach";
+        volume_migrate: "volume_migrate";
+        volume_migrate_scheduled: "volume_migrate_scheduled";
+        volume_resize: "volume_resize";
+        volume_update: "volume_update";
+        vpc_create: "vpc_create";
+        vpc_delete: "vpc_delete";
+        vpc_update: "vpc_update";
+    }>>;
+    created: z.ZodReadonly<z.ZodString>;
+    details: z.ZodReadonly<z.ZodObject<{
+        complete_time: z.ZodString;
+        description: z.ZodEnum<{
+            emergency: "emergency";
+            scheduled: "scheduled";
+        }>;
+        maintenance_policy_set: z.ZodString;
+        not_before: z.ZodString;
+        source: z.ZodEnum<{
+            platform: "platform";
+            user: "user";
+        }>;
+        start_time: z.ZodString;
+    }, z.core.$strip>>;
+    duration: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+    entity: z.ZodReadonly<z.ZodObject<{
+        cpc: z.ZodNullable<z.ZodInt>;
+        id: z.ZodInt;
+        label: z.ZodString;
+        node: z.ZodNullable<z.ZodString>;
+        pool: z.ZodNullable<z.ZodInt>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            account: "account";
+            backups: "backups";
+            community: "community";
+            database: "database";
+            disks: "disks";
+            domain: "domain";
+            entity_transfer: "entity_transfer";
+            firewall: "firewall";
+            image: "image";
+            ipaddress: "ipaddress";
+            linode: "linode";
+            lkecluster: "lkecluster";
+            loadbalancer: "loadbalancer";
+            longview: "longview";
+            managed_service: "managed_service";
+            nodebalancer: "nodebalancer";
+            oauth_client: "oauth_client";
+            placement_group: "placement_group";
+            profile: "profile";
+            stackscript: "stackscript";
+            subnet: "subnet";
+            tag: "tag";
+            ticket: "ticket";
+            token: "token";
+            user: "user";
+            user_ssh_key: "user_ssh_key";
+            volume: "volume";
+            vpc: "vpc";
+        }>>;
+        url: z.ZodString;
+    }, z.core.$strip>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    message: z.ZodNullable<z.ZodString>;
+    percent_complete: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    rate: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    read: z.ZodBoolean;
+    secondary_entity: z.ZodReadonly<z.ZodObject<{
+        id: z.ZodString;
+        label: z.ZodString;
+        type: z.ZodReadonly<z.ZodString>;
+        url: z.ZodString;
+    }, z.core.$strip>>;
+    seen: z.ZodReadonly<z.ZodBoolean>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        completed: "completed";
+        failed: "failed";
+        finished: "finished";
+        in_progress: "in_progress";
+        notification: "notification";
+        scheduled: "scheduled";
+        started: "started";
+    }>>;
+    time_remaining: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    username: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:617](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L617)_
+
+### `eventsSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        action: z.ZodReadonly<z.ZodEnum<{
+            account_agreement_eu_model: "account_agreement_eu_model";
+            account_promo_apply: "account_promo_apply";
+            account_settings_update: "account_settings_update";
+            account_update: "account_update";
+            backups_cancel: "backups_cancel";
+            backups_enable: "backups_enable";
+            backups_restore: "backups_restore";
+            community_like: "community_like";
+            community_mention: "community_mention";
+            community_question_reply: "community_question_reply";
+            credit_card_updated: "credit_card_updated";
+            database_backup_create: "database_backup_create";
+            database_backup_delete: "database_backup_delete";
+            database_backup_restore: "database_backup_restore";
+            database_create: "database_create";
+            database_create_failed: "database_create_failed";
+            database_credentials_reset: "database_credentials_reset";
+            database_delete: "database_delete";
+            database_low_disk_space: "database_low_disk_space";
+            database_migrate: "database_migrate";
+            database_resize: "database_resize";
+            database_resize_create: "database_resize_create";
+            database_resume: "database_resume";
+            database_scale: "database_scale";
+            database_suspend: "database_suspend";
+            database_update: "database_update";
+            database_update_failed: "database_update_failed";
+            database_upgrade: "database_upgrade";
+            disk_create: "disk_create";
+            disk_delete: "disk_delete";
+            disk_duplicate: "disk_duplicate";
+            disk_imagize: "disk_imagize";
+            disk_resize: "disk_resize";
+            disk_update: "disk_update";
+            dns_record_create: "dns_record_create";
+            dns_record_delete: "dns_record_delete";
+            dns_record_update: "dns_record_update";
+            dns_zone_create: "dns_zone_create";
+            dns_zone_delete: "dns_zone_delete";
+            dns_zone_import: "dns_zone_import";
+            dns_zone_update: "dns_zone_update";
+            entity_transfer_accept: "entity_transfer_accept";
+            entity_transfer_accept_recipient: "entity_transfer_accept_recipient";
+            entity_transfer_cancel: "entity_transfer_cancel";
+            entity_transfer_create: "entity_transfer_create";
+            entity_transfer_fail: "entity_transfer_fail";
+            entity_transfer_stale: "entity_transfer_stale";
+            firewall_apply: "firewall_apply";
+            firewall_create: "firewall_create";
+            firewall_delete: "firewall_delete";
+            firewall_device_add: "firewall_device_add";
+            firewall_device_remove: "firewall_device_remove";
+            firewall_disable: "firewall_disable";
+            firewall_enable: "firewall_enable";
+            firewall_rules_update: "firewall_rules_update";
+            firewall_ruleset_create: "firewall_ruleset_create";
+            firewall_ruleset_delete: "firewall_ruleset_delete";
+            firewall_ruleset_firewall_update: "firewall_ruleset_firewall_update";
+            firewall_ruleset_update: "firewall_ruleset_update";
+            firewall_update: "firewall_update";
+            host_reboot: "host_reboot";
+            image_delete: "image_delete";
+            image_update: "image_update";
+            image_upload: "image_upload";
+            interface_create: "interface_create";
+            interface_delete: "interface_delete";
+            interface_update: "interface_update";
+            ipaddress_update: "ipaddress_update";
+            ipv6pool_add: "ipv6pool_add";
+            ipv6pool_delete: "ipv6pool_delete";
+            lassie_reboot: "lassie_reboot";
+            linode_addip: "linode_addip";
+            linode_boot: "linode_boot";
+            linode_clone: "linode_clone";
+            linode_config_create: "linode_config_create";
+            linode_config_delete: "linode_config_delete";
+            linode_config_update: "linode_config_update";
+            linode_create: "linode_create";
+            linode_delete: "linode_delete";
+            linode_deleteip: "linode_deleteip";
+            linode_kvmify: "linode_kvmify";
+            linode_migrate: "linode_migrate";
+            linode_migrate_datacenter: "linode_migrate_datacenter";
+            linode_migrate_datacenter_create: "linode_migrate_datacenter_create";
+            linode_mutate: "linode_mutate";
+            linode_mutate_create: "linode_mutate_create";
+            linode_poweroff_on: "linode_poweroff_on";
+            linode_reboot: "linode_reboot";
+            linode_rebuild: "linode_rebuild";
+            linode_resize: "linode_resize";
+            linode_resize_create: "linode_resize_create";
+            linode_resize_warm_create: "linode_resize_warm_create";
+            linode_shutdown: "linode_shutdown";
+            linode_snapshot: "linode_snapshot";
+            linode_update: "linode_update";
+            lish_boot: "lish_boot";
+            lke_cluster_create: "lke_cluster_create";
+            lke_cluster_delete: "lke_cluster_delete";
+            lke_cluster_recycle: "lke_cluster_recycle";
+            lke_cluster_regenerate: "lke_cluster_regenerate";
+            lke_cluster_update: "lke_cluster_update";
+            lke_control_plane_acl_create: "lke_control_plane_acl_create";
+            lke_control_plane_acl_delete: "lke_control_plane_acl_delete";
+            lke_control_plane_acl_update: "lke_control_plane_acl_update";
+            lke_kubeconfig_regenerate: "lke_kubeconfig_regenerate";
+            lke_node_create: "lke_node_create";
+            lke_node_delete: "lke_node_delete";
+            lke_node_recycle: "lke_node_recycle";
+            lke_pool_create: "lke_pool_create";
+            lke_pool_delete: "lke_pool_delete";
+            lke_pool_recycle: "lke_pool_recycle";
+            lke_token_rotate: "lke_token_rotate";
+            longviewclient_create: "longviewclient_create";
+            longviewclient_delete: "longviewclient_delete";
+            longviewclient_update: "longviewclient_update";
+            managed_disabled: "managed_disabled";
+            managed_enabled: "managed_enabled";
+            managed_service_create: "managed_service_create";
+            managed_service_delete: "managed_service_delete";
+            natgateway_add_address: "natgateway_add_address";
+            natgateway_create: "natgateway_create";
+            natgateway_delete: "natgateway_delete";
+            natgateway_remove_address: "natgateway_remove_address";
+            natgateway_update: "natgateway_update";
+            nodebalancer_config_create: "nodebalancer_config_create";
+            nodebalancer_config_delete: "nodebalancer_config_delete";
+            nodebalancer_config_update: "nodebalancer_config_update";
+            nodebalancer_create: "nodebalancer_create";
+            nodebalancer_delete: "nodebalancer_delete";
+            nodebalancer_node_create: "nodebalancer_node_create";
+            nodebalancer_node_delete: "nodebalancer_node_delete";
+            nodebalancer_node_update: "nodebalancer_node_update";
+            nodebalancer_update: "nodebalancer_update";
+            oauth_client_create: "oauth_client_create";
+            oauth_client_delete: "oauth_client_delete";
+            oauth_client_secret_reset: "oauth_client_secret_reset";
+            oauth_client_update: "oauth_client_update";
+            obj_access_key_create: "obj_access_key_create";
+            obj_access_key_delete: "obj_access_key_delete";
+            obj_access_key_update: "obj_access_key_update";
+            password_reset: "password_reset";
+            payment_method_add: "payment_method_add";
+            payment_submitted: "payment_submitted";
+            placement_group_assign: "placement_group_assign";
+            placement_group_became_compliant: "placement_group_became_compliant";
+            placement_group_became_non_compliant: "placement_group_became_non_compliant";
+            placement_group_create: "placement_group_create";
+            placement_group_delete: "placement_group_delete";
+            placement_group_unassign: "placement_group_unassign";
+            placement_group_update: "placement_group_update";
+            profile_update: "profile_update";
+            reserved_ip_assign: "reserved_ip_assign";
+            reserved_ip_create: "reserved_ip_create";
+            reserved_ip_delete: "reserved_ip_delete";
+            reserved_ip_unassign: "reserved_ip_unassign";
+            reserved_ip_update: "reserved_ip_update";
+            stackscript_create: "stackscript_create";
+            stackscript_delete: "stackscript_delete";
+            stackscript_publicize: "stackscript_publicize";
+            stackscript_revise: "stackscript_revise";
+            stackscript_update: "stackscript_update";
+            subnet_create: "subnet_create";
+            subnet_delete: "subnet_delete";
+            subnet_update: "subnet_update";
+            tag_create: "tag_create";
+            tag_delete: "tag_delete";
+            tag_update: "tag_update";
+            tax_id_invalid: "tax_id_invalid";
+            tax_id_valid: "tax_id_valid";
+            tfa_disabled: "tfa_disabled";
+            tfa_enabled: "tfa_enabled";
+            ticket_attachment_upload: "ticket_attachment_upload";
+            ticket_create: "ticket_create";
+            ticket_update: "ticket_update";
+            token_create: "token_create";
+            token_delete: "token_delete";
+            token_update: "token_update";
+            user_create: "user_create";
+            user_delete: "user_delete";
+            user_ssh_key_add: "user_ssh_key_add";
+            user_ssh_key_delete: "user_ssh_key_delete";
+            user_ssh_key_update: "user_ssh_key_update";
+            user_update: "user_update";
+            vlan_attach: "vlan_attach";
+            vlan_detach: "vlan_detach";
+            volume_attach: "volume_attach";
+            volume_clone: "volume_clone";
+            volume_create: "volume_create";
+            volume_delete: "volume_delete";
+            volume_detach: "volume_detach";
+            volume_migrate: "volume_migrate";
+            volume_migrate_scheduled: "volume_migrate_scheduled";
+            volume_resize: "volume_resize";
+            volume_update: "volume_update";
+            vpc_create: "vpc_create";
+            vpc_delete: "vpc_delete";
+            vpc_update: "vpc_update";
+        }>>;
+        created: z.ZodReadonly<z.ZodString>;
+        details: z.ZodReadonly<z.ZodObject<{
+            complete_time: z.ZodString;
+            description: z.ZodEnum<{
+                emergency: "emergency";
+                scheduled: "scheduled";
+            }>;
+            maintenance_policy_set: z.ZodString;
+            not_before: z.ZodString;
+            source: z.ZodEnum<{
+                platform: "platform";
+                user: "user";
+            }>;
+            start_time: z.ZodString;
+        }, z.core.$strip>>;
+        duration: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+        entity: z.ZodReadonly<z.ZodObject<{
+            cpc: z.ZodNullable<z.ZodInt>;
+            id: z.ZodInt;
+            label: z.ZodString;
+            node: z.ZodNullable<z.ZodString>;
+            pool: z.ZodNullable<z.ZodInt>;
+            type: z.ZodReadonly<z.ZodEnum<{
+                account: "account";
+                backups: "backups";
+                community: "community";
+                database: "database";
+                disks: "disks";
+                domain: "domain";
+                entity_transfer: "entity_transfer";
+                firewall: "firewall";
+                image: "image";
+                ipaddress: "ipaddress";
+                linode: "linode";
+                lkecluster: "lkecluster";
+                loadbalancer: "loadbalancer";
+                longview: "longview";
+                managed_service: "managed_service";
+                nodebalancer: "nodebalancer";
+                oauth_client: "oauth_client";
+                placement_group: "placement_group";
+                profile: "profile";
+                stackscript: "stackscript";
+                subnet: "subnet";
+                tag: "tag";
+                ticket: "ticket";
+                token: "token";
+                user: "user";
+                user_ssh_key: "user_ssh_key";
+                volume: "volume";
+                vpc: "vpc";
+            }>>;
+            url: z.ZodString;
+        }, z.core.$strip>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        message: z.ZodNullable<z.ZodString>;
+        percent_complete: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        rate: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        read: z.ZodBoolean;
+        secondary_entity: z.ZodReadonly<z.ZodObject<{
+            id: z.ZodString;
+            label: z.ZodString;
+            type: z.ZodReadonly<z.ZodString>;
+            url: z.ZodString;
+        }, z.core.$strip>>;
+        seen: z.ZodReadonly<z.ZodBoolean>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            completed: "completed";
+            failed: "failed";
+            finished: "finished";
+            in_progress: "in_progress";
+            notification: "notification";
+            scheduled: "scheduled";
+            started: "started";
+        }>>;
+        time_remaining: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        username: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:890](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L890)_
+
+### `eventsWritableSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        message: z.ZodNullable<z.ZodString>;
+        read: z.ZodBoolean;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2124](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2124)_
+
+### `eventWritableSchema`
+
+A specific event object. An event is an action taken against an entity related to your account. For example, if you boot a Linode, the system creates an event. The events returned depend on your user grants.
+
+```ts
+z.ZodObject<{
+    message: z.ZodNullable<z.ZodString>;
+    read: z.ZodBoolean;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2119](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2119)_
+
+### `getAccountAgreementsResponseSchema`
+
+Acknowledgment status for agreements on your account. When acknowledging any agreements, set them to `true` and omit any remainders.
+
+```ts
+z.ZodObject<{
+    billing_agreement: z.ZodBoolean;
+    eu_model: z.ZodBoolean;
+    master_service_agreement: z.ZodBoolean;
+    privacy_policy: z.ZodBoolean;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2601](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2601)_
+
+### `getAccountAvailabilityResponseSchema`
+
+Account Service Availability object.
+
+```ts
+z.ZodObject<{
+    available: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    region: z.ZodReadonly<z.ZodString>;
+    unavailable: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2649](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2649)_
+
+### `getAccountLoginResponseSchema`
+
+A previous successful login for a user.
+
+```ts
+z.ZodObject<{
+    datetime: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    ip: z.ZodReadonly<z.ZodString>;
+    restricted: z.ZodReadonly<z.ZodBoolean>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        failed: "failed";
+        successful: "successful";
+    }>>;
+    username: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3634](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3634)_
+
+### `getAccountLoginsResponseSchema`
+
+A collection of successful logins for all users on the account during the last 90 days.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        datetime: z.ZodReadonly<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        ip: z.ZodReadonly<z.ZodString>;
+        restricted: z.ZodReadonly<z.ZodBoolean>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            failed: "failed";
+            successful: "successful";
+        }>>;
+        username: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3613](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3613)_
+
+### `getAccountResponseSchema`
+
+Account object.
+
+```ts
+z.ZodObject<{
+    active_promotions: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        credit_monthly_cap: z.ZodString;
+        credit_remaining: z.ZodString;
+        description: z.ZodString;
+        expire_dt: z.ZodString;
+        image_url: z.ZodString;
+        service_type: z.ZodEnum<{
+            all: "all";
+            backup: "backup";
+            blockstorage: "blockstorage";
+            db_mysql: "db_mysql";
+            ip_v4: "ip_v4";
+            linode: "linode";
+            linode_disk: "linode_disk";
+            linode_memory: "linode_memory";
+            longview: "longview";
+            managed: "managed";
+            nodebalancer: "nodebalancer";
+            objectstorage: "objectstorage";
+            placement_group: "placement_group";
+            transfer_tx: "transfer_tx";
+        }>;
+        summary: z.ZodString;
+        this_month_credit_remaining: z.ZodString;
+    }, z.core.$strip>>>;
+    active_since: z.ZodReadonly<z.ZodString>;
+    address_1: z.ZodString;
+    address_2: z.ZodString;
+    balance: z.ZodReadonly<z.ZodNumber>;
+    balance_uninvoiced: z.ZodReadonly<z.ZodNumber>;
+    billing_source: z.ZodReadonly<z.ZodEnum<{
+        akamai: "akamai";
+        linode: "linode";
+    }>>;
+    capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    city: z.ZodString;
+    company: z.ZodString;
+    country: z.ZodString;
+    credit_card: z.ZodReadonly<z.ZodObject<{
+        expiry: z.ZodNullable<z.ZodString>;
+        last_four: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    email: z.ZodString;
+    euuid: z.ZodReadonly<z.ZodString>;
+    first_name: z.ZodString;
+    last_name: z.ZodString;
+    phone: z.ZodString;
+    state: z.ZodString;
+    tax_id: z.ZodString;
+    zip: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2442](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2442)_
+
+### `getAccountSettingsResponseSchema`
+
+Account Settings object.
+
+```ts
+z.ZodObject<{
+    backups_enabled: z.ZodBoolean;
+    interfaces_for_new_linodes: z.ZodEnum<{
+        legacy_config_default_but_linode_allowed: "legacy_config_default_but_linode_allowed";
+        legacy_config_only: "legacy_config_only";
+        linode_default_but_legacy_config_allowed: "linode_default_but_legacy_config_allowed";
+        linode_only: "linode_only";
+    }>;
+    longview_subscription: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    maintenance_policy: z.ZodEnum<{
+        "linode/migrate": "linode/migrate";
+        "linode/power_off_on": "linode/power_off_on";
+    }>;
+    managed: z.ZodReadonly<z.ZodBoolean>;
+    network_helper: z.ZodBoolean;
+    object_storage: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+        suspended: "suspended";
+    }>>>;
+    tfa_enforced: z.ZodBoolean;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4270](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4270)_
+
+### `getAvailabilityResponseSchema`
+
+List of regions and the services available in each.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        available: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+        region: z.ZodReadonly<z.ZodString>;
+        unavailable: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2631](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2631)_
+
+### `getBetaProgramResponseSchema`
+
+Specific information for the Beta program.
+
+```ts
+z.ZodObject<{
+    description: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    ended: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    greenlight_only: z.ZodReadonly<z.ZodBoolean>;
+    id: z.ZodString;
+    label: z.ZodReadonly<z.ZodString>;
+    more_info: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    started: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4808](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4808)_
+
+### `getBetaProgramsResponseSchema`
+
+Returns a paginated list of all available Beta programs.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        description: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        ended: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        greenlight_only: z.ZodReadonly<z.ZodBoolean>;
+        id: z.ZodString;
+        label: z.ZodReadonly<z.ZodString>;
+        more_info: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        started: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4786](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4786)_
+
+### `getChildAccountResponseSchema`
+
+Child account object.
+
+```ts
+z.ZodObject<{
+    active_since: z.ZodReadonly<z.ZodString>;
+    address_1: z.ZodString;
+    address_2: z.ZodString;
+    balance: z.ZodReadonly<z.ZodNumber>;
+    balance_uninvoiced: z.ZodReadonly<z.ZodNumber>;
+    billing_source: z.ZodReadonly<z.ZodEnum<{
+        external: "external";
+    }>>;
+    capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    city: z.ZodString;
+    company: z.ZodString;
+    country: z.ZodString;
+    credit_card: z.ZodReadonly<z.ZodObject<{
+        expiry: z.ZodString;
+        last_four: z.ZodString;
+    }, z.core.$strip>>;
+    email: z.ZodString;
+    euuid: z.ZodReadonly<z.ZodString>;
+    first_name: z.ZodString;
+    last_name: z.ZodString;
+    phone: z.ZodString;
+    state: z.ZodString;
+    tax_id: z.ZodString;
+    zip: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2761](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2761)_
+
+### `getChildAccountsResponseSchema`
+
+Returns child-level accounts.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        active_since: z.ZodReadonly<z.ZodString>;
+        address_1: z.ZodString;
+        address_2: z.ZodString;
+        balance: z.ZodReadonly<z.ZodNumber>;
+        balance_uninvoiced: z.ZodReadonly<z.ZodNumber>;
+        billing_source: z.ZodReadonly<z.ZodEnum<{
+            external: "external";
+        }>>;
+        capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+        city: z.ZodString;
+        company: z.ZodString;
+        country: z.ZodString;
+        credit_card: z.ZodReadonly<z.ZodObject<{
+            expiry: z.ZodString;
+            last_four: z.ZodString;
+        }, z.core.$strip>>;
+        email: z.ZodString;
+        euuid: z.ZodReadonly<z.ZodString>;
+        first_name: z.ZodString;
+        last_name: z.ZodString;
+        phone: z.ZodString;
+        state: z.ZodString;
+        tax_id: z.ZodString;
+        zip: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2724](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2724)_
+
+### `getClientResponseSchema`
+
+A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
+
+```ts
+z.ZodObject<{
+    id: z.ZodReadonly<z.ZodString>;
+    label: z.ZodString;
+    public: z.ZodDefault<z.ZodBoolean>;
+    redirect_uri: z.ZodString;
+    secret: z.ZodReadonly<z.ZodString>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+        suspended: "suspended";
+    }>>;
+    thumbnail_url: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3814](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3814)_
+
+### `getClientsResponseSchema`
+
+A paginated list of OAuth Clients.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodReadonly<z.ZodString>;
+        label: z.ZodString;
+        public: z.ZodDefault<z.ZodBoolean>;
+        redirect_uri: z.ZodString;
+        secret: z.ZodReadonly<z.ZodString>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            active: "active";
+            disabled: "disabled";
+            suspended: "suspended";
+        }>>;
+        thumbnail_url: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3745](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3745)_
+
+### `getClientThumbnailResponseSchema`
+
+The client's thumbnail.
+
+```ts
+z.ZodString
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3894](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3894)_
+
+### `getEnrolledBetaProgramResponseSchema`
+
+An object representing an enrolled Beta program for your account.
+
+```ts
+z.ZodObject<{
+    description: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    ended: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    enrolled: z.ZodReadonly<z.ZodString>;
+    id: z.ZodString;
+    label: z.ZodReadonly<z.ZodString>;
+    started: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2696](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2696)_
+
+### `getEnrolledBetaProgramsResponseSchema`
+
+Returns a paginated list of all enrolled Beta program objects for your account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        description: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        ended: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        enrolled: z.ZodReadonly<z.ZodString>;
+        id: z.ZodString;
+        label: z.ZodReadonly<z.ZodString>;
+        started: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2663](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2663)_
+
+### `getEntitiesResponseSchema`
+
+The entities you have access to.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodReadonly<z.ZodString>;
+        type: z.ZodEnum<{
+            database: "database";
+            domain: "domain";
+            firewall: "firewall";
+            image: "image";
+            linode: "linode";
+            lkecluster: "lkecluster";
+            longview: "longview";
+            nodebalancer: "nodebalancer";
+            stackscript: "stackscript";
+            volume: "volume";
+            vpc: "vpc";
+        }>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8553](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8553)_
+
+### `getEntityTransferResponseSchema`
+
+An object representing an Entity Transfer.
+
+```ts
+z.ZodObject<{
+    created: z.ZodString;
+    entities: z.ZodObject<{
+        linodes: z.ZodArray<z.ZodInt>;
+    }, z.core.$strip>;
+    expiry: z.ZodString;
+    is_sender: z.ZodBoolean;
+    status: z.ZodEnum<{
+        accepted: "accepted";
+        canceled: "canceled";
+        completed: "completed";
+        failed: "failed";
+        pending: "pending";
+        stale: "stale";
+    }>;
+    token: z.ZodUUID;
+    updated: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2893](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2893)_
+
+### `getEntityTransfersResponseSchema`
+
+Returns details on all entity transfers on your account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodString;
+        entities: z.ZodObject<{
+            linodes: z.ZodArray<z.ZodInt>;
+        }, z.core.$strip>;
+        expiry: z.ZodString;
+        is_sender: z.ZodBoolean;
+        status: z.ZodEnum<{
+            accepted: "accepted";
+            canceled: "canceled";
+            completed: "completed";
+            failed: "failed";
+            pending: "pending";
+            stale: "stale";
+        }>;
+        token: z.ZodUUID;
+        updated: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2825](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2825)_
+
+### `getEventResponseSchema`
+
+A specific event object. An event is an action taken against an entity related to your account. For example, if you boot a Linode, the system creates an event. The events returned depend on your user grants.
+
+```ts
+z.ZodObject<{
+    action: z.ZodReadonly<z.ZodEnum<{
+        account_agreement_eu_model: "account_agreement_eu_model";
+        account_promo_apply: "account_promo_apply";
+        account_settings_update: "account_settings_update";
+        account_update: "account_update";
+        backups_cancel: "backups_cancel";
+        backups_enable: "backups_enable";
+        backups_restore: "backups_restore";
+        community_like: "community_like";
+        community_mention: "community_mention";
+        community_question_reply: "community_question_reply";
+        credit_card_updated: "credit_card_updated";
+        database_backup_create: "database_backup_create";
+        database_backup_delete: "database_backup_delete";
+        database_backup_restore: "database_backup_restore";
+        database_create: "database_create";
+        database_create_failed: "database_create_failed";
+        database_credentials_reset: "database_credentials_reset";
+        database_delete: "database_delete";
+        database_low_disk_space: "database_low_disk_space";
+        database_migrate: "database_migrate";
+        database_resize: "database_resize";
+        database_resize_create: "database_resize_create";
+        database_resume: "database_resume";
+        database_scale: "database_scale";
+        database_suspend: "database_suspend";
+        database_update: "database_update";
+        database_update_failed: "database_update_failed";
+        database_upgrade: "database_upgrade";
+        disk_create: "disk_create";
+        disk_delete: "disk_delete";
+        disk_duplicate: "disk_duplicate";
+        disk_imagize: "disk_imagize";
+        disk_resize: "disk_resize";
+        disk_update: "disk_update";
+        dns_record_create: "dns_record_create";
+        dns_record_delete: "dns_record_delete";
+        dns_record_update: "dns_record_update";
+        dns_zone_create: "dns_zone_create";
+        dns_zone_delete: "dns_zone_delete";
+        dns_zone_import: "dns_zone_import";
+        dns_zone_update: "dns_zone_update";
+        entity_transfer_accept: "entity_transfer_accept";
+        entity_transfer_accept_recipient: "entity_transfer_accept_recipient";
+        entity_transfer_cancel: "entity_transfer_cancel";
+        entity_transfer_create: "entity_transfer_create";
+        entity_transfer_fail: "entity_transfer_fail";
+        entity_transfer_stale: "entity_transfer_stale";
+        firewall_apply: "firewall_apply";
+        firewall_create: "firewall_create";
+        firewall_delete: "firewall_delete";
+        firewall_device_add: "firewall_device_add";
+        firewall_device_remove: "firewall_device_remove";
+        firewall_disable: "firewall_disable";
+        firewall_enable: "firewall_enable";
+        firewall_rules_update: "firewall_rules_update";
+        firewall_ruleset_create: "firewall_ruleset_create";
+        firewall_ruleset_delete: "firewall_ruleset_delete";
+        firewall_ruleset_firewall_update: "firewall_ruleset_firewall_update";
+        firewall_ruleset_update: "firewall_ruleset_update";
+        firewall_update: "firewall_update";
+        host_reboot: "host_reboot";
+        image_delete: "image_delete";
+        image_update: "image_update";
+        image_upload: "image_upload";
+        interface_create: "interface_create";
+        interface_delete: "interface_delete";
+        interface_update: "interface_update";
+        ipaddress_update: "ipaddress_update";
+        ipv6pool_add: "ipv6pool_add";
+        ipv6pool_delete: "ipv6pool_delete";
+        lassie_reboot: "lassie_reboot";
+        linode_addip: "linode_addip";
+        linode_boot: "linode_boot";
+        linode_clone: "linode_clone";
+        linode_config_create: "linode_config_create";
+        linode_config_delete: "linode_config_delete";
+        linode_config_update: "linode_config_update";
+        linode_create: "linode_create";
+        linode_delete: "linode_delete";
+        linode_deleteip: "linode_deleteip";
+        linode_kvmify: "linode_kvmify";
+        linode_migrate: "linode_migrate";
+        linode_migrate_datacenter: "linode_migrate_datacenter";
+        linode_migrate_datacenter_create: "linode_migrate_datacenter_create";
+        linode_mutate: "linode_mutate";
+        linode_mutate_create: "linode_mutate_create";
+        linode_poweroff_on: "linode_poweroff_on";
+        linode_reboot: "linode_reboot";
+        linode_rebuild: "linode_rebuild";
+        linode_resize: "linode_resize";
+        linode_resize_create: "linode_resize_create";
+        linode_resize_warm_create: "linode_resize_warm_create";
+        linode_shutdown: "linode_shutdown";
+        linode_snapshot: "linode_snapshot";
+        linode_update: "linode_update";
+        lish_boot: "lish_boot";
+        lke_cluster_create: "lke_cluster_create";
+        lke_cluster_delete: "lke_cluster_delete";
+        lke_cluster_recycle: "lke_cluster_recycle";
+        lke_cluster_regenerate: "lke_cluster_regenerate";
+        lke_cluster_update: "lke_cluster_update";
+        lke_control_plane_acl_create: "lke_control_plane_acl_create";
+        lke_control_plane_acl_delete: "lke_control_plane_acl_delete";
+        lke_control_plane_acl_update: "lke_control_plane_acl_update";
+        lke_kubeconfig_regenerate: "lke_kubeconfig_regenerate";
+        lke_node_create: "lke_node_create";
+        lke_node_delete: "lke_node_delete";
+        lke_node_recycle: "lke_node_recycle";
+        lke_pool_create: "lke_pool_create";
+        lke_pool_delete: "lke_pool_delete";
+        lke_pool_recycle: "lke_pool_recycle";
+        lke_token_rotate: "lke_token_rotate";
+        longviewclient_create: "longviewclient_create";
+        longviewclient_delete: "longviewclient_delete";
+        longviewclient_update: "longviewclient_update";
+        managed_disabled: "managed_disabled";
+        managed_enabled: "managed_enabled";
+        managed_service_create: "managed_service_create";
+        managed_service_delete: "managed_service_delete";
+        natgateway_add_address: "natgateway_add_address";
+        natgateway_create: "natgateway_create";
+        natgateway_delete: "natgateway_delete";
+        natgateway_remove_address: "natgateway_remove_address";
+        natgateway_update: "natgateway_update";
+        nodebalancer_config_create: "nodebalancer_config_create";
+        nodebalancer_config_delete: "nodebalancer_config_delete";
+        nodebalancer_config_update: "nodebalancer_config_update";
+        nodebalancer_create: "nodebalancer_create";
+        nodebalancer_delete: "nodebalancer_delete";
+        nodebalancer_node_create: "nodebalancer_node_create";
+        nodebalancer_node_delete: "nodebalancer_node_delete";
+        nodebalancer_node_update: "nodebalancer_node_update";
+        nodebalancer_update: "nodebalancer_update";
+        oauth_client_create: "oauth_client_create";
+        oauth_client_delete: "oauth_client_delete";
+        oauth_client_secret_reset: "oauth_client_secret_reset";
+        oauth_client_update: "oauth_client_update";
+        obj_access_key_create: "obj_access_key_create";
+        obj_access_key_delete: "obj_access_key_delete";
+        obj_access_key_update: "obj_access_key_update";
+        password_reset: "password_reset";
+        payment_method_add: "payment_method_add";
+        payment_submitted: "payment_submitted";
+        placement_group_assign: "placement_group_assign";
+        placement_group_became_compliant: "placement_group_became_compliant";
+        placement_group_became_non_compliant: "placement_group_became_non_compliant";
+        placement_group_create: "placement_group_create";
+        placement_group_delete: "placement_group_delete";
+        placement_group_unassign: "placement_group_unassign";
+        placement_group_update: "placement_group_update";
+        profile_update: "profile_update";
+        reserved_ip_assign: "reserved_ip_assign";
+        reserved_ip_create: "reserved_ip_create";
+        reserved_ip_delete: "reserved_ip_delete";
+        reserved_ip_unassign: "reserved_ip_unassign";
+        reserved_ip_update: "reserved_ip_update";
+        stackscript_create: "stackscript_create";
+        stackscript_delete: "stackscript_delete";
+        stackscript_publicize: "stackscript_publicize";
+        stackscript_revise: "stackscript_revise";
+        stackscript_update: "stackscript_update";
+        subnet_create: "subnet_create";
+        subnet_delete: "subnet_delete";
+        subnet_update: "subnet_update";
+        tag_create: "tag_create";
+        tag_delete: "tag_delete";
+        tag_update: "tag_update";
+        tax_id_invalid: "tax_id_invalid";
+        tax_id_valid: "tax_id_valid";
+        tfa_disabled: "tfa_disabled";
+        tfa_enabled: "tfa_enabled";
+        ticket_attachment_upload: "ticket_attachment_upload";
+        ticket_create: "ticket_create";
+        ticket_update: "ticket_update";
+        token_create: "token_create";
+        token_delete: "token_delete";
+        token_update: "token_update";
+        user_create: "user_create";
+        user_delete: "user_delete";
+        user_ssh_key_add: "user_ssh_key_add";
+        user_ssh_key_delete: "user_ssh_key_delete";
+        user_ssh_key_update: "user_ssh_key_update";
+        user_update: "user_update";
+        vlan_attach: "vlan_attach";
+        vlan_detach: "vlan_detach";
+        volume_attach: "volume_attach";
+        volume_clone: "volume_clone";
+        volume_create: "volume_create";
+        volume_delete: "volume_delete";
+        volume_detach: "volume_detach";
+        volume_migrate: "volume_migrate";
+        volume_migrate_scheduled: "volume_migrate_scheduled";
+        volume_resize: "volume_resize";
+        volume_update: "volume_update";
+        vpc_create: "vpc_create";
+        vpc_delete: "vpc_delete";
+        vpc_update: "vpc_update";
+    }>>;
+    created: z.ZodReadonly<z.ZodString>;
+    details: z.ZodReadonly<z.ZodObject<{
+        complete_time: z.ZodString;
+        description: z.ZodEnum<{
+            emergency: "emergency";
+            scheduled: "scheduled";
+        }>;
+        maintenance_policy_set: z.ZodString;
+        not_before: z.ZodString;
+        source: z.ZodEnum<{
+            platform: "platform";
+            user: "user";
+        }>;
+        start_time: z.ZodString;
+    }, z.core.$strip>>;
+    duration: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+    entity: z.ZodReadonly<z.ZodObject<{
+        cpc: z.ZodNullable<z.ZodInt>;
+        id: z.ZodInt;
+        label: z.ZodString;
+        node: z.ZodNullable<z.ZodString>;
+        pool: z.ZodNullable<z.ZodInt>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            account: "account";
+            backups: "backups";
+            community: "community";
+            database: "database";
+            disks: "disks";
+            domain: "domain";
+            entity_transfer: "entity_transfer";
+            firewall: "firewall";
+            image: "image";
+            ipaddress: "ipaddress";
+            linode: "linode";
+            lkecluster: "lkecluster";
+            loadbalancer: "loadbalancer";
+            longview: "longview";
+            managed_service: "managed_service";
+            nodebalancer: "nodebalancer";
+            oauth_client: "oauth_client";
+            placement_group: "placement_group";
+            profile: "profile";
+            stackscript: "stackscript";
+            subnet: "subnet";
+            tag: "tag";
+            ticket: "ticket";
+            token: "token";
+            user: "user";
+            user_ssh_key: "user_ssh_key";
+            volume: "volume";
+            vpc: "vpc";
+        }>>;
+        url: z.ZodString;
+    }, z.core.$strip>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    message: z.ZodNullable<z.ZodString>;
+    percent_complete: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    rate: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    read: z.ZodBoolean;
+    secondary_entity: z.ZodReadonly<z.ZodObject<{
+        id: z.ZodString;
+        label: z.ZodString;
+        type: z.ZodReadonly<z.ZodString>;
+        url: z.ZodString;
+    }, z.core.$strip>>;
+    seen: z.ZodReadonly<z.ZodBoolean>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        completed: "completed";
+        failed: "failed";
+        finished: "finished";
+        in_progress: "in_progress";
+        notification: "notification";
+        scheduled: "scheduled";
+        started: "started";
+    }>>;
+    time_remaining: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    username: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3232](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3232)_
+
+### `getEventsResponseSchema`
+
+Returns a paginated list of Event objects from the last 90 days.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        action: z.ZodReadonly<z.ZodEnum<{
+            account_agreement_eu_model: "account_agreement_eu_model";
+            account_promo_apply: "account_promo_apply";
+            account_settings_update: "account_settings_update";
+            account_update: "account_update";
+            backups_cancel: "backups_cancel";
+            backups_enable: "backups_enable";
+            backups_restore: "backups_restore";
+            community_like: "community_like";
+            community_mention: "community_mention";
+            community_question_reply: "community_question_reply";
+            credit_card_updated: "credit_card_updated";
+            database_backup_create: "database_backup_create";
+            database_backup_delete: "database_backup_delete";
+            database_backup_restore: "database_backup_restore";
+            database_create: "database_create";
+            database_create_failed: "database_create_failed";
+            database_credentials_reset: "database_credentials_reset";
+            database_delete: "database_delete";
+            database_low_disk_space: "database_low_disk_space";
+            database_migrate: "database_migrate";
+            database_resize: "database_resize";
+            database_resize_create: "database_resize_create";
+            database_resume: "database_resume";
+            database_scale: "database_scale";
+            database_suspend: "database_suspend";
+            database_update: "database_update";
+            database_update_failed: "database_update_failed";
+            database_upgrade: "database_upgrade";
+            disk_create: "disk_create";
+            disk_delete: "disk_delete";
+            disk_duplicate: "disk_duplicate";
+            disk_imagize: "disk_imagize";
+            disk_resize: "disk_resize";
+            disk_update: "disk_update";
+            dns_record_create: "dns_record_create";
+            dns_record_delete: "dns_record_delete";
+            dns_record_update: "dns_record_update";
+            dns_zone_create: "dns_zone_create";
+            dns_zone_delete: "dns_zone_delete";
+            dns_zone_import: "dns_zone_import";
+            dns_zone_update: "dns_zone_update";
+            entity_transfer_accept: "entity_transfer_accept";
+            entity_transfer_accept_recipient: "entity_transfer_accept_recipient";
+            entity_transfer_cancel: "entity_transfer_cancel";
+            entity_transfer_create: "entity_transfer_create";
+            entity_transfer_fail: "entity_transfer_fail";
+            entity_transfer_stale: "entity_transfer_stale";
+            firewall_apply: "firewall_apply";
+            firewall_create: "firewall_create";
+            firewall_delete: "firewall_delete";
+            firewall_device_add: "firewall_device_add";
+            firewall_device_remove: "firewall_device_remove";
+            firewall_disable: "firewall_disable";
+            firewall_enable: "firewall_enable";
+            firewall_rules_update: "firewall_rules_update";
+            firewall_ruleset_create: "firewall_ruleset_create";
+            firewall_ruleset_delete: "firewall_ruleset_delete";
+            firewall_ruleset_firewall_update: "firewall_ruleset_firewall_update";
+            firewall_ruleset_update: "firewall_ruleset_update";
+            firewall_update: "firewall_update";
+            host_reboot: "host_reboot";
+            image_delete: "image_delete";
+            image_update: "image_update";
+            image_upload: "image_upload";
+            interface_create: "interface_create";
+            interface_delete: "interface_delete";
+            interface_update: "interface_update";
+            ipaddress_update: "ipaddress_update";
+            ipv6pool_add: "ipv6pool_add";
+            ipv6pool_delete: "ipv6pool_delete";
+            lassie_reboot: "lassie_reboot";
+            linode_addip: "linode_addip";
+            linode_boot: "linode_boot";
+            linode_clone: "linode_clone";
+            linode_config_create: "linode_config_create";
+            linode_config_delete: "linode_config_delete";
+            linode_config_update: "linode_config_update";
+            linode_create: "linode_create";
+            linode_delete: "linode_delete";
+            linode_deleteip: "linode_deleteip";
+            linode_kvmify: "linode_kvmify";
+            linode_migrate: "linode_migrate";
+            linode_migrate_datacenter: "linode_migrate_datacenter";
+            linode_migrate_datacenter_create: "linode_migrate_datacenter_create";
+            linode_mutate: "linode_mutate";
+            linode_mutate_create: "linode_mutate_create";
+            linode_poweroff_on: "linode_poweroff_on";
+            linode_reboot: "linode_reboot";
+            linode_rebuild: "linode_rebuild";
+            linode_resize: "linode_resize";
+            linode_resize_create: "linode_resize_create";
+            linode_resize_warm_create: "linode_resize_warm_create";
+            linode_shutdown: "linode_shutdown";
+            linode_snapshot: "linode_snapshot";
+            linode_update: "linode_update";
+            lish_boot: "lish_boot";
+            lke_cluster_create: "lke_cluster_create";
+            lke_cluster_delete: "lke_cluster_delete";
+            lke_cluster_recycle: "lke_cluster_recycle";
+            lke_cluster_regenerate: "lke_cluster_regenerate";
+            lke_cluster_update: "lke_cluster_update";
+            lke_control_plane_acl_create: "lke_control_plane_acl_create";
+            lke_control_plane_acl_delete: "lke_control_plane_acl_delete";
+            lke_control_plane_acl_update: "lke_control_plane_acl_update";
+            lke_kubeconfig_regenerate: "lke_kubeconfig_regenerate";
+            lke_node_create: "lke_node_create";
+            lke_node_delete: "lke_node_delete";
+            lke_node_recycle: "lke_node_recycle";
+            lke_pool_create: "lke_pool_create";
+            lke_pool_delete: "lke_pool_delete";
+            lke_pool_recycle: "lke_pool_recycle";
+            lke_token_rotate: "lke_token_rotate";
+            longviewclient_create: "longviewclient_create";
+            longviewclient_delete: "longviewclient_delete";
+            longviewclient_update: "longviewclient_update";
+            managed_disabled: "managed_disabled";
+            managed_enabled: "managed_enabled";
+            managed_service_create: "managed_service_create";
+            managed_service_delete: "managed_service_delete";
+            natgateway_add_address: "natgateway_add_address";
+            natgateway_create: "natgateway_create";
+            natgateway_delete: "natgateway_delete";
+            natgateway_remove_address: "natgateway_remove_address";
+            natgateway_update: "natgateway_update";
+            nodebalancer_config_create: "nodebalancer_config_create";
+            nodebalancer_config_delete: "nodebalancer_config_delete";
+            nodebalancer_config_update: "nodebalancer_config_update";
+            nodebalancer_create: "nodebalancer_create";
+            nodebalancer_delete: "nodebalancer_delete";
+            nodebalancer_node_create: "nodebalancer_node_create";
+            nodebalancer_node_delete: "nodebalancer_node_delete";
+            nodebalancer_node_update: "nodebalancer_node_update";
+            nodebalancer_update: "nodebalancer_update";
+            oauth_client_create: "oauth_client_create";
+            oauth_client_delete: "oauth_client_delete";
+            oauth_client_secret_reset: "oauth_client_secret_reset";
+            oauth_client_update: "oauth_client_update";
+            obj_access_key_create: "obj_access_key_create";
+            obj_access_key_delete: "obj_access_key_delete";
+            obj_access_key_update: "obj_access_key_update";
+            password_reset: "password_reset";
+            payment_method_add: "payment_method_add";
+            payment_submitted: "payment_submitted";
+            placement_group_assign: "placement_group_assign";
+            placement_group_became_compliant: "placement_group_became_compliant";
+            placement_group_became_non_compliant: "placement_group_became_non_compliant";
+            placement_group_create: "placement_group_create";
+            placement_group_delete: "placement_group_delete";
+            placement_group_unassign: "placement_group_unassign";
+            placement_group_update: "placement_group_update";
+            profile_update: "profile_update";
+            reserved_ip_assign: "reserved_ip_assign";
+            reserved_ip_create: "reserved_ip_create";
+            reserved_ip_delete: "reserved_ip_delete";
+            reserved_ip_unassign: "reserved_ip_unassign";
+            reserved_ip_update: "reserved_ip_update";
+            stackscript_create: "stackscript_create";
+            stackscript_delete: "stackscript_delete";
+            stackscript_publicize: "stackscript_publicize";
+            stackscript_revise: "stackscript_revise";
+            stackscript_update: "stackscript_update";
+            subnet_create: "subnet_create";
+            subnet_delete: "subnet_delete";
+            subnet_update: "subnet_update";
+            tag_create: "tag_create";
+            tag_delete: "tag_delete";
+            tag_update: "tag_update";
+            tax_id_invalid: "tax_id_invalid";
+            tax_id_valid: "tax_id_valid";
+            tfa_disabled: "tfa_disabled";
+            tfa_enabled: "tfa_enabled";
+            ticket_attachment_upload: "ticket_attachment_upload";
+            ticket_create: "ticket_create";
+            ticket_update: "ticket_update";
+            token_create: "token_create";
+            token_delete: "token_delete";
+            token_update: "token_update";
+            user_create: "user_create";
+            user_delete: "user_delete";
+            user_ssh_key_add: "user_ssh_key_add";
+            user_ssh_key_delete: "user_ssh_key_delete";
+            user_ssh_key_update: "user_ssh_key_update";
+            user_update: "user_update";
+            vlan_attach: "vlan_attach";
+            vlan_detach: "vlan_detach";
+            volume_attach: "volume_attach";
+            volume_clone: "volume_clone";
+            volume_create: "volume_create";
+            volume_delete: "volume_delete";
+            volume_detach: "volume_detach";
+            volume_migrate: "volume_migrate";
+            volume_migrate_scheduled: "volume_migrate_scheduled";
+            volume_resize: "volume_resize";
+            volume_update: "volume_update";
+            vpc_create: "vpc_create";
+            vpc_delete: "vpc_delete";
+            vpc_update: "vpc_update";
+        }>>;
+        created: z.ZodReadonly<z.ZodString>;
+        details: z.ZodReadonly<z.ZodObject<{
+            complete_time: z.ZodString;
+            description: z.ZodEnum<{
+                emergency: "emergency";
+                scheduled: "scheduled";
+            }>;
+            maintenance_policy_set: z.ZodString;
+            not_before: z.ZodString;
+            source: z.ZodEnum<{
+                platform: "platform";
+                user: "user";
+            }>;
+            start_time: z.ZodString;
+        }, z.core.$strip>>;
+        duration: z.ZodNullable<z.ZodReadonly<z.ZodNumber>>;
+        entity: z.ZodReadonly<z.ZodObject<{
+            cpc: z.ZodNullable<z.ZodInt>;
+            id: z.ZodInt;
+            label: z.ZodString;
+            node: z.ZodNullable<z.ZodString>;
+            pool: z.ZodNullable<z.ZodInt>;
+            type: z.ZodReadonly<z.ZodEnum<{
+                account: "account";
+                backups: "backups";
+                community: "community";
+                database: "database";
+                disks: "disks";
+                domain: "domain";
+                entity_transfer: "entity_transfer";
+                firewall: "firewall";
+                image: "image";
+                ipaddress: "ipaddress";
+                linode: "linode";
+                lkecluster: "lkecluster";
+                loadbalancer: "loadbalancer";
+                longview: "longview";
+                managed_service: "managed_service";
+                nodebalancer: "nodebalancer";
+                oauth_client: "oauth_client";
+                placement_group: "placement_group";
+                profile: "profile";
+                stackscript: "stackscript";
+                subnet: "subnet";
+                tag: "tag";
+                ticket: "ticket";
+                token: "token";
+                user: "user";
+                user_ssh_key: "user_ssh_key";
+                volume: "volume";
+                vpc: "vpc";
+            }>>;
+            url: z.ZodString;
+        }, z.core.$strip>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        message: z.ZodNullable<z.ZodString>;
+        percent_complete: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        rate: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        read: z.ZodBoolean;
+        secondary_entity: z.ZodReadonly<z.ZodObject<{
+            id: z.ZodString;
+            label: z.ZodString;
+            type: z.ZodReadonly<z.ZodString>;
+            url: z.ZodString;
+        }, z.core.$strip>>;
+        seen: z.ZodReadonly<z.ZodBoolean>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            completed: "completed";
+            failed: "failed";
+            finished: "finished";
+            in_progress: "in_progress";
+            notification: "notification";
+            scheduled: "scheduled";
+            started: "started";
+        }>>;
+        time_remaining: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        username: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2947](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2947)_
+
+### `getInvoiceItemsResponseSchema`
+
+A paginated list of InvoiceItem objects.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        amount: z.ZodReadonly<z.ZodNumber>;
+        from: z.ZodReadonly<z.ZodString>;
+        label: z.ZodReadonly<z.ZodString>;
+        quantity: z.ZodReadonly<z.ZodInt>;
+        region: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        tax: z.ZodReadonly<z.ZodNumber>;
+        to: z.ZodReadonly<z.ZodString>;
+        total: z.ZodReadonly<z.ZodNumber>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            hourly: "hourly";
+            misc: "misc";
+        }>>;
+        unit_price: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3592](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3592)_
+
+### `getInvoiceResponseSchema`
+
+Account Invoice object.
+
+```ts
+z.ZodObject<{
+    billing_source: z.ZodReadonly<z.ZodEnum<{
+        akamai: "akamai";
+        linode: "linode";
+    }>>;
+    date: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodReadonly<z.ZodString>;
+    subtotal: z.ZodReadonly<z.ZodNumber>;
+    tax: z.ZodReadonly<z.ZodNumber>;
+    tax_summary: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        name: z.ZodString;
+        tax: z.ZodNumber;
+    }, z.core.$strip>>>;
+    total: z.ZodReadonly<z.ZodNumber>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3566](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3566)_
+
+### `getInvoicesResponseSchema`
+
+Returns a paginated list of Invoice objects.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        billing_source: z.ZodReadonly<z.ZodEnum<{
+            akamai: "akamai";
+            linode: "linode";
+        }>>;
+        date: z.ZodReadonly<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodReadonly<z.ZodString>;
+        subtotal: z.ZodReadonly<z.ZodNumber>;
+        tax: z.ZodReadonly<z.ZodNumber>;
+        tax_summary: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            name: z.ZodString;
+            tax: z.ZodNumber;
+        }, z.core.$strip>>>;
+        total: z.ZodReadonly<z.ZodNumber>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3540](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3540)_
+
+### `getMaintenance200Schema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        complete_time: z.ZodNullable<z.ZodString>;
+        description: z.ZodEnum<{
+            emergency: "emergency";
+            scheduled: "scheduled";
+        }>;
+        entity: z.ZodObject<{
+            id: z.ZodNumber;
+            label: z.ZodString;
+            type: z.ZodString;
+            url: z.ZodString;
+        }, z.core.$strip>;
+        maintenance_policy_set: z.ZodString;
+        not_before: z.ZodString;
+        reason: z.ZodString;
+        source: z.ZodEnum<{
+            platform: "platform";
+            user: "user";
+        }>;
+        start_time: z.ZodNullable<z.ZodString>;
+        status: z.ZodEnum<{
+            canceled: "canceled";
+            completed: "completed";
+            in_progress: "in_progress";
+            pending: "pending";
+            scheduled: "scheduled";
+            started: "started";
+        }>;
+        type: z.ZodEnum<{
+            auto: "auto";
+            cold_migration: "cold_migration";
+            live_migration: "live_migration";
+            reboot: "reboot";
+            volume_migration: "volume_migration";
+            warm_migration: "warm_migration";
+        }>;
+        when: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1168](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1168)_
+
+### `getMaintenance200WritableSchema`
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        complete_time: z.ZodNullable<z.ZodString>;
+        description: z.ZodEnum<{
+            emergency: "emergency";
+            scheduled: "scheduled";
+        }>;
+        entity: z.ZodObject<{
+            id: z.ZodNumber;
+            label: z.ZodString;
+            type: z.ZodString;
+            url: z.ZodString;
+        }, z.core.$strip>;
+        maintenance_policy_set: z.ZodString;
+        not_before: z.ZodString;
+        reason: z.ZodString;
+        source: z.ZodEnum<{
+            platform: "platform";
+            user: "user";
+        }>;
+        start_time: z.ZodNullable<z.ZodString>;
+        status: z.ZodEnum<{
+            canceled: "canceled";
+            completed: "completed";
+            in_progress: "in_progress";
+            pending: "pending";
+            scheduled: "scheduled";
+            started: "started";
+        }>;
+        type: z.ZodEnum<{
+            auto: "auto";
+            cold_migration: "cold_migration";
+            live_migration: "live_migration";
+            reboot: "reboot";
+            volume_migration: "volume_migration";
+            warm_migration: "warm_migration";
+        }>;
+        when: z.ZodString;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2131](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2131)_
+
+### `getMaintenancePoliciesResponseSchema`
+
+Returns a paginated list of maintenance policy objects.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        description: z.ZodString;
+        is_default: z.ZodBoolean;
+        label: z.ZodString;
+        notification_period_sec: z.ZodInt;
+        slug: z.ZodString;
+        type: z.ZodEnum<{
+            migrate: "migrate";
+            power_off_on: "power_off_on";
+        }>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16640](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16640)_
+
+### `getMaintenanceResponseSchema`
+
+Returns a paginated list of Maintenance objects.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        complete_time: z.ZodNullable<z.ZodString>;
+        description: z.ZodEnum<{
+            emergency: "emergency";
+            scheduled: "scheduled";
+        }>;
+        entity: z.ZodObject<{
+            id: z.ZodNumber;
+            label: z.ZodString;
+            type: z.ZodString;
+            url: z.ZodString;
+        }, z.core.$strip>;
+        maintenance_policy_set: z.ZodString;
+        not_before: z.ZodString;
+        reason: z.ZodString;
+        source: z.ZodEnum<{
+            platform: "platform";
+            user: "user";
+        }>;
+        start_time: z.ZodNullable<z.ZodString>;
+        status: z.ZodEnum<{
+            canceled: "canceled";
+            completed: "completed";
+            in_progress: "in_progress";
+            pending: "pending";
+            scheduled: "scheduled";
+            started: "started";
+        }>;
+        type: z.ZodEnum<{
+            auto: "auto";
+            cold_migration: "cold_migration";
+            live_migration: "live_migration";
+            reboot: "reboot";
+            volume_migration: "volume_migration";
+            warm_migration: "warm_migration";
+        }>;
+        when: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3646](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3646)_
+
+### `getNotificationsResponseSchema`
+
+Returns a paginated list of notification objects.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        body: z.ZodNullable<z.ZodString>;
+        entity: z.ZodNullable<z.ZodObject<{
+            id: z.ZodNullable<z.ZodInt>;
+            label: z.ZodNullable<z.ZodString>;
+            type: z.ZodEnum<{
+                account: "account";
+                entity_transfer: "entity_transfer";
+                linode: "linode";
+                loadbalancers: "loadbalancers";
+                nodebalancer: "nodebalancer";
+                promotion: "promotion";
+                region: "region";
+                ticket: "ticket";
+                volume: "volume";
+            }>;
+            url: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>;
+        label: z.ZodString;
+        message: z.ZodString;
+        severity: z.ZodEnum<{
+            critical: "critical";
+            major: "major";
+            minor: "minor";
+        }>;
+        type: z.ZodEnum<{
+            maintenance: "maintenance";
+            maintenance_scheduled: "maintenance_scheduled";
+            migration_imminent: "migration_imminent";
+            migration_pending: "migration_pending";
+            migration_scheduled: "migration_scheduled";
+            notice: "notice";
+            outage: "outage";
+            payment_due: "payment_due";
+            promotion: "promotion";
+            reboot_scheduled: "reboot_scheduled";
+            security_reboot_maintenance_scheduled: "security_reboot_maintenance_scheduled";
+            tax_id_verifying: "tax_id_verifying";
+            ticket_abuse: "ticket_abuse";
+            ticket_important: "ticket_important";
+        }>;
+        until: z.ZodNullable<z.ZodString>;
+        when: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3687](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3687)_
+
+### `getPaymentMethodResponseSchema`
+
+Payment Method Response Object.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        data: z.ZodObject<{
+            card_type: z.ZodReadonly<z.ZodString>;
+            expiry: z.ZodReadonly<z.ZodString>;
+            last_four: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>;
+        id: z.ZodInt;
+        is_default: z.ZodBoolean;
+        type: z.ZodEnum<{
+            credit_card: "credit_card";
+        }>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        data: z.ZodObject<{
+            card_type: z.ZodReadonly<z.ZodString>;
+            expiry: z.ZodReadonly<z.ZodString>;
+            last_four: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>;
+        id: z.ZodInt;
+        is_default: z.ZodBoolean;
+        type: z.ZodEnum<{
+            google_pay: "google_pay";
+        }>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        data: z.ZodObject<{
+            email: z.ZodReadonly<z.ZodString>;
+            paypal_id: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>;
+        id: z.ZodInt;
+        is_default: z.ZodBoolean;
+        type: z.ZodEnum<{
+            paypal: "paypal";
+        }>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3990](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3990)_
+
+### `getPaymentMethodsResponseSchema`
+
+Returns a paginated list of Payment Method objects.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodUnion<readonly [
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodString>;
+            data: z.ZodObject<{
+                card_type: z.ZodReadonly<z.ZodString>;
+                expiry: z.ZodReadonly<z.ZodString>;
+                last_four: z.ZodReadonly<z.ZodString>;
+            }, z.core.$strip>;
+            id: z.ZodInt;
+            is_default: z.ZodBoolean;
+            type: z.ZodEnum<{
+                credit_card: "credit_card";
+            }>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodString>;
+            data: z.ZodObject<{
+                card_type: z.ZodReadonly<z.ZodString>;
+                expiry: z.ZodReadonly<z.ZodString>;
+                last_four: z.ZodReadonly<z.ZodString>;
+            }, z.core.$strip>;
+            id: z.ZodInt;
+            is_default: z.ZodBoolean;
+            type: z.ZodEnum<{
+                google_pay: "google_pay";
+            }>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodString>;
+            data: z.ZodObject<{
+                email: z.ZodReadonly<z.ZodString>;
+                paypal_id: z.ZodReadonly<z.ZodString>;
+            }, z.core.$strip>;
+            id: z.ZodInt;
+            is_default: z.ZodBoolean;
+            type: z.ZodEnum<{
+                paypal: "paypal";
+            }>;
+        }, z.core.$strip>
+    ]>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3915](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3915)_
+
+### `getPaymentResponseSchema`
+
+Payment object response.
+
+```ts
+z.ZodObject<{
+    date: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    usd: z.ZodReadonly<z.ZodNumber>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4122](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4122)_
+
+### `getPaymentsResponseSchema`
+
+Returns a paginated list of payment objects.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        date: z.ZodReadonly<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        usd: z.ZodReadonly<z.ZodNumber>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4060](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4060)_
+
+### `getServiceTransferResponseSchema`
+
+An object representing a Service Transfer.
+
+```ts
+z.ZodObject<{
+    created: z.ZodString;
+    entities: z.ZodObject<{
+        linodes: z.ZodArray<z.ZodInt>;
+    }, z.core.$strip>;
+    expiry: z.ZodString;
+    is_sender: z.ZodBoolean;
+    status: z.ZodEnum<{
+        accepted: "accepted";
+        canceled: "canceled";
+        completed: "completed";
+        failed: "failed";
+        pending: "pending";
+        stale: "stale";
+    }>;
+    token: z.ZodUUID;
+    updated: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4239](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4239)_
+
+### `getServiceTransfersResponseSchema`
+
+Returns all service transfers for this account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodString;
+        entities: z.ZodObject<{
+            linodes: z.ZodArray<z.ZodInt>;
+        }, z.core.$strip>;
+        expiry: z.ZodString;
+        is_sender: z.ZodBoolean;
+        status: z.ZodEnum<{
+            accepted: "accepted";
+            canceled: "canceled";
+            completed: "completed";
+            failed: "failed";
+            pending: "pending";
+            stale: "stale";
+        }>;
+        token: z.ZodUUID;
+        updated: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4171](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4171)_
+
+### `getTfaOptionalUsersResponseSchema`
+
+A list of users who can optionally use two-factor authentication (2FA).
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        url: z.ZodURL;
+        username: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodInt;
+    pages: z.ZodInt;
+    results: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4344](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4344)_
+
+### `getTransferResponseSchema`
+
+An object representing your network utilization for the current month, in Gigabytes.
+
+Certain Regions have separate utilization quotas and rates. For Region-specific network utilization data, see `region_transfers`.
+
+```ts
+z.ZodObject<{
+    billable: z.ZodReadonly<z.ZodInt>;
+    quota: z.ZodReadonly<z.ZodInt>;
+    region_transfers: z.ZodArray<z.ZodObject<{
+        billable: z.ZodReadonly<z.ZodInt>;
+        id: z.ZodString;
+        quota: z.ZodReadonly<z.ZodInt>;
+        used: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>;
+    used: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4374](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4374)_
+
+### `getUserGrantsResponseSchema`
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        database: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        domain: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        firewall: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        global: z.ZodObject<{
+            account_access: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+            add_databases: z.ZodBoolean;
+            add_domains: z.ZodBoolean;
+            add_firewalls: z.ZodBoolean;
+            add_images: z.ZodBoolean;
+            add_linodes: z.ZodBoolean;
+            add_longview: z.ZodBoolean;
+            add_nodebalancers: z.ZodBoolean;
+            add_stackscripts: z.ZodBoolean;
+            add_volumes: z.ZodBoolean;
+            add_vpcs: z.ZodBoolean;
+            cancel_account: z.ZodBoolean;
+            child_account_access: z.ZodNullable<z.ZodBoolean>;
+            longview_subscription: z.ZodBoolean;
+        }, z.core.$strip>;
+        image: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        linode: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        longview: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        nodebalancer: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        stackscript: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        volume: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        vpc: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>,
+    z.ZodVoid
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4561](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4561)_
+
+### `getUserResponseSchema`
+
+A user on your account. Unrestricted users can log in and access information about your account, while restricted users may only access entities or perform actions they've been granted access to.
+
+```ts
+z.ZodObject<{
+    email: z.ZodEmail;
+    last_login: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        login_datetime: z.ZodReadonly<z.ZodString>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            failed: "failed";
+            successful: "successful";
+        }>>;
+    }, z.core.$strip>>>;
+    password_created: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    restricted: z.ZodBoolean;
+    ssh_keys: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    tfa_enabled: z.ZodReadonly<z.ZodBoolean>;
+    tfa_enforced: z.ZodBoolean;
+    user_type: z.ZodReadonly<z.ZodEnum<{
+        child: "child";
+        default: "default";
+        delegate: "delegate";
+        parent: "parent";
+    }>>;
+    username: z.ZodString;
+    verified_phone_number: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4484](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4484)_
+
+### `getUsersResponseSchema`
+
+A paginated list of users.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodIntersection<z.ZodObject<{
+        email: z.ZodEmail;
+        last_login: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            login_datetime: z.ZodReadonly<z.ZodString>;
+            status: z.ZodReadonly<z.ZodEnum<{
+                failed: "failed";
+                successful: "successful";
+            }>>;
+        }, z.core.$strip>>>;
+        password_created: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        restricted: z.ZodBoolean;
+        ssh_keys: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+        tfa_enabled: z.ZodReadonly<z.ZodBoolean>;
+        tfa_enforced: z.ZodBoolean;
+        user_type: z.ZodReadonly<z.ZodEnum<{
+            child: "child";
+            default: "default";
+            delegate: "delegate";
+            parent: "parent";
+        }>>;
+        username: z.ZodString;
+        verified_phone_number: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>, z.ZodObject<{
+        user_type: z.ZodReadonly<z.ZodEnum<{
+            child: "child";
+            default: "default";
+            delegate: "delegate";
+            parent: "parent";
+        }>>;
+    }, z.core.$strip>>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4394](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4394)_
+
+### `grantsResponseSchema`
+
+```ts
+z.ZodObject<{
+    database: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    domain: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    firewall: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    global: z.ZodObject<{
+        account_access: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+        add_databases: z.ZodBoolean;
+        add_domains: z.ZodBoolean;
+        add_firewalls: z.ZodBoolean;
+        add_images: z.ZodBoolean;
+        add_linodes: z.ZodBoolean;
+        add_longview: z.ZodBoolean;
+        add_nodebalancers: z.ZodBoolean;
+        add_stackscripts: z.ZodBoolean;
+        add_volumes: z.ZodBoolean;
+        add_vpcs: z.ZodBoolean;
+        cancel_account: z.ZodBoolean;
+        child_account_access: z.ZodNullable<z.ZodBoolean>;
+        longview_subscription: z.ZodBoolean;
+    }, z.core.$strip>;
+    image: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    linode: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    longview: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    nodebalancer: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    stackscript: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    volume: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    vpc: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1236](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1236)_
+
+### `grantsResponseWritableSchema`
+
+```ts
+z.ZodObject<{
+    database: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    domain: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    firewall: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    global: z.ZodObject<{
+        account_access: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+        add_databases: z.ZodBoolean;
+        add_domains: z.ZodBoolean;
+        add_firewalls: z.ZodBoolean;
+        add_images: z.ZodBoolean;
+        add_linodes: z.ZodBoolean;
+        add_longview: z.ZodBoolean;
+        add_nodebalancers: z.ZodBoolean;
+        add_stackscripts: z.ZodBoolean;
+        add_volumes: z.ZodBoolean;
+        add_vpcs: z.ZodBoolean;
+        cancel_account: z.ZodBoolean;
+        child_account_access: z.ZodNullable<z.ZodBoolean>;
+        longview_subscription: z.ZodBoolean;
+    }, z.core.$strip>;
+    image: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    linode: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    longview: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    nodebalancer: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    stackscript: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    volume: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    vpc: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2174](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2174)_
+
+### `invoiceIdPathSchema`
+
+The ID of the Invoice.
+
+```ts
+z.ZodInt
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2363](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2363)_
+
+### `invoiceItemSchema`
+
+An InvoiceItem object.
+
+```ts
+z.ZodObject<{
+    amount: z.ZodReadonly<z.ZodNumber>;
+    from: z.ZodReadonly<z.ZodString>;
+    label: z.ZodReadonly<z.ZodString>;
+    quantity: z.ZodReadonly<z.ZodInt>;
+    region: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    tax: z.ZodReadonly<z.ZodNumber>;
+    to: z.ZodReadonly<z.ZodString>;
+    total: z.ZodReadonly<z.ZodNumber>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        hourly: "hourly";
+        misc: "misc";
+    }>>;
+    unit_price: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1330](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1330)_
+
+### `invoiceSchema`
+
+Account Invoice object.
+
+```ts
+z.ZodObject<{
+    billing_source: z.ZodReadonly<z.ZodEnum<{
+        akamai: "akamai";
+        linode: "linode";
+    }>>;
+    date: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodReadonly<z.ZodString>;
+    subtotal: z.ZodReadonly<z.ZodNumber>;
+    tax: z.ZodReadonly<z.ZodNumber>;
+    tax_summary: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        name: z.ZodString;
+        tax: z.ZodNumber;
+    }, z.core.$strip>>>;
+    total: z.ZodReadonly<z.ZodNumber>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1313](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1313)_
+
+### `invoiceWritableSchema`
+
+Account Invoice object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodNever>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2236](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2236)_
+
+### `loginSchema`
+
+A previous successful login for a user.
+
+```ts
+z.ZodObject<{
+    datetime: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    ip: z.ZodReadonly<z.ZodString>;
+    restricted: z.ZodReadonly<z.ZodBoolean>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        failed: "failed";
+        successful: "successful";
+    }>>;
+    username: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1359](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1359)_
+
+### `maintenanceSchema`
+
+Information about maintenance affecting an entity.
+
+```ts
+z.ZodObject<{
+    complete_time: z.ZodNullable<z.ZodString>;
+    description: z.ZodEnum<{
+        emergency: "emergency";
+        scheduled: "scheduled";
+    }>;
+    entity: z.ZodObject<{
+        id: z.ZodNumber;
+        label: z.ZodString;
+        type: z.ZodString;
+        url: z.ZodString;
+    }, z.core.$strip>;
+    maintenance_policy_set: z.ZodString;
+    not_before: z.ZodString;
+    reason: z.ZodString;
+    source: z.ZodEnum<{
+        platform: "platform";
+        user: "user";
+    }>;
+    start_time: z.ZodNullable<z.ZodString>;
+    status: z.ZodEnum<{
+        canceled: "canceled";
+        completed: "completed";
+        in_progress: "in_progress";
+        pending: "pending";
+        scheduled: "scheduled";
+        started: "started";
+    }>;
+    type: z.ZodEnum<{
+        auto: "auto";
+        cold_migration: "cold_migration";
+        live_migration: "live_migration";
+        reboot: "reboot";
+        volume_migration: "volume_migration";
+        warm_migration: "warm_migration";
+    }>;
+    when: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1371](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1371)_
+
+### `notificationSchema`
+
+An important, often time-sensitive item related to your account.
+
+```ts
+z.ZodObject<{
+    body: z.ZodNullable<z.ZodString>;
+    entity: z.ZodNullable<z.ZodObject<{
+        id: z.ZodNullable<z.ZodInt>;
+        label: z.ZodNullable<z.ZodString>;
+        type: z.ZodEnum<{
+            account: "account";
+            entity_transfer: "entity_transfer";
+            linode: "linode";
+            loadbalancers: "loadbalancers";
+            nodebalancer: "nodebalancer";
+            promotion: "promotion";
+            region: "region";
+            ticket: "ticket";
+            volume: "volume";
+        }>;
+        url: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    label: z.ZodString;
+    message: z.ZodString;
+    severity: z.ZodEnum<{
+        critical: "critical";
+        major: "major";
+        minor: "minor";
+    }>;
+    type: z.ZodEnum<{
+        maintenance: "maintenance";
+        maintenance_scheduled: "maintenance_scheduled";
+        migration_imminent: "migration_imminent";
+        migration_pending: "migration_pending";
+        migration_scheduled: "migration_scheduled";
+        notice: "notice";
+        outage: "outage";
+        payment_due: "payment_due";
+        promotion: "promotion";
+        reboot_scheduled: "reboot_scheduled";
+        security_reboot_maintenance_scheduled: "security_reboot_maintenance_scheduled";
+        tax_id_verifying: "tax_id_verifying";
+        ticket_abuse: "ticket_abuse";
+        ticket_important: "ticket_important";
+    }>;
+    until: z.ZodNullable<z.ZodString>;
+    when: z.ZodNullable<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1407](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1407)_
+
+### `paymentIdPathSchema`
+
+The ID of the Payment to look up.
+
+```ts
+z.ZodInt
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2388](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2388)_
+
+### `paymentMethodCreditCardSchema`
+
+Credit card
+
+A payment method backed by a credit card.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    data: z.ZodObject<{
+        card_type: z.ZodReadonly<z.ZodString>;
+        expiry: z.ZodReadonly<z.ZodString>;
+        last_four: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>;
+    id: z.ZodInt;
+    is_default: z.ZodBoolean;
+    type: z.ZodEnum<{
+        credit_card: "credit_card";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1536](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1536)_
+
+### `paymentMethodCreditCardWritableSchema`
+
+Credit card
+
+A payment method backed by a credit card.
+
+```ts
+z.ZodObject<{
+    data: z.ZodRecord<z.ZodString, z.ZodNever>;
+    id: z.ZodInt;
+    is_default: z.ZodBoolean;
+    type: z.ZodEnum<{
+        credit_card: "credit_card";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2276](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2276)_
+
+### `paymentMethodGooglePaySchema`
+
+Google Pay
+
+A payment method backed by Google Pay.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    data: z.ZodObject<{
+        card_type: z.ZodReadonly<z.ZodString>;
+        expiry: z.ZodReadonly<z.ZodString>;
+        last_four: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>;
+    id: z.ZodInt;
+    is_default: z.ZodBoolean;
+    type: z.ZodEnum<{
+        google_pay: "google_pay";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1553](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1553)_
+
+### `paymentMethodGooglePayWritableSchema`
+
+Google Pay
+
+A payment method backed by Google Pay.
+
+```ts
+z.ZodObject<{
+    data: z.ZodRecord<z.ZodString, z.ZodNever>;
+    id: z.ZodInt;
+    is_default: z.ZodBoolean;
+    type: z.ZodEnum<{
+        google_pay: "google_pay";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2288](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2288)_
+
+### `paymentMethodIdPath6078Bc7bSchema`
+
+The ID of the Payment Method to look up.
+
+```ts
+z.ZodInt
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2393](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2393)_
+
+### `paymentMethodIdPathFb39A844Schema`
+
+The ID of the Payment Method to make default.
+
+```ts
+z.ZodInt
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2398](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2398)_
+
+### `paymentMethodPaypalSchema`
+
+Paypal
+
+A payment method backed by a PayPal account.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    data: z.ZodObject<{
+        email: z.ZodReadonly<z.ZodString>;
+        paypal_id: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>;
+    id: z.ZodInt;
+    is_default: z.ZodBoolean;
+    type: z.ZodEnum<{
+        paypal: "paypal";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1570](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1570)_
+
+### `paymentMethodPaypalWritableSchema`
+
+Paypal
+
+A payment method backed by a PayPal account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodRecord<z.ZodString, z.ZodNever>;
+    id: z.ZodInt;
+    is_default: z.ZodBoolean;
+    type: z.ZodEnum<{
+        paypal: "paypal";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2300](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2300)_
+
+### `paymentMethodSchema`
+
+Payment Method Response Object.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        data: z.ZodObject<{
+            card_type: z.ZodReadonly<z.ZodString>;
+            expiry: z.ZodReadonly<z.ZodString>;
+            last_four: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>;
+        id: z.ZodInt;
+        is_default: z.ZodBoolean;
+        type: z.ZodEnum<{
+            credit_card: "credit_card";
+        }>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        data: z.ZodObject<{
+            card_type: z.ZodReadonly<z.ZodString>;
+            expiry: z.ZodReadonly<z.ZodString>;
+            last_four: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>;
+        id: z.ZodInt;
+        is_default: z.ZodBoolean;
+        type: z.ZodEnum<{
+            google_pay: "google_pay";
+        }>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        data: z.ZodObject<{
+            email: z.ZodReadonly<z.ZodString>;
+            paypal_id: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>;
+        id: z.ZodInt;
+        is_default: z.ZodBoolean;
+        type: z.ZodEnum<{
+            paypal: "paypal";
+        }>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1496](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1496)_
+
+### `paymentMethodWritableSchema`
+
+Payment Method Response Object.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        data: z.ZodRecord<z.ZodString, z.ZodNever>;
+        id: z.ZodInt;
+        is_default: z.ZodBoolean;
+        type: z.ZodEnum<{
+            credit_card: "credit_card";
+        }>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        data: z.ZodRecord<z.ZodString, z.ZodNever>;
+        id: z.ZodInt;
+        is_default: z.ZodBoolean;
+        type: z.ZodEnum<{
+            google_pay: "google_pay";
+        }>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        data: z.ZodRecord<z.ZodString, z.ZodNever>;
+        id: z.ZodInt;
+        is_default: z.ZodBoolean;
+        type: z.ZodEnum<{
+            paypal: "paypal";
+        }>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2250](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2250)_
+
+### `paymentSchema`
+
+Payment object response.
+
+```ts
+z.ZodObject<{
+    date: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    usd: z.ZodReadonly<z.ZodNumber>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1487](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1487)_
+
+### `paypalDataSchema`
+
+Paypal
+
+PayPal information.
+
+```ts
+z.ZodObject<{
+    email: z.ZodReadonly<z.ZodString>;
+    paypal_id: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1595](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1595)_
+
+### `paypalSchema`
+
+An object representing the staging of a Payment via PayPal.
+
+```ts
+z.ZodObject<{
+    cancel_url: z.ZodString;
+    redirect_url: z.ZodString;
+    usd: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1584](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1584)_
+
+### `postAcceptEntityTransferResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2919](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2919)_
+
+### `postAcceptServiceTransferResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4265](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4265)_
+
+### `postAccountAgreementsResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2621](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2621)_
+
+### `postBetaProgramResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2687](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2687)_
+
+### `postCancelAccount409Schema`
+
+```ts
+z.ZodObject<{
+    errors: z.ZodArray<z.ZodObject<{
+        reason: z.ZodString;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1608](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1608)_
+
+### `postCancelAccount504Schema`
+
+```ts
+z.ZodObject<{
+    errors: z.ZodArray<z.ZodObject<{
+        reason: z.ZodString;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1614](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1614)_
+
+### `postCancelAccountResponseSchema`
+
+Account canceled.
+
+```ts
+z.ZodObject<{
+    survey_link: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2712](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2712)_
+
+### `postChildAccountTokenResponseSchema`
+
+The token generated manually for a child account so its proxy user can access the API and CLI without going through an OAuth login.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    expiry: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    scopes: z.ZodReadonly<z.ZodString>;
+    token: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2793](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2793)_
+
+### `postClientResponseSchema`
+
+A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
+
+```ts
+z.ZodObject<{
+    id: z.ZodReadonly<z.ZodString>;
+    label: z.ZodString;
+    public: z.ZodDefault<z.ZodBoolean>;
+    redirect_uri: z.ZodString;
+    secret: z.ZodReadonly<z.ZodString>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+        suspended: "suspended";
+    }>>;
+    thumbnail_url: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3784](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3784)_
+
+### `postCreditCardResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2815](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2815)_
+
+### `postEnableAccountManagedResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4339](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4339)_
+
+### `postEntityTransferResponseSchema`
+
+An object representing an Entity Transfer.
+
+```ts
+z.ZodObject<{
+    created: z.ZodString;
+    entities: z.ZodObject<{
+        linodes: z.ZodArray<z.ZodInt>;
+    }, z.core.$strip>;
+    expiry: z.ZodString;
+    is_sender: z.ZodBoolean;
+    status: z.ZodEnum<{
+        accepted: "accepted";
+        canceled: "canceled";
+        completed: "completed";
+        failed: "failed";
+        pending: "pending";
+        stale: "stale";
+    }>;
+    token: z.ZodUUID;
+    updated: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2858](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2858)_
+
+### `postEventSeenResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3512](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3512)_
+
+### `postExecutePayPalPaymentResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4113](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4113)_
+
+### `postMakePaymentMethodDefaultResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4032](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4032)_
+
+### `postPaymentMethodResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3972](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3972)_
+
+### `postPaymentResponseSchema`
+
+Payment object response.
+
+```ts
+z.ZodObject<{
+    date: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    usd: z.ZodReadonly<z.ZodNumber>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4079](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4079)_
+
+### `postPayPalPaymentResponseSchema`
+
+PayPal Payment staged.
+
+```ts
+z.ZodObject<{
+    checkout_token: z.ZodReadonly<z.ZodString>;
+    payment_id: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4097](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4097)_
+
+### `postPromoCreditResponseSchema`
+
+Promotions generally offer a set amount of credit that can be used toward your Linode services, and the promotion expires after a specified date. As well, a monthly cap on the promotional offer is set.
+
+Simply put, a promotion offers a certain amount of credit  month, until either the expiration date is passed, or until the total promotional credit is used, whichever comes first.
+
+```ts
+z.ZodObject<{
+    credit_monthly_cap: z.ZodString;
+    credit_remaining: z.ZodString;
+    description: z.ZodString;
+    expire_dt: z.ZodString;
+    image_url: z.ZodString;
+    service_type: z.ZodEnum<{
+        all: "all";
+        backup: "backup";
+        blockstorage: "blockstorage";
+        db_mysql: "db_mysql";
+        ip_v4: "ip_v4";
+        linode: "linode";
+        linode_disk: "linode_disk";
+        linode_memory: "linode_memory";
+        longview: "longview";
+        managed: "managed";
+        nodebalancer: "nodebalancer";
+        objectstorage: "objectstorage";
+        placement_group: "placement_group";
+        transfer_tx: "transfer_tx";
+    }>;
+    summary: z.ZodString;
+    this_month_credit_remaining: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4137](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4137)_
+
+### `postResetClientSecretResponseSchema`
+
+A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
+
+```ts
+z.ZodObject<{
+    id: z.ZodReadonly<z.ZodString>;
+    label: z.ZodString;
+    public: z.ZodDefault<z.ZodBoolean>;
+    redirect_uri: z.ZodString;
+    secret: z.ZodReadonly<z.ZodString>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+        suspended: "suspended";
+    }>>;
+    thumbnail_url: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3873](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3873)_
+
+### `postServiceTransferResponseSchema`
+
+An object representing a Service Transfer.
+
+```ts
+z.ZodObject<{
+    created: z.ZodString;
+    entities: z.ZodObject<{
+        linodes: z.ZodArray<z.ZodInt>;
+    }, z.core.$strip>;
+    expiry: z.ZodString;
+    is_sender: z.ZodBoolean;
+    status: z.ZodEnum<{
+        accepted: "accepted";
+        canceled: "canceled";
+        completed: "completed";
+        failed: "failed";
+        pending: "pending";
+        stale: "stale";
+    }>;
+    token: z.ZodUUID;
+    updated: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4204](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4204)_
+
+### `postUserResponseSchema`
+
+A user on your account. Unrestricted users can log in and access information about your account, while restricted users may only access entities or perform actions they've been granted access to.
+
+```ts
+z.ZodObject<{
+    email: z.ZodEmail;
+    last_login: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        login_datetime: z.ZodReadonly<z.ZodString>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            failed: "failed";
+            successful: "successful";
+        }>>;
+    }, z.core.$strip>>>;
+    password_created: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    restricted: z.ZodBoolean;
+    ssh_keys: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    tfa_enabled: z.ZodReadonly<z.ZodBoolean>;
+    tfa_enforced: z.ZodBoolean;
+    user_type: z.ZodReadonly<z.ZodEnum<{
+        child: "child";
+        default: "default";
+        delegate: "delegate";
+        parent: "parent";
+    }>>;
+    username: z.ZodString;
+    verified_phone_number: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4447](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4447)_
+
+### `putAccountResponseSchema`
+
+Account object.
+
+```ts
+z.ZodObject<{
+    active_promotions: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        credit_monthly_cap: z.ZodString;
+        credit_remaining: z.ZodString;
+        description: z.ZodString;
+        expire_dt: z.ZodString;
+        image_url: z.ZodString;
+        service_type: z.ZodEnum<{
+            all: "all";
+            backup: "backup";
+            blockstorage: "blockstorage";
+            db_mysql: "db_mysql";
+            ip_v4: "ip_v4";
+            linode: "linode";
+            linode_disk: "linode_disk";
+            linode_memory: "linode_memory";
+            longview: "longview";
+            managed: "managed";
+            nodebalancer: "nodebalancer";
+            objectstorage: "objectstorage";
+            placement_group: "placement_group";
+            transfer_tx: "transfer_tx";
+        }>;
+        summary: z.ZodString;
+        this_month_credit_remaining: z.ZodString;
+    }, z.core.$strip>>>;
+    active_since: z.ZodReadonly<z.ZodString>;
+    address_1: z.ZodString;
+    address_2: z.ZodString;
+    balance: z.ZodReadonly<z.ZodNumber>;
+    balance_uninvoiced: z.ZodReadonly<z.ZodNumber>;
+    billing_source: z.ZodReadonly<z.ZodEnum<{
+        akamai: "akamai";
+        linode: "linode";
+    }>>;
+    capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    city: z.ZodString;
+    company: z.ZodString;
+    country: z.ZodString;
+    credit_card: z.ZodReadonly<z.ZodObject<{
+        expiry: z.ZodNullable<z.ZodString>;
+        last_four: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    email: z.ZodString;
+    euuid: z.ZodReadonly<z.ZodString>;
+    first_name: z.ZodString;
+    last_name: z.ZodString;
+    phone: z.ZodString;
+    state: z.ZodString;
+    tax_id: z.ZodString;
+    zip: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2548](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2548)_
+
+### `putAccountSettingsResponseSchema`
+
+Account Settings object.
+
+```ts
+z.ZodObject<{
+    backups_enabled: z.ZodBoolean;
+    interfaces_for_new_linodes: z.ZodEnum<{
+        legacy_config_default_but_linode_allowed: "legacy_config_default_but_linode_allowed";
+        legacy_config_only: "legacy_config_only";
+        linode_default_but_legacy_config_allowed: "linode_default_but_legacy_config_allowed";
+        linode_only: "linode_only";
+    }>;
+    longview_subscription: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    maintenance_policy: z.ZodEnum<{
+        "linode/migrate": "linode/migrate";
+        "linode/power_off_on": "linode/power_off_on";
+    }>;
+    managed: z.ZodReadonly<z.ZodBoolean>;
+    network_helper: z.ZodBoolean;
+    object_storage: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+        suspended: "suspended";
+    }>>>;
+    tfa_enforced: z.ZodBoolean;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4316](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4316)_
+
+### `putClientResponseSchema`
+
+A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
+
+```ts
+z.ZodObject<{
+    id: z.ZodReadonly<z.ZodString>;
+    label: z.ZodString;
+    public: z.ZodDefault<z.ZodBoolean>;
+    redirect_uri: z.ZodString;
+    secret: z.ZodReadonly<z.ZodString>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+        suspended: "suspended";
+    }>>;
+    thumbnail_url: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3852](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3852)_
+
+### `putClientThumbnailResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3905](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3905)_
+
+### `putTfaOptionalUsersResponseSchema`
+
+Optional 2FA users updated.
+
+```ts
+z.ZodObject<{
+    tfa_optional_users_count: z.ZodInt;
+    url: z.ZodURL;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4364](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4364)_
+
+### `putUserGrantsResponseSchema`
+
+Grants updated successfully.
+
+```ts
+z.ZodObject<{
+    database: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    domain: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    firewall: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    global: z.ZodObject<{
+        account_access: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+        add_databases: z.ZodBoolean;
+        add_domains: z.ZodBoolean;
+        add_firewalls: z.ZodBoolean;
+        add_images: z.ZodBoolean;
+        add_linodes: z.ZodBoolean;
+        add_longview: z.ZodBoolean;
+        add_nodebalancers: z.ZodBoolean;
+        add_stackscripts: z.ZodBoolean;
+        add_volumes: z.ZodBoolean;
+        add_vpcs: z.ZodBoolean;
+        cancel_account: z.ZodBoolean;
+        child_account_access: z.ZodNullable<z.ZodBoolean>;
+        longview_subscription: z.ZodBoolean;
+    }, z.core.$strip>;
+    image: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    linode: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    longview: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    nodebalancer: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    stackscript: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    volume: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+    vpc: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        permissions: z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4709](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4709)_
+
+### `putUserResponseSchema`
+
+A user on your account. Unrestricted users can log in and access information about your account, while restricted users may only access entities or perform actions they've been granted access to.
+
+```ts
+z.ZodObject<{
+    email: z.ZodEmail;
+    last_login: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        login_datetime: z.ZodReadonly<z.ZodString>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            failed: "failed";
+            successful: "successful";
+        }>>;
+    }, z.core.$strip>>>;
+    password_created: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    restricted: z.ZodBoolean;
+    ssh_keys: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    tfa_enabled: z.ZodReadonly<z.ZodBoolean>;
+    tfa_enforced: z.ZodBoolean;
+    user_type: z.ZodReadonly<z.ZodEnum<{
+        child: "child";
+        default: "default";
+        delegate: "delegate";
+        parent: "parent";
+    }>>;
+    username: z.ZodString;
+    verified_phone_number: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4536](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4536)_
+
+### `secretSchema`
+
+__Read-only__ The OAuth Client secret, used in the OAuth exchange.  This is returned as `&lt;REDACTED&gt;` except when an OAuth Client is created or its secret is reset.  This is a secret, and should not be shared or disclosed publicly.
+
+```ts
+z.ZodReadonly<z.ZodString>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1715](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1715)_
+
+### `serviceTransferSchema`
+
+An object representing a Service Transfer.
+
+```ts
+z.ZodObject<{
+    created: z.ZodString;
+    entities: z.ZodObject<{
+        linodes: z.ZodArray<z.ZodInt>;
+    }, z.core.$strip>;
+    expiry: z.ZodString;
+    is_sender: z.ZodBoolean;
+    status: z.ZodEnum<{
+        accepted: "accepted";
+        canceled: "canceled";
+        completed: "completed";
+        failed: "failed";
+        pending: "pending";
+        stale: "stale";
+    }>;
+    token: z.ZodUUID;
+    updated: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1720](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1720)_
+
+### `serviceTransferTokenSchema`
+
+The UUID of the service transfer. This value is sent in an email to the originator of the service transfer request.
+
+```ts
+z.ZodUUID
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2408](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2408)_
+
+### `transferSchema`
+
+An object representing your network utilization for the current month, in Gigabytes.
+
+Certain Regions have separate utilization quotas and rates. For Region-specific network utilization data, see `region_transfers`.
+
+```ts
+z.ZodObject<{
+    billable: z.ZodReadonly<z.ZodInt>;
+    quota: z.ZodReadonly<z.ZodInt>;
+    region_transfers: z.ZodArray<z.ZodObject<{
+        billable: z.ZodReadonly<z.ZodInt>;
+        id: z.ZodString;
+        quota: z.ZodReadonly<z.ZodInt>;
+        used: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>;
+    used: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1779](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1779)_
+
+### `transferWritableSchema`
+
+An object representing your network utilization for the current month, in Gigabytes.
+
+Certain Regions have separate utilization quotas and rates. For Region-specific network utilization data, see `region_transfers`.
+
+```ts
+z.ZodObject<{
+    region_transfers: z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2319](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2319)_
+
+### `usernamePathSchema`
+
+The username to look up.
+
+```ts
+z.ZodString
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2418](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2418)_
+
+### `usernameSchema`
+
+__Filterable__ The name of this user. This user needs to use this value to log in. It may also display alongside actions this user performs, including events or public StackScripts.
+
+```ts
+z.ZodString
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1830](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1830)_
+
+### `userSchema`
+
+A user on your account. Unrestricted users can log in and access information about your account, while restricted users may only access entities or perform actions they've been granted access to.
+
+```ts
+z.ZodObject<{
+    email: z.ZodEmail;
+    last_login: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        login_datetime: z.ZodReadonly<z.ZodString>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            failed: "failed";
+            successful: "successful";
+        }>>;
+    }, z.core.$strip>>>;
+    password_created: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    restricted: z.ZodBoolean;
+    ssh_keys: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    tfa_enabled: z.ZodReadonly<z.ZodBoolean>;
+    tfa_enforced: z.ZodBoolean;
+    user_type: z.ZodReadonly<z.ZodEnum<{
+        child: "child";
+        default: "default";
+        delegate: "delegate";
+        parent: "parent";
+    }>>;
+    username: z.ZodString;
+    verified_phone_number: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1794](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1794)_
+
+### `userTypeSchema`
+
+The type of user on an account. Mostly applies to the use of the parent and child accounts for Akamai partners functionality.
+
+```ts
+z.ZodObject<{
+    user_type: z.ZodReadonly<z.ZodEnum<{
+        child: "child";
+        default: "default";
+        delegate: "delegate";
+        parent: "parent";
+    }>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1818](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1818)_
+
+### `userWritableSchema`
+
+A user on your account. Unrestricted users can log in and access information about your account, while restricted users may only access entities or perform actions they've been granted access to.
+
+```ts
+z.ZodObject<{
+    email: z.ZodEmail;
+    restricted: z.ZodBoolean;
+    tfa_enforced: z.ZodBoolean;
+    username: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2328](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2328)_
+
+### `zPostAccountAgreementsBody`
+
+Acknowledgment status for agreements on your account. When acknowledging any agreements, set them to `true` and omit any remainders.
+
+```ts
+z.ZodObject<{
+    billing_agreement: z.ZodOptional<z.ZodBoolean>;
+    eu_model: z.ZodOptional<z.ZodBoolean>;
+    master_service_agreement: z.ZodOptional<z.ZodBoolean>;
+    privacy_policy: z.ZodOptional<z.ZodBoolean>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2611](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2611)_
+
+### `zPostBetaProgramBody`
+
+The unique identifier for the Beta program.
+
+```ts
+z.ZodObject<{
+    id: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2680](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2680)_
+
+### `zPostCancelAccountBody`
+
+```ts
+z.ZodObject<{
+    comments: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2705](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2705)_
+
+### `zPostClientBody`
+
+A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth client, a third-party developer may be given access to some or all of a user's account to deploy their application.
+
+```ts
+z.ZodObject<{
+    id: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    label: z.ZodString;
+    public: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+    redirect_uri: z.ZodString;
+    secret: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+        suspended: "suspended";
+    }>>>;
+    thumbnail_url: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3767](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3767)_
+
+### `zPostCreditCardBody`
+
+An object representing the credit card information you have on file with Linode to make Payments against your Account.
+
+```ts
+z.ZodObject<{
+    card_number: z.ZodString;
+    cvv: z.ZodString;
+    expiry_month: z.ZodInt;
+    expiry_year: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2805](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2805)_
+
+### `zPostEntityTransferBody`
+
+```ts
+z.ZodObject<{
+    entities: z.ZodObject<{
+        linodes: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2849](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2849)_
+
+### `zPostExecutePayPalPaymentBody`
+
+An object representing an execution of Payment to PayPal to capture the funds and credit your Linode Account.
+
+```ts
+z.ZodObject<{
+    payer_id: z.ZodString;
+    payment_id: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4105](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4105)_
+
+### `zPostPaymentBody`
+
+```ts
+z.ZodObject<{
+    payment_method_id: z.ZodOptional<z.ZodInt>;
+    usd: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4071](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4071)_
+
+### `zPostPaymentMethodBody`
+
+Payment method request object.
+
+```ts
+z.ZodObject<{
+    data: z.ZodObject<{
+        card_number: z.ZodString;
+        cvv: z.ZodString;
+        expiry_month: z.ZodInt;
+        expiry_year: z.ZodInt;
+    }, z.core.$strip>;
+    is_default: z.ZodBoolean;
+    type: z.ZodEnum<{
+        credit_card: "credit_card";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3958](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3958)_
+
+### `zPostPayPalPaymentBody`
+
+An object representing the staging of a Payment via PayPal.
+
+```ts
+z.ZodObject<{
+    cancel_url: z.ZodString;
+    redirect_url: z.ZodString;
+    usd: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4088](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4088)_
+
+### `zPostPromoCreditBody`
+
+```ts
+z.ZodObject<{
+    promo_code: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4128](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4128)_
+
+### `zPostServiceTransferBody`
+
+```ts
+z.ZodObject<{
+    entities: z.ZodObject<{
+        linodes: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4195](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4195)_
+
+### `zPostUserBody`
+
+A user on your account. Unrestricted users can log in and access information about your account, while restricted users may only access entities or perform actions they've been granted access to.
+
+```ts
+z.ZodObject<{
+    email: z.ZodEmail;
+    last_login: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        login_datetime: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            failed: "failed";
+            successful: "successful";
+        }>>>;
+    }, z.core.$strip>>>>;
+    password_created: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+    restricted: z.ZodOptional<z.ZodBoolean>;
+    ssh_keys: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodString>>>;
+    tfa_enabled: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+    username: z.ZodString;
+    verified_phone_number: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4430](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4430)_
+
+### `zPutAccountBody`
+
+Account object.
+
+```ts
+z.ZodObject<{
+    active_promotions: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        credit_monthly_cap: z.ZodOptional<z.ZodString>;
+        credit_remaining: z.ZodOptional<z.ZodString>;
+        description: z.ZodOptional<z.ZodString>;
+        expire_dt: z.ZodOptional<z.ZodString>;
+        image_url: z.ZodOptional<z.ZodString>;
+        service_type: z.ZodOptional<z.ZodEnum<{
+            all: "all";
+            backup: "backup";
+            blockstorage: "blockstorage";
+            db_mysql: "db_mysql";
+            ip_v4: "ip_v4";
+            linode: "linode";
+            linode_disk: "linode_disk";
+            linode_memory: "linode_memory";
+            longview: "longview";
+            managed: "managed";
+            nodebalancer: "nodebalancer";
+            objectstorage: "objectstorage";
+            placement_group: "placement_group";
+            transfer_tx: "transfer_tx";
+        }>>;
+        summary: z.ZodOptional<z.ZodString>;
+        this_month_credit_remaining: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>>>;
+    active_since: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    address_1: z.ZodOptional<z.ZodString>;
+    address_2: z.ZodOptional<z.ZodString>;
+    balance: z.ZodOptional<z.ZodReadonly<z.ZodNumber>>;
+    balance_uninvoiced: z.ZodOptional<z.ZodReadonly<z.ZodNumber>>;
+    billing_source: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+        akamai: "akamai";
+        linode: "linode";
+    }>>>;
+    capabilities: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodString>>>;
+    city: z.ZodOptional<z.ZodString>;
+    company: z.ZodOptional<z.ZodString>;
+    country: z.ZodOptional<z.ZodString>;
+    credit_card: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+        expiry: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        last_four: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>>>;
+    email: z.ZodOptional<z.ZodString>;
+    euuid: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    first_name: z.ZodOptional<z.ZodString>;
+    last_name: z.ZodOptional<z.ZodString>;
+    phone: z.ZodOptional<z.ZodString>;
+    state: z.ZodOptional<z.ZodString>;
+    tax_id: z.ZodOptional<z.ZodString>;
+    zip: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:2495](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L2495)_
+
+### `zPutAccountSettingsBody`
+
+Account Settings object.
+
+```ts
+z.ZodObject<{
+    backups_enabled: z.ZodOptional<z.ZodBoolean>;
+    interfaces_for_new_linodes: z.ZodOptional<z.ZodEnum<{
+        legacy_config_default_but_linode_allowed: "legacy_config_default_but_linode_allowed";
+        legacy_config_only: "legacy_config_only";
+        linode_default_but_legacy_config_allowed: "linode_default_but_legacy_config_allowed";
+        linode_only: "linode_only";
+    }>>;
+    longview_subscription: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+    maintenance_policy: z.ZodOptional<z.ZodEnum<{
+        "linode/migrate": "linode/migrate";
+        "linode/power_off_on": "linode/power_off_on";
+    }>>;
+    managed: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+    network_helper: z.ZodOptional<z.ZodBoolean>;
+    object_storage: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+        suspended: "suspended";
+    }>>>>;
+    tfa_enforced: z.ZodOptional<z.ZodBoolean>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4293](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4293)_
+
+### `zPutClientBody`
+
+A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth Client, a third-party developer may be given access to some, or all, of a user's account for the purposes of their application.
+
+```ts
+z.ZodObject<{
+    id: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    label: z.ZodOptional<z.ZodString>;
+    public: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+    redirect_uri: z.ZodOptional<z.ZodString>;
+    secret: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+        suspended: "suspended";
+    }>>>;
+    thumbnail_url: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3831](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3831)_
+
+### `zPutClientThumbnailBody`
+
+```ts
+z.ZodString
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:3896](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L3896)_
+
+### `zPutTfaOptionalUsersBody`
+
+The request data to modify which users can optionally use two-factor authentication (2FA) regardless of the account-level policy.
+
+```ts
+z.ZodObject<{
+    usernames: z.ZodArray<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4357](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4357)_
+
+### `zPutUserBody`
+
+A user on your account. Unrestricted users can log in and access information about your account, while restricted users may only access entities or perform actions they've been granted access to.
+
+```ts
+z.ZodObject<{
+    email: z.ZodOptional<z.ZodEmail>;
+    last_login: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        login_datetime: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+            failed: "failed";
+            successful: "successful";
+        }>>>;
+    }, z.core.$strip>>>>;
+    password_created: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+    restricted: z.ZodOptional<z.ZodBoolean>;
+    ssh_keys: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodString>>>;
+    tfa_enabled: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+    tfa_enforced: z.ZodOptional<z.ZodBoolean>;
+    user_type: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+        child: "child";
+        default: "default";
+        delegate: "delegate";
+        parent: "parent";
+    }>>>;
+    username: z.ZodOptional<z.ZodString>;
+    verified_phone_number: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4508](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4508)_
+
+### `zPutUserGrantsBody`
+
+```ts
+z.ZodObject<{
+    database: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodOptional<z.ZodInt>;
+        label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        permissions: z.ZodOptional<z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>>;
+    }, z.core.$strip>>>;
+    domain: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodOptional<z.ZodInt>;
+        label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        permissions: z.ZodOptional<z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>>;
+    }, z.core.$strip>>>;
+    firewall: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodOptional<z.ZodInt>;
+        label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        permissions: z.ZodOptional<z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>>;
+    }, z.core.$strip>>>;
+    global: z.ZodOptional<z.ZodObject<{
+        account_access: z.ZodOptional<z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>>;
+        add_databases: z.ZodOptional<z.ZodBoolean>;
+        add_domains: z.ZodOptional<z.ZodBoolean>;
+        add_firewalls: z.ZodOptional<z.ZodBoolean>;
+        add_images: z.ZodOptional<z.ZodBoolean>;
+        add_linodes: z.ZodOptional<z.ZodBoolean>;
+        add_longview: z.ZodOptional<z.ZodBoolean>;
+        add_nodebalancers: z.ZodOptional<z.ZodBoolean>;
+        add_stackscripts: z.ZodOptional<z.ZodBoolean>;
+        add_volumes: z.ZodOptional<z.ZodBoolean>;
+        add_vpcs: z.ZodOptional<z.ZodBoolean>;
+        cancel_account: z.ZodOptional<z.ZodBoolean>;
+        child_account_access: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+        longview_subscription: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>>;
+    image: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodOptional<z.ZodInt>;
+        label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        permissions: z.ZodOptional<z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>>;
+    }, z.core.$strip>>>;
+    linode: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodOptional<z.ZodInt>;
+        label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        permissions: z.ZodOptional<z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>>;
+    }, z.core.$strip>>>;
+    longview: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodOptional<z.ZodInt>;
+        label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        permissions: z.ZodOptional<z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>>;
+    }, z.core.$strip>>>;
+    nodebalancer: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodOptional<z.ZodInt>;
+        label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        permissions: z.ZodOptional<z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>>;
+    }, z.core.$strip>>>;
+    stackscript: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodOptional<z.ZodInt>;
+        label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        permissions: z.ZodOptional<z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>>;
+    }, z.core.$strip>>>;
+    volume: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodOptional<z.ZodInt>;
+        label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        permissions: z.ZodOptional<z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>>;
+    }, z.core.$strip>>>;
+    vpc: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodOptional<z.ZodInt>;
+        label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        permissions: z.ZodOptional<z.ZodEnum<{
+            read_only: "read_only";
+            read_write: "read_write";
+        }>>;
+    }, z.core.$strip>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4633](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4633)_

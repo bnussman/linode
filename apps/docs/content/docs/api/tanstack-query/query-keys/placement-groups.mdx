@@ -1,0 +1,50 @@
+---
+title: Placement Groups
+description: Query keys for Placement Groups API operations.
+---
+
+### `getPlacementGroupQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getPlacementGroupQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getPlacementGroupQueryKey({
+  path: {
+    groupId: 1
+  }
+}),
+});
+```
+
+
+### `getPlacementGroupsInfiniteQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getPlacementGroupsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getPlacementGroupsInfiniteQueryKey(),
+});
+```
+
+
+### `getPlacementGroupsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getPlacementGroupsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getPlacementGroupsQueryKey(),
+});
+```
+

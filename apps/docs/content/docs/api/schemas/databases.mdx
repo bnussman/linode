@@ -1,0 +1,3787 @@
+---
+title: Databases
+description: Zod schemas for Databases API operations.
+---
+
+### `deleteDatabasesMysqlInstanceResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5602](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5602)_
+
+### `deleteDatabasesPostgreSqlConnPoolResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7193](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7193)_
+
+### `deleteDatabasesPostgreSqlInstanceResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:6761](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L6761)_
+
+### `deleteDatabasesValkeyInstanceResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7823](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7823)_
+
+### `getDatabasesEngineResponseSchema`
+
+Managed Database engine object.
+
+```ts
+z.ZodObject<{
+    engine: z.ZodString;
+    id: z.ZodString;
+    version: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4849](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4849)_
+
+### `getDatabasesEnginesResponseSchema`
+
+Returns a paginated list of all available Managed Databases engines and versions.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        engine: z.ZodString;
+        id: z.ZodString;
+        version: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4826](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4826)_
+
+### `getDatabasesInstancesResponseSchema`
+
+Returns a paginated list of all accessible Managed Databases on your account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        allow_list: z.ZodArray<z.ZodString>;
+        available_restore_times: z.ZodNullable<z.ZodArray<z.ZodString>>;
+        cluster_size: z.ZodDefault<z.ZodUnion<readonly [
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>>;
+        created: z.ZodReadonly<z.ZodString>;
+        encrypted: z.ZodDefault<z.ZodReadonly<z.ZodBoolean>>;
+        engine: z.ZodReadonly<z.ZodEnum<{
+            mysql: "mysql";
+            postgresql: "postgresql";
+            valkey: "valkey";
+        }>>;
+        engine_config: z.ZodUnion<readonly [
+            z.ZodObject<{
+                binlog_retention_period: z.ZodInt;
+                mysql: z.ZodObject<{
+                    connect_timeout: z.ZodInt;
+                    default_time_zone: z.ZodString;
+                    group_concat_max_len: z.ZodInt;
+                    information_schema_stats_expiry: z.ZodInt;
+                    innodb_change_buffer_max_size: z.ZodDefault<z.ZodInt>;
+                    innodb_flush_neighbors: z.ZodDefault<z.ZodInt>;
+                    innodb_ft_min_token_size: z.ZodInt;
+                    innodb_ft_server_stopword_table: z.ZodNullable<z.ZodString>;
+                    innodb_lock_wait_timeout: z.ZodDefault<z.ZodInt>;
+                    innodb_log_buffer_size: z.ZodInt;
+                    innodb_online_alter_log_max_size: z.ZodInt;
+                    innodb_read_io_threads: z.ZodDefault<z.ZodInt>;
+                    innodb_rollback_on_timeout: z.ZodBoolean;
+                    innodb_thread_concurrency: z.ZodDefault<z.ZodInt>;
+                    innodb_write_io_threads: z.ZodDefault<z.ZodInt>;
+                    interactive_timeout: z.ZodInt;
+                    internal_tmp_mem_storage_engine: z.ZodEnum<{
+                        MEMORY: "MEMORY";
+                        TempTable: "TempTable";
+                    }>;
+                    max_allowed_packet: z.ZodDefault<z.ZodInt>;
+                    max_heap_table_size: z.ZodDefault<z.ZodInt>;
+                    net_buffer_length: z.ZodDefault<z.ZodInt>;
+                    net_read_timeout: z.ZodInt;
+                    net_write_timeout: z.ZodInt;
+                    sort_buffer_size: z.ZodDefault<z.ZodInt>;
+                    sql_mode: z.ZodDefault<z.ZodString>;
+                    sql_require_primary_key: z.ZodDefault<z.ZodBoolean>;
+                    tmp_table_size: z.ZodDefault<z.ZodInt>;
+                    wait_timeout: z.ZodInt;
+                }, z.core.$strip>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                pg: z.ZodObject<{
+                    autovacuum_analyze_scale_factor: z.ZodDefault<z.ZodNumber>;
+                    autovacuum_analyze_threshold: z.ZodDefault<z.ZodInt>;
+                    autovacuum_max_workers: z.ZodDefault<z.ZodInt>;
+                    autovacuum_naptime: z.ZodDefault<z.ZodInt>;
+                    autovacuum_vacuum_cost_delay: z.ZodDefault<z.ZodInt>;
+                    autovacuum_vacuum_cost_limit: z.ZodDefault<z.ZodInt>;
+                    autovacuum_vacuum_scale_factor: z.ZodDefault<z.ZodNumber>;
+                    autovacuum_vacuum_threshold: z.ZodDefault<z.ZodInt>;
+                    bgwriter_delay: z.ZodDefault<z.ZodInt>;
+                    bgwriter_flush_after: z.ZodDefault<z.ZodInt>;
+                    bgwriter_lru_maxpages: z.ZodDefault<z.ZodInt>;
+                    bgwriter_lru_multiplier: z.ZodDefault<z.ZodNumber>;
+                    deadlock_timeout: z.ZodInt;
+                    default_toast_compression: z.ZodDefault<z.ZodEnum<{
+                        lz4: "lz4";
+                        pglz: "pglz";
+                    }>>;
+                    idle_in_transaction_session_timeout: z.ZodInt;
+                    jit: z.ZodBoolean;
+                    max_files_per_process: z.ZodInt;
+                    max_locks_per_transaction: z.ZodInt;
+                    max_logical_replication_workers: z.ZodInt;
+                    max_parallel_workers: z.ZodInt;
+                    max_parallel_workers_per_gather: z.ZodInt;
+                    max_pred_locks_per_transaction: z.ZodInt;
+                    max_replication_slots: z.ZodInt;
+                    max_slot_wal_keep_size: z.ZodDefault<z.ZodInt>;
+                    max_stack_depth: z.ZodInt;
+                    max_standby_archive_delay: z.ZodInt;
+                    max_standby_streaming_delay: z.ZodInt;
+                    max_wal_senders: z.ZodInt;
+                    max_worker_processes: z.ZodInt;
+                    password_encryption: z.ZodDefault<z.ZodEnum<{
+                        md5: "md5";
+                        "scram-sha-256": "scram-sha-256";
+                    }>>;
+                    'pg_partman_bgw.interval': z.ZodInt;
+                    'pg_partman_bgw.role': z.ZodString;
+                    'pg_stat_monitor.pgsm_enable_query_plan': z.ZodBoolean;
+                    'pg_stat_monitor.pgsm_max_buckets': z.ZodInt;
+                    'pg_stat_statements.track': z.ZodDefault<z.ZodEnum<{
+                        all: "all";
+                        none: "none";
+                        top: "top";
+                    }>>;
+                    synchronous_replication: z.ZodEnum<{
+                        off: "off";
+                        quorum: "quorum";
+                    }>;
+                    temp_file_limit: z.ZodInt;
+                    timezone: z.ZodString;
+                    track_activity_query_size: z.ZodInt;
+                    track_commit_timestamp: z.ZodEnum<{
+                        off: "off";
+                        on: "on";
+                    }>;
+                    track_functions: z.ZodDefault<z.ZodEnum<{
+                        all: "all";
+                        none: "none";
+                        pl: "pl";
+                    }>>;
+                    track_io_timing: z.ZodDefault<z.ZodEnum<{
+                        off: "off";
+                        on: "on";
+                    }>>;
+                    wal_sender_timeout: z.ZodInt;
+                    wal_writer_delay: z.ZodDefault<z.ZodInt>;
+                }, z.core.$strip>;
+                pg_stat_monitor_enable: z.ZodDefault<z.ZodBoolean>;
+                pglookout: z.ZodObject<{
+                    max_failover_replication_time_lag: z.ZodDefault<z.ZodInt>;
+                }, z.core.$strip>;
+                shared_buffers_percentage: z.ZodNumber;
+                synchronous_replication: z.ZodEnum<{
+                    off: "off";
+                    quorum: "quorum";
+                }>;
+                work_mem: z.ZodInt;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                backup_hour: z.ZodInt;
+                backup_minute: z.ZodNullable<z.ZodInt>;
+                frequent_snapshots: z.ZodBoolean;
+                valkey_acl_channels_default: z.ZodString;
+                valkey_active_expire_effort: z.ZodDefault<z.ZodInt>;
+                valkey_activedefrag: z.ZodDefault<z.ZodBoolean>;
+                valkey_lfu_decay_time: z.ZodDefault<z.ZodInt>;
+                valkey_lfu_log_factor: z.ZodDefault<z.ZodInt>;
+                valkey_maxmemory_policy: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+                valkey_number_of_databases: z.ZodInt;
+                valkey_persistence: z.ZodDefault<z.ZodEnum<{
+                    off: "off";
+                    rdb: "rdb";
+                }>>;
+                valkey_pubsub_client_output_buffer_limit: z.ZodInt;
+                valkey_timeout: z.ZodDefault<z.ZodInt>;
+            }, z.core.$strip>
+        ]>;
+        fork: z.ZodObject<{
+            restore_time: z.ZodString;
+            source: z.ZodInt;
+        }, z.core.$strip>;
+        hosts: z.ZodReadonly<z.ZodObject<{
+            endpoints: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                address: z.ZodString;
+                port: z.ZodInt;
+                public_access: z.ZodBoolean;
+                role: z.ZodEnum<{
+                    primary: "primary";
+                    standby: "standby";
+                }>;
+            }, z.core.$strip>>>;
+            primary: z.ZodNullable<z.ZodString>;
+            standby: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        instance_uri: z.ZodReadonly<z.ZodString>;
+        label: z.ZodString;
+        members: z.ZodReadonly<z.ZodRecord<z.ZodString, z.ZodEnum<{
+            failover: "failover";
+            primary: "primary";
+        }>>>;
+        oldest_restore_time: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        platform: z.ZodReadonly<z.ZodEnum<{
+            "rdbms-default": "rdbms-default";
+            "rdbms-legacy": "rdbms-legacy";
+        }>>;
+        port: z.ZodReadonly<z.ZodInt>;
+        private_network: z.ZodNullable<z.ZodObject<{
+            public_access: z.ZodDefault<z.ZodBoolean>;
+            subnet_id: z.ZodInt;
+            vpc_id: z.ZodInt;
+        }, z.core.$strip>>;
+        region: z.ZodString;
+        ssl_connection: z.ZodReadonly<z.ZodBoolean>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            active: "active";
+            provisioning: "provisioning";
+            resizing: "resizing";
+            resuming: "resuming";
+            suspended: "suspended";
+            suspending: "suspending";
+            updating: "updating";
+        }>>;
+        total_disk_size_gb: z.ZodReadonly<z.ZodInt>;
+        type: z.ZodString;
+        updated: z.ZodReadonly<z.ZodString>;
+        updates: z.ZodObject<{
+            day_of_week: z.ZodInt;
+            duration: z.ZodDefault<z.ZodInt>;
+            frequency: z.ZodDefault<z.ZodEnum<{
+                weekly: "weekly";
+            }>>;
+            hour_of_day: z.ZodInt;
+            pending: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                deadline: z.ZodNullable<z.ZodString>;
+                description: z.ZodString;
+                planned_for: z.ZodNullable<z.ZodString>;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>;
+        used_disk_size_gb: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        version: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:4863](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L4863)_
+
+### `getDatabasesMysqlConfigResponseSchema`
+
+Available [advanced parameters](https://aiven.io/docs/products/mysql/reference/advanced-params) for a MySQL Managed Database.
+
+```ts
+z.ZodObject<{
+    binlog_retention_period: z.ZodObject<{
+        description: z.ZodString;
+        example: z.ZodInt;
+        maximum: z.ZodInt;
+        minimum: z.ZodInt;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodString;
+    }, z.core.$strip>;
+    mysql: z.ZodObject<{
+        connect_timeout: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        default_time_zone: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodString;
+            maxLength: z.ZodInt;
+            minLength: z.ZodInt;
+            pattern: z.ZodString;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        group_concat_max_len: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        information_schema_stats_expiry: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        innodb_change_buffer_max_size: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        innodb_flush_neighbors: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        innodb_ft_min_token_size: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        innodb_ft_server_stopword_table: z.ZodNullable<z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodString;
+            maxLength: z.ZodInt;
+            pattern: z.ZodString;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodArray<z.ZodString>;
+        }, z.core.$strip>>;
+        innodb_lock_wait_timeout: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        innodb_log_buffer_size: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        innodb_online_alter_log_max_size: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        innodb_read_io_threads: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        innodb_rollback_on_timeout: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodBoolean;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        innodb_thread_concurrency: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        innodb_write_io_threads: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        interactive_timeout: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        internal_tmp_mem_storage_engine: z.ZodObject<{
+            description: z.ZodString;
+            enum: z.ZodArray<z.ZodString>;
+            example: z.ZodString;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        max_allowed_packet: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        max_heap_table_size: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        net_buffer_length: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        net_read_timeout: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        net_write_timeout: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        sort_buffer_size: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        sql_mode: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodString;
+            maxLength: z.ZodInt;
+            pattern: z.ZodString;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        sql_require_primary_key: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodBoolean;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        tmp_table_size: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        wait_timeout: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5053](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5053)_
+
+### `getDatabasesMysqlInstanceCredentialsResponseSchema`
+
+Managed Database object for database credentials.
+
+```ts
+z.ZodObject<{
+    password: z.ZodReadonly<z.ZodString>;
+    username: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5880](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5880)_
+
+### `getDatabasesMysqlInstanceResponseSchema`
+
+Managed MySQL Databases object.
+
+```ts
+z.ZodObject<{
+    allow_list: z.ZodArray<z.ZodString>;
+    cluster_size: z.ZodDefault<z.ZodUnion<readonly [
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>
+    ]>>;
+    created: z.ZodReadonly<z.ZodString>;
+    encrypted: z.ZodDefault<z.ZodReadonly<z.ZodBoolean>>;
+    engine: z.ZodReadonly<z.ZodString>;
+    engine_config: z.ZodObject<{
+        binlog_retention_period: z.ZodInt;
+        mysql: z.ZodObject<{
+            connect_timeout: z.ZodInt;
+            default_time_zone: z.ZodString;
+            group_concat_max_len: z.ZodInt;
+            information_schema_stats_expiry: z.ZodInt;
+            innodb_change_buffer_max_size: z.ZodDefault<z.ZodInt>;
+            innodb_flush_neighbors: z.ZodDefault<z.ZodInt>;
+            innodb_ft_min_token_size: z.ZodInt;
+            innodb_ft_server_stopword_table: z.ZodNullable<z.ZodString>;
+            innodb_lock_wait_timeout: z.ZodDefault<z.ZodInt>;
+            innodb_log_buffer_size: z.ZodInt;
+            innodb_online_alter_log_max_size: z.ZodInt;
+            innodb_read_io_threads: z.ZodDefault<z.ZodInt>;
+            innodb_rollback_on_timeout: z.ZodBoolean;
+            innodb_thread_concurrency: z.ZodDefault<z.ZodInt>;
+            innodb_write_io_threads: z.ZodDefault<z.ZodInt>;
+            interactive_timeout: z.ZodInt;
+            internal_tmp_mem_storage_engine: z.ZodEnum<{
+                MEMORY: "MEMORY";
+                TempTable: "TempTable";
+            }>;
+            max_allowed_packet: z.ZodDefault<z.ZodInt>;
+            max_heap_table_size: z.ZodDefault<z.ZodInt>;
+            net_buffer_length: z.ZodDefault<z.ZodInt>;
+            net_read_timeout: z.ZodInt;
+            net_write_timeout: z.ZodInt;
+            sort_buffer_size: z.ZodDefault<z.ZodInt>;
+            sql_mode: z.ZodDefault<z.ZodString>;
+            sql_require_primary_key: z.ZodDefault<z.ZodBoolean>;
+            tmp_table_size: z.ZodDefault<z.ZodInt>;
+            wait_timeout: z.ZodInt;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+    fork: z.ZodObject<{
+        restore_time: z.ZodString;
+        source: z.ZodInt;
+    }, z.core.$strip>;
+    hosts: z.ZodReadonly<z.ZodObject<{
+        endpoints: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            address: z.ZodString;
+            port: z.ZodInt;
+            public_access: z.ZodBoolean;
+            role: z.ZodEnum<{
+                primary: "primary";
+                standby: "standby";
+            }>;
+        }, z.core.$strip>>>;
+        primary: z.ZodNullable<z.ZodString>;
+        standby: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    members: z.ZodReadonly<z.ZodRecord<z.ZodString, z.ZodEnum<{
+        failover: "failover";
+        primary: "primary";
+    }>>>;
+    oldest_restore_time: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    platform: z.ZodReadonly<z.ZodEnum<{
+        "rdbms-default": "rdbms-default";
+        "rdbms-legacy": "rdbms-legacy";
+    }>>;
+    port: z.ZodReadonly<z.ZodInt>;
+    private_network: z.ZodNullable<z.ZodObject<{
+        public_access: z.ZodDefault<z.ZodBoolean>;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodInt;
+    }, z.core.$strip>>;
+    region: z.ZodString;
+    ssl_connection: z.ZodDefault<z.ZodBoolean>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        provisioning: "provisioning";
+        resizing: "resizing";
+        resuming: "resuming";
+        suspended: "suspended";
+        suspending: "suspending";
+        updating: "updating";
+    }>>;
+    total_disk_size_gb: z.ZodReadonly<z.ZodInt>;
+    type: z.ZodString;
+    updated: z.ZodReadonly<z.ZodString>;
+    updates: z.ZodObject<{
+        day_of_week: z.ZodInt;
+        duration: z.ZodDefault<z.ZodInt>;
+        frequency: z.ZodDefault<z.ZodEnum<{
+            weekly: "weekly";
+        }>>;
+        hour_of_day: z.ZodInt;
+        pending: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            deadline: z.ZodNullable<z.ZodString>;
+            description: z.ZodString;
+            planned_for: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>>;
+    }, z.core.$strip>;
+    used_disk_size_gb: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    version: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5611](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5611)_
+
+### `getDatabasesMysqlInstancesResponseSchema`
+
+Returns a paginated list of all accessible MySQL Managed Databases on your account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        allow_list: z.ZodArray<z.ZodString>;
+        cluster_size: z.ZodDefault<z.ZodUnion<readonly [
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>>;
+        created: z.ZodReadonly<z.ZodString>;
+        encrypted: z.ZodDefault<z.ZodReadonly<z.ZodBoolean>>;
+        engine: z.ZodReadonly<z.ZodString>;
+        engine_config: z.ZodObject<{
+            binlog_retention_period: z.ZodInt;
+            mysql: z.ZodObject<{
+                connect_timeout: z.ZodInt;
+                default_time_zone: z.ZodString;
+                group_concat_max_len: z.ZodInt;
+                information_schema_stats_expiry: z.ZodInt;
+                innodb_change_buffer_max_size: z.ZodDefault<z.ZodInt>;
+                innodb_flush_neighbors: z.ZodDefault<z.ZodInt>;
+                innodb_ft_min_token_size: z.ZodInt;
+                innodb_ft_server_stopword_table: z.ZodNullable<z.ZodString>;
+                innodb_lock_wait_timeout: z.ZodDefault<z.ZodInt>;
+                innodb_log_buffer_size: z.ZodInt;
+                innodb_online_alter_log_max_size: z.ZodInt;
+                innodb_read_io_threads: z.ZodDefault<z.ZodInt>;
+                innodb_rollback_on_timeout: z.ZodBoolean;
+                innodb_thread_concurrency: z.ZodDefault<z.ZodInt>;
+                innodb_write_io_threads: z.ZodDefault<z.ZodInt>;
+                interactive_timeout: z.ZodInt;
+                internal_tmp_mem_storage_engine: z.ZodEnum<{
+                    MEMORY: "MEMORY";
+                    TempTable: "TempTable";
+                }>;
+                max_allowed_packet: z.ZodDefault<z.ZodInt>;
+                max_heap_table_size: z.ZodDefault<z.ZodInt>;
+                net_buffer_length: z.ZodDefault<z.ZodInt>;
+                net_read_timeout: z.ZodInt;
+                net_write_timeout: z.ZodInt;
+                sort_buffer_size: z.ZodDefault<z.ZodInt>;
+                sql_mode: z.ZodDefault<z.ZodString>;
+                sql_require_primary_key: z.ZodDefault<z.ZodBoolean>;
+                tmp_table_size: z.ZodDefault<z.ZodInt>;
+                wait_timeout: z.ZodInt;
+            }, z.core.$strip>;
+        }, z.core.$strip>;
+        fork: z.ZodObject<{
+            restore_time: z.ZodString;
+            source: z.ZodInt;
+        }, z.core.$strip>;
+        hosts: z.ZodReadonly<z.ZodObject<{
+            endpoints: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                address: z.ZodString;
+                port: z.ZodInt;
+                public_access: z.ZodBoolean;
+                role: z.ZodEnum<{
+                    primary: "primary";
+                    standby: "standby";
+                }>;
+            }, z.core.$strip>>>;
+            primary: z.ZodNullable<z.ZodString>;
+            standby: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodString;
+        members: z.ZodReadonly<z.ZodRecord<z.ZodString, z.ZodEnum<{
+            failover: "failover";
+            primary: "primary";
+        }>>>;
+        oldest_restore_time: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        platform: z.ZodReadonly<z.ZodEnum<{
+            "rdbms-default": "rdbms-default";
+            "rdbms-legacy": "rdbms-legacy";
+        }>>;
+        port: z.ZodReadonly<z.ZodInt>;
+        private_network: z.ZodNullable<z.ZodObject<{
+            public_access: z.ZodDefault<z.ZodBoolean>;
+            subnet_id: z.ZodInt;
+            vpc_id: z.ZodInt;
+        }, z.core.$strip>>;
+        region: z.ZodString;
+        ssl_connection: z.ZodDefault<z.ZodBoolean>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            active: "active";
+            provisioning: "provisioning";
+            resizing: "resizing";
+            resuming: "resuming";
+            suspended: "suspended";
+            suspending: "suspending";
+            updating: "updating";
+        }>>;
+        total_disk_size_gb: z.ZodReadonly<z.ZodInt>;
+        type: z.ZodString;
+        updated: z.ZodReadonly<z.ZodString>;
+        updates: z.ZodObject<{
+            day_of_week: z.ZodInt;
+            duration: z.ZodDefault<z.ZodInt>;
+            frequency: z.ZodDefault<z.ZodEnum<{
+                weekly: "weekly";
+            }>>;
+            hour_of_day: z.ZodInt;
+            pending: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                deadline: z.ZodNullable<z.ZodString>;
+                description: z.ZodString;
+                planned_for: z.ZodNullable<z.ZodString>;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>;
+        used_disk_size_gb: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        version: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5286](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5286)_
+
+### `getDatabasesMysqlInstanceSslResponseSchema`
+
+Managed Database SSL object.
+
+```ts
+z.ZodObject<{
+    ca_certificate: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5919](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5919)_
+
+### `getDatabasesPostgresqlConfigResponseSchema`
+
+Available [advanced parameters](https://aiven.io/docs/products/postgresql/reference/advanced-params) for a PostgreSQL Managed Database.
+
+```ts
+z.ZodObject<{
+    pg: z.ZodObject<{
+        autovacuum_analyze_scale_factor: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        autovacuum_analyze_threshold: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        autovacuum_max_workers: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        autovacuum_naptime: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        autovacuum_vacuum_cost_delay: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        autovacuum_vacuum_cost_limit: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        autovacuum_vacuum_scale_factor: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        autovacuum_vacuum_threshold: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        bgwriter_delay: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        bgwriter_flush_after: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        bgwriter_lru_maxpages: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        bgwriter_lru_multiplier: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        deadlock_timeout: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        default_toast_compression: z.ZodObject<{
+            description: z.ZodString;
+            enum: z.ZodArray<z.ZodString>;
+            example: z.ZodString;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        idle_in_transaction_session_timeout: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        jit: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodBoolean;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        max_files_per_process: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        max_locks_per_transaction: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        max_logical_replication_workers: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        max_parallel_workers: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        max_parallel_workers_per_gather: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        max_pred_locks_per_transaction: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        max_replication_slots: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        max_slot_wal_keep_size: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        max_stack_depth: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        max_standby_archive_delay: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        max_standby_streaming_delay: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        max_wal_senders: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        max_worker_processes: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        password_encryption: z.ZodObject<{
+            description: z.ZodString;
+            enum: z.ZodArray<z.ZodString>;
+            example: z.ZodString;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        'pg_partman_bgw.interval': z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        'pg_partman_bgw.role': z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodString;
+            maxLength: z.ZodInt;
+            pattern: z.ZodString;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        'pg_stat_monitor.pgsm_enable_query_plan': z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodBoolean;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        'pg_stat_monitor.pgsm_max_buckets': z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        'pg_stat_statements.track': z.ZodObject<{
+            description: z.ZodString;
+            enum: z.ZodArray<z.ZodString>;
+            example: z.ZodString;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        temp_file_limit: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        timezone: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodString;
+            maxLength: z.ZodInt;
+            pattern: z.ZodString;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        track_activity_query_size: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        track_commit_timestamp: z.ZodObject<{
+            description: z.ZodString;
+            enum: z.ZodArray<z.ZodString>;
+            example: z.ZodString;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        track_functions: z.ZodObject<{
+            description: z.ZodString;
+            enum: z.ZodArray<z.ZodString>;
+            example: z.ZodString;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        track_io_timing: z.ZodObject<{
+            description: z.ZodString;
+            enum: z.ZodArray<z.ZodString>;
+            example: z.ZodString;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        wal_sender_timeout: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+        wal_writer_delay: z.ZodObject<{
+            description: z.ZodString;
+            example: z.ZodInt;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+    pg_stat_monitor_enable: z.ZodObject<{
+        default: z.ZodBoolean;
+        description: z.ZodString;
+        example: z.ZodString;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodString;
+    }, z.core.$strip>;
+    pglookout: z.ZodObject<{
+        max_failover_replication_time_lag: z.ZodObject<{
+            default: z.ZodInt;
+            description: z.ZodString;
+            maximum: z.ZodInt;
+            minimum: z.ZodInt;
+            requires_restart: z.ZodBoolean;
+            type: z.ZodString;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+    shared_buffers_percentage: z.ZodObject<{
+        description: z.ZodString;
+        example: z.ZodNumber;
+        maximum: z.ZodInt;
+        minimum: z.ZodInt;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodString;
+    }, z.core.$strip>;
+    synchronous_replication: z.ZodObject<{
+        description: z.ZodString;
+        enum: z.ZodArray<z.ZodString>;
+        example: z.ZodString;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodString;
+    }, z.core.$strip>;
+    work_mem: z.ZodObject<{
+        description: z.ZodString;
+        example: z.ZodInt;
+        maximum: z.ZodInt;
+        minimum: z.ZodInt;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodString;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5935](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5935)_
+
+### `getDatabasesPostgreSqlConnPoolResponseSchema`
+
+The PostgreSQL Managed Database connection pool request object.
+
+```ts
+z.ZodObject<{
+    database: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+    label: z.ZodString;
+    mode: z.ZodDefault<z.ZodEnum<{
+        session: "session";
+        statement: "statement";
+        transaction: "transaction";
+    }>>;
+    size: z.ZodDefault<z.ZodInt>;
+    username: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7203](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7203)_
+
+### `getDatabasesPostgreSqlConnPoolsResponseSchema`
+
+Returns a paginated list of all connection pools for the target Managed Database.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        database: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+        label: z.ZodString;
+        mode: z.ZodDefault<z.ZodEnum<{
+            session: "session";
+            statement: "statement";
+            transaction: "transaction";
+        }>>;
+        size: z.ZodDefault<z.ZodInt>;
+        username: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7134](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7134)_
+
+### `getDatabasesPostgreSqlInstanceCredentialsResponseSchema`
+
+Managed Database object for database credentials.
+
+```ts
+z.ZodObject<{
+    password: z.ZodReadonly<z.ZodString>;
+    username: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7256](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7256)_
+
+### `getDatabasesPostgreSqlInstanceResponseSchema`
+
+Managed PostgreSQL Databases object.
+
+```ts
+z.ZodObject<{
+    allow_list: z.ZodArray<z.ZodString>;
+    cluster_size: z.ZodDefault<z.ZodUnion<readonly [
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>
+    ]>>;
+    connection_pool_port: z.ZodInt;
+    created: z.ZodReadonly<z.ZodString>;
+    encrypted: z.ZodDefault<z.ZodReadonly<z.ZodBoolean>>;
+    engine: z.ZodReadonly<z.ZodString>;
+    engine_config: z.ZodObject<{
+        pg: z.ZodObject<{
+            autovacuum_analyze_scale_factor: z.ZodDefault<z.ZodNumber>;
+            autovacuum_analyze_threshold: z.ZodDefault<z.ZodInt>;
+            autovacuum_max_workers: z.ZodDefault<z.ZodInt>;
+            autovacuum_naptime: z.ZodDefault<z.ZodInt>;
+            autovacuum_vacuum_cost_delay: z.ZodDefault<z.ZodInt>;
+            autovacuum_vacuum_cost_limit: z.ZodDefault<z.ZodInt>;
+            autovacuum_vacuum_scale_factor: z.ZodDefault<z.ZodNumber>;
+            autovacuum_vacuum_threshold: z.ZodDefault<z.ZodInt>;
+            bgwriter_delay: z.ZodDefault<z.ZodInt>;
+            bgwriter_flush_after: z.ZodDefault<z.ZodInt>;
+            bgwriter_lru_maxpages: z.ZodDefault<z.ZodInt>;
+            bgwriter_lru_multiplier: z.ZodDefault<z.ZodNumber>;
+            deadlock_timeout: z.ZodInt;
+            default_toast_compression: z.ZodDefault<z.ZodEnum<{
+                lz4: "lz4";
+                pglz: "pglz";
+            }>>;
+            idle_in_transaction_session_timeout: z.ZodInt;
+            jit: z.ZodBoolean;
+            max_files_per_process: z.ZodInt;
+            max_locks_per_transaction: z.ZodInt;
+            max_logical_replication_workers: z.ZodInt;
+            max_parallel_workers: z.ZodInt;
+            max_parallel_workers_per_gather: z.ZodInt;
+            max_pred_locks_per_transaction: z.ZodInt;
+            max_replication_slots: z.ZodInt;
+            max_slot_wal_keep_size: z.ZodDefault<z.ZodInt>;
+            max_stack_depth: z.ZodInt;
+            max_standby_archive_delay: z.ZodInt;
+            max_standby_streaming_delay: z.ZodInt;
+            max_wal_senders: z.ZodInt;
+            max_worker_processes: z.ZodInt;
+            password_encryption: z.ZodDefault<z.ZodEnum<{
+                md5: "md5";
+                "scram-sha-256": "scram-sha-256";
+            }>>;
+            'pg_partman_bgw.interval': z.ZodInt;
+            'pg_partman_bgw.role': z.ZodString;
+            'pg_stat_monitor.pgsm_enable_query_plan': z.ZodBoolean;
+            'pg_stat_monitor.pgsm_max_buckets': z.ZodInt;
+            'pg_stat_statements.track': z.ZodDefault<z.ZodEnum<{
+                all: "all";
+                none: "none";
+                top: "top";
+            }>>;
+            synchronous_replication: z.ZodEnum<{
+                off: "off";
+                quorum: "quorum";
+            }>;
+            temp_file_limit: z.ZodInt;
+            timezone: z.ZodString;
+            track_activity_query_size: z.ZodInt;
+            track_commit_timestamp: z.ZodEnum<{
+                off: "off";
+                on: "on";
+            }>;
+            track_functions: z.ZodDefault<z.ZodEnum<{
+                all: "all";
+                none: "none";
+                pl: "pl";
+            }>>;
+            track_io_timing: z.ZodDefault<z.ZodEnum<{
+                off: "off";
+                on: "on";
+            }>>;
+            wal_sender_timeout: z.ZodInt;
+            wal_writer_delay: z.ZodDefault<z.ZodInt>;
+        }, z.core.$strip>;
+        pg_stat_monitor_enable: z.ZodDefault<z.ZodBoolean>;
+        pglookout: z.ZodObject<{
+            max_failover_replication_time_lag: z.ZodDefault<z.ZodInt>;
+        }, z.core.$strip>;
+        shared_buffers_percentage: z.ZodNumber;
+        synchronous_replication: z.ZodEnum<{
+            off: "off";
+            quorum: "quorum";
+        }>;
+        work_mem: z.ZodInt;
+    }, z.core.$strip>;
+    fork: z.ZodObject<{
+        restore_time: z.ZodString;
+        source: z.ZodInt;
+    }, z.core.$strip>;
+    hosts: z.ZodReadonly<z.ZodObject<{
+        endpoints: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            address: z.ZodString;
+            port: z.ZodInt;
+            public_access: z.ZodBoolean;
+            role: z.ZodEnum<{
+                primary: "primary";
+                standby: "standby";
+            }>;
+        }, z.core.$strip>>>;
+        primary: z.ZodNullable<z.ZodString>;
+        standby: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    members: z.ZodReadonly<z.ZodRecord<z.ZodString, z.ZodEnum<{
+        failover: "failover";
+        primary: "primary";
+    }>>>;
+    oldest_restore_time: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    platform: z.ZodReadonly<z.ZodEnum<{
+        "rdbms-default": "rdbms-default";
+        "rdbms-legacy": "rdbms-legacy";
+    }>>;
+    port: z.ZodReadonly<z.ZodInt>;
+    private_network: z.ZodNullable<z.ZodObject<{
+        public_access: z.ZodDefault<z.ZodBoolean>;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodInt;
+    }, z.core.$strip>>;
+    region: z.ZodString;
+    ssl_connection: z.ZodDefault<z.ZodBoolean>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        provisioning: "provisioning";
+        resizing: "resizing";
+        resuming: "resuming";
+        suspended: "suspended";
+        suspending: "suspending";
+        updating: "updating";
+    }>>;
+    total_disk_size_gb: z.ZodReadonly<z.ZodInt>;
+    type: z.ZodString;
+    updated: z.ZodReadonly<z.ZodString>;
+    updates: z.ZodObject<{
+        day_of_week: z.ZodInt;
+        duration: z.ZodDefault<z.ZodInt>;
+        frequency: z.ZodDefault<z.ZodEnum<{
+            weekly: "weekly";
+        }>>;
+        hour_of_day: z.ZodInt;
+        pending: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            deadline: z.ZodNullable<z.ZodString>;
+            description: z.ZodString;
+            planned_for: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>>;
+    }, z.core.$strip>;
+    used_disk_size_gb: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    version: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:6770](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L6770)_
+
+### `getDatabasesPostgreSqlInstancesResponseSchema`
+
+Returns a paginated list of all accessible PostgreSQL Managed Databases on your account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        allow_list: z.ZodArray<z.ZodString>;
+        cluster_size: z.ZodDefault<z.ZodUnion<readonly [
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>>;
+        connection_pool_port: z.ZodInt;
+        created: z.ZodReadonly<z.ZodString>;
+        encrypted: z.ZodDefault<z.ZodReadonly<z.ZodBoolean>>;
+        engine: z.ZodReadonly<z.ZodString>;
+        engine_config: z.ZodObject<{
+            pg: z.ZodObject<{
+                autovacuum_analyze_scale_factor: z.ZodDefault<z.ZodNumber>;
+                autovacuum_analyze_threshold: z.ZodDefault<z.ZodInt>;
+                autovacuum_max_workers: z.ZodDefault<z.ZodInt>;
+                autovacuum_naptime: z.ZodDefault<z.ZodInt>;
+                autovacuum_vacuum_cost_delay: z.ZodDefault<z.ZodInt>;
+                autovacuum_vacuum_cost_limit: z.ZodDefault<z.ZodInt>;
+                autovacuum_vacuum_scale_factor: z.ZodDefault<z.ZodNumber>;
+                autovacuum_vacuum_threshold: z.ZodDefault<z.ZodInt>;
+                bgwriter_delay: z.ZodDefault<z.ZodInt>;
+                bgwriter_flush_after: z.ZodDefault<z.ZodInt>;
+                bgwriter_lru_maxpages: z.ZodDefault<z.ZodInt>;
+                bgwriter_lru_multiplier: z.ZodDefault<z.ZodNumber>;
+                deadlock_timeout: z.ZodInt;
+                default_toast_compression: z.ZodDefault<z.ZodEnum<{
+                    lz4: "lz4";
+                    pglz: "pglz";
+                }>>;
+                idle_in_transaction_session_timeout: z.ZodInt;
+                jit: z.ZodBoolean;
+                max_files_per_process: z.ZodInt;
+                max_locks_per_transaction: z.ZodInt;
+                max_logical_replication_workers: z.ZodInt;
+                max_parallel_workers: z.ZodInt;
+                max_parallel_workers_per_gather: z.ZodInt;
+                max_pred_locks_per_transaction: z.ZodInt;
+                max_replication_slots: z.ZodInt;
+                max_slot_wal_keep_size: z.ZodDefault<z.ZodInt>;
+                max_stack_depth: z.ZodInt;
+                max_standby_archive_delay: z.ZodInt;
+                max_standby_streaming_delay: z.ZodInt;
+                max_wal_senders: z.ZodInt;
+                max_worker_processes: z.ZodInt;
+                password_encryption: z.ZodDefault<z.ZodEnum<{
+                    md5: "md5";
+                    "scram-sha-256": "scram-sha-256";
+                }>>;
+                'pg_partman_bgw.interval': z.ZodInt;
+                'pg_partman_bgw.role': z.ZodString;
+                'pg_stat_monitor.pgsm_enable_query_plan': z.ZodBoolean;
+                'pg_stat_monitor.pgsm_max_buckets': z.ZodInt;
+                'pg_stat_statements.track': z.ZodDefault<z.ZodEnum<{
+                    all: "all";
+                    none: "none";
+                    top: "top";
+                }>>;
+                synchronous_replication: z.ZodEnum<{
+                    off: "off";
+                    quorum: "quorum";
+                }>;
+                temp_file_limit: z.ZodInt;
+                timezone: z.ZodString;
+                track_activity_query_size: z.ZodInt;
+                track_commit_timestamp: z.ZodEnum<{
+                    off: "off";
+                    on: "on";
+                }>;
+                track_functions: z.ZodDefault<z.ZodEnum<{
+                    all: "all";
+                    none: "none";
+                    pl: "pl";
+                }>>;
+                track_io_timing: z.ZodDefault<z.ZodEnum<{
+                    off: "off";
+                    on: "on";
+                }>>;
+                wal_sender_timeout: z.ZodInt;
+                wal_writer_delay: z.ZodDefault<z.ZodInt>;
+            }, z.core.$strip>;
+            pg_stat_monitor_enable: z.ZodDefault<z.ZodBoolean>;
+            pglookout: z.ZodObject<{
+                max_failover_replication_time_lag: z.ZodDefault<z.ZodInt>;
+            }, z.core.$strip>;
+            shared_buffers_percentage: z.ZodNumber;
+            synchronous_replication: z.ZodEnum<{
+                off: "off";
+                quorum: "quorum";
+            }>;
+            work_mem: z.ZodInt;
+        }, z.core.$strip>;
+        fork: z.ZodObject<{
+            restore_time: z.ZodString;
+            source: z.ZodInt;
+        }, z.core.$strip>;
+        hosts: z.ZodReadonly<z.ZodObject<{
+            endpoints: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                address: z.ZodString;
+                port: z.ZodInt;
+                public_access: z.ZodBoolean;
+                role: z.ZodEnum<{
+                    primary: "primary";
+                    standby: "standby";
+                }>;
+            }, z.core.$strip>>>;
+            primary: z.ZodNullable<z.ZodString>;
+            standby: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodString;
+        members: z.ZodReadonly<z.ZodRecord<z.ZodString, z.ZodEnum<{
+            failover: "failover";
+            primary: "primary";
+        }>>>;
+        oldest_restore_time: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        platform: z.ZodReadonly<z.ZodEnum<{
+            "rdbms-default": "rdbms-default";
+            "rdbms-legacy": "rdbms-legacy";
+        }>>;
+        port: z.ZodReadonly<z.ZodInt>;
+        private_network: z.ZodNullable<z.ZodObject<{
+            public_access: z.ZodDefault<z.ZodBoolean>;
+            subnet_id: z.ZodInt;
+            vpc_id: z.ZodInt;
+        }, z.core.$strip>>;
+        region: z.ZodString;
+        ssl_connection: z.ZodDefault<z.ZodBoolean>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            active: "active";
+            provisioning: "provisioning";
+            resizing: "resizing";
+            resuming: "resuming";
+            suspended: "suspended";
+            suspending: "suspending";
+            updating: "updating";
+        }>>;
+        total_disk_size_gb: z.ZodReadonly<z.ZodInt>;
+        type: z.ZodString;
+        updated: z.ZodReadonly<z.ZodString>;
+        updates: z.ZodObject<{
+            day_of_week: z.ZodInt;
+            duration: z.ZodDefault<z.ZodInt>;
+            frequency: z.ZodDefault<z.ZodEnum<{
+                weekly: "weekly";
+            }>>;
+            hour_of_day: z.ZodInt;
+            pending: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                deadline: z.ZodNullable<z.ZodString>;
+                description: z.ZodString;
+                planned_for: z.ZodNullable<z.ZodString>;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>;
+        used_disk_size_gb: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        version: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:6320](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L6320)_
+
+### `getDatabasesPostgresqlInstanceSslResponseSchema`
+
+Managed Database SSL object.
+
+```ts
+z.ZodObject<{
+    ca_certificate: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7295](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7295)_
+
+### `getDatabasesTypeResponseSchema`
+
+Managed Database plan type object.
+
+```ts
+z.ZodObject<{
+    class: z.ZodEnum<{
+        dedicated: "dedicated";
+        nanode: "nanode";
+        premium: "premium";
+        shared: "shared";
+        standard: "standard";
+    }>;
+    disk: z.ZodInt;
+    engines: z.ZodObject<{
+        mysql: z.ZodArray<z.ZodObject<{
+            overrides: z.ZodObject<{
+                disk: z.ZodInt;
+            }, z.core.$strip>;
+            price: z.ZodObject<{
+                hourly: z.ZodNumber;
+                monthly: z.ZodNumber;
+            }, z.core.$strip>;
+            quantity: z.ZodUnion<readonly [
+                z.ZodLiteral<1>,
+                z.ZodLiteral<2>,
+                z.ZodLiteral<3>
+            ]>;
+        }, z.core.$strip>>;
+        postgresql: z.ZodArray<z.ZodObject<{
+            overrides: z.ZodObject<{
+                disk: z.ZodInt;
+            }, z.core.$strip>;
+            price: z.ZodObject<{
+                hourly: z.ZodNumber;
+                monthly: z.ZodNumber;
+            }, z.core.$strip>;
+            quantity: z.ZodUnion<readonly [
+                z.ZodLiteral<1>,
+                z.ZodLiteral<2>,
+                z.ZodLiteral<3>
+            ]>;
+        }, z.core.$strip>>;
+        valkey: z.ZodArray<z.ZodObject<{
+            overrides: z.ZodObject<{
+                disk: z.ZodInt;
+            }, z.core.$strip>;
+            price: z.ZodObject<{
+                hourly: z.ZodNumber;
+                monthly: z.ZodNumber;
+            }, z.core.$strip>;
+            quantity: z.ZodUnion<readonly [
+                z.ZodLiteral<1>,
+                z.ZodLiteral<2>,
+                z.ZodLiteral<3>
+            ]>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>;
+    id: z.ZodReadonly<z.ZodString>;
+    label: z.ZodReadonly<z.ZodString>;
+    memory: z.ZodInt;
+    vcpus: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7392](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7392)_
+
+### `getDatabasesTypesResponseSchema`
+
+Returns a paginated list of all Managed Databases types.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        class: z.ZodEnum<{
+            dedicated: "dedicated";
+            nanode: "nanode";
+            premium: "premium";
+            shared: "shared";
+            standard: "standard";
+        }>;
+        disk: z.ZodInt;
+        engines: z.ZodObject<{
+            mysql: z.ZodArray<z.ZodObject<{
+                overrides: z.ZodObject<{
+                    disk: z.ZodInt;
+                }, z.core.$strip>;
+                price: z.ZodObject<{
+                    hourly: z.ZodNumber;
+                    monthly: z.ZodNumber;
+                }, z.core.$strip>;
+                quantity: z.ZodUnion<readonly [
+                    z.ZodLiteral<1>,
+                    z.ZodLiteral<2>,
+                    z.ZodLiteral<3>
+                ]>;
+            }, z.core.$strip>>;
+            postgresql: z.ZodArray<z.ZodObject<{
+                overrides: z.ZodObject<{
+                    disk: z.ZodInt;
+                }, z.core.$strip>;
+                price: z.ZodObject<{
+                    hourly: z.ZodNumber;
+                    monthly: z.ZodNumber;
+                }, z.core.$strip>;
+                quantity: z.ZodUnion<readonly [
+                    z.ZodLiteral<1>,
+                    z.ZodLiteral<2>,
+                    z.ZodLiteral<3>
+                ]>;
+            }, z.core.$strip>>;
+            valkey: z.ZodArray<z.ZodObject<{
+                overrides: z.ZodObject<{
+                    disk: z.ZodInt;
+                }, z.core.$strip>;
+                price: z.ZodObject<{
+                    hourly: z.ZodNumber;
+                    monthly: z.ZodNumber;
+                }, z.core.$strip>;
+                quantity: z.ZodUnion<readonly [
+                    z.ZodLiteral<1>,
+                    z.ZodLiteral<2>,
+                    z.ZodLiteral<3>
+                ]>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+        id: z.ZodReadonly<z.ZodString>;
+        label: z.ZodReadonly<z.ZodString>;
+        memory: z.ZodInt;
+        vcpus: z.ZodInt;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7316](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7316)_
+
+### `getDatabasesValkeyConfigResponseSchema`
+
+Available [advanced parameters](https://aiven.io/docs/products/valkey/reference/advanced-params) for a Valkey Managed Database.
+
+```ts
+z.ZodObject<{
+    backup_hour: z.ZodObject<{
+        description: z.ZodString;
+        example: z.ZodInt;
+        maximum: z.ZodInt;
+        minimum: z.ZodInt;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodArray<z.ZodString>;
+    }, z.core.$strip>;
+    backup_minute: z.ZodObject<{
+        description: z.ZodString;
+        example: z.ZodInt;
+        maximum: z.ZodInt;
+        minimum: z.ZodInt;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodArray<z.ZodString>;
+    }, z.core.$strip>;
+    frequent_snapshots: z.ZodObject<{
+        default: z.ZodBoolean;
+        description: z.ZodString;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodString;
+    }, z.core.$strip>;
+    valkey_acl_channel_default: z.ZodObject<{
+        description: z.ZodString;
+        enum: z.ZodArray<z.ZodString>;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodString;
+    }, z.core.$strip>;
+    valkey_acl_channels_default: z.ZodObject<{
+        description: z.ZodString;
+        enum: z.ZodArray<z.ZodEnum<{
+            allchannels: "allchannels";
+            resetchannels: "resetchannels";
+        }>>;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodString;
+    }, z.core.$strip>;
+    valkey_active_expire_effort: z.ZodObject<{
+        default: z.ZodInt;
+        description: z.ZodString;
+        maximum: z.ZodInt;
+        minimum: z.ZodInt;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodString;
+    }, z.core.$strip>;
+    valkey_activedefrag: z.ZodObject<{
+        default: z.ZodBoolean;
+        description: z.ZodString;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodString;
+    }, z.core.$strip>;
+    valkey_lfu_decay_time: z.ZodObject<{
+        default: z.ZodInt;
+        description: z.ZodString;
+        maximum: z.ZodInt;
+        minimum: z.ZodInt;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodString;
+    }, z.core.$strip>;
+    valkey_lfu_log_factor: z.ZodObject<{
+        default: z.ZodInt;
+        description: z.ZodString;
+        maximum: z.ZodInt;
+        minimum: z.ZodInt;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodString;
+    }, z.core.$strip>;
+    valkey_maxmemory_policy: z.ZodObject<{
+        default: z.ZodString;
+        description: z.ZodString;
+        enum: z.ZodArray<z.ZodEnum<{
+            "allkeys-lfu": "allkeys-lfu";
+            "allkeys-lru": "allkeys-lru";
+            "allkeys-random": "allkeys-random";
+            noeviction: "noeviction";
+            "volatile-lfu": "volatile-lfu";
+            "volatile-lru": "volatile-lru";
+            "volatile-random": "volatile-random";
+            "volatile-ttl": "volatile-ttl";
+        }>>;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodArray<z.ZodString>;
+    }, z.core.$strip>;
+    valkey_number_of_databases: z.ZodObject<{
+        description: z.ZodString;
+        example: z.ZodInt;
+        maximum: z.ZodInt;
+        minimum: z.ZodInt;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodString;
+    }, z.core.$strip>;
+    valkey_persistence: z.ZodObject<{
+        description: z.ZodString;
+        enum: z.ZodArray<z.ZodEnum<{
+            off: "off";
+            rdb: "rdb";
+        }>>;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodString;
+    }, z.core.$strip>;
+    valkey_pubsub_client_output_buffer_limit: z.ZodObject<{
+        description: z.ZodString;
+        example: z.ZodInt;
+        maximum: z.ZodInt;
+        minimum: z.ZodInt;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodString;
+    }, z.core.$strip>;
+    valkey_timeout: z.ZodObject<{
+        default: z.ZodInt;
+        description: z.ZodString;
+        maximum: z.ZodInt;
+        minimum: z.ZodInt;
+        requires_restart: z.ZodBoolean;
+        type: z.ZodString;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7454](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7454)_
+
+### `getDatabasesValkeyInstanceCredentialsResponseSchema`
+
+Managed Database object for database credentials.
+
+```ts
+z.ZodObject<{
+    password: z.ZodReadonly<z.ZodString>;
+    username: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8051](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8051)_
+
+### `getDatabasesValkeyInstanceResponseSchema`
+
+Managed Valkey Databases object.
+
+```ts
+z.ZodObject<{
+    allow_list: z.ZodArray<z.ZodString>;
+    available_restore_times: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    cluster_size: z.ZodDefault<z.ZodUnion<readonly [
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>
+    ]>>;
+    created: z.ZodReadonly<z.ZodString>;
+    encrypted: z.ZodDefault<z.ZodReadonly<z.ZodBoolean>>;
+    engine: z.ZodReadonly<z.ZodString>;
+    engine_config: z.ZodObject<{
+        backup_hour: z.ZodInt;
+        backup_minute: z.ZodNullable<z.ZodInt>;
+        frequent_snapshots: z.ZodBoolean;
+        valkey_acl_channels_default: z.ZodString;
+        valkey_active_expire_effort: z.ZodDefault<z.ZodInt>;
+        valkey_activedefrag: z.ZodDefault<z.ZodBoolean>;
+        valkey_lfu_decay_time: z.ZodDefault<z.ZodInt>;
+        valkey_lfu_log_factor: z.ZodDefault<z.ZodInt>;
+        valkey_maxmemory_policy: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+        valkey_number_of_databases: z.ZodInt;
+        valkey_persistence: z.ZodDefault<z.ZodEnum<{
+            off: "off";
+            rdb: "rdb";
+        }>>;
+        valkey_pubsub_client_output_buffer_limit: z.ZodInt;
+        valkey_timeout: z.ZodDefault<z.ZodInt>;
+    }, z.core.$strip>;
+    fork: z.ZodObject<{
+        restore_time: z.ZodString;
+        source: z.ZodInt;
+    }, z.core.$strip>;
+    hosts: z.ZodReadonly<z.ZodObject<{
+        endpoints: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            address: z.ZodString;
+            port: z.ZodInt;
+            public_access: z.ZodBoolean;
+            role: z.ZodEnum<{
+                primary: "primary";
+                standby: "standby";
+            }>;
+        }, z.core.$strip>>>;
+        primary: z.ZodNullable<z.ZodString>;
+        standby: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    members: z.ZodReadonly<z.ZodRecord<z.ZodString, z.ZodEnum<{
+        failover: "failover";
+        primary: "primary";
+    }>>>;
+    platform: z.ZodReadonly<z.ZodEnum<{
+        "rdbms-default": "rdbms-default";
+        "rdbms-legacy": "rdbms-legacy";
+    }>>;
+    port: z.ZodReadonly<z.ZodInt>;
+    private_network: z.ZodNullable<z.ZodObject<{
+        public_access: z.ZodDefault<z.ZodBoolean>;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodInt;
+    }, z.core.$strip>>;
+    region: z.ZodString;
+    ssl_connection: z.ZodDefault<z.ZodBoolean>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        provisioning: "provisioning";
+        resizing: "resizing";
+        resuming: "resuming";
+        suspended: "suspended";
+        suspending: "suspending";
+        updating: "updating";
+    }>>;
+    total_disk_size_gb: z.ZodReadonly<z.ZodInt>;
+    type: z.ZodString;
+    updated: z.ZodReadonly<z.ZodString>;
+    updates: z.ZodObject<{
+        day_of_week: z.ZodInt;
+        duration: z.ZodDefault<z.ZodInt>;
+        frequency: z.ZodDefault<z.ZodEnum<{
+            weekly: "weekly";
+        }>>;
+        hour_of_day: z.ZodInt;
+        pending: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            deadline: z.ZodNullable<z.ZodString>;
+            description: z.ZodString;
+            planned_for: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>>;
+    }, z.core.$strip>;
+    used_disk_size_gb: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    version: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7832](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7832)_
+
+### `getDatabasesValkeyInstancesResponseSchema`
+
+Returns a paginated list of all accessible Valkey Managed Databases on your account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        allow_list: z.ZodArray<z.ZodString>;
+        available_restore_times: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+        cluster_size: z.ZodDefault<z.ZodUnion<readonly [
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>>;
+        created: z.ZodReadonly<z.ZodString>;
+        encrypted: z.ZodDefault<z.ZodReadonly<z.ZodBoolean>>;
+        engine: z.ZodReadonly<z.ZodString>;
+        engine_config: z.ZodObject<{
+            backup_hour: z.ZodInt;
+            backup_minute: z.ZodNullable<z.ZodInt>;
+            frequent_snapshots: z.ZodBoolean;
+            valkey_acl_channels_default: z.ZodString;
+            valkey_active_expire_effort: z.ZodDefault<z.ZodInt>;
+            valkey_activedefrag: z.ZodDefault<z.ZodBoolean>;
+            valkey_lfu_decay_time: z.ZodDefault<z.ZodInt>;
+            valkey_lfu_log_factor: z.ZodDefault<z.ZodInt>;
+            valkey_maxmemory_policy: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+            valkey_number_of_databases: z.ZodInt;
+            valkey_persistence: z.ZodDefault<z.ZodEnum<{
+                off: "off";
+                rdb: "rdb";
+            }>>;
+            valkey_pubsub_client_output_buffer_limit: z.ZodInt;
+            valkey_timeout: z.ZodDefault<z.ZodInt>;
+        }, z.core.$strip>;
+        fork: z.ZodObject<{
+            restore_time: z.ZodString;
+            source: z.ZodInt;
+        }, z.core.$strip>;
+        hosts: z.ZodReadonly<z.ZodObject<{
+            endpoints: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                address: z.ZodString;
+                port: z.ZodInt;
+                public_access: z.ZodBoolean;
+                role: z.ZodEnum<{
+                    primary: "primary";
+                    standby: "standby";
+                }>;
+            }, z.core.$strip>>>;
+            primary: z.ZodNullable<z.ZodString>;
+            standby: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodString;
+        members: z.ZodReadonly<z.ZodRecord<z.ZodString, z.ZodEnum<{
+            failover: "failover";
+            primary: "primary";
+        }>>>;
+        platform: z.ZodReadonly<z.ZodEnum<{
+            "rdbms-default": "rdbms-default";
+            "rdbms-legacy": "rdbms-legacy";
+        }>>;
+        port: z.ZodReadonly<z.ZodInt>;
+        private_network: z.ZodNullable<z.ZodObject<{
+            public_access: z.ZodDefault<z.ZodBoolean>;
+            subnet_id: z.ZodInt;
+            vpc_id: z.ZodInt;
+        }, z.core.$strip>>;
+        region: z.ZodString;
+        ssl_connection: z.ZodDefault<z.ZodBoolean>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            active: "active";
+            provisioning: "provisioning";
+            resizing: "resizing";
+            resuming: "resuming";
+            suspended: "suspended";
+            suspending: "suspending";
+            updating: "updating";
+        }>>;
+        total_disk_size_gb: z.ZodReadonly<z.ZodInt>;
+        type: z.ZodString;
+        updated: z.ZodReadonly<z.ZodString>;
+        updates: z.ZodObject<{
+            day_of_week: z.ZodInt;
+            duration: z.ZodDefault<z.ZodInt>;
+            frequency: z.ZodDefault<z.ZodEnum<{
+                weekly: "weekly";
+            }>>;
+            hour_of_day: z.ZodInt;
+            pending: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                deadline: z.ZodNullable<z.ZodString>;
+                description: z.ZodString;
+                planned_for: z.ZodNullable<z.ZodString>;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>;
+        used_disk_size_gb: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        version: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7575](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7575)_
+
+### `getDatabasesValkeyInstanceSslResponseSchema`
+
+Managed Database SSL object.
+
+```ts
+z.ZodObject<{
+    ca_certificate: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8090](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8090)_
+
+### `postDatabasesMysqlInstanceCredentialsResetResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5892](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5892)_
+
+### `postDatabasesMysqlInstancePatchResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5901](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5901)_
+
+### `postDatabasesMysqlInstancesResponseSchema`
+
+Managed MySQL Databases object.
+
+```ts
+z.ZodObject<{
+    allow_list: z.ZodArray<z.ZodString>;
+    cluster_size: z.ZodDefault<z.ZodUnion<readonly [
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>
+    ]>>;
+    created: z.ZodReadonly<z.ZodString>;
+    encrypted: z.ZodDefault<z.ZodReadonly<z.ZodBoolean>>;
+    engine: z.ZodReadonly<z.ZodString>;
+    engine_config: z.ZodObject<{
+        binlog_retention_period: z.ZodInt;
+        mysql: z.ZodObject<{
+            connect_timeout: z.ZodInt;
+            default_time_zone: z.ZodString;
+            group_concat_max_len: z.ZodInt;
+            information_schema_stats_expiry: z.ZodInt;
+            innodb_change_buffer_max_size: z.ZodDefault<z.ZodInt>;
+            innodb_flush_neighbors: z.ZodDefault<z.ZodInt>;
+            innodb_ft_min_token_size: z.ZodInt;
+            innodb_ft_server_stopword_table: z.ZodNullable<z.ZodString>;
+            innodb_lock_wait_timeout: z.ZodDefault<z.ZodInt>;
+            innodb_log_buffer_size: z.ZodInt;
+            innodb_online_alter_log_max_size: z.ZodInt;
+            innodb_read_io_threads: z.ZodDefault<z.ZodInt>;
+            innodb_rollback_on_timeout: z.ZodBoolean;
+            innodb_thread_concurrency: z.ZodDefault<z.ZodInt>;
+            innodb_write_io_threads: z.ZodDefault<z.ZodInt>;
+            interactive_timeout: z.ZodInt;
+            internal_tmp_mem_storage_engine: z.ZodEnum<{
+                MEMORY: "MEMORY";
+                TempTable: "TempTable";
+            }>;
+            max_allowed_packet: z.ZodDefault<z.ZodInt>;
+            max_heap_table_size: z.ZodDefault<z.ZodInt>;
+            net_buffer_length: z.ZodDefault<z.ZodInt>;
+            net_read_timeout: z.ZodInt;
+            net_write_timeout: z.ZodInt;
+            sort_buffer_size: z.ZodDefault<z.ZodInt>;
+            sql_mode: z.ZodDefault<z.ZodString>;
+            sql_require_primary_key: z.ZodDefault<z.ZodBoolean>;
+            tmp_table_size: z.ZodDefault<z.ZodInt>;
+            wait_timeout: z.ZodInt;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+    fork: z.ZodObject<{
+        restore_time: z.ZodString;
+        source: z.ZodInt;
+    }, z.core.$strip>;
+    hosts: z.ZodReadonly<z.ZodObject<{
+        endpoints: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            address: z.ZodString;
+            port: z.ZodInt;
+            public_access: z.ZodBoolean;
+            role: z.ZodEnum<{
+                primary: "primary";
+                standby: "standby";
+            }>;
+        }, z.core.$strip>>>;
+        primary: z.ZodNullable<z.ZodString>;
+        standby: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    members: z.ZodReadonly<z.ZodRecord<z.ZodString, z.ZodEnum<{
+        failover: "failover";
+        primary: "primary";
+    }>>>;
+    oldest_restore_time: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    platform: z.ZodReadonly<z.ZodEnum<{
+        "rdbms-default": "rdbms-default";
+        "rdbms-legacy": "rdbms-legacy";
+    }>>;
+    port: z.ZodReadonly<z.ZodInt>;
+    private_network: z.ZodNullable<z.ZodObject<{
+        public_access: z.ZodDefault<z.ZodBoolean>;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodInt;
+    }, z.core.$strip>>;
+    region: z.ZodString;
+    ssl_connection: z.ZodDefault<z.ZodBoolean>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        provisioning: "provisioning";
+        resizing: "resizing";
+        resuming: "resuming";
+        suspended: "suspended";
+        suspending: "suspending";
+        updating: "updating";
+    }>>;
+    total_disk_size_gb: z.ZodReadonly<z.ZodInt>;
+    type: z.ZodString;
+    updated: z.ZodReadonly<z.ZodString>;
+    updates: z.ZodObject<{
+        day_of_week: z.ZodInt;
+        duration: z.ZodDefault<z.ZodInt>;
+        frequency: z.ZodDefault<z.ZodEnum<{
+            weekly: "weekly";
+        }>>;
+        hour_of_day: z.ZodInt;
+        pending: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            deadline: z.ZodNullable<z.ZodString>;
+            description: z.ZodString;
+            planned_for: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>>;
+    }, z.core.$strip>;
+    used_disk_size_gb: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    version: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5499](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5499)_
+
+### `postDatabasesPostgreSqlConnPoolsResponseSchema`
+
+The PostgreSQL Managed Database connection pool request object.
+
+```ts
+z.ZodObject<{
+    database: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+    label: z.ZodString;
+    mode: z.ZodDefault<z.ZodEnum<{
+        session: "session";
+        statement: "statement";
+        transaction: "transaction";
+    }>>;
+    size: z.ZodDefault<z.ZodInt>;
+    username: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7173](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7173)_
+
+### `postDatabasesPostgreSqlInstanceCredentialsResetResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7268](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7268)_
+
+### `postDatabasesPostgreSqlInstancePatchResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7277](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7277)_
+
+### `postDatabasesPostgreSqlInstancesResponseSchema`
+
+Managed PostgreSQL Databases object.
+
+```ts
+z.ZodObject<{
+    allow_list: z.ZodArray<z.ZodString>;
+    cluster_size: z.ZodDefault<z.ZodUnion<readonly [
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>
+    ]>>;
+    connection_pool_port: z.ZodReadonly<z.ZodInt>;
+    created: z.ZodReadonly<z.ZodString>;
+    encrypted: z.ZodDefault<z.ZodReadonly<z.ZodBoolean>>;
+    engine: z.ZodReadonly<z.ZodString>;
+    engine_config: z.ZodObject<{
+        pg: z.ZodObject<{
+            autovacuum_analyze_scale_factor: z.ZodDefault<z.ZodNumber>;
+            autovacuum_analyze_threshold: z.ZodDefault<z.ZodInt>;
+            autovacuum_max_workers: z.ZodDefault<z.ZodInt>;
+            autovacuum_naptime: z.ZodDefault<z.ZodInt>;
+            autovacuum_vacuum_cost_delay: z.ZodDefault<z.ZodInt>;
+            autovacuum_vacuum_cost_limit: z.ZodDefault<z.ZodInt>;
+            autovacuum_vacuum_scale_factor: z.ZodDefault<z.ZodNumber>;
+            autovacuum_vacuum_threshold: z.ZodDefault<z.ZodInt>;
+            bgwriter_delay: z.ZodDefault<z.ZodInt>;
+            bgwriter_flush_after: z.ZodDefault<z.ZodInt>;
+            bgwriter_lru_maxpages: z.ZodDefault<z.ZodInt>;
+            bgwriter_lru_multiplier: z.ZodDefault<z.ZodNumber>;
+            deadlock_timeout: z.ZodInt;
+            default_toast_compression: z.ZodDefault<z.ZodEnum<{
+                lz4: "lz4";
+                pglz: "pglz";
+            }>>;
+            idle_in_transaction_session_timeout: z.ZodInt;
+            jit: z.ZodBoolean;
+            max_files_per_process: z.ZodInt;
+            max_locks_per_transaction: z.ZodInt;
+            max_logical_replication_workers: z.ZodInt;
+            max_parallel_workers: z.ZodInt;
+            max_parallel_workers_per_gather: z.ZodInt;
+            max_pred_locks_per_transaction: z.ZodInt;
+            max_replication_slots: z.ZodInt;
+            max_slot_wal_keep_size: z.ZodDefault<z.ZodInt>;
+            max_stack_depth: z.ZodInt;
+            max_standby_archive_delay: z.ZodInt;
+            max_standby_streaming_delay: z.ZodInt;
+            max_wal_senders: z.ZodInt;
+            max_worker_processes: z.ZodInt;
+            password_encryption: z.ZodDefault<z.ZodEnum<{
+                md5: "md5";
+                "scram-sha-256": "scram-sha-256";
+            }>>;
+            'pg_partman_bgw.interval': z.ZodInt;
+            'pg_partman_bgw.role': z.ZodString;
+            'pg_stat_monitor.pgsm_enable_query_plan': z.ZodBoolean;
+            'pg_stat_monitor.pgsm_max_buckets': z.ZodInt;
+            'pg_stat_statements.track': z.ZodDefault<z.ZodEnum<{
+                all: "all";
+                none: "none";
+                top: "top";
+            }>>;
+            synchronous_replication: z.ZodEnum<{
+                off: "off";
+                quorum: "quorum";
+            }>;
+            temp_file_limit: z.ZodInt;
+            timezone: z.ZodString;
+            track_activity_query_size: z.ZodInt;
+            track_commit_timestamp: z.ZodEnum<{
+                off: "off";
+                on: "on";
+            }>;
+            track_functions: z.ZodDefault<z.ZodEnum<{
+                all: "all";
+                none: "none";
+                pl: "pl";
+            }>>;
+            track_io_timing: z.ZodDefault<z.ZodEnum<{
+                off: "off";
+                on: "on";
+            }>>;
+            wal_sender_timeout: z.ZodInt;
+            wal_writer_delay: z.ZodDefault<z.ZodInt>;
+        }, z.core.$strip>;
+        pg_stat_monitor_enable: z.ZodDefault<z.ZodBoolean>;
+        pglookout: z.ZodObject<{
+            max_failover_replication_time_lag: z.ZodDefault<z.ZodInt>;
+        }, z.core.$strip>;
+        shared_buffers_percentage: z.ZodNumber;
+        synchronous_replication: z.ZodEnum<{
+            off: "off";
+            quorum: "quorum";
+        }>;
+        work_mem: z.ZodInt;
+    }, z.core.$strip>;
+    fork: z.ZodObject<{
+        restore_time: z.ZodString;
+        source: z.ZodInt;
+    }, z.core.$strip>;
+    hosts: z.ZodReadonly<z.ZodObject<{
+        endpoints: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            address: z.ZodString;
+            port: z.ZodInt;
+            public_access: z.ZodBoolean;
+            role: z.ZodEnum<{
+                primary: "primary";
+                standby: "standby";
+            }>;
+        }, z.core.$strip>>>;
+        primary: z.ZodNullable<z.ZodString>;
+        standby: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    members: z.ZodReadonly<z.ZodRecord<z.ZodString, z.ZodEnum<{
+        failover: "failover";
+        primary: "primary";
+    }>>>;
+    platform: z.ZodReadonly<z.ZodEnum<{
+        "rdbms-default": "rdbms-default";
+        "rdbms-legacy": "rdbms-legacy";
+    }>>;
+    port: z.ZodReadonly<z.ZodInt>;
+    private_network: z.ZodNullable<z.ZodObject<{
+        public_access: z.ZodDefault<z.ZodBoolean>;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodInt;
+    }, z.core.$strip>>;
+    region: z.ZodString;
+    ssl_connection: z.ZodDefault<z.ZodBoolean>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        provisioning: "provisioning";
+        resizing: "resizing";
+        resuming: "resuming";
+        suspended: "suspended";
+        suspending: "suspending";
+        updating: "updating";
+    }>>;
+    total_disk_size_gb: z.ZodReadonly<z.ZodInt>;
+    type: z.ZodString;
+    updated: z.ZodReadonly<z.ZodString>;
+    updates: z.ZodObject<{
+        day_of_week: z.ZodInt;
+        duration: z.ZodDefault<z.ZodInt>;
+        frequency: z.ZodDefault<z.ZodEnum<{
+            weekly: "weekly";
+        }>>;
+        hour_of_day: z.ZodInt;
+        pending: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            deadline: z.ZodNullable<z.ZodString>;
+            description: z.ZodString;
+            planned_for: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>>;
+    }, z.core.$strip>;
+    used_disk_size_gb: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    version: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:6627](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L6627)_
+
+### `postDatabasesValkeyInstanceCredentialsResetResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8063](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8063)_
+
+### `postDatabasesValkeyInstancePatchResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8072](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8072)_
+
+### `postDatabasesValkeyInstancesResponseSchema`
+
+Managed PostgreSQL Databases object.
+
+```ts
+z.ZodObject<{
+    allow_list: z.ZodArray<z.ZodString>;
+    available_restore_times: z.ZodNullable<z.ZodArray<z.ZodString>>;
+    cluster_size: z.ZodDefault<z.ZodUnion<readonly [
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>
+    ]>>;
+    created: z.ZodReadonly<z.ZodString>;
+    encrypted: z.ZodDefault<z.ZodReadonly<z.ZodBoolean>>;
+    engine: z.ZodReadonly<z.ZodString>;
+    engine_config: z.ZodObject<{
+        backup_hour: z.ZodInt;
+        backup_minute: z.ZodNullable<z.ZodInt>;
+        frequent_snapshots: z.ZodBoolean;
+        valkey_acl_channels_default: z.ZodString;
+        valkey_active_expire_effort: z.ZodDefault<z.ZodInt>;
+        valkey_activedefrag: z.ZodDefault<z.ZodBoolean>;
+        valkey_lfu_decay_time: z.ZodDefault<z.ZodInt>;
+        valkey_lfu_log_factor: z.ZodDefault<z.ZodInt>;
+        valkey_maxmemory_policy: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+        valkey_number_of_databases: z.ZodInt;
+        valkey_persistence: z.ZodDefault<z.ZodEnum<{
+            off: "off";
+            rdb: "rdb";
+        }>>;
+        valkey_pubsub_client_output_buffer_limit: z.ZodInt;
+        valkey_timeout: z.ZodDefault<z.ZodInt>;
+    }, z.core.$strip>;
+    fork: z.ZodObject<{
+        restore_time: z.ZodString;
+        source: z.ZodInt;
+    }, z.core.$strip>;
+    hosts: z.ZodReadonly<z.ZodObject<{
+        endpoints: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            address: z.ZodString;
+            port: z.ZodInt;
+            public_access: z.ZodBoolean;
+            role: z.ZodEnum<{
+                primary: "primary";
+                standby: "standby";
+            }>;
+        }, z.core.$strip>>>;
+        primary: z.ZodNullable<z.ZodString>;
+        standby: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    members: z.ZodReadonly<z.ZodRecord<z.ZodString, z.ZodEnum<{
+        failover: "failover";
+        primary: "primary";
+    }>>>;
+    platform: z.ZodReadonly<z.ZodEnum<{
+        "rdbms-default": "rdbms-default";
+        "rdbms-legacy": "rdbms-legacy";
+    }>>;
+    port: z.ZodReadonly<z.ZodInt>;
+    private_network: z.ZodNullable<z.ZodObject<{
+        public_access: z.ZodDefault<z.ZodBoolean>;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodInt;
+    }, z.core.$strip>>;
+    region: z.ZodString;
+    ssl_connection: z.ZodDefault<z.ZodBoolean>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        provisioning: "provisioning";
+        resizing: "resizing";
+        resuming: "resuming";
+        suspended: "suspended";
+        suspending: "suspending";
+        updating: "updating";
+    }>>;
+    total_disk_size_gb: z.ZodReadonly<z.ZodInt>;
+    type: z.ZodString;
+    updated: z.ZodReadonly<z.ZodString>;
+    updates: z.ZodObject<{
+        day_of_week: z.ZodInt;
+        duration: z.ZodDefault<z.ZodInt>;
+        frequency: z.ZodDefault<z.ZodEnum<{
+            weekly: "weekly";
+        }>>;
+        hour_of_day: z.ZodInt;
+        pending: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            deadline: z.ZodNullable<z.ZodString>;
+            description: z.ZodString;
+            planned_for: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>>;
+    }, z.core.$strip>;
+    used_disk_size_gb: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    version: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7737](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7737)_
+
+### `putDatabasesMysqlInstanceResponseSchema`
+
+Managed MySQL Databases object.
+
+```ts
+z.ZodObject<{
+    allow_list: z.ZodArray<z.ZodString>;
+    cluster_size: z.ZodDefault<z.ZodUnion<readonly [
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>
+    ]>>;
+    created: z.ZodReadonly<z.ZodString>;
+    encrypted: z.ZodDefault<z.ZodReadonly<z.ZodBoolean>>;
+    engine: z.ZodReadonly<z.ZodString>;
+    engine_config: z.ZodObject<{
+        binlog_retention_period: z.ZodInt;
+        mysql: z.ZodObject<{
+            connect_timeout: z.ZodInt;
+            default_time_zone: z.ZodString;
+            group_concat_max_len: z.ZodInt;
+            information_schema_stats_expiry: z.ZodInt;
+            innodb_change_buffer_max_size: z.ZodDefault<z.ZodInt>;
+            innodb_flush_neighbors: z.ZodDefault<z.ZodInt>;
+            innodb_ft_min_token_size: z.ZodInt;
+            innodb_ft_server_stopword_table: z.ZodNullable<z.ZodString>;
+            innodb_lock_wait_timeout: z.ZodDefault<z.ZodInt>;
+            innodb_log_buffer_size: z.ZodInt;
+            innodb_online_alter_log_max_size: z.ZodInt;
+            innodb_read_io_threads: z.ZodDefault<z.ZodInt>;
+            innodb_rollback_on_timeout: z.ZodBoolean;
+            innodb_thread_concurrency: z.ZodDefault<z.ZodInt>;
+            innodb_write_io_threads: z.ZodDefault<z.ZodInt>;
+            interactive_timeout: z.ZodInt;
+            internal_tmp_mem_storage_engine: z.ZodEnum<{
+                MEMORY: "MEMORY";
+                TempTable: "TempTable";
+            }>;
+            max_allowed_packet: z.ZodDefault<z.ZodInt>;
+            max_heap_table_size: z.ZodDefault<z.ZodInt>;
+            net_buffer_length: z.ZodDefault<z.ZodInt>;
+            net_read_timeout: z.ZodInt;
+            net_write_timeout: z.ZodInt;
+            sort_buffer_size: z.ZodDefault<z.ZodInt>;
+            sql_mode: z.ZodDefault<z.ZodString>;
+            sql_require_primary_key: z.ZodDefault<z.ZodBoolean>;
+            tmp_table_size: z.ZodDefault<z.ZodInt>;
+            wait_timeout: z.ZodInt;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+    fork: z.ZodObject<{
+        restore_time: z.ZodString;
+        source: z.ZodInt;
+    }, z.core.$strip>;
+    hosts: z.ZodReadonly<z.ZodObject<{
+        endpoints: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            address: z.ZodString;
+            port: z.ZodInt;
+            public_access: z.ZodBoolean;
+            role: z.ZodEnum<{
+                primary: "primary";
+                standby: "standby";
+            }>;
+        }, z.core.$strip>>>;
+        primary: z.ZodNullable<z.ZodString>;
+        standby: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    members: z.ZodReadonly<z.ZodRecord<z.ZodString, z.ZodEnum<{
+        failover: "failover";
+        primary: "primary";
+    }>>>;
+    oldest_restore_time: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    platform: z.ZodReadonly<z.ZodEnum<{
+        "rdbms-default": "rdbms-default";
+        "rdbms-legacy": "rdbms-legacy";
+    }>>;
+    port: z.ZodReadonly<z.ZodInt>;
+    private_network: z.ZodNullable<z.ZodObject<{
+        public_access: z.ZodDefault<z.ZodBoolean>;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodInt;
+    }, z.core.$strip>>;
+    region: z.ZodString;
+    ssl_connection: z.ZodDefault<z.ZodBoolean>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        provisioning: "provisioning";
+        resizing: "resizing";
+        resuming: "resuming";
+        suspended: "suspended";
+        suspending: "suspending";
+        updating: "updating";
+    }>>;
+    total_disk_size_gb: z.ZodReadonly<z.ZodInt>;
+    type: z.ZodString;
+    updated: z.ZodReadonly<z.ZodString>;
+    updates: z.ZodObject<{
+        day_of_week: z.ZodInt;
+        duration: z.ZodDefault<z.ZodInt>;
+        frequency: z.ZodDefault<z.ZodEnum<{
+            weekly: "weekly";
+        }>>;
+        hour_of_day: z.ZodInt;
+        pending: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            deadline: z.ZodNullable<z.ZodString>;
+            description: z.ZodString;
+            planned_for: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>>;
+    }, z.core.$strip>;
+    used_disk_size_gb: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    version: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5777](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5777)_
+
+### `putDatabasesPostgreSqlConnPoolResponseSchema`
+
+The PostgreSQL Managed Database connection pool request object.
+
+```ts
+z.ZodObject<{
+    database: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+    label: z.ZodString;
+    mode: z.ZodDefault<z.ZodEnum<{
+        session: "session";
+        statement: "statement";
+        transaction: "transaction";
+    }>>;
+    size: z.ZodDefault<z.ZodInt>;
+    username: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7237](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7237)_
+
+### `putDatabasesPostgreSqlInstanceResponseSchema`
+
+Managed PostgreSQL Databases object.
+
+```ts
+z.ZodObject<{
+    allow_list: z.ZodArray<z.ZodString>;
+    cluster_size: z.ZodDefault<z.ZodUnion<readonly [
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>
+    ]>>;
+    connection_pool_port: z.ZodInt;
+    created: z.ZodReadonly<z.ZodString>;
+    encrypted: z.ZodDefault<z.ZodReadonly<z.ZodBoolean>>;
+    engine: z.ZodReadonly<z.ZodString>;
+    engine_config: z.ZodObject<{
+        pg: z.ZodObject<{
+            autovacuum_analyze_scale_factor: z.ZodDefault<z.ZodNumber>;
+            autovacuum_analyze_threshold: z.ZodDefault<z.ZodInt>;
+            autovacuum_max_workers: z.ZodDefault<z.ZodInt>;
+            autovacuum_naptime: z.ZodDefault<z.ZodInt>;
+            autovacuum_vacuum_cost_delay: z.ZodDefault<z.ZodInt>;
+            autovacuum_vacuum_cost_limit: z.ZodDefault<z.ZodInt>;
+            autovacuum_vacuum_scale_factor: z.ZodDefault<z.ZodNumber>;
+            autovacuum_vacuum_threshold: z.ZodDefault<z.ZodInt>;
+            bgwriter_delay: z.ZodDefault<z.ZodInt>;
+            bgwriter_flush_after: z.ZodDefault<z.ZodInt>;
+            bgwriter_lru_maxpages: z.ZodDefault<z.ZodInt>;
+            bgwriter_lru_multiplier: z.ZodDefault<z.ZodNumber>;
+            deadlock_timeout: z.ZodInt;
+            default_toast_compression: z.ZodDefault<z.ZodEnum<{
+                lz4: "lz4";
+                pglz: "pglz";
+            }>>;
+            idle_in_transaction_session_timeout: z.ZodInt;
+            jit: z.ZodBoolean;
+            max_files_per_process: z.ZodInt;
+            max_locks_per_transaction: z.ZodInt;
+            max_logical_replication_workers: z.ZodInt;
+            max_parallel_workers: z.ZodInt;
+            max_parallel_workers_per_gather: z.ZodInt;
+            max_pred_locks_per_transaction: z.ZodInt;
+            max_replication_slots: z.ZodInt;
+            max_slot_wal_keep_size: z.ZodDefault<z.ZodInt>;
+            max_stack_depth: z.ZodInt;
+            max_standby_archive_delay: z.ZodInt;
+            max_standby_streaming_delay: z.ZodInt;
+            max_wal_senders: z.ZodInt;
+            max_worker_processes: z.ZodInt;
+            password_encryption: z.ZodDefault<z.ZodEnum<{
+                md5: "md5";
+                "scram-sha-256": "scram-sha-256";
+            }>>;
+            'pg_partman_bgw.interval': z.ZodInt;
+            'pg_partman_bgw.role': z.ZodString;
+            'pg_stat_monitor.pgsm_enable_query_plan': z.ZodBoolean;
+            'pg_stat_monitor.pgsm_max_buckets': z.ZodInt;
+            'pg_stat_statements.track': z.ZodDefault<z.ZodEnum<{
+                all: "all";
+                none: "none";
+                top: "top";
+            }>>;
+            synchronous_replication: z.ZodEnum<{
+                off: "off";
+                quorum: "quorum";
+            }>;
+            temp_file_limit: z.ZodInt;
+            timezone: z.ZodString;
+            track_activity_query_size: z.ZodInt;
+            track_commit_timestamp: z.ZodEnum<{
+                off: "off";
+                on: "on";
+            }>;
+            track_functions: z.ZodDefault<z.ZodEnum<{
+                all: "all";
+                none: "none";
+                pl: "pl";
+            }>>;
+            track_io_timing: z.ZodDefault<z.ZodEnum<{
+                off: "off";
+                on: "on";
+            }>>;
+            wal_sender_timeout: z.ZodInt;
+            wal_writer_delay: z.ZodDefault<z.ZodInt>;
+        }, z.core.$strip>;
+        pg_stat_monitor_enable: z.ZodDefault<z.ZodBoolean>;
+        pglookout: z.ZodObject<{
+            max_failover_replication_time_lag: z.ZodDefault<z.ZodInt>;
+        }, z.core.$strip>;
+        shared_buffers_percentage: z.ZodNumber;
+        synchronous_replication: z.ZodEnum<{
+            off: "off";
+            quorum: "quorum";
+        }>;
+        work_mem: z.ZodInt;
+    }, z.core.$strip>;
+    fork: z.ZodObject<{
+        restore_time: z.ZodString;
+        source: z.ZodInt;
+    }, z.core.$strip>;
+    hosts: z.ZodReadonly<z.ZodObject<{
+        endpoints: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            address: z.ZodString;
+            port: z.ZodInt;
+            public_access: z.ZodBoolean;
+            role: z.ZodEnum<{
+                primary: "primary";
+                standby: "standby";
+            }>;
+        }, z.core.$strip>>>;
+        primary: z.ZodNullable<z.ZodString>;
+        standby: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    members: z.ZodReadonly<z.ZodRecord<z.ZodString, z.ZodEnum<{
+        failover: "failover";
+        primary: "primary";
+    }>>>;
+    oldest_restore_time: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    platform: z.ZodReadonly<z.ZodEnum<{
+        "rdbms-default": "rdbms-default";
+        "rdbms-legacy": "rdbms-legacy";
+    }>>;
+    port: z.ZodReadonly<z.ZodInt>;
+    private_network: z.ZodNullable<z.ZodObject<{
+        public_access: z.ZodDefault<z.ZodBoolean>;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodInt;
+    }, z.core.$strip>>;
+    region: z.ZodString;
+    ssl_connection: z.ZodDefault<z.ZodBoolean>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        provisioning: "provisioning";
+        resizing: "resizing";
+        resuming: "resuming";
+        suspended: "suspended";
+        suspending: "suspending";
+        updating: "updating";
+    }>>;
+    total_disk_size_gb: z.ZodReadonly<z.ZodInt>;
+    type: z.ZodString;
+    updated: z.ZodReadonly<z.ZodString>;
+    updates: z.ZodObject<{
+        day_of_week: z.ZodInt;
+        duration: z.ZodDefault<z.ZodInt>;
+        frequency: z.ZodDefault<z.ZodEnum<{
+            weekly: "weekly";
+        }>>;
+        hour_of_day: z.ZodInt;
+        pending: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            deadline: z.ZodNullable<z.ZodString>;
+            description: z.ZodString;
+            planned_for: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>>;
+    }, z.core.$strip>;
+    used_disk_size_gb: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    version: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:6999](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L6999)_
+
+### `putDatabasesValkeyInstanceResponseSchema`
+
+Managed Valkey Databases object.
+
+```ts
+z.ZodObject<{
+    allow_list: z.ZodArray<z.ZodString>;
+    available_restore_times: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    cluster_size: z.ZodDefault<z.ZodUnion<readonly [
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>
+    ]>>;
+    created: z.ZodReadonly<z.ZodString>;
+    encrypted: z.ZodDefault<z.ZodReadonly<z.ZodBoolean>>;
+    engine: z.ZodReadonly<z.ZodString>;
+    engine_config: z.ZodObject<{
+        backup_hour: z.ZodInt;
+        backup_minute: z.ZodNullable<z.ZodInt>;
+        frequent_snapshots: z.ZodBoolean;
+        valkey_acl_channels_default: z.ZodString;
+        valkey_active_expire_effort: z.ZodDefault<z.ZodInt>;
+        valkey_activedefrag: z.ZodDefault<z.ZodBoolean>;
+        valkey_lfu_decay_time: z.ZodDefault<z.ZodInt>;
+        valkey_lfu_log_factor: z.ZodDefault<z.ZodInt>;
+        valkey_maxmemory_policy: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+        valkey_number_of_databases: z.ZodInt;
+        valkey_persistence: z.ZodDefault<z.ZodEnum<{
+            off: "off";
+            rdb: "rdb";
+        }>>;
+        valkey_pubsub_client_output_buffer_limit: z.ZodInt;
+        valkey_timeout: z.ZodDefault<z.ZodInt>;
+    }, z.core.$strip>;
+    fork: z.ZodObject<{
+        restore_time: z.ZodString;
+        source: z.ZodInt;
+    }, z.core.$strip>;
+    hosts: z.ZodReadonly<z.ZodObject<{
+        endpoints: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            address: z.ZodString;
+            port: z.ZodInt;
+            public_access: z.ZodBoolean;
+            role: z.ZodEnum<{
+                primary: "primary";
+                standby: "standby";
+            }>;
+        }, z.core.$strip>>>;
+        primary: z.ZodNullable<z.ZodString>;
+        standby: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    members: z.ZodReadonly<z.ZodRecord<z.ZodString, z.ZodEnum<{
+        failover: "failover";
+        primary: "primary";
+    }>>>;
+    platform: z.ZodReadonly<z.ZodEnum<{
+        "rdbms-default": "rdbms-default";
+        "rdbms-legacy": "rdbms-legacy";
+    }>>;
+    port: z.ZodReadonly<z.ZodInt>;
+    private_network: z.ZodNullable<z.ZodObject<{
+        public_access: z.ZodDefault<z.ZodBoolean>;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodInt;
+    }, z.core.$strip>>;
+    region: z.ZodString;
+    ssl_connection: z.ZodDefault<z.ZodBoolean>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        provisioning: "provisioning";
+        resizing: "resizing";
+        resuming: "resuming";
+        suspended: "suspended";
+        suspending: "suspending";
+        updating: "updating";
+    }>>;
+    total_disk_size_gb: z.ZodReadonly<z.ZodInt>;
+    type: z.ZodString;
+    updated: z.ZodReadonly<z.ZodString>;
+    updates: z.ZodObject<{
+        day_of_week: z.ZodInt;
+        duration: z.ZodDefault<z.ZodInt>;
+        frequency: z.ZodDefault<z.ZodEnum<{
+            weekly: "weekly";
+        }>>;
+        hour_of_day: z.ZodInt;
+        pending: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            deadline: z.ZodNullable<z.ZodString>;
+            description: z.ZodString;
+            planned_for: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>>;
+    }, z.core.$strip>;
+    used_disk_size_gb: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    version: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7965](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7965)_
+
+### `resumeDatabasesMysqlInstanceResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5910](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5910)_
+
+### `resumeDatabasesPostgreSqlInstanceResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7286](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7286)_
+
+### `resumeDatabasesValkeyInstanceResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8081](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8081)_
+
+### `suspendDatabasesMysqlInstanceResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5930](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5930)_
+
+### `suspendDatabasesPostgreSqlInstanceResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7306](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7306)_
+
+### `suspendDatabasesValkeyInstanceResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8101](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8101)_
+
+### `zPostDatabasesMysqlInstancesBody`
+
+Managed MySQL Database request object.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        allow_list: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        cluster_size: z.ZodDefault<z.ZodOptional<z.ZodUnion<readonly [
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>>>;
+        engine: z.ZodString;
+        engine_config: z.ZodOptional<z.ZodObject<{
+            binlog_retention_period: z.ZodOptional<z.ZodInt>;
+            mysql: z.ZodOptional<z.ZodObject<{
+                connect_timeout: z.ZodOptional<z.ZodInt>;
+                default_time_zone: z.ZodOptional<z.ZodString>;
+                group_concat_max_len: z.ZodOptional<z.ZodInt>;
+                information_schema_stats_expiry: z.ZodOptional<z.ZodInt>;
+                innodb_change_buffer_max_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                innodb_flush_neighbors: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                innodb_ft_min_token_size: z.ZodOptional<z.ZodInt>;
+                innodb_ft_server_stopword_table: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                innodb_lock_wait_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                innodb_log_buffer_size: z.ZodOptional<z.ZodInt>;
+                innodb_online_alter_log_max_size: z.ZodOptional<z.ZodInt>;
+                innodb_read_io_threads: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                innodb_rollback_on_timeout: z.ZodOptional<z.ZodBoolean>;
+                innodb_thread_concurrency: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                innodb_write_io_threads: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                interactive_timeout: z.ZodOptional<z.ZodInt>;
+                internal_tmp_mem_storage_engine: z.ZodOptional<z.ZodEnum<{
+                    MEMORY: "MEMORY";
+                    TempTable: "TempTable";
+                }>>;
+                max_allowed_packet: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                max_heap_table_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                net_buffer_length: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                net_read_timeout: z.ZodOptional<z.ZodInt>;
+                net_write_timeout: z.ZodOptional<z.ZodInt>;
+                sort_buffer_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                sql_mode: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+                sql_require_primary_key: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+                tmp_table_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                wait_timeout: z.ZodOptional<z.ZodInt>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>;
+        label: z.ZodString;
+        private_network: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            public_access: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+            subnet_id: z.ZodOptional<z.ZodInt>;
+            vpc_id: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>>;
+        region: z.ZodString;
+        ssl_connection: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        type: z.ZodString;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        allow_list: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        cluster_size: z.ZodDefault<z.ZodOptional<z.ZodUnion<readonly [
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>>>;
+        engine_config: z.ZodOptional<z.ZodObject<{
+            binlog_retention_period: z.ZodOptional<z.ZodInt>;
+            mysql: z.ZodOptional<z.ZodObject<{
+                connect_timeout: z.ZodOptional<z.ZodInt>;
+                default_time_zone: z.ZodOptional<z.ZodString>;
+                group_concat_max_len: z.ZodOptional<z.ZodInt>;
+                information_schema_stats_expiry: z.ZodOptional<z.ZodInt>;
+                innodb_change_buffer_max_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                innodb_flush_neighbors: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                innodb_ft_min_token_size: z.ZodOptional<z.ZodInt>;
+                innodb_ft_server_stopword_table: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                innodb_lock_wait_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                innodb_log_buffer_size: z.ZodOptional<z.ZodInt>;
+                innodb_online_alter_log_max_size: z.ZodOptional<z.ZodInt>;
+                innodb_read_io_threads: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                innodb_rollback_on_timeout: z.ZodOptional<z.ZodBoolean>;
+                innodb_thread_concurrency: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                innodb_write_io_threads: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                interactive_timeout: z.ZodOptional<z.ZodInt>;
+                internal_tmp_mem_storage_engine: z.ZodOptional<z.ZodEnum<{
+                    MEMORY: "MEMORY";
+                    TempTable: "TempTable";
+                }>>;
+                max_allowed_packet: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                max_heap_table_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                net_buffer_length: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                net_read_timeout: z.ZodOptional<z.ZodInt>;
+                net_write_timeout: z.ZodOptional<z.ZodInt>;
+                sort_buffer_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                sql_mode: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+                sql_require_primary_key: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+                tmp_table_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                wait_timeout: z.ZodOptional<z.ZodInt>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>;
+        fork: z.ZodObject<{
+            restore_time: z.ZodOptional<z.ZodString>;
+            source: z.ZodInt;
+        }, z.core.$strip>;
+        label: z.ZodOptional<z.ZodString>;
+        private_network: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            public_access: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+            subnet_id: z.ZodOptional<z.ZodInt>;
+            vpc_id: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>>;
+        region: z.ZodOptional<z.ZodString>;
+        ssl_connection: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        type: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5390](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5390)_
+
+### `zPostDatabasesPostgreSqlConnPoolsBody`
+
+The PostgreSQL Managed Database connection pool request object.
+
+```ts
+z.ZodObject<{
+    database: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+    label: z.ZodString;
+    mode: z.ZodDefault<z.ZodEnum<{
+        session: "session";
+        statement: "statement";
+        transaction: "transaction";
+    }>>;
+    size: z.ZodDefault<z.ZodInt>;
+    username: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7154](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7154)_
+
+### `zPostDatabasesPostgreSqlInstancesBody`
+
+Managed PostgreSQL Database request object.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        allow_list: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        cluster_size: z.ZodDefault<z.ZodOptional<z.ZodUnion<readonly [
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>>>;
+        engine: z.ZodString;
+        engine_config: z.ZodOptional<z.ZodObject<{
+            pg: z.ZodOptional<z.ZodObject<{
+                autovacuum_analyze_scale_factor: z.ZodDefault<z.ZodOptional<z.ZodNumber>>;
+                autovacuum_analyze_threshold: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                autovacuum_max_workers: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                autovacuum_naptime: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                autovacuum_vacuum_cost_delay: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                autovacuum_vacuum_cost_limit: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                autovacuum_vacuum_scale_factor: z.ZodDefault<z.ZodOptional<z.ZodNumber>>;
+                autovacuum_vacuum_threshold: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                bgwriter_delay: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                bgwriter_flush_after: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                bgwriter_lru_maxpages: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                bgwriter_lru_multiplier: z.ZodDefault<z.ZodOptional<z.ZodNumber>>;
+                deadlock_timeout: z.ZodOptional<z.ZodInt>;
+                default_toast_compression: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                    lz4: "lz4";
+                    pglz: "pglz";
+                }>>>;
+                idle_in_transaction_session_timeout: z.ZodOptional<z.ZodInt>;
+                jit: z.ZodOptional<z.ZodBoolean>;
+                max_files_per_process: z.ZodOptional<z.ZodInt>;
+                max_locks_per_transaction: z.ZodOptional<z.ZodInt>;
+                max_logical_replication_workers: z.ZodOptional<z.ZodInt>;
+                max_parallel_workers: z.ZodOptional<z.ZodInt>;
+                max_parallel_workers_per_gather: z.ZodOptional<z.ZodInt>;
+                max_pred_locks_per_transaction: z.ZodOptional<z.ZodInt>;
+                max_replication_slots: z.ZodOptional<z.ZodInt>;
+                max_slot_wal_keep_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                max_stack_depth: z.ZodOptional<z.ZodInt>;
+                max_standby_archive_delay: z.ZodOptional<z.ZodInt>;
+                max_standby_streaming_delay: z.ZodOptional<z.ZodInt>;
+                max_wal_senders: z.ZodOptional<z.ZodInt>;
+                max_worker_processes: z.ZodOptional<z.ZodInt>;
+                password_encryption: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                    md5: "md5";
+                    "scram-sha-256": "scram-sha-256";
+                }>>>;
+                'pg_partman_bgw.interval': z.ZodOptional<z.ZodInt>;
+                'pg_partman_bgw.role': z.ZodOptional<z.ZodString>;
+                'pg_stat_monitor.pgsm_enable_query_plan': z.ZodOptional<z.ZodBoolean>;
+                'pg_stat_monitor.pgsm_max_buckets': z.ZodOptional<z.ZodInt>;
+                'pg_stat_statements.track': z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                    all: "all";
+                    none: "none";
+                    top: "top";
+                }>>>;
+                synchronous_replication: z.ZodOptional<z.ZodEnum<{
+                    off: "off";
+                    quorum: "quorum";
+                }>>;
+                temp_file_limit: z.ZodOptional<z.ZodInt>;
+                timezone: z.ZodOptional<z.ZodString>;
+                track_activity_query_size: z.ZodOptional<z.ZodInt>;
+                track_commit_timestamp: z.ZodOptional<z.ZodEnum<{
+                    off: "off";
+                    on: "on";
+                }>>;
+                track_functions: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                    all: "all";
+                    none: "none";
+                    pl: "pl";
+                }>>>;
+                track_io_timing: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                    off: "off";
+                    on: "on";
+                }>>>;
+                wal_sender_timeout: z.ZodOptional<z.ZodInt>;
+                wal_writer_delay: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            }, z.core.$strip>>;
+            pg_stat_monitor_enable: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+            pglookout: z.ZodOptional<z.ZodObject<{
+                max_failover_replication_time_lag: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            }, z.core.$strip>>;
+            shared_buffers_percentage: z.ZodOptional<z.ZodNumber>;
+            synchronous_replication: z.ZodOptional<z.ZodEnum<{
+                off: "off";
+                quorum: "quorum";
+            }>>;
+            work_mem: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+        label: z.ZodString;
+        private_network: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            public_access: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+            subnet_id: z.ZodOptional<z.ZodInt>;
+            vpc_id: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>>;
+        region: z.ZodString;
+        ssl_connection: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        type: z.ZodString;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        allow_list: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        cluster_size: z.ZodDefault<z.ZodOptional<z.ZodUnion<readonly [
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>>>;
+        engine_config: z.ZodOptional<z.ZodObject<{
+            pg: z.ZodOptional<z.ZodObject<{
+                autovacuum_analyze_scale_factor: z.ZodDefault<z.ZodOptional<z.ZodNumber>>;
+                autovacuum_analyze_threshold: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                autovacuum_max_workers: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                autovacuum_naptime: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                autovacuum_vacuum_cost_delay: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                autovacuum_vacuum_cost_limit: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                autovacuum_vacuum_scale_factor: z.ZodDefault<z.ZodOptional<z.ZodNumber>>;
+                autovacuum_vacuum_threshold: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                bgwriter_delay: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                bgwriter_flush_after: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                bgwriter_lru_maxpages: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                bgwriter_lru_multiplier: z.ZodDefault<z.ZodOptional<z.ZodNumber>>;
+                deadlock_timeout: z.ZodOptional<z.ZodInt>;
+                default_toast_compression: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                    lz4: "lz4";
+                    pglz: "pglz";
+                }>>>;
+                idle_in_transaction_session_timeout: z.ZodOptional<z.ZodInt>;
+                jit: z.ZodOptional<z.ZodBoolean>;
+                max_files_per_process: z.ZodOptional<z.ZodInt>;
+                max_locks_per_transaction: z.ZodOptional<z.ZodInt>;
+                max_logical_replication_workers: z.ZodOptional<z.ZodInt>;
+                max_parallel_workers: z.ZodOptional<z.ZodInt>;
+                max_parallel_workers_per_gather: z.ZodOptional<z.ZodInt>;
+                max_pred_locks_per_transaction: z.ZodOptional<z.ZodInt>;
+                max_replication_slots: z.ZodOptional<z.ZodInt>;
+                max_slot_wal_keep_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+                max_stack_depth: z.ZodOptional<z.ZodInt>;
+                max_standby_archive_delay: z.ZodOptional<z.ZodInt>;
+                max_standby_streaming_delay: z.ZodOptional<z.ZodInt>;
+                max_wal_senders: z.ZodOptional<z.ZodInt>;
+                max_worker_processes: z.ZodOptional<z.ZodInt>;
+                password_encryption: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                    md5: "md5";
+                    "scram-sha-256": "scram-sha-256";
+                }>>>;
+                'pg_partman_bgw.interval': z.ZodOptional<z.ZodInt>;
+                'pg_partman_bgw.role': z.ZodOptional<z.ZodString>;
+                'pg_stat_monitor.pgsm_enable_query_plan': z.ZodOptional<z.ZodBoolean>;
+                'pg_stat_monitor.pgsm_max_buckets': z.ZodOptional<z.ZodInt>;
+                'pg_stat_statements.track': z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                    all: "all";
+                    none: "none";
+                    top: "top";
+                }>>>;
+                synchronous_replication: z.ZodOptional<z.ZodEnum<{
+                    off: "off";
+                    quorum: "quorum";
+                }>>;
+                temp_file_limit: z.ZodOptional<z.ZodInt>;
+                timezone: z.ZodOptional<z.ZodString>;
+                track_activity_query_size: z.ZodOptional<z.ZodInt>;
+                track_commit_timestamp: z.ZodOptional<z.ZodEnum<{
+                    off: "off";
+                    on: "on";
+                }>>;
+                track_functions: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                    all: "all";
+                    none: "none";
+                    pl: "pl";
+                }>>>;
+                track_io_timing: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                    off: "off";
+                    on: "on";
+                }>>>;
+                wal_sender_timeout: z.ZodOptional<z.ZodInt>;
+                wal_writer_delay: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            }, z.core.$strip>>;
+            pg_stat_monitor_enable: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+            pglookout: z.ZodOptional<z.ZodObject<{
+                max_failover_replication_time_lag: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            }, z.core.$strip>>;
+            shared_buffers_percentage: z.ZodOptional<z.ZodNumber>;
+            synchronous_replication: z.ZodOptional<z.ZodEnum<{
+                off: "off";
+                quorum: "quorum";
+            }>>;
+            work_mem: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+        fork: z.ZodObject<{
+            restore_time: z.ZodOptional<z.ZodString>;
+            source: z.ZodInt;
+        }, z.core.$strip>;
+        label: z.ZodOptional<z.ZodString>;
+        private_network: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            public_access: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+            subnet_id: z.ZodOptional<z.ZodInt>;
+            vpc_id: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>>;
+        region: z.ZodOptional<z.ZodString>;
+        ssl_connection: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        type: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:6456](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L6456)_
+
+### `zPostDatabasesValkeyInstancesBody`
+
+Managed Valkey Database request object.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        allow_list: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        cluster_size: z.ZodDefault<z.ZodOptional<z.ZodUnion<readonly [
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>>>;
+        engine: z.ZodString;
+        engine_config: z.ZodOptional<z.ZodObject<{
+            backup_hour: z.ZodOptional<z.ZodInt>;
+            backup_minute: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+            frequent_snapshots: z.ZodOptional<z.ZodBoolean>;
+            valkey_acl_channels_default: z.ZodOptional<z.ZodString>;
+            valkey_active_expire_effort: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            valkey_activedefrag: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+            valkey_lfu_decay_time: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            valkey_lfu_log_factor: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            valkey_maxmemory_policy: z.ZodDefault<z.ZodOptional<z.ZodNullable<z.ZodString>>>;
+            valkey_number_of_databases: z.ZodOptional<z.ZodInt>;
+            valkey_persistence: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                off: "off";
+                rdb: "rdb";
+            }>>>;
+            valkey_pubsub_client_output_buffer_limit: z.ZodOptional<z.ZodInt>;
+            valkey_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        }, z.core.$strip>>;
+        label: z.ZodString;
+        private_network: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            public_access: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+            subnet_id: z.ZodOptional<z.ZodInt>;
+            vpc_id: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>>;
+        region: z.ZodString;
+        ssl_connection: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        type: z.ZodString;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        allow_list: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        cluster_size: z.ZodDefault<z.ZodOptional<z.ZodUnion<readonly [
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>>>;
+        engine_config: z.ZodOptional<z.ZodObject<{
+            backup_hour: z.ZodOptional<z.ZodInt>;
+            backup_minute: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+            frequent_snapshots: z.ZodOptional<z.ZodBoolean>;
+            valkey_acl_channels_default: z.ZodOptional<z.ZodString>;
+            valkey_active_expire_effort: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            valkey_activedefrag: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+            valkey_lfu_decay_time: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            valkey_lfu_log_factor: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            valkey_maxmemory_policy: z.ZodDefault<z.ZodOptional<z.ZodNullable<z.ZodString>>>;
+            valkey_number_of_databases: z.ZodOptional<z.ZodInt>;
+            valkey_persistence: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                off: "off";
+                rdb: "rdb";
+            }>>>;
+            valkey_pubsub_client_output_buffer_limit: z.ZodOptional<z.ZodInt>;
+            valkey_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        }, z.core.$strip>>;
+        fork: z.ZodObject<{
+            restore_time: z.ZodOptional<z.ZodString>;
+            source: z.ZodInt;
+        }, z.core.$strip>;
+        label: z.ZodOptional<z.ZodString>;
+        private_network: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            public_access: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+            subnet_id: z.ZodOptional<z.ZodInt>;
+            vpc_id: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>>;
+        region: z.ZodOptional<z.ZodString>;
+        ssl_connection: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        type: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7662](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7662)_
+
+### `zPutDatabasesMysqlInstanceBody`
+
+Updated information for the Managed MySQL Database.
+
+```ts
+z.ZodObject<{
+    allow_list: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    cluster_size: z.ZodDefault<z.ZodOptional<z.ZodUnion<readonly [
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>
+    ]>>>;
+    engine_config: z.ZodOptional<z.ZodObject<{
+        binlog_retention_period: z.ZodOptional<z.ZodInt>;
+        mysql: z.ZodOptional<z.ZodObject<{
+            connect_timeout: z.ZodOptional<z.ZodInt>;
+            default_time_zone: z.ZodOptional<z.ZodString>;
+            group_concat_max_len: z.ZodOptional<z.ZodInt>;
+            information_schema_stats_expiry: z.ZodOptional<z.ZodInt>;
+            innodb_change_buffer_max_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            innodb_flush_neighbors: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            innodb_ft_min_token_size: z.ZodOptional<z.ZodInt>;
+            innodb_ft_server_stopword_table: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            innodb_lock_wait_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            innodb_log_buffer_size: z.ZodOptional<z.ZodInt>;
+            innodb_online_alter_log_max_size: z.ZodOptional<z.ZodInt>;
+            innodb_read_io_threads: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            innodb_rollback_on_timeout: z.ZodOptional<z.ZodBoolean>;
+            innodb_thread_concurrency: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            innodb_write_io_threads: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            interactive_timeout: z.ZodOptional<z.ZodInt>;
+            internal_tmp_mem_storage_engine: z.ZodOptional<z.ZodEnum<{
+                MEMORY: "MEMORY";
+                TempTable: "TempTable";
+            }>>;
+            max_allowed_packet: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            max_heap_table_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            net_buffer_length: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            net_read_timeout: z.ZodOptional<z.ZodInt>;
+            net_write_timeout: z.ZodOptional<z.ZodInt>;
+            sort_buffer_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            sql_mode: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+            sql_require_primary_key: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+            tmp_table_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            wait_timeout: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
+    label: z.ZodOptional<z.ZodString>;
+    private_network: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        public_access: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        subnet_id: z.ZodOptional<z.ZodInt>;
+        vpc_id: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>>>;
+    type: z.ZodOptional<z.ZodString>;
+    updates: z.ZodOptional<z.ZodObject<{
+        day_of_week: z.ZodOptional<z.ZodInt>;
+        duration: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        frequency: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            weekly: "weekly";
+        }>>>;
+        hour_of_day: z.ZodOptional<z.ZodInt>;
+        pending: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            deadline: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            description: z.ZodOptional<z.ZodString>;
+            planned_for: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        }, z.core.$strip>>>>;
+    }, z.core.$strip>>;
+    version: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5710](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5710)_
+
+### `zPutDatabasesPostgreSqlConnPoolBody`
+
+The PostgreSQL Managed Database connection pool request object.
+
+```ts
+z.ZodObject<{
+    database: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+    mode: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+        session: "session";
+        statement: "statement";
+        transaction: "transaction";
+    }>>>;
+    size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    username: z.ZodDefault<z.ZodOptional<z.ZodNullable<z.ZodString>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7218](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7218)_
+
+### `zPutDatabasesPostgreSqlInstanceBody`
+
+Updated information for the Managed PostgreSQL Database.
+
+```ts
+z.ZodObject<{
+    allow_list: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    cluster_size: z.ZodDefault<z.ZodOptional<z.ZodUnion<readonly [
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>
+    ]>>>;
+    engine_config: z.ZodOptional<z.ZodObject<{
+        pg: z.ZodOptional<z.ZodObject<{
+            autovacuum_analyze_scale_factor: z.ZodDefault<z.ZodOptional<z.ZodNumber>>;
+            autovacuum_analyze_threshold: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            autovacuum_max_workers: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            autovacuum_naptime: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            autovacuum_vacuum_cost_delay: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            autovacuum_vacuum_cost_limit: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            autovacuum_vacuum_scale_factor: z.ZodDefault<z.ZodOptional<z.ZodNumber>>;
+            autovacuum_vacuum_threshold: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            bgwriter_delay: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            bgwriter_flush_after: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            bgwriter_lru_maxpages: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            bgwriter_lru_multiplier: z.ZodDefault<z.ZodOptional<z.ZodNumber>>;
+            deadlock_timeout: z.ZodOptional<z.ZodInt>;
+            default_toast_compression: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                lz4: "lz4";
+                pglz: "pglz";
+            }>>>;
+            idle_in_transaction_session_timeout: z.ZodOptional<z.ZodInt>;
+            jit: z.ZodOptional<z.ZodBoolean>;
+            max_files_per_process: z.ZodOptional<z.ZodInt>;
+            max_locks_per_transaction: z.ZodOptional<z.ZodInt>;
+            max_logical_replication_workers: z.ZodOptional<z.ZodInt>;
+            max_parallel_workers: z.ZodOptional<z.ZodInt>;
+            max_parallel_workers_per_gather: z.ZodOptional<z.ZodInt>;
+            max_pred_locks_per_transaction: z.ZodOptional<z.ZodInt>;
+            max_replication_slots: z.ZodOptional<z.ZodInt>;
+            max_slot_wal_keep_size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+            max_stack_depth: z.ZodOptional<z.ZodInt>;
+            max_standby_archive_delay: z.ZodOptional<z.ZodInt>;
+            max_standby_streaming_delay: z.ZodOptional<z.ZodInt>;
+            max_wal_senders: z.ZodOptional<z.ZodInt>;
+            max_worker_processes: z.ZodOptional<z.ZodInt>;
+            password_encryption: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                md5: "md5";
+                "scram-sha-256": "scram-sha-256";
+            }>>>;
+            'pg_partman_bgw.interval': z.ZodOptional<z.ZodInt>;
+            'pg_partman_bgw.role': z.ZodOptional<z.ZodString>;
+            'pg_stat_monitor.pgsm_enable_query_plan': z.ZodOptional<z.ZodBoolean>;
+            'pg_stat_monitor.pgsm_max_buckets': z.ZodOptional<z.ZodInt>;
+            'pg_stat_statements.track': z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                all: "all";
+                none: "none";
+                top: "top";
+            }>>>;
+            synchronous_replication: z.ZodOptional<z.ZodEnum<{
+                off: "off";
+                quorum: "quorum";
+            }>>;
+            temp_file_limit: z.ZodOptional<z.ZodInt>;
+            timezone: z.ZodOptional<z.ZodString>;
+            track_activity_query_size: z.ZodOptional<z.ZodInt>;
+            track_commit_timestamp: z.ZodOptional<z.ZodEnum<{
+                off: "off";
+                on: "on";
+            }>>;
+            track_functions: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                all: "all";
+                none: "none";
+                pl: "pl";
+            }>>>;
+            track_io_timing: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                off: "off";
+                on: "on";
+            }>>>;
+            wal_sender_timeout: z.ZodOptional<z.ZodInt>;
+            wal_writer_delay: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        }, z.core.$strip>>;
+        pg_stat_monitor_enable: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        pglookout: z.ZodOptional<z.ZodObject<{
+            max_failover_replication_time_lag: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        }, z.core.$strip>>;
+        shared_buffers_percentage: z.ZodOptional<z.ZodNumber>;
+        synchronous_replication: z.ZodOptional<z.ZodEnum<{
+            off: "off";
+            quorum: "quorum";
+        }>>;
+        work_mem: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>>;
+    label: z.ZodOptional<z.ZodString>;
+    private_network: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        public_access: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        subnet_id: z.ZodOptional<z.ZodInt>;
+        vpc_id: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>>>;
+    type: z.ZodOptional<z.ZodString>;
+    updates: z.ZodOptional<z.ZodObject<{
+        day_of_week: z.ZodOptional<z.ZodInt>;
+        duration: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        frequency: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            weekly: "weekly";
+        }>>>;
+        hour_of_day: z.ZodOptional<z.ZodInt>;
+        pending: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            deadline: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            description: z.ZodOptional<z.ZodString>;
+            planned_for: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        }, z.core.$strip>>>>;
+    }, z.core.$strip>>;
+    version: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:6901](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L6901)_
+
+### `zPutDatabasesValkeyInstanceBody`
+
+Updated information for the Managed Valkey Database.
+
+```ts
+z.ZodObject<{
+    allow_list: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    cluster_size: z.ZodDefault<z.ZodOptional<z.ZodUnion<readonly [
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>
+    ]>>>;
+    engine_config: z.ZodOptional<z.ZodObject<{
+        backup_hour: z.ZodOptional<z.ZodInt>;
+        backup_minute: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+        frequent_snapshots: z.ZodOptional<z.ZodBoolean>;
+        valkey_acl_channels_default: z.ZodOptional<z.ZodString>;
+        valkey_active_expire_effort: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        valkey_activedefrag: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        valkey_lfu_decay_time: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        valkey_lfu_log_factor: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        valkey_maxmemory_policy: z.ZodDefault<z.ZodOptional<z.ZodNullable<z.ZodString>>>;
+        valkey_number_of_databases: z.ZodOptional<z.ZodInt>;
+        valkey_persistence: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            off: "off";
+            rdb: "rdb";
+        }>>>;
+        valkey_pubsub_client_output_buffer_limit: z.ZodOptional<z.ZodInt>;
+        valkey_timeout: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    }, z.core.$strip>>;
+    label: z.ZodOptional<z.ZodString>;
+    private_network: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        public_access: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        subnet_id: z.ZodOptional<z.ZodInt>;
+        vpc_id: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>>>;
+    region: z.ZodOptional<z.ZodString>;
+    type: z.ZodOptional<z.ZodString>;
+    updates: z.ZodOptional<z.ZodObject<{
+        day_of_week: z.ZodOptional<z.ZodInt>;
+        duration: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+        frequency: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            weekly: "weekly";
+        }>>>;
+        hour_of_day: z.ZodOptional<z.ZodInt>;
+        pending: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            deadline: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            description: z.ZodOptional<z.ZodString>;
+            planned_for: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        }, z.core.$strip>>>>;
+    }, z.core.$strip>>;
+    version: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7914](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7914)_
+
+### `zResumeDatabasesMysqlInstancePath`
+
+```ts
+z.ZodObject<{
+    mysqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5903](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5903)_
+
+### `zResumeDatabasesPostgreSqlInstancePath`
+
+```ts
+z.ZodObject<{
+    postgresqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7279](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7279)_
+
+### `zResumeDatabasesValkeyInstancePath`
+
+```ts
+z.ZodObject<{
+    valkeyInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8074](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8074)_
+
+### `zSuspendDatabasesMysqlInstancePath`
+
+```ts
+z.ZodObject<{
+    mysqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:5923](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L5923)_
+
+### `zSuspendDatabasesPostgreSqlInstancePath`
+
+```ts
+z.ZodObject<{
+    postgresqlInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:7299](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L7299)_
+
+### `zSuspendDatabasesValkeyInstancePath`
+
+```ts
+z.ZodObject<{
+    valkeyInstanceId: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8094](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8094)_

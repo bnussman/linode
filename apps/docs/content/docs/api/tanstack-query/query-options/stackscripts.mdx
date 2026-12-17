@@ -1,0 +1,38 @@
+---
+title: StackScripts
+description: Query options for StackScripts API operations.
+---
+
+### `getStackScriptOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getStackScriptOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getStackScriptOptions({
+  path: {
+    stackscriptId: "example"
+  }
+}));
+```
+
+
+### `getStackScriptsInfiniteOptions`
+
+```ts twoslash
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getStackScriptsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getStackScriptsInfiniteOptions());
+```
+
+
+### `getStackScriptsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getStackScriptsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getStackScriptsOptions());
+```
+

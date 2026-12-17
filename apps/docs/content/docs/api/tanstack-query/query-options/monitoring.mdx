@@ -1,0 +1,248 @@
+---
+title: Monitoring
+description: Query options for Monitoring API operations.
+---
+
+### `getAlertDefinitionEntitiesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getAlertDefinitionEntitiesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getAlertDefinitionEntitiesOptions({
+  path: {
+    serviceType: "example",
+    alertId: 1
+  }
+}));
+```
+
+
+### `getAlertDefinitionOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getAlertDefinitionOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getAlertDefinitionOptions({
+  path: {
+    serviceType: "example",
+    alertId: 1
+  }
+}));
+```
+
+
+### `getAlertDefinitionsForServiceTypeOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getAlertDefinitionsForServiceTypeOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getAlertDefinitionsForServiceTypeOptions({
+  path: {
+    serviceType: "example"
+  }
+}));
+```
+
+
+### `getAlertDefinitionsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getAlertDefinitionsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getAlertDefinitionsOptions());
+```
+
+
+### `getDashboardsAllOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDashboardsAllOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDashboardsAllOptions());
+```
+
+
+### `getDashboardsByIdOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDashboardsByIdOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDashboardsByIdOptions({
+  path: {
+    dashboardId: 1
+  }
+}));
+```
+
+
+### `getDashboardsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDashboardsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDashboardsOptions({
+  path: {
+    serviceType: "example"
+  }
+}));
+```
+
+
+### `getDestinationHistoryOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDestinationHistoryOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDestinationHistoryOptions({
+  path: {
+    destinationId: 1
+  }
+}));
+```
+
+
+### `getDestinationOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDestinationOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDestinationOptions({
+  path: {
+    destinationId: 1
+  }
+}));
+```
+
+
+### `getDestinationsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getDestinationsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDestinationsOptions());
+```
+
+
+### `getMonitorInformationOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getMonitorInformationOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getMonitorInformationOptions({
+  path: {
+    serviceType: "example"
+  }
+}));
+```
+
+
+### `getMonitorServicesForServiceTypeOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getMonitorServicesForServiceTypeOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getMonitorServicesForServiceTypeOptions({
+  path: {
+    serviceType: "example"
+  }
+}));
+```
+
+
+### `getMonitorServicesOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getMonitorServicesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getMonitorServicesOptions());
+```
+
+
+### `getNotificationChannelAlertsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNotificationChannelAlertsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNotificationChannelAlertsOptions({
+  path: {
+    channelId: 1
+  }
+}));
+```
+
+
+### `getNotificationChannelOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNotificationChannelOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNotificationChannelOptions({
+  path: {
+    channelId: 1
+  }
+}));
+```
+
+
+### `getNotificationChannelsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getNotificationChannelsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getNotificationChannelsOptions());
+```
+
+
+### `getStreamHistoryOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getStreamHistoryOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getStreamHistoryOptions({
+  path: {
+    streamId: 1
+  }
+}));
+```
+
+
+### `getStreamOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getStreamOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getStreamOptions({
+  path: {
+    streamId: 1
+  }
+}));
+```
+
+
+### `getStreamsOptions`
+
+```ts twoslash
+import { useQuery } from '@tanstack/react-query';
+import { getStreamsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getStreamsOptions());
+```
+

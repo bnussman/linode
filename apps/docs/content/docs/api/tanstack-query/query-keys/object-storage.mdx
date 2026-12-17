@@ -1,0 +1,340 @@
+---
+title: Object Storage
+description: Query keys for Object Storage API operations.
+---
+
+### `getObjectStorageBucketAccessQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageBucketAccessQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageBucketAccessQueryKey({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+}),
+});
+```
+
+
+### `getObjectStorageBucketAclQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageBucketAclQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageBucketAclQueryKey({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  },
+  query: {
+    name: "example"
+  }
+}),
+});
+```
+
+
+### `getObjectStorageBucketContentQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageBucketContentQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageBucketContentQueryKey({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+}),
+});
+```
+
+
+### `getObjectStorageBucketinClusterQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageBucketinClusterQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageBucketinClusterQueryKey({
+  path: {
+    regionId: "example"
+  }
+}),
+});
+```
+
+
+### `getObjectStorageBucketQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageBucketQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageBucketQueryKey({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+}),
+});
+```
+
+
+### `getObjectStorageBucketsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageBucketsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageBucketsQueryKey(),
+});
+```
+
+
+### `getObjectStorageClusterQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageClusterQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageClusterQueryKey({
+  path: {
+    clusterId: "example"
+  }
+}),
+});
+```
+
+
+### `getObjectStorageClustersQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageClustersQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageClustersQueryKey(),
+});
+```
+
+
+### `getObjectStorageEndpointsQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageEndpointsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageEndpointsQueryKey(),
+});
+```
+
+
+### `getObjectStorageGlobalQuotaQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageGlobalQuotaQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageGlobalQuotaQueryKey({
+  path: {
+    objGlobalQuotaId: "keys"
+  }
+}),
+});
+```
+
+
+### `getObjectStorageGlobalQuotasQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageGlobalQuotasQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageGlobalQuotasQueryKey(),
+});
+```
+
+
+### `getObjectStorageGlobalQuotaUsageQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageGlobalQuotaUsageQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageGlobalQuotaUsageQueryKey({
+  path: {
+    objGlobalQuotaId: "keys"
+  }
+}),
+});
+```
+
+
+### `getObjectStorageKeyQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageKeyQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageKeyQueryKey({
+  path: {
+    keyId: 1
+  }
+}),
+});
+```
+
+
+### `getObjectStorageKeysQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageKeysQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageKeysQueryKey(),
+});
+```
+
+
+### `getObjectStorageQuotaQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageQuotaQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageQuotaQueryKey({
+  path: {
+    objQuotaId: "example"
+  }
+}),
+});
+```
+
+
+### `getObjectStorageQuotasQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageQuotasQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageQuotasQueryKey(),
+});
+```
+
+
+### `getObjectStorageQuotaUsageQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageQuotaUsageQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageQuotaUsageQueryKey({
+  path: {
+    objQuotaId: "example"
+  }
+}),
+});
+```
+
+
+### `getObjectStorageSslQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageSslQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageSslQueryKey({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+}),
+});
+```
+
+
+### `getObjectStorageTransferQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageTransferQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageTransferQueryKey(),
+});
+```
+
+
+### `getObjectStorageTypesQueryKey`
+
+```ts twoslash
+import { QueryClient } from '@tanstack/react-query';
+import { getObjectStorageTypesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getObjectStorageTypesQueryKey(),
+});
+```
+

@@ -1,0 +1,540 @@
+---
+title: Volumes
+description: Zod schemas for Volumes API operations.
+---
+
+### `deleteVolumeResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27146](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27146)_
+
+### `getLinodeVolumesResponseSchema`
+
+Returns the Block Storage volumes attached to this Linode.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        encryption: z.ZodReadonly<z.ZodEnum<{
+            disabled: "disabled";
+            enabled: "enabled";
+        }>>;
+        filesystem_path: z.ZodReadonly<z.ZodString>;
+        hardware_type: z.ZodReadonly<z.ZodEnum<{
+            hdd: "hdd";
+            nvme: "nvme";
+        }>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        io_ready: z.ZodReadonly<z.ZodBoolean>;
+        label: z.ZodString;
+        linode_id: z.ZodNullable<z.ZodInt>;
+        linode_label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        locks: z.ZodArray<z.ZodEnum<{
+            cannot_delete: "cannot_delete";
+            cannot_delete_with_subresources: "cannot_delete_with_subresources";
+        }>>;
+        region: z.ZodString;
+        size: z.ZodInt;
+        status: z.ZodReadonly<z.ZodEnum<{
+            active: "active";
+            creating: "creating";
+            key_rotating: "key_rotating";
+            resizing: "resizing";
+        }>>;
+        tags: z.ZodArray<z.ZodString>;
+        updated: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15209](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15209)_
+
+### `getVolumeQuotaResponseSchema`
+
+A volume quota on your account.
+
+```ts
+z.ZodObject<{
+    description: z.ZodString;
+    has_usage: z.ZodBoolean;
+    quota_id: z.ZodString;
+    quota_limit: z.ZodInt;
+    quota_name: z.ZodEnum<{
+        "Block Storage Attachment Count": "Block Storage Attachment Count";
+        "Block Storage Capacity": "Block Storage Capacity";
+        "Block Storage Volume Count": "Block Storage Volume Count";
+    }>;
+    quota_type: z.ZodEnum<{
+        "vol-attachments": "vol-attachments";
+        "vol-capacity": "vol-capacity";
+        "vol-volumes": "vol-volumes";
+    }>;
+    region: z.ZodNullable<z.ZodString>;
+    resource_metric: z.ZodEnum<{
+        attachment: "attachment";
+        gigabyte: "gigabyte";
+        volume: "volume";
+    }>;
+    scope: z.ZodEnum<{
+        global: "global";
+        region: "region";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27080](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27080)_
+
+### `getVolumeQuotasResponseSchema`
+
+A paginated list of Block Storage volume quotas applied to your account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        description: z.ZodString;
+        has_usage: z.ZodBoolean;
+        quota_id: z.ZodString;
+        quota_limit: z.ZodInt;
+        quota_name: z.ZodEnum<{
+            "Block Storage Attachment Count": "Block Storage Attachment Count";
+            "Block Storage Capacity": "Block Storage Capacity";
+            "Block Storage Volume Count": "Block Storage Volume Count";
+        }>;
+        quota_type: z.ZodEnum<{
+            "vol-attachments": "vol-attachments";
+            "vol-capacity": "vol-capacity";
+            "vol-volumes": "vol-volumes";
+        }>;
+        region: z.ZodNullable<z.ZodString>;
+        resource_metric: z.ZodEnum<{
+            attachment: "attachment";
+            gigabyte: "gigabyte";
+            volume: "volume";
+        }>;
+        scope: z.ZodEnum<{
+            global: "global";
+            region: "region";
+        }>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27044](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27044)_
+
+### `getVolumeQuotaUsageResponseSchema`
+
+Usage data for a specific Block Storage volume quota on your account.
+
+```ts
+z.ZodObject<{
+    quota_limit: z.ZodInt;
+    usage: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27111](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27111)_
+
+### `getVolumeResponseSchema`
+
+Volume
+
+A Block Storage volume on your account.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    encryption: z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        enabled: "enabled";
+    }>>;
+    filesystem_path: z.ZodReadonly<z.ZodString>;
+    hardware_type: z.ZodReadonly<z.ZodEnum<{
+        hdd: "hdd";
+        nvme: "nvme";
+    }>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    io_ready: z.ZodReadonly<z.ZodBoolean>;
+    label: z.ZodString;
+    linode_id: z.ZodNullable<z.ZodInt>;
+    linode_label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    locks: z.ZodArray<z.ZodEnum<{
+        cannot_delete: "cannot_delete";
+        cannot_delete_with_subresources: "cannot_delete_with_subresources";
+    }>>;
+    region: z.ZodString;
+    size: z.ZodInt;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        creating: "creating";
+        key_rotating: "key_rotating";
+        resizing: "resizing";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27180](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27180)_
+
+### `getVolumesResponseSchema`
+
+The Block Storage volumes on your account are returned.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        encryption: z.ZodReadonly<z.ZodEnum<{
+            disabled: "disabled";
+            enabled: "enabled";
+        }>>;
+        filesystem_path: z.ZodReadonly<z.ZodString>;
+        hardware_type: z.ZodReadonly<z.ZodEnum<{
+            hdd: "hdd";
+            nvme: "nvme";
+        }>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        io_ready: z.ZodReadonly<z.ZodBoolean>;
+        label: z.ZodString;
+        linode_id: z.ZodNullable<z.ZodInt>;
+        linode_label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        locks: z.ZodArray<z.ZodEnum<{
+            cannot_delete: "cannot_delete";
+            cannot_delete_with_subresources: "cannot_delete_with_subresources";
+        }>>;
+        region: z.ZodString;
+        size: z.ZodInt;
+        status: z.ZodReadonly<z.ZodEnum<{
+            active: "active";
+            creating: "creating";
+            key_rotating: "key_rotating";
+            resizing: "resizing";
+        }>>;
+        tags: z.ZodArray<z.ZodString>;
+        updated: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26976](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26976)_
+
+### `getVolumeTypesResponseSchema`
+
+A collection of volume types.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodReadonly<z.ZodString>;
+        label: z.ZodReadonly<z.ZodString>;
+        price: z.ZodReadonly<z.ZodObject<{
+            hourly: z.ZodNumber;
+            monthly: z.ZodNumber;
+        }, z.core.$strip>>;
+        region_prices: z.ZodArray<z.ZodObject<{
+            hourly: z.ZodNumber;
+            id: z.ZodString;
+            monthly: z.ZodNumber;
+        }, z.core.$strip>>;
+        transfer: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27119](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27119)_
+
+### `postAttachVolumeResponseSchema`
+
+Volume
+
+A Block Storage volume on your account.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    encryption: z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        enabled: "enabled";
+    }>>;
+    filesystem_path: z.ZodReadonly<z.ZodString>;
+    hardware_type: z.ZodReadonly<z.ZodEnum<{
+        hdd: "hdd";
+        nvme: "nvme";
+    }>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    io_ready: z.ZodReadonly<z.ZodBoolean>;
+    label: z.ZodString;
+    linode_id: z.ZodNullable<z.ZodInt>;
+    linode_label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    locks: z.ZodArray<z.ZodEnum<{
+        cannot_delete: "cannot_delete";
+        cannot_delete_with_subresources: "cannot_delete_with_subresources";
+    }>>;
+    region: z.ZodString;
+    size: z.ZodInt;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        creating: "creating";
+        key_rotating: "key_rotating";
+        resizing: "resizing";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27255](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27255)_
+
+### `postCloneVolumeResponseSchema`
+
+Volume
+
+A Block Storage volume on your account.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    encryption: z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        enabled: "enabled";
+    }>>;
+    filesystem_path: z.ZodReadonly<z.ZodString>;
+    hardware_type: z.ZodReadonly<z.ZodEnum<{
+        hdd: "hdd";
+        nvme: "nvme";
+    }>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    io_ready: z.ZodReadonly<z.ZodBoolean>;
+    label: z.ZodString;
+    linode_id: z.ZodNullable<z.ZodInt>;
+    linode_label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    locks: z.ZodArray<z.ZodEnum<{
+        cannot_delete: "cannot_delete";
+        cannot_delete_with_subresources: "cannot_delete_with_subresources";
+    }>>;
+    region: z.ZodString;
+    size: z.ZodInt;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        creating: "creating";
+        key_rotating: "key_rotating";
+        resizing: "resizing";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27291](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27291)_
+
+### `postDetachVolumeResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27321](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27321)_
+
+### `postResizeVolumeResponseSchema`
+
+Volume
+
+A Block Storage volume on your account.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    encryption: z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        enabled: "enabled";
+    }>>;
+    filesystem_path: z.ZodReadonly<z.ZodString>;
+    hardware_type: z.ZodReadonly<z.ZodEnum<{
+        hdd: "hdd";
+        nvme: "nvme";
+    }>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    io_ready: z.ZodReadonly<z.ZodBoolean>;
+    label: z.ZodString;
+    linode_id: z.ZodNullable<z.ZodInt>;
+    linode_label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    locks: z.ZodArray<z.ZodEnum<{
+        cannot_delete: "cannot_delete";
+        cannot_delete_with_subresources: "cannot_delete_with_subresources";
+    }>>;
+    region: z.ZodString;
+    size: z.ZodInt;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        creating: "creating";
+        key_rotating: "key_rotating";
+        resizing: "resizing";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27336](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27336)_
+
+### `postVolumeResponseSchema`
+
+Volume
+
+A newly created Block Storage volume on your account.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    encryption: z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        enabled: "enabled";
+    }>>;
+    filesystem_path: z.ZodReadonly<z.ZodString>;
+    hardware_type: z.ZodReadonly<z.ZodEnum<{
+        hdd: "hdd";
+        nvme: "nvme";
+    }>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    io_ready: z.ZodReadonly<z.ZodBoolean>;
+    label: z.ZodString;
+    linode_id: z.ZodNullable<z.ZodInt>;
+    linode_label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    region: z.ZodString;
+    size: z.ZodInt;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        creating: "creating";
+        key_rotating: "key_rotating";
+        resizing: "resizing";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27019](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27019)_
+
+### `putVolumeResponseSchema`
+
+Volume
+
+A Block Storage volume on your account.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    encryption: z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        enabled: "enabled";
+    }>>;
+    filesystem_path: z.ZodReadonly<z.ZodString>;
+    hardware_type: z.ZodReadonly<z.ZodEnum<{
+        hdd: "hdd";
+        nvme: "nvme";
+    }>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    io_ready: z.ZodReadonly<z.ZodBoolean>;
+    label: z.ZodString;
+    linode_id: z.ZodNullable<z.ZodInt>;
+    linode_label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    locks: z.ZodArray<z.ZodEnum<{
+        cannot_delete: "cannot_delete";
+        cannot_delete_with_subresources: "cannot_delete_with_subresources";
+    }>>;
+    region: z.ZodString;
+    size: z.ZodInt;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        creating: "creating";
+        key_rotating: "key_rotating";
+        resizing: "resizing";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27217](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27217)_
+
+### `zPostAttachVolumeBody`
+
+```ts
+z.ZodObject<{
+    config_id: z.ZodOptional<z.ZodInt>;
+    linode_id: z.ZodInt;
+    persist_across_boots: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27240](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27240)_
+
+### `zPostCloneVolumeBody`
+
+```ts
+z.ZodObject<{
+    label: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27278](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27278)_
+
+### `zPostResizeVolumeBody`
+
+```ts
+z.ZodObject<{
+    size: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27323](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27323)_
+
+### `zPostVolumeBody`
+
+```ts
+z.ZodObject<{
+    config_id: z.ZodOptional<z.ZodInt>;
+    encryption: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+        disabled: "disabled";
+        enabled: "enabled";
+    }>>>;
+    label: z.ZodString;
+    linode_id: z.ZodOptional<z.ZodInt>;
+    region: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    size: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27004](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27004)_
+
+### `zPutVolumeBody`
+
+```ts
+z.ZodObject<{
+    label: z.ZodOptional<z.ZodString>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27203](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27203)_
