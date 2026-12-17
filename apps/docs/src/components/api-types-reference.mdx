@@ -40358,7 +40358,7 @@ _Source: [packages/api/src/generated/types.gen.ts:6079](https://github.com/bnuss
 
 ```ts
 {
-    body?: {
+    body: {
         readonly id?: string;
         label: string;
         public?: boolean;
@@ -43483,7 +43483,7 @@ _Source: [packages/api/src/generated/types.gen.ts:54416](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         entities: {
             linodes?: Array<number>;
         };
@@ -43697,7 +43697,7 @@ _Source: [packages/api/src/generated/types.gen.ts:9213](https://github.com/bnuss
 
 ```ts
 {
-    body?: {
+    body: {
         id: number;
         readonly label?: string | null;
         readonly parent_entity?: {
@@ -43804,7 +43804,7 @@ _Source: [packages/api/src/generated/types.gen.ts:65193](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         readonly created?: string;
         readonly entities?: Array<{
             id?: number;
@@ -44543,7 +44543,7 @@ _Source: [packages/api/src/generated/types.gen.ts:26624](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         cloud_init?: boolean;
         description?: string;
         disk_id: number;
@@ -44694,7 +44694,7 @@ _Source: [packages/api/src/generated/types.gen.ts:28170](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         domain: string;
         remote_nameserver: string;
     };
@@ -45720,7 +45720,7 @@ _Source: [packages/api/src/generated/types.gen.ts:41081](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         apl_enabled?: boolean;
         control_plane?: {
             acl?: {
@@ -46540,7 +46540,7 @@ _Source: [packages/api/src/generated/types.gen.ts:52543](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         label: string;
         password: string;
         username?: string;
@@ -46676,7 +46676,7 @@ _Source: [packages/api/src/generated/types.gen.ts:53174](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         password: string;
         username?: string;
     };
@@ -46986,7 +46986,7 @@ _Source: [packages/api/src/generated/types.gen.ts:44398](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         address: string;
         readonly in_use?: boolean;
         readonly interface_count?: number;
@@ -48235,7 +48235,7 @@ _Source: [packages/api/src/generated/types.gen.ts:78396](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         acl?: 'private' | 'public-read' | 'authenticated-read' | 'public-read-write';
         cors_enabled?: boolean;
         endpoint_type?: 'E0' | 'E1' | 'E2' | 'E3';
@@ -48428,7 +48428,7 @@ _Source: [packages/api/src/generated/types.gen.ts:79643](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         content_type?: string | null;
         expires_in?: number | null;
         method: string;
@@ -48501,7 +48501,7 @@ _Source: [packages/api/src/generated/types.gen.ts:78762](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         certificate: string;
         private_key: string;
     };
@@ -48962,7 +48962,7 @@ _Source: [packages/api/src/generated/types.gen.ts:80624](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         iso_code: string;
         phone_number: string;
     };
@@ -49028,7 +49028,7 @@ _Source: [packages/api/src/generated/types.gen.ts:82503](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         otp_code: string;
     };
     path?: never;
@@ -49093,7 +49093,7 @@ _Source: [packages/api/src/generated/types.gen.ts:82549](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         promo_code: string;
     };
     path?: never;
@@ -50533,7 +50533,7 @@ _Source: [packages/api/src/generated/types.gen.ts:39687](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         root_pass: string;
     };
     path: {
@@ -51185,7 +51185,7 @@ _Source: [packages/api/src/generated/types.gen.ts:82755](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         entities: {
             linodes?: Array<number>;
         };
@@ -51268,7 +51268,7 @@ _Source: [packages/api/src/generated/types.gen.ts:9512](https://github.com/bnuss
 
 ```ts
 {
-    body?: {
+    body: {
         images: Array<{
             description?: string;
             id: string;
@@ -51405,7 +51405,7 @@ _Source: [packages/api/src/generated/types.gen.ts:29677](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         label: string;
         token: string;
     };
@@ -51483,7 +51483,7 @@ _Source: [packages/api/src/generated/types.gen.ts:30173](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         description?: string;
         images?: Array<{
             description?: string;
@@ -51572,7 +51572,7 @@ _Source: [packages/api/src/generated/types.gen.ts:28495](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         label?: string;
         valid_for_sharegroup_uuid: string;
     };
@@ -52066,7 +52066,7 @@ _Source: [packages/api/src/generated/types.gen.ts:60177](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         domains?: Array<number>;
         label: string;
         linodes?: Array<number>;
@@ -52396,7 +52396,7 @@ _Source: [packages/api/src/generated/types.gen.ts:84721](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         bucket?: string | null;
         database_id?: number | null;
         description: string;
@@ -52930,7 +52930,7 @@ _Source: [packages/api/src/generated/types.gen.ts:45780](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         cloud_init?: boolean;
         description?: string;
         label: string;
@@ -53087,7 +53087,7 @@ _Source: [packages/api/src/generated/types.gen.ts:30466](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         email: string;
         readonly last_login?: {
             readonly login_datetime?: string;
@@ -58630,7 +58630,7 @@ _Source: [packages/api/src/generated/types.gen.ts:41676](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         rdns: string | null;
     };
     path: {
@@ -60675,7 +60675,7 @@ _Source: [packages/api/src/generated/types.gen.ts:55711](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         acl: 'private' | 'public-read' | 'authenticated-read' | 'public-read-write' | 'custom';
         name: string;
     };
@@ -61688,7 +61688,7 @@ _Source: [packages/api/src/generated/types.gen.ts:29394](https://github.com/bnus
 
 ```ts
 {
-    body?: {
+    body: {
         label: string;
     };
     path: {

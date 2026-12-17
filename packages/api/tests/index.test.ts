@@ -1,11 +1,11 @@
-import { deleteAlertDefinition, getLinodeInstance, GetLinodeInstanceResponse, postCloneVolume, postDetachVolume, postLkeCluster } from "../src";
+import { getLinodeInstance, GetLinodeInstanceResponse, postLkeCluster } from "../src";
 import { http, HttpResponse } from 'msw'
 import { server } from "./msw";
 import { zPostLinodeInstanceBody } from '../src';
 import { describe, test, expect, expectTypeOf } from "bun:test";
 import { OpenAPIV3_1 } from "openapi-types";
-import { transformOperationDescriptions } from "../scripts/transform-operation-descriptions";
-import { requiredRequestBodiesTransform } from "../scripts/transform";
+import { transformOperationDescriptions } from "../scripts/transform-5";
+import { requiredRequestBodiesTransform } from "../scripts/transform-6";
 
 describe("OpenAPI transformations", () => {
   test("marks request bodies with required fields as required", () => {

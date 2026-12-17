@@ -1,12 +1,3 @@
-### `client`
-
-
-
-
-
-_Source: [packages/api/src/generated/client.gen.ts:16](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/client.gen.ts#L16)_
-
-
 ### `deleteAlertDefinition`
 
 Delete an alert definition
@@ -12926,7 +12917,12 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postClient } from "@bnussman/linode-api";
 
-const data = postClient();
+const data = postClient({
+  body: {
+    label: "example",
+    redirect_uri: "example"
+  }
+});
 
 console.log(data);
 ```
@@ -14059,7 +14055,11 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postEntityTransfer } from "@bnussman/linode-api";
 
-const data = postEntityTransfer();
+const data = postEntityTransfer({
+  body: {
+    entities: {}
+  }
+});
 
 console.log(data);
 ```
@@ -14180,6 +14180,10 @@ import { postFirewallDevice } from "@bnussman/linode-api";
 const data = postFirewallDevice({
   path: {
     firewallId: 1
+  },
+  body: {
+    id: 1,
+    type: "linode"
   }
 });
 
@@ -14235,7 +14239,15 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postFirewalls } from "@bnussman/linode-api";
 
-const data = postFirewalls();
+const data = postFirewalls({
+  body: {
+    label: "example",
+    rules: {
+      inbound_policy: "ACCEPT",
+      outbound_policy: "ACCEPT"
+    }
+  }
+});
 
 console.log(data);
 ```
@@ -14536,7 +14548,11 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postImage } from "@bnussman/linode-api";
 
-const data = postImage();
+const data = postImage({
+  body: {
+    disk_id: 1
+  }
+});
 
 console.log(data);
 ```
@@ -14573,7 +14589,12 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postImportDomain } from "@bnussman/linode-api";
 
-const data = postImportDomain();
+const data = postImportDomain({
+  body: {
+    domain: "example",
+    remote_nameserver: "example"
+  }
+});
 
 console.log(data);
 ```
@@ -14898,7 +14919,14 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postLkeCluster } from "@bnussman/linode-api";
 
-const data = postLkeCluster();
+const data = postLkeCluster({
+  body: {
+    k8s_version: "example",
+    label: "example",
+    node_pools: [],
+    region: "example"
+  }
+});
 
 console.log(data);
 ```
@@ -15234,7 +15262,12 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postManagedCredential } from "@bnussman/linode-api";
 
-const data = postManagedCredential();
+const data = postManagedCredential({
+  body: {
+    label: "example",
+    password: "example"
+  }
+});
 
 console.log(data);
 ```
@@ -15305,6 +15338,9 @@ import { postManagedCredentialUsernamePassword } from "@bnussman/linode-api";
 const data = postManagedCredentialUsernamePassword({
   path: {
     credentialId: 1
+  },
+  body: {
+    password: "example"
   }
 });
 
@@ -15466,6 +15502,9 @@ import { postNatgatewayAddress } from "@bnussman/linode-api";
 const data = postNatgatewayAddress({
   path: {
     natgatewayId: 1
+  },
+  body: {
+    address: "example"
   }
 });
 
@@ -15725,7 +15764,12 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postObjectStorageBucket } from "@bnussman/linode-api";
 
-const data = postObjectStorageBucket();
+const data = postObjectStorageBucket({
+  body: {
+    label: "example",
+    region: "example"
+  }
+});
 
 console.log(data);
 ```
@@ -15850,6 +15894,10 @@ const data = postObjectStorageObjectUrl({
   path: {
     regionId: "example",
     bucket: "example"
+  },
+  body: {
+    method: "example",
+    name: "example"
   }
 });
 
@@ -15893,6 +15941,10 @@ const data = postObjectStorageSsl({
   path: {
     regionId: "example",
     bucket: "example"
+  },
+  body: {
+    certificate: "example",
+    private_key: "example"
   }
 });
 
@@ -16147,7 +16199,12 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postProfilePhoneNumber } from "@bnussman/linode-api";
 
-const data = postProfilePhoneNumber();
+const data = postProfilePhoneNumber({
+  body: {
+    iso_code: "example",
+    phone_number: "example"
+  }
+});
 
 console.log(data);
 ```
@@ -16185,7 +16242,11 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postProfilePhoneNumberVerify } from "@bnussman/linode-api";
 
-const data = postProfilePhoneNumberVerify();
+const data = postProfilePhoneNumberVerify({
+  body: {
+    otp_code: "example"
+  }
+});
 
 console.log(data);
 ```
@@ -16227,7 +16288,11 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postPromoCredit } from "@bnussman/linode-api";
 
-const data = postPromoCredit();
+const data = postPromoCredit({
+  body: {
+    promo_code: "example"
+  }
+});
 
 console.log(data);
 ```
@@ -16669,6 +16734,9 @@ import { postResetLinodePassword } from "@bnussman/linode-api";
 const data = postResetLinodePassword({
   path: {
     linodeId: 1
+  },
+  body: {
+    root_pass: "example"
   }
 });
 
@@ -17058,7 +17126,11 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postServiceTransfer } from "@bnussman/linode-api";
 
-const data = postServiceTransfer();
+const data = postServiceTransfer({
+  body: {
+    entities: {}
+  }
+});
 
 console.log(data);
 ```
@@ -17101,6 +17173,9 @@ import { postSharegroupImages } from "@bnussman/linode-api";
 const data = postSharegroupImages({
   path: {
     sharegroupId: 1
+  },
+  body: {
+    images: []
   }
 });
 
@@ -17143,6 +17218,10 @@ import { postSharegroupMembers } from "@bnussman/linode-api";
 const data = postSharegroupMembers({
   path: {
     sharegroupId: 1
+  },
+  body: {
+    label: "example",
+    token: "example"
   }
 });
 
@@ -17186,7 +17265,11 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postSharegroups } from "@bnussman/linode-api";
 
-const data = postSharegroups();
+const data = postSharegroups({
+  body: {
+    label: "example"
+  }
+});
 
 console.log(data);
 ```
@@ -17224,7 +17307,11 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postSharegroupTokens } from "@bnussman/linode-api";
 
-const data = postSharegroupTokens();
+const data = postSharegroupTokens({
+  body: {
+    valid_for_sharegroup_uuid: "example"
+  }
+});
 
 console.log(data);
 ```
@@ -17479,7 +17566,11 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postTag } from "@bnussman/linode-api";
 
-const data = postTag();
+const data = postTag({
+  body: {
+    label: "example"
+  }
+});
 
 console.log(data);
 ```
@@ -17613,7 +17704,12 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postTicket } from "@bnussman/linode-api";
 
-const data = postTicket();
+const data = postTicket({
+  body: {
+    description: "example",
+    summary: "example"
+  }
+});
 
 console.log(data);
 ```
@@ -17778,7 +17874,12 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postUploadImage } from "@bnussman/linode-api";
 
-const data = postUploadImage();
+const data = postUploadImage({
+  body: {
+    label: "example",
+    region: "example"
+  }
+});
 
 console.log(data);
 ```
@@ -17820,7 +17921,12 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postUser } from "@bnussman/linode-api";
 
-const data = postUser();
+const data = postUser({
+  body: {
+    email: "example",
+    username: "example"
+  }
+});
 
 console.log(data);
 ```
@@ -19271,6 +19377,9 @@ const data = putLinodeIp({
   path: {
     linodeId: 1,
     address: "example"
+  },
+  body: {
+    rdns: "example"
   }
 });
 
@@ -19893,6 +20002,10 @@ const data = putObjectStorageBucketAcl({
   path: {
     regionId: "example",
     bucket: "example"
+  },
+  body: {
+    acl: "authenticated-read",
+    name: "example"
   }
 });
 
@@ -20301,6 +20414,9 @@ import { putSharegroupToken } from "@bnussman/linode-api";
 const data = putSharegroupToken({
   path: {
     tokenUuid: "example"
+  },
+  body: {
+    label: "example"
   }
 });
 

@@ -254,10 +254,7 @@ export async function generateClientDocs(): Promise<void> {
       const source = await getSymbolSource(symbol, project);
       if (source?.file.endsWith('/zod.gen.ts')) continue;
       if (symbol.flags & typeFlags) continue;
-      if (
-        source?.file.endsWith('/sdk.gen.ts') ||
-        source?.file.endsWith('/client.gen.ts')
-      ) {
+      if (source?.file.endsWith('/sdk.gen.ts')) {
         symbols.push(symbol);
       }
     }
