@@ -26,7 +26,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteAlertDefinition } from "@bnussman/linode-api";
 
-const data = deleteAlertDefinition({
+const data = await deleteAlertDefinition({
   path: {
     serviceType: "example",
     alertId: 1
@@ -63,7 +63,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteClient } from "@bnussman/linode-api";
 
-const data = deleteClient({
+const data = await deleteClient({
   path: {
     clientId: "example"
   }
@@ -99,7 +99,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteDatabasesMysqlInstance } from "@bnussman/linode-api";
 
-const data = deleteDatabasesMysqlInstance({
+const data = await deleteDatabasesMysqlInstance({
   path: {
     mysqlInstanceId: 1
   }
@@ -135,7 +135,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteDatabasesPostgreSqlConnPool } from "@bnussman/linode-api";
 
-const data = deleteDatabasesPostgreSqlConnPool({
+const data = await deleteDatabasesPostgreSqlConnPool({
   path: {
     postgresqlInstanceId: 1,
     poolName: "example"
@@ -172,7 +172,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteDatabasesPostgreSqlInstance } from "@bnussman/linode-api";
 
-const data = deleteDatabasesPostgreSqlInstance({
+const data = await deleteDatabasesPostgreSqlInstance({
   path: {
     postgresqlInstanceId: 1
   }
@@ -206,7 +206,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteDatabasesValkeyInstance } from "@bnussman/linode-api";
 
-const data = deleteDatabasesValkeyInstance({
+const data = await deleteDatabasesValkeyInstance({
   path: {
     valkeyInstanceId: 1
   }
@@ -244,7 +244,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteDestination } from "@bnussman/linode-api";
 
-const data = deleteDestination({
+const data = await deleteDestination({
   path: {
     destinationId: 1
   }
@@ -286,7 +286,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteDisk } from "@bnussman/linode-api";
 
-const data = deleteDisk({
+const data = await deleteDisk({
   path: {
     linodeId: 1,
     diskId: 1
@@ -323,7 +323,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteDomain } from "@bnussman/linode-api";
 
-const data = deleteDomain({
+const data = await deleteDomain({
   path: {
     domainId: 1
   }
@@ -359,7 +359,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteDomainRecord } from "@bnussman/linode-api";
 
-const data = deleteDomainRecord({
+const data = await deleteDomainRecord({
   path: {
     domainId: 1,
     recordId: 1
@@ -392,7 +392,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteEntityTransfer } from "@bnussman/linode-api";
 
-const data = deleteEntityTransfer({
+const data = await deleteEntityTransfer({
   path: {
     token: "example"
   }
@@ -434,7 +434,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteFirewall } from "@bnussman/linode-api";
 
-const data = deleteFirewall({
+const data = await deleteFirewall({
   path: {
     firewallId: 1
   }
@@ -474,7 +474,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteFirewallDevice } from "@bnussman/linode-api";
 
-const data = deleteFirewallDevice({
+const data = await deleteFirewallDevice({
   path: {
     firewallId: 1,
     deviceId: 1
@@ -506,7 +506,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteIdpConfig } from "@bnussman/linode-api";
 
-const data = deleteIdpConfig({
+const data = await deleteIdpConfig({
   path: {
     idpConfigId: "example"
   }
@@ -537,7 +537,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteIdpConfigCertificate } from "@bnussman/linode-api";
 
-const data = deleteIdpConfigCertificate({
+const data = await deleteIdpConfigCertificate({
   path: {
     idpConfigId: "example",
     certificateId: "example"
@@ -580,7 +580,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteImage } from "@bnussman/linode-api";
 
-const data = deleteImage({
+const data = await deleteImage({
   path: {
     imageId: "example"
   }
@@ -618,7 +618,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteIpv6Range } from "@bnussman/linode-api";
 
-const data = deleteIpv6Range({
+const data = await deleteIpv6Range({
   path: {
     range: "example"
   }
@@ -656,7 +656,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteLinodeConfig } from "@bnussman/linode-api";
 
-const data = deleteLinodeConfig({
+const data = await deleteLinodeConfig({
   path: {
     linodeId: 1,
     configId: 1
@@ -699,7 +699,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteLinodeConfigInterface } from "@bnussman/linode-api";
 
-const data = deleteLinodeConfigInterface({
+const data = await deleteLinodeConfigInterface({
   path: {
     linodeId: 1,
     configId: 1,
@@ -755,7 +755,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteLinodeInstance } from "@bnussman/linode-api";
 
-const data = deleteLinodeInstance({
+const data = await deleteLinodeInstance({
   path: {
     linodeId: 1
   }
@@ -803,7 +803,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteLinodeInterface } from "@bnussman/linode-api";
 
-const data = deleteLinodeInterface({
+const data = await deleteLinodeInterface({
   path: {
     linodeId: 1,
     interfaceId: 1
@@ -846,7 +846,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteLinodeIp } from "@bnussman/linode-api";
 
-const data = deleteLinodeIp({
+const data = await deleteLinodeIp({
   path: {
     linodeId: 1,
     address: "example"
@@ -893,7 +893,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteLkeCluster } from "@bnussman/linode-api";
 
-const data = deleteLkeCluster({
+const data = await deleteLkeCluster({
   path: {
     clusterId: 1
   }
@@ -929,7 +929,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteLkeClusterAcl } from "@bnussman/linode-api";
 
-const data = deleteLkeClusterAcl({
+const data = await deleteLkeClusterAcl({
   path: {
     clusterId: 1
   }
@@ -965,7 +965,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteLkeClusterKubeconfig } from "@bnussman/linode-api";
 
-const data = deleteLkeClusterKubeconfig({
+const data = await deleteLkeClusterKubeconfig({
   path: {
     clusterId: 1
   }
@@ -1005,7 +1005,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteLkeClusterNode } from "@bnussman/linode-api";
 
-const data = deleteLkeClusterNode({
+const data = await deleteLkeClusterNode({
   path: {
     clusterId: 1,
     nodeId: "example"
@@ -1048,7 +1048,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteLkeNodePool } from "@bnussman/linode-api";
 
-const data = deleteLkeNodePool({
+const data = await deleteLkeNodePool({
   path: {
     clusterId: 1,
     poolId: 1
@@ -1089,7 +1089,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteLkeServiceToken } from "@bnussman/linode-api";
 
-const data = deleteLkeServiceToken({
+const data = await deleteLkeServiceToken({
   path: {
     clusterId: 1
   }
@@ -1129,7 +1129,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteLongviewClient } from "@bnussman/linode-api";
 
-const data = deleteLongviewClient({
+const data = await deleteLongviewClient({
   path: {
     clientId: 1
   }
@@ -1165,7 +1165,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteManagedContact } from "@bnussman/linode-api";
 
-const data = deleteManagedContact({
+const data = await deleteManagedContact({
   path: {
     contactId: 1
   }
@@ -1201,7 +1201,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteManagedService } from "@bnussman/linode-api";
 
-const data = deleteManagedService({
+const data = await deleteManagedService({
   path: {
     serviceId: 1
   }
@@ -1239,7 +1239,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteNatgateway } from "@bnussman/linode-api";
 
-const data = deleteNatgateway({
+const data = await deleteNatgateway({
   path: {
     natgatewayId: 1
   }
@@ -1277,7 +1277,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteNatgatewayAddress } from "@bnussman/linode-api";
 
-const data = deleteNatgatewayAddress({
+const data = await deleteNatgatewayAddress({
   path: {
     natgatewayId: 1,
     natgatewayAddress: "example"
@@ -1322,7 +1322,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteNodeBalancer } from "@bnussman/linode-api";
 
-const data = deleteNodeBalancer({
+const data = await deleteNodeBalancer({
   path: {
     nodeBalancerId: 1
   }
@@ -1364,7 +1364,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteNodeBalancerConfig } from "@bnussman/linode-api";
 
-const data = deleteNodeBalancerConfig({
+const data = await deleteNodeBalancerConfig({
   path: {
     nodeBalancerId: 1,
     configId: 1
@@ -1405,7 +1405,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteNodeBalancerConfigNode } from "@bnussman/linode-api";
 
-const data = deleteNodeBalancerConfigNode({
+const data = await deleteNodeBalancerConfigNode({
   path: {
     nodeBalancerId: 1,
     configId: 1,
@@ -1447,7 +1447,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteNotificationChannel } from "@bnussman/linode-api";
 
-const data = deleteNotificationChannel({
+const data = await deleteNotificationChannel({
   path: {
     channelId: 1
   }
@@ -1483,7 +1483,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteObjectStorageBucket } from "@bnussman/linode-api";
 
-const data = deleteObjectStorageBucket({
+const data = await deleteObjectStorageBucket({
   path: {
     regionId: "example",
     bucket: "example"
@@ -1522,7 +1522,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteObjectStorageKey } from "@bnussman/linode-api";
 
-const data = deleteObjectStorageKey({
+const data = await deleteObjectStorageKey({
   path: {
     keyId: 1
   }
@@ -1556,7 +1556,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteObjectStorageSsl } from "@bnussman/linode-api";
 
-const data = deleteObjectStorageSsl({
+const data = await deleteObjectStorageSsl({
   path: {
     regionId: "example",
     bucket: "example"
@@ -1595,7 +1595,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deletePaymentMethod } from "@bnussman/linode-api";
 
-const data = deletePaymentMethod({
+const data = await deletePaymentMethod({
   path: {
     paymentMethodId: 1
   }
@@ -1631,7 +1631,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deletePersonalAccessToken } from "@bnussman/linode-api";
 
-const data = deletePersonalAccessToken({
+const data = await deletePersonalAccessToken({
   path: {
     tokenId: 1
   }
@@ -1677,7 +1677,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deletePlacementGroup } from "@bnussman/linode-api";
 
-const data = deletePlacementGroup({
+const data = await deletePlacementGroup({
   path: {
     groupId: 1
   }
@@ -1713,7 +1713,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteProfileApp } from "@bnussman/linode-api";
 
-const data = deleteProfileApp({
+const data = await deleteProfileApp({
   path: {
     appId: 1
   }
@@ -1751,7 +1751,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteProfilePhoneNumber } from "@bnussman/linode-api";
 
-const data = deleteProfilePhoneNumber();
+const data = await deleteProfilePhoneNumber();
 
 console.log(data);
 ```
@@ -1787,7 +1787,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteReservedIp } from "@bnussman/linode-api";
 
-const data = deleteReservedIp({
+const data = await deleteReservedIp({
   path: {
     address: "example"
   }
@@ -1825,7 +1825,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteResourceLock } from "@bnussman/linode-api";
 
-const data = deleteResourceLock({
+const data = await deleteResourceLock({
   path: {
     resourceLockId: 1
   }
@@ -1861,7 +1861,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteRuleset } from "@bnussman/linode-api";
 
-const data = deleteRuleset({
+const data = await deleteRuleset({
   path: {
     ruleSetId: 1
   }
@@ -1905,7 +1905,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteServiceTransfer } from "@bnussman/linode-api";
 
-const data = deleteServiceTransfer({
+const data = await deleteServiceTransfer({
   path: {
     token: "example"
   }
@@ -1945,7 +1945,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteSharegroup } from "@bnussman/linode-api";
 
-const data = deleteSharegroup({
+const data = await deleteSharegroup({
   path: {
     sharegroupId: 1
   }
@@ -1987,7 +1987,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteSharegroupImageshare } from "@bnussman/linode-api";
 
-const data = deleteSharegroupImageshare({
+const data = await deleteSharegroupImageshare({
   path: {
     sharegroupId: 1,
     imageId: "example"
@@ -2030,7 +2030,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteSharegroupMemberToken } from "@bnussman/linode-api";
 
-const data = deleteSharegroupMemberToken({
+const data = await deleteSharegroupMemberToken({
   path: {
     sharegroupId: 1,
     tokenUuid: "example"
@@ -2071,7 +2071,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteSharegroupToken } from "@bnussman/linode-api";
 
-const data = deleteSharegroupToken({
+const data = await deleteSharegroupToken({
   path: {
     tokenUuid: "example"
   }
@@ -2111,7 +2111,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteSshKey } from "@bnussman/linode-api";
 
-const data = deleteSshKey({
+const data = await deleteSshKey({
   path: {
     sshKeyId: 1
   }
@@ -2147,7 +2147,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteStackScript } from "@bnussman/linode-api";
 
-const data = deleteStackScript({
+const data = await deleteStackScript({
   path: {
     stackscriptId: "example"
   }
@@ -2181,7 +2181,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteStream } from "@bnussman/linode-api";
 
-const data = deleteStream({
+const data = await deleteStream({
   path: {
     streamId: 1
   }
@@ -2219,7 +2219,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteTag } from "@bnussman/linode-api";
 
-const data = deleteTag({
+const data = await deleteTag({
   path: {
     tagLabel: "example"
   }
@@ -2255,7 +2255,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteTrustedDevice } from "@bnussman/linode-api";
 
-const data = deleteTrustedDevice({
+const data = await deleteTrustedDevice({
   path: {
     deviceId: 1
   }
@@ -2295,7 +2295,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteUser } from "@bnussman/linode-api";
 
-const data = deleteUser({
+const data = await deleteUser({
   path: {
     username: "example"
   }
@@ -2340,7 +2340,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteVlan } from "@bnussman/linode-api";
 
-const data = deleteVlan({
+const data = await deleteVlan({
   path: {
     label: "example",
     regionId: "example"
@@ -2385,7 +2385,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteVolume } from "@bnussman/linode-api";
 
-const data = deleteVolume({
+const data = await deleteVolume({
   path: {
     volumeId: 1
   }
@@ -2426,7 +2426,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteVpc } from "@bnussman/linode-api";
 
-const data = deleteVpc({
+const data = await deleteVpc({
   path: {
     vpcId: 1
   }
@@ -2476,7 +2476,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { deleteVpcSubnet } from "@bnussman/linode-api";
 
-const data = deleteVpcSubnet({
+const data = await deleteVpcSubnet({
   path: {
     vpcId: 1,
     vpcSubnetId: 1
@@ -2513,7 +2513,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getAccount } from "@bnussman/linode-api";
 
-const data = getAccount();
+const data = await getAccount();
 
 console.log(data);
 ```
@@ -2543,7 +2543,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getAccountAgreements } from "@bnussman/linode-api";
 
-const data = getAccountAgreements();
+const data = await getAccountAgreements();
 
 console.log(data);
 ```
@@ -2575,7 +2575,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getAccountAvailability } from "@bnussman/linode-api";
 
-const data = getAccountAvailability({
+const data = await getAccountAvailability({
   path: {
     regionId: "example"
   }
@@ -2611,7 +2611,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getAccountLogin } from "@bnussman/linode-api";
 
-const data = getAccountLogin({
+const data = await getAccountLogin({
   path: {
     loginId: 1
   }
@@ -2647,7 +2647,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getAccountLogins } from "@bnussman/linode-api";
 
-const data = getAccountLogins();
+const data = await getAccountLogins();
 
 console.log(data);
 ```
@@ -2679,7 +2679,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getAccountSettings } from "@bnussman/linode-api";
 
-const data = getAccountSettings();
+const data = await getAccountSettings();
 
 console.log(data);
 ```
@@ -2709,7 +2709,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getAlertDefinition } from "@bnussman/linode-api";
 
-const data = getAlertDefinition({
+const data = await getAlertDefinition({
   path: {
     serviceType: "example",
     alertId: 1
@@ -2744,7 +2744,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getAlertDefinitionEntities } from "@bnussman/linode-api";
 
-const data = getAlertDefinitionEntities({
+const data = await getAlertDefinitionEntities({
   path: {
     serviceType: "example",
     alertId: 1
@@ -2783,7 +2783,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getAlertDefinitions } from "@bnussman/linode-api";
 
-const data = getAlertDefinitions();
+const data = await getAlertDefinitions();
 
 console.log(data);
 ```
@@ -2813,7 +2813,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getAlertDefinitionsForServiceType } from "@bnussman/linode-api";
 
-const data = getAlertDefinitionsForServiceType({
+const data = await getAlertDefinitionsForServiceType({
   path: {
     serviceType: "example"
   }
@@ -2849,7 +2849,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getAvailability } from "@bnussman/linode-api";
 
-const data = getAvailability();
+const data = await getAvailability();
 
 console.log(data);
 ```
@@ -2881,7 +2881,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getBackup } from "@bnussman/linode-api";
 
-const data = getBackup({
+const data = await getBackup({
   path: {
     linodeId: 1,
     backupId: 1
@@ -2918,7 +2918,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getBackups } from "@bnussman/linode-api";
 
-const data = getBackups({
+const data = await getBackups({
   path: {
     linodeId: 1
   }
@@ -2943,7 +2943,7 @@ Display information about a Beta program. You can use it to access inactive and 
 ```ts twoslash
 import { getBetaProgram } from "@bnussman/linode-api";
 
-const data = getBetaProgram({
+const data = await getBetaProgram({
   path: {
     betaId: "example"
   }
@@ -2968,7 +2968,7 @@ Display all active Beta programs. This operation can only be accessed by account
 ```ts twoslash
 import { getBetaPrograms } from "@bnussman/linode-api";
 
-const data = getBetaPrograms();
+const data = await getBetaPrograms();
 
 console.log(data);
 ```
@@ -3002,7 +3002,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getChildAccount } from "@bnussman/linode-api";
 
-const data = getChildAccount({
+const data = await getChildAccount({
   path: {
     euuId: "example"
   }
@@ -3040,7 +3040,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getChildAccounts } from "@bnussman/linode-api";
 
-const data = getChildAccounts();
+const data = await getChildAccounts();
 
 console.log(data);
 ```
@@ -3072,7 +3072,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getClient } from "@bnussman/linode-api";
 
-const data = getClient({
+const data = await getClient({
   path: {
     clientId: "example"
   }
@@ -3108,7 +3108,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getClients } from "@bnussman/linode-api";
 
-const data = getClients();
+const data = await getClients();
 
 console.log(data);
 ```
@@ -3134,7 +3134,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getClientThumbnail } from "@bnussman/linode-api";
 
-const data = getClientThumbnail({
+const data = await getClientThumbnail({
   path: {
     clientId: "example"
   }
@@ -3172,7 +3172,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDashboards } from "@bnussman/linode-api";
 
-const data = getDashboards({
+const data = await getDashboards({
   path: {
     serviceType: "example"
   }
@@ -3210,7 +3210,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDashboardsAll } from "@bnussman/linode-api";
 
-const data = getDashboardsAll();
+const data = await getDashboardsAll();
 
 console.log(data);
 ```
@@ -3244,7 +3244,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDashboardsById } from "@bnussman/linode-api";
 
-const data = getDashboardsById({
+const data = await getDashboardsById({
   path: {
     dashboardId: 1
   }
@@ -3276,7 +3276,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesEngine } from "@bnussman/linode-api";
 
-const data = getDatabasesEngine({
+const data = await getDatabasesEngine({
   path: {
     engineId: "example"
   }
@@ -3308,7 +3308,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesEngines } from "@bnussman/linode-api";
 
-const data = getDatabasesEngines();
+const data = await getDatabasesEngines();
 
 console.log(data);
 ```
@@ -3344,7 +3344,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesInstances } from "@bnussman/linode-api";
 
-const data = getDatabasesInstances();
+const data = await getDatabasesInstances();
 
 console.log(data);
 ```
@@ -3379,7 +3379,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesMysqlConfig } from "@bnussman/linode-api";
 
-const data = getDatabasesMysqlConfig();
+const data = await getDatabasesMysqlConfig();
 
 console.log(data);
 ```
@@ -3411,7 +3411,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesMysqlInstance } from "@bnussman/linode-api";
 
-const data = getDatabasesMysqlInstance({
+const data = await getDatabasesMysqlInstance({
   path: {
     mysqlInstanceId: 1
   }
@@ -3447,7 +3447,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesMysqlInstanceCredentials } from "@bnussman/linode-api";
 
-const data = getDatabasesMysqlInstanceCredentials({
+const data = await getDatabasesMysqlInstanceCredentials({
   path: {
     mysqlInstanceId: 1
   }
@@ -3483,7 +3483,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesMysqlInstances } from "@bnussman/linode-api";
 
-const data = getDatabasesMysqlInstances();
+const data = await getDatabasesMysqlInstances();
 
 console.log(data);
 ```
@@ -3515,7 +3515,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesMysqlInstanceSsl } from "@bnussman/linode-api";
 
-const data = getDatabasesMysqlInstanceSsl({
+const data = await getDatabasesMysqlInstanceSsl({
   path: {
     mysqlInstanceId: 1
   }
@@ -3554,7 +3554,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesPostgresqlConfig } from "@bnussman/linode-api";
 
-const data = getDatabasesPostgresqlConfig();
+const data = await getDatabasesPostgresqlConfig();
 
 console.log(data);
 ```
@@ -3586,7 +3586,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesPostgreSqlConnPool } from "@bnussman/linode-api";
 
-const data = getDatabasesPostgreSqlConnPool({
+const data = await getDatabasesPostgreSqlConnPool({
   path: {
     postgresqlInstanceId: 1,
     poolName: "example"
@@ -3623,7 +3623,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesPostgreSqlConnPools } from "@bnussman/linode-api";
 
-const data = getDatabasesPostgreSqlConnPools({
+const data = await getDatabasesPostgreSqlConnPools({
   path: {
     postgresqlInstanceId: 1
   }
@@ -3659,7 +3659,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesPostgreSqlInstance } from "@bnussman/linode-api";
 
-const data = getDatabasesPostgreSqlInstance({
+const data = await getDatabasesPostgreSqlInstance({
   path: {
     postgresqlInstanceId: 1
   }
@@ -3695,7 +3695,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesPostgreSqlInstanceCredentials } from "@bnussman/linode-api";
 
-const data = getDatabasesPostgreSqlInstanceCredentials({
+const data = await getDatabasesPostgreSqlInstanceCredentials({
   path: {
     postgresqlInstanceId: 1
   }
@@ -3731,7 +3731,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesPostgreSqlInstances } from "@bnussman/linode-api";
 
-const data = getDatabasesPostgreSqlInstances();
+const data = await getDatabasesPostgreSqlInstances();
 
 console.log(data);
 ```
@@ -3763,7 +3763,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesPostgresqlInstanceSsl } from "@bnussman/linode-api";
 
-const data = getDatabasesPostgresqlInstanceSsl({
+const data = await getDatabasesPostgresqlInstanceSsl({
   path: {
     postgresqlInstanceId: 1
   }
@@ -3795,7 +3795,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesType } from "@bnussman/linode-api";
 
-const data = getDatabasesType({
+const data = await getDatabasesType({
   path: {
     typeId: "example"
   }
@@ -3827,7 +3827,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesTypes } from "@bnussman/linode-api";
 
-const data = getDatabasesTypes();
+const data = await getDatabasesTypes();
 
 console.log(data);
 ```
@@ -3861,7 +3861,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesValkeyConfig } from "@bnussman/linode-api";
 
-const data = getDatabasesValkeyConfig();
+const data = await getDatabasesValkeyConfig();
 
 console.log(data);
 ```
@@ -3891,7 +3891,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesValkeyInstance } from "@bnussman/linode-api";
 
-const data = getDatabasesValkeyInstance({
+const data = await getDatabasesValkeyInstance({
   path: {
     valkeyInstanceId: 1
   }
@@ -3925,7 +3925,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesValkeyInstanceCredentials } from "@bnussman/linode-api";
 
-const data = getDatabasesValkeyInstanceCredentials({
+const data = await getDatabasesValkeyInstanceCredentials({
   path: {
     valkeyInstanceId: 1
   }
@@ -3959,7 +3959,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesValkeyInstances } from "@bnussman/linode-api";
 
-const data = getDatabasesValkeyInstances();
+const data = await getDatabasesValkeyInstances();
 
 console.log(data);
 ```
@@ -3989,7 +3989,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDatabasesValkeyInstanceSsl } from "@bnussman/linode-api";
 
-const data = getDatabasesValkeyInstanceSsl({
+const data = await getDatabasesValkeyInstanceSsl({
   path: {
     valkeyInstanceId: 1
   }
@@ -4024,7 +4024,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDelegationProfileChildAccount } from "@bnussman/linode-api";
 
-const data = getDelegationProfileChildAccount({
+const data = await getDelegationProfileChildAccount({
   path: {
     euuid: "example"
   }
@@ -4058,7 +4058,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDestination } from "@bnussman/linode-api";
 
-const data = getDestination({
+const data = await getDestination({
   path: {
     destinationId: 1
   }
@@ -4092,7 +4092,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDestinationHistory } from "@bnussman/linode-api";
 
-const data = getDestinationHistory({
+const data = await getDestinationHistory({
   path: {
     destinationId: 1
   }
@@ -4126,7 +4126,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDestinations } from "@bnussman/linode-api";
 
-const data = getDestinations();
+const data = await getDestinations();
 
 console.log(data);
 ```
@@ -4158,7 +4158,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDevices } from "@bnussman/linode-api";
 
-const data = getDevices();
+const data = await getDevices();
 
 console.log(data);
 ```
@@ -4190,7 +4190,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDomain } from "@bnussman/linode-api";
 
-const data = getDomain({
+const data = await getDomain({
   path: {
     domainId: 1
   }
@@ -4226,7 +4226,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDomainRecord } from "@bnussman/linode-api";
 
-const data = getDomainRecord({
+const data = await getDomainRecord({
   path: {
     domainId: 1,
     recordId: 1
@@ -4263,7 +4263,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDomainRecords } from "@bnussman/linode-api";
 
-const data = getDomainRecords({
+const data = await getDomainRecords({
   path: {
     domainId: 1
   }
@@ -4299,7 +4299,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDomains } from "@bnussman/linode-api";
 
-const data = getDomains();
+const data = await getDomains();
 
 console.log(data);
 ```
@@ -4331,7 +4331,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getDomainZone } from "@bnussman/linode-api";
 
-const data = getDomainZone({
+const data = await getDomainZone({
   path: {
     domainId: "example"
   }
@@ -4367,7 +4367,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getEnrolledBetaProgram } from "@bnussman/linode-api";
 
-const data = getEnrolledBetaProgram({
+const data = await getEnrolledBetaProgram({
   path: {
     betaId: "example"
   }
@@ -4403,7 +4403,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getEnrolledBetaPrograms } from "@bnussman/linode-api";
 
-const data = getEnrolledBetaPrograms();
+const data = await getEnrolledBetaPrograms();
 
 console.log(data);
 ```
@@ -4434,7 +4434,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getEntities } from "@bnussman/linode-api";
 
-const data = getEntities();
+const data = await getEntities();
 
 console.log(data);
 ```
@@ -4462,7 +4462,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getEntityTransfer } from "@bnussman/linode-api";
 
-const data = getEntityTransfer({
+const data = await getEntityTransfer({
   path: {
     token: "example"
   }
@@ -4494,7 +4494,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getEntityTransfers } from "@bnussman/linode-api";
 
-const data = getEntityTransfers();
+const data = await getEntityTransfers();
 
 console.log(data);
 ```
@@ -4526,7 +4526,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getEvent } from "@bnussman/linode-api";
 
-const data = getEvent({
+const data = await getEvent({
   path: {
     eventId: 1
   }
@@ -4562,7 +4562,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getEvents } from "@bnussman/linode-api";
 
-const data = getEvents();
+const data = await getEvents();
 
 console.log(data);
 ```
@@ -4592,7 +4592,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getExpandedFirewallRules } from "@bnussman/linode-api";
 
-const data = getExpandedFirewallRules({
+const data = await getExpandedFirewallRules({
   path: {
     firewallId: 1
   }
@@ -4628,7 +4628,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getFirewall } from "@bnussman/linode-api";
 
-const data = getFirewall({
+const data = await getFirewall({
   path: {
     firewallId: 1
   }
@@ -4664,7 +4664,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getFirewallDevice } from "@bnussman/linode-api";
 
-const data = getFirewallDevice({
+const data = await getFirewallDevice({
   path: {
     firewallId: 1,
     deviceId: 1
@@ -4701,7 +4701,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getFirewallDevices } from "@bnussman/linode-api";
 
-const data = getFirewallDevices({
+const data = await getFirewallDevices({
   path: {
     firewallId: 1
   }
@@ -4737,7 +4737,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getFirewallRules } from "@bnussman/linode-api";
 
-const data = getFirewallRules({
+const data = await getFirewallRules({
   path: {
     firewallId: 1
   }
@@ -4771,7 +4771,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getFirewallRuleVersion } from "@bnussman/linode-api";
 
-const data = getFirewallRuleVersion({
+const data = await getFirewallRuleVersion({
   path: {
     firewallId: 1,
     version: 1
@@ -4808,7 +4808,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getFirewallRuleVersions } from "@bnussman/linode-api";
 
-const data = getFirewallRuleVersions({
+const data = await getFirewallRuleVersions({
   path: {
     firewallId: 1
   }
@@ -4844,7 +4844,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getFirewalls } from "@bnussman/linode-api";
 
-const data = getFirewalls();
+const data = await getFirewalls();
 
 console.log(data);
 ```
@@ -4876,7 +4876,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getFirewallSettings } from "@bnussman/linode-api";
 
-const data = getFirewallSettings();
+const data = await getFirewallSettings();
 
 console.log(data);
 ```
@@ -4911,7 +4911,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getFirewallTemplate } from "@bnussman/linode-api";
 
-const data = getFirewallTemplate({
+const data = await getFirewallTemplate({
   path: {
     slug: "public"
   }
@@ -4946,7 +4946,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getFirewallTemplates } from "@bnussman/linode-api";
 
-const data = getFirewallTemplates();
+const data = await getFirewallTemplates();
 
 console.log(data);
 ```
@@ -4977,7 +4977,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getIamDelegationAllChildAccounts } from "@bnussman/linode-api";
 
-const data = getIamDelegationAllChildAccounts();
+const data = await getIamDelegationAllChildAccounts();
 
 console.log(data);
 ```
@@ -5008,7 +5008,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getIamDelegationChildAccountUsers } from "@bnussman/linode-api";
 
-const data = getIamDelegationChildAccountUsers({
+const data = await getIamDelegationChildAccountUsers({
   path: {
     euuid: "example"
   }
@@ -5043,7 +5043,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getIamDelegationDefaultRolePermissions } from "@bnussman/linode-api";
 
-const data = getIamDelegationDefaultRolePermissions();
+const data = await getIamDelegationDefaultRolePermissions();
 
 console.log(data);
 ```
@@ -5074,7 +5074,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getIamDelegationProfileChildAccount } from "@bnussman/linode-api";
 
-const data = getIamDelegationProfileChildAccount();
+const data = await getIamDelegationProfileChildAccount();
 
 console.log(data);
 ```
@@ -5105,7 +5105,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getIamDelegationUserChildAccounts } from "@bnussman/linode-api";
 
-const data = getIamDelegationUserChildAccounts({
+const data = await getIamDelegationUserChildAccounts({
   path: {
     username: "example"
   }
@@ -5146,7 +5146,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getIamUsersRolePermissions } from "@bnussman/linode-api";
 
-const data = getIamUsersRolePermissions({
+const data = await getIamUsersRolePermissions({
   path: {
     username: "example"
   }
@@ -5177,7 +5177,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getIdpConfig } from "@bnussman/linode-api";
 
-const data = getIdpConfig({
+const data = await getIdpConfig({
   path: {
     idpConfigId: "example"
   }
@@ -5208,7 +5208,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getIdpConfigCertificates } from "@bnussman/linode-api";
 
-const data = getIdpConfigCertificates({
+const data = await getIdpConfigCertificates({
   path: {
     idpConfigId: "example"
   }
@@ -5239,7 +5239,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getIdpConfigs } from "@bnussman/linode-api";
 
-const data = getIdpConfigs();
+const data = await getIdpConfigs();
 
 console.log(data);
 ```
@@ -5266,7 +5266,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getIdpConfigUsersExcluded } from "@bnussman/linode-api";
 
-const data = getIdpConfigUsersExcluded({
+const data = await getIdpConfigUsersExcluded({
   path: {
     idpConfigId: "example"
   }
@@ -5297,7 +5297,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getIdpConfigUsersIncluded } from "@bnussman/linode-api";
 
-const data = getIdpConfigUsersIncluded({
+const data = await getIdpConfigUsersIncluded({
   path: {
     idpConfigId: "example"
   }
@@ -5339,7 +5339,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getImage } from "@bnussman/linode-api";
 
-const data = getImage({
+const data = await getImage({
   path: {
     imageId: "example"
   }
@@ -5381,7 +5381,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getImages } from "@bnussman/linode-api";
 
-const data = getImages();
+const data = await getImages();
 
 console.log(data);
 ```
@@ -5415,7 +5415,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getImagesSharegroupsImage } from "@bnussman/linode-api";
 
-const data = getImagesSharegroupsImage({
+const data = await getImagesSharegroupsImage({
   path: {
     imageId: "example"
   }
@@ -5451,7 +5451,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getInvoice } from "@bnussman/linode-api";
 
-const data = getInvoice({
+const data = await getInvoice({
   path: {
     invoiceId: 1
   }
@@ -5487,7 +5487,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getInvoiceItems } from "@bnussman/linode-api";
 
-const data = getInvoiceItems({
+const data = await getInvoiceItems({
   path: {
     invoiceId: 1
   }
@@ -5523,7 +5523,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getInvoices } from "@bnussman/linode-api";
 
-const data = getInvoices();
+const data = await getInvoices();
 
 console.log(data);
 ```
@@ -5553,7 +5553,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getIp } from "@bnussman/linode-api";
 
-const data = getIp({
+const data = await getIp({
   path: {
     address: "example"
   }
@@ -5591,7 +5591,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getIps } from "@bnussman/linode-api";
 
-const data = getIps();
+const data = await getIps();
 
 console.log(data);
 ```
@@ -5621,7 +5621,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getIpv6Pools } from "@bnussman/linode-api";
 
-const data = getIpv6Pools();
+const data = await getIpv6Pools();
 
 console.log(data);
 ```
@@ -5651,7 +5651,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getIpv6Range } from "@bnussman/linode-api";
 
-const data = getIpv6Range({
+const data = await getIpv6Range({
   path: {
     range: "example"
   }
@@ -5691,7 +5691,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getIpv6Ranges } from "@bnussman/linode-api";
 
-const data = getIpv6Ranges();
+const data = await getIpv6Ranges();
 
 console.log(data);
 ```
@@ -5719,7 +5719,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getKernel } from "@bnussman/linode-api";
 
-const data = getKernel({
+const data = await getKernel({
   path: {
     kernelId: "example"
   }
@@ -5755,7 +5755,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getKernels } from "@bnussman/linode-api";
 
-const data = getKernels();
+const data = await getKernels();
 
 console.log(data);
 ```
@@ -5787,7 +5787,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeConfig } from "@bnussman/linode-api";
 
-const data = getLinodeConfig({
+const data = await getLinodeConfig({
   path: {
     linodeId: 1,
     configId: 1
@@ -5824,7 +5824,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeConfigInterface } from "@bnussman/linode-api";
 
-const data = getLinodeConfigInterface({
+const data = await getLinodeConfigInterface({
   path: {
     linodeId: 1,
     configId: 1,
@@ -5862,7 +5862,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeConfigInterfaces } from "@bnussman/linode-api";
 
-const data = getLinodeConfigInterfaces({
+const data = await getLinodeConfigInterfaces({
   path: {
     linodeId: 1,
     configId: 1
@@ -5899,7 +5899,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeConfigs } from "@bnussman/linode-api";
 
-const data = getLinodeConfigs({
+const data = await getLinodeConfigs({
   path: {
     linodeId: 1
   }
@@ -5935,7 +5935,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeDisk } from "@bnussman/linode-api";
 
-const data = getLinodeDisk({
+const data = await getLinodeDisk({
   path: {
     linodeId: 1,
     diskId: 1
@@ -5972,7 +5972,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeDisks } from "@bnussman/linode-api";
 
-const data = getLinodeDisks({
+const data = await getLinodeDisks({
   path: {
     linodeId: 1
   }
@@ -6008,7 +6008,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeFirewalls } from "@bnussman/linode-api";
 
-const data = getLinodeFirewalls({
+const data = await getLinodeFirewalls({
   path: {
     linodeId: 1
   }
@@ -6044,7 +6044,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeInstance } from "@bnussman/linode-api";
 
-const data = getLinodeInstance({
+const data = await getLinodeInstance({
   path: {
     linodeId: 1
   }
@@ -6080,7 +6080,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeInstances } from "@bnussman/linode-api";
 
-const data = getLinodeInstances();
+const data = await getLinodeInstances();
 
 console.log(data);
 ```
@@ -6114,7 +6114,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeInterface } from "@bnussman/linode-api";
 
-const data = getLinodeInterface({
+const data = await getLinodeInterface({
   path: {
     linodeId: 1,
     interfaceId: 1
@@ -6151,7 +6151,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeInterfaceFirewalls } from "@bnussman/linode-api";
 
-const data = getLinodeInterfaceFirewalls({
+const data = await getLinodeInterfaceFirewalls({
   path: {
     linodeId: 1,
     interfaceId: 1
@@ -6186,7 +6186,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeInterfaceHistory } from "@bnussman/linode-api";
 
-const data = getLinodeInterfaceHistory({
+const data = await getLinodeInterfaceHistory({
   path: {
     linodeId: 1
   }
@@ -6222,7 +6222,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeInterfaces } from "@bnussman/linode-api";
 
-const data = getLinodeInterfaces({
+const data = await getLinodeInterfaces({
   path: {
     linodeId: 1
   }
@@ -6258,7 +6258,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeInterfaceSettings } from "@bnussman/linode-api";
 
-const data = getLinodeInterfaceSettings({
+const data = await getLinodeInterfaceSettings({
   path: {
     linodeId: 1
   }
@@ -6294,7 +6294,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeIp } from "@bnussman/linode-api";
 
-const data = getLinodeIp({
+const data = await getLinodeIp({
   path: {
     linodeId: 1,
     address: "example"
@@ -6335,7 +6335,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeIps } from "@bnussman/linode-api";
 
-const data = getLinodeIps({
+const data = await getLinodeIps({
   path: {
     linodeId: 1
   }
@@ -6371,7 +6371,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeNodeBalancers } from "@bnussman/linode-api";
 
-const data = getLinodeNodeBalancers({
+const data = await getLinodeNodeBalancers({
   path: {
     linodeId: 1
   }
@@ -6405,7 +6405,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeStats } from "@bnussman/linode-api";
 
-const data = getLinodeStats({
+const data = await getLinodeStats({
   path: {
     linodeId: 1
   }
@@ -6439,7 +6439,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeStatsByYearMonth } from "@bnussman/linode-api";
 
-const data = getLinodeStatsByYearMonth({
+const data = await getLinodeStatsByYearMonth({
   path: {
     linodeId: 1,
     year: 1,
@@ -6477,7 +6477,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeTransfer } from "@bnussman/linode-api";
 
-const data = getLinodeTransfer({
+const data = await getLinodeTransfer({
   path: {
     linodeId: 1
   }
@@ -6509,7 +6509,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeTransferByYearMonth } from "@bnussman/linode-api";
 
-const data = getLinodeTransferByYearMonth({
+const data = await getLinodeTransferByYearMonth({
   path: {
     linodeId: 1,
     year: 1,
@@ -6543,7 +6543,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeType } from "@bnussman/linode-api";
 
-const data = getLinodeType({
+const data = await getLinodeType({
   path: {
     typeId: "example"
   }
@@ -6575,7 +6575,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeTypes } from "@bnussman/linode-api";
 
-const data = getLinodeTypes();
+const data = await getLinodeTypes();
 
 console.log(data);
 ```
@@ -6607,7 +6607,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLinodeVolumes } from "@bnussman/linode-api";
 
-const data = getLinodeVolumes({
+const data = await getLinodeVolumes({
   path: {
     linodeId: 1
   }
@@ -6643,7 +6643,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLkeCluster } from "@bnussman/linode-api";
 
-const data = getLkeCluster({
+const data = await getLkeCluster({
   path: {
     clusterId: 1
   }
@@ -6679,7 +6679,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLkeClusterAcl } from "@bnussman/linode-api";
 
-const data = getLkeClusterAcl({
+const data = await getLkeClusterAcl({
   path: {
     clusterId: 1
   }
@@ -6715,7 +6715,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLkeClusterApiEndpoints } from "@bnussman/linode-api";
 
-const data = getLkeClusterApiEndpoints({
+const data = await getLkeClusterApiEndpoints({
   path: {
     clusterId: 1
   }
@@ -6755,7 +6755,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLkeClusterDashboard } from "@bnussman/linode-api";
 
-const data = getLkeClusterDashboard({
+const data = await getLkeClusterDashboard({
   path: {
     clusterId: 1
   }
@@ -6791,7 +6791,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLkeClusterKubeconfig } from "@bnussman/linode-api";
 
-const data = getLkeClusterKubeconfig({
+const data = await getLkeClusterKubeconfig({
   path: {
     clusterId: 1
   }
@@ -6827,7 +6827,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLkeClusterNode } from "@bnussman/linode-api";
 
-const data = getLkeClusterNode({
+const data = await getLkeClusterNode({
   path: {
     clusterId: 1,
     nodeId: "example"
@@ -6864,7 +6864,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLkeClusterPools } from "@bnussman/linode-api";
 
-const data = getLkeClusterPools({
+const data = await getLkeClusterPools({
   path: {
     clusterId: 1
   }
@@ -6900,7 +6900,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLkeClusters } from "@bnussman/linode-api";
 
-const data = getLkeClusters();
+const data = await getLkeClusters();
 
 console.log(data);
 ```
@@ -6932,7 +6932,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLkeNodePool } from "@bnussman/linode-api";
 
-const data = getLkeNodePool({
+const data = await getLkeNodePool({
   path: {
     clusterId: 1,
     poolId: 1
@@ -6969,7 +6969,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLkeTiersVersion } from "@bnussman/linode-api";
 
-const data = getLkeTiersVersion({
+const data = await getLkeTiersVersion({
   path: {
     tier: "enterprise",
     version: "example"
@@ -7006,7 +7006,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLkeTiersVersions } from "@bnussman/linode-api";
 
-const data = getLkeTiersVersions({
+const data = await getLkeTiersVersions({
   path: {
     tier: "enterprise"
   }
@@ -7038,7 +7038,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLkeTypes } from "@bnussman/linode-api";
 
-const data = getLkeTypes();
+const data = await getLkeTypes();
 
 console.log(data);
 ```
@@ -7070,7 +7070,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLkeVersion } from "@bnussman/linode-api";
 
-const data = getLkeVersion({
+const data = await getLkeVersion({
   path: {
     version: "example"
   }
@@ -7106,7 +7106,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLkeVersions } from "@bnussman/linode-api";
 
-const data = getLkeVersions();
+const data = await getLkeVersions();
 
 console.log(data);
 ```
@@ -7138,7 +7138,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLongviewClient } from "@bnussman/linode-api";
 
-const data = getLongviewClient({
+const data = await getLongviewClient({
   path: {
     clientId: 1
   }
@@ -7174,7 +7174,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLongviewClients } from "@bnussman/linode-api";
 
-const data = getLongviewClients();
+const data = await getLongviewClients();
 
 console.log(data);
 ```
@@ -7208,7 +7208,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLongviewPlan } from "@bnussman/linode-api";
 
-const data = getLongviewPlan();
+const data = await getLongviewPlan();
 
 console.log(data);
 ```
@@ -7237,7 +7237,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLongviewSubscription } from "@bnussman/linode-api";
 
-const data = getLongviewSubscription({
+const data = await getLongviewSubscription({
   path: {
     subscriptionId: "longview-10"
   }
@@ -7270,7 +7270,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLongviewSubscriptions } from "@bnussman/linode-api";
 
-const data = getLongviewSubscriptions();
+const data = await getLongviewSubscriptions();
 
 console.log(data);
 ```
@@ -7299,7 +7299,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getLongviewTypes } from "@bnussman/linode-api";
 
-const data = getLongviewTypes();
+const data = await getLongviewTypes();
 
 console.log(data);
 ```
@@ -7332,7 +7332,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getMaintenance } from "@bnussman/linode-api";
 
-const data = getMaintenance();
+const data = await getMaintenance();
 
 console.log(data);
 ```
@@ -7353,7 +7353,7 @@ List all available maintenance policies that can be applied to your Linodes.
 ```ts twoslash
 import { getMaintenancePolicies } from "@bnussman/linode-api";
 
-const data = getMaintenancePolicies();
+const data = await getMaintenancePolicies();
 
 console.log(data);
 ```
@@ -7385,7 +7385,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getManagedContact } from "@bnussman/linode-api";
 
-const data = getManagedContact({
+const data = await getManagedContact({
   path: {
     contactId: 1
   }
@@ -7421,7 +7421,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getManagedContacts } from "@bnussman/linode-api";
 
-const data = getManagedContacts();
+const data = await getManagedContacts();
 
 console.log(data);
 ```
@@ -7453,7 +7453,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getManagedCredential } from "@bnussman/linode-api";
 
-const data = getManagedCredential({
+const data = await getManagedCredential({
   path: {
     credentialId: 1
   }
@@ -7489,7 +7489,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getManagedCredentials } from "@bnussman/linode-api";
 
-const data = getManagedCredentials();
+const data = await getManagedCredentials();
 
 console.log(data);
 ```
@@ -7521,7 +7521,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getManagedIssue } from "@bnussman/linode-api";
 
-const data = getManagedIssue({
+const data = await getManagedIssue({
   path: {
     issueId: 1
   }
@@ -7557,7 +7557,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getManagedIssues } from "@bnussman/linode-api";
 
-const data = getManagedIssues();
+const data = await getManagedIssues();
 
 console.log(data);
 ```
@@ -7589,7 +7589,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getManagedLinodeSetting } from "@bnussman/linode-api";
 
-const data = getManagedLinodeSetting({
+const data = await getManagedLinodeSetting({
   path: {
     linodeId: 1
   }
@@ -7625,7 +7625,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getManagedLinodeSettings } from "@bnussman/linode-api";
 
-const data = getManagedLinodeSettings();
+const data = await getManagedLinodeSettings();
 
 console.log(data);
 ```
@@ -7657,7 +7657,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getManagedService } from "@bnussman/linode-api";
 
-const data = getManagedService({
+const data = await getManagedService({
   path: {
     serviceId: 1
   }
@@ -7693,7 +7693,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getManagedServices } from "@bnussman/linode-api";
 
-const data = getManagedServices();
+const data = await getManagedServices();
 
 console.log(data);
 ```
@@ -7725,7 +7725,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getManagedSshKey } from "@bnussman/linode-api";
 
-const data = getManagedSshKey();
+const data = await getManagedSshKey();
 
 console.log(data);
 ```
@@ -7763,7 +7763,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getManagedStats } from "@bnussman/linode-api";
 
-const data = getManagedStats();
+const data = await getManagedStats();
 
 console.log(data);
 ```
@@ -7799,7 +7799,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getMonitorInformation } from "@bnussman/linode-api";
 
-const data = getMonitorInformation({
+const data = await getMonitorInformation({
   path: {
     serviceType: "example"
   }
@@ -7837,7 +7837,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getMonitorServices } from "@bnussman/linode-api";
 
-const data = getMonitorServices();
+const data = await getMonitorServices();
 
 console.log(data);
 ```
@@ -7873,7 +7873,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getMonitorServicesForServiceType } from "@bnussman/linode-api";
 
-const data = getMonitorServicesForServiceType({
+const data = await getMonitorServicesForServiceType({
   path: {
     serviceType: "example"
   }
@@ -7907,7 +7907,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNatgateway } from "@bnussman/linode-api";
 
-const data = getNatgateway({
+const data = await getNatgateway({
   path: {
     natgatewayId: 1
   }
@@ -7941,7 +7941,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNatgatewayAddress } from "@bnussman/linode-api";
 
-const data = getNatgatewayAddress({
+const data = await getNatgatewayAddress({
   path: {
     natgatewayId: 1,
     natgatewayAddress: "example"
@@ -7976,7 +7976,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNatgatewayAddresses } from "@bnussman/linode-api";
 
-const data = getNatgatewayAddresses({
+const data = await getNatgatewayAddresses({
   path: {
     natgatewayId: 1
   }
@@ -8010,7 +8010,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNatgatewayAddressInterfaces } from "@bnussman/linode-api";
 
-const data = getNatgatewayAddressInterfaces({
+const data = await getNatgatewayAddressInterfaces({
   path: {
     natgatewayId: 1,
     natgatewayAddress: "example"
@@ -8045,7 +8045,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNatgatewayInterfaces } from "@bnussman/linode-api";
 
-const data = getNatgatewayInterfaces({
+const data = await getNatgatewayInterfaces({
   path: {
     natgatewayId: 1
   }
@@ -8079,7 +8079,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNatgateways } from "@bnussman/linode-api";
 
-const data = getNatgateways();
+const data = await getNatgateways();
 
 console.log(data);
 ```
@@ -8109,7 +8109,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNatgatewaySettings } from "@bnussman/linode-api";
 
-const data = getNatgatewaySettings();
+const data = await getNatgatewaySettings();
 
 console.log(data);
 ```
@@ -8139,7 +8139,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNatgatewayTypes } from "@bnussman/linode-api";
 
-const data = getNatgatewayTypes();
+const data = await getNatgatewayTypes();
 
 console.log(data);
 ```
@@ -8167,7 +8167,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNetworkTransferPrices } from "@bnussman/linode-api";
 
-const data = getNetworkTransferPrices();
+const data = await getNetworkTransferPrices();
 
 console.log(data);
 ```
@@ -8199,7 +8199,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNodeBalancer } from "@bnussman/linode-api";
 
-const data = getNodeBalancer({
+const data = await getNodeBalancer({
   path: {
     nodeBalancerId: 1
   }
@@ -8237,7 +8237,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNodeBalancerBackendAcl } from "@bnussman/linode-api";
 
-const data = getNodeBalancerBackendAcl({
+const data = await getNodeBalancerBackendAcl({
   path: {
     nodeBalancerId: 1
   }
@@ -8273,7 +8273,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNodeBalancerConfig } from "@bnussman/linode-api";
 
-const data = getNodeBalancerConfig({
+const data = await getNodeBalancerConfig({
   path: {
     nodeBalancerId: 1,
     configId: 1
@@ -8310,7 +8310,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNodeBalancerConfigNodes } from "@bnussman/linode-api";
 
-const data = getNodeBalancerConfigNodes({
+const data = await getNodeBalancerConfigNodes({
   path: {
     nodeBalancerId: 1,
     configId: 1
@@ -8349,7 +8349,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNodeBalancerConfigs } from "@bnussman/linode-api";
 
-const data = getNodeBalancerConfigs({
+const data = await getNodeBalancerConfigs({
   path: {
     nodeBalancerId: 1
   }
@@ -8385,7 +8385,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNodeBalancerFirewalls } from "@bnussman/linode-api";
 
-const data = getNodeBalancerFirewalls({
+const data = await getNodeBalancerFirewalls({
   path: {
     nodeBalancerId: 1
   }
@@ -8421,7 +8421,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNodeBalancerNode } from "@bnussman/linode-api";
 
-const data = getNodeBalancerNode({
+const data = await getNodeBalancerNode({
   path: {
     nodeBalancerId: 1,
     configId: 1,
@@ -8459,7 +8459,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNodeBalancers } from "@bnussman/linode-api";
 
-const data = getNodeBalancers();
+const data = await getNodeBalancers();
 
 console.log(data);
 ```
@@ -8489,7 +8489,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNodeBalancerStats } from "@bnussman/linode-api";
 
-const data = getNodeBalancerStats({
+const data = await getNodeBalancerStats({
   path: {
     nodeBalancerId: 1
   }
@@ -8521,7 +8521,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNodeBalancerTypes } from "@bnussman/linode-api";
 
-const data = getNodeBalancerTypes();
+const data = await getNodeBalancerTypes();
 
 console.log(data);
 ```
@@ -8553,7 +8553,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNodeBalancerVpcConfig } from "@bnussman/linode-api";
 
-const data = getNodeBalancerVpcConfig({
+const data = await getNodeBalancerVpcConfig({
   path: {
     nodeBalancerId: 1,
     nodeBalancerVpcConfigId: 1
@@ -8590,7 +8590,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNodeBalancerVpcs } from "@bnussman/linode-api";
 
-const data = getNodeBalancerVpcs({
+const data = await getNodeBalancerVpcs({
   path: {
     nodeBalancerId: 1
   }
@@ -8624,7 +8624,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNotificationChannel } from "@bnussman/linode-api";
 
-const data = getNotificationChannel({
+const data = await getNotificationChannel({
   path: {
     channelId: 1
   }
@@ -8658,7 +8658,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNotificationChannelAlerts } from "@bnussman/linode-api";
 
-const data = getNotificationChannelAlerts({
+const data = await getNotificationChannelAlerts({
   path: {
     channelId: 1
   }
@@ -8696,7 +8696,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNotificationChannels } from "@bnussman/linode-api";
 
-const data = getNotificationChannels();
+const data = await getNotificationChannels();
 
 console.log(data);
 ```
@@ -8728,7 +8728,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getNotifications } from "@bnussman/linode-api";
 
-const data = getNotifications();
+const data = await getNotifications();
 
 console.log(data);
 ```
@@ -8756,7 +8756,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageBucket } from "@bnussman/linode-api";
 
-const data = getObjectStorageBucket({
+const data = await getObjectStorageBucket({
   path: {
     regionId: "example",
     bucket: "example"
@@ -8793,7 +8793,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageBucketAccess } from "@bnussman/linode-api";
 
-const data = getObjectStorageBucketAccess({
+const data = await getObjectStorageBucketAccess({
   path: {
     regionId: "example",
     bucket: "example"
@@ -8826,7 +8826,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageBucketAcl } from "@bnussman/linode-api";
 
-const data = getObjectStorageBucketAcl({
+const data = await getObjectStorageBucketAcl({
   path: {
     regionId: "example",
     bucket: "example"
@@ -8862,7 +8862,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageBucketContent } from "@bnussman/linode-api";
 
-const data = getObjectStorageBucketContent({
+const data = await getObjectStorageBucketContent({
   path: {
     regionId: "example",
     bucket: "example"
@@ -8895,7 +8895,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageBucketinCluster } from "@bnussman/linode-api";
 
-const data = getObjectStorageBucketinCluster({
+const data = await getObjectStorageBucketinCluster({
   path: {
     regionId: "example"
   }
@@ -8927,7 +8927,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageBuckets } from "@bnussman/linode-api";
 
-const data = getObjectStorageBuckets();
+const data = await getObjectStorageBuckets();
 
 console.log(data);
 ```
@@ -8961,7 +8961,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageCluster } from "@bnussman/linode-api";
 
-const data = getObjectStorageCluster({
+const data = await getObjectStorageCluster({
   path: {
     clusterId: "example"
   }
@@ -8999,7 +8999,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageClusters } from "@bnussman/linode-api";
 
-const data = getObjectStorageClusters();
+const data = await getObjectStorageClusters();
 
 console.log(data);
 ```
@@ -9029,7 +9029,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageEndpoints } from "@bnussman/linode-api";
 
-const data = getObjectStorageEndpoints();
+const data = await getObjectStorageEndpoints();
 
 console.log(data);
 ```
@@ -9059,7 +9059,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageGlobalQuota } from "@bnussman/linode-api";
 
-const data = getObjectStorageGlobalQuota({
+const data = await getObjectStorageGlobalQuota({
   path: {
     objGlobalQuotaId: "keys"
   }
@@ -9097,7 +9097,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageGlobalQuotas } from "@bnussman/linode-api";
 
-const data = getObjectStorageGlobalQuotas();
+const data = await getObjectStorageGlobalQuotas();
 
 console.log(data);
 ```
@@ -9127,7 +9127,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageGlobalQuotaUsage } from "@bnussman/linode-api";
 
-const data = getObjectStorageGlobalQuotaUsage({
+const data = await getObjectStorageGlobalQuotaUsage({
   path: {
     objGlobalQuotaId: "keys"
   }
@@ -9161,7 +9161,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageKey } from "@bnussman/linode-api";
 
-const data = getObjectStorageKey({
+const data = await getObjectStorageKey({
   path: {
     keyId: 1
   }
@@ -9195,7 +9195,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageKeys } from "@bnussman/linode-api";
 
-const data = getObjectStorageKeys();
+const data = await getObjectStorageKeys();
 
 console.log(data);
 ```
@@ -9225,7 +9225,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageQuota } from "@bnussman/linode-api";
 
-const data = getObjectStorageQuota({
+const data = await getObjectStorageQuota({
   path: {
     objQuotaId: "example"
   }
@@ -9263,7 +9263,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageQuotas } from "@bnussman/linode-api";
 
-const data = getObjectStorageQuotas();
+const data = await getObjectStorageQuotas();
 
 console.log(data);
 ```
@@ -9293,7 +9293,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageQuotaUsage } from "@bnussman/linode-api";
 
-const data = getObjectStorageQuotaUsage({
+const data = await getObjectStorageQuotaUsage({
   path: {
     objQuotaId: "example"
   }
@@ -9331,7 +9331,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageSsl } from "@bnussman/linode-api";
 
-const data = getObjectStorageSsl({
+const data = await getObjectStorageSsl({
   path: {
     regionId: "example",
     bucket: "example"
@@ -9366,7 +9366,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getObjectStorageTransfer } from "@bnussman/linode-api";
 
-const data = getObjectStorageTransfer();
+const data = await getObjectStorageTransfer();
 
 console.log(data);
 ```
@@ -9387,7 +9387,7 @@ Returns Object Storage types and prices, including any region-specific rates.
 ```ts twoslash
 import { getObjectStorageTypes } from "@bnussman/linode-api";
 
-const data = getObjectStorageTypes();
+const data = await getObjectStorageTypes();
 
 console.log(data);
 ```
@@ -9419,7 +9419,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getPayment } from "@bnussman/linode-api";
 
-const data = getPayment({
+const data = await getPayment({
   path: {
     paymentId: 1
   }
@@ -9455,7 +9455,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getPaymentMethod } from "@bnussman/linode-api";
 
-const data = getPaymentMethod({
+const data = await getPaymentMethod({
   path: {
     paymentMethodId: 1
   }
@@ -9491,7 +9491,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getPaymentMethods } from "@bnussman/linode-api";
 
-const data = getPaymentMethods();
+const data = await getPaymentMethods();
 
 console.log(data);
 ```
@@ -9523,7 +9523,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getPayments } from "@bnussman/linode-api";
 
-const data = getPayments();
+const data = await getPayments();
 
 console.log(data);
 ```
@@ -9555,7 +9555,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getPersonalAccessToken } from "@bnussman/linode-api";
 
-const data = getPersonalAccessToken({
+const data = await getPersonalAccessToken({
   path: {
     tokenId: 1
   }
@@ -9591,7 +9591,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getPersonalAccessTokens } from "@bnussman/linode-api";
 
-const data = getPersonalAccessTokens();
+const data = await getPersonalAccessTokens();
 
 console.log(data);
 ```
@@ -9625,7 +9625,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getPlacementGroup } from "@bnussman/linode-api";
 
-const data = getPlacementGroup({
+const data = await getPlacementGroup({
   path: {
     groupId: 1
   }
@@ -9663,7 +9663,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getPlacementGroups } from "@bnussman/linode-api";
 
-const data = getPlacementGroups();
+const data = await getPlacementGroups();
 
 console.log(data);
 ```
@@ -9719,7 +9719,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getPrefixlist } from "@bnussman/linode-api";
 
-const data = getPrefixlist({
+const data = await getPrefixlist({
   path: {
     prefixListId: 1
   }
@@ -9779,7 +9779,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getPrefixlists } from "@bnussman/linode-api";
 
-const data = getPrefixlists();
+const data = await getPrefixlists();
 
 console.log(data);
 ```
@@ -9812,7 +9812,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getProfile } from "@bnussman/linode-api";
 
-const data = getProfile();
+const data = await getProfile();
 
 console.log(data);
 ```
@@ -9844,7 +9844,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getProfileApp } from "@bnussman/linode-api";
 
-const data = getProfileApp({
+const data = await getProfileApp({
   path: {
     appId: 1
   }
@@ -9880,7 +9880,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getProfileApps } from "@bnussman/linode-api";
 
-const data = getProfileApps();
+const data = await getProfileApps();
 
 console.log(data);
 ```
@@ -9911,7 +9911,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getProfileGrants } from "@bnussman/linode-api";
 
-const data = getProfileGrants();
+const data = await getProfileGrants();
 
 console.log(data);
 ```
@@ -9943,7 +9943,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getProfileLogin } from "@bnussman/linode-api";
 
-const data = getProfileLogin({
+const data = await getProfileLogin({
   path: {
     loginId: 1
   }
@@ -9979,7 +9979,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getProfileLogins } from "@bnussman/linode-api";
 
-const data = getProfileLogins();
+const data = await getProfileLogins();
 
 console.log(data);
 ```
@@ -10000,7 +10000,7 @@ Returns a single Region.
 ```ts twoslash
 import { getRegion } from "@bnussman/linode-api";
 
-const data = getRegion({
+const data = await getRegion({
   path: {
     regionId: "example"
   }
@@ -10025,7 +10025,7 @@ Returns availability data for a single Region.
 ```ts twoslash
 import { getRegionAvailability } from "@bnussman/linode-api";
 
-const data = getRegionAvailability({
+const data = await getRegionAvailability({
   path: {
     regionId: "example"
   }
@@ -10050,7 +10050,7 @@ Lists the regions available for Linode services. Not all services are guaranteed
 ```ts twoslash
 import { getRegions } from "@bnussman/linode-api";
 
-const data = getRegions();
+const data = await getRegions();
 
 console.log(data);
 ```
@@ -10071,7 +10071,7 @@ Returns availability data for all regions.
 ```ts twoslash
 import { getRegionsAvailability } from "@bnussman/linode-api";
 
-const data = getRegionsAvailability();
+const data = await getRegionsAvailability();
 
 console.log(data);
 ```
@@ -10092,7 +10092,7 @@ Returns VPC availability data for all regions.
 ```ts twoslash
 import { getRegionsVpcAvailability } from "@bnussman/linode-api";
 
-const data = getRegionsVpcAvailability();
+const data = await getRegionsVpcAvailability();
 
 console.log(data);
 ```
@@ -10113,7 +10113,7 @@ Returns VPC availability data for a single region.
 ```ts twoslash
 import { getRegionVpcAvailability } from "@bnussman/linode-api";
 
-const data = getRegionVpcAvailability({
+const data = await getRegionVpcAvailability({
   path: {
     regionId: "example"
   }
@@ -10147,7 +10147,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getReservedIp } from "@bnussman/linode-api";
 
-const data = getReservedIp({
+const data = await getReservedIp({
   path: {
     address: "example"
   }
@@ -10181,7 +10181,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getReservedIps } from "@bnussman/linode-api";
 
-const data = getReservedIps();
+const data = await getReservedIps();
 
 console.log(data);
 ```
@@ -10211,7 +10211,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getReservedIpTypes } from "@bnussman/linode-api";
 
-const data = getReservedIpTypes();
+const data = await getReservedIpTypes();
 
 console.log(data);
 ```
@@ -10241,7 +10241,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getResourceLock } from "@bnussman/linode-api";
 
-const data = getResourceLock({
+const data = await getResourceLock({
   path: {
     resourceLockId: 1
   }
@@ -10275,7 +10275,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getResourceLocks } from "@bnussman/linode-api";
 
-const data = getResourceLocks();
+const data = await getResourceLocks();
 
 console.log(data);
 ```
@@ -10312,7 +10312,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getRolePermissions } from "@bnussman/linode-api";
 
-const data = getRolePermissions();
+const data = await getRolePermissions();
 
 console.log(data);
 ```
@@ -10342,7 +10342,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getRuleset } from "@bnussman/linode-api";
 
-const data = getRuleset({
+const data = await getRuleset({
   path: {
     ruleSetId: 1
   }
@@ -10376,7 +10376,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getRulesets } from "@bnussman/linode-api";
 
-const data = getRulesets();
+const data = await getRulesets();
 
 console.log(data);
 ```
@@ -10408,7 +10408,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getSecurityQuestions } from "@bnussman/linode-api";
 
-const data = getSecurityQuestions();
+const data = await getSecurityQuestions();
 
 console.log(data);
 ```
@@ -10444,7 +10444,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getServiceTransfer } from "@bnussman/linode-api";
 
-const data = getServiceTransfer({
+const data = await getServiceTransfer({
   path: {
     token: "example"
   }
@@ -10480,7 +10480,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getServiceTransfers } from "@bnussman/linode-api";
 
-const data = getServiceTransfers();
+const data = await getServiceTransfers();
 
 console.log(data);
 ```
@@ -10514,7 +10514,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getSharegroup } from "@bnussman/linode-api";
 
-const data = getSharegroup({
+const data = await getSharegroup({
   path: {
     sharegroupId: 1
   }
@@ -10554,7 +10554,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getSharegroupByToken } from "@bnussman/linode-api";
 
-const data = getSharegroupByToken({
+const data = await getSharegroupByToken({
   path: {
     tokenUuid: "example"
   }
@@ -10594,7 +10594,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getSharegroupImages } from "@bnussman/linode-api";
 
-const data = getSharegroupImages({
+const data = await getSharegroupImages({
   path: {
     sharegroupId: 1
   }
@@ -10632,7 +10632,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getSharegroupImagesByToken } from "@bnussman/linode-api";
 
-const data = getSharegroupImagesByToken({
+const data = await getSharegroupImagesByToken({
   path: {
     tokenUuid: "example"
   }
@@ -10672,7 +10672,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getSharegroupMembers } from "@bnussman/linode-api";
 
-const data = getSharegroupMembers({
+const data = await getSharegroupMembers({
   path: {
     sharegroupId: 1
   }
@@ -10716,7 +10716,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getSharegroupMemberToken } from "@bnussman/linode-api";
 
-const data = getSharegroupMemberToken({
+const data = await getSharegroupMemberToken({
   path: {
     sharegroupId: 1,
     tokenUuid: "example"
@@ -10759,7 +10759,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getSharegroups } from "@bnussman/linode-api";
 
-const data = getSharegroups();
+const data = await getSharegroups();
 
 console.log(data);
 ```
@@ -10793,7 +10793,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getSharegroupToken } from "@bnussman/linode-api";
 
-const data = getSharegroupToken({
+const data = await getSharegroupToken({
   path: {
     tokenUuid: "example"
   }
@@ -10829,7 +10829,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getSshKey } from "@bnussman/linode-api";
 
-const data = getSshKey({
+const data = await getSshKey({
   path: {
     sshKeyId: 1
   }
@@ -10865,7 +10865,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getSshKeys } from "@bnussman/linode-api";
 
-const data = getSshKeys();
+const data = await getSshKeys();
 
 console.log(data);
 ```
@@ -10897,7 +10897,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getStackScript } from "@bnussman/linode-api";
 
-const data = getStackScript({
+const data = await getStackScript({
   path: {
     stackscriptId: "example"
   }
@@ -10935,7 +10935,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getStackScripts } from "@bnussman/linode-api";
 
-const data = getStackScripts();
+const data = await getStackScripts();
 
 console.log(data);
 ```
@@ -10965,7 +10965,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getStream } from "@bnussman/linode-api";
 
-const data = getStream({
+const data = await getStream({
   path: {
     streamId: 1
   }
@@ -10999,7 +10999,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getStreamHistory } from "@bnussman/linode-api";
 
-const data = getStreamHistory({
+const data = await getStreamHistory({
   path: {
     streamId: 1
   }
@@ -11033,7 +11033,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getStreams } from "@bnussman/linode-api";
 
-const data = getStreams();
+const data = await getStreams();
 
 console.log(data);
 ```
@@ -11063,7 +11063,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getTaggedObjects } from "@bnussman/linode-api";
 
-const data = getTaggedObjects({
+const data = await getTaggedObjects({
   path: {
     tagLabel: "example"
   }
@@ -11097,7 +11097,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getTags } from "@bnussman/linode-api";
 
-const data = getTags();
+const data = await getTags();
 
 console.log(data);
 ```
@@ -11128,7 +11128,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getTfaOptionalUsers } from "@bnussman/linode-api";
 
-const data = getTfaOptionalUsers();
+const data = await getTfaOptionalUsers();
 
 console.log(data);
 ```
@@ -11158,7 +11158,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getTicket } from "@bnussman/linode-api";
 
-const data = getTicket({
+const data = await getTicket({
   path: {
     ticketId: 1
   }
@@ -11192,7 +11192,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getTicketReplies } from "@bnussman/linode-api";
 
-const data = getTicketReplies({
+const data = await getTicketReplies({
   path: {
     ticketId: 1
   }
@@ -11226,7 +11226,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getTickets } from "@bnussman/linode-api";
 
-const data = getTickets();
+const data = await getTickets();
 
 console.log(data);
 ```
@@ -11258,7 +11258,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getTransfer } from "@bnussman/linode-api";
 
-const data = getTransfer();
+const data = await getTransfer();
 
 console.log(data);
 ```
@@ -11290,7 +11290,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getTrustedDevice } from "@bnussman/linode-api";
 
-const data = getTrustedDevice({
+const data = await getTrustedDevice({
   path: {
     deviceId: 1
   }
@@ -11326,7 +11326,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getUser } from "@bnussman/linode-api";
 
-const data = getUser({
+const data = await getUser({
   path: {
     username: "example"
   }
@@ -11364,7 +11364,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getUserGrants } from "@bnussman/linode-api";
 
-const data = getUserGrants({
+const data = await getUserGrants({
   path: {
     username: "example"
   }
@@ -11398,7 +11398,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getUserPreferences } from "@bnussman/linode-api";
 
-const data = getUserPreferences();
+const data = await getUserPreferences();
 
 console.log(data);
 ```
@@ -11438,7 +11438,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getUsers } from "@bnussman/linode-api";
 
-const data = getUsers();
+const data = await getUsers();
 
 console.log(data);
 ```
@@ -11472,7 +11472,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getUserTokens } from "@bnussman/linode-api";
 
-const data = getUserTokens();
+const data = await getUserTokens();
 
 console.log(data);
 ```
@@ -11522,7 +11522,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getVlans } from "@bnussman/linode-api";
 
-const data = getVlans();
+const data = await getVlans();
 
 console.log(data);
 ```
@@ -11554,7 +11554,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getVolume } from "@bnussman/linode-api";
 
-const data = getVolume({
+const data = await getVolume({
   path: {
     volumeId: 1
   }
@@ -11588,7 +11588,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getVolumeQuota } from "@bnussman/linode-api";
 
-const data = getVolumeQuota({
+const data = await getVolumeQuota({
   path: {
     quotaId: "example"
   }
@@ -11627,7 +11627,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getVolumeQuotas } from "@bnussman/linode-api";
 
-const data = getVolumeQuotas();
+const data = await getVolumeQuotas();
 
 console.log(data);
 ```
@@ -11657,7 +11657,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getVolumeQuotaUsage } from "@bnussman/linode-api";
 
-const data = getVolumeQuotaUsage({
+const data = await getVolumeQuotaUsage({
   path: {
     quotaId: "example"
   }
@@ -11693,7 +11693,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getVolumes } from "@bnussman/linode-api";
 
-const data = getVolumes();
+const data = await getVolumes();
 
 console.log(data);
 ```
@@ -11721,7 +11721,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getVolumeTypes } from "@bnussman/linode-api";
 
-const data = getVolumeTypes();
+const data = await getVolumeTypes();
 
 console.log(data);
 ```
@@ -11752,7 +11752,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getVpc } from "@bnussman/linode-api";
 
-const data = getVpc({
+const data = await getVpc({
   path: {
     vpcId: 1
   }
@@ -11788,7 +11788,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getVpcIps } from "@bnussman/linode-api";
 
-const data = getVpcIps({
+const data = await getVpcIps({
   path: {
     vpcId: 1
   }
@@ -11822,7 +11822,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getVpcIpv6S } from "@bnussman/linode-api";
 
-const data = getVpcIpv6S({
+const data = await getVpcIpv6S({
   path: {
     vpcId: 1
   }
@@ -11857,7 +11857,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getVpcs } from "@bnussman/linode-api";
 
-const data = getVpcs();
+const data = await getVpcs();
 
 console.log(data);
 ```
@@ -11889,7 +11889,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getVpcsDefaultRanges } from "@bnussman/linode-api";
 
-const data = getVpcsDefaultRanges();
+const data = await getVpcsDefaultRanges();
 
 console.log(data);
 ```
@@ -11927,7 +11927,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getVpcsIps } from "@bnussman/linode-api";
 
-const data = getVpcsIps();
+const data = await getVpcsIps();
 
 console.log(data);
 ```
@@ -11961,7 +11961,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getVpcsIpv6S } from "@bnussman/linode-api";
 
-const data = getVpcsIpv6S();
+const data = await getVpcsIpv6S();
 
 console.log(data);
 ```
@@ -11990,7 +11990,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getVpcSubnet } from "@bnussman/linode-api";
 
-const data = getVpcSubnet({
+const data = await getVpcSubnet({
   path: {
     vpcId: 1,
     vpcSubnetId: 1
@@ -12024,7 +12024,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { getVpcSubnets } from "@bnussman/linode-api";
 
-const data = getVpcSubnets({
+const data = await getVpcSubnets({
   path: {
     vpcId: 1
   }
@@ -12056,7 +12056,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postAcceptEntityTransfer } from "@bnussman/linode-api";
 
-const data = postAcceptEntityTransfer({
+const data = await postAcceptEntityTransfer({
   path: {
     token: "example"
   }
@@ -12120,7 +12120,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postAcceptServiceTransfer } from "@bnussman/linode-api";
 
-const data = postAcceptServiceTransfer({
+const data = await postAcceptServiceTransfer({
   path: {
     token: "example"
   }
@@ -12154,7 +12154,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postAccountAgreements } from "@bnussman/linode-api";
 
-const data = postAccountAgreements({
+const data = await postAccountAgreements({
   body: {}
 });
 
@@ -12192,7 +12192,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postAddLinodeConfig } from "@bnussman/linode-api";
 
-const data = postAddLinodeConfig({
+const data = await postAddLinodeConfig({
   path: {
     linodeId: 1
   },
@@ -12255,7 +12255,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postAddLinodeDisk } from "@bnussman/linode-api";
 
-const data = postAddLinodeDisk({
+const data = await postAddLinodeDisk({
   path: {
     linodeId: 1
   },
@@ -12292,7 +12292,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postAddLinodeIp } from "@bnussman/linode-api";
 
-const data = postAddLinodeIp({
+const data = await postAddLinodeIp({
   path: {
     linodeId: 1
   },
@@ -12332,7 +12332,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postAddSshKey } from "@bnussman/linode-api";
 
-const data = postAddSshKey();
+const data = await postAddSshKey();
 
 console.log(data);
 ```
@@ -12364,7 +12364,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postAddStackScript } from "@bnussman/linode-api";
 
-const data = postAddStackScript({
+const data = await postAddStackScript({
   body: {
     images: [],
     label: "example",
@@ -12400,7 +12400,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postAlertDefinitionForServiceType } from "@bnussman/linode-api";
 
-const data = postAlertDefinitionForServiceType({
+const data = await postAlertDefinitionForServiceType({
   path: {
     serviceType: "example"
   },
@@ -12450,7 +12450,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postAllocateIp } from "@bnussman/linode-api";
 
-const data = postAllocateIp({
+const data = await postAllocateIp({
   body: {
     linode_id: 1,
     public: true,
@@ -12490,7 +12490,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postApplyFirewalls } from "@bnussman/linode-api";
 
-const data = postApplyFirewalls({
+const data = await postApplyFirewalls({
   path: {
     linodeId: 1
   }
@@ -12546,7 +12546,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postAssignIps } from "@bnussman/linode-api";
 
-const data = postAssignIps({
+const data = await postAssignIps({
   body: {
     assignments: [],
     region: "example"
@@ -12598,7 +12598,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postAssignIpv4S } from "@bnussman/linode-api";
 
-const data = postAssignIpv4S({
+const data = await postAssignIpv4S({
   body: {
     assignments: [],
     region: "example"
@@ -12641,7 +12641,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postAttachVolume } from "@bnussman/linode-api";
 
-const data = postAttachVolume({
+const data = await postAttachVolume({
   path: {
     volumeId: 1
   },
@@ -12688,7 +12688,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postBetaProgram } from "@bnussman/linode-api";
 
-const data = postBetaProgram({
+const data = await postBetaProgram({
   body: {
     id: "example"
   }
@@ -12731,7 +12731,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postBootLinodeInstance } from "@bnussman/linode-api";
 
-const data = postBootLinodeInstance({
+const data = await postBootLinodeInstance({
   path: {
     linodeId: 1
   }
@@ -12775,7 +12775,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postCancelAccount } from "@bnussman/linode-api";
 
-const data = postCancelAccount({
+const data = await postCancelAccount({
   body: {}
 });
 
@@ -12809,7 +12809,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postCancelBackups } from "@bnussman/linode-api";
 
-const data = postCancelBackups({
+const data = await postCancelBackups({
   path: {
     linodeId: 1
   }
@@ -12847,7 +12847,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postCancelObjectStorage } from "@bnussman/linode-api";
 
-const data = postCancelObjectStorage();
+const data = await postCancelObjectStorage();
 
 console.log(data);
 ```
@@ -12881,7 +12881,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postChildAccountToken } from "@bnussman/linode-api";
 
-const data = postChildAccountToken({
+const data = await postChildAccountToken({
   path: {
     euuId: "example"
   }
@@ -12917,7 +12917,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postClient } from "@bnussman/linode-api";
 
-const data = postClient({
+const data = await postClient({
   body: {
     label: "example",
     redirect_uri: "example"
@@ -12964,7 +12964,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postCloneAlertDefinition } from "@bnussman/linode-api";
 
-const data = postCloneAlertDefinition({
+const data = await postCloneAlertDefinition({
   path: {
     serviceType: "example",
     alertId: 1
@@ -13004,7 +13004,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postCloneDomain } from "@bnussman/linode-api";
 
-const data = postCloneDomain({
+const data = await postCloneDomain({
   path: {
     domainId: 1
   },
@@ -13043,7 +13043,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postCloneLinodeDisk } from "@bnussman/linode-api";
 
-const data = postCloneLinodeDisk({
+const data = await postCloneLinodeDisk({
   path: {
     linodeId: 1,
     diskId: 1
@@ -13102,7 +13102,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postCloneLinodeInstance } from "@bnussman/linode-api";
 
-const data = postCloneLinodeInstance({
+const data = await postCloneLinodeInstance({
   path: {
     linodeId: 1
   },
@@ -13145,7 +13145,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postCloneVolume } from "@bnussman/linode-api";
 
-const data = postCloneVolume({
+const data = await postCloneVolume({
   path: {
     volumeId: 1
   },
@@ -13182,7 +13182,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postCloseTicket } from "@bnussman/linode-api";
 
-const data = postCloseTicket({
+const data = await postCloseTicket({
   path: {
     ticketId: 1
   }
@@ -13216,7 +13216,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postCreditCard } from "@bnussman/linode-api";
 
-const data = postCreditCard({
+const data = await postCreditCard({
   body: {
     card_number: "example",
     cvv: "example",
@@ -13259,7 +13259,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postDatabasesMysqlInstanceCredentialsReset } from "@bnussman/linode-api";
 
-const data = postDatabasesMysqlInstanceCredentialsReset({
+const data = await postDatabasesMysqlInstanceCredentialsReset({
   path: {
     mysqlInstanceId: 1
   }
@@ -13303,7 +13303,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postDatabasesMysqlInstancePatch } from "@bnussman/linode-api";
 
-const data = postDatabasesMysqlInstancePatch({
+const data = await postDatabasesMysqlInstancePatch({
   path: {
     mysqlInstanceId: 1
   }
@@ -13373,7 +13373,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postDatabasesMysqlInstances } from "@bnussman/linode-api";
 
-const data = postDatabasesMysqlInstances({
+const data = await postDatabasesMysqlInstances({
   body: {
     engine: "example",
     label: "example",
@@ -13412,7 +13412,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postDatabasesPostgreSqlConnPools } from "@bnussman/linode-api";
 
-const data = postDatabasesPostgreSqlConnPools({
+const data = await postDatabasesPostgreSqlConnPools({
   path: {
     postgresqlInstanceId: 1
   },
@@ -13458,7 +13458,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postDatabasesPostgreSqlInstanceCredentialsReset } from "@bnussman/linode-api";
 
-const data = postDatabasesPostgreSqlInstanceCredentialsReset({
+const data = await postDatabasesPostgreSqlInstanceCredentialsReset({
   path: {
     postgresqlInstanceId: 1
   }
@@ -13502,7 +13502,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postDatabasesPostgreSqlInstancePatch } from "@bnussman/linode-api";
 
-const data = postDatabasesPostgreSqlInstancePatch({
+const data = await postDatabasesPostgreSqlInstancePatch({
   path: {
     postgresqlInstanceId: 1
   }
@@ -13572,7 +13572,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postDatabasesPostgreSqlInstances } from "@bnussman/linode-api";
 
-const data = postDatabasesPostgreSqlInstances({
+const data = await postDatabasesPostgreSqlInstances({
   body: {
     engine: "example",
     label: "example",
@@ -13613,7 +13613,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postDatabasesValkeyInstanceCredentialsReset } from "@bnussman/linode-api";
 
-const data = postDatabasesValkeyInstanceCredentialsReset({
+const data = await postDatabasesValkeyInstanceCredentialsReset({
   path: {
     valkeyInstanceId: 1
   }
@@ -13655,7 +13655,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postDatabasesValkeyInstancePatch } from "@bnussman/linode-api";
 
-const data = postDatabasesValkeyInstancePatch({
+const data = await postDatabasesValkeyInstancePatch({
   path: {
     valkeyInstanceId: 1
   }
@@ -13713,7 +13713,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postDatabasesValkeyInstances } from "@bnussman/linode-api";
 
-const data = postDatabasesValkeyInstances({
+const data = await postDatabasesValkeyInstances({
   body: {
     engine: "example",
     label: "example",
@@ -13758,7 +13758,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postDestination } from "@bnussman/linode-api";
 
-const data = postDestination({
+const data = await postDestination({
   body: {
     details: {
       access_key_id: "example",
@@ -13801,7 +13801,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postDetachVolume } from "@bnussman/linode-api";
 
-const data = postDetachVolume({
+const data = await postDetachVolume({
   path: {
     volumeId: 1
   }
@@ -13837,7 +13837,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postDisableManagedService } from "@bnussman/linode-api";
 
-const data = postDisableManagedService({
+const data = await postDisableManagedService({
   path: {
     serviceId: 1
   }
@@ -13873,7 +13873,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postDomain } from "@bnussman/linode-api";
 
-const data = postDomain({
+const data = await postDomain({
   body: {
     domain: "example",
     type: "master"
@@ -13912,7 +13912,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postDomainRecord } from "@bnussman/linode-api";
 
-const data = postDomainRecord({
+const data = await postDomainRecord({
   path: {
     domainId: 1
   },
@@ -13951,7 +13951,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postEnableAccountManaged } from "@bnussman/linode-api";
 
-const data = postEnableAccountManaged();
+const data = await postEnableAccountManaged();
 
 console.log(data);
 ```
@@ -13987,7 +13987,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postEnableBackups } from "@bnussman/linode-api";
 
-const data = postEnableBackups({
+const data = await postEnableBackups({
   path: {
     linodeId: 1
   }
@@ -14023,7 +14023,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postEnableManagedService } from "@bnussman/linode-api";
 
-const data = postEnableManagedService({
+const data = await postEnableManagedService({
   path: {
     serviceId: 1
   }
@@ -14055,7 +14055,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postEntityTransfer } from "@bnussman/linode-api";
 
-const data = postEntityTransfer({
+const data = await postEntityTransfer({
   body: {
     entities: {}
   }
@@ -14091,7 +14091,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postEventSeen } from "@bnussman/linode-api";
 
-const data = postEventSeen({
+const data = await postEventSeen({
   path: {
     eventId: 1
   }
@@ -14123,7 +14123,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postExecutePayPalPayment } from "@bnussman/linode-api";
 
-const data = postExecutePayPalPayment({
+const data = await postExecutePayPalPayment({
   body: {
     payer_id: "example",
     payment_id: "example"
@@ -14177,7 +14177,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postFirewallDevice } from "@bnussman/linode-api";
 
-const data = postFirewallDevice({
+const data = await postFirewallDevice({
   path: {
     firewallId: 1
   },
@@ -14239,7 +14239,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postFirewalls } from "@bnussman/linode-api";
 
-const data = postFirewalls({
+const data = await postFirewalls({
   body: {
     label: "example",
     rules: {
@@ -14285,7 +14285,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postGetToken } from "@bnussman/linode-api";
 
-const data = postGetToken({
+const data = await postGetToken({
   path: {
     serviceType: "example"
   },
@@ -14324,7 +14324,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postGroupAddLinode } from "@bnussman/linode-api";
 
-const data = postGroupAddLinode({
+const data = await postGroupAddLinode({
   path: {
     groupId: 1
   },
@@ -14363,7 +14363,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postGroupUnassign } from "@bnussman/linode-api";
 
-const data = postGroupUnassign({
+const data = await postGroupUnassign({
   path: {
     groupId: 1
   },
@@ -14417,7 +14417,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postIamDelegationProfileChildAccountToken } from "@bnussman/linode-api";
 
-const data = postIamDelegationProfileChildAccountToken({
+const data = await postIamDelegationProfileChildAccountToken({
   path: {
     euuid: "example"
   }
@@ -14468,7 +14468,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postIdpConfig } from "@bnussman/linode-api";
 
-const data = postIdpConfig({
+const data = await postIdpConfig({
   body: {
     label: "example",
     saml: {
@@ -14505,7 +14505,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postIdpConfigCertificate } from "@bnussman/linode-api";
 
-const data = postIdpConfigCertificate({
+const data = await postIdpConfigCertificate({
   path: {
     idpConfigId: "example"
   },
@@ -14548,7 +14548,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postImage } from "@bnussman/linode-api";
 
-const data = postImage({
+const data = await postImage({
   body: {
     disk_id: 1
   }
@@ -14589,7 +14589,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postImportDomain } from "@bnussman/linode-api";
 
-const data = postImportDomain({
+const data = await postImportDomain({
   body: {
     domain: "example",
     remote_nameserver: "example"
@@ -14636,7 +14636,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postIpv6Range } from "@bnussman/linode-api";
 
-const data = postIpv6Range({
+const data = await postIpv6Range({
   body: {
     prefix_length: 56
   }
@@ -14676,7 +14676,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postLinodeConfigInterface } from "@bnussman/linode-api";
 
-const data = postLinodeConfigInterface({
+const data = await postLinodeConfigInterface({
   path: {
     linodeId: 1,
     configId: 1
@@ -14716,7 +14716,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postLinodeConfigInterfaces } from "@bnussman/linode-api";
 
-const data = postLinodeConfigInterfaces({
+const data = await postLinodeConfigInterfaces({
   path: {
     linodeId: 1,
     configId: 1
@@ -14820,7 +14820,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postLinodeInstance } from "@bnussman/linode-api";
 
-const data = postLinodeInstance({
+const data = await postLinodeInstance({
   body: {
     region: "example",
     type: "example"
@@ -14883,7 +14883,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postLinodeInterface } from "@bnussman/linode-api";
 
-const data = postLinodeInterface({
+const data = await postLinodeInterface({
   path: {
     linodeId: 1
   }
@@ -14919,7 +14919,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postLkeCluster } from "@bnussman/linode-api";
 
-const data = postLkeCluster({
+const data = await postLkeCluster({
   body: {
     k8s_version: "example",
     label: "example",
@@ -14960,7 +14960,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postLkeClusterNodeRecycle } from "@bnussman/linode-api";
 
-const data = postLkeClusterNodeRecycle({
+const data = await postLkeClusterNodeRecycle({
   path: {
     clusterId: 1,
     nodeId: "example"
@@ -14999,7 +14999,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postLkeClusterPoolRecycle } from "@bnussman/linode-api";
 
-const data = postLkeClusterPoolRecycle({
+const data = await postLkeClusterPoolRecycle({
   path: {
     clusterId: 1,
     poolId: 1
@@ -15036,7 +15036,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postLkeClusterPools } from "@bnussman/linode-api";
 
-const data = postLkeClusterPools({
+const data = await postLkeClusterPools({
   path: {
     clusterId: 1
   },
@@ -15076,7 +15076,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postLkeClusterRecycle } from "@bnussman/linode-api";
 
-const data = postLkeClusterRecycle({
+const data = await postLkeClusterRecycle({
   path: {
     clusterId: 1
   }
@@ -15120,7 +15120,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postLkeClusterRegenerate } from "@bnussman/linode-api";
 
-const data = postLkeClusterRegenerate({
+const data = await postLkeClusterRegenerate({
   path: {
     clusterId: 1
   }
@@ -15156,7 +15156,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postLongviewClient } from "@bnussman/linode-api";
 
-const data = postLongviewClient({
+const data = await postLongviewClient({
   body: {}
 });
 
@@ -15194,7 +15194,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postMakePaymentMethodDefault } from "@bnussman/linode-api";
 
-const data = postMakePaymentMethodDefault({
+const data = await postMakePaymentMethodDefault({
   path: {
     paymentMethodId: 1
   }
@@ -15230,7 +15230,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postManagedContact } from "@bnussman/linode-api";
 
-const data = postManagedContact();
+const data = await postManagedContact();
 
 console.log(data);
 ```
@@ -15262,7 +15262,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postManagedCredential } from "@bnussman/linode-api";
 
-const data = postManagedCredential({
+const data = await postManagedCredential({
   body: {
     label: "example",
     password: "example"
@@ -15299,7 +15299,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postManagedCredentialRevoke } from "@bnussman/linode-api";
 
-const data = postManagedCredentialRevoke({
+const data = await postManagedCredentialRevoke({
   path: {
     credentialId: 1
   }
@@ -15335,7 +15335,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postManagedCredentialUsernamePassword } from "@bnussman/linode-api";
 
-const data = postManagedCredentialUsernamePassword({
+const data = await postManagedCredentialUsernamePassword({
   path: {
     credentialId: 1
   },
@@ -15374,7 +15374,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postManagedService } from "@bnussman/linode-api";
 
-const data = postManagedService();
+const data = await postManagedService();
 
 console.log(data);
 ```
@@ -15424,7 +15424,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postMigrateLinodeInstance } from "@bnussman/linode-api";
 
-const data = postMigrateLinodeInstance({
+const data = await postMigrateLinodeInstance({
   path: {
     linodeId: 1
   }
@@ -15460,7 +15460,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postMutateLinodeInstance } from "@bnussman/linode-api";
 
-const data = postMutateLinodeInstance({
+const data = await postMutateLinodeInstance({
   path: {
     linodeId: 1
   }
@@ -15499,7 +15499,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postNatgatewayAddress } from "@bnussman/linode-api";
 
-const data = postNatgatewayAddress({
+const data = await postNatgatewayAddress({
   path: {
     natgatewayId: 1
   },
@@ -15538,7 +15538,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postNatgateways } from "@bnussman/linode-api";
 
-const data = postNatgateways({
+const data = await postNatgateways({
   body: {
     label: "example",
     region: "example"
@@ -15595,7 +15595,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postNodeBalancer } from "@bnussman/linode-api";
 
-const data = postNodeBalancer({
+const data = await postNodeBalancer({
   body: {
     region: "example"
   }
@@ -15637,7 +15637,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postNodeBalancerConfig } from "@bnussman/linode-api";
 
-const data = postNodeBalancerConfig({
+const data = await postNodeBalancerConfig({
   path: {
     nodeBalancerId: 1
   }
@@ -15683,7 +15683,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postNodeBalancerNode } from "@bnussman/linode-api";
 
-const data = postNodeBalancerNode({
+const data = await postNodeBalancerNode({
   path: {
     nodeBalancerId: 1,
     configId: 1
@@ -15719,7 +15719,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postNotificationChannel } from "@bnussman/linode-api";
 
-const data = postNotificationChannel({
+const data = await postNotificationChannel({
   body: {
     channel_type: "email",
     details: {}
@@ -15764,7 +15764,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postObjectStorageBucket } from "@bnussman/linode-api";
 
-const data = postObjectStorageBucket({
+const data = await postObjectStorageBucket({
   body: {
     label: "example",
     region: "example"
@@ -15805,7 +15805,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postObjectStorageBucketAccess } from "@bnussman/linode-api";
 
-const data = postObjectStorageBucketAccess({
+const data = await postObjectStorageBucketAccess({
   path: {
     regionId: "example",
     bucket: "example"
@@ -15858,7 +15858,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postObjectStorageKeys } from "@bnussman/linode-api";
 
-const data = postObjectStorageKeys();
+const data = await postObjectStorageKeys();
 
 console.log(data);
 ```
@@ -15890,7 +15890,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postObjectStorageObjectUrl } from "@bnussman/linode-api";
 
-const data = postObjectStorageObjectUrl({
+const data = await postObjectStorageObjectUrl({
   path: {
     regionId: "example",
     bucket: "example"
@@ -15937,7 +15937,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postObjectStorageSsl } from "@bnussman/linode-api";
 
-const data = postObjectStorageSsl({
+const data = await postObjectStorageSsl({
   path: {
     regionId: "example",
     bucket: "example"
@@ -15986,7 +15986,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postPayment } from "@bnussman/linode-api";
 
-const data = postPayment({
+const data = await postPayment({
   body: {}
 });
 
@@ -16034,7 +16034,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postPaymentMethod } from "@bnussman/linode-api";
 
-const data = postPaymentMethod({
+const data = await postPaymentMethod({
   body: {
     data: {
       card_number: "example",
@@ -16073,7 +16073,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postPayPalPayment } from "@bnussman/linode-api";
 
-const data = postPayPalPayment({
+const data = await postPayPalPayment({
   body: {
     cancel_url: "example",
     redirect_url: "example",
@@ -16115,7 +16115,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postPersonalAccessToken } from "@bnussman/linode-api";
 
-const data = postPersonalAccessToken({
+const data = await postPersonalAccessToken({
   body: {}
 });
 
@@ -16157,7 +16157,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postPlacementGroup } from "@bnussman/linode-api";
 
-const data = postPlacementGroup({
+const data = await postPlacementGroup({
   body: {}
 });
 
@@ -16199,7 +16199,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postProfilePhoneNumber } from "@bnussman/linode-api";
 
-const data = postProfilePhoneNumber({
+const data = await postProfilePhoneNumber({
   body: {
     iso_code: "example",
     phone_number: "example"
@@ -16242,7 +16242,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postProfilePhoneNumberVerify } from "@bnussman/linode-api";
 
-const data = postProfilePhoneNumberVerify({
+const data = await postProfilePhoneNumberVerify({
   body: {
     otp_code: "example"
   }
@@ -16288,7 +16288,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postPromoCredit } from "@bnussman/linode-api";
 
-const data = postPromoCredit({
+const data = await postPromoCredit({
   body: {
     promo_code: "example"
   }
@@ -16319,7 +16319,7 @@ __Limited availability__ Returns metrics information for the individual entities
 ```ts twoslash
 import { postReadMetric } from "@bnussman/linode-api";
 
-const data = postReadMetric({
+const data = await postReadMetric({
   path: {
     serviceType: "example"
   },
@@ -16362,7 +16362,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postRebootLinodeInstance } from "@bnussman/linode-api";
 
-const data = postRebootLinodeInstance({
+const data = await postRebootLinodeInstance({
   path: {
     linodeId: 1
   }
@@ -16430,7 +16430,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postRebuildLinodeInstance } from "@bnussman/linode-api";
 
-const data = postRebuildLinodeInstance({
+const data = await postRebuildLinodeInstance({
   path: {
     linodeId: 1
   },
@@ -16482,7 +16482,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postRebuildNodeBalancerConfig } from "@bnussman/linode-api";
 
-const data = postRebuildNodeBalancerConfig({
+const data = await postRebuildNodeBalancerConfig({
   path: {
     nodeBalancerId: 1,
     configId: 1
@@ -16534,7 +16534,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postReplicateImage } from "@bnussman/linode-api";
 
-const data = postReplicateImage({
+const data = await postReplicateImage({
   path: {
     imageId: "example"
   },
@@ -16575,7 +16575,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postRescueLinodeInstance } from "@bnussman/linode-api";
 
-const data = postRescueLinodeInstance({
+const data = await postRescueLinodeInstance({
   path: {
     linodeId: 1
   }
@@ -16615,7 +16615,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postReservedIp } from "@bnussman/linode-api";
 
-const data = postReservedIp({
+const data = await postReservedIp({
   body: {
     region: "example"
   }
@@ -16651,7 +16651,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postResetClientSecret } from "@bnussman/linode-api";
 
-const data = postResetClientSecret({
+const data = await postResetClientSecret({
   path: {
     clientId: "example"
   }
@@ -16687,7 +16687,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postResetDiskPassword } from "@bnussman/linode-api";
 
-const data = postResetDiskPassword({
+const data = await postResetDiskPassword({
   path: {
     linodeId: 1,
     diskId: 1
@@ -16731,7 +16731,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postResetLinodePassword } from "@bnussman/linode-api";
 
-const data = postResetLinodePassword({
+const data = await postResetLinodePassword({
   path: {
     linodeId: 1
   },
@@ -16774,7 +16774,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postResizeDisk } from "@bnussman/linode-api";
 
-const data = postResizeDisk({
+const data = await postResizeDisk({
   path: {
     linodeId: 1,
     diskId: 1
@@ -16828,7 +16828,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postResizeLinodeInstance } from "@bnussman/linode-api";
 
-const data = postResizeLinodeInstance({
+const data = await postResizeLinodeInstance({
   path: {
     linodeId: 1
   },
@@ -16873,7 +16873,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postResizeVolume } from "@bnussman/linode-api";
 
-const data = postResizeVolume({
+const data = await postResizeVolume({
   path: {
     volumeId: 1
   },
@@ -16916,7 +16916,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postResourceLock } from "@bnussman/linode-api";
 
-const data = postResourceLock({
+const data = await postResourceLock({
   body: {
     entity_id: 1,
     entity_type: "linode",
@@ -16972,7 +16972,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postRestoreBackup } from "@bnussman/linode-api";
 
-const data = postRestoreBackup({
+const data = await postRestoreBackup({
   path: {
     linodeId: 1,
     backupId: 1
@@ -17022,7 +17022,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postRuleset } from "@bnussman/linode-api";
 
-const data = postRuleset();
+const data = await postRuleset();
 
 console.log(data);
 ```
@@ -17056,7 +17056,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postSecurityQuestions } from "@bnussman/linode-api";
 
-const data = postSecurityQuestions();
+const data = await postSecurityQuestions();
 
 console.log(data);
 ```
@@ -17126,7 +17126,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postServiceTransfer } from "@bnussman/linode-api";
 
-const data = postServiceTransfer({
+const data = await postServiceTransfer({
   body: {
     entities: {}
   }
@@ -17170,7 +17170,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postSharegroupImages } from "@bnussman/linode-api";
 
-const data = postSharegroupImages({
+const data = await postSharegroupImages({
   path: {
     sharegroupId: 1
   },
@@ -17215,7 +17215,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postSharegroupMembers } from "@bnussman/linode-api";
 
-const data = postSharegroupMembers({
+const data = await postSharegroupMembers({
   path: {
     sharegroupId: 1
   },
@@ -17265,7 +17265,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postSharegroups } from "@bnussman/linode-api";
 
-const data = postSharegroups({
+const data = await postSharegroups({
   body: {
     label: "example"
   }
@@ -17307,7 +17307,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postSharegroupTokens } from "@bnussman/linode-api";
 
-const data = postSharegroupTokens({
+const data = await postSharegroupTokens({
   body: {
     valid_for_sharegroup_uuid: "example"
   }
@@ -17351,7 +17351,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postShareIps } from "@bnussman/linode-api";
 
-const data = postShareIps({
+const data = await postShareIps({
   body: {
     ips: [],
     linode_id: 1
@@ -17394,7 +17394,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postShareIpv4S } from "@bnussman/linode-api";
 
-const data = postShareIpv4S({
+const data = await postShareIpv4S({
   body: {
     ips: [],
     linode_id: 1
@@ -17431,7 +17431,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postShutdownLinodeInstance } from "@bnussman/linode-api";
 
-const data = postShutdownLinodeInstance({
+const data = await postShutdownLinodeInstance({
   path: {
     linodeId: 1
   }
@@ -17473,7 +17473,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postSnapshot } from "@bnussman/linode-api";
 
-const data = postSnapshot({
+const data = await postSnapshot({
   path: {
     linodeId: 1
   },
@@ -17524,7 +17524,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postStream } from "@bnussman/linode-api";
 
-const data = postStream({
+const data = await postStream({
   body: {
     destinations: [],
     label: "example",
@@ -17566,7 +17566,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postTag } from "@bnussman/linode-api";
 
-const data = postTag({
+const data = await postTag({
   body: {
     label: "example"
   }
@@ -17602,7 +17602,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postTfaConfirm } from "@bnussman/linode-api";
 
-const data = postTfaConfirm({
+const data = await postTfaConfirm({
   body: {}
 });
 
@@ -17640,7 +17640,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postTfaDisable } from "@bnussman/linode-api";
 
-const data = postTfaDisable();
+const data = await postTfaDisable();
 
 console.log(data);
 ```
@@ -17674,7 +17674,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postTfaEnable } from "@bnussman/linode-api";
 
-const data = postTfaEnable();
+const data = await postTfaEnable();
 
 console.log(data);
 ```
@@ -17704,7 +17704,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postTicket } from "@bnussman/linode-api";
 
-const data = postTicket({
+const data = await postTicket({
   body: {
     description: "example",
     summary: "example"
@@ -17737,7 +17737,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postTicketAttachment } from "@bnussman/linode-api";
 
-const data = postTicketAttachment({
+const data = await postTicketAttachment({
   path: {
     ticketId: 1
   },
@@ -17774,7 +17774,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postTicketReply } from "@bnussman/linode-api";
 
-const data = postTicketReply({
+const data = await postTicketReply({
   path: {
     ticketId: 1
   },
@@ -17834,7 +17834,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postUpgradeLinodeInterfaces } from "@bnussman/linode-api";
 
-const data = postUpgradeLinodeInterfaces({
+const data = await postUpgradeLinodeInterfaces({
   path: {
     linodeId: 1
   }
@@ -17874,7 +17874,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postUploadImage } from "@bnussman/linode-api";
 
-const data = postUploadImage({
+const data = await postUploadImage({
   body: {
     label: "example",
     region: "example"
@@ -17921,7 +17921,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postUser } from "@bnussman/linode-api";
 
-const data = postUser({
+const data = await postUser({
   body: {
     email: "example",
     username: "example"
@@ -17958,7 +17958,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postVolume } from "@bnussman/linode-api";
 
-const data = postVolume({
+const data = await postVolume({
   body: {
     label: "example"
   }
@@ -18019,7 +18019,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postVpc } from "@bnussman/linode-api";
 
-const data = postVpc({
+const data = await postVpc({
   body: {}
 });
 
@@ -18073,7 +18073,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { postVpcSubnet } from "@bnussman/linode-api";
 
-const data = postVpcSubnet({
+const data = await postVpcSubnet({
   path: {
     vpcId: 1
   },
@@ -18125,7 +18125,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putAccount } from "@bnussman/linode-api";
 
-const data = putAccount({
+const data = await putAccount({
   body: {}
 });
 
@@ -18159,7 +18159,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putAccountSettings } from "@bnussman/linode-api";
 
-const data = putAccountSettings({
+const data = await putAccountSettings({
   body: {}
 });
 
@@ -18201,7 +18201,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putAlertDefinition } from "@bnussman/linode-api";
 
-const data = putAlertDefinition({
+const data = await putAlertDefinition({
   path: {
     serviceType: "example",
     alertId: 1
@@ -18239,7 +18239,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putClient } from "@bnussman/linode-api";
 
-const data = putClient({
+const data = await putClient({
   path: {
     clientId: "example"
   }
@@ -18273,7 +18273,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putClientThumbnail } from "@bnussman/linode-api";
 
-const data = putClientThumbnail({
+const data = await putClientThumbnail({
   path: {
     clientId: "example"
   },
@@ -18336,7 +18336,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putDatabasesMysqlInstance } from "@bnussman/linode-api";
 
-const data = putDatabasesMysqlInstance({
+const data = await putDatabasesMysqlInstance({
   path: {
     mysqlInstanceId: 1
   },
@@ -18377,7 +18377,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putDatabasesPostgreSqlConnPool } from "@bnussman/linode-api";
 
-const data = putDatabasesPostgreSqlConnPool({
+const data = await putDatabasesPostgreSqlConnPool({
   path: {
     postgresqlInstanceId: 1,
     poolName: "example"
@@ -18441,7 +18441,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putDatabasesPostgreSqlInstance } from "@bnussman/linode-api";
 
-const data = putDatabasesPostgreSqlInstance({
+const data = await putDatabasesPostgreSqlInstance({
   path: {
     postgresqlInstanceId: 1
   },
@@ -18498,7 +18498,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putDatabasesValkeyInstance } from "@bnussman/linode-api";
 
-const data = putDatabasesValkeyInstance({
+const data = await putDatabasesValkeyInstance({
   path: {
     valkeyInstanceId: 1
   },
@@ -18537,7 +18537,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putDestination } from "@bnussman/linode-api";
 
-const data = putDestination({
+const data = await putDestination({
   path: {
     destinationId: 1
   },
@@ -18574,7 +18574,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putDisk } from "@bnussman/linode-api";
 
-const data = putDisk({
+const data = await putDisk({
   path: {
     linodeId: 1,
     diskId: 1
@@ -18612,7 +18612,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putDomain } from "@bnussman/linode-api";
 
-const data = putDomain({
+const data = await putDomain({
   path: {
     domainId: 1
   },
@@ -18649,7 +18649,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putDomainRecord } from "@bnussman/linode-api";
 
-const data = putDomainRecord({
+const data = await putDomainRecord({
   path: {
     domainId: 1,
     recordId: 1
@@ -18701,7 +18701,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putFirewall } from "@bnussman/linode-api";
 
-const data = putFirewall({
+const data = await putFirewall({
   path: {
     firewallId: 1
   }
@@ -18741,7 +18741,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putFirewallRules } from "@bnussman/linode-api";
 
-const data = putFirewallRules({
+const data = await putFirewallRules({
   path: {
     firewallId: 1
   }
@@ -18791,7 +18791,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putFirewallSettings } from "@bnussman/linode-api";
 
-const data = putFirewallSettings({
+const data = await putFirewallSettings({
   body: {}
 });
 
@@ -18824,7 +18824,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putIamDelegationChildAccountUsers } from "@bnussman/linode-api";
 
-const data = putIamDelegationChildAccountUsers({
+const data = await putIamDelegationChildAccountUsers({
   path: {
     euuid: "example"
   },
@@ -18860,7 +18860,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putIamDelegationDefaultRolePermissions } from "@bnussman/linode-api";
 
-const data = putIamDelegationDefaultRolePermissions({
+const data = await putIamDelegationDefaultRolePermissions({
   body: {
     account_access: [],
     entity_access: []
@@ -18902,7 +18902,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putIamUsersRolePermissions } from "@bnussman/linode-api";
 
-const data = putIamUsersRolePermissions({
+const data = await putIamUsersRolePermissions({
   path: {
     username: "example"
   },
@@ -18937,7 +18937,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putIdpConfig } from "@bnussman/linode-api";
 
-const data = putIdpConfig({
+const data = await putIdpConfig({
   path: {
     idpConfigId: "example"
   },
@@ -18969,7 +18969,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putIdpConfigUsersExcluded } from "@bnussman/linode-api";
 
-const data = putIdpConfigUsersExcluded({
+const data = await putIdpConfigUsersExcluded({
   path: {
     idpConfigId: "example"
   },
@@ -19003,7 +19003,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putIdpConfigUsersIncluded } from "@bnussman/linode-api";
 
-const data = putIdpConfigUsersIncluded({
+const data = await putIdpConfigUsersIncluded({
   path: {
     idpConfigId: "example"
   },
@@ -19046,7 +19046,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putImage } from "@bnussman/linode-api";
 
-const data = putImage({
+const data = await putImage({
   path: {
     imageId: "example"
   },
@@ -19092,7 +19092,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putIp } from "@bnussman/linode-api";
 
-const data = putIp({
+const data = await putIp({
   path: {
     address: "example"
   },
@@ -19129,7 +19129,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putLinodeConfig } from "@bnussman/linode-api";
 
-const data = putLinodeConfig({
+const data = await putLinodeConfig({
   path: {
     linodeId: 1,
     configId: 1
@@ -19177,7 +19177,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putLinodeConfigInterface } from "@bnussman/linode-api";
 
-const data = putLinodeConfigInterface({
+const data = await putLinodeConfigInterface({
   path: {
     linodeId: 1,
     configId: 1,
@@ -19216,7 +19216,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putLinodeFirewalls } from "@bnussman/linode-api";
 
-const data = putLinodeFirewalls({
+const data = await putLinodeFirewalls({
   path: {
     linodeId: 1
   },
@@ -19259,7 +19259,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putLinodeInstance } from "@bnussman/linode-api";
 
-const data = putLinodeInstance({
+const data = await putLinodeInstance({
   path: {
     linodeId: 1
   },
@@ -19296,7 +19296,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putLinodeInterface } from "@bnussman/linode-api";
 
-const data = putLinodeInterface({
+const data = await putLinodeInterface({
   path: {
     linodeId: 1,
     interfaceId: 1
@@ -19334,7 +19334,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putLinodeInterfaceSettings } from "@bnussman/linode-api";
 
-const data = putLinodeInterfaceSettings({
+const data = await putLinodeInterfaceSettings({
   path: {
     linodeId: 1
   },
@@ -19373,7 +19373,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putLinodeIp } from "@bnussman/linode-api";
 
-const data = putLinodeIp({
+const data = await putLinodeIp({
   path: {
     linodeId: 1,
     address: "example"
@@ -19413,7 +19413,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putLkeCluster } from "@bnussman/linode-api";
 
-const data = putLkeCluster({
+const data = await putLkeCluster({
   path: {
     clusterId: 1
   }
@@ -19449,7 +19449,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putLkeClusterAcl } from "@bnussman/linode-api";
 
-const data = putLkeClusterAcl({
+const data = await putLkeClusterAcl({
   path: {
     clusterId: 1
   }
@@ -19491,7 +19491,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putLkeNodePool } from "@bnussman/linode-api";
 
-const data = putLkeNodePool({
+const data = await putLkeNodePool({
   path: {
     clusterId: 1,
     poolId: 1
@@ -19528,7 +19528,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putLongviewClient } from "@bnussman/linode-api";
 
-const data = putLongviewClient({
+const data = await putLongviewClient({
   path: {
     clientId: 1
   },
@@ -19567,7 +19567,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putLongviewPlan } from "@bnussman/linode-api";
 
-const data = putLongviewPlan({
+const data = await putLongviewPlan({
   body: {}
 });
 
@@ -19601,7 +19601,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putManagedContact } from "@bnussman/linode-api";
 
-const data = putManagedContact({
+const data = await putManagedContact({
   path: {
     contactId: 1
   },
@@ -19636,7 +19636,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putManagedCredential } from "@bnussman/linode-api";
 
-const data = putManagedCredential({
+const data = await putManagedCredential({
   path: {
     credentialId: 1
   },
@@ -19673,7 +19673,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putManagedLinodeSetting } from "@bnussman/linode-api";
 
-const data = putManagedLinodeSetting({
+const data = await putManagedLinodeSetting({
   path: {
     linodeId: 1
   },
@@ -19710,7 +19710,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putManagedService } from "@bnussman/linode-api";
 
-const data = putManagedService({
+const data = await putManagedService({
   path: {
     serviceId: 1
   },
@@ -19745,7 +19745,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putNatgateway } from "@bnussman/linode-api";
 
-const data = putNatgateway({
+const data = await putNatgateway({
   path: {
     natgatewayId: 1
   },
@@ -19788,7 +19788,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putNodeBalancer } from "@bnussman/linode-api";
 
-const data = putNodeBalancer({
+const data = await putNodeBalancer({
   path: {
     nodeBalancerId: 1
   },
@@ -19829,7 +19829,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putNodeBalancerConfig } from "@bnussman/linode-api";
 
-const data = putNodeBalancerConfig({
+const data = await putNodeBalancerConfig({
   path: {
     nodeBalancerId: 1,
     configId: 1
@@ -19867,7 +19867,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putNodeBalancerFirewalls } from "@bnussman/linode-api";
 
-const data = putNodeBalancerFirewalls({
+const data = await putNodeBalancerFirewalls({
   path: {
     nodeBalancerId: 1
   },
@@ -19914,7 +19914,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putNodeBalancerNode } from "@bnussman/linode-api";
 
-const data = putNodeBalancerNode({
+const data = await putNodeBalancerNode({
   path: {
     nodeBalancerId: 1,
     configId: 1,
@@ -19961,7 +19961,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putNotificationChannel } from "@bnussman/linode-api";
 
-const data = putNotificationChannel({
+const data = await putNotificationChannel({
   path: {
     channelId: 1
   },
@@ -19998,7 +19998,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putObjectStorageBucketAcl } from "@bnussman/linode-api";
 
-const data = putObjectStorageBucketAcl({
+const data = await putObjectStorageBucketAcl({
   path: {
     regionId: "example",
     bucket: "example"
@@ -20043,7 +20043,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putObjectStorageKey } from "@bnussman/linode-api";
 
-const data = putObjectStorageKey({
+const data = await putObjectStorageKey({
   path: {
     keyId: 1
   }
@@ -20083,7 +20083,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putPersonalAccessToken } from "@bnussman/linode-api";
 
-const data = putPersonalAccessToken({
+const data = await putPersonalAccessToken({
   path: {
     tokenId: 1
   },
@@ -20122,7 +20122,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putPlacementGroup } from "@bnussman/linode-api";
 
-const data = putPlacementGroup({
+const data = await putPlacementGroup({
   path: {
     groupId: 1
   },
@@ -20163,7 +20163,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putProfile } from "@bnussman/linode-api";
 
-const data = putProfile({
+const data = await putProfile({
   body: {}
 });
 
@@ -20195,7 +20195,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putReservedIp } from "@bnussman/linode-api";
 
-const data = putReservedIp({
+const data = await putReservedIp({
   path: {
     address: "example"
   },
@@ -20238,7 +20238,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putRuleset } from "@bnussman/linode-api";
 
-const data = putRuleset({
+const data = await putRuleset({
   path: {
     ruleSetId: 1
   }
@@ -20280,7 +20280,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putSharegroup } from "@bnussman/linode-api";
 
-const data = putSharegroup({
+const data = await putSharegroup({
   path: {
     sharegroupId: 1
   },
@@ -20323,7 +20323,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putSharegroupImageshare } from "@bnussman/linode-api";
 
-const data = putSharegroupImageshare({
+const data = await putSharegroupImageshare({
   path: {
     sharegroupId: 1,
     imageId: "example"
@@ -20367,7 +20367,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putSharegroupMemberToken } from "@bnussman/linode-api";
 
-const data = putSharegroupMemberToken({
+const data = await putSharegroupMemberToken({
   path: {
     sharegroupId: 1,
     tokenUuid: "example"
@@ -20411,7 +20411,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putSharegroupToken } from "@bnussman/linode-api";
 
-const data = putSharegroupToken({
+const data = await putSharegroupToken({
   path: {
     tokenUuid: "example"
   },
@@ -20450,7 +20450,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putSshKey } from "@bnussman/linode-api";
 
-const data = putSshKey({
+const data = await putSshKey({
   path: {
     sshKeyId: 1
   },
@@ -20489,7 +20489,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putStackScript } from "@bnussman/linode-api";
 
-const data = putStackScript({
+const data = await putStackScript({
   path: {
     stackscriptId: "example"
   }
@@ -20529,7 +20529,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putStorageBucketAccess } from "@bnussman/linode-api";
 
-const data = putStorageBucketAccess({
+const data = await putStorageBucketAccess({
   path: {
     regionId: "example",
     bucket: "example"
@@ -20568,7 +20568,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putStream } from "@bnussman/linode-api";
 
-const data = putStream({
+const data = await putStream({
   path: {
     streamId: 1
   },
@@ -20615,7 +20615,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putTfaOptionalUsers } from "@bnussman/linode-api";
 
-const data = putTfaOptionalUsers({
+const data = await putTfaOptionalUsers({
   body: {
     usernames: []
   }
@@ -20660,7 +20660,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putUser } from "@bnussman/linode-api";
 
-const data = putUser({
+const data = await putUser({
   path: {
     username: "example"
   }
@@ -20699,7 +20699,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putUserGrants } from "@bnussman/linode-api";
 
-const data = putUserGrants({
+const data = await putUserGrants({
   path: {
     username: "example"
   },
@@ -20734,7 +20734,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putUserPreferences } from "@bnussman/linode-api";
 
-const data = putUserPreferences({
+const data = await putUserPreferences({
   body: {}
 });
 
@@ -20768,7 +20768,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putVolume } from "@bnussman/linode-api";
 
-const data = putVolume({
+const data = await putVolume({
   path: {
     volumeId: 1
   },
@@ -20815,7 +20815,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putVpc } from "@bnussman/linode-api";
 
-const data = putVpc({
+const data = await putVpc({
   path: {
     vpcId: 1
   },
@@ -20862,7 +20862,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { putVpcSubnet } from "@bnussman/linode-api";
 
-const data = putVpcSubnet({
+const data = await putVpcSubnet({
   path: {
     vpcId: 1,
     vpcSubnetId: 1
@@ -20904,7 +20904,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { resumeDatabasesMysqlInstance } from "@bnussman/linode-api";
 
-const data = resumeDatabasesMysqlInstance({
+const data = await resumeDatabasesMysqlInstance({
   path: {
     mysqlInstanceId: 1
   }
@@ -20944,7 +20944,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { resumeDatabasesPostgreSqlInstance } from "@bnussman/linode-api";
 
-const data = resumeDatabasesPostgreSqlInstance({
+const data = await resumeDatabasesPostgreSqlInstance({
   path: {
     postgresqlInstanceId: 1
   }
@@ -20982,7 +20982,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { resumeDatabasesValkeyInstance } from "@bnussman/linode-api";
 
-const data = resumeDatabasesValkeyInstance({
+const data = await resumeDatabasesValkeyInstance({
   path: {
     valkeyInstanceId: 1
   }
@@ -21022,7 +21022,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { suspendDatabasesMysqlInstance } from "@bnussman/linode-api";
 
-const data = suspendDatabasesMysqlInstance({
+const data = await suspendDatabasesMysqlInstance({
   path: {
     mysqlInstanceId: 1
   }
@@ -21062,7 +21062,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { suspendDatabasesPostgreSqlInstance } from "@bnussman/linode-api";
 
-const data = suspendDatabasesPostgreSqlInstance({
+const data = await suspendDatabasesPostgreSqlInstance({
   path: {
     postgresqlInstanceId: 1
   }
@@ -21100,7 +21100,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { suspendDatabasesValkeyInstance } from "@bnussman/linode-api";
 
-const data = suspendDatabasesValkeyInstance({
+const data = await suspendDatabasesValkeyInstance({
   path: {
     valkeyInstanceId: 1
   }
@@ -21132,7 +21132,7 @@ To call this operation, you need the following:
 ```ts twoslash
 import { verifyNotificationChannel } from "@bnussman/linode-api";
 
-const data = verifyNotificationChannel({
+const data = await verifyNotificationChannel({
   body: {
     webhook: {
       authentication: {

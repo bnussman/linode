@@ -6,7 +6,7 @@ import { getAccountAgreementsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getAccountAgreementsQueryKey(),
 });
 ```
@@ -21,7 +21,7 @@ import { getAccountAvailabilityQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getAccountAvailabilityQueryKey({
   path: {
     regionId: "example"
@@ -40,7 +40,7 @@ import { getAccountLoginQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getAccountLoginQueryKey({
   path: {
     loginId: 1
@@ -59,7 +59,7 @@ import { getAccountLoginsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getAccountLoginsQueryKey(),
 });
 ```
@@ -74,7 +74,7 @@ import { getAccountQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getAccountQueryKey(),
 });
 ```
@@ -89,7 +89,7 @@ import { getAccountSettingsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getAccountSettingsQueryKey(),
 });
 ```
@@ -104,7 +104,7 @@ import { getAlertDefinitionEntitiesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getAlertDefinitionEntitiesQueryKey({
   path: {
     serviceType: "example",
@@ -124,7 +124,7 @@ import { getAlertDefinitionQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getAlertDefinitionQueryKey({
   path: {
     serviceType: "example",
@@ -144,7 +144,7 @@ import { getAlertDefinitionsForServiceTypeQueryKey } from '@bnussman/linode-api'
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getAlertDefinitionsForServiceTypeQueryKey({
   path: {
     serviceType: "example"
@@ -163,7 +163,7 @@ import { getAlertDefinitionsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getAlertDefinitionsQueryKey(),
 });
 ```
@@ -178,7 +178,7 @@ import { getAvailabilityInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getAvailabilityInfiniteQueryKey(),
 });
 ```
@@ -193,7 +193,7 @@ import { getAvailabilityQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getAvailabilityQueryKey(),
 });
 ```
@@ -208,7 +208,7 @@ import { getBackupQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getBackupQueryKey({
   path: {
     linodeId: 1,
@@ -228,7 +228,7 @@ import { getBackupsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getBackupsQueryKey({
   path: {
     linodeId: 1
@@ -247,7 +247,7 @@ import { getBetaProgramQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getBetaProgramQueryKey({
   path: {
     betaId: "example"
@@ -266,7 +266,7 @@ import { getBetaProgramsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getBetaProgramsInfiniteQueryKey(),
 });
 ```
@@ -281,7 +281,7 @@ import { getBetaProgramsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getBetaProgramsQueryKey(),
 });
 ```
@@ -296,7 +296,7 @@ import { getChildAccountQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getChildAccountQueryKey({
   path: {
     euuId: "example"
@@ -315,7 +315,7 @@ import { getChildAccountsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getChildAccountsInfiniteQueryKey(),
 });
 ```
@@ -330,7 +330,7 @@ import { getChildAccountsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getChildAccountsQueryKey(),
 });
 ```
@@ -345,7 +345,7 @@ import { getClientQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getClientQueryKey({
   path: {
     clientId: "example"
@@ -364,7 +364,7 @@ import { getClientsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getClientsInfiniteQueryKey(),
 });
 ```
@@ -379,7 +379,7 @@ import { getClientsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getClientsQueryKey(),
 });
 ```
@@ -394,7 +394,7 @@ import { getClientThumbnailQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getClientThumbnailQueryKey({
   path: {
     clientId: "example"
@@ -413,7 +413,7 @@ import { getDashboardsAllQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDashboardsAllQueryKey(),
 });
 ```
@@ -428,7 +428,7 @@ import { getDashboardsByIdQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDashboardsByIdQueryKey({
   path: {
     dashboardId: 1
@@ -447,7 +447,7 @@ import { getDashboardsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDashboardsQueryKey({
   path: {
     serviceType: "example"
@@ -466,7 +466,7 @@ import { getDatabasesEngineInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesEngineInfiniteQueryKey({
   path: {
     engineId: "example"
@@ -485,7 +485,7 @@ import { getDatabasesEngineQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesEngineQueryKey({
   path: {
     engineId: "example"
@@ -504,7 +504,7 @@ import { getDatabasesEnginesInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesEnginesInfiniteQueryKey(),
 });
 ```
@@ -519,7 +519,7 @@ import { getDatabasesEnginesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesEnginesQueryKey(),
 });
 ```
@@ -534,7 +534,7 @@ import { getDatabasesInstancesInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesInstancesInfiniteQueryKey(),
 });
 ```
@@ -549,7 +549,7 @@ import { getDatabasesInstancesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesInstancesQueryKey(),
 });
 ```
@@ -564,7 +564,7 @@ import { getDatabasesMysqlConfigQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesMysqlConfigQueryKey(),
 });
 ```
@@ -579,7 +579,7 @@ import { getDatabasesMysqlInstanceCredentialsQueryKey } from '@bnussman/linode-a
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesMysqlInstanceCredentialsQueryKey({
   path: {
     mysqlInstanceId: 1
@@ -598,7 +598,7 @@ import { getDatabasesMysqlInstanceQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesMysqlInstanceQueryKey({
   path: {
     mysqlInstanceId: 1
@@ -617,7 +617,7 @@ import { getDatabasesMysqlInstancesInfiniteQueryKey } from '@bnussman/linode-api
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesMysqlInstancesInfiniteQueryKey(),
 });
 ```
@@ -632,7 +632,7 @@ import { getDatabasesMysqlInstancesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesMysqlInstancesQueryKey(),
 });
 ```
@@ -647,7 +647,7 @@ import { getDatabasesMysqlInstanceSslQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesMysqlInstanceSslQueryKey({
   path: {
     mysqlInstanceId: 1
@@ -666,7 +666,7 @@ import { getDatabasesPostgresqlConfigQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesPostgresqlConfigQueryKey(),
 });
 ```
@@ -681,7 +681,7 @@ import { getDatabasesPostgreSqlConnPoolQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesPostgreSqlConnPoolQueryKey({
   path: {
     postgresqlInstanceId: 1,
@@ -701,7 +701,7 @@ import { getDatabasesPostgreSqlConnPoolsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesPostgreSqlConnPoolsQueryKey({
   path: {
     postgresqlInstanceId: 1
@@ -720,7 +720,7 @@ import { getDatabasesPostgreSqlInstanceCredentialsQueryKey } from '@bnussman/lin
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesPostgreSqlInstanceCredentialsQueryKey({
   path: {
     postgresqlInstanceId: 1
@@ -739,7 +739,7 @@ import { getDatabasesPostgreSqlInstanceQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesPostgreSqlInstanceQueryKey({
   path: {
     postgresqlInstanceId: 1
@@ -758,7 +758,7 @@ import { getDatabasesPostgreSqlInstancesInfiniteQueryKey } from '@bnussman/linod
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesPostgreSqlInstancesInfiniteQueryKey(),
 });
 ```
@@ -773,7 +773,7 @@ import { getDatabasesPostgreSqlInstancesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesPostgreSqlInstancesQueryKey(),
 });
 ```
@@ -788,7 +788,7 @@ import { getDatabasesPostgresqlInstanceSslQueryKey } from '@bnussman/linode-api'
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesPostgresqlInstanceSslQueryKey({
   path: {
     postgresqlInstanceId: 1
@@ -807,7 +807,7 @@ import { getDatabasesTypeInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesTypeInfiniteQueryKey({
   path: {
     typeId: "example"
@@ -826,7 +826,7 @@ import { getDatabasesTypeQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesTypeQueryKey({
   path: {
     typeId: "example"
@@ -845,7 +845,7 @@ import { getDatabasesTypesInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesTypesInfiniteQueryKey(),
 });
 ```
@@ -860,7 +860,7 @@ import { getDatabasesTypesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesTypesQueryKey(),
 });
 ```
@@ -875,7 +875,7 @@ import { getDatabasesValkeyConfigQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesValkeyConfigQueryKey(),
 });
 ```
@@ -890,7 +890,7 @@ import { getDatabasesValkeyInstanceCredentialsQueryKey } from '@bnussman/linode-
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesValkeyInstanceCredentialsQueryKey({
   path: {
     valkeyInstanceId: 1
@@ -909,7 +909,7 @@ import { getDatabasesValkeyInstanceQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesValkeyInstanceQueryKey({
   path: {
     valkeyInstanceId: 1
@@ -928,7 +928,7 @@ import { getDatabasesValkeyInstancesInfiniteQueryKey } from '@bnussman/linode-ap
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesValkeyInstancesInfiniteQueryKey(),
 });
 ```
@@ -943,7 +943,7 @@ import { getDatabasesValkeyInstancesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesValkeyInstancesQueryKey(),
 });
 ```
@@ -958,7 +958,7 @@ import { getDatabasesValkeyInstanceSslQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDatabasesValkeyInstanceSslQueryKey({
   path: {
     valkeyInstanceId: 1
@@ -977,7 +977,7 @@ import { getDelegationProfileChildAccountQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDelegationProfileChildAccountQueryKey({
   path: {
     euuid: "example"
@@ -996,7 +996,7 @@ import { getDestinationHistoryQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDestinationHistoryQueryKey({
   path: {
     destinationId: 1
@@ -1015,7 +1015,7 @@ import { getDestinationQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDestinationQueryKey({
   path: {
     destinationId: 1
@@ -1034,7 +1034,7 @@ import { getDestinationsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDestinationsQueryKey(),
 });
 ```
@@ -1049,7 +1049,7 @@ import { getDevicesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDevicesQueryKey(),
 });
 ```
@@ -1064,7 +1064,7 @@ import { getDomainQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDomainQueryKey({
   path: {
     domainId: 1
@@ -1083,7 +1083,7 @@ import { getDomainRecordQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDomainRecordQueryKey({
   path: {
     domainId: 1,
@@ -1103,7 +1103,7 @@ import { getDomainRecordsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDomainRecordsInfiniteQueryKey({
   path: {
     domainId: 1
@@ -1122,7 +1122,7 @@ import { getDomainRecordsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDomainRecordsQueryKey({
   path: {
     domainId: 1
@@ -1141,7 +1141,7 @@ import { getDomainsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDomainsInfiniteQueryKey(),
 });
 ```
@@ -1156,7 +1156,7 @@ import { getDomainsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDomainsQueryKey(),
 });
 ```
@@ -1171,7 +1171,7 @@ import { getDomainZoneQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getDomainZoneQueryKey({
   path: {
     domainId: "example"
@@ -1190,7 +1190,7 @@ import { getEnrolledBetaProgramQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getEnrolledBetaProgramQueryKey({
   path: {
     betaId: "example"
@@ -1209,7 +1209,7 @@ import { getEnrolledBetaProgramsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getEnrolledBetaProgramsInfiniteQueryKey(),
 });
 ```
@@ -1224,7 +1224,7 @@ import { getEnrolledBetaProgramsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getEnrolledBetaProgramsQueryKey(),
 });
 ```
@@ -1239,7 +1239,7 @@ import { getEntitiesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getEntitiesQueryKey(),
 });
 ```
@@ -1254,7 +1254,7 @@ import { getEntityTransferQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getEntityTransferQueryKey({
   path: {
     token: "example"
@@ -1273,7 +1273,7 @@ import { getEntityTransfersInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getEntityTransfersInfiniteQueryKey(),
 });
 ```
@@ -1288,7 +1288,7 @@ import { getEntityTransfersQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getEntityTransfersQueryKey(),
 });
 ```
@@ -1303,7 +1303,7 @@ import { getEventQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getEventQueryKey({
   path: {
     eventId: 1
@@ -1322,7 +1322,7 @@ import { getEventsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getEventsInfiniteQueryKey(),
 });
 ```
@@ -1337,7 +1337,7 @@ import { getEventsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getEventsQueryKey(),
 });
 ```
@@ -1352,7 +1352,7 @@ import { getExpandedFirewallRulesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getExpandedFirewallRulesQueryKey({
   path: {
     firewallId: 1
@@ -1371,7 +1371,7 @@ import { getFirewallDeviceQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getFirewallDeviceQueryKey({
   path: {
     firewallId: 1,
@@ -1391,7 +1391,7 @@ import { getFirewallDevicesInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getFirewallDevicesInfiniteQueryKey({
   path: {
     firewallId: 1
@@ -1410,7 +1410,7 @@ import { getFirewallDevicesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getFirewallDevicesQueryKey({
   path: {
     firewallId: 1
@@ -1429,7 +1429,7 @@ import { getFirewallQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getFirewallQueryKey({
   path: {
     firewallId: 1
@@ -1448,7 +1448,7 @@ import { getFirewallRulesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getFirewallRulesQueryKey({
   path: {
     firewallId: 1
@@ -1467,7 +1467,7 @@ import { getFirewallRuleVersionQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getFirewallRuleVersionQueryKey({
   path: {
     firewallId: 1,
@@ -1487,7 +1487,7 @@ import { getFirewallRuleVersionsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getFirewallRuleVersionsQueryKey({
   path: {
     firewallId: 1
@@ -1506,7 +1506,7 @@ import { getFirewallSettingsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getFirewallSettingsInfiniteQueryKey(),
 });
 ```
@@ -1521,7 +1521,7 @@ import { getFirewallSettingsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getFirewallSettingsQueryKey(),
 });
 ```
@@ -1536,7 +1536,7 @@ import { getFirewallsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getFirewallsInfiniteQueryKey(),
 });
 ```
@@ -1551,7 +1551,7 @@ import { getFirewallsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getFirewallsQueryKey(),
 });
 ```
@@ -1566,7 +1566,7 @@ import { getFirewallTemplateInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getFirewallTemplateInfiniteQueryKey({
   path: {
     slug: "public"
@@ -1585,7 +1585,7 @@ import { getFirewallTemplateQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getFirewallTemplateQueryKey({
   path: {
     slug: "public"
@@ -1604,7 +1604,7 @@ import { getFirewallTemplatesInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getFirewallTemplatesInfiniteQueryKey(),
 });
 ```
@@ -1619,7 +1619,7 @@ import { getFirewallTemplatesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getFirewallTemplatesQueryKey(),
 });
 ```
@@ -1634,7 +1634,7 @@ import { getIamDelegationAllChildAccountsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIamDelegationAllChildAccountsQueryKey(),
 });
 ```
@@ -1649,7 +1649,7 @@ import { getIamDelegationChildAccountUsersQueryKey } from '@bnussman/linode-api'
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIamDelegationChildAccountUsersQueryKey({
   path: {
     euuid: "example"
@@ -1668,7 +1668,7 @@ import { getIamDelegationDefaultRolePermissionsQueryKey } from '@bnussman/linode
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIamDelegationDefaultRolePermissionsQueryKey(),
 });
 ```
@@ -1683,7 +1683,7 @@ import { getIamDelegationProfileChildAccountQueryKey } from '@bnussman/linode-ap
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIamDelegationProfileChildAccountQueryKey(),
 });
 ```
@@ -1698,7 +1698,7 @@ import { getIamDelegationUserChildAccountsQueryKey } from '@bnussman/linode-api'
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIamDelegationUserChildAccountsQueryKey({
   path: {
     username: "example"
@@ -1717,7 +1717,7 @@ import { getIamUsersRolePermissionsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIamUsersRolePermissionsQueryKey({
   path: {
     username: "example"
@@ -1736,7 +1736,7 @@ import { getIdpConfigCertificatesInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIdpConfigCertificatesInfiniteQueryKey({
   path: {
     idpConfigId: "example"
@@ -1755,7 +1755,7 @@ import { getIdpConfigCertificatesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIdpConfigCertificatesQueryKey({
   path: {
     idpConfigId: "example"
@@ -1774,7 +1774,7 @@ import { getIdpConfigQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIdpConfigQueryKey({
   path: {
     idpConfigId: "example"
@@ -1793,7 +1793,7 @@ import { getIdpConfigsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIdpConfigsInfiniteQueryKey(),
 });
 ```
@@ -1808,7 +1808,7 @@ import { getIdpConfigsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIdpConfigsQueryKey(),
 });
 ```
@@ -1823,7 +1823,7 @@ import { getIdpConfigUsersExcludedInfiniteQueryKey } from '@bnussman/linode-api'
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIdpConfigUsersExcludedInfiniteQueryKey({
   path: {
     idpConfigId: "example"
@@ -1842,7 +1842,7 @@ import { getIdpConfigUsersExcludedQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIdpConfigUsersExcludedQueryKey({
   path: {
     idpConfigId: "example"
@@ -1861,7 +1861,7 @@ import { getIdpConfigUsersIncludedInfiniteQueryKey } from '@bnussman/linode-api'
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIdpConfigUsersIncludedInfiniteQueryKey({
   path: {
     idpConfigId: "example"
@@ -1880,7 +1880,7 @@ import { getIdpConfigUsersIncludedQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIdpConfigUsersIncludedQueryKey({
   path: {
     idpConfigId: "example"
@@ -1899,7 +1899,7 @@ import { getImageQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getImageQueryKey({
   path: {
     imageId: "example"
@@ -1918,7 +1918,7 @@ import { getImagesInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getImagesInfiniteQueryKey(),
 });
 ```
@@ -1933,7 +1933,7 @@ import { getImagesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getImagesQueryKey(),
 });
 ```
@@ -1948,7 +1948,7 @@ import { getImagesSharegroupsImageQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getImagesSharegroupsImageQueryKey({
   path: {
     imageId: "example"
@@ -1967,7 +1967,7 @@ import { getInvoiceItemsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getInvoiceItemsInfiniteQueryKey({
   path: {
     invoiceId: 1
@@ -1986,7 +1986,7 @@ import { getInvoiceItemsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getInvoiceItemsQueryKey({
   path: {
     invoiceId: 1
@@ -2005,7 +2005,7 @@ import { getInvoiceQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getInvoiceQueryKey({
   path: {
     invoiceId: 1
@@ -2024,7 +2024,7 @@ import { getInvoicesInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getInvoicesInfiniteQueryKey(),
 });
 ```
@@ -2039,7 +2039,7 @@ import { getInvoicesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getInvoicesQueryKey(),
 });
 ```
@@ -2054,7 +2054,7 @@ import { getIpQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIpQueryKey({
   path: {
     address: "example"
@@ -2073,7 +2073,7 @@ import { getIpsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIpsQueryKey(),
 });
 ```
@@ -2088,7 +2088,7 @@ import { getIpv6PoolsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIpv6PoolsInfiniteQueryKey(),
 });
 ```
@@ -2103,7 +2103,7 @@ import { getIpv6PoolsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIpv6PoolsQueryKey(),
 });
 ```
@@ -2118,7 +2118,7 @@ import { getIpv6RangeQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIpv6RangeQueryKey({
   path: {
     range: "example"
@@ -2137,7 +2137,7 @@ import { getIpv6RangesInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIpv6RangesInfiniteQueryKey(),
 });
 ```
@@ -2152,7 +2152,7 @@ import { getIpv6RangesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getIpv6RangesQueryKey(),
 });
 ```
@@ -2167,7 +2167,7 @@ import { getKernelQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getKernelQueryKey({
   path: {
     kernelId: "example"
@@ -2186,7 +2186,7 @@ import { getKernelsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getKernelsInfiniteQueryKey(),
 });
 ```
@@ -2201,7 +2201,7 @@ import { getKernelsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getKernelsQueryKey(),
 });
 ```
@@ -2216,7 +2216,7 @@ import { getLinodeConfigInterfaceQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeConfigInterfaceQueryKey({
   path: {
     linodeId: 1,
@@ -2237,7 +2237,7 @@ import { getLinodeConfigInterfacesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeConfigInterfacesQueryKey({
   path: {
     linodeId: 1,
@@ -2257,7 +2257,7 @@ import { getLinodeConfigQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeConfigQueryKey({
   path: {
     linodeId: 1,
@@ -2277,7 +2277,7 @@ import { getLinodeConfigsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeConfigsInfiniteQueryKey({
   path: {
     linodeId: 1
@@ -2296,7 +2296,7 @@ import { getLinodeConfigsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeConfigsQueryKey({
   path: {
     linodeId: 1
@@ -2315,7 +2315,7 @@ import { getLinodeDiskQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeDiskQueryKey({
   path: {
     linodeId: 1,
@@ -2335,7 +2335,7 @@ import { getLinodeDisksInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeDisksInfiniteQueryKey({
   path: {
     linodeId: 1
@@ -2354,7 +2354,7 @@ import { getLinodeDisksQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeDisksQueryKey({
   path: {
     linodeId: 1
@@ -2373,7 +2373,7 @@ import { getLinodeFirewallsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeFirewallsInfiniteQueryKey({
   path: {
     linodeId: 1
@@ -2392,7 +2392,7 @@ import { getLinodeFirewallsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeFirewallsQueryKey({
   path: {
     linodeId: 1
@@ -2411,7 +2411,7 @@ import { getLinodeInstanceQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeInstanceQueryKey({
   path: {
     linodeId: 1
@@ -2430,7 +2430,7 @@ import { getLinodeInstancesInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeInstancesInfiniteQueryKey(),
 });
 ```
@@ -2445,7 +2445,7 @@ import { getLinodeInstancesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeInstancesQueryKey(),
 });
 ```
@@ -2460,7 +2460,7 @@ import { getLinodeInterfaceFirewallsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeInterfaceFirewallsQueryKey({
   path: {
     linodeId: 1,
@@ -2480,7 +2480,7 @@ import { getLinodeInterfaceHistoryQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeInterfaceHistoryQueryKey({
   path: {
     linodeId: 1
@@ -2499,7 +2499,7 @@ import { getLinodeInterfaceQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeInterfaceQueryKey({
   path: {
     linodeId: 1,
@@ -2519,7 +2519,7 @@ import { getLinodeInterfaceSettingsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeInterfaceSettingsQueryKey({
   path: {
     linodeId: 1
@@ -2538,7 +2538,7 @@ import { getLinodeInterfacesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeInterfacesQueryKey({
   path: {
     linodeId: 1
@@ -2557,7 +2557,7 @@ import { getLinodeIpQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeIpQueryKey({
   path: {
     linodeId: 1,
@@ -2577,7 +2577,7 @@ import { getLinodeIpsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeIpsQueryKey({
   path: {
     linodeId: 1
@@ -2596,7 +2596,7 @@ import { getLinodeNodeBalancersQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeNodeBalancersQueryKey({
   path: {
     linodeId: 1
@@ -2615,7 +2615,7 @@ import { getLinodeStatsByYearMonthQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeStatsByYearMonthQueryKey({
   path: {
     linodeId: 1,
@@ -2636,7 +2636,7 @@ import { getLinodeStatsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeStatsQueryKey({
   path: {
     linodeId: 1
@@ -2655,7 +2655,7 @@ import { getLinodeTransferByYearMonthQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeTransferByYearMonthQueryKey({
   path: {
     linodeId: 1,
@@ -2676,7 +2676,7 @@ import { getLinodeTransferQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeTransferQueryKey({
   path: {
     linodeId: 1
@@ -2695,7 +2695,7 @@ import { getLinodeTypeQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeTypeQueryKey({
   path: {
     typeId: "example"
@@ -2714,7 +2714,7 @@ import { getLinodeTypesInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeTypesInfiniteQueryKey(),
 });
 ```
@@ -2729,7 +2729,7 @@ import { getLinodeTypesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeTypesQueryKey(),
 });
 ```
@@ -2744,7 +2744,7 @@ import { getLinodeVolumesInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeVolumesInfiniteQueryKey({
   path: {
     linodeId: 1
@@ -2763,7 +2763,7 @@ import { getLinodeVolumesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLinodeVolumesQueryKey({
   path: {
     linodeId: 1
@@ -2782,7 +2782,7 @@ import { getLkeClusterAclQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLkeClusterAclQueryKey({
   path: {
     clusterId: 1
@@ -2801,7 +2801,7 @@ import { getLkeClusterApiEndpointsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLkeClusterApiEndpointsQueryKey({
   path: {
     clusterId: 1
@@ -2820,7 +2820,7 @@ import { getLkeClusterDashboardQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLkeClusterDashboardQueryKey({
   path: {
     clusterId: 1
@@ -2839,7 +2839,7 @@ import { getLkeClusterKubeconfigQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLkeClusterKubeconfigQueryKey({
   path: {
     clusterId: 1
@@ -2858,7 +2858,7 @@ import { getLkeClusterNodeQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLkeClusterNodeQueryKey({
   path: {
     clusterId: 1,
@@ -2878,7 +2878,7 @@ import { getLkeClusterPoolsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLkeClusterPoolsQueryKey({
   path: {
     clusterId: 1
@@ -2897,7 +2897,7 @@ import { getLkeClusterQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLkeClusterQueryKey({
   path: {
     clusterId: 1
@@ -2916,7 +2916,7 @@ import { getLkeClustersQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLkeClustersQueryKey(),
 });
 ```
@@ -2931,7 +2931,7 @@ import { getLkeNodePoolQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLkeNodePoolQueryKey({
   path: {
     clusterId: 1,
@@ -2951,7 +2951,7 @@ import { getLkeTiersVersionQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLkeTiersVersionQueryKey({
   path: {
     tier: "enterprise",
@@ -2971,7 +2971,7 @@ import { getLkeTiersVersionsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLkeTiersVersionsQueryKey({
   path: {
     tier: "enterprise"
@@ -2990,7 +2990,7 @@ import { getLkeTypesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLkeTypesQueryKey(),
 });
 ```
@@ -3005,7 +3005,7 @@ import { getLkeVersionQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLkeVersionQueryKey({
   path: {
     version: "example"
@@ -3024,7 +3024,7 @@ import { getLkeVersionsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLkeVersionsQueryKey(),
 });
 ```
@@ -3039,7 +3039,7 @@ import { getLongviewClientQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLongviewClientQueryKey({
   path: {
     clientId: 1
@@ -3058,7 +3058,7 @@ import { getLongviewClientsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLongviewClientsInfiniteQueryKey(),
 });
 ```
@@ -3073,7 +3073,7 @@ import { getLongviewClientsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLongviewClientsQueryKey(),
 });
 ```
@@ -3088,7 +3088,7 @@ import { getLongviewPlanQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLongviewPlanQueryKey(),
 });
 ```
@@ -3103,7 +3103,7 @@ import { getLongviewSubscriptionQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLongviewSubscriptionQueryKey({
   path: {
     subscriptionId: "longview-10"
@@ -3122,7 +3122,7 @@ import { getLongviewSubscriptionsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLongviewSubscriptionsInfiniteQueryKey(),
 });
 ```
@@ -3137,7 +3137,7 @@ import { getLongviewSubscriptionsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLongviewSubscriptionsQueryKey(),
 });
 ```
@@ -3152,7 +3152,7 @@ import { getLongviewTypesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getLongviewTypesQueryKey(),
 });
 ```
@@ -3167,7 +3167,7 @@ import { getMaintenancePoliciesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getMaintenancePoliciesQueryKey(),
 });
 ```
@@ -3182,7 +3182,7 @@ import { getMaintenanceQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getMaintenanceQueryKey(),
 });
 ```
@@ -3197,7 +3197,7 @@ import { getManagedContactQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getManagedContactQueryKey({
   path: {
     contactId: 1
@@ -3216,7 +3216,7 @@ import { getManagedContactsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getManagedContactsInfiniteQueryKey(),
 });
 ```
@@ -3231,7 +3231,7 @@ import { getManagedContactsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getManagedContactsQueryKey(),
 });
 ```
@@ -3246,7 +3246,7 @@ import { getManagedCredentialQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getManagedCredentialQueryKey({
   path: {
     credentialId: 1
@@ -3265,7 +3265,7 @@ import { getManagedCredentialsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getManagedCredentialsInfiniteQueryKey(),
 });
 ```
@@ -3280,7 +3280,7 @@ import { getManagedCredentialsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getManagedCredentialsQueryKey(),
 });
 ```
@@ -3295,7 +3295,7 @@ import { getManagedIssueQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getManagedIssueQueryKey({
   path: {
     issueId: 1
@@ -3314,7 +3314,7 @@ import { getManagedIssuesInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getManagedIssuesInfiniteQueryKey(),
 });
 ```
@@ -3329,7 +3329,7 @@ import { getManagedIssuesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getManagedIssuesQueryKey(),
 });
 ```
@@ -3344,7 +3344,7 @@ import { getManagedLinodeSettingQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getManagedLinodeSettingQueryKey({
   path: {
     linodeId: 1
@@ -3363,7 +3363,7 @@ import { getManagedLinodeSettingsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getManagedLinodeSettingsInfiniteQueryKey(),
 });
 ```
@@ -3378,7 +3378,7 @@ import { getManagedLinodeSettingsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getManagedLinodeSettingsQueryKey(),
 });
 ```
@@ -3393,7 +3393,7 @@ import { getManagedServiceQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getManagedServiceQueryKey({
   path: {
     serviceId: 1
@@ -3412,7 +3412,7 @@ import { getManagedServicesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getManagedServicesQueryKey(),
 });
 ```
@@ -3427,7 +3427,7 @@ import { getManagedSshKeyQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getManagedSshKeyQueryKey(),
 });
 ```
@@ -3442,7 +3442,7 @@ import { getManagedStatsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getManagedStatsQueryKey(),
 });
 ```
@@ -3457,7 +3457,7 @@ import { getMonitorInformationQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getMonitorInformationQueryKey({
   path: {
     serviceType: "example"
@@ -3476,7 +3476,7 @@ import { getMonitorServicesForServiceTypeQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getMonitorServicesForServiceTypeQueryKey({
   path: {
     serviceType: "example"
@@ -3495,7 +3495,7 @@ import { getMonitorServicesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getMonitorServicesQueryKey(),
 });
 ```
@@ -3510,7 +3510,7 @@ import { getNatgatewayAddressesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNatgatewayAddressesQueryKey({
   path: {
     natgatewayId: 1
@@ -3529,7 +3529,7 @@ import { getNatgatewayAddressInterfacesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNatgatewayAddressInterfacesQueryKey({
   path: {
     natgatewayId: 1,
@@ -3549,7 +3549,7 @@ import { getNatgatewayAddressQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNatgatewayAddressQueryKey({
   path: {
     natgatewayId: 1,
@@ -3569,7 +3569,7 @@ import { getNatgatewayInterfacesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNatgatewayInterfacesQueryKey({
   path: {
     natgatewayId: 1
@@ -3588,7 +3588,7 @@ import { getNatgatewayQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNatgatewayQueryKey({
   path: {
     natgatewayId: 1
@@ -3607,7 +3607,7 @@ import { getNatgatewaySettingsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNatgatewaySettingsQueryKey(),
 });
 ```
@@ -3622,7 +3622,7 @@ import { getNatgatewaysQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNatgatewaysQueryKey(),
 });
 ```
@@ -3637,7 +3637,7 @@ import { getNatgatewayTypesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNatgatewayTypesQueryKey(),
 });
 ```
@@ -3652,7 +3652,7 @@ import { getNetworkTransferPricesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNetworkTransferPricesQueryKey(),
 });
 ```
@@ -3667,7 +3667,7 @@ import { getNodeBalancerBackendAclQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNodeBalancerBackendAclQueryKey({
   path: {
     nodeBalancerId: 1
@@ -3686,7 +3686,7 @@ import { getNodeBalancerConfigNodesInfiniteQueryKey } from '@bnussman/linode-api
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNodeBalancerConfigNodesInfiniteQueryKey({
   path: {
     nodeBalancerId: 1,
@@ -3706,7 +3706,7 @@ import { getNodeBalancerConfigNodesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNodeBalancerConfigNodesQueryKey({
   path: {
     nodeBalancerId: 1,
@@ -3726,7 +3726,7 @@ import { getNodeBalancerConfigQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNodeBalancerConfigQueryKey({
   path: {
     nodeBalancerId: 1,
@@ -3746,7 +3746,7 @@ import { getNodeBalancerConfigsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNodeBalancerConfigsInfiniteQueryKey({
   path: {
     nodeBalancerId: 1
@@ -3765,7 +3765,7 @@ import { getNodeBalancerConfigsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNodeBalancerConfigsQueryKey({
   path: {
     nodeBalancerId: 1
@@ -3784,7 +3784,7 @@ import { getNodeBalancerFirewallsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNodeBalancerFirewallsQueryKey({
   path: {
     nodeBalancerId: 1
@@ -3803,7 +3803,7 @@ import { getNodeBalancerNodeQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNodeBalancerNodeQueryKey({
   path: {
     nodeBalancerId: 1,
@@ -3824,7 +3824,7 @@ import { getNodeBalancerQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNodeBalancerQueryKey({
   path: {
     nodeBalancerId: 1
@@ -3843,7 +3843,7 @@ import { getNodeBalancersInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNodeBalancersInfiniteQueryKey(),
 });
 ```
@@ -3858,7 +3858,7 @@ import { getNodeBalancersQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNodeBalancersQueryKey(),
 });
 ```
@@ -3873,7 +3873,7 @@ import { getNodeBalancerStatsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNodeBalancerStatsQueryKey({
   path: {
     nodeBalancerId: 1
@@ -3892,7 +3892,7 @@ import { getNodeBalancerTypesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNodeBalancerTypesQueryKey(),
 });
 ```
@@ -3907,7 +3907,7 @@ import { getNodeBalancerVpcConfigQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNodeBalancerVpcConfigQueryKey({
   path: {
     nodeBalancerId: 1,
@@ -3927,7 +3927,7 @@ import { getNodeBalancerVpcsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNodeBalancerVpcsInfiniteQueryKey({
   path: {
     nodeBalancerId: 1
@@ -3946,7 +3946,7 @@ import { getNodeBalancerVpcsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNodeBalancerVpcsQueryKey({
   path: {
     nodeBalancerId: 1
@@ -3965,7 +3965,7 @@ import { getNotificationChannelAlertsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNotificationChannelAlertsQueryKey({
   path: {
     channelId: 1
@@ -3984,7 +3984,7 @@ import { getNotificationChannelQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNotificationChannelQueryKey({
   path: {
     channelId: 1
@@ -4003,7 +4003,7 @@ import { getNotificationChannelsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNotificationChannelsQueryKey(),
 });
 ```
@@ -4018,7 +4018,7 @@ import { getNotificationsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getNotificationsQueryKey(),
 });
 ```
@@ -4033,7 +4033,7 @@ import { getObjectStorageBucketAccessQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageBucketAccessQueryKey({
   path: {
     regionId: "example",
@@ -4053,7 +4053,7 @@ import { getObjectStorageBucketAclQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageBucketAclQueryKey({
   path: {
     regionId: "example",
@@ -4076,7 +4076,7 @@ import { getObjectStorageBucketContentQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageBucketContentQueryKey({
   path: {
     regionId: "example",
@@ -4096,7 +4096,7 @@ import { getObjectStorageBucketinClusterQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageBucketinClusterQueryKey({
   path: {
     regionId: "example"
@@ -4115,7 +4115,7 @@ import { getObjectStorageBucketQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageBucketQueryKey({
   path: {
     regionId: "example",
@@ -4135,7 +4135,7 @@ import { getObjectStorageBucketsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageBucketsQueryKey(),
 });
 ```
@@ -4150,7 +4150,7 @@ import { getObjectStorageClusterQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageClusterQueryKey({
   path: {
     clusterId: "example"
@@ -4169,7 +4169,7 @@ import { getObjectStorageClustersQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageClustersQueryKey(),
 });
 ```
@@ -4184,7 +4184,7 @@ import { getObjectStorageEndpointsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageEndpointsQueryKey(),
 });
 ```
@@ -4199,7 +4199,7 @@ import { getObjectStorageGlobalQuotaQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageGlobalQuotaQueryKey({
   path: {
     objGlobalQuotaId: "keys"
@@ -4218,7 +4218,7 @@ import { getObjectStorageGlobalQuotasQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageGlobalQuotasQueryKey(),
 });
 ```
@@ -4233,7 +4233,7 @@ import { getObjectStorageGlobalQuotaUsageQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageGlobalQuotaUsageQueryKey({
   path: {
     objGlobalQuotaId: "keys"
@@ -4252,7 +4252,7 @@ import { getObjectStorageKeyQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageKeyQueryKey({
   path: {
     keyId: 1
@@ -4271,7 +4271,7 @@ import { getObjectStorageKeysQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageKeysQueryKey(),
 });
 ```
@@ -4286,7 +4286,7 @@ import { getObjectStorageQuotaQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageQuotaQueryKey({
   path: {
     objQuotaId: "example"
@@ -4305,7 +4305,7 @@ import { getObjectStorageQuotasQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageQuotasQueryKey(),
 });
 ```
@@ -4320,7 +4320,7 @@ import { getObjectStorageQuotaUsageQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageQuotaUsageQueryKey({
   path: {
     objQuotaId: "example"
@@ -4339,7 +4339,7 @@ import { getObjectStorageSslQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageSslQueryKey({
   path: {
     regionId: "example",
@@ -4359,7 +4359,7 @@ import { getObjectStorageTransferQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageTransferQueryKey(),
 });
 ```
@@ -4374,7 +4374,7 @@ import { getObjectStorageTypesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getObjectStorageTypesQueryKey(),
 });
 ```
@@ -4389,7 +4389,7 @@ import { getPaymentMethodQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getPaymentMethodQueryKey({
   path: {
     paymentMethodId: 1
@@ -4408,7 +4408,7 @@ import { getPaymentMethodsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getPaymentMethodsInfiniteQueryKey(),
 });
 ```
@@ -4423,7 +4423,7 @@ import { getPaymentMethodsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getPaymentMethodsQueryKey(),
 });
 ```
@@ -4438,7 +4438,7 @@ import { getPaymentQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getPaymentQueryKey({
   path: {
     paymentId: 1
@@ -4457,7 +4457,7 @@ import { getPaymentsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getPaymentsInfiniteQueryKey(),
 });
 ```
@@ -4472,7 +4472,7 @@ import { getPaymentsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getPaymentsQueryKey(),
 });
 ```
@@ -4487,7 +4487,7 @@ import { getPersonalAccessTokenQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getPersonalAccessTokenQueryKey({
   path: {
     tokenId: 1
@@ -4506,7 +4506,7 @@ import { getPersonalAccessTokensQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getPersonalAccessTokensQueryKey(),
 });
 ```
@@ -4521,7 +4521,7 @@ import { getPlacementGroupQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getPlacementGroupQueryKey({
   path: {
     groupId: 1
@@ -4540,7 +4540,7 @@ import { getPlacementGroupsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getPlacementGroupsInfiniteQueryKey(),
 });
 ```
@@ -4555,7 +4555,7 @@ import { getPlacementGroupsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getPlacementGroupsQueryKey(),
 });
 ```
@@ -4570,7 +4570,7 @@ import { getPrefixlistQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getPrefixlistQueryKey({
   path: {
     prefixListId: 1
@@ -4589,7 +4589,7 @@ import { getPrefixlistsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getPrefixlistsInfiniteQueryKey(),
 });
 ```
@@ -4604,7 +4604,7 @@ import { getPrefixlistsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getPrefixlistsQueryKey(),
 });
 ```
@@ -4619,7 +4619,7 @@ import { getProfileAppQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getProfileAppQueryKey({
   path: {
     appId: 1
@@ -4638,7 +4638,7 @@ import { getProfileAppsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getProfileAppsInfiniteQueryKey(),
 });
 ```
@@ -4653,7 +4653,7 @@ import { getProfileAppsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getProfileAppsQueryKey(),
 });
 ```
@@ -4668,7 +4668,7 @@ import { getProfileGrantsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getProfileGrantsQueryKey(),
 });
 ```
@@ -4683,7 +4683,7 @@ import { getProfileLoginQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getProfileLoginQueryKey({
   path: {
     loginId: 1
@@ -4702,7 +4702,7 @@ import { getProfileLoginsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getProfileLoginsQueryKey(),
 });
 ```
@@ -4717,7 +4717,7 @@ import { getProfileQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getProfileQueryKey(),
 });
 ```
@@ -4732,7 +4732,7 @@ import { getRegionAvailabilityQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getRegionAvailabilityQueryKey({
   path: {
     regionId: "example"
@@ -4751,7 +4751,7 @@ import { getRegionQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getRegionQueryKey({
   path: {
     regionId: "example"
@@ -4770,7 +4770,7 @@ import { getRegionsAvailabilityQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getRegionsAvailabilityQueryKey(),
 });
 ```
@@ -4785,7 +4785,7 @@ import { getRegionsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getRegionsQueryKey(),
 });
 ```
@@ -4800,7 +4800,7 @@ import { getRegionsVpcAvailabilityQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getRegionsVpcAvailabilityQueryKey(),
 });
 ```
@@ -4815,7 +4815,7 @@ import { getRegionVpcAvailabilityQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getRegionVpcAvailabilityQueryKey({
   path: {
     regionId: "example"
@@ -4834,7 +4834,7 @@ import { getReservedIpQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getReservedIpQueryKey({
   path: {
     address: "example"
@@ -4853,7 +4853,7 @@ import { getReservedIpsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getReservedIpsQueryKey(),
 });
 ```
@@ -4868,7 +4868,7 @@ import { getReservedIpTypesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getReservedIpTypesQueryKey(),
 });
 ```
@@ -4883,7 +4883,7 @@ import { getResourceLockQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getResourceLockQueryKey({
   path: {
     resourceLockId: 1
@@ -4902,7 +4902,7 @@ import { getResourceLocksQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getResourceLocksQueryKey(),
 });
 ```
@@ -4917,7 +4917,7 @@ import { getRolePermissionsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getRolePermissionsQueryKey(),
 });
 ```
@@ -4932,7 +4932,7 @@ import { getRulesetQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getRulesetQueryKey({
   path: {
     ruleSetId: 1
@@ -4951,7 +4951,7 @@ import { getRulesetsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getRulesetsInfiniteQueryKey(),
 });
 ```
@@ -4966,7 +4966,7 @@ import { getRulesetsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getRulesetsQueryKey(),
 });
 ```
@@ -4981,7 +4981,7 @@ import { getSecurityQuestionsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getSecurityQuestionsQueryKey(),
 });
 ```
@@ -4996,7 +4996,7 @@ import { getServiceTransferQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getServiceTransferQueryKey({
   path: {
     token: "example"
@@ -5015,7 +5015,7 @@ import { getServiceTransfersInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getServiceTransfersInfiniteQueryKey(),
 });
 ```
@@ -5030,7 +5030,7 @@ import { getServiceTransfersQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getServiceTransfersQueryKey(),
 });
 ```
@@ -5045,7 +5045,7 @@ import { getSharegroupByTokenQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getSharegroupByTokenQueryKey({
   path: {
     tokenUuid: "example"
@@ -5064,7 +5064,7 @@ import { getSharegroupImagesByTokenQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getSharegroupImagesByTokenQueryKey({
   path: {
     tokenUuid: "example"
@@ -5083,7 +5083,7 @@ import { getSharegroupImagesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getSharegroupImagesQueryKey({
   path: {
     sharegroupId: 1
@@ -5102,7 +5102,7 @@ import { getSharegroupMembersQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getSharegroupMembersQueryKey({
   path: {
     sharegroupId: 1
@@ -5121,7 +5121,7 @@ import { getSharegroupMemberTokenQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getSharegroupMemberTokenQueryKey({
   path: {
     sharegroupId: 1,
@@ -5141,7 +5141,7 @@ import { getSharegroupQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getSharegroupQueryKey({
   path: {
     sharegroupId: 1
@@ -5160,7 +5160,7 @@ import { getSharegroupsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getSharegroupsInfiniteQueryKey(),
 });
 ```
@@ -5175,7 +5175,7 @@ import { getSharegroupsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getSharegroupsQueryKey(),
 });
 ```
@@ -5190,7 +5190,7 @@ import { getSharegroupTokenQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getSharegroupTokenQueryKey({
   path: {
     tokenUuid: "example"
@@ -5209,7 +5209,7 @@ import { getSshKeyQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getSshKeyQueryKey({
   path: {
     sshKeyId: 1
@@ -5228,7 +5228,7 @@ import { getSshKeysInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getSshKeysInfiniteQueryKey(),
 });
 ```
@@ -5243,7 +5243,7 @@ import { getSshKeysQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getSshKeysQueryKey(),
 });
 ```
@@ -5258,7 +5258,7 @@ import { getStackScriptQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getStackScriptQueryKey({
   path: {
     stackscriptId: "example"
@@ -5277,7 +5277,7 @@ import { getStackScriptsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getStackScriptsInfiniteQueryKey(),
 });
 ```
@@ -5292,7 +5292,7 @@ import { getStackScriptsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getStackScriptsQueryKey(),
 });
 ```
@@ -5307,7 +5307,7 @@ import { getStreamHistoryQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getStreamHistoryQueryKey({
   path: {
     streamId: 1
@@ -5326,7 +5326,7 @@ import { getStreamQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getStreamQueryKey({
   path: {
     streamId: 1
@@ -5345,7 +5345,7 @@ import { getStreamsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getStreamsQueryKey(),
 });
 ```
@@ -5360,7 +5360,7 @@ import { getTaggedObjectsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getTaggedObjectsInfiniteQueryKey({
   path: {
     tagLabel: "example"
@@ -5379,7 +5379,7 @@ import { getTaggedObjectsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getTaggedObjectsQueryKey({
   path: {
     tagLabel: "example"
@@ -5398,7 +5398,7 @@ import { getTagsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getTagsInfiniteQueryKey(),
 });
 ```
@@ -5413,7 +5413,7 @@ import { getTagsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getTagsQueryKey(),
 });
 ```
@@ -5428,7 +5428,7 @@ import { getTfaOptionalUsersQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getTfaOptionalUsersQueryKey(),
 });
 ```
@@ -5443,7 +5443,7 @@ import { getTicketQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getTicketQueryKey({
   path: {
     ticketId: 1
@@ -5462,7 +5462,7 @@ import { getTicketRepliesInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getTicketRepliesInfiniteQueryKey({
   path: {
     ticketId: 1
@@ -5481,7 +5481,7 @@ import { getTicketRepliesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getTicketRepliesQueryKey({
   path: {
     ticketId: 1
@@ -5500,7 +5500,7 @@ import { getTicketsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getTicketsInfiniteQueryKey(),
 });
 ```
@@ -5515,7 +5515,7 @@ import { getTicketsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getTicketsQueryKey(),
 });
 ```
@@ -5530,7 +5530,7 @@ import { getTransferQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getTransferQueryKey(),
 });
 ```
@@ -5545,7 +5545,7 @@ import { getTrustedDeviceQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getTrustedDeviceQueryKey({
   path: {
     deviceId: 1
@@ -5564,7 +5564,7 @@ import { getUserGrantsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getUserGrantsQueryKey({
   path: {
     username: "example"
@@ -5583,7 +5583,7 @@ import { getUserPreferencesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getUserPreferencesQueryKey(),
 });
 ```
@@ -5598,7 +5598,7 @@ import { getUserQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getUserQueryKey({
   path: {
     username: "example"
@@ -5617,7 +5617,7 @@ import { getUsersInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getUsersInfiniteQueryKey(),
 });
 ```
@@ -5632,7 +5632,7 @@ import { getUsersQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getUsersQueryKey(),
 });
 ```
@@ -5647,7 +5647,7 @@ import { getUserTokensQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getUserTokensQueryKey(),
 });
 ```
@@ -5662,7 +5662,7 @@ import { getVlansInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVlansInfiniteQueryKey(),
 });
 ```
@@ -5677,7 +5677,7 @@ import { getVlansQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVlansQueryKey(),
 });
 ```
@@ -5692,7 +5692,7 @@ import { getVolumeInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVolumeInfiniteQueryKey({
   path: {
     volumeId: 1
@@ -5711,7 +5711,7 @@ import { getVolumeQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVolumeQueryKey({
   path: {
     volumeId: 1
@@ -5730,7 +5730,7 @@ import { getVolumeQuotaQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVolumeQuotaQueryKey({
   path: {
     quotaId: "example"
@@ -5749,7 +5749,7 @@ import { getVolumeQuotasQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVolumeQuotasQueryKey(),
 });
 ```
@@ -5764,7 +5764,7 @@ import { getVolumeQuotaUsageQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVolumeQuotaUsageQueryKey({
   path: {
     quotaId: "example"
@@ -5783,7 +5783,7 @@ import { getVolumesInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVolumesInfiniteQueryKey(),
 });
 ```
@@ -5798,7 +5798,7 @@ import { getVolumesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVolumesQueryKey(),
 });
 ```
@@ -5813,7 +5813,7 @@ import { getVolumeTypesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVolumeTypesQueryKey(),
 });
 ```
@@ -5828,7 +5828,7 @@ import { getVpcIpsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVpcIpsInfiniteQueryKey({
   path: {
     vpcId: 1
@@ -5847,7 +5847,7 @@ import { getVpcIpsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVpcIpsQueryKey({
   path: {
     vpcId: 1
@@ -5866,7 +5866,7 @@ import { getVpcIpv6sInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVpcIpv6sInfiniteQueryKey({
   path: {
     vpcId: 1
@@ -5885,7 +5885,7 @@ import { getVpcIpv6sQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVpcIpv6sQueryKey({
   path: {
     vpcId: 1
@@ -5904,7 +5904,7 @@ import { getVpcQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVpcQueryKey({
   path: {
     vpcId: 1
@@ -5923,7 +5923,7 @@ import { getVpcsDefaultRangesQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVpcsDefaultRangesQueryKey(),
 });
 ```
@@ -5938,7 +5938,7 @@ import { getVpcsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVpcsInfiniteQueryKey(),
 });
 ```
@@ -5953,7 +5953,7 @@ import { getVpcsIpsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVpcsIpsInfiniteQueryKey(),
 });
 ```
@@ -5968,7 +5968,7 @@ import { getVpcsIpsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVpcsIpsQueryKey(),
 });
 ```
@@ -5983,7 +5983,7 @@ import { getVpcsIpv6sInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVpcsIpv6sInfiniteQueryKey(),
 });
 ```
@@ -5998,7 +5998,7 @@ import { getVpcsIpv6sQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVpcsIpv6sQueryKey(),
 });
 ```
@@ -6013,7 +6013,7 @@ import { getVpcsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVpcsQueryKey(),
 });
 ```
@@ -6028,7 +6028,7 @@ import { getVpcSubnetQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVpcSubnetQueryKey({
   path: {
     vpcId: 1,
@@ -6048,7 +6048,7 @@ import { getVpcSubnetsInfiniteQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVpcSubnetsInfiniteQueryKey({
   path: {
     vpcId: 1
@@ -6067,7 +6067,7 @@ import { getVpcSubnetsQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getVpcSubnetsQueryKey({
   path: {
     vpcId: 1

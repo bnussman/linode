@@ -57,7 +57,7 @@ async function generateFunctionExample(
   );
   if (!signature) return undefined;
 
-  return `import { ${symbol.name} } from "@bnussman/linode-api";\n\nconst data = ${symbol.name}(${argument});\n\nconsole.log(data);`;
+  return `import { ${symbol.name} } from "@bnussman/linode-api";\n\nconst data = await ${symbol.name}(${argument});\n\nconsole.log(data);`;
 }
 
 async function generateSymbolSection(

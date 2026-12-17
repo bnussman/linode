@@ -70,14 +70,14 @@ function getExample(
     return `import { ${hook} } from '@tanstack/react-query';
 import { ${symbolName} } from '@bnussman/linode-api';
 
-const { data, error } = ${hook}(${symbolName}(${argument}));`;
+const { data, isLoading, error } = ${hook}(${symbolName}(${argument}));`;
   }
 
   if (category === 'mutation-options') {
     return `import { useMutation } from '@tanstack/react-query';
 import { ${symbolName} } from '@bnussman/linode-api';
 
-const mutation = useMutation(${symbolName}(${argument}));`;
+const { mutateAsync, isPending, error } = useMutation(${symbolName}(${argument}));`;
   }
 
   return `import { QueryClient } from '@tanstack/react-query';
@@ -85,7 +85,7 @@ import { ${symbolName} } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: ${symbolName}(${argument}),
 });`;
 }

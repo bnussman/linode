@@ -4,7 +4,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { deleteAlertDefinitionMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteAlertDefinitionMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteAlertDefinitionMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12652](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L12652)_
@@ -15,7 +15,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12652](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteClientMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteClientMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteClientMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1365](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L1365)_
@@ -26,7 +26,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1365](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteDatabasesMysqlInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteDatabasesMysqlInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteDatabasesMysqlInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3159](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L3159)_
@@ -37,7 +37,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3159](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteDatabasesPostgreSqlConnPoolMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteDatabasesPostgreSqlConnPoolMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteDatabasesPostgreSqlConnPoolMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3809](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L3809)_
@@ -48,7 +48,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3809](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteDatabasesPostgreSqlInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteDatabasesPostgreSqlInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteDatabasesPostgreSqlInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3636](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L3636)_
@@ -59,7 +59,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3636](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteDatabasesValkeyInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteDatabasesValkeyInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteDatabasesValkeyInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4371](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4371)_
@@ -70,7 +70,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4371](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteDestinationMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteDestinationMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteDestinationMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13072](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13072)_
@@ -81,7 +81,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13072](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteDiskMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteDiskMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteDiskMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8182](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8182)_
@@ -92,7 +92,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8182](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteDomainMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteDomainMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteDomainMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4795](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4795)_
@@ -103,7 +103,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4795](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteDomainRecordMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteDomainRecordMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteDomainRecordMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5014](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5014)_
@@ -114,7 +114,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5014](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteEntityTransferMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteEntityTransferMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteEntityTransferMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:758](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L758)_
@@ -125,7 +125,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:758](https://g
 import { useMutation } from '@tanstack/react-query';
 import { deleteFirewallDeviceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteFirewallDeviceMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteFirewallDeviceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14135](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14135)_
@@ -136,7 +136,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14135](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteFirewallMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteFirewallMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteFirewallMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13912](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13912)_
@@ -147,7 +147,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13912](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteIdpConfigCertificateMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteIdpConfigCertificateMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteIdpConfigCertificateMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5695](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5695)_
@@ -158,7 +158,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5695](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteIdpConfigMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteIdpConfigMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteIdpConfigMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5537](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5537)_
@@ -169,7 +169,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5537](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteImageMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteImageMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteImageMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6924](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6924)_
@@ -180,7 +180,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6924](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteIpv6RangeMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteIpv6RangeMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteIpv6RangeMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14828](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14828)_
@@ -191,7 +191,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14828](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteLinodeConfigInterfaceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteLinodeConfigInterfaceMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteLinodeConfigInterfaceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7952](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7952)_
@@ -202,7 +202,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7952](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteLinodeConfigMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteLinodeConfigMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteLinodeConfigMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7766](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7766)_
@@ -213,7 +213,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7766](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteLinodeInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteLinodeInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteLinodeInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7277](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7277)_
@@ -224,7 +224,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7277](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteLinodeInterfaceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteLinodeInterfaceMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteLinodeInterfaceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8676](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8676)_
@@ -235,7 +235,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8676](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteLinodeIpMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteLinodeIpMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteLinodeIpMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8865](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8865)_
@@ -246,7 +246,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8865](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteLkeClusterAclMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteLkeClusterAclMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteLkeClusterAclMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10091](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10091)_
@@ -257,7 +257,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10091](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteLkeClusterKubeconfigMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteLkeClusterKubeconfigMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteLkeClusterKubeconfigMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10215](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10215)_
@@ -268,7 +268,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10215](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteLkeClusterMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteLkeClusterMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteLkeClusterMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9973](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9973)_
@@ -279,7 +279,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9973](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteLkeClusterNodeMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteLkeClusterNodeMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteLkeClusterNodeMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10278](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10278)_
@@ -290,7 +290,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10278](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteLkeNodePoolMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteLkeNodePoolMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteLkeNodePoolMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10433](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10433)_
@@ -301,7 +301,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10433](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteLkeServiceTokenMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteLkeServiceTokenMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteLkeServiceTokenMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10628](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10628)_
@@ -312,7 +312,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10628](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteLongviewClientMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteLongviewClientMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteLongviewClientMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11027](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L11027)_
@@ -323,7 +323,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11027](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteManagedContactMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteManagedContactMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteManagedContactMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11416](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L11416)_
@@ -334,7 +334,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11416](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteManagedServiceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteManagedServiceMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteManagedServiceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12039](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L12039)_
@@ -345,7 +345,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12039](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteNatgatewayAddressMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteNatgatewayAddressMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteNatgatewayAddressMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15146](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15146)_
@@ -356,7 +356,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15146](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteNatgatewayMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteNatgatewayMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteNatgatewayMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15000](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15000)_
@@ -367,7 +367,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15000](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteNodeBalancerConfigMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteNodeBalancerConfigMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteNodeBalancerConfigMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16148](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L16148)_
@@ -378,7 +378,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16148](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteNodeBalancerConfigNodeMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteNodeBalancerConfigNodeMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteNodeBalancerConfigNodeMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16354](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L16354)_
@@ -389,7 +389,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16354](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteNodeBalancerMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteNodeBalancerMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteNodeBalancerMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15908](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15908)_
@@ -400,7 +400,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15908](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteNotificationChannelMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteNotificationChannelMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteNotificationChannelMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12309](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L12309)_
@@ -411,7 +411,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12309](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteObjectStorageBucketMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteObjectStorageBucketMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteObjectStorageBucketMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16768](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L16768)_
@@ -422,7 +422,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16768](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteObjectStorageKeyMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteObjectStorageKeyMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteObjectStorageKeyMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17413](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17413)_
@@ -433,7 +433,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17413](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteObjectStorageSslMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteObjectStorageSslMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteObjectStorageSslMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17027](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17027)_
@@ -444,7 +444,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17027](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deletePaymentMethodMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deletePaymentMethodMutation());
+const { mutateAsync, isPending, error } = useMutation(deletePaymentMethodMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1649](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L1649)_
@@ -455,7 +455,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1649](https://
 import { useMutation } from '@tanstack/react-query';
 import { deletePersonalAccessTokenMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deletePersonalAccessTokenMutation());
+const { mutateAsync, isPending, error } = useMutation(deletePersonalAccessTokenMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18853](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18853)_
@@ -466,7 +466,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18853](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deletePlacementGroupMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deletePlacementGroupMutation());
+const { mutateAsync, isPending, error } = useMutation(deletePlacementGroupMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17760](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17760)_
@@ -477,7 +477,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17760](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteProfileAppMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteProfileAppMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteProfileAppMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18049](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18049)_
@@ -488,7 +488,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18049](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteProfilePhoneNumberMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteProfilePhoneNumberMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteProfilePhoneNumberMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18288](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18288)_
@@ -499,7 +499,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18288](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteReservedIpMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteReservedIpMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteReservedIpMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15525](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15525)_
@@ -510,7 +510,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15525](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteResourceLockMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteResourceLockMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteResourceLockMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10866](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10866)_
@@ -521,7 +521,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10866](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteRulesetMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteRulesetMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteRulesetMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13556](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13556)_
@@ -532,7 +532,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13556](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteServiceTransferMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteServiceTransferMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteServiceTransferMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2118](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L2118)_
@@ -543,7 +543,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2118](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteSharegroupImageshareMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteSharegroupImageshareMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteSharegroupImageshareMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6644](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6644)_
@@ -554,7 +554,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6644](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteSharegroupMemberTokenMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteSharegroupMemberTokenMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteSharegroupMemberTokenMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6783](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6783)_
@@ -565,7 +565,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6783](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteSharegroupMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteSharegroupMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteSharegroupMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6471](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6471)_
@@ -576,7 +576,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6471](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteSharegroupTokenMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteSharegroupTokenMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteSharegroupTokenMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6307](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6307)_
@@ -587,7 +587,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6307](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteSshKeyMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteSshKeyMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteSshKeyMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18609](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18609)_
@@ -598,7 +598,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18609](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteStackScriptMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteStackScriptMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteStackScriptMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9725](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9725)_
@@ -609,7 +609,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9725](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteStreamMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteStreamMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteStreamMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13186](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13186)_
@@ -620,7 +620,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13186](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteTagMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteTagMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteTagMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19429](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19429)_
@@ -631,7 +631,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19429](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteTrustedDeviceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteTrustedDeviceMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteTrustedDeviceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18138](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18138)_
@@ -642,7 +642,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18138](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteUserMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteUserMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteUserMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2554](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L2554)_
@@ -653,7 +653,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2554](https://
 import { useMutation } from '@tanstack/react-query';
 import { deleteVlanMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteVlanMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteVlanMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15725](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15725)_
@@ -664,7 +664,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15725](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteVolumeMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteVolumeMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteVolumeMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19748](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19748)_
@@ -675,7 +675,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19748](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteVpcMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteVpcMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteVpcMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:20325](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L20325)_
@@ -686,7 +686,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:20325](https:/
 import { useMutation } from '@tanstack/react-query';
 import { deleteVpcSubnetMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(deleteVpcSubnetMutation());
+const { mutateAsync, isPending, error } = useMutation(deleteVpcSubnetMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:20688](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L20688)_
@@ -697,7 +697,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:20688](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postAcceptEntityTransferMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postAcceptEntityTransferMutation());
+const { mutateAsync, isPending, error } = useMutation(postAcceptEntityTransferMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:813](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L813)_
@@ -708,7 +708,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:813](https://g
 import { useMutation } from '@tanstack/react-query';
 import { postAcceptServiceTransferMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postAcceptServiceTransferMutation());
+const { mutateAsync, isPending, error } = useMutation(postAcceptServiceTransferMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2209](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L2209)_
@@ -719,7 +719,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2209](https://
 import { useMutation } from '@tanstack/react-query';
 import { postAccountAgreementsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postAccountAgreementsMutation());
+const { mutateAsync, isPending, error } = useMutation(postAccountAgreementsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:157](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L157)_
@@ -730,7 +730,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:157](https://g
 import { useMutation } from '@tanstack/react-query';
 import { postAddLinodeConfigMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postAddLinodeConfigMutation());
+const { mutateAsync, isPending, error } = useMutation(postAddLinodeConfigMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7735](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7735)_
@@ -741,7 +741,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7735](https://
 import { useMutation } from '@tanstack/react-query';
 import { postAddLinodeDiskMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postAddLinodeDiskMutation());
+const { mutateAsync, isPending, error } = useMutation(postAddLinodeDiskMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8147](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8147)_
@@ -752,7 +752,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8147](https://
 import { useMutation } from '@tanstack/react-query';
 import { postAddLinodeIpMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postAddLinodeIpMutation());
+const { mutateAsync, isPending, error } = useMutation(postAddLinodeIpMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8830](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8830)_
@@ -763,7 +763,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8830](https://
 import { useMutation } from '@tanstack/react-query';
 import { postAddSshKeyMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postAddSshKeyMutation());
+const { mutateAsync, isPending, error } = useMutation(postAddSshKeyMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18576](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18576)_
@@ -774,7 +774,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18576](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postAddStackScriptMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postAddStackScriptMutation());
+const { mutateAsync, isPending, error } = useMutation(postAddStackScriptMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9696](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9696)_
@@ -785,7 +785,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9696](https://
 import { useMutation } from '@tanstack/react-query';
 import { postAlertDefinitionForServiceTypeMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postAlertDefinitionForServiceTypeMutation());
+const { mutateAsync, isPending, error } = useMutation(postAlertDefinitionForServiceTypeMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12619](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L12619)_
@@ -796,7 +796,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12619](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postAllocateIpMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postAllocateIpMutation());
+const { mutateAsync, isPending, error } = useMutation(postAllocateIpMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14381](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14381)_
@@ -807,7 +807,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14381](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postApplyFirewallsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postApplyFirewallsMutation());
+const { mutateAsync, isPending, error } = useMutation(postApplyFirewallsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8463](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8463)_
@@ -818,7 +818,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8463](https://
 import { useMutation } from '@tanstack/react-query';
 import { postAssignIpsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postAssignIpsMutation());
+const { mutateAsync, isPending, error } = useMutation(postAssignIpsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14430](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14430)_
@@ -829,7 +829,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14430](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postAssignIpv4sMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postAssignIpv4sMutation());
+const { mutateAsync, isPending, error } = useMutation(postAssignIpv4sMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14577](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14577)_
@@ -840,7 +840,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14577](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postAttachVolumeMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postAttachVolumeMutation());
+const { mutateAsync, isPending, error } = useMutation(postAttachVolumeMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19883](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19883)_
@@ -851,7 +851,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19883](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postBetaProgramMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postBetaProgramMutation());
+const { mutateAsync, isPending, error } = useMutation(postBetaProgramMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:395](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L395)_
@@ -862,7 +862,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:395](https://g
 import { useMutation } from '@tanstack/react-query';
 import { postBootLinodeInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postBootLinodeInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(postBootLinodeInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7580](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7580)_
@@ -873,7 +873,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7580](https://
 import { useMutation } from '@tanstack/react-query';
 import { postCancelAccountMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postCancelAccountMutation());
+const { mutateAsync, isPending, error } = useMutation(postCancelAccountMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:462](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L462)_
@@ -884,7 +884,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:462](https://g
 import { useMutation } from '@tanstack/react-query';
 import { postCancelBackupsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postCancelBackupsMutation());
+const { mutateAsync, isPending, error } = useMutation(postCancelBackupsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7434](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7434)_
@@ -895,7 +895,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7434](https://
 import { useMutation } from '@tanstack/react-query';
 import { postCancelObjectStorageMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postCancelObjectStorageMutation());
+const { mutateAsync, isPending, error } = useMutation(postCancelObjectStorageMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17125](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17125)_
@@ -906,7 +906,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17125](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postChildAccountTokenMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postChildAccountTokenMutation());
+const { mutateAsync, isPending, error } = useMutation(postChildAccountTokenMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:608](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L608)_
@@ -917,7 +917,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:608](https://g
 import { useMutation } from '@tanstack/react-query';
 import { postClientMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postClientMutation());
+const { mutateAsync, isPending, error } = useMutation(postClientMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1336](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L1336)_
@@ -928,7 +928,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1336](https://
 import { useMutation } from '@tanstack/react-query';
 import { postCloneAlertDefinitionMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postCloneAlertDefinitionMutation());
+const { mutateAsync, isPending, error } = useMutation(postCloneAlertDefinitionMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12756](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L12756)_
@@ -939,7 +939,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12756](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postCloneDomainMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postCloneDomainMutation());
+const { mutateAsync, isPending, error } = useMutation(postCloneDomainMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4883](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4883)_
@@ -950,7 +950,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4883](https://
 import { useMutation } from '@tanstack/react-query';
 import { postCloneLinodeDiskMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postCloneLinodeDiskMutation());
+const { mutateAsync, isPending, error } = useMutation(postCloneLinodeDiskMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8270](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8270)_
@@ -961,7 +961,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8270](https://
 import { useMutation } from '@tanstack/react-query';
 import { postCloneLinodeInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postCloneLinodeInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(postCloneLinodeInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7631](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7631)_
@@ -972,7 +972,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7631](https://
 import { useMutation } from '@tanstack/react-query';
 import { postCloneVolumeMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postCloneVolumeMutation());
+const { mutateAsync, isPending, error } = useMutation(postCloneVolumeMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19916](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19916)_
@@ -983,7 +983,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19916](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postCloseTicketMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postCloseTicketMutation());
+const { mutateAsync, isPending, error } = useMutation(postCloseTicketMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19204](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19204)_
@@ -994,7 +994,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19204](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postCreditCardMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postCreditCardMutation());
+const { mutateAsync, isPending, error } = useMutation(postCreditCardMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:637](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L637)_
@@ -1005,7 +1005,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:637](https://g
 import { useMutation } from '@tanstack/react-query';
 import { postDatabasesMysqlInstanceCredentialsResetMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postDatabasesMysqlInstanceCredentialsResetMutation());
+const { mutateAsync, isPending, error } = useMutation(postDatabasesMysqlInstanceCredentialsResetMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3307](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L3307)_
@@ -1016,7 +1016,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3307](https://
 import { useMutation } from '@tanstack/react-query';
 import { postDatabasesMysqlInstancePatchMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postDatabasesMysqlInstancePatchMutation());
+const { mutateAsync, isPending, error } = useMutation(postDatabasesMysqlInstancePatchMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3344](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L3344)_
@@ -1027,7 +1027,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3344](https://
 import { useMutation } from '@tanstack/react-query';
 import { postDatabasesMysqlInstancesMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postDatabasesMysqlInstancesMutation());
+const { mutateAsync, isPending, error } = useMutation(postDatabasesMysqlInstancesMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3130](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L3130)_
@@ -1038,7 +1038,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3130](https://
 import { useMutation } from '@tanstack/react-query';
 import { postDatabasesPostgreSqlConnPoolsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postDatabasesPostgreSqlConnPoolsMutation());
+const { mutateAsync, isPending, error } = useMutation(postDatabasesPostgreSqlConnPoolsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3780](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L3780)_
@@ -1049,7 +1049,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3780](https://
 import { useMutation } from '@tanstack/react-query';
 import { postDatabasesPostgreSqlInstanceCredentialsResetMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postDatabasesPostgreSqlInstanceCredentialsResetMutation());
+const { mutateAsync, isPending, error } = useMutation(postDatabasesPostgreSqlInstanceCredentialsResetMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3935](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L3935)_
@@ -1060,7 +1060,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3935](https://
 import { useMutation } from '@tanstack/react-query';
 import { postDatabasesPostgreSqlInstancePatchMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postDatabasesPostgreSqlInstancePatchMutation());
+const { mutateAsync, isPending, error } = useMutation(postDatabasesPostgreSqlInstancePatchMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3972](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L3972)_
@@ -1071,7 +1071,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3972](https://
 import { useMutation } from '@tanstack/react-query';
 import { postDatabasesPostgreSqlInstancesMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postDatabasesPostgreSqlInstancesMutation());
+const { mutateAsync, isPending, error } = useMutation(postDatabasesPostgreSqlInstancesMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3607](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L3607)_
@@ -1082,7 +1082,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3607](https://
 import { useMutation } from '@tanstack/react-query';
 import { postDatabasesValkeyInstanceCredentialsResetMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postDatabasesValkeyInstanceCredentialsResetMutation());
+const { mutateAsync, isPending, error } = useMutation(postDatabasesValkeyInstanceCredentialsResetMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4507](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4507)_
@@ -1093,7 +1093,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4507](https://
 import { useMutation } from '@tanstack/react-query';
 import { postDatabasesValkeyInstancePatchMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postDatabasesValkeyInstancePatchMutation());
+const { mutateAsync, isPending, error } = useMutation(postDatabasesValkeyInstancePatchMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4542](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4542)_
@@ -1104,7 +1104,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4542](https://
 import { useMutation } from '@tanstack/react-query';
 import { postDatabasesValkeyInstancesMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postDatabasesValkeyInstancesMutation());
+const { mutateAsync, isPending, error } = useMutation(postDatabasesValkeyInstancesMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4344](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4344)_
@@ -1115,7 +1115,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4344](https://
 import { useMutation } from '@tanstack/react-query';
 import { postDestinationMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postDestinationMutation());
+const { mutateAsync, isPending, error } = useMutation(postDestinationMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13041](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13041)_
@@ -1126,7 +1126,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13041](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postDetachVolumeMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postDetachVolumeMutation());
+const { mutateAsync, isPending, error } = useMutation(postDetachVolumeMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19945](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19945)_
@@ -1137,7 +1137,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19945](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postDisableManagedServiceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postDisableManagedServiceMutation());
+const { mutateAsync, isPending, error } = useMutation(postDisableManagedServiceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12127](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L12127)_
@@ -1148,7 +1148,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12127](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postDomainMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postDomainMutation());
+const { mutateAsync, isPending, error } = useMutation(postDomainMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4732](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4732)_
@@ -1159,7 +1159,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4732](https://
 import { useMutation } from '@tanstack/react-query';
 import { postDomainRecordMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postDomainRecordMutation());
+const { mutateAsync, isPending, error } = useMutation(postDomainRecordMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4985](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4985)_
@@ -1170,7 +1170,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4985](https://
 import { useMutation } from '@tanstack/react-query';
 import { postEnableAccountManagedMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postEnableAccountManagedMutation());
+const { mutateAsync, isPending, error } = useMutation(postEnableAccountManagedMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2297](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L2297)_
@@ -1181,7 +1181,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2297](https://
 import { useMutation } from '@tanstack/react-query';
 import { postEnableBackupsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postEnableBackupsMutation());
+const { mutateAsync, isPending, error } = useMutation(postEnableBackupsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7467](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7467)_
@@ -1192,7 +1192,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7467](https://
 import { useMutation } from '@tanstack/react-query';
 import { postEnableManagedServiceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postEnableManagedServiceMutation());
+const { mutateAsync, isPending, error } = useMutation(postEnableManagedServiceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12156](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L12156)_
@@ -1203,7 +1203,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12156](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postEntityTransferMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postEntityTransferMutation());
+const { mutateAsync, isPending, error } = useMutation(postEntityTransferMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:731](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L731)_
@@ -1214,7 +1214,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:731](https://g
 import { useMutation } from '@tanstack/react-query';
 import { postEventSeenMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postEventSeenMutation());
+const { mutateAsync, isPending, error } = useMutation(postEventSeenMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:943](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L943)_
@@ -1225,7 +1225,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:943](https://g
 import { useMutation } from '@tanstack/react-query';
 import { postExecutePayPalPaymentMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postExecutePayPalPaymentMutation());
+const { mutateAsync, isPending, error } = useMutation(postExecutePayPalPaymentMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1874](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L1874)_
@@ -1236,7 +1236,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1874](https://
 import { useMutation } from '@tanstack/react-query';
 import { postFirewallDeviceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postFirewallDeviceMutation());
+const { mutateAsync, isPending, error } = useMutation(postFirewallDeviceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14102](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14102)_
@@ -1247,7 +1247,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14102](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postFirewallsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postFirewallsMutation());
+const { mutateAsync, isPending, error } = useMutation(postFirewallsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13421](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13421)_
@@ -1258,7 +1258,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13421](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postGetTokenMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postGetTokenMutation());
+const { mutateAsync, isPending, error } = useMutation(postGetTokenMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12909](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L12909)_
@@ -1269,7 +1269,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12909](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postGroupAddLinodeMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postGroupAddLinodeMutation());
+const { mutateAsync, isPending, error } = useMutation(postGroupAddLinodeMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17854](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17854)_
@@ -1280,7 +1280,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17854](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postGroupUnassignMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postGroupUnassignMutation());
+const { mutateAsync, isPending, error } = useMutation(postGroupUnassignMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17885](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17885)_
@@ -1291,7 +1291,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17885](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postIamDelegationProfileChildAccountTokenMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postIamDelegationProfileChildAccountTokenMutation());
+const { mutateAsync, isPending, error } = useMutation(postIamDelegationProfileChildAccountTokenMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5379](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5379)_
@@ -1302,7 +1302,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5379](https://
 import { useMutation } from '@tanstack/react-query';
 import { postIdpConfigCertificateMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postIdpConfigCertificateMutation());
+const { mutateAsync, isPending, error } = useMutation(postIdpConfigCertificateMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5671](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5671)_
@@ -1313,7 +1313,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5671](https://
 import { useMutation } from '@tanstack/react-query';
 import { postIdpConfigMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postIdpConfigMutation());
+const { mutateAsync, isPending, error } = useMutation(postIdpConfigMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5513](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5513)_
@@ -1324,7 +1324,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5513](https://
 import { useMutation } from '@tanstack/react-query';
 import { postImageMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postImageMutation());
+const { mutateAsync, isPending, error } = useMutation(postImageMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6085](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6085)_
@@ -1335,7 +1335,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6085](https://
 import { useMutation } from '@tanstack/react-query';
 import { postImportDomainMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postImportDomainMutation());
+const { mutateAsync, isPending, error } = useMutation(postImportDomainMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4766](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4766)_
@@ -1346,7 +1346,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4766](https://
 import { useMutation } from '@tanstack/react-query';
 import { postIpv6RangeMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postIpv6RangeMutation());
+const { mutateAsync, isPending, error } = useMutation(postIpv6RangeMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14797](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14797)_
@@ -1357,7 +1357,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14797](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postLinodeConfigInterfaceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postLinodeConfigInterfaceMutation());
+const { mutateAsync, isPending, error } = useMutation(postLinodeConfigInterfaceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7888](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7888)_
@@ -1368,7 +1368,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7888](https://
 import { useMutation } from '@tanstack/react-query';
 import { postLinodeConfigInterfacesMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postLinodeConfigInterfacesMutation());
+const { mutateAsync, isPending, error } = useMutation(postLinodeConfigInterfacesMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7917](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7917)_
@@ -1379,7 +1379,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7917](https://
 import { useMutation } from '@tanstack/react-query';
 import { postLinodeInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postLinodeInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(postLinodeInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7230](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7230)_
@@ -1390,7 +1390,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7230](https://
 import { useMutation } from '@tanstack/react-query';
 import { postLinodeInterfaceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postLinodeInterfaceMutation());
+const { mutateAsync, isPending, error } = useMutation(postLinodeInterfaceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8548](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8548)_
@@ -1401,7 +1401,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8548](https://
 import { useMutation } from '@tanstack/react-query';
 import { postLkeClusterMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postLkeClusterMutation());
+const { mutateAsync, isPending, error } = useMutation(postLkeClusterMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9934](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9934)_
@@ -1412,7 +1412,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9934](https://
 import { useMutation } from '@tanstack/react-query';
 import { postLkeClusterNodeRecycleMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postLkeClusterNodeRecycleMutation());
+const { mutateAsync, isPending, error } = useMutation(postLkeClusterNodeRecycleMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10339](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10339)_
@@ -1423,7 +1423,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10339](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postLkeClusterPoolRecycleMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postLkeClusterPoolRecycleMutation());
+const { mutateAsync, isPending, error } = useMutation(postLkeClusterPoolRecycleMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10529](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10529)_
@@ -1434,7 +1434,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10529](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postLkeClusterPoolsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postLkeClusterPoolsMutation());
+const { mutateAsync, isPending, error } = useMutation(postLkeClusterPoolsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10398](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10398)_
@@ -1445,7 +1445,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10398](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postLkeClusterRecycleMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postLkeClusterRecycleMutation());
+const { mutateAsync, isPending, error } = useMutation(postLkeClusterRecycleMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10558](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10558)_
@@ -1456,7 +1456,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10558](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postLkeClusterRegenerateMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postLkeClusterRegenerateMutation());
+const { mutateAsync, isPending, error } = useMutation(postLkeClusterRegenerateMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10595](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10595)_
@@ -1467,7 +1467,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10595](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postLongviewClientMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postLongviewClientMutation());
+const { mutateAsync, isPending, error } = useMutation(postLongviewClientMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10994](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10994)_
@@ -1478,7 +1478,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10994](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postMakePaymentMethodDefaultMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postMakePaymentMethodDefaultMutation());
+const { mutateAsync, isPending, error } = useMutation(postMakePaymentMethodDefaultMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1712](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L1712)_
@@ -1489,7 +1489,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1712](https://
 import { useMutation } from '@tanstack/react-query';
 import { postManagedContactMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postManagedContactMutation());
+const { mutateAsync, isPending, error } = useMutation(postManagedContactMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11387](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L11387)_
@@ -1500,7 +1500,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11387](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postManagedCredentialMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postManagedCredentialMutation());
+const { mutateAsync, isPending, error } = useMutation(postManagedCredentialMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11575](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L11575)_
@@ -1511,7 +1511,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11575](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postManagedCredentialRevokeMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postManagedCredentialRevokeMutation());
+const { mutateAsync, isPending, error } = useMutation(postManagedCredentialRevokeMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11691](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L11691)_
@@ -1522,7 +1522,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11691](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postManagedCredentialUsernamePasswordMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postManagedCredentialUsernamePasswordMutation());
+const { mutateAsync, isPending, error } = useMutation(postManagedCredentialUsernamePasswordMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11720](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L11720)_
@@ -1533,7 +1533,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11720](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postManagedServiceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postManagedServiceMutation());
+const { mutateAsync, isPending, error } = useMutation(postManagedServiceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12010](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L12010)_
@@ -1544,7 +1544,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12010](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postMigrateLinodeInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postMigrateLinodeInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(postMigrateLinodeInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8973](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8973)_
@@ -1555,7 +1555,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8973](https://
 import { useMutation } from '@tanstack/react-query';
 import { postMutateLinodeInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postMutateLinodeInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(postMutateLinodeInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9002](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9002)_
@@ -1566,7 +1566,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9002](https://
 import { useMutation } from '@tanstack/react-query';
 import { postNatgatewayAddressMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postNatgatewayAddressMutation());
+const { mutateAsync, isPending, error } = useMutation(postNatgatewayAddressMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15115](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15115)_
@@ -1577,7 +1577,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15115](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postNatgatewaysMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postNatgatewaysMutation());
+const { mutateAsync, isPending, error } = useMutation(postNatgatewaysMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14913](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14913)_
@@ -1588,7 +1588,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14913](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postNodeBalancerConfigMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postNodeBalancerConfigMutation());
+const { mutateAsync, isPending, error } = useMutation(postNodeBalancerConfigMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16113](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L16113)_
@@ -1599,7 +1599,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16113](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postNodeBalancerMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postNodeBalancerMutation());
+const { mutateAsync, isPending, error } = useMutation(postNodeBalancerMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15845](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15845)_
@@ -1610,7 +1610,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15845](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postNodeBalancerNodeMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postNodeBalancerNodeMutation());
+const { mutateAsync, isPending, error } = useMutation(postNodeBalancerNodeMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16321](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L16321)_
@@ -1621,7 +1621,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16321](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postNotificationChannelMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postNotificationChannelMutation());
+const { mutateAsync, isPending, error } = useMutation(postNotificationChannelMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12251](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L12251)_
@@ -1632,7 +1632,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12251](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postObjectStorageBucketAccessMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postObjectStorageBucketAccessMutation());
+const { mutateAsync, isPending, error } = useMutation(postObjectStorageBucketAccessMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16857](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L16857)_
@@ -1643,7 +1643,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16857](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postObjectStorageBucketMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postObjectStorageBucketMutation());
+const { mutateAsync, isPending, error } = useMutation(postObjectStorageBucketMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16713](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L16713)_
@@ -1654,7 +1654,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16713](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postObjectStorageKeysMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postObjectStorageKeysMutation());
+const { mutateAsync, isPending, error } = useMutation(postObjectStorageKeysMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17382](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17382)_
@@ -1665,7 +1665,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17382](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postObjectStorageObjectUrlMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postObjectStorageObjectUrlMutation());
+const { mutateAsync, isPending, error } = useMutation(postObjectStorageObjectUrlMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17000](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17000)_
@@ -1676,7 +1676,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17000](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postObjectStorageSslMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postObjectStorageSslMutation());
+const { mutateAsync, isPending, error } = useMutation(postObjectStorageSslMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17094](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17094)_
@@ -1687,7 +1687,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17094](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postPaymentMethodMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postPaymentMethodMutation());
+const { mutateAsync, isPending, error } = useMutation(postPaymentMethodMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1618](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L1618)_
@@ -1698,7 +1698,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1618](https://
 import { useMutation } from '@tanstack/react-query';
 import { postPaymentMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postPaymentMutation());
+const { mutateAsync, isPending, error } = useMutation(postPaymentMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1820](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L1820)_
@@ -1709,7 +1709,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1820](https://
 import { useMutation } from '@tanstack/react-query';
 import { postPayPalPaymentMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postPayPalPaymentMutation());
+const { mutateAsync, isPending, error } = useMutation(postPayPalPaymentMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1847](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L1847)_
@@ -1720,7 +1720,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1847](https://
 import { useMutation } from '@tanstack/react-query';
 import { postPersonalAccessTokenMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postPersonalAccessTokenMutation());
+const { mutateAsync, isPending, error } = useMutation(postPersonalAccessTokenMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18824](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18824)_
@@ -1731,7 +1731,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18824](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postPlacementGroupMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postPlacementGroupMutation());
+const { mutateAsync, isPending, error } = useMutation(postPlacementGroupMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17721](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17721)_
@@ -1742,7 +1742,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17721](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postProfilePhoneNumberMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postProfilePhoneNumberMutation());
+const { mutateAsync, isPending, error } = useMutation(postProfilePhoneNumberMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18325](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18325)_
@@ -1753,7 +1753,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18325](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postProfilePhoneNumberVerifyMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postProfilePhoneNumberVerifyMutation());
+const { mutateAsync, isPending, error } = useMutation(postProfilePhoneNumberVerifyMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18360](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18360)_
@@ -1764,7 +1764,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18360](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postPromoCreditMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postPromoCreditMutation());
+const { mutateAsync, isPending, error } = useMutation(postPromoCreditMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1943](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L1943)_
@@ -1775,7 +1775,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1943](https://
 import { useMutation } from '@tanstack/react-query';
 import { postReadMetricMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postReadMetricMutation());
+const { mutateAsync, isPending, error } = useMutation(postReadMetricMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12874](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L12874)_
@@ -1786,7 +1786,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12874](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postRebootLinodeInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postRebootLinodeInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(postRebootLinodeInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9096](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9096)_
@@ -1797,7 +1797,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9096](https://
 import { useMutation } from '@tanstack/react-query';
 import { postRebuildLinodeInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postRebuildLinodeInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(postRebuildLinodeInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9157](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9157)_
@@ -1808,7 +1808,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9157](https://
 import { useMutation } from '@tanstack/react-query';
 import { postRebuildNodeBalancerConfigMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postRebuildNodeBalancerConfigMutation());
+const { mutateAsync, isPending, error } = useMutation(postRebuildNodeBalancerConfigMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16462](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L16462)_
@@ -1819,7 +1819,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16462](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postReplicateImageMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postReplicateImageMutation());
+const { mutateAsync, isPending, error } = useMutation(postReplicateImageMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7034](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7034)_
@@ -1830,7 +1830,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7034](https://
 import { useMutation } from '@tanstack/react-query';
 import { postRescueLinodeInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postRescueLinodeInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(postRescueLinodeInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9190](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9190)_
@@ -1841,7 +1841,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9190](https://
 import { useMutation } from '@tanstack/react-query';
 import { postReservedIpMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postReservedIpMutation());
+const { mutateAsync, isPending, error } = useMutation(postReservedIpMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15464](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15464)_
@@ -1852,7 +1852,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15464](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postResetClientSecretMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postResetClientSecretMutation());
+const { mutateAsync, isPending, error } = useMutation(postResetClientSecretMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1453](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L1453)_
@@ -1863,7 +1863,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1453](https://
 import { useMutation } from '@tanstack/react-query';
 import { postResetDiskPasswordMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postResetDiskPasswordMutation());
+const { mutateAsync, isPending, error } = useMutation(postResetDiskPasswordMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8299](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8299)_
@@ -1874,7 +1874,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8299](https://
 import { useMutation } from '@tanstack/react-query';
 import { postResetLinodePasswordMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postResetLinodePasswordMutation());
+const { mutateAsync, isPending, error } = useMutation(postResetLinodePasswordMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9065](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9065)_
@@ -1885,7 +1885,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9065](https://
 import { useMutation } from '@tanstack/react-query';
 import { postResizeDiskMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postResizeDiskMutation());
+const { mutateAsync, isPending, error } = useMutation(postResizeDiskMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8332](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8332)_
@@ -1896,7 +1896,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8332](https://
 import { useMutation } from '@tanstack/react-query';
 import { postResizeLinodeInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postResizeLinodeInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(postResizeLinodeInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9233](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9233)_
@@ -1907,7 +1907,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9233](https://
 import { useMutation } from '@tanstack/react-query';
 import { postResizeVolumeMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postResizeVolumeMutation());
+const { mutateAsync, isPending, error } = useMutation(postResizeVolumeMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19980](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19980)_
@@ -1918,7 +1918,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19980](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postResourceLockMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postResourceLockMutation());
+const { mutateAsync, isPending, error } = useMutation(postResourceLockMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10835](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10835)_
@@ -1929,7 +1929,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10835](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postRestoreBackupMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postRestoreBackupMutation());
+const { mutateAsync, isPending, error } = useMutation(postRestoreBackupMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7544](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7544)_
@@ -1940,7 +1940,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7544](https://
 import { useMutation } from '@tanstack/react-query';
 import { postRulesetMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postRulesetMutation());
+const { mutateAsync, isPending, error } = useMutation(postRulesetMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13527](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13527)_
@@ -1951,7 +1951,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13527](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postSecurityQuestionsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postSecurityQuestionsMutation());
+const { mutateAsync, isPending, error } = useMutation(postSecurityQuestionsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18476](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18476)_
@@ -1962,7 +1962,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18476](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postServiceTransferMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postServiceTransferMutation());
+const { mutateAsync, isPending, error } = useMutation(postServiceTransferMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2081](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L2081)_
@@ -1973,7 +1973,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2081](https://
 import { useMutation } from '@tanstack/react-query';
 import { postSharegroupImagesMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postSharegroupImagesMutation());
+const { mutateAsync, isPending, error } = useMutation(postSharegroupImagesMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6609](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6609)_
@@ -1984,7 +1984,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6609](https://
 import { useMutation } from '@tanstack/react-query';
 import { postSharegroupMembersMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postSharegroupMembersMutation());
+const { mutateAsync, isPending, error } = useMutation(postSharegroupMembersMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6748](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6748)_
@@ -1995,7 +1995,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6748](https://
 import { useMutation } from '@tanstack/react-query';
 import { postSharegroupsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postSharegroupsMutation());
+const { mutateAsync, isPending, error } = useMutation(postSharegroupsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6207](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6207)_
@@ -2006,7 +2006,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6207](https://
 import { useMutation } from '@tanstack/react-query';
 import { postSharegroupTokensMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postSharegroupTokensMutation());
+const { mutateAsync, isPending, error } = useMutation(postSharegroupTokensMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6274](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6274)_
@@ -2017,7 +2017,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6274](https://
 import { useMutation } from '@tanstack/react-query';
 import { postShareIpsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postShareIpsMutation());
+const { mutateAsync, isPending, error } = useMutation(postShareIpsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14467](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14467)_
@@ -2028,7 +2028,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14467](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postShareIpv4sMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postShareIpv4sMutation());
+const { mutateAsync, isPending, error } = useMutation(postShareIpv4sMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14612](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14612)_
@@ -2039,7 +2039,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14612](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postShutdownLinodeInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postShutdownLinodeInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(postShutdownLinodeInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9262](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9262)_
@@ -2050,7 +2050,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9262](https://
 import { useMutation } from '@tanstack/react-query';
 import { postSnapshotMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postSnapshotMutation());
+const { mutateAsync, isPending, error } = useMutation(postSnapshotMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7405](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7405)_
@@ -2061,7 +2061,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7405](https://
 import { useMutation } from '@tanstack/react-query';
 import { postStreamMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postStreamMutation());
+const { mutateAsync, isPending, error } = useMutation(postStreamMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12978](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L12978)_
@@ -2072,7 +2072,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12978](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postTagMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postTagMutation());
+const { mutateAsync, isPending, error } = useMutation(postTagMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19398](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19398)_
@@ -2083,7 +2083,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19398](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postTfaConfirmMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postTfaConfirmMutation());
+const { mutateAsync, isPending, error } = useMutation(postTfaConfirmMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18761](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18761)_
@@ -2094,7 +2094,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18761](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postTfaDisableMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postTfaDisableMutation());
+const { mutateAsync, isPending, error } = useMutation(postTfaDisableMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18701](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18701)_
@@ -2105,7 +2105,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18701](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postTfaEnableMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postTfaEnableMutation());
+const { mutateAsync, isPending, error } = useMutation(postTfaEnableMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18732](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18732)_
@@ -2116,7 +2116,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18732](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postTicketAttachmentMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postTicketAttachmentMutation());
+const { mutateAsync, isPending, error } = useMutation(postTicketAttachmentMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19177](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19177)_
@@ -2127,7 +2127,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19177](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postTicketMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postTicketMutation());
+const { mutateAsync, isPending, error } = useMutation(postTicketMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19124](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19124)_
@@ -2138,7 +2138,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19124](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postTicketReplyMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postTicketReplyMutation());
+const { mutateAsync, isPending, error } = useMutation(postTicketReplyMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19298](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19298)_
@@ -2149,7 +2149,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19298](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postUpgradeLinodeInterfacesMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postUpgradeLinodeInterfacesMutation());
+const { mutateAsync, isPending, error } = useMutation(postUpgradeLinodeInterfacesMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9424](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9424)_
@@ -2160,7 +2160,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9424](https://
 import { useMutation } from '@tanstack/react-query';
 import { postUploadImageMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postUploadImageMutation());
+const { mutateAsync, isPending, error } = useMutation(postUploadImageMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6889](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6889)_
@@ -2171,7 +2171,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6889](https://
 import { useMutation } from '@tanstack/react-query';
 import { postUserMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postUserMutation());
+const { mutateAsync, isPending, error } = useMutation(postUserMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2521](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L2521)_
@@ -2182,7 +2182,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2521](https://
 import { useMutation } from '@tanstack/react-query';
 import { postVolumeMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postVolumeMutation());
+const { mutateAsync, isPending, error } = useMutation(postVolumeMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19596](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19596)_
@@ -2193,7 +2193,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19596](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postVpcMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postVpcMutation());
+const { mutateAsync, isPending, error } = useMutation(postVpcMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:20103](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L20103)_
@@ -2204,7 +2204,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:20103](https:/
 import { useMutation } from '@tanstack/react-query';
 import { postVpcSubnetMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(postVpcSubnetMutation());
+const { mutateAsync, isPending, error } = useMutation(postVpcSubnetMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:20645](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L20645)_
@@ -2215,7 +2215,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:20645](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putAccountMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putAccountMutation());
+const { mutateAsync, isPending, error } = useMutation(putAccountMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:102](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L102)_
@@ -2226,7 +2226,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:102](https://g
 import { useMutation } from '@tanstack/react-query';
 import { putAccountSettingsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putAccountSettingsMutation());
+const { mutateAsync, isPending, error } = useMutation(putAccountSettingsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2268](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L2268)_
@@ -2237,7 +2237,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2268](https://
 import { useMutation } from '@tanstack/react-query';
 import { putAlertDefinitionMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putAlertDefinitionMutation());
+const { mutateAsync, isPending, error } = useMutation(putAlertDefinitionMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12717](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L12717)_
@@ -2248,7 +2248,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12717](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putClientMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putClientMutation());
+const { mutateAsync, isPending, error } = useMutation(putClientMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1424](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L1424)_
@@ -2259,7 +2259,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1424](https://
 import { useMutation } from '@tanstack/react-query';
 import { putClientThumbnailMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putClientThumbnailMutation());
+const { mutateAsync, isPending, error } = useMutation(putClientThumbnailMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1504](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L1504)_
@@ -2270,7 +2270,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:1504](https://
 import { useMutation } from '@tanstack/react-query';
 import { putDatabasesMysqlInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putDatabasesMysqlInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(putDatabasesMysqlInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3244](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L3244)_
@@ -2281,7 +2281,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3244](https://
 import { useMutation } from '@tanstack/react-query';
 import { putDatabasesPostgreSqlConnPoolMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putDatabasesPostgreSqlConnPoolMutation());
+const { mutateAsync, isPending, error } = useMutation(putDatabasesPostgreSqlConnPoolMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3872](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L3872)_
@@ -2292,7 +2292,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3872](https://
 import { useMutation } from '@tanstack/react-query';
 import { putDatabasesPostgreSqlInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putDatabasesPostgreSqlInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(putDatabasesPostgreSqlInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3721](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L3721)_
@@ -2303,7 +2303,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3721](https://
 import { useMutation } from '@tanstack/react-query';
 import { putDatabasesValkeyInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putDatabasesValkeyInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(putDatabasesValkeyInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4448](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4448)_
@@ -2314,7 +2314,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4448](https://
 import { useMutation } from '@tanstack/react-query';
 import { putDestinationMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putDestinationMutation());
+const { mutateAsync, isPending, error } = useMutation(putDestinationMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13131](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13131)_
@@ -2325,7 +2325,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13131](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putDiskMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putDiskMutation());
+const { mutateAsync, isPending, error } = useMutation(putDiskMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8241](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8241)_
@@ -2336,7 +2336,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8241](https://
 import { useMutation } from '@tanstack/react-query';
 import { putDomainMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putDomainMutation());
+const { mutateAsync, isPending, error } = useMutation(putDomainMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4854](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4854)_
@@ -2347,7 +2347,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4854](https://
 import { useMutation } from '@tanstack/react-query';
 import { putDomainRecordMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putDomainRecordMutation());
+const { mutateAsync, isPending, error } = useMutation(putDomainRecordMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5073](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5073)_
@@ -2358,7 +2358,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5073](https://
 import { useMutation } from '@tanstack/react-query';
 import { putFirewallMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putFirewallMutation());
+const { mutateAsync, isPending, error } = useMutation(putFirewallMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13985](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13985)_
@@ -2369,7 +2369,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13985](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putFirewallRulesMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putFirewallRulesMutation());
+const { mutateAsync, isPending, error } = useMutation(putFirewallRulesMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14286](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14286)_
@@ -2380,7 +2380,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14286](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putFirewallSettingsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putFirewallSettingsMutation());
+const { mutateAsync, isPending, error } = useMutation(putFirewallSettingsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13731](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13731)_
@@ -2391,7 +2391,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13731](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putIamDelegationChildAccountUsersMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putIamDelegationChildAccountUsersMutation());
+const { mutateAsync, isPending, error } = useMutation(putIamDelegationChildAccountUsersMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5218](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5218)_
@@ -2402,7 +2402,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5218](https://
 import { useMutation } from '@tanstack/react-query';
 import { putIamDelegationDefaultRolePermissionsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putIamDelegationDefaultRolePermissionsMutation());
+const { mutateAsync, isPending, error } = useMutation(putIamDelegationDefaultRolePermissionsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5275](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5275)_
@@ -2413,7 +2413,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5275](https://
 import { useMutation } from '@tanstack/react-query';
 import { putIamUsersRolePermissionsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putIamUsersRolePermissionsMutation());
+const { mutateAsync, isPending, error } = useMutation(putIamUsersRolePermissionsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5969](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5969)_
@@ -2424,7 +2424,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5969](https://
 import { useMutation } from '@tanstack/react-query';
 import { putIdpConfigMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putIdpConfigMutation());
+const { mutateAsync, isPending, error } = useMutation(putIdpConfigMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5586](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5586)_
@@ -2435,7 +2435,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5586](https://
 import { useMutation } from '@tanstack/react-query';
 import { putIdpConfigUsersExcludedMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putIdpConfigUsersExcludedMutation());
+const { mutateAsync, isPending, error } = useMutation(putIdpConfigUsersExcludedMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5780](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5780)_
@@ -2446,7 +2446,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5780](https://
 import { useMutation } from '@tanstack/react-query';
 import { putIdpConfigUsersIncludedMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putIdpConfigUsersIncludedMutation());
+const { mutateAsync, isPending, error } = useMutation(putIdpConfigUsersIncludedMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5865](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5865)_
@@ -2457,7 +2457,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5865](https://
 import { useMutation } from '@tanstack/react-query';
 import { putImageMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putImageMutation());
+const { mutateAsync, isPending, error } = useMutation(putImageMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6993](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6993)_
@@ -2468,7 +2468,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6993](https://
 import { useMutation } from '@tanstack/react-query';
 import { putIpMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putIpMutation());
+const { mutateAsync, isPending, error } = useMutation(putIpMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14533](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14533)_
@@ -2479,7 +2479,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14533](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putLinodeConfigInterfaceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putLinodeConfigInterfaceMutation());
+const { mutateAsync, isPending, error } = useMutation(putLinodeConfigInterfaceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8021](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8021)_
@@ -2490,7 +2490,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8021](https://
 import { useMutation } from '@tanstack/react-query';
 import { putLinodeConfigMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putLinodeConfigMutation());
+const { mutateAsync, isPending, error } = useMutation(putLinodeConfigMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7825](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7825)_
@@ -2501,7 +2501,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7825](https://
 import { useMutation } from '@tanstack/react-query';
 import { putLinodeFirewallsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putLinodeFirewallsMutation());
+const { mutateAsync, isPending, error } = useMutation(putLinodeFirewallsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8432](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8432)_
@@ -2512,7 +2512,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8432](https://
 import { useMutation } from '@tanstack/react-query';
 import { putLinodeInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putLinodeInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(putLinodeInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7340](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7340)_
@@ -2523,7 +2523,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7340](https://
 import { useMutation } from '@tanstack/react-query';
 import { putLinodeInterfaceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putLinodeInterfaceMutation());
+const { mutateAsync, isPending, error } = useMutation(putLinodeInterfaceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8737](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8737)_
@@ -2534,7 +2534,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8737](https://
 import { useMutation } from '@tanstack/react-query';
 import { putLinodeInterfaceSettingsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putLinodeInterfaceSettingsMutation());
+const { mutateAsync, isPending, error } = useMutation(putLinodeInterfaceSettingsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8635](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8635)_
@@ -2545,7 +2545,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8635](https://
 import { useMutation } from '@tanstack/react-query';
 import { putLinodeIpMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putLinodeIpMutation());
+const { mutateAsync, isPending, error } = useMutation(putLinodeIpMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8926](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L8926)_
@@ -2556,7 +2556,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:8926](https://
 import { useMutation } from '@tanstack/react-query';
 import { putLkeClusterAclMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putLkeClusterAclMutation());
+const { mutateAsync, isPending, error } = useMutation(putLkeClusterAclMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10150](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10150)_
@@ -2567,7 +2567,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10150](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putLkeClusterMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putLkeClusterMutation());
+const { mutateAsync, isPending, error } = useMutation(putLkeClusterMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10032](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10032)_
@@ -2578,7 +2578,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10032](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putLkeNodePoolMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putLkeNodePoolMutation());
+const { mutateAsync, isPending, error } = useMutation(putLkeNodePoolMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10498](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10498)_
@@ -2589,7 +2589,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10498](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putLongviewClientMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putLongviewClientMutation());
+const { mutateAsync, isPending, error } = useMutation(putLongviewClientMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11086](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L11086)_
@@ -2600,7 +2600,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11086](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putLongviewPlanMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putLongviewPlanMutation());
+const { mutateAsync, isPending, error } = useMutation(putLongviewPlanMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11149](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L11149)_
@@ -2611,7 +2611,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11149](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putManagedContactMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putManagedContactMutation());
+const { mutateAsync, isPending, error } = useMutation(putManagedContactMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11475](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L11475)_
@@ -2622,7 +2622,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11475](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putManagedCredentialMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putManagedCredentialMutation());
+const { mutateAsync, isPending, error } = useMutation(putManagedCredentialMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11662](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L11662)_
@@ -2633,7 +2633,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11662](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putManagedLinodeSettingMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putManagedLinodeSettingMutation());
+const { mutateAsync, isPending, error } = useMutation(putManagedLinodeSettingMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11951](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L11951)_
@@ -2644,7 +2644,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:11951](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putManagedServiceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putManagedServiceMutation());
+const { mutateAsync, isPending, error } = useMutation(putManagedServiceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12098](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L12098)_
@@ -2655,7 +2655,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12098](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putNatgatewayMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putNatgatewayMutation());
+const { mutateAsync, isPending, error } = useMutation(putNatgatewayMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15055](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15055)_
@@ -2666,7 +2666,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15055](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putNodeBalancerConfigMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putNodeBalancerConfigMutation());
+const { mutateAsync, isPending, error } = useMutation(putNodeBalancerConfigMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16211](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L16211)_
@@ -2677,7 +2677,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16211](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putNodeBalancerFirewallsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putNodeBalancerFirewallsMutation());
+const { mutateAsync, isPending, error } = useMutation(putNodeBalancerFirewallsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16521](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L16521)_
@@ -2688,7 +2688,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16521](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putNodeBalancerMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putNodeBalancerMutation());
+const { mutateAsync, isPending, error } = useMutation(putNodeBalancerMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15971](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15971)_
@@ -2699,7 +2699,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15971](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putNodeBalancerNodeMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putNodeBalancerNodeMutation());
+const { mutateAsync, isPending, error } = useMutation(putNodeBalancerNodeMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16421](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L16421)_
@@ -2710,7 +2710,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16421](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putNotificationChannelMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putNotificationChannelMutation());
+const { mutateAsync, isPending, error } = useMutation(putNotificationChannelMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12374](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L12374)_
@@ -2721,7 +2721,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12374](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putObjectStorageBucketAclMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putObjectStorageBucketAclMutation());
+const { mutateAsync, isPending, error } = useMutation(putObjectStorageBucketAclMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16945](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L16945)_
@@ -2732,7 +2732,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16945](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putObjectStorageKeyMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putObjectStorageKeyMutation());
+const { mutateAsync, isPending, error } = useMutation(putObjectStorageKeyMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17474](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17474)_
@@ -2743,7 +2743,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17474](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putPersonalAccessTokenMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putPersonalAccessTokenMutation());
+const { mutateAsync, isPending, error } = useMutation(putPersonalAccessTokenMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18916](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18916)_
@@ -2754,7 +2754,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18916](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putPlacementGroupMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putPlacementGroupMutation());
+const { mutateAsync, isPending, error } = useMutation(putPlacementGroupMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17823](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17823)_
@@ -2765,7 +2765,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17823](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putProfileMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putProfileMutation());
+const { mutateAsync, isPending, error } = useMutation(putProfileMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17949](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17949)_
@@ -2776,7 +2776,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17949](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putReservedIpMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putReservedIpMutation());
+const { mutateAsync, isPending, error } = useMutation(putReservedIpMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15580](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15580)_
@@ -2787,7 +2787,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15580](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putRulesetMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putRulesetMutation());
+const { mutateAsync, isPending, error } = useMutation(putRulesetMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13617](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13617)_
@@ -2798,7 +2798,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13617](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putSharegroupImageshareMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putSharegroupImageshareMutation());
+const { mutateAsync, isPending, error } = useMutation(putSharegroupImageshareMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6679](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6679)_
@@ -2809,7 +2809,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6679](https://
 import { useMutation } from '@tanstack/react-query';
 import { putSharegroupMemberTokenMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putSharegroupMemberTokenMutation());
+const { mutateAsync, isPending, error } = useMutation(putSharegroupMemberTokenMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6856](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6856)_
@@ -2820,7 +2820,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6856](https://
 import { useMutation } from '@tanstack/react-query';
 import { putSharegroupMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putSharegroupMutation());
+const { mutateAsync, isPending, error } = useMutation(putSharegroupMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6538](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6538)_
@@ -2831,7 +2831,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6538](https://
 import { useMutation } from '@tanstack/react-query';
 import { putSharegroupTokenMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putSharegroupTokenMutation());
+const { mutateAsync, isPending, error } = useMutation(putSharegroupTokenMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6372](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6372)_
@@ -2842,7 +2842,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6372](https://
 import { useMutation } from '@tanstack/react-query';
 import { putSshKeyMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putSshKeyMutation());
+const { mutateAsync, isPending, error } = useMutation(putSshKeyMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18668](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18668)_
@@ -2853,7 +2853,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18668](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putStackScriptMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putStackScriptMutation());
+const { mutateAsync, isPending, error } = useMutation(putStackScriptMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9786](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9786)_
@@ -2864,7 +2864,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9786](https://
 import { useMutation } from '@tanstack/react-query';
 import { putStorageBucketAccessMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putStorageBucketAccessMutation());
+const { mutateAsync, isPending, error } = useMutation(putStorageBucketAccessMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16890](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L16890)_
@@ -2875,7 +2875,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:16890](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putStreamMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putStreamMutation());
+const { mutateAsync, isPending, error } = useMutation(putStreamMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13245](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13245)_
@@ -2886,7 +2886,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13245](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putTfaOptionalUsersMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putTfaOptionalUsersMutation());
+const { mutateAsync, isPending, error } = useMutation(putTfaOptionalUsersMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2365](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L2365)_
@@ -2897,7 +2897,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2365](https://
 import { useMutation } from '@tanstack/react-query';
 import { putUserGrantsMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putUserGrantsMutation());
+const { mutateAsync, isPending, error } = useMutation(putUserGrantsMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2690](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L2690)_
@@ -2908,7 +2908,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2690](https://
 import { useMutation } from '@tanstack/react-query';
 import { putUserMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putUserMutation());
+const { mutateAsync, isPending, error } = useMutation(putUserMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2622](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L2622)_
@@ -2919,7 +2919,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:2622](https://
 import { useMutation } from '@tanstack/react-query';
 import { putUserPreferencesMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putUserPreferencesMutation());
+const { mutateAsync, isPending, error } = useMutation(putUserPreferencesMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18415](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18415)_
@@ -2930,7 +2930,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18415](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putVolumeMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putVolumeMutation());
+const { mutateAsync, isPending, error } = useMutation(putVolumeMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19848](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19848)_
@@ -2941,7 +2941,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19848](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putVpcMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putVpcMutation());
+const { mutateAsync, isPending, error } = useMutation(putVpcMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:20393](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L20393)_
@@ -2952,7 +2952,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:20393](https:/
 import { useMutation } from '@tanstack/react-query';
 import { putVpcSubnetMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putVpcSubnetMutation());
+const { mutateAsync, isPending, error } = useMutation(putVpcSubnetMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:20754](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L20754)_
@@ -2963,7 +2963,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:20754](https:/
 import { useMutation } from '@tanstack/react-query';
 import { resumeDatabasesMysqlInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(resumeDatabasesMysqlInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(resumeDatabasesMysqlInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3377](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L3377)_
@@ -2974,7 +2974,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3377](https://
 import { useMutation } from '@tanstack/react-query';
 import { resumeDatabasesPostgreSqlInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(resumeDatabasesPostgreSqlInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(resumeDatabasesPostgreSqlInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4005](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4005)_
@@ -2985,7 +2985,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4005](https://
 import { useMutation } from '@tanstack/react-query';
 import { resumeDatabasesValkeyInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(resumeDatabasesValkeyInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(resumeDatabasesValkeyInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4573](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4573)_
@@ -2996,7 +2996,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4573](https://
 import { useMutation } from '@tanstack/react-query';
 import { suspendDatabasesMysqlInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(suspendDatabasesMysqlInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(suspendDatabasesMysqlInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3440](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L3440)_
@@ -3007,7 +3007,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:3440](https://
 import { useMutation } from '@tanstack/react-query';
 import { suspendDatabasesPostgreSqlInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(suspendDatabasesPostgreSqlInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(suspendDatabasesPostgreSqlInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4068](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4068)_
@@ -3018,7 +3018,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4068](https://
 import { useMutation } from '@tanstack/react-query';
 import { suspendDatabasesValkeyInstanceMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(suspendDatabasesValkeyInstanceMutation());
+const { mutateAsync, isPending, error } = useMutation(suspendDatabasesValkeyInstanceMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4632](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4632)_
@@ -3029,7 +3029,7 @@ _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4632](https://
 import { useMutation } from '@tanstack/react-query';
 import { verifyNotificationChannelMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(verifyNotificationChannelMutation());
+const { mutateAsync, isPending, error } = useMutation(verifyNotificationChannelMutation());
 ```
 
 _Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:12276](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L12276)_

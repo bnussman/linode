@@ -3,7 +3,7 @@ title: Mutation Options
 description: Mutation options for API operations.
 ---
 
-Mutation options for API operations.
+Typesafe TanStack Query mutation options for API operations.
 
 ## Usage
 
@@ -11,9 +11,9 @@ Mutation options for API operations.
 import { useMutation } from '@tanstack/react-query';
 import { putProfileMutation } from '@bnussman/linode-api';
 
-const mutation = useMutation(putProfileMutation());
+const { mutateAsync, isPending, error } = useMutation(putProfileMutation());
 
-mutation.mutate({
+const data = await mutateAsync({
   body: {
     email: 'example@linode.com'
   },
