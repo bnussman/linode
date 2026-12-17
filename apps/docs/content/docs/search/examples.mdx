@@ -1,0 +1,109 @@
+---
+title: Examples
+description: Example search queries and their generated API filters.
+---
+
+## Contains
+
+The colon operator searches for a substring.
+
+```ts
+import { getAPIFilterFromQuery } from '@bnussman/linode-search';
+
+const result = getAPIFilterFromQuery(
+  "label: my-linode",
+  {
+    "searchableFieldsWithoutOperator": []
+  },
+);
+
+console.log(result);
+```
+
+```json
+{
+  "filter": {
+    "label": {
+      "+contains": "my-linode"
+    }
+  },
+  "error": null
+}
+```
+
+## Combine expressions
+
+Use `and` or `or` to combine expressions.
+
+```ts
+import { getAPIFilterFromQuery } from '@bnussman/linode-search';
+
+const result = getAPIFilterFromQuery(
+  "label: my-linode-1 and tags: production",
+  {
+    "searchableFieldsWithoutOperator": []
+  },
+);
+
+console.log(result);
+```
+
+```json
+{
+  "filter": {
+    "+and": [
+      {
+        "label": {
+          "+contains": "my-linode-1"
+        }
+      },
+      {
+        "tags": {
+          "+contains": "production"
+        }
+      }
+    ]
+  },
+  "error": null
+}
+```
+
+## Search default fields
+
+When a query has no operator, `searchableFieldsWithoutOperator` defines the fields searched with `+contains`.
+
+```ts
+import { getAPIFilterFromQuery } from '@bnussman/linode-search';
+
+const result = getAPIFilterFromQuery(
+  "my-linode-1",
+  {
+    "searchableFieldsWithoutOperator": [
+      "label",
+      "tags"
+    ]
+  },
+);
+
+console.log(result);
+```
+
+```json
+{
+  "filter": {
+    "+or": [
+      {
+        "label": {
+          "+contains": "my-linode-1"
+        }
+      },
+      {
+        "tags": {
+          "+contains": "my-linode-1"
+        }
+      }
+    ]
+  },
+  "error": null
+}
+```

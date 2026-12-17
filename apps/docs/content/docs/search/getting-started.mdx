@@ -1,0 +1,52 @@
+---
+title: Getting Started
+description: Install and use @bnussman/linode-search.
+---
+
+## Installation
+
+```sh
+bun install @bnussman/linode-search
+```
+
+## Usage
+
+```ts
+import { getAPIFilterFromQuery } from '@bnussman/linode-search';
+
+const result = getAPIFilterFromQuery(
+  "tags: production or region: us-east",
+  {
+    "searchableFieldsWithoutOperator": []
+  },
+);
+
+console.log(result);
+```
+
+```json
+{
+  "filter": {
+    "label": {
+      "+contains": "my-linode"
+    }
+  },
+  "error": null
+}
+```
+
+The returned `filter` can be passed to a Linode API request as an `X-Filter` header.
+
+## Supported operators
+
+| Operator | Aliases | Example | Description |
+| --- | --- | --- | --- |
+| `and` | `&`, `&&`, whitespace | `label: prod and size > 20` | Performs a boolean AND on two expressions. |
+| `or` | `\|`, `\|\|` | `label: prod or size > 20` | Performs a boolean OR on two expressions. |
+| `>` | None | `size > 20` | Greater than. |
+| `<` | None | `size < 20` | Less than. |
+| `>=` | None | `size >= 20` | Greater than or equal to. |
+| `<=` | None | `size <= 20` | Less than or equal to. |
+| `!=` | None | `size != 1024` | Not equal to. |
+| `=` | None | `label = my-linode-1` | Equal to. |
+| `:` | `~` | `label: my-linode` | Contains. |
