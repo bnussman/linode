@@ -1,4 +1,4 @@
-import { getLinodeInstance, GetLinodeInstanceResponse, postLinodeInstance, postLinodeInstanceResponseSchema, postLkeCluster } from "../src";
+import { getLinodeInstance, GetLinodeInstanceResponse, postLkeCluster } from "../src";
 import { http, HttpResponse } from 'msw'
 import { server } from "./msw";
 import { zPostLinodeInstanceBody } from '../src';
