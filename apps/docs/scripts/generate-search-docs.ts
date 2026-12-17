@@ -139,6 +139,8 @@ description: Turn human-readable search queries into Linode API filters.
 
 \`@bnussman/linode-search\` parses human-readable search queries into filters accepted by the Linode API v4.
 
+Forked from https://github.com/linode/manager/tree/develop/packages/search
+
 ## Installation
 
 \`\`\`sh
