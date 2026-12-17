@@ -1,17 +1,21 @@
 ---
 title: Client
-description: SDK functions and runtime client exports.
+description: HTTP client functions and runtime client export.
 ---
 
-SDK functions and runtime client exports.
+`@bnussman/linode-api` provides a highly configurable `fetch`-based HTTP client for interacting with the Linode API.
 
-## Example
+
+## Usage
 
 ```ts twoslash
 import { getAccount } from '@bnussman/linode-api';
 
 const account = await getAccount();
+
+console.log(account);
 ```
+
 
 ## Authentication
 
@@ -56,6 +60,41 @@ client.interceptors.response.use((response) => {
   return response;
 });
 ```
+
+## Validation
+
+Runtime validation can be performed on request and response data using provided Zod schemas or your own schemas.
+
+```ts twoslash
+import { postLinodeInstance, zPostLinodeInstanceBody, postLinodeInstanceResponseSchema } from '@bnussman/linode-api'; 
+
+const linode = postLinodeInstance({
+  body: {
+    region: 'us-east',
+    type: 'g6-standard-1'
+  },
+  async requestValidator(data) {
+    return await zPostLinodeInstanceBody.parseAsync(data);
+  },
+  async responseValidator(data) {
+    return await postLinodeInstanceResponseSchema.parseAsync(data)
+  },
+});
+```
+
+## Further Configuration
+
+You can globally configure the client with `client.setConfig()`. You can also pass these options to individual requests, which will override the global configuration.
+
+```ts twoslash
+import { client } from '@bnussman/linode-api';
+
+const options = {};
+
+client.setConfig(options);
+```
+
+<auto-type-table path="../../../../../packages/api/dist/index.d.mts" name="Options" />
 
 ## Reference
 
