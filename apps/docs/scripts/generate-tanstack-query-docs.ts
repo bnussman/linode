@@ -138,9 +138,10 @@ async function generateSymbolSection(
 
   return `### \`${symbol.name}\`
 
-\`\`\`ts
+\`\`\`ts twoslash
 ${getExample(symbol.name, category, argument)}
-\`\`\`${sourceLink}`;
+\`\`\`
+`;
 }
 
 export async function generateTanStackQueryDocs(): Promise<void> {
