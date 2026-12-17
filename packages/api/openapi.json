@@ -12458,7 +12458,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -17410,7 +17411,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -21325,7 +21327,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -21569,7 +21572,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -23826,7 +23830,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -55100,7 +55105,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -65135,7 +65141,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -66369,7 +66376,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -66882,7 +66890,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -67579,7 +67588,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -69204,7 +69214,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -70751,7 +70762,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -71723,7 +71735,8 @@
           },
           "x-linode-cli-allowed-defaults": [
             "region"
-          ]
+          ],
+          "required": true
         },
         "responses": {
           "200": {
@@ -102645,7 +102658,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -103834,7 +103848,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -112694,7 +112709,8 @@
           },
           "x-linode-cli-allowed-defaults": [
             "region"
-          ]
+          ],
+          "required": true
         },
         "responses": {
           "200": {
@@ -125085,7 +125101,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -126093,7 +126110,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -148804,7 +148822,8 @@
                 "x-ref": "../examples/post-firewalls.json"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -155384,7 +155403,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -165566,7 +165586,8 @@
               }
             }
           },
-          "description": "Adds a new public IPv4 address to an existing Cloud NAT."
+          "description": "Adds a new public IPv4 address to an existing Cloud NAT.",
+          "required": true
         },
         "responses": {
           "200": {
@@ -188473,7 +188494,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -190101,7 +190123,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -190560,7 +190583,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -190749,7 +190773,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -199941,7 +199966,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -200193,7 +200219,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -204943,7 +204970,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -207062,7 +207090,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

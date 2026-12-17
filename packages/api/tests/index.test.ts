@@ -5,8 +5,45 @@ import { zPostLinodeInstanceBody } from '../src';
 import { describe, test, expect, expectTypeOf } from "bun:test";
 import { OpenAPIV3_1 } from "openapi-types";
 import { transformOperationDescriptions } from "../scripts/transform-operation-descriptions";
+import { requiredRequestBodiesTransform } from "../scripts/transform";
 
 describe("OpenAPI transformations", () => {
+  test("marks request bodies with required fields as required", () => {
+    const requestBody: {
+      required?: boolean;
+      content: {
+        "application/json": {
+          schema: {
+            required: string[];
+            properties: { label: { type: string } };
+          };
+        };
+      };
+    } = {
+      content: {
+        "application/json": {
+          schema: {
+            required: ["label"],
+            properties: { label: { type: "string" } },
+          },
+        },
+      },
+    };
+    const spec = {
+      paths: {
+        "/example": {
+          post: {
+            requestBody,
+          },
+        },
+      },
+    };
+
+    requiredRequestBodiesTransform({ spec });
+
+    expect(requestBody.required).toBe(true);
+  });
+
   test("removes CLI examples and quoted emojis from operation descriptions", () => {
     const spec: OpenAPIV3_1.Document = {
       openapi: "3.1.0",
@@ -41,6 +78,15 @@ describe("OpenAPI transformations", () => {
 });
 
 describe("TypeScript types", () => {
+  test("requires a body for postLkeCluster", () => {
+    if (false) {
+      // @ts-expect-error postLkeCluster requires a body
+      postLkeCluster();
+      // @ts-expect-error postLkeCluster body requires its fields
+      postLkeCluster({ body: {} });
+    }
+  });
+
   test("return type when fetching a Linode", async () => {
     const mockLinode = { id: 1, label: 'linode-1' } as GetLinodeInstanceResponse;
 

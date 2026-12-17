@@ -6285,7 +6285,7 @@ export type GetEntityTransfersResponses = {
 export type GetEntityTransfersResponse = GetEntityTransfersResponses[keyof GetEntityTransfersResponses];
 
 export type PostEntityTransferData = {
-    body?: {
+    body: {
         /**
          * A collection of the entities to include in this transfer request, separated by type.
          */
@@ -7942,7 +7942,7 @@ export type PostClientData = {
     /**
      * A third-party application registered to Akamai that users may log into with their Akamai Cloud account through our authentication server at [login.linode.com](https://login.linode.com).  Using an OAuth client, a third-party developer may be given access to some or all of a user's account to deploy their application.
      */
-    body?: {
+    body: {
         /**
          * __Read-only__ The OAuth Client ID.  This is used to identify the client, and is a publicly known value (it is not a secret).
          */
@@ -9281,7 +9281,7 @@ export type GetPaymentResponses = {
 export type GetPaymentResponse = GetPaymentResponses[keyof GetPaymentResponses];
 
 export type PostPromoCreditData = {
-    body?: {
+    body: {
         /**
          * The Promo Code.
          */
@@ -9472,7 +9472,7 @@ export type GetServiceTransfersResponses = {
 export type GetServiceTransfersResponse = GetServiceTransfersResponses[keyof GetServiceTransfersResponses];
 
 export type PostServiceTransferData = {
-    body?: {
+    body: {
         /**
          * A collection of the services to include in this transfer request, separated by type.
          */
@@ -10325,7 +10325,7 @@ export type PostUserData = {
     /**
      * A user on your account. Unrestricted users can log in and access information about your account, while restricted users may only access entities or perform actions they've been granted access to.
      */
-    body?: {
+    body: {
         /**
          * This user's email address. Akamai uses this address for account management communications.
          */
@@ -24115,7 +24115,7 @@ export type PostDomainResponses = {
 export type PostDomainResponse = PostDomainResponses[keyof PostDomainResponses];
 
 export type PostImportDomainData = {
-    body?: {
+    body: {
         /**
          * The domain to import.
          */
@@ -28119,7 +28119,7 @@ export type GetImagesResponses = {
 export type GetImagesResponse = GetImagesResponses[keyof GetImagesResponses];
 
 export type PostImageData = {
-    body?: {
+    body: {
         /**
          * Whether this image supports [cloud-init](https://www.linode.com/docs/guides/write-files-with-cloud-init/).
          */
@@ -28439,7 +28439,7 @@ export type GetSharegroupsResponses = {
 export type GetSharegroupsResponse = GetSharegroupsResponses[keyof GetSharegroupsResponses];
 
 export type PostSharegroupsData = {
-    body?: {
+    body: {
         /**
          * A detailed description of this share group.
          */
@@ -28640,7 +28640,7 @@ export type GetUserTokensResponses = {
 export type GetUserTokensResponse = GetUserTokensResponses[keyof GetUserTokensResponses];
 
 export type PostSharegroupTokensData = {
-    body?: {
+    body: {
         /**
          * The token's descriptive name.
          */
@@ -28869,7 +28869,7 @@ export type PutSharegroupTokenData = {
     /**
      * The membership token's details to update.
      */
-    body?: {
+    body: {
         /**
          * The descriptive name of the token.
          */
@@ -29627,7 +29627,7 @@ export type GetSharegroupImagesResponses = {
 export type GetSharegroupImagesResponse = GetSharegroupImagesResponses[keyof GetSharegroupImagesResponses];
 
 export type PostSharegroupImagesData = {
-    body?: {
+    body: {
         images: Array<{
             /**
              * The image's description within the share group.
@@ -30129,7 +30129,7 @@ export type GetSharegroupMembersResponses = {
 export type GetSharegroupMembersResponse = GetSharegroupMembersResponses[keyof GetSharegroupMembersResponses];
 
 export type PostSharegroupMembersData = {
-    body?: {
+    body: {
         /**
          * The share group member's descriptive name.
          */
@@ -30411,7 +30411,7 @@ export type PutSharegroupMemberTokenResponses = {
 export type PutSharegroupMemberTokenResponse = PutSharegroupMemberTokenResponses[keyof PutSharegroupMemberTokenResponses];
 
 export type PostUploadImageData = {
-    body?: {
+    body: {
         /**
          * Whether the uploaded Image supports cloud-init.
          */
@@ -44140,7 +44140,7 @@ export type GetLinodeIpResponses = {
 export type GetLinodeIpResponse = GetLinodeIpResponses[keyof GetLinodeIpResponses];
 
 export type PutLinodeIpData = {
-    body?: {
+    body: {
         /**
          * The reverse DNS assigned to this address. For public IPv4 addresses, this will be set to a default value provided by Linode if not explicitly set.
          */
@@ -44547,7 +44547,7 @@ export type GetLinodeNodeBalancersResponses = {
 export type GetLinodeNodeBalancersResponse = GetLinodeNodeBalancersResponses[keyof GetLinodeNodeBalancersResponses];
 
 export type PostResetLinodePasswordData = {
-    body?: {
+    body: {
         /**
          * The root user's password on this Linode. Linode passwords must meet a password strength score requirement that is calculated internally by the API. If the strength requirement is not met, you will receive a Password does not meet strength requirement error.
          */
@@ -47826,7 +47826,7 @@ export type GetLkeClustersResponses = {
 export type GetLkeClustersResponse = GetLkeClustersResponses[keyof GetLkeClustersResponses];
 
 export type PostLkeClusterData = {
-    body?: {
+    body: {
         /**
          * __Write-once__ Whether to install the Akamai App Platform during creation of the LKE cluster. You can only set this when creating a new cluster, not when modifying existing clusters.
          */
@@ -52900,7 +52900,7 @@ export type GetManagedCredentialsResponses = {
 export type GetManagedCredentialsResponse = GetManagedCredentialsResponses[keyof GetManagedCredentialsResponses];
 
 export type PostManagedCredentialData = {
-    body?: {
+    body: {
         /**
          * The unique label for this Credential. This is for display purposes only.
          */
@@ -53185,7 +53185,7 @@ export type PostManagedCredentialRevokeResponses = {
 export type PostManagedCredentialRevokeResponse = PostManagedCredentialRevokeResponses[keyof PostManagedCredentialRevokeResponses];
 
 export type PostManagedCredentialUsernamePasswordData = {
-    body?: {
+    body: {
         /**
          * The password to use when accessing the Managed Service.
          */
@@ -62460,7 +62460,7 @@ export type GetFirewallsResponses = {
 export type GetFirewallsResponse = GetFirewallsResponses[keyof GetFirewallsResponses];
 
 export type PostFirewallsData = {
-    body?: {
+    body: {
         /**
          * __Filterable__, __Read-only__ When this Firewall was created.
          */
@@ -65116,7 +65116,7 @@ export type PostFirewallDeviceData = {
     /**
      * The Linode, NodeBalancer, or Linode interface this firewall is assigned to.
      */
-    body?: {
+    body: {
         /**
          * The entity's ID.
          */
@@ -68866,7 +68866,7 @@ export type PostNatgatewayAddressData = {
     /**
      * The public IPv4 address assigned to the NAT Gateway.
      */
-    body?: {
+    body: {
         /**
          * A public IPv4 address routed through this NAT Gateway. The address must be reserved on your account, not currently in use, and located in the same region as the VPC.
          */
@@ -77896,7 +77896,7 @@ export type GetObjectStorageBucketsResponses = {
 export type GetObjectStorageBucketsResponse = GetObjectStorageBucketsResponses[keyof GetObjectStorageBucketsResponses];
 
 export type PostObjectStorageBucketData = {
-    body?: {
+    body: {
         /**
          * The S3 predefined collection of grantees and permissions set for the bucket, also referred to as a [Canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#canned-acl).
          */
@@ -78536,7 +78536,7 @@ export type GetObjectStorageBucketAclResponses = {
 export type GetObjectStorageBucketAclResponse = GetObjectStorageBucketAclResponses[keyof GetObjectStorageBucketAclResponses];
 
 export type PutObjectStorageBucketAclData = {
-    body?: {
+    body: {
         /**
          * The S3 predefined collection of grantees and permissions set for the bucket, also referred to as a [Canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#canned-acl).
          */
@@ -78702,7 +78702,7 @@ export type GetObjectStorageBucketContentResponses = {
 export type GetObjectStorageBucketContentResponse = GetObjectStorageBucketContentResponses[keyof GetObjectStorageBucketContentResponses];
 
 export type PostObjectStorageObjectUrlData = {
-    body?: {
+    body: {
         /**
          * The expected `Content-type` header of the request this signed URL will be valid for.  If provided, the `Content-type` header _must_ be sent with the request when this URL is used, and _must_ be the same as it was when the signed URL was created. Required for all methods _except_ `GET` or `DELETE`.
          */
@@ -78894,7 +78894,7 @@ export type PostObjectStorageSslData = {
     /**
      * Upload a TLS/SSL certificate and private key to be served when you visit your Object Storage bucket via HTTPS.
      */
-    body?: {
+    body: {
         /**
          * Your Base64-encoded and PEM formatted SSL certificate. Include line breaks as `\n` in the string for requests, but not when using the Linode CLI.
          */
@@ -82464,7 +82464,7 @@ export type DeleteProfilePhoneNumberResponses = {
 export type DeleteProfilePhoneNumberResponse = DeleteProfilePhoneNumberResponses[keyof DeleteProfilePhoneNumberResponses];
 
 export type PostProfilePhoneNumberData = {
-    body?: {
+    body: {
         /**
          * The two-letter [ISO 3166](https://www.iso.org/iso-3166-country-codes.html) country code for the phone number.
          */
@@ -82514,7 +82514,7 @@ export type PostProfilePhoneNumberResponses = {
 export type PostProfilePhoneNumberResponse = PostProfilePhoneNumberResponses[keyof PostProfilePhoneNumberResponses];
 
 export type PostProfilePhoneNumberVerifyData = {
-    body?: {
+    body: {
         /**
          * The one-time code received via SMS message after running the [Send a phone number verification code](https://techdocs.akamai.com/linode-api/reference/post-profile-phone-number) operation.
          */
@@ -84314,7 +84314,7 @@ export type PostTicketData = {
     /**
      * An object representing a created support ticket that contains a question or issue and request for help from the Linode support team.
      */
-    body?: {
+    body: {
         /**
          * The name of an Object Storage bucket entity for this ticket. Run the [List Object Storage buckets](https://techdocs.akamai.com/linode-api/reference/get-object-storage-buckets) operation and store the `label` for the target bucket. You also need to provide the specific `region` where the bucket is located.
          */
@@ -85017,7 +85017,7 @@ export type GetTagsResponses = {
 export type GetTagsResponse = GetTagsResponses[keyof GetTagsResponses];
 
 export type PostTagData = {
-    body?: {
+    body: {
         /**
          * The `id` values for the domains where you want to apply the tag. You need `read_write` access to each domain. If you don't, the API won't create the tag and you'll receive an error. You can run the [List domains](https://techdocs.akamai.com/linode-api/reference/get-domains) operation to store the `id` for desired domains and to review any `tags` currently applied.
          */

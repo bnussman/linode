@@ -1,5 +1,8 @@
 import { OpenAPIV3_1 } from "openapi-types";
-import { propertiesRequiredByDefaultTransform } from "./transform";
+import {
+  propertiesRequiredByDefaultTransform,
+  requiredRequestBodiesTransform,
+} from "./transform";
 import { fixNulls } from "./transform-2";
 import { moveApiVersionToServerUrl } from "./transform-3";
 import { removeBrokenSchemas } from "./transform-4";
@@ -12,6 +15,7 @@ const response = await fetch(OPEN_API_SPEC_URL);
 const spec = await response.json() as OpenAPIV3_1.Document;
 
 propertiesRequiredByDefaultTransform({ spec });
+requiredRequestBodiesTransform({ spec });
 fixNulls({ spec });
 moveApiVersionToServerUrl({ spec });
 removeBrokenSchemas({ spec });

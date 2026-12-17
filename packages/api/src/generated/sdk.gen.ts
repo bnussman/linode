@@ -463,14 +463,14 @@ export const getEntityTransfers = <ThrowOnError extends boolean = true>(options?
  *
  * @deprecated
  */
-export const postEntityTransfer = <ThrowOnError extends boolean = true>(options?: Options<PostEntityTransferData, ThrowOnError>) => (options?.client ?? client).post<PostEntityTransferResponses, PostEntityTransferErrors, ThrowOnError, 'data'>({
+export const postEntityTransfer = <ThrowOnError extends boolean = true>(options: Options<PostEntityTransferData, ThrowOnError>) => (options.client ?? client).post<PostEntityTransferResponses, PostEntityTransferErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'account/entity-transfers',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -837,14 +837,14 @@ export const getClients = <ThrowOnError extends boolean = true>(options?: Option
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postClient = <ThrowOnError extends boolean = true>(options?: Options<PostClientData, ThrowOnError>) => (options?.client ?? client).post<PostClientResponses, PostClientErrors, ThrowOnError, 'data'>({
+export const postClient = <ThrowOnError extends boolean = true>(options: Options<PostClientData, ThrowOnError>) => (options.client ?? client).post<PostClientResponses, PostClientErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'account/oauth-clients',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -1316,14 +1316,14 @@ export const getPayment = <ThrowOnError extends boolean = true>(options: Options
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postPromoCredit = <ThrowOnError extends boolean = true>(options?: Options<PostPromoCreditData, ThrowOnError>) => (options?.client ?? client).post<PostPromoCreditResponses, PostPromoCreditErrors, ThrowOnError, 'data'>({
+export const postPromoCredit = <ThrowOnError extends boolean = true>(options: Options<PostPromoCreditData, ThrowOnError>) => (options.client ?? client).post<PostPromoCreditResponses, PostPromoCreditErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'account/promo-codes',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -1408,14 +1408,14 @@ export const getServiceTransfers = <ThrowOnError extends boolean = true>(options
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postServiceTransfer = <ThrowOnError extends boolean = true>(options?: Options<PostServiceTransferData, ThrowOnError>) => (options?.client ?? client).post<PostServiceTransferResponses, PostServiceTransferErrors, ThrowOnError, 'data'>({
+export const postServiceTransfer = <ThrowOnError extends boolean = true>(options: Options<PostServiceTransferData, ThrowOnError>) => (options.client ?? client).post<PostServiceTransferResponses, PostServiceTransferErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'account/service-transfers',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -1762,14 +1762,14 @@ export const getUsers = <ThrowOnError extends boolean = true>(options?: Options<
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postUser = <ThrowOnError extends boolean = true>(options?: Options<PostUserData, ThrowOnError>) => (options?.client ?? client).post<PostUserResponses, PostUserErrors, ThrowOnError, 'data'>({
+export const postUser = <ThrowOnError extends boolean = true>(options: Options<PostUserData, ThrowOnError>) => (options.client ?? client).post<PostUserResponses, PostUserErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'account/users',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -3415,14 +3415,14 @@ export const postDomain = <ThrowOnError extends boolean = true>(options: Options
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postImportDomain = <ThrowOnError extends boolean = true>(options?: Options<PostImportDomainData, ThrowOnError>) => (options?.client ?? client).post<PostImportDomainResponses, PostImportDomainErrors, ThrowOnError, 'data'>({
+export const postImportDomain = <ThrowOnError extends boolean = true>(options: Options<PostImportDomainData, ThrowOnError>) => (options.client ?? client).post<PostImportDomainResponses, PostImportDomainErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'domains/import',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -4387,14 +4387,14 @@ export const getImages = <ThrowOnError extends boolean = true>(options?: Options
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postImage = <ThrowOnError extends boolean = true>(options?: Options<PostImageData, ThrowOnError>) => (options?.client ?? client).post<PostImageResponses, PostImageErrors, ThrowOnError, 'data'>({
+export const postImage = <ThrowOnError extends boolean = true>(options: Options<PostImageData, ThrowOnError>) => (options.client ?? client).post<PostImageResponses, PostImageErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'images',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -4457,14 +4457,14 @@ export const getSharegroups = <ThrowOnError extends boolean = true>(options?: Op
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postSharegroups = <ThrowOnError extends boolean = true>(options?: Options<PostSharegroupsData, ThrowOnError>) => (options?.client ?? client).post<PostSharegroupsResponses, PostSharegroupsErrors, ThrowOnError, 'data'>({
+export const postSharegroups = <ThrowOnError extends boolean = true>(options: Options<PostSharegroupsData, ThrowOnError>) => (options.client ?? client).post<PostSharegroupsResponses, PostSharegroupsErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'images/sharegroups',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -4519,14 +4519,14 @@ export const getUserTokens = <ThrowOnError extends boolean = true>(options?: Opt
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postSharegroupTokens = <ThrowOnError extends boolean = true>(options?: Options<PostSharegroupTokensData, ThrowOnError>) => (options?.client ?? client).post<PostSharegroupTokensResponses, PostSharegroupTokensErrors, ThrowOnError, 'data'>({
+export const postSharegroupTokens = <ThrowOnError extends boolean = true>(options: Options<PostSharegroupTokensData, ThrowOnError>) => (options.client ?? client).post<PostSharegroupTokensResponses, PostSharegroupTokensErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'images/sharegroups/tokens',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -5083,14 +5083,14 @@ export const putSharegroupMemberToken = <ThrowOnError extends boolean = true>(op
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postUploadImage = <ThrowOnError extends boolean = true>(options?: Options<PostUploadImageData, ThrowOnError>) => (options?.client ?? client).post<PostUploadImageResponses, PostUploadImageErrors, ThrowOnError, 'data'>({
+export const postUploadImage = <ThrowOnError extends boolean = true>(options: Options<PostUploadImageData, ThrowOnError>) => (options.client ?? client).post<PostUploadImageResponses, PostUploadImageErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'images/upload',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -7581,14 +7581,14 @@ export const getLkeClusters = <ThrowOnError extends boolean = true>(options?: Op
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postLkeCluster = <ThrowOnError extends boolean = true>(options?: Options<PostLkeClusterData, ThrowOnError>) => (options?.client ?? client).post<PostLkeClusterResponses, PostLkeClusterErrors, ThrowOnError, 'data'>({
+export const postLkeCluster = <ThrowOnError extends boolean = true>(options: Options<PostLkeClusterData, ThrowOnError>) => (options.client ?? client).post<PostLkeClusterResponses, PostLkeClusterErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'lke/clusters',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -8884,14 +8884,14 @@ export const getManagedCredentials = <ThrowOnError extends boolean = true>(optio
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postManagedCredential = <ThrowOnError extends boolean = true>(options?: Options<PostManagedCredentialData, ThrowOnError>) => (options?.client ?? client).post<PostManagedCredentialResponses, PostManagedCredentialErrors, ThrowOnError, 'data'>({
+export const postManagedCredential = <ThrowOnError extends boolean = true>(options: Options<PostManagedCredentialData, ThrowOnError>) => (options.client ?? client).post<PostManagedCredentialResponses, PostManagedCredentialErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'managed/credentials',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -10423,14 +10423,14 @@ export const getFirewalls = <ThrowOnError extends boolean = true>(options?: Opti
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postFirewalls = <ThrowOnError extends boolean = true>(options?: Options<PostFirewallsData, ThrowOnError>) => (options?.client ?? client).post<PostFirewallsResponses, PostFirewallsErrors, ThrowOnError, 'data'>({
+export const postFirewalls = <ThrowOnError extends boolean = true>(options: Options<PostFirewallsData, ThrowOnError>) => (options.client ?? client).post<PostFirewallsResponses, PostFirewallsErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'networking/firewalls',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -12871,14 +12871,14 @@ export const getObjectStorageBuckets = <ThrowOnError extends boolean = true>(opt
  *
  * - Scopes: `object_storage:read_write`
  */
-export const postObjectStorageBucket = <ThrowOnError extends boolean = true>(options?: Options<PostObjectStorageBucketData, ThrowOnError>) => (options?.client ?? client).post<PostObjectStorageBucketResponses, PostObjectStorageBucketErrors, ThrowOnError, 'data'>({
+export const postObjectStorageBucket = <ThrowOnError extends boolean = true>(options: Options<PostObjectStorageBucketData, ThrowOnError>) => (options.client ?? client).post<PostObjectStorageBucketResponses, PostObjectStorageBucketErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'object-storage/buckets',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -14221,14 +14221,14 @@ export const deleteProfilePhoneNumber = <ThrowOnError extends boolean = true>(op
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postProfilePhoneNumber = <ThrowOnError extends boolean = true>(options?: Options<PostProfilePhoneNumberData, ThrowOnError>) => (options?.client ?? client).post<PostProfilePhoneNumberResponses, PostProfilePhoneNumberErrors, ThrowOnError, 'data'>({
+export const postProfilePhoneNumber = <ThrowOnError extends boolean = true>(options: Options<PostProfilePhoneNumberData, ThrowOnError>) => (options.client ?? client).post<PostProfilePhoneNumberResponses, PostProfilePhoneNumberErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'profile/phone-number',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -14256,14 +14256,14 @@ export const postProfilePhoneNumber = <ThrowOnError extends boolean = true>(opti
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postProfilePhoneNumberVerify = <ThrowOnError extends boolean = true>(options?: Options<PostProfilePhoneNumberVerifyData, ThrowOnError>) => (options?.client ?? client).post<PostProfilePhoneNumberVerifyResponses, PostProfilePhoneNumberVerifyErrors, ThrowOnError, 'data'>({
+export const postProfilePhoneNumberVerify = <ThrowOnError extends boolean = true>(options: Options<PostProfilePhoneNumberVerifyData, ThrowOnError>) => (options.client ?? client).post<PostProfilePhoneNumberVerifyResponses, PostProfilePhoneNumberVerifyErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'profile/phone-number/verify',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -14853,14 +14853,14 @@ export const getTickets = <ThrowOnError extends boolean = true>(options?: Option
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postTicket = <ThrowOnError extends boolean = true>(options?: Options<PostTicketData, ThrowOnError>) => (options?.client ?? client).post<PostTicketResponses, PostTicketErrors, ThrowOnError, 'data'>({
+export const postTicket = <ThrowOnError extends boolean = true>(options: Options<PostTicketData, ThrowOnError>) => (options.client ?? client).post<PostTicketResponses, PostTicketErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'support/tickets',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
@@ -15031,14 +15031,14 @@ export const getTags = <ThrowOnError extends boolean = true>(options?: Options<G
  *
  * [Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
  */
-export const postTag = <ThrowOnError extends boolean = true>(options?: Options<PostTagData, ThrowOnError>) => (options?.client ?? client).post<PostTagResponses, PostTagErrors, ThrowOnError, 'data'>({
+export const postTag = <ThrowOnError extends boolean = true>(options: Options<PostTagData, ThrowOnError>) => (options.client ?? client).post<PostTagResponses, PostTagErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: 'tags',
     ...options,
     headers: {
         'Content-Type': 'application/json',
-        ...options?.headers
+        ...options.headers
     }
 });
 
