@@ -2,6 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as ts from 'typescript/async';
+import { getExampleArgument } from './example-values';
 
 interface SymbolSource {
   file: string;
@@ -27,7 +28,6 @@ const typeFlags =
   ts.SymbolFlags.Enum |
   ts.SymbolFlags.Interface |
   ts.SymbolFlags.TypeAlias;
-
 async function getSymbolSource(
   symbol: ts.Symbol,
   project: ts.Project,
@@ -40,28 +40,6 @@ async function getSymbolSource(
     file: relative(repositoryRoot, sourceFile.fileName),
     line: sourceFile.getLineAndCharacterOfPosition(declaration.pos).line + 1,
   };
-}
-
-async function getSymbolDescription(
-  symbol: ts.Symbol,
-  checker: ts.Checker,
-): Promise<string> {
-  return (await symbol.getDocumentationComment(checker))
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('{', '&#123;')
-    .replaceAll('}', '&#125;');
-}
-
-function getSymbolKind(symbol: ts.Symbol): string {
-  if (symbol.flags & ts.SymbolFlags.Function) return 'Function';
-  if (symbol.flags & ts.SymbolFlags.Class) return 'Class';
-  if (symbol.flags & ts.SymbolFlags.Interface) return 'Interface';
-  if (symbol.flags & ts.SymbolFlags.TypeAlias) return 'Type';
-  if (symbol.flags & ts.SymbolFlags.Enum) return 'Enum';
-  if (symbol.flags & ts.SymbolFlags.Variable) return 'Variable';
-  return 'Export';
 }
 
 function getCategory(symbol: ts.Symbol): TanStackQueryCategory | undefined {
@@ -80,53 +58,49 @@ function getCategory(symbol: ts.Symbol): TanStackQueryCategory | undefined {
   return undefined;
 }
 
-async function formatTypeSignature(
-  api: ts.API,
-  signature: string,
-): Promise<string> {
-  const sourceFile = await api.createSourceFile(
-    'api-reference.ts',
-    `type __Doc = ${signature};`,
-    { scriptKind: ts.ScriptKind.TS },
-  );
-  let formatted: string;
+function getExample(
+  symbolName: string,
+  category: TanStackQueryCategory,
+  argument: string,
+): string {
+  if (category === 'query-options') {
+    const hook = symbolName.endsWith('InfiniteOptions')
+      ? 'useInfiniteQuery'
+      : 'useQuery';
+    return `import { ${hook} } from '@tanstack/react-query';
+import { ${symbolName} } from '@bnussman/linode-api';
 
-  try {
-    formatted = (await api.printer.printFile(sourceFile.sourceFile))
-      .replace(/^type __Doc =\s*/, '')
-      .replace(/;\s*$/, '')
-      .trim();
-  } finally {
-    await sourceFile.dispose();
+const { data, error } = ${hook}(${symbolName}(${argument}));`;
   }
 
-  return formatted.replaceAll('```', '~~~');
+  if (category === 'mutation-options') {
+    return `import { useMutation } from '@tanstack/react-query';
+import { ${symbolName} } from '@bnussman/linode-api';
+
+const mutation = useMutation(${symbolName}(${argument}));`;
+  }
+
+  return `import { QueryClient } from '@tanstack/react-query';
+import { ${symbolName} } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+await queryClient.invalidateQueries({
+  queryKey: ${symbolName}(${argument}),
+});`;
 }
 
 async function generateSymbolSection(
   symbol: ts.Symbol,
   checker: ts.Checker,
   project: ts.Project,
-  api: ts.API,
+  category: TanStackQueryCategory,
 ): Promise<string> {
   const declaration = await symbol.declarations[0]?.resolve(project);
-  const type =
-    symbol.flags & typeFlags
-      ? await checker.getDeclaredTypeOfSymbol(symbol)
-      : declaration
-        ? await checker.getTypeOfSymbolAtLocation(symbol, declaration)
-        : await checker.getTypeOfSymbol(symbol);
-  const signature = await formatTypeSignature(
-    api,
-    await checker.typeToString(
-      type,
-      declaration,
-      ts.TypeFormatFlags.NoTruncation |
-        ts.TypeFormatFlags.InTypeAlias |
-        ts.TypeFormatFlags.UseFullyQualifiedType,
-    ),
-  );
-  const description = await getSymbolDescription(symbol, checker);
+  const type = declaration
+    ? await checker.getTypeOfSymbolAtLocation(symbol, declaration)
+    : await checker.getTypeOfSymbol(symbol);
+  const argument = await getExampleArgument(type, checker, project);
   const source = await getSymbolSource(symbol, project);
   const sourceLink = source
     ? `\n\n_Source: [${source.file}:${source.line}](https://github.com/bnussman/linode/blob/main/${source.file}#L${source.line})_`
@@ -134,10 +108,8 @@ async function generateSymbolSection(
 
   return `### \`${symbol.name}\`
 
-**${getSymbolKind(symbol)}**
-
-${description ? `${description}\n\n` : ''}\`\`\`ts
-${signature}
+\`\`\`ts
+${getExample(symbol.name, category, argument)}
 \`\`\`${sourceLink}`;
 }
 
@@ -205,7 +177,7 @@ export async function generateTanStackQueryDocs(): Promise<void> {
     for (const category of categories) {
       const sections = await Promise.all(
         (groupedSymbols.get(category) ?? []).map((symbol) =>
-          generateSymbolSection(symbol, checker, project, api),
+          generateSymbolSection(symbol, checker, project, category),
         ),
       );
       await writeFile(

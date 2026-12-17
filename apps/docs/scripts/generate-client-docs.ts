@@ -1,15 +1,13 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SyntaxKind, type ParameterDeclaration } from 'typescript/ast';
 import * as ts from 'typescript/async';
+import { getExampleArgument } from './example-values';
 
 interface SymbolSource {
   file: string;
   line: number;
 }
-
-const exampleInputNames = ['path', 'query', 'body'] as const;
 
 const docsRoot = fileURLToPath(new URL('../', import.meta.url));
 const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
@@ -46,128 +44,18 @@ async function getSymbolDescription(
     .replaceAll('}', '&#125;');
 }
 
-function formatPropertyName(name: string): string {
-  return /^[$A-Z_a-z][$\w]*$/.test(name) ? name : JSON.stringify(name);
-}
-
-async function getExampleValue(
-  type: ts.Type,
-  checker: ts.Checker,
-  depth = 0,
-  indent = 0,
-): Promise<string> {
-  if (depth >= 5 || type.flags & (ts.TypeFlags.Any | ts.TypeFlags.Unknown)) {
-    return '{}';
-  }
-  if (type.flags & ts.TypeFlags.StringLike) {
-    return JSON.stringify(
-      type.isStringLiteralType() ? type.value : 'example',
-    );
-  }
-  if (type.flags & ts.TypeFlags.NumberLike) {
-    return type.isNumberLiteralType() ? String(type.value) : '1';
-  }
-  if (type.flags & ts.TypeFlags.BooleanLike) {
-    return type.isBooleanLiteralType() ? String(type.value) : 'true';
-  }
-  if (type.flags & ts.TypeFlags.BigIntLike) return '1n';
-  const typeName = (await type.getSymbol())?.name;
-  if (typeName === 'Blob') return 'new Blob()';
-  if (typeName === 'File') return 'new File([], "example.png")';
-  if (type.isUnionType()) {
-    const candidates = (await type.getTypes()).filter(
-      (candidate) =>
-        !(candidate.flags & (ts.TypeFlags.Null | ts.TypeFlags.Undefined)),
-    );
-    const candidate = candidates[0];
-    return candidate
-      ? getExampleValue(candidate, checker, depth + 1, indent)
-      : 'undefined';
-  }
-  if (
-    (await checker.isArrayType(type)) ||
-    (await checker.isArrayLikeType(type)) ||
-    (await checker.isTupleType(type))
-  ) {
-    return '[]';
-  }
-
-  const properties = await checker.getPropertiesOfType(type);
-  const values: string[] = [];
-  for (const property of properties) {
-    if (property.flags & ts.SymbolFlags.Optional) continue;
-
-    const propertyType = await checker.getTypeOfPropertyOfType(
-      type,
-      property.name,
-    );
-    if (!propertyType) continue;
-    if (propertyType.flags & ts.TypeFlags.Never) continue;
-    const value = await getExampleValue(
-      propertyType,
-      checker,
-      depth + 1,
-      indent + 1,
-    );
-    values.push(
-      `${'  '.repeat(indent + 1)}${formatPropertyName(property.name)}: ${value}`,
-    );
-  }
-
-  return values.length
-    ? `{\n${values.join(',\n')}\n${'  '.repeat(indent)}}`
-    : '{}';
-}
-
 async function generateFunctionExample(
   symbol: ts.Symbol,
   type: ts.Type,
   checker: ts.Checker,
   project: ts.Project,
 ): Promise<string | undefined> {
+  const argument = await getExampleArgument(type, checker, project);
   const [signature] = await checker.getSignaturesOfType(
     type,
     ts.SignatureKind.Call,
   );
-  const [parameter] = signature ? await signature.getParameters() : [];
   if (!signature) return undefined;
-
-  const inputs: string[] = [];
-
-  if (parameter) {
-    const parameterType = await checker.getParameterType(signature, 0);
-    const properties = await checker.getPropertiesOfType(parameterType);
-
-    for (const name of exampleInputNames) {
-      const property = properties.find((candidate) => candidate.name === name);
-      if (!property || property.flags & ts.SymbolFlags.Optional) continue;
-
-      const propertyType = await checker.getTypeOfPropertyOfType(
-        parameterType,
-        name,
-      );
-      if (!propertyType) continue;
-      if (propertyType.flags & ts.TypeFlags.Never) continue;
-      inputs.push(
-        `  ${name}: ${await getExampleValue(propertyType, checker, 0, 1)}`,
-      );
-    }
-  }
-
-  const parameterDeclaration = await parameter?.valueDeclaration?.resolve(
-    project,
-  );
-  const parameterIsOptional =
-    parameterDeclaration?.kind === SyntaxKind.Parameter
-      ? await checker.isOptionalParameter(
-          parameterDeclaration as ParameterDeclaration,
-        )
-      : Boolean(parameter?.flags & ts.SymbolFlags.Optional);
-  const argument = inputs.length
-    ? `{\n${inputs.join(',\n')}\n}`
-    : !parameter || parameterIsOptional
-      ? ''
-      : '{}';
 
   return `import { ${symbol.name} } from "@bnussman/linode-api";\n\nconst data = ${symbol.name}(${argument});\n\nconsole.log(data);`;
 }

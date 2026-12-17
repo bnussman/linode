@@ -5,7 +5,7 @@ description: Query key factories for identifying API queries.
 
 Query key factories for identifying API queries.
 
-## Example
+## Usage
 
 ```ts twoslash
 import { QueryClient } from '@tanstack/react-query';
@@ -13,7 +13,7 @@ import { getAccountQueryKey } from '@bnussman/linode-api';
 
 const queryClient = new QueryClient();
 
-await queryClient.invalidateQueries({
+queryClient.invalidateQueries({
   queryKey: getAccountQueryKey(),
 });
 ```

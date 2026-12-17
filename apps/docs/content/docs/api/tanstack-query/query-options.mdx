@@ -5,13 +5,13 @@ description: Query options for use with TanStack Query.
 
 Query options for use with TanStack Query.
 
-## Example
+## Usage
 
 ```ts twoslash
 import { useQuery } from '@tanstack/react-query';
-import { getAccountOptions } from '@bnussman/linode-api';
+import { getProfileOptions } from '@bnussman/linode-api';
 
-const accountQuery = useQuery(getAccountOptions());
+const { data, error, isLoading } = useQuery(getProfileOptions());
 ```
 
 ## Reference

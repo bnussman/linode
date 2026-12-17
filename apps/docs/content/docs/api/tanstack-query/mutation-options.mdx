@@ -5,17 +5,17 @@ description: Mutation options for API operations.
 
 Mutation options for API operations.
 
-## Example
+## Usage
 
 ```ts twoslash
 import { useMutation } from '@tanstack/react-query';
-import { putAccountMutation } from '@bnussman/linode-api';
+import { putProfileMutation } from '@bnussman/linode-api';
 
-const accountMutation = useMutation(putAccountMutation());
+const mutation = useMutation(putProfileMutation());
 
-accountMutation.mutate({
+mutation.mutate({
   body: {
-    company: 'Acme',
+    email: 'example@linode.com'
   },
 });
 ```
