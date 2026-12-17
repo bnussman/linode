@@ -42,19 +42,8 @@ async function getSymbolDescription(
   return (await symbol.getDocumentationComment(checker))
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
     .replaceAll('{', '&#123;')
     .replaceAll('}', '&#125;');
-}
-
-function getSymbolKind(symbol: ts.Symbol): string {
-  if (symbol.flags & ts.SymbolFlags.Function) return 'Function';
-  if (symbol.flags & ts.SymbolFlags.Class) return 'Class';
-  if (symbol.flags & ts.SymbolFlags.Interface) return 'Interface';
-  if (symbol.flags & ts.SymbolFlags.TypeAlias) return 'Type';
-  if (symbol.flags & ts.SymbolFlags.Enum) return 'Enum';
-  if (symbol.flags & ts.SymbolFlags.Variable) return 'Variable';
-  return 'Export';
 }
 
 function formatPropertyName(name: string): string {
@@ -183,34 +172,10 @@ async function generateFunctionExample(
   return `import { ${symbol.name} } from "@bnussman/linode-api";\n\nconst data = ${symbol.name}(${argument});\n\nconsole.log(data);`;
 }
 
-async function formatTypeSignature(
-  api: ts.API,
-  signature: string,
-): Promise<string> {
-  const sourceFile = await api.createSourceFile(
-    'api-reference.ts',
-    `type __Doc = ${signature};`,
-    { scriptKind: ts.ScriptKind.TS },
-  );
-  let formatted: string;
-
-  try {
-    formatted = (await api.printer.printFile(sourceFile.sourceFile))
-      .replace(/^type __Doc =\s*/, '')
-      .replace(/;\s*$/, '')
-      .trim();
-  } finally {
-    await sourceFile.dispose();
-  }
-
-  return formatted.replaceAll('```', '~~~');
-}
-
 async function generateSymbolSection(
   symbol: ts.Symbol,
   checker: ts.Checker,
   project: ts.Project,
-  api: ts.API,
 ): Promise<string> {
   const declaration = await symbol.declarations[0]?.resolve(project);
   const type =
@@ -219,16 +184,6 @@ async function generateSymbolSection(
       : declaration
         ? await checker.getTypeOfSymbolAtLocation(symbol, declaration)
         : await checker.getTypeOfSymbol(symbol);
-  const signature = await formatTypeSignature(
-    api,
-    await checker.typeToString(
-      type,
-      declaration,
-      ts.TypeFormatFlags.NoTruncation |
-        ts.TypeFormatFlags.InTypeAlias |
-        ts.TypeFormatFlags.UseFullyQualifiedType,
-    ),
-  );
   const example = await generateFunctionExample(
     symbol,
     type,
@@ -238,16 +193,17 @@ async function generateSymbolSection(
   const description = await getSymbolDescription(symbol, checker);
   const source = await getSymbolSource(symbol, project);
   const sourceLink = source
-    ? `\n\n_Source: [${source.file}:${source.line}](https://github.com/bnussman/linode/blob/main/${source.file}#L${source.line})_`
+    ? `_Source: [${source.file}:${source.line}](https://github.com/bnussman/linode/blob/main/${source.file}#L${source.line})_`
     : '';
 
   return `### \`${symbol.name}\`
 
-**${getSymbolKind(symbol)}**
+${description ? `${description}\n\n` : ''}
 
-${description ? `${description}\n\n` : ''}\`\`\`ts
-${signature}
-\`\`\`${sourceLink}${example ? `\n\n**Example**\n\n\`\`\`ts twoslash\n${example}\n\`\`\`` : ''}`;
+${example ? `\`\`\`ts twoslash\n${example}\n\`\`\`` : ''}
+
+${sourceLink}
+`;
 }
 
 export async function generateClientDocs(): Promise<void> {
@@ -308,7 +264,7 @@ export async function generateClientDocs(): Promise<void> {
 
     const sections = await Promise.all(
       symbols.map((symbol) =>
-        generateSymbolSection(symbol, checker, project, api),
+        generateSymbolSection(symbol, checker, project),
       ),
     );
 

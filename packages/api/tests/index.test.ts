@@ -1,4 +1,4 @@
-import { getLinodeInstance, GetLinodeInstanceResponse } from "../src";
+import { deleteAlertDefinition, getLinodeInstance, GetLinodeInstanceResponse } from "../src";
 import { http, HttpResponse } from 'msw'
 import { server } from "./msw";
 import { zPostLinodeInstanceBody } from '../src';
