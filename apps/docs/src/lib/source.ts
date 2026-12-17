@@ -9,6 +9,8 @@ const openapiLabelPlugin: LoaderPlugin = {
     folder(node, folderPath) {
       if (folderPath === 'openapi') {
         node.name = 'OpenAPI';
+      } else if (folderPath.startsWith('openapi/')) {
+        node.name = getOpenAPIGroup(folderPath.slice('openapi/'.length));
       }
 
       return node;
@@ -29,9 +31,7 @@ function getOpenAPIGroup(path: string) {
     case 'account':
     case 'betas':
     case 'entities':
-    case 'iam':
     case 'maintenance':
-    case 'profile':
       return 'Account';
     case 'databases':
       return 'Databases';
@@ -39,14 +39,21 @@ function getOpenAPIGroup(path: string) {
       return 'Domains';
     case 'images':
       return 'Images';
+    case 'iam':
+      return 'IAM';
+    case 'linodes':
+      return 'Linodes';
+    case 'kubernetes':
     case 'lke':
       return 'Kubernetes';
+    case 'resource-locks':
     case 'locks':
       return 'Resource Locks';
     case 'longview':
       return 'Longview';
     case 'managed':
       return 'Managed';
+    case 'monitoring':
     case 'monitor':
       return 'Monitoring';
     case 'network-transfer':
@@ -57,15 +64,21 @@ function getOpenAPIGroup(path: string) {
     case 'object-storage':
       return 'Object Storage';
     case 'placement':
+    case 'placement-groups':
       return 'Placement Groups';
+    case 'profile':
+      return 'Profile';
     case 'regions':
       return 'Regions';
     case 'support':
       return 'Support';
+    case 'stackscripts':
+      return 'StackScripts';
     case 'tags':
       return 'Tags';
     case 'volumes':
       return 'Volumes';
+    case 'vpc':
     case 'vpcs':
       return 'VPC';
     default:
