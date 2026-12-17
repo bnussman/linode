@@ -89,8 +89,6 @@ async function generateSymbolSection(
 ${description ? `${description}\n\n` : ''}
 
 ${example ? `\`\`\`ts twoslash\n${example}\n\`\`\`` : ''}
-
-${sourceLink}
 `;
 }
 
