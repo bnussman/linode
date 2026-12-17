@@ -1,0 +1,293 @@
+---
+title: Longview
+description: Zod schemas for Longview API operations.
+---
+
+### `deleteLongviewClientResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16450](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16450)_
+
+### `getLongviewClientResponseSchema`
+
+A Longview client is a single monitor set up to track statistics for one of your servers.
+
+```ts
+z.ZodObject<{
+    api_key: z.ZodReadonly<z.ZodString>;
+    apps: z.ZodReadonly<z.ZodObject<{
+        apache: z.ZodReadonly<z.ZodBoolean>;
+        mysql: z.ZodReadonly<z.ZodBoolean>;
+        nginx: z.ZodReadonly<z.ZodBoolean>;
+    }, z.core.$strip>>;
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    id: z.ZodReadonly<z.ZodInt>;
+    install_code: z.ZodReadonly<z.ZodString>;
+    label: z.ZodString;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16459](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16459)_
+
+### `getLongviewClientsResponseSchema`
+
+A paginated list of Longview Clients.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        api_key: z.ZodReadonly<z.ZodString>;
+        apps: z.ZodReadonly<z.ZodObject<{
+            apache: z.ZodReadonly<z.ZodBoolean>;
+            mysql: z.ZodReadonly<z.ZodBoolean>;
+            nginx: z.ZodReadonly<z.ZodBoolean>;
+        }, z.core.$strip>>;
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        id: z.ZodReadonly<z.ZodInt>;
+        install_code: z.ZodReadonly<z.ZodString>;
+        label: z.ZodString;
+        updated: z.ZodReadonly<z.ZodISODateTime>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16390](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16390)_
+
+### `getLongviewPlanResponseSchema`
+
+A Longview Subscription represents a tier of Longview service you can subscribe to.
+
+```ts
+z.ZodObject<{
+    clients_included: z.ZodReadonly<z.ZodInt>;
+    id: z.ZodReadonly<z.ZodEnum<{
+        "longview-10": "longview-10";
+        "longview-100": "longview-100";
+        "longview-3": "longview-3";
+        "longview-40": "longview-40";
+    }>>;
+    label: z.ZodReadonly<z.ZodString>;
+    price: z.ZodReadonly<z.ZodObject<{
+        hourly: z.ZodReadonly<z.ZodNumber>;
+        monthly: z.ZodReadonly<z.ZodNumber>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16514](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16514)_
+
+### `getLongviewSubscriptionResponseSchema`
+
+A Longview Subscription represents a tier of Longview service you can subscribe to.
+
+```ts
+z.ZodObject<{
+    clients_included: z.ZodReadonly<z.ZodInt>;
+    id: z.ZodReadonly<z.ZodEnum<{
+        "longview-10": "longview-10";
+        "longview-100": "longview-100";
+        "longview-3": "longview-3";
+        "longview-40": "longview-40";
+    }>>;
+    label: z.ZodReadonly<z.ZodString>;
+    price: z.ZodReadonly<z.ZodObject<{
+        hourly: z.ZodReadonly<z.ZodNumber>;
+        monthly: z.ZodReadonly<z.ZodNumber>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16599](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16599)_
+
+### `getLongviewSubscriptionsResponseSchema`
+
+A paginated list of Longview subscriptions.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        clients_included: z.ZodReadonly<z.ZodInt>;
+        id: z.ZodReadonly<z.ZodEnum<{
+            "longview-10": "longview-10";
+            "longview-100": "longview-100";
+            "longview-3": "longview-3";
+            "longview-40": "longview-40";
+        }>>;
+        label: z.ZodReadonly<z.ZodString>;
+        price: z.ZodReadonly<z.ZodObject<{
+            hourly: z.ZodReadonly<z.ZodNumber>;
+            monthly: z.ZodReadonly<z.ZodNumber>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16567](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16567)_
+
+### `getLongviewTypesResponseSchema`
+
+A collection of Longview types.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodReadonly<z.ZodString>;
+        label: z.ZodReadonly<z.ZodString>;
+        price: z.ZodReadonly<z.ZodObject<{
+            hourly: z.ZodNumber;
+            monthly: z.ZodNumber;
+        }, z.core.$strip>>;
+        region_prices: z.ZodArray<z.ZodObject<{
+            hourly: z.ZodNumber;
+            id: z.ZodString;
+            monthly: z.ZodNumber;
+        }, z.core.$strip>>;
+        transfer: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16617](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16617)_
+
+### `postLongviewClientResponseSchema`
+
+A Longview client is a single monitor set up to track statistics for one of your servers.
+
+```ts
+z.ZodObject<{
+    api_key: z.ZodReadonly<z.ZodString>;
+    apps: z.ZodReadonly<z.ZodObject<{
+        apache: z.ZodReadonly<z.ZodBoolean>;
+        mysql: z.ZodReadonly<z.ZodBoolean>;
+        nginx: z.ZodReadonly<z.ZodBoolean>;
+    }, z.core.$strip>>;
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    id: z.ZodReadonly<z.ZodInt>;
+    install_code: z.ZodReadonly<z.ZodString>;
+    label: z.ZodString;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16429](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16429)_
+
+### `putLongviewClientResponseSchema`
+
+A Longview client is a single monitor set up to track statistics for one of your servers.
+
+```ts
+z.ZodObject<{
+    api_key: z.ZodReadonly<z.ZodString>;
+    apps: z.ZodReadonly<z.ZodObject<{
+        apache: z.ZodReadonly<z.ZodBoolean>;
+        mysql: z.ZodReadonly<z.ZodBoolean>;
+        nginx: z.ZodReadonly<z.ZodBoolean>;
+    }, z.core.$strip>>;
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    id: z.ZodReadonly<z.ZodInt>;
+    install_code: z.ZodReadonly<z.ZodString>;
+    label: z.ZodString;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16497](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16497)_
+
+### `putLongviewPlanResponseSchema`
+
+A Longview Subscription represents a tier of Longview service you can subscribe to.
+
+```ts
+z.ZodObject<{
+    clients_included: z.ZodReadonly<z.ZodInt>;
+    id: z.ZodReadonly<z.ZodEnum<{
+        "longview-10": "longview-10";
+        "longview-100": "longview-100";
+        "longview-3": "longview-3";
+        "longview-40": "longview-40";
+    }>>;
+    label: z.ZodReadonly<z.ZodString>;
+    price: z.ZodReadonly<z.ZodObject<{
+        hourly: z.ZodReadonly<z.ZodNumber>;
+        monthly: z.ZodReadonly<z.ZodNumber>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16544](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16544)_
+
+### `zPostLongviewClientBody`
+
+A Longview client is a single monitor set up to track statistics for one of your servers.
+
+```ts
+z.ZodObject<{
+    api_key: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    apps: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+        apache: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+        mysql: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+        nginx: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+    }, z.core.$strip>>>;
+    created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    install_code: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    label: z.ZodOptional<z.ZodString>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16412](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16412)_
+
+### `zPutLongviewClientBody`
+
+A Longview client is a single monitor set up to track statistics for one of your servers.
+
+```ts
+z.ZodObject<{
+    api_key: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    apps: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+        apache: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+        mysql: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+        nginx: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+    }, z.core.$strip>>>;
+    created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    install_code: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    label: z.ZodOptional<z.ZodString>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16476](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16476)_
+
+### `zPutLongviewPlanBody`
+
+Longview Plan object.
+
+```ts
+z.ZodObject<{
+    longview_subscription: z.ZodOptional<z.ZodEnum<{
+        "longview-10": "longview-10";
+        "longview-100": "longview-100";
+        "longview-3": "longview-3";
+        "longview-40": "longview-40";
+    }>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16532](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16532)_

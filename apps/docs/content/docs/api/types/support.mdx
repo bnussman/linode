@@ -1,0 +1,661 @@
+---
+title: Support
+description: TypeScript types for Support API operations.
+---
+
+### `GetTicketData`
+
+```ts
+{
+    body?: never;
+    path: {
+        ticketId: number;
+    };
+    query?: never;
+    url: 'support/tickets/{ticketId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84528](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84528)_
+
+### `GetTicketError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84561](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84561)_
+
+### `GetTicketErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84540](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84540)_
+
+### `GetTicketRepliesData`
+
+```ts
+{
+    body?: never;
+    path: {
+        ticketId: number;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'support/tickets/{ticketId}/replies';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84778](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84778)_
+
+### `GetTicketRepliesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84820](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84820)_
+
+### `GetTicketRepliesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84799](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84799)_
+
+### `GetTicketRepliesResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        readonly created_by: string;
+        readonly description: string;
+        readonly from_linode: boolean;
+        readonly gravatar_id: string;
+        readonly id: number;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84871](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84871)_
+
+### `GetTicketRepliesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            readonly created_by: string;
+            readonly description: string;
+            readonly from_linode: boolean;
+            readonly gravatar_id: string;
+            readonly id: number;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84822](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84822)_
+
+### `GetTicketResponse`
+
+```ts
+{
+    readonly attachments: Array<string>;
+    closable: boolean;
+    readonly closed: string | null;
+    readonly description: string;
+    readonly details: {
+        readonly failure_category: string | null;
+        readonly repair_action: string | null;
+    } | null;
+    readonly entity: {
+        readonly created: string | null;
+        readonly id: number;
+        readonly label: string;
+        readonly plan_type: string | null;
+        readonly type: 'database' | 'domain' | 'firewall' | 'linode' | 'lkecluster' | 'managed_service' | 'nodebalancer' | 'vlan' | 'volume' | 'vpc';
+        readonly url: string;
+    } | null;
+    readonly gravatar_id: string;
+    readonly id: number;
+    readonly opened: string;
+    readonly opened_by: string;
+    readonly request_type: 'service_issue' | 'information_request' | 'account_request' | 'feature_request';
+    readonly severity: 1 | 2 | 3 | 4;
+    readonly status: 'closed' | 'new' | 'open';
+    readonly summary: string;
+    readonly updated: string;
+    readonly updated_by: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84679](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84679)_
+
+### `GetTicketResponses`
+
+```ts
+{
+    200: {
+        readonly attachments: Array<string>;
+        closable: boolean;
+        readonly closed: string | null;
+        readonly description: string;
+        readonly details: {
+            readonly failure_category: string | null;
+            readonly repair_action: string | null;
+        } | null;
+        readonly entity: {
+            readonly created: string | null;
+            readonly id: number;
+            readonly label: string;
+            readonly plan_type: string | null;
+            readonly type: 'database' | 'domain' | 'firewall' | 'linode' | 'lkecluster' | 'managed_service' | 'nodebalancer' | 'vlan' | 'volume' | 'vpc';
+            readonly url: string;
+        } | null;
+        readonly gravatar_id: string;
+        readonly id: number;
+        readonly opened: string;
+        readonly opened_by: string;
+        readonly request_type: 'service_issue' | 'information_request' | 'account_request' | 'feature_request';
+        readonly severity: 1 | 2 | 3 | 4;
+        readonly status: 'closed' | 'new' | 'open';
+        readonly summary: string;
+        readonly updated: string;
+        readonly updated_by: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84563](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84563)_
+
+### `GetTicketsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'support/tickets';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84137](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84137)_
+
+### `GetTicketsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84174](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84174)_
+
+### `GetTicketsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84153](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84153)_
+
+### `GetTicketsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly attachments: Array<string>;
+        closable: boolean;
+        readonly closed: string | null;
+        readonly description: string;
+        readonly details: {
+            readonly failure_category: string | null;
+            readonly repair_action: string | null;
+        } | null;
+        readonly entity: {
+            readonly created: string | null;
+            readonly id: number;
+            readonly label: string;
+            readonly plan_type: string | null;
+            readonly type: 'database' | 'domain' | 'firewall' | 'linode' | 'lkecluster' | 'managed_service' | 'nodebalancer' | 'vlan' | 'volume' | 'vpc';
+            readonly url: string;
+        } | null;
+        readonly gravatar_id: string;
+        readonly id: number;
+        readonly opened: string;
+        readonly opened_by: string;
+        readonly request_type: 'service_issue' | 'information_request' | 'account_request' | 'feature_request';
+        readonly severity: 1 | 2 | 3 | 4;
+        readonly status: 'closed' | 'new' | 'open';
+        readonly summary: string;
+        readonly updated: string;
+        readonly updated_by: string | null;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84309](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84309)_
+
+### `GetTicketsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly attachments: Array<string>;
+            closable: boolean;
+            readonly closed: string | null;
+            readonly description: string;
+            readonly details: {
+                readonly failure_category: string | null;
+                readonly repair_action: string | null;
+            } | null;
+            readonly entity: {
+                readonly created: string | null;
+                readonly id: number;
+                readonly label: string;
+                readonly plan_type: string | null;
+                readonly type: 'database' | 'domain' | 'firewall' | 'linode' | 'lkecluster' | 'managed_service' | 'nodebalancer' | 'vlan' | 'volume' | 'vpc';
+                readonly url: string;
+            } | null;
+            readonly gravatar_id: string;
+            readonly id: number;
+            readonly opened: string;
+            readonly opened_by: string;
+            readonly request_type: 'service_issue' | 'information_request' | 'account_request' | 'feature_request';
+            readonly severity: 1 | 2 | 3 | 4;
+            readonly status: 'closed' | 'new' | 'open';
+            readonly summary: string;
+            readonly updated: string;
+            readonly updated_by: string | null;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84176](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84176)_
+
+### `PostCloseTicketData`
+
+```ts
+{
+    body?: never;
+    path: {
+        ticketId: number;
+    };
+    query?: never;
+    url: 'support/tickets/{ticketId}/close';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84732](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84732)_
+
+### `PostCloseTicketError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84765](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84765)_
+
+### `PostCloseTicketErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84744](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84744)_
+
+### `PostCloseTicketResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84776](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84776)_
+
+### `PostCloseTicketResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84767](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84767)_
+
+### `PostTicketAttachmentData`
+
+```ts
+{
+    body: {
+        file: string;
+    };
+    path: {
+        ticketId: number;
+    };
+    query?: never;
+    url: 'support/tickets/{ticketId}/attachments';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84681](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84681)_
+
+### `PostTicketAttachmentError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84719](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84719)_
+
+### `PostTicketAttachmentErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84698](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84698)_
+
+### `PostTicketAttachmentResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84730](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84730)_
+
+### `PostTicketAttachmentResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84721](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84721)_
+
+### `PostTicketData`
+
+```ts
+{
+    body: {
+        bucket?: string | null;
+        database_id?: number | null;
+        description: string;
+        domain_id?: number | null;
+        firewall_id?: number | null;
+        linode_id?: number | null;
+        lkecluster_id?: number | null;
+        longviewclient_id?: number | null;
+        managed_issue?: boolean;
+        nodebalancer_id?: number | null;
+        region?: string | null;
+        request_type?: 'service_issue' | 'information_request' | 'account_request' | 'feature_request';
+        severity?: 1 | 2 | 3 | 4;
+        summary: string;
+        vlan?: string | null;
+        volume_id?: number | null;
+        vpc_id?: number | null;
+    };
+    path?: never;
+    query?: never;
+    url: 'support/tickets';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84311](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84311)_
+
+### `PostTicketError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84429](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84429)_
+
+### `PostTicketErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84408](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84408)_
+
+### `PostTicketReplyData`
+
+```ts
+{
+    body: {
+        description: string;
+    };
+    path: {
+        ticketId: number;
+    };
+    query?: never;
+    url: 'support/tickets/{ticketId}/replies';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84873](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84873)_
+
+### `PostTicketReplyError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84911](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84911)_
+
+### `PostTicketReplyErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84890](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84890)_
+
+### `PostTicketReplyResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly created_by: string;
+    readonly description: string;
+    readonly from_linode: boolean;
+    readonly gravatar_id: string;
+    readonly id: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84945](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84945)_
+
+### `PostTicketReplyResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly created_by: string;
+        readonly description: string;
+        readonly from_linode: boolean;
+        readonly gravatar_id: string;
+        readonly id: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84913](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84913)_
+
+### `PostTicketResponse`
+
+```ts
+{
+    readonly attachments: Array<string>;
+    closable: boolean;
+    readonly closed: string | null;
+    readonly description: string;
+    readonly entity: {
+        readonly id: number;
+        readonly label: string;
+        readonly type: 'database' | 'domain' | 'firewall' | 'linode' | 'lkecluster' | 'managed_service' | 'nodebalancer' | 'vlan' | 'volume' | 'vpc';
+        readonly url: string;
+    } | null;
+    readonly gravatar_id: string;
+    readonly id: number;
+    readonly opened: string;
+    readonly opened_by: string;
+    readonly request_type: 'service_issue' | 'information_request' | 'account_request' | 'feature_request';
+    readonly severity: 1 | 2 | 3 | 4;
+    readonly status: 'closed' | 'new' | 'open';
+    readonly summary: string;
+    readonly updated: string;
+    readonly updated_by: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84526](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84526)_
+
+### `PostTicketResponses`
+
+```ts
+{
+    200: {
+        readonly attachments: Array<string>;
+        closable: boolean;
+        readonly closed: string | null;
+        readonly description: string;
+        readonly entity: {
+            readonly id: number;
+            readonly label: string;
+            readonly type: 'database' | 'domain' | 'firewall' | 'linode' | 'lkecluster' | 'managed_service' | 'nodebalancer' | 'vlan' | 'volume' | 'vpc';
+            readonly url: string;
+        } | null;
+        readonly gravatar_id: string;
+        readonly id: number;
+        readonly opened: string;
+        readonly opened_by: string;
+        readonly request_type: 'service_issue' | 'information_request' | 'account_request' | 'feature_request';
+        readonly severity: 1 | 2 | 3 | 4;
+        readonly status: 'closed' | 'new' | 'open';
+        readonly summary: string;
+        readonly updated: string;
+        readonly updated_by: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84431](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84431)_

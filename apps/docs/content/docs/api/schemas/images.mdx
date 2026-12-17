@@ -1,0 +1,1272 @@
+---
+title: Images
+description: Zod schemas for Images API operations.
+---
+
+### `deleteImageResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10884](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10884)_
+
+### `deleteSharegroupImageshareResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10637](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10637)_
+
+### `deleteSharegroupMemberTokenResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10758](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10758)_
+
+### `deleteSharegroupResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10446](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10446)_
+
+### `deleteSharegroupTokenResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10300](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10300)_
+
+### `getImageResponseSchema`
+
+Image object.
+
+```ts
+z.ZodObject<{
+    capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    created: z.ZodReadonly<z.ZodString>;
+    created_by: z.ZodReadonly<z.ZodString>;
+    deprecated: z.ZodReadonly<z.ZodBoolean>;
+    description: z.ZodNullable<z.ZodString>;
+    eol: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    id: z.ZodReadonly<z.ZodString>;
+    image_sharing: z.ZodUnion<readonly [
+        z.ZodObject<{
+            shared_by: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+            shared_with: z.ZodObject<{
+                sharegroup_count: z.ZodInt;
+                sharegroup_list_url: z.ZodString;
+            }, z.core.$strip>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            shared_by: z.ZodObject<{
+                sharegroup_id: z.ZodInt;
+                sharegroup_label: z.ZodString;
+                sharegroup_uuid: z.ZodUUID;
+                source_image_id: z.ZodNullable<z.ZodString>;
+                source_image_label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            }, z.core.$strip>;
+            shared_with: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+        }, z.core.$strip>
+    ]>;
+    is_public: z.ZodReadonly<z.ZodBoolean>;
+    is_shared: z.ZodUnion<readonly [
+        z.ZodBoolean,
+        z.ZodEnum<{
+            none: "none";
+        }>
+    ]>;
+    label: z.ZodString;
+    regions: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        region: z.ZodString;
+        status: z.ZodEnum<{
+            available: "available";
+            creating: "creating";
+            pending: "pending";
+            "pending deletion": "pending deletion";
+            "pending replication": "pending replication";
+            replicating: "replicating";
+        }>;
+    }, z.core.$strip>>>;
+    size: z.ZodReadonly<z.ZodInt>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        available: "available";
+        creating: "creating";
+        pending_upload: "pending_upload";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    total_size: z.ZodReadonly<z.ZodInt>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        automatic: "automatic";
+        manual: "manual";
+        shared: "shared";
+    }>>;
+    updated: z.ZodReadonly<z.ZodString>;
+    vendor: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10893](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10893)_
+
+### `getImagesResponseSchema`
+
+A paginated list of images.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+        created: z.ZodReadonly<z.ZodString>;
+        created_by: z.ZodReadonly<z.ZodString>;
+        deprecated: z.ZodReadonly<z.ZodBoolean>;
+        description: z.ZodNullable<z.ZodString>;
+        eol: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodReadonly<z.ZodString>;
+        image_sharing: z.ZodUnion<readonly [
+            z.ZodObject<{
+                shared_by: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+                shared_with: z.ZodObject<{
+                    sharegroup_count: z.ZodInt;
+                    sharegroup_list_url: z.ZodString;
+                }, z.core.$strip>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                shared_by: z.ZodObject<{
+                    sharegroup_id: z.ZodInt;
+                    sharegroup_label: z.ZodString;
+                    sharegroup_uuid: z.ZodUUID;
+                    source_image_id: z.ZodNullable<z.ZodString>;
+                    source_image_label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+                }, z.core.$strip>;
+                shared_with: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+            }, z.core.$strip>
+        ]>;
+        is_public: z.ZodReadonly<z.ZodBoolean>;
+        is_shared: z.ZodUnion<readonly [
+            z.ZodBoolean,
+            z.ZodEnum<{
+                none: "none";
+            }>
+        ]>;
+        label: z.ZodString;
+        regions: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            region: z.ZodString;
+            status: z.ZodEnum<{
+                available: "available";
+                creating: "creating";
+                pending: "pending";
+                "pending deletion": "pending deletion";
+                "pending replication": "pending replication";
+                replicating: "replicating";
+            }>;
+        }, z.core.$strip>>>;
+        size: z.ZodReadonly<z.ZodInt>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            available: "available";
+            creating: "creating";
+            pending_upload: "pending_upload";
+        }>>;
+        tags: z.ZodArray<z.ZodString>;
+        total_size: z.ZodReadonly<z.ZodInt>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            automatic: "automatic";
+            manual: "manual";
+            shared: "shared";
+        }>>;
+        updated: z.ZodReadonly<z.ZodString>;
+        vendor: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10050](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10050)_
+
+### `getImagesSharegroupsImageResponseSchema`
+
+Returns a paginated list of share groups.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        description: z.ZodNullable<z.ZodString>;
+        expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodInt;
+        images_count: z.ZodReadonly<z.ZodInt>;
+        is_suspended: z.ZodReadonly<z.ZodBoolean>;
+        label: z.ZodString;
+        members_count: z.ZodReadonly<z.ZodInt>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        uuid: z.ZodUUID;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:11146](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L11146)_
+
+### `getSharegroupByTokenResponseSchema`
+
+The share group's details.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    description: z.ZodNullable<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    is_suspended: z.ZodReadonly<z.ZodBoolean>;
+    label: z.ZodString;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    uuid: z.ZodReadonly<z.ZodUUID>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10364](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10364)_
+
+### `getSharegroupImagesByTokenResponseSchema`
+
+A paginated list of shared images in a share group.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+        created: z.ZodReadonly<z.ZodString>;
+        created_by: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        deprecated: z.ZodReadonly<z.ZodBoolean>;
+        description: z.ZodString;
+        eol: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodReadonly<z.ZodString>;
+        image_sharing: z.ZodReadonly<z.ZodObject<{
+            shared_by: z.ZodObject<{
+                sharegroup_id: z.ZodReadonly<z.ZodInt>;
+                sharegroup_label: z.ZodString;
+                sharegroup_uuid: z.ZodReadonly<z.ZodUUID>;
+                source_image_id: z.ZodReadonly<z.ZodString>;
+                source_image_label: z.ZodReadonly<z.ZodString>;
+            }, z.core.$strip>;
+            shared_with: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+        }, z.core.$strip>>;
+        is_public: z.ZodReadonly<z.ZodBoolean>;
+        is_shared: z.ZodUnion<readonly [
+            z.ZodBoolean,
+            z.ZodEnum<{
+                none: "none";
+            }>
+        ]>;
+        label: z.ZodString;
+        regions: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            region: z.ZodString;
+            status: z.ZodEnum<{
+                available: "available";
+                creating: "creating";
+                pending: "pending";
+                "pending deletion": "pending deletion";
+                "pending replication": "pending replication";
+                replicating: "replicating";
+            }>;
+        }, z.core.$strip>>>;
+        size: z.ZodReadonly<z.ZodInt>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            available: "available";
+            creating: "creating";
+            pending_upload: "pending_upload";
+        }>>;
+        tags: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+        total_size: z.ZodReadonly<z.ZodInt>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            automatic: "automatic";
+            manual: "manual";
+            shared: "shared";
+        }>>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        vendor: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10381](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10381)_
+
+### `getSharegroupImagesResponseSchema`
+
+Returns a paginated list of shared images within a given group.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+        created: z.ZodReadonly<z.ZodString>;
+        created_by: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        deprecated: z.ZodReadonly<z.ZodBoolean>;
+        description: z.ZodString;
+        eol: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodReadonly<z.ZodString>;
+        image_sharing: z.ZodReadonly<z.ZodObject<{
+            shared_by: z.ZodObject<{
+                sharegroup_id: z.ZodReadonly<z.ZodInt>;
+                sharegroup_label: z.ZodString;
+                sharegroup_uuid: z.ZodReadonly<z.ZodUUID>;
+                source_image_id: z.ZodReadonly<z.ZodString>;
+                source_image_label: z.ZodReadonly<z.ZodString>;
+            }, z.core.$strip>;
+            shared_with: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+        }, z.core.$strip>>;
+        is_public: z.ZodReadonly<z.ZodBoolean>;
+        is_shared: z.ZodUnion<readonly [
+            z.ZodBoolean,
+            z.ZodEnum<{
+                none: "none";
+            }>
+        ]>;
+        label: z.ZodString;
+        regions: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            region: z.ZodString;
+            status: z.ZodEnum<{
+                available: "available";
+                creating: "creating";
+                pending: "pending";
+                "pending deletion": "pending deletion";
+                "pending replication": "pending replication";
+                replicating: "replicating";
+            }>;
+        }, z.core.$strip>>>;
+        size: z.ZodReadonly<z.ZodInt>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            available: "available";
+            creating: "creating";
+            pending_upload: "pending_upload";
+        }>>;
+        tags: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+        total_size: z.ZodReadonly<z.ZodInt>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            automatic: "automatic";
+            manual: "manual";
+            shared: "shared";
+        }>>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        vendor: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10503](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10503)_
+
+### `getSharegroupMembersResponseSchema`
+
+Returns a paginated list of the current members linked to the targeted share group.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        label: z.ZodString;
+        status: z.ZodReadonly<z.ZodEnum<{
+            active: "active";
+            revoked: "revoked";
+        }>>;
+        token_uuid: z.ZodReadonly<z.ZodString>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10715](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10715)_
+
+### `getSharegroupMemberTokenResponseSchema`
+
+The shared group membership's details.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    label: z.ZodString;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        revoked: "revoked";
+    }>>;
+    token_uuid: z.ZodReadonly<z.ZodString>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10768](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10768)_
+
+### `getSharegroupResponseSchema`
+
+The share group's details.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    description: z.ZodNullable<z.ZodString>;
+    expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    images_count: z.ZodReadonly<z.ZodInt>;
+    is_suspended: z.ZodReadonly<z.ZodBoolean>;
+    label: z.ZodString;
+    members_count: z.ZodReadonly<z.ZodInt>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    uuid: z.ZodReadonly<z.ZodUUID>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10455](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10455)_
+
+### `getSharegroupsResponseSchema`
+
+A paginated list of sharegroups.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        description: z.ZodNullable<z.ZodString>;
+        expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodInt;
+        images_count: z.ZodReadonly<z.ZodInt>;
+        is_suspended: z.ZodReadonly<z.ZodBoolean>;
+        label: z.ZodString;
+        members_count: z.ZodReadonly<z.ZodInt>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        uuid: z.ZodUUID;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10198](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10198)_
+
+### `getSharegroupTokenResponseSchema`
+
+ImageShareGroupMemberTokens object.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    label: z.ZodString;
+    sharegroup_label: z.ZodReadonly<z.ZodString>;
+    sharegroup_uuid: z.ZodReadonly<z.ZodString>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        expired: "expired";
+        pending: "pending";
+        revoked: "revoked";
+    }>>;
+    token_uuid: z.ZodReadonly<z.ZodString>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    valid_for_sharegroup_uuid: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10309](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10309)_
+
+### `getUserTokensResponseSchema`
+
+Returns a paginated list of the tokens.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        label: z.ZodString;
+        sharegroup_label: z.ZodReadonly<z.ZodString>;
+        sharegroup_uuid: z.ZodReadonly<z.ZodString>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            active: "active";
+            expired: "expired";
+            pending: "pending";
+            revoked: "revoked";
+        }>>;
+        token_uuid: z.ZodReadonly<z.ZodString>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        valid_for_sharegroup_uuid: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10245](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10245)_
+
+### `postImageResponseSchema`
+
+Image object.
+
+```ts
+z.ZodObject<{
+    capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    created: z.ZodReadonly<z.ZodString>;
+    created_by: z.ZodReadonly<z.ZodString>;
+    deprecated: z.ZodReadonly<z.ZodBoolean>;
+    description: z.ZodNullable<z.ZodString>;
+    eol: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    id: z.ZodReadonly<z.ZodString>;
+    image_sharing: z.ZodUnion<readonly [
+        z.ZodObject<{
+            shared_by: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+            shared_with: z.ZodObject<{
+                sharegroup_count: z.ZodInt;
+                sharegroup_list_url: z.ZodString;
+            }, z.core.$strip>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            shared_by: z.ZodObject<{
+                sharegroup_id: z.ZodInt;
+                sharegroup_label: z.ZodString;
+                sharegroup_uuid: z.ZodUUID;
+                source_image_id: z.ZodNullable<z.ZodString>;
+                source_image_label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            }, z.core.$strip>;
+            shared_with: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+        }, z.core.$strip>
+    ]>;
+    is_public: z.ZodReadonly<z.ZodBoolean>;
+    is_shared: z.ZodUnion<readonly [
+        z.ZodBoolean,
+        z.ZodEnum<{
+            none: "none";
+        }>
+    ]>;
+    label: z.ZodString;
+    regions: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        region: z.ZodString;
+        status: z.ZodEnum<{
+            available: "available";
+            creating: "creating";
+            pending: "pending";
+            "pending deletion": "pending deletion";
+            "pending replication": "pending replication";
+            replicating: "replicating";
+        }>;
+    }, z.core.$strip>>>;
+    size: z.ZodReadonly<z.ZodInt>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        available: "available";
+        creating: "creating";
+        pending_upload: "pending_upload";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    total_size: z.ZodReadonly<z.ZodInt>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        automatic: "automatic";
+        manual: "manual";
+        shared: "shared";
+    }>>;
+    updated: z.ZodReadonly<z.ZodString>;
+    vendor: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10128](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10128)_
+
+### `postReplicateImageResponseSchema`
+
+Image object.
+
+```ts
+z.ZodObject<{
+    capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    created: z.ZodReadonly<z.ZodString>;
+    created_by: z.ZodReadonly<z.ZodString>;
+    deprecated: z.ZodReadonly<z.ZodBoolean>;
+    description: z.ZodNullable<z.ZodString>;
+    eol: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    id: z.ZodReadonly<z.ZodString>;
+    image_sharing: z.ZodUnion<readonly [
+        z.ZodObject<{
+            shared_by: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+            shared_with: z.ZodObject<{
+                sharegroup_count: z.ZodInt;
+                sharegroup_list_url: z.ZodString;
+            }, z.core.$strip>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            shared_by: z.ZodObject<{
+                sharegroup_id: z.ZodInt;
+                sharegroup_label: z.ZodString;
+                sharegroup_uuid: z.ZodUUID;
+                source_image_id: z.ZodNullable<z.ZodString>;
+                source_image_label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            }, z.core.$strip>;
+            shared_with: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+        }, z.core.$strip>
+    ]>;
+    is_public: z.ZodReadonly<z.ZodBoolean>;
+    is_shared: z.ZodUnion<readonly [
+        z.ZodBoolean,
+        z.ZodEnum<{
+            none: "none";
+        }>
+    ]>;
+    label: z.ZodString;
+    regions: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        region: z.ZodString;
+        status: z.ZodEnum<{
+            available: "available";
+            creating: "creating";
+            pending: "pending";
+            "pending deletion": "pending deletion";
+            "pending replication": "pending replication";
+            replicating: "replicating";
+        }>;
+    }, z.core.$strip>>>;
+    size: z.ZodReadonly<z.ZodInt>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        available: "available";
+        creating: "creating";
+        pending_upload: "pending_upload";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    total_size: z.ZodReadonly<z.ZodInt>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        automatic: "automatic";
+        manual: "manual";
+        shared: "shared";
+    }>>;
+    updated: z.ZodReadonly<z.ZodString>;
+    vendor: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:11077](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L11077)_
+
+### `postSharegroupImagesResponseSchema`
+
+The shared image's details.
+
+```ts
+z.ZodObject<{
+    capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    created: z.ZodReadonly<z.ZodString>;
+    created_by: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    deprecated: z.ZodReadonly<z.ZodBoolean>;
+    description: z.ZodString;
+    eol: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    id: z.ZodReadonly<z.ZodString>;
+    image_sharing: z.ZodReadonly<z.ZodObject<{
+        shared_by: z.ZodObject<{
+            sharegroup_id: z.ZodReadonly<z.ZodInt>;
+            sharegroup_label: z.ZodString;
+            sharegroup_uuid: z.ZodReadonly<z.ZodUUID>;
+            source_image_id: z.ZodReadonly<z.ZodString>;
+            source_image_label: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>;
+        shared_with: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+    }, z.core.$strip>>;
+    is_public: z.ZodReadonly<z.ZodBoolean>;
+    is_shared: z.ZodUnion<readonly [
+        z.ZodBoolean,
+        z.ZodEnum<{
+            none: "none";
+        }>
+    ]>;
+    label: z.ZodString;
+    regions: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        region: z.ZodString;
+        status: z.ZodEnum<{
+            available: "available";
+            creating: "creating";
+            pending: "pending";
+            "pending deletion": "pending deletion";
+            "pending replication": "pending replication";
+            replicating: "replicating";
+        }>;
+    }, z.core.$strip>>>;
+    size: z.ZodReadonly<z.ZodInt>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        available: "available";
+        creating: "creating";
+        pending_upload: "pending_upload";
+    }>>;
+    tags: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    total_size: z.ZodReadonly<z.ZodInt>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        automatic: "automatic";
+        manual: "manual";
+        shared: "shared";
+    }>>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    vendor: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10576](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10576)_
+
+### `postSharegroupMembersResponseSchema`
+
+The shared group membership's details.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    label: z.ZodString;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        revoked: "revoked";
+    }>>;
+    token_uuid: z.ZodReadonly<z.ZodString>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10741](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10741)_
+
+### `postSharegroupsResponseSchema`
+
+The share group's details.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    description: z.ZodNullable<z.ZodString>;
+    expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    images_count: z.ZodReadonly<z.ZodInt>;
+    is_suspended: z.ZodReadonly<z.ZodBoolean>;
+    label: z.ZodString;
+    members_count: z.ZodReadonly<z.ZodInt>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    uuid: z.ZodReadonly<z.ZodUUID>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10229](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10229)_
+
+### `postSharegroupTokensResponseSchema`
+
+The share group membership token's details.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    label: z.ZodNullable<z.ZodString>;
+    sharegroup_label: z.ZodReadonly<z.ZodString>;
+    sharegroup_uuid: z.ZodReadonly<z.ZodString>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        expired: "expired";
+        pending: "pending";
+        revoked: "revoked";
+    }>>;
+    token: z.ZodReadonly<z.ZodString>;
+    token_uuid: z.ZodReadonly<z.ZodString>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    valid_for_sharegroup_uuid: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10275](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10275)_
+
+### `postUploadImageResponseSchema`
+
+Image Upload object including the upload URL and image object.
+
+```ts
+z.ZodObject<{
+    image: z.ZodObject<{
+        capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+        created: z.ZodReadonly<z.ZodString>;
+        created_by: z.ZodReadonly<z.ZodString>;
+        deprecated: z.ZodReadonly<z.ZodBoolean>;
+        description: z.ZodNullable<z.ZodString>;
+        eol: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodReadonly<z.ZodString>;
+        image_sharing: z.ZodUnion<readonly [
+            z.ZodObject<{
+                shared_by: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+                shared_with: z.ZodObject<{
+                    sharegroup_count: z.ZodInt;
+                    sharegroup_list_url: z.ZodString;
+                }, z.core.$strip>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                shared_by: z.ZodObject<{
+                    sharegroup_id: z.ZodInt;
+                    sharegroup_label: z.ZodString;
+                    sharegroup_uuid: z.ZodUUID;
+                    source_image_id: z.ZodNullable<z.ZodString>;
+                    source_image_label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+                }, z.core.$strip>;
+                shared_with: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+            }, z.core.$strip>
+        ]>;
+        is_public: z.ZodReadonly<z.ZodBoolean>;
+        is_shared: z.ZodUnion<readonly [
+            z.ZodBoolean,
+            z.ZodEnum<{
+                none: "none";
+            }>
+        ]>;
+        label: z.ZodString;
+        regions: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            region: z.ZodString;
+            status: z.ZodEnum<{
+                available: "available";
+                creating: "creating";
+                pending: "pending";
+                "pending deletion": "pending deletion";
+                "pending replication": "pending replication";
+                replicating: "replicating";
+            }>;
+        }, z.core.$strip>>>;
+        size: z.ZodReadonly<z.ZodInt>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            available: "available";
+            creating: "creating";
+            pending_upload: "pending_upload";
+        }>>;
+        tags: z.ZodArray<z.ZodString>;
+        total_size: z.ZodReadonly<z.ZodInt>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            automatic: "automatic";
+            manual: "manual";
+            shared: "shared";
+        }>>;
+        updated: z.ZodReadonly<z.ZodString>;
+        vendor: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>;
+    upload_to: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10812](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10812)_
+
+### `putImageResponseSchema`
+
+Image object.
+
+```ts
+z.ZodObject<{
+    capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    created: z.ZodReadonly<z.ZodString>;
+    created_by: z.ZodReadonly<z.ZodString>;
+    deprecated: z.ZodReadonly<z.ZodBoolean>;
+    description: z.ZodNullable<z.ZodString>;
+    eol: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    id: z.ZodReadonly<z.ZodString>;
+    image_sharing: z.ZodUnion<readonly [
+        z.ZodObject<{
+            shared_by: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+            shared_with: z.ZodObject<{
+                sharegroup_count: z.ZodInt;
+                sharegroup_list_url: z.ZodString;
+            }, z.core.$strip>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            shared_by: z.ZodObject<{
+                sharegroup_id: z.ZodInt;
+                sharegroup_label: z.ZodString;
+                sharegroup_uuid: z.ZodUUID;
+                source_image_id: z.ZodNullable<z.ZodString>;
+                source_image_label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            }, z.core.$strip>;
+            shared_with: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+        }, z.core.$strip>
+    ]>;
+    is_public: z.ZodReadonly<z.ZodBoolean>;
+    is_shared: z.ZodUnion<readonly [
+        z.ZodBoolean,
+        z.ZodEnum<{
+            none: "none";
+        }>
+    ]>;
+    label: z.ZodString;
+    regions: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        region: z.ZodString;
+        status: z.ZodEnum<{
+            available: "available";
+            creating: "creating";
+            pending: "pending";
+            "pending deletion": "pending deletion";
+            "pending replication": "pending replication";
+            replicating: "replicating";
+        }>;
+    }, z.core.$strip>>>;
+    size: z.ZodReadonly<z.ZodInt>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        available: "available";
+        creating: "creating";
+        pending_upload: "pending_upload";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    total_size: z.ZodReadonly<z.ZodInt>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        automatic: "automatic";
+        manual: "manual";
+        shared: "shared";
+    }>>;
+    updated: z.ZodReadonly<z.ZodString>;
+    vendor: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:11001](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L11001)_
+
+### `putSharegroupImageshareResponseSchema`
+
+The shared image's details.
+
+```ts
+z.ZodObject<{
+    capabilities: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    created: z.ZodReadonly<z.ZodString>;
+    created_by: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    deprecated: z.ZodReadonly<z.ZodBoolean>;
+    description: z.ZodString;
+    eol: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    id: z.ZodReadonly<z.ZodString>;
+    image_sharing: z.ZodReadonly<z.ZodObject<{
+        shared_by: z.ZodObject<{
+            sharegroup_id: z.ZodReadonly<z.ZodInt>;
+            sharegroup_label: z.ZodString;
+            sharegroup_uuid: z.ZodReadonly<z.ZodUUID>;
+            source_image_id: z.ZodReadonly<z.ZodString>;
+            source_image_label: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>;
+        shared_with: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+    }, z.core.$strip>>;
+    is_public: z.ZodReadonly<z.ZodBoolean>;
+    is_shared: z.ZodUnion<readonly [
+        z.ZodBoolean,
+        z.ZodEnum<{
+            none: "none";
+        }>
+    ]>;
+    label: z.ZodString;
+    regions: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        region: z.ZodString;
+        status: z.ZodEnum<{
+            available: "available";
+            creating: "creating";
+            pending: "pending";
+            "pending deletion": "pending deletion";
+            "pending replication": "pending replication";
+            replicating: "replicating";
+        }>;
+    }, z.core.$strip>>>;
+    size: z.ZodReadonly<z.ZodInt>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        available: "available";
+        creating: "creating";
+        pending_upload: "pending_upload";
+    }>>;
+    tags: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    total_size: z.ZodReadonly<z.ZodInt>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        automatic: "automatic";
+        manual: "manual";
+        shared: "shared";
+    }>>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    vendor: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10655](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10655)_
+
+### `putSharegroupMemberTokenResponseSchema`
+
+The shared group membership's details.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    label: z.ZodString;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        revoked: "revoked";
+    }>>;
+    token_uuid: z.ZodReadonly<z.ZodString>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10792](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10792)_
+
+### `putSharegroupResponseSchema`
+
+The share group's details.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    description: z.ZodNullable<z.ZodString>;
+    expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    images_count: z.ZodReadonly<z.ZodInt>;
+    is_suspended: z.ZodReadonly<z.ZodBoolean>;
+    label: z.ZodString;
+    members_count: z.ZodReadonly<z.ZodInt>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    uuid: z.ZodReadonly<z.ZodUUID>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10483](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10483)_
+
+### `putSharegroupTokenResponseSchema`
+
+ImageShareGroupMemberTokens object.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    label: z.ZodString;
+    sharegroup_label: z.ZodReadonly<z.ZodString>;
+    sharegroup_uuid: z.ZodReadonly<z.ZodString>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        active: "active";
+        expired: "expired";
+        pending: "pending";
+        revoked: "revoked";
+    }>>;
+    token_uuid: z.ZodReadonly<z.ZodString>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    valid_for_sharegroup_uuid: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10340](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10340)_
+
+### `zPostImageBody`
+
+```ts
+z.ZodObject<{
+    cloud_init: z.ZodOptional<z.ZodBoolean>;
+    description: z.ZodOptional<z.ZodString>;
+    disk_id: z.ZodInt;
+    label: z.ZodOptional<z.ZodString>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10117](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10117)_
+
+### `zPostReplicateImageBody`
+
+List of regions where the image should be replicated to.
+
+```ts
+z.ZodObject<{
+    regions: z.ZodOptional<z.ZodArray<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:11066](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L11066)_
+
+### `zPostSharegroupImagesBody`
+
+```ts
+z.ZodObject<{
+    images: z.ZodArray<z.ZodObject<{
+        description: z.ZodOptional<z.ZodString>;
+        id: z.ZodString;
+        label: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10561](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10561)_
+
+### `zPostSharegroupMembersBody`
+
+```ts
+z.ZodObject<{
+    label: z.ZodString;
+    token: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10729](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10729)_
+
+### `zPostSharegroupsBody`
+
+```ts
+z.ZodObject<{
+    description: z.ZodOptional<z.ZodString>;
+    images: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        description: z.ZodOptional<z.ZodString>;
+        id: z.ZodString;
+        label: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>>;
+    label: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10216](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10216)_
+
+### `zPostSharegroupTokensBody`
+
+```ts
+z.ZodObject<{
+    label: z.ZodOptional<z.ZodString>;
+    valid_for_sharegroup_uuid: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10267](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10267)_
+
+### `zPostUploadImageBody`
+
+```ts
+z.ZodObject<{
+    cloud_init: z.ZodOptional<z.ZodBoolean>;
+    description: z.ZodOptional<z.ZodString>;
+    label: z.ZodString;
+    region: z.ZodString;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10801](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10801)_
+
+### `zPutImageBody`
+
+```ts
+z.ZodObject<{
+    capabilities: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodString>>>;
+    created: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    created_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    deprecated: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+    description: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    eol: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+    expiry: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    is_public: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+    is_shared: z.ZodOptional<z.ZodUnion<readonly [
+        z.ZodBoolean,
+        z.ZodEnum<{
+            none: "none";
+        }>
+    ]>>;
+    label: z.ZodOptional<z.ZodString>;
+    regions: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        region: z.ZodOptional<z.ZodString>;
+        status: z.ZodOptional<z.ZodEnum<{
+            available: "available";
+            creating: "creating";
+            pending: "pending";
+            "pending deletion": "pending deletion";
+            "pending replication": "pending replication";
+            replicating: "replicating";
+        }>>;
+    }, z.core.$strip>>>>;
+    size: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+        available: "available";
+        creating: "creating";
+        pending_upload: "pending_upload";
+    }>>>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    total_size: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    type: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+        automatic: "automatic";
+        manual: "manual";
+    }>>>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    vendor: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10955](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10955)_
+
+### `zPutSharegroupBody`
+
+The share group's details to update.
+
+```ts
+z.ZodObject<{
+    description: z.ZodOptional<z.ZodString>;
+    label: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10471](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10471)_
+
+### `zPutSharegroupImageshareBody`
+
+The shared image's details you want to update.
+
+```ts
+z.ZodObject<{
+    description: z.ZodOptional<z.ZodString>;
+    label: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10642](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10642)_
+
+### `zPutSharegroupMemberTokenBody`
+
+The updated membership token's details.
+
+```ts
+z.ZodObject<{
+    label: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10780](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10780)_
+
+### `zPutSharegroupTokenBody`
+
+The membership token's details to update.
+
+```ts
+z.ZodObject<{
+    label: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:10329](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L10329)_

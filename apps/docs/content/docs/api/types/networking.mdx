@@ -1,0 +1,6118 @@
+---
+title: Networking
+description: TypeScript types for Networking API operations.
+---
+
+### `DeleteFirewallData`
+
+```ts
+{
+    body?: never;
+    path: {
+        firewallId: number;
+    };
+    query?: never;
+    url: 'networking/firewalls/{firewallId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64336](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64336)_
+
+### `DeleteFirewallDeviceData`
+
+```ts
+{
+    body?: never;
+    path: {
+        firewallId: number;
+        deviceId: number;
+    };
+    query?: never;
+    url: 'networking/firewalls/{firewallId}/devices/{deviceId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65261](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65261)_
+
+### `DeleteFirewallDeviceError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65298](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65298)_
+
+### `DeleteFirewallDeviceErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65277](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65277)_
+
+### `DeleteFirewallDeviceResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65309](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65309)_
+
+### `DeleteFirewallDeviceResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65300](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65300)_
+
+### `DeleteFirewallError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64369](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64369)_
+
+### `DeleteFirewallErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64348](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64348)_
+
+### `DeleteFirewallResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64380](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64380)_
+
+### `DeleteFirewallResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64371](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64371)_
+
+### `DeleteIpv6RangeData`
+
+```ts
+{
+    body?: never;
+    path: {
+        range: string;
+    };
+    query?: never;
+    url: 'networking/ipv6/ranges/{range}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67816](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67816)_
+
+### `DeleteIpv6RangeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67853](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67853)_
+
+### `DeleteIpv6RangeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67832](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67832)_
+
+### `DeleteIpv6RangeResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67864](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67864)_
+
+### `DeleteIpv6RangeResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67855](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67855)_
+
+### `DeleteNatgatewayAddressData`
+
+```ts
+{
+    body?: never;
+    path: {
+        natgatewayId: number;
+        natgatewayAddress: string;
+    };
+    query?: never;
+    url: 'networking/natgateways/{natgatewayId}/addresses/{natgatewayAddress}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68960](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68960)_
+
+### `DeleteNatgatewayAddressError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68997](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68997)_
+
+### `DeleteNatgatewayAddressErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68976](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68976)_
+
+### `DeleteNatgatewayAddressResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69008](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69008)_
+
+### `DeleteNatgatewayAddressResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68999](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68999)_
+
+### `DeleteNatgatewayData`
+
+```ts
+{
+    body?: never;
+    path: {
+        natgatewayId: number;
+    };
+    query?: never;
+    url: 'networking/natgateways/{natgatewayId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68448](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68448)_
+
+### `DeleteNatgatewayError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68481](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68481)_
+
+### `DeleteNatgatewayErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68460](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68460)_
+
+### `DeleteNatgatewayResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68492](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68492)_
+
+### `DeleteNatgatewayResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68483](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68483)_
+
+### `DeleteReservedIpData`
+
+```ts
+{
+    body?: never;
+    path: {
+        address: string;
+    };
+    query?: never;
+    url: 'networking/reserved/ips/{address}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69819](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69819)_
+
+### `DeleteReservedIpError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69852](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69852)_
+
+### `DeleteReservedIpErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69831](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69831)_
+
+### `DeleteReservedIpResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69863](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69863)_
+
+### `DeleteReservedIpResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69854](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69854)_
+
+### `DeleteRulesetData`
+
+```ts
+{
+    body?: never;
+    path: {
+        ruleSetId: number;
+    };
+    query?: never;
+    url: 'networking/firewalls/rulesets/{ruleSetId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63403](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63403)_
+
+### `DeleteRulesetError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63436](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63436)_
+
+### `DeleteRulesetErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63415](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63415)_
+
+### `DeleteRulesetResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63447](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63447)_
+
+### `DeleteRulesetResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63438](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63438)_
+
+### `DeleteVlanData`
+
+```ts
+{
+    body?: never;
+    path: {
+        label: string;
+        regionId: string;
+    };
+    query?: never;
+    url: 'networking/vlans/{regionId}/{label}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70218](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70218)_
+
+### `DeleteVlanError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70255](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70255)_
+
+### `DeleteVlanErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70234](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70234)_
+
+### `DeleteVlanResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70266](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70266)_
+
+### `DeleteVlanResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70257](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70257)_
+
+### `GetExpandedFirewallRulesData`
+
+```ts
+{
+    body?: never;
+    path: {
+        firewallId: number;
+    };
+    query?: never;
+    url: 'networking/firewalls/{firewallId}/rules/expansion';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66564](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66564)_
+
+### `GetExpandedFirewallRulesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66597](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66597)_
+
+### `GetExpandedFirewallRulesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66576](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66576)_
+
+### `GetExpandedFirewallRulesResponse`
+
+```ts
+{
+    readonly fingerprint: string;
+    inbound: Array<{
+        action: 'ACCEPT' | 'DROP';
+        addresses: {
+            ipv4: Array<string>;
+            ipv6: Array<string>;
+        };
+        description: string;
+        label: string;
+        ports: string | null;
+        protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP';
+    }>;
+    inbound_policy: 'ACCEPT' | 'DROP';
+    outbound: Array<{
+        action: 'ACCEPT' | 'DROP';
+        addresses: {
+            ipv4: Array<string>;
+            ipv6: Array<string>;
+        };
+        description: string;
+        label: string;
+        ports: string | null;
+        protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP';
+    }>;
+    outbound_policy: 'ACCEPT' | 'DROP';
+    readonly version: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66729](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66729)_
+
+### `GetExpandedFirewallRulesResponses`
+
+```ts
+{
+    200: {
+        readonly fingerprint: string;
+        inbound: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description: string;
+            label: string;
+            ports: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP';
+        }>;
+        inbound_policy: 'ACCEPT' | 'DROP';
+        outbound: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description: string;
+            label: string;
+            ports: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP';
+        }>;
+        outbound_policy: 'ACCEPT' | 'DROP';
+        readonly version: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66599](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66599)_
+
+### `GetFirewallData`
+
+```ts
+{
+    body?: never;
+    path: {
+        firewallId: number;
+    };
+    query?: never;
+    url: 'networking/firewalls/{firewallId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64382](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64382)_
+
+### `GetFirewallDeviceData`
+
+```ts
+{
+    body?: never;
+    path: {
+        firewallId: number;
+        deviceId: number;
+    };
+    query?: never;
+    url: 'networking/firewalls/{firewallId}/devices/{deviceId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65311](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65311)_
+
+### `GetFirewallDeviceError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65348](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65348)_
+
+### `GetFirewallDeviceErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65327](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65327)_
+
+### `GetFirewallDeviceResponse`
+
+```ts
+{
+    readonly created: string;
+    entity: {
+        id: number;
+        readonly label: string | null;
+        readonly parent_entity: {
+            id: number;
+            label: string;
+            readonly parent_entity: string | null;
+            type: 'linode';
+            url: string;
+        } | null;
+        type: 'linode' | 'nodebalancer' | 'linode_interface';
+        readonly url: string;
+    };
+    id: number;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65416](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65416)_
+
+### `GetFirewallDeviceResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        entity: {
+            id: number;
+            readonly label: string | null;
+            readonly parent_entity: {
+                id: number;
+                label: string;
+                readonly parent_entity: string | null;
+                type: 'linode';
+                url: string;
+            } | null;
+            type: 'linode' | 'nodebalancer' | 'linode_interface';
+            readonly url: string;
+        };
+        id: number;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65350](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65350)_
+
+### `GetFirewallDevicesData`
+
+```ts
+{
+    body?: never;
+    path: {
+        firewallId: number;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'networking/firewalls/{firewallId}/devices';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64987](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64987)_
+
+### `GetFirewallDevicesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65029](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65029)_
+
+### `GetFirewallDevicesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65008](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65008)_
+
+### `GetFirewallDevicesResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        entity: {
+            id: number;
+            readonly label: string | null;
+            readonly parent_entity: {
+                id: number;
+                label: string;
+                readonly parent_entity: string | null;
+                type: 'linode';
+                url: string;
+            } | null;
+            type: 'linode' | 'nodebalancer' | 'linode_interface';
+            readonly url: string;
+        };
+        id: number;
+        readonly updated: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65111](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65111)_
+
+### `GetFirewallDevicesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            entity: {
+                id: number;
+                readonly label: string | null;
+                readonly parent_entity: {
+                    id: number;
+                    label: string;
+                    readonly parent_entity: string | null;
+                    type: 'linode';
+                    url: string;
+                } | null;
+                type: 'linode' | 'nodebalancer' | 'linode_interface';
+                readonly url: string;
+            };
+            id: number;
+            readonly updated: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65031](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65031)_
+
+### `GetFirewallError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64415](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64415)_
+
+### `GetFirewallErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64394](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64394)_
+
+### `GetFirewallResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly entities: Array<{
+        id: number;
+        readonly label: string | null;
+        readonly parent_entity: {
+            id: number;
+            label: string;
+            readonly parent_entity: string | null;
+            type: 'linode';
+            url: string;
+        } | null;
+        type: 'linode' | 'linode_interface' | 'nodebalancer';
+        readonly url: string;
+    }>;
+    readonly id: number;
+    label: string;
+    rules: {
+        readonly fingerprint?: string;
+        inbound?: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        } | {
+            ruleset: number;
+        }>;
+        inbound_policy: 'ACCEPT' | 'DROP';
+        outbound?: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        } | {
+            ruleset: number;
+        }>;
+        outbound_policy: 'ACCEPT' | 'DROP';
+        readonly version?: number;
+    };
+    readonly status: 'enabled' | 'disabled' | 'deleted';
+    tags: Array<string>;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64670](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64670)_
+
+### `GetFirewallResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly entities: Array<{
+            id: number;
+            readonly label: string | null;
+            readonly parent_entity: {
+                id: number;
+                label: string;
+                readonly parent_entity: string | null;
+                type: 'linode';
+                url: string;
+            } | null;
+            type: 'linode' | 'linode_interface' | 'nodebalancer';
+            readonly url: string;
+        }>;
+        readonly id: number;
+        label: string;
+        rules: {
+            readonly fingerprint?: string;
+            inbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset: number;
+            }>;
+            inbound_policy: 'ACCEPT' | 'DROP';
+            outbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset: number;
+            }>;
+            outbound_policy: 'ACCEPT' | 'DROP';
+            readonly version?: number;
+        };
+        readonly status: 'enabled' | 'disabled' | 'deleted';
+        tags: Array<string>;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64417](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64417)_
+
+### `GetFirewallRulesData`
+
+```ts
+{
+    body?: never;
+    path: {
+        firewallId: number;
+    };
+    query?: never;
+    url: 'networking/firewalls/{firewallId}/rules';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66002](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66002)_
+
+### `GetFirewallRulesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66035](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66035)_
+
+### `GetFirewallRulesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66014](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66014)_
+
+### `GetFirewallRulesResponse`
+
+```ts
+{
+    readonly fingerprint?: string;
+    inbound?: Array<{
+        action: 'ACCEPT' | 'DROP';
+        addresses: {
+            ipv4: Array<string>;
+            ipv6: Array<string>;
+        };
+        description?: string;
+        label?: string;
+        ports?: string | null;
+        protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+    } | {
+        ruleset: number;
+    }>;
+    inbound_policy: 'ACCEPT' | 'DROP';
+    outbound?: Array<{
+        action: 'ACCEPT' | 'DROP';
+        addresses: {
+            ipv4: Array<string>;
+            ipv6: Array<string>;
+        };
+        description?: string;
+        label?: string;
+        ports?: string | null;
+        protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+    } | {
+        ruleset: number;
+    }>;
+    outbound_policy: 'ACCEPT' | 'DROP';
+    readonly version?: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66203](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66203)_
+
+### `GetFirewallRulesResponses`
+
+```ts
+{
+    200: {
+        readonly fingerprint?: string;
+        inbound?: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        } | {
+            ruleset: number;
+        }>;
+        inbound_policy: 'ACCEPT' | 'DROP';
+        outbound?: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        } | {
+            ruleset: number;
+        }>;
+        outbound_policy: 'ACCEPT' | 'DROP';
+        readonly version?: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66037](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66037)_
+
+### `GetFirewallRuleVersionData`
+
+```ts
+{
+    body?: never;
+    path: {
+        firewallId: number;
+        version: number;
+    };
+    query?: never;
+    url: 'networking/firewalls/{firewallId}/history/rules/{version}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65708](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65708)_
+
+### `GetFirewallRuleVersionError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65745](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65745)_
+
+### `GetFirewallRuleVersionErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65724](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65724)_
+
+### `GetFirewallRuleVersionResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly entities: Array<{
+        id: number;
+        readonly label: string | null;
+        readonly parent_entity: {
+            id: number;
+            label: string;
+            readonly parent_entity: string | null;
+            type: 'linode';
+            url: string;
+        } | null;
+        type: 'linode' | 'linode_interface' | 'nodebalancer';
+        readonly url: string;
+    }>;
+    readonly id: number;
+    label: string;
+    rules: {
+        readonly fingerprint?: string;
+        inbound?: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        } | {
+            ruleset: number;
+        }>;
+        inbound_policy: 'ACCEPT' | 'DROP';
+        outbound?: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        } | {
+            ruleset: number;
+        }>;
+        outbound_policy: 'ACCEPT' | 'DROP';
+        readonly version?: number;
+    };
+    readonly status: 'enabled' | 'disabled' | 'deleted';
+    tags: Array<string>;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66000](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66000)_
+
+### `GetFirewallRuleVersionResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly entities: Array<{
+            id: number;
+            readonly label: string | null;
+            readonly parent_entity: {
+                id: number;
+                label: string;
+                readonly parent_entity: string | null;
+                type: 'linode';
+                url: string;
+            } | null;
+            type: 'linode' | 'linode_interface' | 'nodebalancer';
+            readonly url: string;
+        }>;
+        readonly id: number;
+        label: string;
+        rules: {
+            readonly fingerprint?: string;
+            inbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset: number;
+            }>;
+            inbound_policy: 'ACCEPT' | 'DROP';
+            outbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset: number;
+            }>;
+            outbound_policy: 'ACCEPT' | 'DROP';
+            readonly version?: number;
+        };
+        readonly status: 'enabled' | 'disabled' | 'deleted';
+        tags: Array<string>;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65747](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65747)_
+
+### `GetFirewallRuleVersionsData`
+
+```ts
+{
+    body?: never;
+    path: {
+        firewallId: number;
+    };
+    query?: never;
+    url: 'networking/firewalls/{firewallId}/history';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65418](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65418)_
+
+### `GetFirewallRuleVersionsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65451](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65451)_
+
+### `GetFirewallRuleVersionsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65430](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65430)_
+
+### `GetFirewallRuleVersionsResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly entities: Array<{
+        id: number;
+        readonly label: string | null;
+        readonly parent_entity: {
+            id: number;
+            label: string;
+            readonly parent_entity: string | null;
+            type: 'linode';
+            url: string;
+        } | null;
+        type: 'linode' | 'linode_interface' | 'nodebalancer';
+        readonly url: string;
+    }>;
+    readonly id: number;
+    label: string;
+    rules: {
+        readonly fingerprint?: string;
+        inbound?: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        } | {
+            ruleset: number;
+        }>;
+        inbound_policy: 'ACCEPT' | 'DROP';
+        outbound?: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        } | {
+            ruleset: number;
+        }>;
+        outbound_policy: 'ACCEPT' | 'DROP';
+        readonly version?: number;
+    };
+    readonly status: 'enabled' | 'disabled' | 'deleted';
+    tags: Array<string>;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65706](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65706)_
+
+### `GetFirewallRuleVersionsResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly entities: Array<{
+            id: number;
+            readonly label: string | null;
+            readonly parent_entity: {
+                id: number;
+                label: string;
+                readonly parent_entity: string | null;
+                type: 'linode';
+                url: string;
+            } | null;
+            type: 'linode' | 'linode_interface' | 'nodebalancer';
+            readonly url: string;
+        }>;
+        readonly id: number;
+        label: string;
+        rules: {
+            readonly fingerprint?: string;
+            inbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset: number;
+            }>;
+            inbound_policy: 'ACCEPT' | 'DROP';
+            outbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset: number;
+            }>;
+            outbound_policy: 'ACCEPT' | 'DROP';
+            readonly version?: number;
+        };
+        readonly status: 'enabled' | 'disabled' | 'deleted';
+        tags: Array<string>;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65453](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65453)_
+
+### `GetFirewallsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'networking/firewalls';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:62152](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L62152)_
+
+### `GetFirewallsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:62189](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L62189)_
+
+### `GetFirewallsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:62168](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L62168)_
+
+### `GetFirewallSettingsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'networking/firewalls/settings';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63773](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63773)_
+
+### `GetFirewallSettingsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63810](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63810)_
+
+### `GetFirewallSettingsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63789](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63789)_
+
+### `GetFirewallSettingsResponse`
+
+```ts
+{
+    default_firewall_ids: {
+        linode: number;
+        nodebalancer: number;
+        public_interface: number;
+        vpc_interface: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63841](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63841)_
+
+### `GetFirewallSettingsResponses`
+
+```ts
+{
+    200: {
+        default_firewall_ids: {
+            linode: number;
+            nodebalancer: number;
+            public_interface: number;
+            vpc_interface: number;
+        };
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63812](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63812)_
+
+### `GetFirewallsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        readonly entities: Array<{
+            id: number;
+            readonly label: string | null;
+            readonly parent_entity: {
+                id: number;
+                label: string;
+                readonly parent_entity: string | null;
+                type: 'linode';
+                url: string;
+            } | null;
+            type: 'linode' | 'linode_interface' | 'nodebalancer';
+            readonly url: string;
+        }>;
+        readonly id: number;
+        label: string;
+        rules: {
+            readonly fingerprint?: string;
+            inbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset: number;
+            }>;
+            inbound_policy: 'ACCEPT' | 'DROP';
+            outbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset: number;
+            }>;
+            outbound_policy: 'ACCEPT' | 'DROP';
+            readonly version?: number;
+        };
+        readonly status: 'enabled' | 'disabled' | 'deleted';
+        tags: Array<string>;
+        readonly updated: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:62458](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L62458)_
+
+### `GetFirewallsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            readonly entities: Array<{
+                id: number;
+                readonly label: string | null;
+                readonly parent_entity: {
+                    id: number;
+                    label: string;
+                    readonly parent_entity: string | null;
+                    type: 'linode';
+                    url: string;
+                } | null;
+                type: 'linode' | 'linode_interface' | 'nodebalancer';
+                readonly url: string;
+            }>;
+            readonly id: number;
+            label: string;
+            rules: {
+                readonly fingerprint?: string;
+                inbound?: Array<{
+                    action: 'ACCEPT' | 'DROP';
+                    addresses: {
+                        ipv4: Array<string>;
+                        ipv6: Array<string>;
+                    };
+                    description?: string;
+                    label?: string;
+                    ports?: string | null;
+                    protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+                } | {
+                    ruleset: number;
+                }>;
+                inbound_policy: 'ACCEPT' | 'DROP';
+                outbound?: Array<{
+                    action: 'ACCEPT' | 'DROP';
+                    addresses: {
+                        ipv4: Array<string>;
+                        ipv6: Array<string>;
+                    };
+                    description?: string;
+                    label?: string;
+                    ports?: string | null;
+                    protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+                } | {
+                    ruleset: number;
+                }>;
+                outbound_policy: 'ACCEPT' | 'DROP';
+                readonly version?: number;
+            };
+            readonly status: 'enabled' | 'disabled' | 'deleted';
+            tags: Array<string>;
+            readonly updated: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:62191](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L62191)_
+
+### `GetFirewallTemplateData`
+
+```ts
+{
+    body?: never;
+    path: {
+        slug: 'vpc' | 'public';
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'networking/firewalls/templates/{slug}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64137](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64137)_
+
+### `GetFirewallTemplateError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64179](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64179)_
+
+### `GetFirewallTemplateErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64158](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64158)_
+
+### `GetFirewallTemplateResponse`
+
+```ts
+{
+    rules: {
+        inbound: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        }>;
+        inbound_policy: 'ACCEPT' | 'DROP';
+        outbound: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        }>;
+        outbound_policy: 'ACCEPT' | 'DROP';
+    };
+    readonly slug: 'vpc' | 'public';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64334](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64334)_
+
+### `GetFirewallTemplateResponses`
+
+```ts
+{
+    200: {
+        rules: {
+            inbound: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            }>;
+            inbound_policy: 'ACCEPT' | 'DROP';
+            outbound: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            }>;
+            outbound_policy: 'ACCEPT' | 'DROP';
+        };
+        readonly slug: 'vpc' | 'public';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64181](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64181)_
+
+### `GetFirewallTemplatesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'networking/firewalls/templates';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63929](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63929)_
+
+### `GetFirewallTemplatesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63966](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63966)_
+
+### `GetFirewallTemplatesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63945](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63945)_
+
+### `GetFirewallTemplatesResponse`
+
+```ts
+{
+    data: Array<{
+        rules: {
+            inbound: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            }>;
+            inbound_policy: 'ACCEPT' | 'DROP';
+            outbound: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            }>;
+            outbound_policy: 'ACCEPT' | 'DROP';
+        };
+        readonly slug: 'vpc' | 'public';
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64135](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64135)_
+
+### `GetFirewallTemplatesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            rules: {
+                inbound: Array<{
+                    action: 'ACCEPT' | 'DROP';
+                    addresses: {
+                        ipv4: Array<string>;
+                        ipv6: Array<string>;
+                    };
+                    description?: string;
+                    label?: string;
+                    ports?: string | null;
+                    protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+                }>;
+                inbound_policy: 'ACCEPT' | 'DROP';
+                outbound: Array<{
+                    action: 'ACCEPT' | 'DROP';
+                    addresses: {
+                        ipv4: Array<string>;
+                        ipv6: Array<string>;
+                    };
+                    description?: string;
+                    label?: string;
+                    ports?: string | null;
+                    protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+                }>;
+                outbound_policy: 'ACCEPT' | 'DROP';
+            };
+            readonly slug: 'vpc' | 'public';
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63968](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63968)_
+
+### `GetIpData`
+
+```ts
+{
+    body?: never;
+    path: {
+        address: string;
+    };
+    query?: never;
+    url: 'networking/ips/{address}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67168](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67168)_
+
+### `GetIpError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67201](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67201)_
+
+### `GetIpErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67180](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67180)_
+
+### `GetIpResponse`
+
+```ts
+{
+    readonly address: string;
+    readonly assigned_entity: {
+        id: number;
+        label: string;
+        type: 'linode' | 'nodebalancer' | 'natgateway';
+        url: string;
+    } | null;
+    readonly gateway: string | null;
+    readonly interface_id: number | null;
+    readonly linode_id: number;
+    readonly prefix: number;
+    readonly public: boolean;
+    rdns: string | null;
+    readonly region: string;
+    readonly reserved: boolean;
+    readonly subnet_mask: string;
+    readonly tags: Array<string>;
+    readonly type: 'ipv4' | 'ipv6' | 'ipv6/pool' | 'ipv6/range';
+    vpc_nat_1_1: {
+        address: string;
+        subnet_id: number;
+        readonly vpc_id: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67303](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67303)_
+
+### `GetIpResponses`
+
+```ts
+{
+    200: {
+        readonly address: string;
+        readonly assigned_entity: {
+            id: number;
+            label: string;
+            type: 'linode' | 'nodebalancer' | 'natgateway';
+            url: string;
+        } | null;
+        readonly gateway: string | null;
+        readonly interface_id: number | null;
+        readonly linode_id: number;
+        readonly prefix: number;
+        readonly public: boolean;
+        rdns: string | null;
+        readonly region: string;
+        readonly reserved: boolean;
+        readonly subnet_mask: string;
+        readonly tags: Array<string>;
+        readonly type: 'ipv4' | 'ipv6' | 'ipv6/pool' | 'ipv6/range';
+        vpc_nat_1_1: {
+            address: string;
+            subnet_id: number;
+            readonly vpc_id: number;
+        };
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67203](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67203)_
+
+### `GetIpsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        skip_ipv6_rdns?: boolean;
+    };
+    url: 'networking/ips';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66731](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66731)_
+
+### `GetIpsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66764](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66764)_
+
+### `GetIpsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66743](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66743)_
+
+### `GetIpsResponse`
+
+```ts
+{
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+} & {
+    data: Array<{
+        readonly address: string;
+        readonly assigned_entity: {
+            id: number;
+            label: string;
+            type: 'linode' | 'nodebalancer' | 'natgateway';
+            url: string;
+        } | null;
+        readonly gateway: string | null;
+        readonly interface_id: number | null;
+        readonly linode_id: number;
+        readonly prefix: number;
+        readonly public: boolean;
+        rdns: string | null;
+        readonly region: string;
+        readonly reserved: boolean;
+        readonly subnet_mask: string;
+        readonly type: 'ipv4' | 'ipv6' | 'ipv6/pool' | 'ipv6/range';
+        vpc_nat_1_1: {
+            address: string;
+            subnet_id: number;
+            readonly vpc_id: number;
+        };
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66874](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66874)_
+
+### `GetIpsResponses`
+
+```ts
+{
+    200: {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    } & {
+        data: Array<{
+            readonly address: string;
+            readonly assigned_entity: {
+                id: number;
+                label: string;
+                type: 'linode' | 'nodebalancer' | 'natgateway';
+                url: string;
+            } | null;
+            readonly gateway: string | null;
+            readonly interface_id: number | null;
+            readonly linode_id: number;
+            readonly prefix: number;
+            readonly public: boolean;
+            rdns: string | null;
+            readonly region: string;
+            readonly reserved: boolean;
+            readonly subnet_mask: string;
+            readonly type: 'ipv4' | 'ipv6' | 'ipv6/pool' | 'ipv6/range';
+            vpc_nat_1_1: {
+                address: string;
+                subnet_id: number;
+                readonly vpc_id: number;
+            };
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66766](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66766)_
+
+### `GetIpv6PoolsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'networking/ipv6/pools';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67585](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67585)_
+
+### `GetIpv6PoolsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67622](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67622)_
+
+### `GetIpv6PoolsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67601](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67601)_
+
+### `GetIpv6PoolsResponse`
+
+```ts
+{
+    data: Array<{
+        prefix: number;
+        readonly range: string;
+        readonly region: string;
+        route_target: string | null;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67662](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67662)_
+
+### `GetIpv6PoolsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            prefix: number;
+            readonly range: string;
+            readonly region: string;
+            route_target: string | null;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67624](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67624)_
+
+### `GetIpv6RangeData`
+
+```ts
+{
+    body?: never;
+    path: {
+        range: string;
+    };
+    query?: never;
+    url: 'networking/ipv6/ranges/{range}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67866](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67866)_
+
+### `GetIpv6RangeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67903](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67903)_
+
+### `GetIpv6RangeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67882](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67882)_
+
+### `GetIpv6RangeResponse`
+
+```ts
+{
+    readonly is_bgp: boolean;
+    readonly linodes: Array<number>;
+    prefix: number;
+    readonly range: string;
+    readonly region: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67933](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67933)_
+
+### `GetIpv6RangeResponses`
+
+```ts
+{
+    200: {
+        readonly is_bgp: boolean;
+        readonly linodes: Array<number>;
+        prefix: number;
+        readonly range: string;
+        readonly region: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67905](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67905)_
+
+### `GetIpv6RangesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'networking/ipv6/ranges';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67664](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67664)_
+
+### `GetIpv6RangesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67701](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67701)_
+
+### `GetIpv6RangesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67680](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67680)_
+
+### `GetIpv6RangesResponse`
+
+```ts
+{
+    data: Array<{
+        prefix: number;
+        readonly range: string;
+        readonly region: string;
+        route_target: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67741](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67741)_
+
+### `GetIpv6RangesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            prefix: number;
+            readonly range: string;
+            readonly region: string;
+            route_target: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67703](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67703)_
+
+### `GetNatgatewayAddressData`
+
+```ts
+{
+    body?: never;
+    path: {
+        natgatewayId: number;
+        natgatewayAddress: string;
+    };
+    query?: never;
+    url: 'networking/natgateways/{natgatewayId}/addresses/{natgatewayAddress}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69010](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69010)_
+
+### `GetNatgatewayAddressError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69047](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69047)_
+
+### `GetNatgatewayAddressErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69026](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69026)_
+
+### `GetNatgatewayAddressesData`
+
+```ts
+{
+    body?: never;
+    path: {
+        natgatewayId: number;
+    };
+    query?: never;
+    url: 'networking/natgateways/{natgatewayId}/addresses';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68780](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68780)_
+
+### `GetNatgatewayAddressesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68813](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68813)_
+
+### `GetNatgatewayAddressesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68792](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68792)_
+
+### `GetNatgatewayAddressesResponse`
+
+```ts
+{
+    data: Array<{
+        address: string;
+        readonly in_use?: boolean;
+        readonly interface_count?: number;
+        readonly portset_assignments?: number;
+        readonly portset_capacity?: number;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68861](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68861)_
+
+### `GetNatgatewayAddressesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            address: string;
+            readonly in_use?: boolean;
+            readonly interface_count?: number;
+            readonly portset_assignments?: number;
+            readonly portset_capacity?: number;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68815](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68815)_
+
+### `GetNatgatewayAddressInterfacesData`
+
+```ts
+{
+    body?: never;
+    path: {
+        natgatewayId: number;
+        natgatewayAddress: string;
+    };
+    query?: never;
+    url: 'networking/natgateways/{natgatewayId}/addresses/{natgatewayAddress}/interfaces';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69083](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69083)_
+
+### `GetNatgatewayAddressInterfacesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69120](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69120)_
+
+### `GetNatgatewayAddressInterfacesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69099](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69099)_
+
+### `GetNatgatewayAddressInterfacesResponse`
+
+```ts
+{
+    data: Array<{
+        id: number;
+        linode: {
+            id: number;
+            label: string;
+            type: string;
+            url: string;
+        };
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69169](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69169)_
+
+### `GetNatgatewayAddressInterfacesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            id: number;
+            linode: {
+                id: number;
+                label: string;
+                type: string;
+                url: string;
+            };
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69122](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69122)_
+
+### `GetNatgatewayAddressResponse`
+
+```ts
+{
+    address: string;
+    readonly in_use?: boolean;
+    readonly interface_count?: number;
+    readonly portset_assignments?: number;
+    readonly portset_capacity?: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69081](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69081)_
+
+### `GetNatgatewayAddressResponses`
+
+```ts
+{
+    200: {
+        address: string;
+        readonly in_use?: boolean;
+        readonly interface_count?: number;
+        readonly portset_assignments?: number;
+        readonly portset_capacity?: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69049](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69049)_
+
+### `GetNatgatewayData`
+
+```ts
+{
+    body?: never;
+    path: {
+        natgatewayId: number;
+    };
+    query?: never;
+    url: 'networking/natgateways/{natgatewayId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68494](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68494)_
+
+### `GetNatgatewayError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68527](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68527)_
+
+### `GetNatgatewayErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68506](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68506)_
+
+### `GetNatgatewayInterfacesData`
+
+```ts
+{
+    body?: never;
+    path: {
+        natgatewayId: number;
+    };
+    query?: never;
+    url: 'networking/natgateways/{natgatewayId}/interfaces';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69171](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69171)_
+
+### `GetNatgatewayInterfacesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69204](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69204)_
+
+### `GetNatgatewayInterfacesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69183](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69183)_
+
+### `GetNatgatewayInterfacesResponse`
+
+```ts
+{
+    data: Array<{
+        addresses?: Array<string>;
+        id: number;
+        linode: {
+            id: number;
+            label: string;
+            type: string;
+            url: string;
+        };
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69257](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69257)_
+
+### `GetNatgatewayInterfacesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            addresses?: Array<string>;
+            id: number;
+            linode: {
+                id: number;
+                label: string;
+                type: string;
+                url: string;
+            };
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69206](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69206)_
+
+### `GetNatgatewayResponse`
+
+```ts
+{
+    readonly address_autoscale_max: number;
+    addresses: Array<{
+        address: string;
+        readonly in_use?: boolean;
+        readonly interface_count?: number;
+        readonly portset_assignments?: number;
+        readonly portset_capacity?: number;
+    }>;
+    default_ports_per_interface: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384;
+    readonly id: number;
+    label: string;
+    readonly portset_assignments: number;
+    readonly portset_capacity: number;
+    region: string;
+    use_autoscaling: boolean;
+    readonly vpc_subnet: {
+        readonly id: number;
+        readonly label: string;
+        readonly vpc_id: number;
+        readonly vpc_label: string;
+    } | null;
+    vpc_subnet_id: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68631](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68631)_
+
+### `GetNatgatewayResponses`
+
+```ts
+{
+    200: {
+        readonly address_autoscale_max: number;
+        addresses: Array<{
+            address: string;
+            readonly in_use?: boolean;
+            readonly interface_count?: number;
+            readonly portset_assignments?: number;
+            readonly portset_capacity?: number;
+        }>;
+        default_ports_per_interface: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384;
+        readonly id: number;
+        label: string;
+        readonly portset_assignments: number;
+        readonly portset_capacity: number;
+        region: string;
+        use_autoscaling: boolean;
+        readonly vpc_subnet: {
+            readonly id: number;
+            readonly label: string;
+            readonly vpc_id: number;
+            readonly vpc_label: string;
+        } | null;
+        vpc_subnet_id: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68529](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68529)_
+
+### `GetNatgatewaysData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'networking/natgateways';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67935](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67935)_
+
+### `GetNatgatewaysError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67963](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67963)_
+
+### `GetNatgatewaysErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67942](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67942)_
+
+### `GetNatgatewaySettingsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'networking/natgateways/settings';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68315](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68315)_
+
+### `GetNatgatewaySettingsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68343](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68343)_
+
+### `GetNatgatewaySettingsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68322](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68322)_
+
+### `GetNatgatewaySettingsResponse`
+
+```ts
+{
+    allowed_ports_per_interface: Array<number>;
+    maximum_autoscaling_addresses_per_natgateway: number;
+    maximum_reserved_addresses_per_natgateway: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68365](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68365)_
+
+### `GetNatgatewaySettingsResponses`
+
+```ts
+{
+    200: {
+        allowed_ports_per_interface: Array<number>;
+        maximum_autoscaling_addresses_per_natgateway: number;
+        maximum_reserved_addresses_per_natgateway: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68345](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68345)_
+
+### `GetNatgatewaysResponse`
+
+```ts
+{
+    data: Array<{
+        readonly address_autoscale_max: number;
+        addresses: Array<{
+            address: string;
+            readonly in_use?: boolean;
+            readonly interface_count?: number;
+            readonly portset_assignments?: number;
+            readonly portset_capacity?: number;
+        }>;
+        default_ports_per_interface: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384;
+        readonly id: number;
+        label: string;
+        readonly portset_assignments: number;
+        readonly portset_capacity: number;
+        region: string;
+        use_autoscaling: boolean;
+        readonly vpc_subnet: {
+            readonly id: number;
+            readonly label: string;
+            readonly vpc_id: number;
+            readonly vpc_label: string;
+        } | null;
+        vpc_subnet_id: number;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68081](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68081)_
+
+### `GetNatgatewaysResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly address_autoscale_max: number;
+            addresses: Array<{
+                address: string;
+                readonly in_use?: boolean;
+                readonly interface_count?: number;
+                readonly portset_assignments?: number;
+                readonly portset_capacity?: number;
+            }>;
+            default_ports_per_interface: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384;
+            readonly id: number;
+            label: string;
+            readonly portset_assignments: number;
+            readonly portset_capacity: number;
+            region: string;
+            use_autoscaling: boolean;
+            readonly vpc_subnet: {
+                readonly id: number;
+                readonly label: string;
+                readonly vpc_id: number;
+                readonly vpc_label: string;
+            } | null;
+            vpc_subnet_id: number;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67965](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67965)_
+
+### `GetNatgatewayTypesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'networking/natgateways/types';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68367](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68367)_
+
+### `GetNatgatewayTypesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68395](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68395)_
+
+### `GetNatgatewayTypesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68374](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68374)_
+
+### `GetNatgatewayTypesResponse`
+
+```ts
+{
+    data: Array<{
+        id: string;
+        label: string;
+        price: {
+            hourly: number;
+        };
+        region_prices: Array<{
+            [key: string]: unknown;
+        }>;
+        transfer: number;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68446](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68446)_
+
+### `GetNatgatewayTypesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            id: string;
+            label: string;
+            price: {
+                hourly: number;
+            };
+            region_prices: Array<{
+                [key: string]: unknown;
+            }>;
+            transfer: number;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68397](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68397)_
+
+### `GetNetworkTransferPricesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'network-transfer/prices';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:62057](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L62057)_
+
+### `GetNetworkTransferPricesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:62085](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L62085)_
+
+### `GetNetworkTransferPricesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:62064](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L62064)_
+
+### `GetNetworkTransferPricesResponse`
+
+```ts
+{
+    data: Array<{
+        readonly id: string;
+        readonly label: string;
+        readonly price: {
+            hourly: number;
+            monthly: number | null;
+        };
+        region_prices: Array<{
+            hourly: number;
+            id: string;
+            monthly: number | null;
+        }>;
+        readonly transfer: number;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:62150](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L62150)_
+
+### `GetNetworkTransferPricesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly id: string;
+            readonly label: string;
+            readonly price: {
+                hourly: number;
+                monthly: number | null;
+            };
+            region_prices: Array<{
+                hourly: number;
+                id: string;
+                monthly: number | null;
+            }>;
+            readonly transfer: number;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:62087](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L62087)_
+
+### `GetPrefixlistData`
+
+```ts
+{
+    body?: never;
+    path: {
+        prefixListId: number;
+    };
+    query?: never;
+    url: 'networking/prefixlists/{prefixListId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69362](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69362)_
+
+### `GetPrefixlistError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69395](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69395)_
+
+### `GetPrefixlistErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69374](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69374)_
+
+### `GetPrefixlistResponse`
+
+```ts
+{
+    readonly created?: string;
+    readonly deleted?: string | null;
+    description?: string;
+    readonly id?: number;
+    ipv4?: Array<string> | null;
+    ipv6?: Array<string> | null;
+    name: string;
+    readonly updated?: string;
+    readonly version?: number;
+    visibility: 'private' | 'public';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69445](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69445)_
+
+### `GetPrefixlistResponses`
+
+```ts
+{
+    200: {
+        readonly created?: string;
+        readonly deleted?: string | null;
+        description?: string;
+        readonly id?: number;
+        ipv4?: Array<string> | null;
+        ipv6?: Array<string> | null;
+        name: string;
+        readonly updated?: string;
+        readonly version?: number;
+        visibility: 'private' | 'public';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69397](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69397)_
+
+### `GetPrefixlistsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'networking/prefixlists';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69259](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69259)_
+
+### `GetPrefixlistsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69296](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69296)_
+
+### `GetPrefixlistsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69275](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69275)_
+
+### `GetPrefixlistsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created?: string;
+        readonly deleted?: string | null;
+        description?: string;
+        readonly id?: number;
+        ipv4?: Array<string> | null;
+        ipv6?: Array<string> | null;
+        name: string;
+        readonly updated?: string;
+        readonly version?: number;
+        visibility: 'private' | 'public';
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69360](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69360)_
+
+### `GetPrefixlistsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created?: string;
+            readonly deleted?: string | null;
+            description?: string;
+            readonly id?: number;
+            ipv4?: Array<string> | null;
+            ipv6?: Array<string> | null;
+            name: string;
+            readonly updated?: string;
+            readonly version?: number;
+            visibility: 'private' | 'public';
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69298](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69298)_
+
+### `GetReservedIpData`
+
+```ts
+{
+    body?: never;
+    path: {
+        address: string;
+    };
+    query?: never;
+    url: 'networking/reserved/ips/{address}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69865](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69865)_
+
+### `GetReservedIpError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69898](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69898)_
+
+### `GetReservedIpErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69877](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69877)_
+
+### `GetReservedIpResponse`
+
+```ts
+{
+    readonly address: string;
+    readonly assigned_entity: {
+        id: number;
+        label: string;
+        type: 'linode' | 'nodebalancer' | 'natgateway';
+        url: string;
+    } | null;
+    readonly gateway: string | null;
+    readonly interface_id: number | null;
+    readonly linode_id: number | null;
+    readonly prefix: number;
+    readonly public: boolean;
+    rdns: string | null;
+    readonly region: string;
+    readonly reserved: boolean;
+    readonly subnet_mask: string;
+    readonly tags: Array<string>;
+    readonly type: 'ipv4';
+    readonly vpc_nat_1_1: {
+        address: string;
+        subnet_id: number;
+        readonly vpc_id: number;
+    } | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69994](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69994)_
+
+### `GetReservedIpResponses`
+
+```ts
+{
+    200: {
+        readonly address: string;
+        readonly assigned_entity: {
+            id: number;
+            label: string;
+            type: 'linode' | 'nodebalancer' | 'natgateway';
+            url: string;
+        } | null;
+        readonly gateway: string | null;
+        readonly interface_id: number | null;
+        readonly linode_id: number | null;
+        readonly prefix: number;
+        readonly public: boolean;
+        rdns: string | null;
+        readonly region: string;
+        readonly reserved: boolean;
+        readonly subnet_mask: string;
+        readonly tags: Array<string>;
+        readonly type: 'ipv4';
+        readonly vpc_nat_1_1: {
+            address: string;
+            subnet_id: number;
+            readonly vpc_id: number;
+        } | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69900](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69900)_
+
+### `GetReservedIpsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'networking/reserved/ips';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69447](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69447)_
+
+### `GetReservedIpsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69475](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69475)_
+
+### `GetReservedIpsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69454](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69454)_
+
+### `GetReservedIpsResponse`
+
+```ts
+{
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+} & {
+    data: Array<{
+        readonly address: string;
+        readonly assigned_entity: {
+            id: number;
+            label: string;
+            type: 'linode' | 'nodebalancer' | 'natgateway';
+            url: string;
+        } | null;
+        readonly gateway: string | null;
+        readonly interface_id: number | null;
+        readonly linode_id: number | null;
+        readonly prefix: number;
+        readonly public: boolean;
+        rdns: string | null;
+        readonly region: string;
+        readonly reserved: boolean;
+        readonly subnet_mask: string;
+        readonly tags: Array<string>;
+        readonly type: 'ipv4';
+        readonly vpc_nat_1_1: {
+            address: string;
+            subnet_id: number;
+            readonly vpc_id: number;
+        } | null;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69589](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69589)_
+
+### `GetReservedIpsResponses`
+
+```ts
+{
+    200: {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    } & {
+        data: Array<{
+            readonly address: string;
+            readonly assigned_entity: {
+                id: number;
+                label: string;
+                type: 'linode' | 'nodebalancer' | 'natgateway';
+                url: string;
+            } | null;
+            readonly gateway: string | null;
+            readonly interface_id: number | null;
+            readonly linode_id: number | null;
+            readonly prefix: number;
+            readonly public: boolean;
+            rdns: string | null;
+            readonly region: string;
+            readonly reserved: boolean;
+            readonly subnet_mask: string;
+            readonly tags: Array<string>;
+            readonly type: 'ipv4';
+            readonly vpc_nat_1_1: {
+                address: string;
+                subnet_id: number;
+                readonly vpc_id: number;
+            } | null;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69477](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69477)_
+
+### `GetReservedIpTypesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'networking/reserved/ips/types';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69726](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69726)_
+
+### `GetReservedIpTypesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69754](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69754)_
+
+### `GetReservedIpTypesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69733](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69733)_
+
+### `GetReservedIpTypesResponse`
+
+```ts
+{
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+} & {
+    data: Array<{
+        id: string;
+        label: string;
+        readonly price: {
+            hourly: number;
+            monthly: number;
+        };
+        region_prices: Array<{
+            hourly: number;
+            id: string;
+            monthly: number;
+        }>;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69817](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69817)_
+
+### `GetReservedIpTypesResponses`
+
+```ts
+{
+    200: {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    } & {
+        data: Array<{
+            id: string;
+            label: string;
+            readonly price: {
+                hourly: number;
+                monthly: number;
+            };
+            region_prices: Array<{
+                hourly: number;
+                id: string;
+                monthly: number;
+            }>;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69756](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69756)_
+
+### `GetRulesetData`
+
+```ts
+{
+    body?: never;
+    path: {
+        ruleSetId: number;
+    };
+    query?: never;
+    url: 'networking/firewalls/rulesets/{ruleSetId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63449](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63449)_
+
+### `GetRulesetError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63482](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63482)_
+
+### `GetRulesetErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63461](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63461)_
+
+### `GetRulesetResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly deleted: string | null;
+    description: string;
+    readonly id: number;
+    readonly is_service_defined: boolean;
+    label: string | null;
+    rules: Array<{
+        action: 'ACCEPT' | 'DROP';
+        addresses: {
+            ipv4: Array<string>;
+            ipv6: Array<string>;
+        };
+        description: string;
+        label: string;
+        ports: string | null;
+        protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP';
+    }>;
+    type: 'inbound' | 'outbound';
+    readonly updated: string;
+    readonly version: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63579](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63579)_
+
+### `GetRulesetResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly deleted: string | null;
+        description: string;
+        readonly id: number;
+        readonly is_service_defined: boolean;
+        label: string | null;
+        rules: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description: string;
+            label: string;
+            ports: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP';
+        }>;
+        type: 'inbound' | 'outbound';
+        readonly updated: string;
+        readonly version: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63484](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63484)_
+
+### `GetRulesetsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'networking/firewalls/rulesets';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63035](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63035)_
+
+### `GetRulesetsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63072](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63072)_
+
+### `GetRulesetsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63051](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63051)_
+
+### `GetRulesetsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        readonly deleted: string | null;
+        description: string;
+        readonly id: number;
+        readonly is_service_defined: boolean;
+        label: string | null;
+        rules: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description: string;
+            label: string;
+            ports: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP';
+        }>;
+        type: 'inbound' | 'outbound';
+        readonly updated: string;
+        readonly version: number;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63183](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63183)_
+
+### `GetRulesetsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            readonly deleted: string | null;
+            description: string;
+            readonly id: number;
+            readonly is_service_defined: boolean;
+            label: string | null;
+            rules: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description: string;
+                label: string;
+                ports: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP';
+            }>;
+            type: 'inbound' | 'outbound';
+            readonly updated: string;
+            readonly version: number;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63074](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63074)_
+
+### `GetVlansData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'networking/vlans';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70132](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70132)_
+
+### `GetVlansError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70169](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70169)_
+
+### `GetVlansErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70148](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70148)_
+
+### `GetVlansResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        readonly label: string;
+        readonly linodes: Array<number>;
+        readonly region: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70216](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70216)_
+
+### `GetVlansResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            readonly label: string;
+            readonly linodes: Array<number>;
+            readonly region: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70171](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70171)_
+
+### `PostAllocateIpData`
+
+```ts
+{
+    body: ({
+        linode_id: number;
+    } | {
+        linode_id?: number;
+        region?: string;
+        reserved: boolean;
+    }) & {
+        public: boolean;
+        type: 'ipv4';
+    };
+    path?: never;
+    query?: never;
+    url: 'networking/ips';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66876](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66876)_
+
+### `PostAllocateIpError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66934](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66934)_
+
+### `PostAllocateIpErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66913](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66913)_
+
+### `PostAllocateIpResponse`
+
+```ts
+{
+    readonly address: string;
+    readonly assigned_entity: {
+        id: number;
+        label: string;
+        type: 'linode' | 'nodebalancer' | 'natgateway';
+        url: string;
+    } | null;
+    readonly gateway: string | null;
+    readonly interface_id: number | null;
+    readonly linode_id: number;
+    readonly prefix: number;
+    readonly public: boolean;
+    rdns: string | null;
+    readonly region: string;
+    readonly reserved: boolean;
+    readonly subnet_mask: string;
+    readonly tags: Array<string>;
+    readonly type: 'ipv4' | 'ipv6' | 'ipv6/pool' | 'ipv6/range';
+    vpc_nat_1_1: {
+        address: string;
+        subnet_id: number;
+        readonly vpc_id: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67036](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67036)_
+
+### `PostAllocateIpResponses`
+
+```ts
+{
+    200: {
+        readonly address: string;
+        readonly assigned_entity: {
+            id: number;
+            label: string;
+            type: 'linode' | 'nodebalancer' | 'natgateway';
+            url: string;
+        } | null;
+        readonly gateway: string | null;
+        readonly interface_id: number | null;
+        readonly linode_id: number;
+        readonly prefix: number;
+        readonly public: boolean;
+        rdns: string | null;
+        readonly region: string;
+        readonly reserved: boolean;
+        readonly subnet_mask: string;
+        readonly tags: Array<string>;
+        readonly type: 'ipv4' | 'ipv6' | 'ipv6/pool' | 'ipv6/range';
+        vpc_nat_1_1: {
+            address: string;
+            subnet_id: number;
+            readonly vpc_id: number;
+        };
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66936](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66936)_
+
+### `PostAssignIpsData`
+
+```ts
+{
+    body: {
+        assignments: Array<{
+            address: string;
+            linode_id: number;
+        }>;
+        region: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'networking/ips/assign';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67038](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67038)_
+
+### `PostAssignIpsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67097](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67097)_
+
+### `PostAssignIpsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67076](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67076)_
+
+### `PostAssignIpsResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67108](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67108)_
+
+### `PostAssignIpsResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67099](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67099)_
+
+### `PostAssignIpv4sData`
+
+```ts
+{
+    body: {
+        assignments: Array<{
+            address: string;
+            linode_id: number;
+        }>;
+        region: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'networking/ipv4/assign';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67455](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67455)_
+
+### `PostAssignIpv4sError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67514](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67514)_
+
+### `PostAssignIpv4sErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67493](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67493)_
+
+### `PostAssignIpv4sResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67525](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67525)_
+
+### `PostAssignIpv4sResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67516](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67516)_
+
+### `PostFirewallDeviceData`
+
+```ts
+{
+    body: {
+        id: number;
+        readonly label?: string | null;
+        readonly parent_entity?: {
+            id?: number;
+            label?: string;
+            readonly parent_entity?: string | null;
+            type?: 'linode';
+            url?: string;
+        } | null;
+        type: 'linode' | 'nodebalancer' | 'linode_interface';
+        readonly url?: string;
+    };
+    path: {
+        firewallId: number;
+    };
+    query?: never;
+    url: 'networking/firewalls/{firewallId}/devices';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65113](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65113)_
+
+### `PostFirewallDeviceError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65191](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65191)_
+
+### `PostFirewallDeviceErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65170](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65170)_
+
+### `PostFirewallDeviceResponse`
+
+```ts
+{
+    readonly created: string;
+    entity: {
+        id: number;
+        readonly label: string | null;
+        readonly parent_entity: {
+            id: number;
+            label: string;
+            readonly parent_entity: string | null;
+            type: 'linode';
+            url: string;
+        } | null;
+        type: 'linode' | 'nodebalancer' | 'linode_interface';
+        readonly url: string;
+    };
+    id: number;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65259](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65259)_
+
+### `PostFirewallDeviceResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        entity: {
+            id: number;
+            readonly label: string | null;
+            readonly parent_entity: {
+                id: number;
+                label: string;
+                readonly parent_entity: string | null;
+                type: 'linode';
+                url: string;
+            } | null;
+            type: 'linode' | 'nodebalancer' | 'linode_interface';
+            readonly url: string;
+        };
+        id: number;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:65193](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L65193)_
+
+### `PostFirewallsData`
+
+```ts
+{
+    body: {
+        readonly created?: string;
+        readonly entities?: Array<{
+            id?: number;
+            readonly label?: string | null;
+            readonly parent_entity?: {
+                id?: number;
+                label?: string;
+                readonly parent_entity?: string | null;
+                type?: 'linode';
+                url?: string;
+            } | null;
+            type?: 'linode' | 'linode_interface' | 'nodebalancer';
+            readonly url?: string;
+        }>;
+        readonly id?: number;
+        label: string;
+        rules: {
+            readonly fingerprint?: string;
+            inbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4?: Array<string>;
+                    ipv6?: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset?: number;
+            }>;
+            inbound_policy: 'ACCEPT' | 'DROP';
+            outbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4?: Array<string>;
+                    ipv6?: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset?: number;
+            }>;
+            outbound_policy: 'ACCEPT' | 'DROP';
+            readonly version?: number;
+        };
+        readonly status?: 'enabled' | 'disabled' | 'deleted';
+        tags?: Array<string>;
+        readonly updated?: string;
+    } & {
+        devices?: {
+            linode_interfaces?: Array<number>;
+            linodes?: Array<number>;
+            nodebalancers?: Array<number>;
+        };
+        rules: {
+            inbound?: unknown;
+            outbound?: unknown;
+        };
+        label: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'networking/firewalls';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:62460](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L62460)_
+
+### `PostFirewallsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:62778](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L62778)_
+
+### `PostFirewallsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:62757](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L62757)_
+
+### `PostFirewallsResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly entities: Array<{
+        id: number;
+        readonly label: string | null;
+        readonly parent_entity: {
+            id: number;
+            label: string;
+            readonly parent_entity: string | null;
+            type: 'linode';
+            url: string;
+        } | null;
+        type: 'linode' | 'linode_interface' | 'nodebalancer';
+        readonly url: string;
+    }>;
+    readonly id: number;
+    label: string;
+    rules: {
+        readonly fingerprint?: string;
+        inbound?: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        } | {
+            ruleset: number;
+        }>;
+        inbound_policy: 'ACCEPT' | 'DROP';
+        outbound?: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        } | {
+            ruleset: number;
+        }>;
+        outbound_policy: 'ACCEPT' | 'DROP';
+        readonly version?: number;
+    };
+    readonly status: 'enabled' | 'disabled' | 'deleted';
+    tags: Array<string>;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63033](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63033)_
+
+### `PostFirewallsResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly entities: Array<{
+            id: number;
+            readonly label: string | null;
+            readonly parent_entity: {
+                id: number;
+                label: string;
+                readonly parent_entity: string | null;
+                type: 'linode';
+                url: string;
+            } | null;
+            type: 'linode' | 'linode_interface' | 'nodebalancer';
+            readonly url: string;
+        }>;
+        readonly id: number;
+        label: string;
+        rules: {
+            readonly fingerprint?: string;
+            inbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset: number;
+            }>;
+            inbound_policy: 'ACCEPT' | 'DROP';
+            outbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset: number;
+            }>;
+            outbound_policy: 'ACCEPT' | 'DROP';
+            readonly version?: number;
+        };
+        readonly status: 'enabled' | 'disabled' | 'deleted';
+        tags: Array<string>;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:62780](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L62780)_
+
+### `PostIpv6RangeData`
+
+```ts
+{
+    body: {
+        linode_id?: number;
+        prefix_length: 56 | 64;
+        route_target?: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'networking/ipv6/ranges';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67743](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67743)_
+
+### `PostIpv6RangeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67796](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67796)_
+
+### `PostIpv6RangeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67775](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67775)_
+
+### `PostIpv6RangeResponse`
+
+```ts
+{
+    range: string;
+    route_target: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67814](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67814)_
+
+### `PostIpv6RangeResponses`
+
+```ts
+{
+    200: {
+        range: string;
+        route_target: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67798](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67798)_
+
+### `PostNatgatewayAddressData`
+
+```ts
+{
+    body: {
+        address: string;
+        readonly in_use?: boolean;
+        readonly interface_count?: number;
+        readonly portset_assignments?: number;
+        readonly portset_capacity?: number;
+    };
+    path: {
+        natgatewayId: number;
+    };
+    query?: never;
+    url: 'networking/natgateways/{natgatewayId}/addresses';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68863](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68863)_
+
+### `PostNatgatewayAddressError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68924](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68924)_
+
+### `PostNatgatewayAddressErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68903](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68903)_
+
+### `PostNatgatewayAddressResponse`
+
+```ts
+{
+    address: string;
+    readonly in_use?: boolean;
+    readonly interface_count?: number;
+    readonly portset_assignments?: number;
+    readonly portset_capacity?: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68958](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68958)_
+
+### `PostNatgatewayAddressResponses`
+
+```ts
+{
+    200: {
+        address: string;
+        readonly in_use?: boolean;
+        readonly interface_count?: number;
+        readonly portset_assignments?: number;
+        readonly portset_capacity?: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68926](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68926)_
+
+### `PostNatgatewaysData`
+
+```ts
+{
+    body: {
+        readonly address_autoscale_max?: number;
+        addresses?: Array<{
+            address: string;
+            readonly in_use?: boolean;
+            readonly interface_count?: number;
+            readonly portset_assignments?: number;
+            readonly portset_capacity?: number;
+        }>;
+        default_ports_per_interface?: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384;
+        readonly id?: number;
+        label: string;
+        readonly portset_assignments?: number;
+        readonly portset_capacity?: number;
+        region: string;
+        use_autoscaling?: boolean;
+        readonly vpc_subnet?: {
+            readonly id?: number;
+            readonly label?: string;
+            readonly vpc_id?: number;
+            readonly vpc_label?: string;
+        } | null;
+        vpc_subnet_id?: number;
+    };
+    path?: never;
+    query?: never;
+    url: 'networking/natgateways';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68083](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68083)_
+
+### `PostNatgatewaysError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68209](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68209)_
+
+### `PostNatgatewaysErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68188](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68188)_
+
+### `PostNatgatewaysResponse`
+
+```ts
+{
+    readonly address_autoscale_max: number;
+    addresses: Array<{
+        address: string;
+        readonly in_use?: boolean;
+        readonly interface_count?: number;
+        readonly portset_assignments?: number;
+        readonly portset_capacity?: number;
+    }>;
+    default_ports_per_interface: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384;
+    readonly id: number;
+    label: string;
+    readonly portset_assignments: number;
+    readonly portset_capacity: number;
+    region: string;
+    use_autoscaling: boolean;
+    readonly vpc_subnet: {
+        readonly id: number;
+        readonly label: string;
+        readonly vpc_id: number;
+        readonly vpc_label: string;
+    } | null;
+    vpc_subnet_id: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68313](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68313)_
+
+### `PostNatgatewaysResponses`
+
+```ts
+{
+    200: {
+        readonly address_autoscale_max: number;
+        addresses: Array<{
+            address: string;
+            readonly in_use?: boolean;
+            readonly interface_count?: number;
+            readonly portset_assignments?: number;
+            readonly portset_capacity?: number;
+        }>;
+        default_ports_per_interface: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384;
+        readonly id: number;
+        label: string;
+        readonly portset_assignments: number;
+        readonly portset_capacity: number;
+        region: string;
+        use_autoscaling: boolean;
+        readonly vpc_subnet: {
+            readonly id: number;
+            readonly label: string;
+            readonly vpc_id: number;
+            readonly vpc_label: string;
+        } | null;
+        vpc_subnet_id: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68211](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68211)_
+
+### `PostReservedIpData`
+
+```ts
+{
+    body: {
+        region: string;
+        tags?: Array<string>;
+    };
+    path?: never;
+    query?: never;
+    url: 'networking/reserved/ips';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69591](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69591)_
+
+### `PostReservedIpError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69628](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69628)_
+
+### `PostReservedIpErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69607](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69607)_
+
+### `PostReservedIpResponse`
+
+```ts
+{
+    readonly address: string;
+    readonly assigned_entity: {
+        id: number;
+        label: string;
+        type: 'linode' | 'nodebalancer' | 'natgateway';
+        url: string;
+    } | null;
+    readonly gateway: string | null;
+    readonly interface_id: number | null;
+    readonly linode_id: number | null;
+    readonly prefix: number;
+    readonly public: boolean;
+    rdns: string | null;
+    readonly region: string;
+    readonly reserved: boolean;
+    readonly subnet_mask: string;
+    readonly tags: Array<string>;
+    readonly type: 'ipv4';
+    readonly vpc_nat_1_1: {
+        address: string;
+        subnet_id: number;
+        readonly vpc_id: number;
+    } | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69724](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69724)_
+
+### `PostReservedIpResponses`
+
+```ts
+{
+    200: {
+        readonly address: string;
+        readonly assigned_entity: {
+            id: number;
+            label: string;
+            type: 'linode' | 'nodebalancer' | 'natgateway';
+            url: string;
+        } | null;
+        readonly gateway: string | null;
+        readonly interface_id: number | null;
+        readonly linode_id: number | null;
+        readonly prefix: number;
+        readonly public: boolean;
+        rdns: string | null;
+        readonly region: string;
+        readonly reserved: boolean;
+        readonly subnet_mask: string;
+        readonly tags: Array<string>;
+        readonly type: 'ipv4';
+        readonly vpc_nat_1_1: {
+            address: string;
+            subnet_id: number;
+            readonly vpc_id: number;
+        } | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69630](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69630)_
+
+### `PostRulesetData`
+
+```ts
+{
+    body?: {
+        readonly created?: string;
+        readonly deleted?: string | null;
+        description?: string;
+        readonly id?: number;
+        readonly is_service_defined?: boolean;
+        label?: string | null;
+        rules?: Array<{
+            action?: 'ACCEPT' | 'DROP';
+            addresses?: {
+                ipv4?: Array<string>;
+                ipv6?: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol?: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP';
+        }>;
+        type?: 'inbound' | 'outbound';
+        readonly updated?: string;
+        readonly version?: number;
+    };
+    path?: never;
+    query?: never;
+    url: 'networking/firewalls/rulesets';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63185](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63185)_
+
+### `PostRulesetError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63304](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63304)_
+
+### `PostRulesetErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63283](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63283)_
+
+### `PostRulesetResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly deleted: string | null;
+    description: string;
+    readonly id: number;
+    readonly is_service_defined: boolean;
+    label: string | null;
+    rules: Array<{
+        action: 'ACCEPT' | 'DROP';
+        addresses: {
+            ipv4: Array<string>;
+            ipv6: Array<string>;
+        };
+        description: string;
+        label: string;
+        ports: string | null;
+        protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP';
+    }>;
+    type: 'inbound' | 'outbound';
+    readonly updated: string;
+    readonly version: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63401](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63401)_
+
+### `PostRulesetResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly deleted: string | null;
+        description: string;
+        readonly id: number;
+        readonly is_service_defined: boolean;
+        label: string | null;
+        rules: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description: string;
+            label: string;
+            ports: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP';
+        }>;
+        type: 'inbound' | 'outbound';
+        readonly updated: string;
+        readonly version: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63306](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63306)_
+
+### `PostShareIpsData`
+
+```ts
+{
+    body: {
+        ips: Array<string>;
+        linode_id: number;
+    };
+    path?: never;
+    query?: never;
+    url: 'networking/ips/share';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67110](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67110)_
+
+### `PostShareIpsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67155](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67155)_
+
+### `PostShareIpsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67134](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67134)_
+
+### `PostShareIpsResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67166](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67166)_
+
+### `PostShareIpsResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67157](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67157)_
+
+### `PostShareIpv4sData`
+
+```ts
+{
+    body: {
+        ips: Array<string>;
+        linode_id: number;
+    };
+    path?: never;
+    query?: never;
+    url: 'networking/ipv4/share';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67527](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67527)_
+
+### `PostShareIpv4sError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67572](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67572)_
+
+### `PostShareIpv4sErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67551](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67551)_
+
+### `PostShareIpv4sResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67583](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67583)_
+
+### `PostShareIpv4sResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67574](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67574)_
+
+### `PutFirewallData`
+
+```ts
+{
+    body?: {
+        label?: string;
+        status?: 'enabled' | 'disabled';
+        tags?: Array<string>;
+    };
+    path: {
+        firewallId: number;
+    };
+    query?: never;
+    url: 'networking/firewalls/{firewallId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64672](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64672)_
+
+### `PutFirewallError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64730](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64730)_
+
+### `PutFirewallErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64709](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64709)_
+
+### `PutFirewallResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly entities: Array<{
+        id: number;
+        readonly label: string | null;
+        readonly parent_entity: {
+            id: number;
+            label: string;
+            readonly parent_entity: string | null;
+            type: 'linode';
+            url: string;
+        } | null;
+        type: 'linode' | 'linode_interface' | 'nodebalancer';
+        readonly url: string;
+    }>;
+    readonly id: number;
+    label: string;
+    rules: {
+        readonly fingerprint?: string;
+        inbound?: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        } | {
+            ruleset: number;
+        }>;
+        inbound_policy: 'ACCEPT' | 'DROP';
+        outbound?: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        } | {
+            ruleset: number;
+        }>;
+        outbound_policy: 'ACCEPT' | 'DROP';
+        readonly version?: number;
+    };
+    readonly status: 'enabled' | 'disabled' | 'deleted';
+    tags: Array<string>;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64985](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64985)_
+
+### `PutFirewallResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly entities: Array<{
+            id: number;
+            readonly label: string | null;
+            readonly parent_entity: {
+                id: number;
+                label: string;
+                readonly parent_entity: string | null;
+                type: 'linode';
+                url: string;
+            } | null;
+            type: 'linode' | 'linode_interface' | 'nodebalancer';
+            readonly url: string;
+        }>;
+        readonly id: number;
+        label: string;
+        rules: {
+            readonly fingerprint?: string;
+            inbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset: number;
+            }>;
+            inbound_policy: 'ACCEPT' | 'DROP';
+            outbound?: Array<{
+                action: 'ACCEPT' | 'DROP';
+                addresses: {
+                    ipv4: Array<string>;
+                    ipv6: Array<string>;
+                };
+                description?: string;
+                label?: string;
+                ports?: string | null;
+                protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+            } | {
+                ruleset: number;
+            }>;
+            outbound_policy: 'ACCEPT' | 'DROP';
+            readonly version?: number;
+        };
+        readonly status: 'enabled' | 'disabled' | 'deleted';
+        tags: Array<string>;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:64732](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L64732)_
+
+### `PutFirewallRulesData`
+
+```ts
+{
+    body?: {
+        readonly fingerprint?: string;
+        inbound?: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4?: Array<string>;
+                ipv6?: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        } | {
+            ruleset?: number;
+        }>;
+        inbound_policy: 'ACCEPT' | 'DROP';
+        outbound?: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4?: Array<string>;
+                ipv6?: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        } | {
+            ruleset?: number;
+        }>;
+        outbound_policy: 'ACCEPT' | 'DROP';
+        readonly version?: number;
+    } & {
+        inbound?: unknown;
+        outbound?: unknown;
+    };
+    path: {
+        firewallId: number;
+    };
+    query?: never;
+    url: 'networking/firewalls/{firewallId}/rules';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66205](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66205)_
+
+### `PutFirewallRulesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66394](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66394)_
+
+### `PutFirewallRulesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66373](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66373)_
+
+### `PutFirewallRulesResponse`
+
+```ts
+{
+    readonly fingerprint?: string;
+    inbound?: Array<{
+        action: 'ACCEPT' | 'DROP';
+        addresses: {
+            ipv4: Array<string>;
+            ipv6: Array<string>;
+        };
+        description?: string;
+        label?: string;
+        ports?: string | null;
+        protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+    } | {
+        ruleset: number;
+    }>;
+    inbound_policy: 'ACCEPT' | 'DROP';
+    outbound?: Array<{
+        action: 'ACCEPT' | 'DROP';
+        addresses: {
+            ipv4: Array<string>;
+            ipv6: Array<string>;
+        };
+        description?: string;
+        label?: string;
+        ports?: string | null;
+        protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+    } | {
+        ruleset: number;
+    }>;
+    outbound_policy: 'ACCEPT' | 'DROP';
+    readonly version?: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66562](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66562)_
+
+### `PutFirewallRulesResponses`
+
+```ts
+{
+    200: {
+        readonly fingerprint?: string;
+        inbound?: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        } | {
+            ruleset: number;
+        }>;
+        inbound_policy: 'ACCEPT' | 'DROP';
+        outbound?: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP' | 'ALL' | string;
+        } | {
+            ruleset: number;
+        }>;
+        outbound_policy: 'ACCEPT' | 'DROP';
+        readonly version?: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:66396](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L66396)_
+
+### `PutFirewallSettingsData`
+
+```ts
+{
+    body: {
+        default_firewall_ids?: {
+            linode?: number;
+            nodebalancer?: number;
+            public_interface?: number;
+            vpc_interface?: number;
+        };
+    };
+    path?: never;
+    query?: never;
+    url: 'networking/firewalls/settings';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63843](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63843)_
+
+### `PutFirewallSettingsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63896](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63896)_
+
+### `PutFirewallSettingsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63875](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63875)_
+
+### `PutFirewallSettingsResponse`
+
+```ts
+{
+    default_firewall_ids: {
+        linode: number;
+        nodebalancer: number;
+        public_interface: number;
+        vpc_interface: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63927](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63927)_
+
+### `PutFirewallSettingsResponses`
+
+```ts
+{
+    200: {
+        default_firewall_ids: {
+            linode: number;
+            nodebalancer: number;
+            public_interface: number;
+            vpc_interface: number;
+        };
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63898](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63898)_
+
+### `PutIpData`
+
+```ts
+{
+    body: {
+        rdns?: string | null;
+        reserved?: boolean | null;
+    };
+    path: {
+        address: string;
+    };
+    query?: never;
+    url: 'networking/ips/{address}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67305](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67305)_
+
+### `PutIpError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67351](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67351)_
+
+### `PutIpErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67330](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67330)_
+
+### `PutIpResponse`
+
+```ts
+{
+    readonly address: string;
+    readonly assigned_entity: {
+        id: number;
+        label: string;
+        type: 'linode' | 'nodebalancer' | 'natgateway';
+        url: string;
+    } | null;
+    readonly gateway: string | null;
+    readonly interface_id: number | null;
+    readonly linode_id: number;
+    readonly prefix: number;
+    readonly public: boolean;
+    rdns: string | null;
+    readonly region: string;
+    readonly reserved: boolean;
+    readonly subnet_mask: string;
+    readonly tags: Array<string>;
+    readonly type: 'ipv4' | 'ipv6' | 'ipv6/pool' | 'ipv6/range';
+    vpc_nat_1_1: {
+        address: string;
+        subnet_id: number;
+        readonly vpc_id: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67453](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67453)_
+
+### `PutIpResponses`
+
+```ts
+{
+    200: {
+        readonly address: string;
+        readonly assigned_entity: {
+            id: number;
+            label: string;
+            type: 'linode' | 'nodebalancer' | 'natgateway';
+            url: string;
+        } | null;
+        readonly gateway: string | null;
+        readonly interface_id: number | null;
+        readonly linode_id: number;
+        readonly prefix: number;
+        readonly public: boolean;
+        rdns: string | null;
+        readonly region: string;
+        readonly reserved: boolean;
+        readonly subnet_mask: string;
+        readonly tags: Array<string>;
+        readonly type: 'ipv4' | 'ipv6' | 'ipv6/pool' | 'ipv6/range';
+        vpc_nat_1_1: {
+            address: string;
+            subnet_id: number;
+            readonly vpc_id: number;
+        };
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:67353](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L67353)_
+
+### `PutNatgatewayData`
+
+```ts
+{
+    body: {
+        label: string;
+    };
+    path: {
+        natgatewayId: number;
+    };
+    query?: never;
+    url: 'networking/natgateways/{natgatewayId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68633](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68633)_
+
+### `PutNatgatewayError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68674](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68674)_
+
+### `PutNatgatewayErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68653](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68653)_
+
+### `PutNatgatewayResponse`
+
+```ts
+{
+    readonly address_autoscale_max: number;
+    addresses: Array<{
+        address: string;
+        readonly in_use?: boolean;
+        readonly interface_count?: number;
+        readonly portset_assignments?: number;
+        readonly portset_capacity?: number;
+    }>;
+    default_ports_per_interface: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384;
+    readonly id: number;
+    label: string;
+    readonly portset_assignments: number;
+    readonly portset_capacity: number;
+    region: string;
+    use_autoscaling: boolean;
+    readonly vpc_subnet: {
+        readonly id: number;
+        readonly label: string;
+        readonly vpc_id: number;
+        readonly vpc_label: string;
+    } | null;
+    vpc_subnet_id: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68778](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68778)_
+
+### `PutNatgatewayResponses`
+
+```ts
+{
+    200: {
+        readonly address_autoscale_max: number;
+        addresses: Array<{
+            address: string;
+            readonly in_use?: boolean;
+            readonly interface_count?: number;
+            readonly portset_assignments?: number;
+            readonly portset_capacity?: number;
+        }>;
+        default_ports_per_interface: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384;
+        readonly id: number;
+        label: string;
+        readonly portset_assignments: number;
+        readonly portset_capacity: number;
+        region: string;
+        use_autoscaling: boolean;
+        readonly vpc_subnet: {
+            readonly id: number;
+            readonly label: string;
+            readonly vpc_id: number;
+            readonly vpc_label: string;
+        } | null;
+        vpc_subnet_id: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:68676](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L68676)_
+
+### `PutReservedIpData`
+
+```ts
+{
+    body: {
+        tags: Array<string>;
+    };
+    path: {
+        address: string;
+    };
+    query?: never;
+    url: 'networking/reserved/ips/{address}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:69996](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L69996)_
+
+### `PutReservedIpError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70034](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70034)_
+
+### `PutReservedIpErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70013](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70013)_
+
+### `PutReservedIpResponse`
+
+```ts
+{
+    readonly address: string;
+    readonly assigned_entity: {
+        id: number;
+        label: string;
+        type: 'linode' | 'nodebalancer' | 'natgateway';
+        url: string;
+    } | null;
+    readonly gateway: string | null;
+    readonly interface_id: number | null;
+    readonly linode_id: number | null;
+    readonly prefix: number;
+    readonly public: boolean;
+    rdns: string | null;
+    readonly region: string;
+    readonly reserved: boolean;
+    readonly subnet_mask: string;
+    readonly tags: Array<string>;
+    readonly type: 'ipv4';
+    readonly vpc_nat_1_1: {
+        address: string;
+        subnet_id: number;
+        readonly vpc_id: number;
+    } | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70130](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70130)_
+
+### `PutReservedIpResponses`
+
+```ts
+{
+    200: {
+        readonly address: string;
+        readonly assigned_entity: {
+            id: number;
+            label: string;
+            type: 'linode' | 'nodebalancer' | 'natgateway';
+            url: string;
+        } | null;
+        readonly gateway: string | null;
+        readonly interface_id: number | null;
+        readonly linode_id: number | null;
+        readonly prefix: number;
+        readonly public: boolean;
+        rdns: string | null;
+        readonly region: string;
+        readonly reserved: boolean;
+        readonly subnet_mask: string;
+        readonly tags: Array<string>;
+        readonly type: 'ipv4';
+        readonly vpc_nat_1_1: {
+            address: string;
+            subnet_id: number;
+            readonly vpc_id: number;
+        } | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:70036](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L70036)_
+
+### `PutRulesetData`
+
+```ts
+{
+    body?: {
+        description?: string;
+        label?: string | null;
+        rules?: Array<{
+            action?: 'ACCEPT' | 'DROP';
+            addresses?: {
+                ipv4?: Array<string>;
+                ipv6?: Array<string>;
+            };
+            description?: string;
+            label?: string;
+            ports?: string | null;
+            protocol?: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP';
+        }>;
+    };
+    path: {
+        ruleSetId: number;
+    };
+    query?: never;
+    url: 'networking/firewalls/rulesets/{ruleSetId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63581](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63581)_
+
+### `PutRulesetError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63674](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63674)_
+
+### `PutRulesetErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63653](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63653)_
+
+### `PutRulesetResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly deleted: string | null;
+    description: string;
+    readonly id: number;
+    readonly is_service_defined: boolean;
+    label: string | null;
+    rules: Array<{
+        action: 'ACCEPT' | 'DROP';
+        addresses: {
+            ipv4: Array<string>;
+            ipv6: Array<string>;
+        };
+        description: string;
+        label: string;
+        ports: string | null;
+        protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP';
+    }>;
+    type: 'inbound' | 'outbound';
+    readonly updated: string;
+    readonly version: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63771](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63771)_
+
+### `PutRulesetResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly deleted: string | null;
+        description: string;
+        readonly id: number;
+        readonly is_service_defined: boolean;
+        label: string | null;
+        rules: Array<{
+            action: 'ACCEPT' | 'DROP';
+            addresses: {
+                ipv4: Array<string>;
+                ipv6: Array<string>;
+            };
+            description: string;
+            label: string;
+            ports: string | null;
+            protocol: 'TCP' | 'UDP' | 'ICMP' | 'IPENCAP';
+        }>;
+        type: 'inbound' | 'outbound';
+        readonly updated: string;
+        readonly version: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:63676](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L63676)_

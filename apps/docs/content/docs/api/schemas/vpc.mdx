@@ -1,0 +1,1708 @@
+---
+title: VPC
+description: Zod schemas for VPC API operations.
+---
+
+### `deleteVpcResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27907](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27907)_
+
+### `deleteVpcSubnetResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28656](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28656)_
+
+### `getVpcIpsResponseSchema`
+
+The IP addresses for the requested VPC.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>, z.ZodObject<{
+    data: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        active: z.ZodReadonly<z.ZodBoolean>;
+        address: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        address_range: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        config_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        database_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        gateway: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        interface_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        linode_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        nat_1_1: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        natgateway: z.ZodNullable<z.ZodObject<{
+            addresses: z.ZodArray<z.ZodIPv4>;
+            id: z.ZodInt;
+        }, z.core.$strip>>;
+        nodebalancer_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        prefix: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        region: z.ZodReadonly<z.ZodString>;
+        subnet_id: z.ZodInt;
+        subnet_mask: z.ZodReadonly<z.ZodString>;
+        vpc_id: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28240](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28240)_
+
+### `getVpcIpv6sResponseSchema`
+
+The IP addresses for the requested VPC.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>, z.ZodObject<{
+    data: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        active: z.ZodReadonly<z.ZodBoolean>;
+        address: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        address_range: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        config_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        database_id: z.ZodReadonly<z.ZodInt>;
+        gateway: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        interface_id: z.ZodReadonly<z.ZodInt>;
+        ipv6_addresses: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            slaac_address: z.ZodReadonly<z.ZodIPv6>;
+        }, z.core.$strip>>>;
+        ipv6_is_public: z.ZodReadonly<z.ZodBoolean>;
+        ipv6_range: z.ZodReadonly<z.ZodString>;
+        linode_id: z.ZodReadonly<z.ZodInt>;
+        nat_1_1: z.ZodReadonly<z.ZodString>;
+        nodebalancer_id: z.ZodReadonly<z.ZodInt>;
+        prefix: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        region: z.ZodReadonly<z.ZodString>;
+        subnet_id: z.ZodInt;
+        subnet_mask: z.ZodReadonly<z.ZodString>;
+        vpc_id: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28280](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28280)_
+
+### `getVpcResponseSchema`
+
+An object describing a VPC belonging to the Account.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    description: z.ZodDefault<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    ipv4: z.ZodNullable<z.ZodArray<z.ZodObject<{
+        range: z.ZodString;
+    }, z.core.$strip>>>;
+    ipv6: z.ZodArray<z.ZodObject<{
+        allocation_range: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+        range: z.ZodDefault<z.ZodString>;
+    }, z.core.$strip>>;
+    label: z.ZodString;
+    region: z.ZodString;
+    subnets: z.ZodArray<z.ZodUnion<readonly [
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodISODateTime>;
+            databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>;
+            }, z.core.$strip>>>;
+            id: z.ZodReadonly<z.ZodInt>;
+            ipv4: z.ZodString;
+            label: z.ZodString;
+            linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                interfaces: z.ZodArray<z.ZodObject<{
+                    active: z.ZodBoolean;
+                    config_id: z.ZodNullable<z.ZodInt>;
+                    id: z.ZodInt;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
+            natgateway: z.ZodNullable<z.ZodObject<{
+                addresses: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodIPv4>>>;
+                id: z.ZodInt;
+                label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            }, z.core.$strip>>;
+            nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+            vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+                rdma: "rdma";
+                regular: "regular";
+            }>>>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodISODateTime>;
+            databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            id: z.ZodReadonly<z.ZodInt>;
+            ipv6: z.ZodArray<z.ZodObject<{
+                allocation_range: z.ZodString;
+                range: z.ZodDefault<z.ZodEnum<{
+                    "/52": "/52";
+                    "/53": "/53";
+                    "/54": "/54";
+                    "/55": "/55";
+                    "/56": "/56";
+                    "/57": "/57";
+                    "/58": "/58";
+                    "/59": "/59";
+                    "/60": "/60";
+                    "/61": "/61";
+                    "/62": "/62";
+                    auto: "auto";
+                }>>;
+            }, z.core.$strip>>;
+            label: z.ZodString;
+            linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                interfaces: z.ZodArray<z.ZodObject<{
+                    active: z.ZodBoolean;
+                    config_id: z.ZodNullable<z.ZodInt>;
+                    id: z.ZodInt;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
+            nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+            vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+                rdma: "rdma";
+                regular: "regular";
+            }>>>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodISODateTime>;
+            databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodReadonly<z.ZodArray<z.ZodNullable<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            id: z.ZodReadonly<z.ZodInt>;
+            ipv4: z.ZodString;
+            ipv6: z.ZodArray<z.ZodObject<{
+                allocation_range: z.ZodString;
+                range: z.ZodDefault<z.ZodEnum<{
+                    "/52": "/52";
+                    "/53": "/53";
+                    "/54": "/54";
+                    "/55": "/55";
+                    "/56": "/56";
+                    "/57": "/57";
+                    "/58": "/58";
+                    "/59": "/59";
+                    "/60": "/60";
+                    "/61": "/61";
+                    "/62": "/62";
+                    auto: "auto";
+                }>>;
+            }, z.core.$strip>>;
+            label: z.ZodString;
+            linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                interfaces: z.ZodArray<z.ZodObject<{
+                    active: z.ZodBoolean;
+                    config_id: z.ZodNullable<z.ZodInt>;
+                    id: z.ZodInt;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
+            nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+            vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+                rdma: "rdma";
+                regular: "regular";
+            }>>>;
+        }, z.core.$strip>
+    ]>>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+    vpc_type: z.ZodDefault<z.ZodEnum<{
+        rdma: "rdma";
+        regular: "regular";
+    }>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27916](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27916)_
+
+### `getVpcsDefaultRangesResponseSchema`
+
+Default and restricted IPv4 networking configurations for the environment.
+
+```ts
+z.ZodObject<{
+    default_ipv4_ranges: z.ZodArray<z.ZodString>;
+    forbidden_ipv4_ranges: z.ZodArray<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27822](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27822)_
+
+### `getVpcsIpsResponseSchema`
+
+A paginated list of VPC interface IP addresses.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>, z.ZodObject<{
+    data: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        active: z.ZodReadonly<z.ZodBoolean>;
+        address: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        address_range: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        config_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        database_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        gateway: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        interface_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        linode_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        nat_1_1: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        natgateway: z.ZodNullable<z.ZodObject<{
+            addresses: z.ZodArray<z.ZodIPv4>;
+            id: z.ZodInt;
+        }, z.core.$strip>>;
+        nodebalancer_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        prefix: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        region: z.ZodReadonly<z.ZodString>;
+        subnet_id: z.ZodInt;
+        subnet_mask: z.ZodReadonly<z.ZodString>;
+        vpc_id: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27835](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27835)_
+
+### `getVpcsIpv6sResponseSchema`
+
+A paginated list of VPC interface IPv6 addresses.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>, z.ZodObject<{
+    data: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        active: z.ZodReadonly<z.ZodBoolean>;
+        address: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        address_range: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        config_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        database_id: z.ZodReadonly<z.ZodInt>;
+        gateway: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        interface_id: z.ZodReadonly<z.ZodInt>;
+        ipv6_addresses: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            slaac_address: z.ZodReadonly<z.ZodIPv6>;
+        }, z.core.$strip>>>;
+        ipv6_is_public: z.ZodReadonly<z.ZodBoolean>;
+        ipv6_range: z.ZodReadonly<z.ZodString>;
+        linode_id: z.ZodReadonly<z.ZodInt>;
+        nat_1_1: z.ZodReadonly<z.ZodString>;
+        nodebalancer_id: z.ZodReadonly<z.ZodInt>;
+        prefix: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        region: z.ZodReadonly<z.ZodString>;
+        subnet_id: z.ZodInt;
+        subnet_mask: z.ZodReadonly<z.ZodString>;
+        vpc_id: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27871](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27871)_
+
+### `getVpcsResponseSchema`
+
+A paginated list of VPC objects.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>, z.ZodObject<{
+    data: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        description: z.ZodDefault<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        ipv4: z.ZodNullable<z.ZodArray<z.ZodObject<{
+            range: z.ZodString;
+        }, z.core.$strip>>>;
+        ipv6: z.ZodArray<z.ZodObject<{
+            allocation_range: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+            range: z.ZodDefault<z.ZodString>;
+        }, z.core.$strip>>;
+        label: z.ZodString;
+        region: z.ZodString;
+        subnets: z.ZodArray<z.ZodUnion<readonly [
+            z.ZodObject<{
+                created: z.ZodReadonly<z.ZodISODateTime>;
+                databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    id: z.ZodInt;
+                    ipv4_range: z.ZodString;
+                    ipv6_ranges: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                        range: z.ZodString;
+                    }, z.core.$strip>>>;
+                }, z.core.$strip>>>;
+                id: z.ZodReadonly<z.ZodInt>;
+                ipv4: z.ZodString;
+                label: z.ZodString;
+                linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    id: z.ZodInt;
+                    interfaces: z.ZodArray<z.ZodObject<{
+                        active: z.ZodBoolean;
+                        config_id: z.ZodNullable<z.ZodInt>;
+                        id: z.ZodInt;
+                    }, z.core.$strip>>;
+                }, z.core.$strip>>>;
+                natgateway: z.ZodNullable<z.ZodObject<{
+                    addresses: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodIPv4>>>;
+                    id: z.ZodInt;
+                    label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+                }, z.core.$strip>>;
+                nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    id: z.ZodInt;
+                    ipv4_range: z.ZodString;
+                    ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                        range: z.ZodString;
+                    }, z.core.$strip>>>>;
+                }, z.core.$strip>>>;
+                updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+                vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+                    rdma: "rdma";
+                    regular: "regular";
+                }>>>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                created: z.ZodReadonly<z.ZodISODateTime>;
+                databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    id: z.ZodInt;
+                    ipv4_range: z.ZodString;
+                    ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                        range: z.ZodString;
+                    }, z.core.$strip>>>>;
+                }, z.core.$strip>>>;
+                id: z.ZodReadonly<z.ZodInt>;
+                ipv6: z.ZodArray<z.ZodObject<{
+                    allocation_range: z.ZodString;
+                    range: z.ZodDefault<z.ZodEnum<{
+                        "/52": "/52";
+                        "/53": "/53";
+                        "/54": "/54";
+                        "/55": "/55";
+                        "/56": "/56";
+                        "/57": "/57";
+                        "/58": "/58";
+                        "/59": "/59";
+                        "/60": "/60";
+                        "/61": "/61";
+                        "/62": "/62";
+                        auto: "auto";
+                    }>>;
+                }, z.core.$strip>>;
+                label: z.ZodString;
+                linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    id: z.ZodInt;
+                    interfaces: z.ZodArray<z.ZodObject<{
+                        active: z.ZodBoolean;
+                        config_id: z.ZodNullable<z.ZodInt>;
+                        id: z.ZodInt;
+                    }, z.core.$strip>>;
+                }, z.core.$strip>>>;
+                nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    id: z.ZodInt;
+                    ipv4_range: z.ZodString;
+                    ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                        range: z.ZodString;
+                    }, z.core.$strip>>>>;
+                }, z.core.$strip>>>;
+                updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+                vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+                    rdma: "rdma";
+                    regular: "regular";
+                }>>>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                created: z.ZodReadonly<z.ZodISODateTime>;
+                databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    id: z.ZodInt;
+                    ipv4_range: z.ZodString;
+                    ipv6_ranges: z.ZodReadonly<z.ZodArray<z.ZodNullable<z.ZodObject<{
+                        range: z.ZodString;
+                    }, z.core.$strip>>>>;
+                }, z.core.$strip>>>;
+                id: z.ZodReadonly<z.ZodInt>;
+                ipv4: z.ZodString;
+                ipv6: z.ZodArray<z.ZodObject<{
+                    allocation_range: z.ZodString;
+                    range: z.ZodDefault<z.ZodEnum<{
+                        "/52": "/52";
+                        "/53": "/53";
+                        "/54": "/54";
+                        "/55": "/55";
+                        "/56": "/56";
+                        "/57": "/57";
+                        "/58": "/58";
+                        "/59": "/59";
+                        "/60": "/60";
+                        "/61": "/61";
+                        "/62": "/62";
+                        auto: "auto";
+                    }>>;
+                }, z.core.$strip>>;
+                label: z.ZodString;
+                linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    id: z.ZodInt;
+                    interfaces: z.ZodArray<z.ZodObject<{
+                        active: z.ZodBoolean;
+                        config_id: z.ZodNullable<z.ZodInt>;
+                        id: z.ZodInt;
+                    }, z.core.$strip>>;
+                }, z.core.$strip>>>;
+                nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    id: z.ZodInt;
+                    ipv4_range: z.ZodString;
+                    ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                        range: z.ZodString;
+                    }, z.core.$strip>>>>;
+                }, z.core.$strip>>>;
+                updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+                vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+                    rdma: "rdma";
+                    regular: "regular";
+                }>>>;
+            }, z.core.$strip>
+        ]>>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+        vpc_type: z.ZodDefault<z.ZodEnum<{
+            rdma: "rdma";
+            regular: "regular";
+        }>>;
+    }, z.core.$strip>>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27367](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27367)_
+
+### `getVpcSubnetResponseSchema`
+
+The VPC subnet's IPv4 or IPv6 or dual stack.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        ipv4: z.ZodString;
+        label: z.ZodString;
+        linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            interfaces: z.ZodArray<z.ZodObject<{
+                active: z.ZodBoolean;
+                config_id: z.ZodNullable<z.ZodInt>;
+                id: z.ZodInt;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
+        natgateway: z.ZodNullable<z.ZodObject<{
+            addresses: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodIPv4>>>;
+            id: z.ZodInt;
+            label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        }, z.core.$strip>>;
+        nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>>;
+        }, z.core.$strip>>>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+        vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+            rdma: "rdma";
+            regular: "regular";
+        }>>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>>;
+        }, z.core.$strip>>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        ipv6: z.ZodArray<z.ZodObject<{
+            allocation_range: z.ZodString;
+            range: z.ZodDefault<z.ZodEnum<{
+                "/52": "/52";
+                "/53": "/53";
+                "/54": "/54";
+                "/55": "/55";
+                "/56": "/56";
+                "/57": "/57";
+                "/58": "/58";
+                "/59": "/59";
+                "/60": "/60";
+                "/61": "/61";
+                "/62": "/62";
+                auto: "auto";
+            }>>;
+        }, z.core.$strip>>;
+        label: z.ZodString;
+        linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            interfaces: z.ZodArray<z.ZodObject<{
+                active: z.ZodBoolean;
+                config_id: z.ZodNullable<z.ZodInt>;
+                id: z.ZodInt;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
+        nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>>;
+        }, z.core.$strip>>>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+        vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+            rdma: "rdma";
+            regular: "regular";
+        }>>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodReadonly<z.ZodArray<z.ZodNullable<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>>;
+        }, z.core.$strip>>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        ipv4: z.ZodString;
+        ipv6: z.ZodArray<z.ZodObject<{
+            allocation_range: z.ZodString;
+            range: z.ZodDefault<z.ZodEnum<{
+                "/52": "/52";
+                "/53": "/53";
+                "/54": "/54";
+                "/55": "/55";
+                "/56": "/56";
+                "/57": "/57";
+                "/58": "/58";
+                "/59": "/59";
+                "/60": "/60";
+                "/61": "/61";
+                "/62": "/62";
+                auto: "auto";
+            }>>;
+        }, z.core.$strip>>;
+        label: z.ZodString;
+        linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            interfaces: z.ZodArray<z.ZodObject<{
+                active: z.ZodBoolean;
+                config_id: z.ZodNullable<z.ZodInt>;
+                id: z.ZodInt;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
+        nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>>;
+        }, z.core.$strip>>>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+        vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+            rdma: "rdma";
+            regular: "regular";
+        }>>>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28666](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28666)_
+
+### `getVpcSubnetsResponseSchema`
+
+A paginated list of VPC Subnet objects.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>, z.ZodObject<{
+    data: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodISODateTime>;
+            databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>;
+            }, z.core.$strip>>>;
+            id: z.ZodReadonly<z.ZodInt>;
+            ipv4: z.ZodString;
+            label: z.ZodString;
+            linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                interfaces: z.ZodArray<z.ZodObject<{
+                    active: z.ZodBoolean;
+                    config_id: z.ZodNullable<z.ZodInt>;
+                    id: z.ZodInt;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
+            natgateway: z.ZodNullable<z.ZodObject<{
+                addresses: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodIPv4>>>;
+                id: z.ZodInt;
+                label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            }, z.core.$strip>>;
+            nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+            vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+                rdma: "rdma";
+                regular: "regular";
+            }>>>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodISODateTime>;
+            databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            id: z.ZodReadonly<z.ZodInt>;
+            ipv6: z.ZodArray<z.ZodObject<{
+                allocation_range: z.ZodString;
+                range: z.ZodDefault<z.ZodEnum<{
+                    "/52": "/52";
+                    "/53": "/53";
+                    "/54": "/54";
+                    "/55": "/55";
+                    "/56": "/56";
+                    "/57": "/57";
+                    "/58": "/58";
+                    "/59": "/59";
+                    "/60": "/60";
+                    "/61": "/61";
+                    "/62": "/62";
+                    auto: "auto";
+                }>>;
+            }, z.core.$strip>>;
+            label: z.ZodString;
+            linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                interfaces: z.ZodArray<z.ZodObject<{
+                    active: z.ZodBoolean;
+                    config_id: z.ZodNullable<z.ZodInt>;
+                    id: z.ZodInt;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
+            nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+            vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+                rdma: "rdma";
+                regular: "regular";
+            }>>>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodISODateTime>;
+            databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodReadonly<z.ZodArray<z.ZodNullable<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            id: z.ZodReadonly<z.ZodInt>;
+            ipv4: z.ZodString;
+            ipv6: z.ZodArray<z.ZodObject<{
+                allocation_range: z.ZodString;
+                range: z.ZodDefault<z.ZodEnum<{
+                    "/52": "/52";
+                    "/53": "/53";
+                    "/54": "/54";
+                    "/55": "/55";
+                    "/56": "/56";
+                    "/57": "/57";
+                    "/58": "/58";
+                    "/59": "/59";
+                    "/60": "/60";
+                    "/61": "/61";
+                    "/62": "/62";
+                    auto: "auto";
+                }>>;
+            }, z.core.$strip>>;
+            label: z.ZodString;
+            linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                interfaces: z.ZodArray<z.ZodObject<{
+                    active: z.ZodBoolean;
+                    config_id: z.ZodNullable<z.ZodInt>;
+                    id: z.ZodInt;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
+            nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+            vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+                rdma: "rdma";
+                regular: "regular";
+            }>>>;
+        }, z.core.$strip>
+    ]>>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28321](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28321)_
+
+### `postVpcResponseSchema`
+
+An object describing a VPC belonging to the Account.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    description: z.ZodDefault<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    ipv4: z.ZodNullable<z.ZodArray<z.ZodObject<{
+        range: z.ZodString;
+    }, z.core.$strip>>>;
+    ipv6: z.ZodArray<z.ZodObject<{
+        allocation_range: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+        range: z.ZodDefault<z.ZodString>;
+    }, z.core.$strip>>;
+    label: z.ZodString;
+    region: z.ZodString;
+    subnets: z.ZodArray<z.ZodUnion<readonly [
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodISODateTime>;
+            databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>;
+            }, z.core.$strip>>>;
+            id: z.ZodReadonly<z.ZodInt>;
+            ipv4: z.ZodString;
+            label: z.ZodString;
+            linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                interfaces: z.ZodArray<z.ZodObject<{
+                    active: z.ZodBoolean;
+                    config_id: z.ZodNullable<z.ZodInt>;
+                    id: z.ZodInt;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
+            natgateway: z.ZodNullable<z.ZodObject<{
+                addresses: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodIPv4>>>;
+                id: z.ZodInt;
+                label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            }, z.core.$strip>>;
+            nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+            vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+                rdma: "rdma";
+                regular: "regular";
+            }>>>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodISODateTime>;
+            databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            id: z.ZodReadonly<z.ZodInt>;
+            ipv6: z.ZodArray<z.ZodObject<{
+                allocation_range: z.ZodString;
+                range: z.ZodDefault<z.ZodEnum<{
+                    "/52": "/52";
+                    "/53": "/53";
+                    "/54": "/54";
+                    "/55": "/55";
+                    "/56": "/56";
+                    "/57": "/57";
+                    "/58": "/58";
+                    "/59": "/59";
+                    "/60": "/60";
+                    "/61": "/61";
+                    "/62": "/62";
+                    auto: "auto";
+                }>>;
+            }, z.core.$strip>>;
+            label: z.ZodString;
+            linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                interfaces: z.ZodArray<z.ZodObject<{
+                    active: z.ZodBoolean;
+                    config_id: z.ZodNullable<z.ZodInt>;
+                    id: z.ZodInt;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
+            nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+            vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+                rdma: "rdma";
+                regular: "regular";
+            }>>>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodISODateTime>;
+            databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodReadonly<z.ZodArray<z.ZodNullable<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            id: z.ZodReadonly<z.ZodInt>;
+            ipv4: z.ZodString;
+            ipv6: z.ZodArray<z.ZodObject<{
+                allocation_range: z.ZodString;
+                range: z.ZodDefault<z.ZodEnum<{
+                    "/52": "/52";
+                    "/53": "/53";
+                    "/54": "/54";
+                    "/55": "/55";
+                    "/56": "/56";
+                    "/57": "/57";
+                    "/58": "/58";
+                    "/59": "/59";
+                    "/60": "/60";
+                    "/61": "/61";
+                    "/62": "/62";
+                    auto: "auto";
+                }>>;
+            }, z.core.$strip>>;
+            label: z.ZodString;
+            linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                interfaces: z.ZodArray<z.ZodObject<{
+                    active: z.ZodBoolean;
+                    config_id: z.ZodNullable<z.ZodInt>;
+                    id: z.ZodInt;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
+            nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+            vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+                rdma: "rdma";
+                regular: "regular";
+            }>>>;
+        }, z.core.$strip>
+    ]>>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+    vpc_type: z.ZodDefault<z.ZodEnum<{
+        rdma: "rdma";
+        regular: "regular";
+    }>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27672](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27672)_
+
+### `postVpcSubnetResponseSchema`
+
+The VPC subnet's IPv4 or IPv6 or dual stack.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        ipv4: z.ZodString;
+        label: z.ZodString;
+        linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            interfaces: z.ZodArray<z.ZodObject<{
+                active: z.ZodBoolean;
+                config_id: z.ZodNullable<z.ZodInt>;
+                id: z.ZodInt;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
+        natgateway: z.ZodNullable<z.ZodObject<{
+            addresses: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodIPv4>>>;
+            id: z.ZodInt;
+            label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        }, z.core.$strip>>;
+        nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>>;
+        }, z.core.$strip>>>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+        vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+            rdma: "rdma";
+            regular: "regular";
+        }>>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>>;
+        }, z.core.$strip>>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        ipv6: z.ZodArray<z.ZodObject<{
+            allocation_range: z.ZodString;
+            range: z.ZodDefault<z.ZodEnum<{
+                "/52": "/52";
+                "/53": "/53";
+                "/54": "/54";
+                "/55": "/55";
+                "/56": "/56";
+                "/57": "/57";
+                "/58": "/58";
+                "/59": "/59";
+                "/60": "/60";
+                "/61": "/61";
+                "/62": "/62";
+                auto: "auto";
+            }>>;
+        }, z.core.$strip>>;
+        label: z.ZodString;
+        linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            interfaces: z.ZodArray<z.ZodObject<{
+                active: z.ZodBoolean;
+                config_id: z.ZodNullable<z.ZodInt>;
+                id: z.ZodInt;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
+        nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>>;
+        }, z.core.$strip>>>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+        vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+            rdma: "rdma";
+            regular: "regular";
+        }>>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodReadonly<z.ZodArray<z.ZodNullable<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>>;
+        }, z.core.$strip>>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        ipv4: z.ZodString;
+        ipv6: z.ZodArray<z.ZodObject<{
+            allocation_range: z.ZodString;
+            range: z.ZodDefault<z.ZodEnum<{
+                "/52": "/52";
+                "/53": "/53";
+                "/54": "/54";
+                "/55": "/55";
+                "/56": "/56";
+                "/57": "/57";
+                "/58": "/58";
+                "/59": "/59";
+                "/60": "/60";
+                "/61": "/61";
+                "/62": "/62";
+                auto: "auto";
+            }>>;
+        }, z.core.$strip>>;
+        label: z.ZodString;
+        linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            interfaces: z.ZodArray<z.ZodObject<{
+                active: z.ZodBoolean;
+                config_id: z.ZodNullable<z.ZodInt>;
+                id: z.ZodInt;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
+        nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>>;
+        }, z.core.$strip>>>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+        vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+            rdma: "rdma";
+            regular: "regular";
+        }>>>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28517](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28517)_
+
+### `putVpcResponseSchema`
+
+An object describing a VPC belonging to the Account.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    description: z.ZodDefault<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    ipv4: z.ZodNullable<z.ZodArray<z.ZodObject<{
+        range: z.ZodString;
+    }, z.core.$strip>>>;
+    ipv6: z.ZodArray<z.ZodObject<{
+        allocation_range: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+        range: z.ZodDefault<z.ZodString>;
+    }, z.core.$strip>>;
+    label: z.ZodString;
+    region: z.ZodString;
+    subnets: z.ZodArray<z.ZodUnion<readonly [
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodISODateTime>;
+            databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>;
+            }, z.core.$strip>>>;
+            id: z.ZodReadonly<z.ZodInt>;
+            ipv4: z.ZodString;
+            label: z.ZodString;
+            linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                interfaces: z.ZodArray<z.ZodObject<{
+                    active: z.ZodBoolean;
+                    config_id: z.ZodNullable<z.ZodInt>;
+                    id: z.ZodInt;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
+            natgateway: z.ZodNullable<z.ZodObject<{
+                addresses: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodIPv4>>>;
+                id: z.ZodInt;
+                label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            }, z.core.$strip>>;
+            nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+            vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+                rdma: "rdma";
+                regular: "regular";
+            }>>>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodISODateTime>;
+            databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            id: z.ZodReadonly<z.ZodInt>;
+            ipv6: z.ZodArray<z.ZodObject<{
+                allocation_range: z.ZodString;
+                range: z.ZodDefault<z.ZodEnum<{
+                    "/52": "/52";
+                    "/53": "/53";
+                    "/54": "/54";
+                    "/55": "/55";
+                    "/56": "/56";
+                    "/57": "/57";
+                    "/58": "/58";
+                    "/59": "/59";
+                    "/60": "/60";
+                    "/61": "/61";
+                    "/62": "/62";
+                    auto: "auto";
+                }>>;
+            }, z.core.$strip>>;
+            label: z.ZodString;
+            linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                interfaces: z.ZodArray<z.ZodObject<{
+                    active: z.ZodBoolean;
+                    config_id: z.ZodNullable<z.ZodInt>;
+                    id: z.ZodInt;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
+            nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+            vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+                rdma: "rdma";
+                regular: "regular";
+            }>>>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            created: z.ZodReadonly<z.ZodISODateTime>;
+            databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodReadonly<z.ZodArray<z.ZodNullable<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            id: z.ZodReadonly<z.ZodInt>;
+            ipv4: z.ZodString;
+            ipv6: z.ZodArray<z.ZodObject<{
+                allocation_range: z.ZodString;
+                range: z.ZodDefault<z.ZodEnum<{
+                    "/52": "/52";
+                    "/53": "/53";
+                    "/54": "/54";
+                    "/55": "/55";
+                    "/56": "/56";
+                    "/57": "/57";
+                    "/58": "/58";
+                    "/59": "/59";
+                    "/60": "/60";
+                    "/61": "/61";
+                    "/62": "/62";
+                    auto: "auto";
+                }>>;
+            }, z.core.$strip>>;
+            label: z.ZodString;
+            linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                interfaces: z.ZodArray<z.ZodObject<{
+                    active: z.ZodBoolean;
+                    config_id: z.ZodNullable<z.ZodInt>;
+                    id: z.ZodInt;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
+            nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                ipv4_range: z.ZodString;
+                ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodString;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>;
+            updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+            vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+                rdma: "rdma";
+                regular: "regular";
+            }>>>;
+        }, z.core.$strip>
+    ]>>;
+    updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+    vpc_type: z.ZodDefault<z.ZodEnum<{
+        rdma: "rdma";
+        regular: "regular";
+    }>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28081](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28081)_
+
+### `putVpcSubnetResponseSchema`
+
+The VPC subnet's IPv4 or IPv6 or dual stack.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        ipv4: z.ZodString;
+        label: z.ZodString;
+        linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            interfaces: z.ZodArray<z.ZodObject<{
+                active: z.ZodBoolean;
+                config_id: z.ZodNullable<z.ZodInt>;
+                id: z.ZodInt;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
+        natgateway: z.ZodNullable<z.ZodObject<{
+            addresses: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodIPv4>>>;
+            id: z.ZodInt;
+            label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        }, z.core.$strip>>;
+        nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>>;
+        }, z.core.$strip>>>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+        vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+            rdma: "rdma";
+            regular: "regular";
+        }>>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>>;
+        }, z.core.$strip>>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        ipv6: z.ZodArray<z.ZodObject<{
+            allocation_range: z.ZodString;
+            range: z.ZodDefault<z.ZodEnum<{
+                "/52": "/52";
+                "/53": "/53";
+                "/54": "/54";
+                "/55": "/55";
+                "/56": "/56";
+                "/57": "/57";
+                "/58": "/58";
+                "/59": "/59";
+                "/60": "/60";
+                "/61": "/61";
+                "/62": "/62";
+                auto: "auto";
+            }>>;
+        }, z.core.$strip>>;
+        label: z.ZodString;
+        linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            interfaces: z.ZodArray<z.ZodObject<{
+                active: z.ZodBoolean;
+                config_id: z.ZodNullable<z.ZodInt>;
+                id: z.ZodInt;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
+        nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>>;
+        }, z.core.$strip>>>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+        vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+            rdma: "rdma";
+            regular: "regular";
+        }>>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        databases: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodReadonly<z.ZodArray<z.ZodNullable<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>>;
+        }, z.core.$strip>>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        ipv4: z.ZodString;
+        ipv6: z.ZodArray<z.ZodObject<{
+            allocation_range: z.ZodString;
+            range: z.ZodDefault<z.ZodEnum<{
+                "/52": "/52";
+                "/53": "/53";
+                "/54": "/54";
+                "/55": "/55";
+                "/56": "/56";
+                "/57": "/57";
+                "/58": "/58";
+                "/59": "/59";
+                "/60": "/60";
+                "/61": "/61";
+                "/62": "/62";
+                auto: "auto";
+            }>>;
+        }, z.core.$strip>>;
+        label: z.ZodString;
+        linodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            interfaces: z.ZodArray<z.ZodObject<{
+                active: z.ZodBoolean;
+                config_id: z.ZodNullable<z.ZodInt>;
+                id: z.ZodInt;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
+        nodebalancers: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            ipv4_range: z.ZodString;
+            ipv6_ranges: z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                range: z.ZodString;
+            }, z.core.$strip>>>>;
+        }, z.core.$strip>>>;
+        updated: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+        vpc_type: z.ZodDefault<z.ZodReadonly<z.ZodEnum<{
+            rdma: "rdma";
+            regular: "regular";
+        }>>>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28813](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28813)_
+
+### `zPostVpcBody`
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    subnets: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+}, z.core.$strip>, z.ZodObject<{
+    created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    description: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    ipv4: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodObject<{
+        range: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>>>;
+    ipv6: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        allocation_range: z.ZodDefault<z.ZodOptional<z.ZodNullable<z.ZodString>>>;
+        range: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+    }, z.core.$strip>>>;
+    label: z.ZodOptional<z.ZodString>;
+    region: z.ZodOptional<z.ZodString>;
+    subnets: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+        z.ZodObject<{
+            created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+            databases: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodOptional<z.ZodInt>;
+                ipv4_range: z.ZodOptional<z.ZodString>;
+                ipv6_ranges: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>>>;
+            }, z.core.$strip>>>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            ipv4: z.ZodOptional<z.ZodString>;
+            label: z.ZodOptional<z.ZodString>;
+            linodes: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodOptional<z.ZodInt>;
+                interfaces: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    active: z.ZodOptional<z.ZodBoolean>;
+                    config_id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                    id: z.ZodOptional<z.ZodInt>;
+                }, z.core.$strip>>>;
+            }, z.core.$strip>>>>;
+            natgateway: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                addresses: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodIPv4>>>;
+                id: z.ZodInt;
+                label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            }, z.core.$strip>>>;
+            nodebalancers: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodOptional<z.ZodInt>;
+                ipv4_range: z.ZodOptional<z.ZodString>;
+                ipv6_ranges: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>>>>;
+            }, z.core.$strip>>>>;
+            updated: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>>;
+            vpc_type: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                rdma: "rdma";
+                regular: "regular";
+            }>>>>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+            databases: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodOptional<z.ZodInt>;
+                ipv4_range: z.ZodOptional<z.ZodString>;
+                ipv6_ranges: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>>>>;
+            }, z.core.$strip>>>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            ipv6: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                allocation_range: z.ZodOptional<z.ZodString>;
+                range: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                    "/52": "/52";
+                    "/53": "/53";
+                    "/54": "/54";
+                    "/55": "/55";
+                    "/56": "/56";
+                    "/57": "/57";
+                    "/58": "/58";
+                    "/59": "/59";
+                    "/60": "/60";
+                    "/61": "/61";
+                    "/62": "/62";
+                    auto: "auto";
+                }>>>;
+            }, z.core.$strip>>>;
+            label: z.ZodOptional<z.ZodString>;
+            linodes: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodOptional<z.ZodInt>;
+                interfaces: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    active: z.ZodOptional<z.ZodBoolean>;
+                    config_id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                    id: z.ZodOptional<z.ZodInt>;
+                }, z.core.$strip>>>;
+            }, z.core.$strip>>>>;
+            nodebalancers: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodOptional<z.ZodInt>;
+                ipv4_range: z.ZodOptional<z.ZodString>;
+                ipv6_ranges: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>>>>;
+            }, z.core.$strip>>>>;
+            updated: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>>;
+            vpc_type: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                rdma: "rdma";
+                regular: "regular";
+            }>>>>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+            databases: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodOptional<z.ZodInt>;
+                ipv4_range: z.ZodOptional<z.ZodString>;
+                ipv6_ranges: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodNullable<z.ZodObject<{
+                    range: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>>>>;
+            }, z.core.$strip>>>>;
+            id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            ipv4: z.ZodOptional<z.ZodString>;
+            ipv6: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                allocation_range: z.ZodOptional<z.ZodString>;
+                range: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                    "/52": "/52";
+                    "/53": "/53";
+                    "/54": "/54";
+                    "/55": "/55";
+                    "/56": "/56";
+                    "/57": "/57";
+                    "/58": "/58";
+                    "/59": "/59";
+                    "/60": "/60";
+                    "/61": "/61";
+                    "/62": "/62";
+                    auto: "auto";
+                }>>>;
+            }, z.core.$strip>>>;
+            label: z.ZodOptional<z.ZodString>;
+            linodes: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodOptional<z.ZodInt>;
+                interfaces: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    active: z.ZodOptional<z.ZodBoolean>;
+                    config_id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                    id: z.ZodOptional<z.ZodInt>;
+                }, z.core.$strip>>>;
+            }, z.core.$strip>>>>;
+            nodebalancers: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                id: z.ZodOptional<z.ZodInt>;
+                ipv4_range: z.ZodOptional<z.ZodString>;
+                ipv6_ranges: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+                    range: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>>>>;
+            }, z.core.$strip>>>>;
+            updated: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>>;
+            vpc_type: z.ZodDefault<z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                rdma: "rdma";
+                regular: "regular";
+            }>>>>;
+        }, z.core.$strip>
+    ]>>>;
+    updated: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>>;
+    vpc_type: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+        rdma: "rdma";
+        regular: "regular";
+    }>>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:27520](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L27520)_
+
+### `zPostVpcSubnetBody`
+
+The VPC subnet's IPv4 or IPv6 or dual stack.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        ipv4: z.ZodString;
+        label: z.ZodString;
+        natgateway: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        ipv6: z.ZodArray<z.ZodObject<{
+            allocation_range: z.ZodOptional<z.ZodString>;
+            range: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                "/52": "/52";
+                "/53": "/53";
+                "/54": "/54";
+                "/55": "/55";
+                "/56": "/56";
+                "/57": "/57";
+                "/58": "/58";
+                "/59": "/59";
+                "/60": "/60";
+                "/61": "/61";
+                "/62": "/62";
+                auto: "auto";
+            }>>>;
+        }, z.core.$strip>>;
+        label: z.ZodString;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        ipv4: z.ZodString;
+        ipv6: z.ZodArray<z.ZodObject<{
+            allocation_range: z.ZodOptional<z.ZodString>;
+            range: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+                "/52": "/52";
+                "/53": "/53";
+                "/54": "/54";
+                "/55": "/55";
+                "/56": "/56";
+                "/57": "/57";
+                "/58": "/58";
+                "/59": "/59";
+                "/60": "/60";
+                "/61": "/61";
+                "/62": "/62";
+                auto: "auto";
+            }>>>;
+        }, z.core.$strip>>;
+        label: z.ZodString;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28461](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28461)_
+
+### `zPutVpcBody`
+
+A VPC Update request object.
+
+```ts
+z.ZodObject<{
+    description: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+    ipv4: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodObject<{
+        range: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>>>;
+    label: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28066](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28066)_
+
+### `zPutVpcSubnetBody`
+
+A VPC Subnet Update request object.
+
+```ts
+z.ZodObject<{
+    label: z.ZodOptional<z.ZodString>;
+    natgateway: z.ZodOptional<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:28800](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L28800)_

@@ -1,0 +1,106 @@
+---
+title: Regions
+description: Query keys for Regions API operations.
+---
+
+### `getRegionAvailabilityQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getRegionAvailabilityQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRegionAvailabilityQueryKey({
+  path: {
+    regionId: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19003](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19003)_
+
+### `getRegionQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getRegionQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRegionQueryKey({
+  path: {
+    regionId: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18984](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18984)_
+
+### `getRegionsAvailabilityQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getRegionsAvailabilityQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRegionsAvailabilityQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18946](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18946)_
+
+### `getRegionsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getRegionsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRegionsQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18927](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18927)_
+
+### `getRegionsVpcAvailabilityQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getRegionsVpcAvailabilityQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRegionsVpcAvailabilityQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:18965](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L18965)_
+
+### `getRegionVpcAvailabilityQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getRegionVpcAvailabilityQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRegionVpcAvailabilityQueryKey({
+  path: {
+    regionId: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19022](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19022)_

@@ -1,0 +1,24 @@
+---
+title: Schemas
+description: Zod schemas for API data and requests.
+---
+
+## Overview
+
+Zod schemas for API requests, responses, and shared objects.
+
+## Usage
+
+```ts twoslash
+import { zPostLinodeInstanceBody } from '@bnussman/linode-api';
+
+const payload = { type: 'g6-standard-1', region: 'us-mia', label: 'my-linode-1' };
+
+const { error } = zPostLinodeInstanceBody.safeParse(payload);
+
+console.log(error);
+```
+
+## Reference
+
+<include>../../../../src/components/api-schemas-reference-index.mdx</include>

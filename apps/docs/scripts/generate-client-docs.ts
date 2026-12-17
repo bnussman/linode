@@ -1,18 +1,17 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as ts from 'typescript/async';
 import { getOpenAPIGroup } from '../src/lib/openapi-groups';
+import {
+  findOperationSource,
+  getOperationSources,
+  writeGroupedDocs,
+} from './api-docs';
 import { getExampleArgument } from './example-values';
 
 interface SymbolSource {
   file: string;
   line: number;
-}
-
-interface OperationSource {
-  method: string;
-  path: string;
 }
 
 const docsRoot = fileURLToPath(new URL('../', import.meta.url));
@@ -23,7 +22,6 @@ const clientReferenceDirectory = join(
   docsRoot,
   'content/docs/api/client',
 );
-const openAPIFile = join(repositoryRoot, 'packages/api/openapi.json');
 const httpMethodOrder = ['get', 'post', 'put', 'delete'] as const;
 const typeFlags =
   ts.SymbolFlags.Class |
@@ -104,14 +102,6 @@ ${example ? `\`\`\`ts twoslash\n${example}\n\`\`\`` : ''}
 `;
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
-}
-
-function normalizeOperationName(name: string): string {
-  return name.replaceAll(/[^a-z0-9]/gi, '').toLowerCase();
-}
-
 function getHTTPMethodOrder(method: string): number {
   const order = httpMethodOrder.findIndex(
     (candidate) => candidate === method,
@@ -121,68 +111,6 @@ function getHTTPMethodOrder(method: string): number {
   }
 
   return order;
-}
-
-async function getOperationPaths(): Promise<Map<string, OperationSource>> {
-  const openAPI = JSON.parse(
-    await readFile(openAPIFile, 'utf8'),
-  ) as unknown;
-  if (!isRecord(openAPI) || !isRecord(openAPI.paths)) {
-    throw new Error(`Unable to inspect OpenAPI paths: ${openAPIFile}`);
-  }
-
-  const operationPaths = new Map<string, OperationSource>();
-  for (const [path, pathItem] of Object.entries(openAPI.paths)) {
-    if (!isRecord(pathItem)) continue;
-
-    for (const [method, operation] of Object.entries(pathItem)) {
-      if (!isRecord(operation)) continue;
-
-      const { operationId } = operation;
-      if (typeof operationId === 'string') {
-        operationPaths.set(normalizeOperationName(operationId), {
-          method,
-          path,
-        });
-      }
-    }
-  }
-
-  return operationPaths;
-}
-
-function getCategorySlug(category: string): string {
-  return category
-    .toLowerCase()
-    .replaceAll(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
-
-function generateCategoryPage(
-  category: string,
-  sections: string[],
-): string {
-  return `---
-title: ${category}
-description: API client functions for ${category}.
----
-
-${sections.join('\n\n')}\n`;
-}
-
-function generateCategoryIndex(categories: string[]): string {
-  const cards = categories
-    .map(
-      (category) =>
-        `  <Card
-    title="${category}"
-    description="API client functions for ${category}."
-    href="/docs/api/client/${getCategorySlug(category)}"
-  />`,
-    )
-    .join('\n');
-
-  return `<Cards>\n${cards}\n</Cards>\n`;
 }
 
 export async function generateClientDocs(): Promise<void> {
@@ -238,11 +166,12 @@ export async function generateClientDocs(): Promise<void> {
       }
     }
 
-    const operationPaths = await getOperationPaths();
+    const operationSources = await getOperationSources();
     const generatedSections = await Promise.all(
       symbols.map(async (symbol) => {
-        const operation = operationPaths.get(
-          normalizeOperationName(symbol.name),
+        const operation = findOperationSource(
+          symbol.name,
+          operationSources,
         );
         if (!operation) {
           throw new Error(
@@ -265,39 +194,15 @@ export async function generateClientDocs(): Promise<void> {
       return methodDifference || left.name.localeCompare(right.name);
     });
 
-    const sectionsByCategory = new Map<string, string[]>();
-    for (const { category, section } of generatedSections) {
-      const sections = sectionsByCategory.get(category) ?? [];
-      sections.push(section);
-      sectionsByCategory.set(category, sections);
-    }
-
-    const categories = [...sectionsByCategory.keys()].sort((left, right) =>
-      left.localeCompare(right),
-    );
-
-    await mkdir(referenceDirectory, { recursive: true });
-    await mkdir(clientReferenceDirectory, { recursive: true });
-    await Promise.all([
-      ...categories.map((category) =>
-        writeFile(
-          join(
-            clientReferenceDirectory,
-            `${getCategorySlug(category)}.mdx`,
-          ),
-          generateCategoryPage(
-            category,
-            sectionsByCategory.get(category) ?? [],
-          ),
-          'utf8',
-        ),
-      ),
-      writeFile(
-        join(referenceDirectory, 'api-client-reference-index.mdx'),
-        generateCategoryIndex(categories),
-        'utf8',
-      ),
-    ]);
+    await writeGroupedDocs({
+      description: (category) =>
+        `API client functions for ${category}.`,
+      indexComponent: 'api-client-reference-index.mdx',
+      pageDirectory: clientReferenceDirectory,
+      referenceDirectory,
+      route: '/docs/api/client',
+      sections: generatedSections,
+    });
   } finally {
     try {
       await program?.dispose();

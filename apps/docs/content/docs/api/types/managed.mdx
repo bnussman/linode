@@ -1,0 +1,2088 @@
+---
+title: Managed
+description: TypeScript types for Managed API operations.
+---
+
+### `DeleteManagedContactData`
+
+```ts
+{
+    body?: never;
+    path: {
+        contactId: number;
+    };
+    query?: never;
+    url: 'managed/contacts/{contactId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52586](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52586)_
+
+### `DeleteManagedContactError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52619](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52619)_
+
+### `DeleteManagedContactErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52598](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52598)_
+
+### `DeleteManagedContactResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52630](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52630)_
+
+### `DeleteManagedContactResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52621](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52621)_
+
+### `DeleteManagedServiceData`
+
+```ts
+{
+    body?: never;
+    path: {
+        serviceId: number;
+    };
+    query?: never;
+    url: 'managed/services/{serviceId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53988](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53988)_
+
+### `DeleteManagedServiceError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54021](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54021)_
+
+### `DeleteManagedServiceErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54000](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54000)_
+
+### `DeleteManagedServiceResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54032](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54032)_
+
+### `DeleteManagedServiceResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54023](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54023)_
+
+### `GetManagedContactData`
+
+```ts
+{
+    body?: never;
+    path: {
+        contactId: number;
+    };
+    query?: never;
+    url: 'managed/contacts/{contactId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52632](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52632)_
+
+### `GetManagedContactError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52665](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52665)_
+
+### `GetManagedContactErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52644](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52644)_
+
+### `GetManagedContactResponse`
+
+```ts
+{
+    email: string;
+    group: string | null;
+    readonly id: number;
+    name: string;
+    phone: {
+        primary: string | null;
+        secondary: string | null;
+    };
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52708](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52708)_
+
+### `GetManagedContactResponses`
+
+```ts
+{
+    200: {
+        email: string;
+        group: string | null;
+        readonly id: number;
+        name: string;
+        phone: {
+            primary: string | null;
+            secondary: string | null;
+        };
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52667](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52667)_
+
+### `GetManagedContactsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'managed/contacts';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52380](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52380)_
+
+### `GetManagedContactsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52417](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52417)_
+
+### `GetManagedContactsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52396](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52396)_
+
+### `GetManagedContactsResponse`
+
+```ts
+{
+    data: Array<{
+        email: string;
+        group: string | null;
+        readonly id: number;
+        name: string;
+        phone: {
+            primary: string | null;
+            secondary: string | null;
+        };
+        readonly updated: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52474](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52474)_
+
+### `GetManagedContactsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            email: string;
+            group: string | null;
+            readonly id: number;
+            name: string;
+            phone: {
+                primary: string | null;
+                secondary: string | null;
+            };
+            readonly updated: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52419](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52419)_
+
+### `GetManagedCredentialData`
+
+```ts
+{
+    body?: never;
+    path: {
+        credentialId: number;
+    };
+    query?: never;
+    url: 'managed/credentials/{credentialId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53009](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53009)_
+
+### `GetManagedCredentialError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53042](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53042)_
+
+### `GetManagedCredentialErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53021](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53021)_
+
+### `GetManagedCredentialResponse`
+
+```ts
+{
+    readonly id: number;
+    label: string;
+    readonly last_decrypted: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53064](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53064)_
+
+### `GetManagedCredentialResponses`
+
+```ts
+{
+    200: {
+        readonly id: number;
+        label: string;
+        readonly last_decrypted: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53044](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53044)_
+
+### `GetManagedCredentialsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'managed/credentials';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52825](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52825)_
+
+### `GetManagedCredentialsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52862](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52862)_
+
+### `GetManagedCredentialsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52841](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52841)_
+
+### `GetManagedCredentialsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly id: number;
+        label: string;
+        readonly last_decrypted: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52898](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52898)_
+
+### `GetManagedCredentialsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly id: number;
+            label: string;
+            readonly last_decrypted: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52864](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52864)_
+
+### `GetManagedIssueData`
+
+```ts
+{
+    body?: never;
+    path: {
+        issueId: number;
+    };
+    query?: never;
+    url: 'managed/issues/{issueId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53336](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53336)_
+
+### `GetManagedIssueError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53369](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53369)_
+
+### `GetManagedIssueErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53348](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53348)_
+
+### `GetManagedIssueResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly entity: {
+        readonly id: number;
+        readonly label: string;
+        readonly type: 'ticket';
+        readonly url: string;
+    };
+    readonly id: number;
+    readonly services: Array<number>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53412](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53412)_
+
+### `GetManagedIssueResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly entity: {
+            readonly id: number;
+            readonly label: string;
+            readonly type: 'ticket';
+            readonly url: string;
+        };
+        readonly id: number;
+        readonly services: Array<number>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53371](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53371)_
+
+### `GetManagedIssuesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'managed/issues';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53240](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53240)_
+
+### `GetManagedIssuesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53277](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53277)_
+
+### `GetManagedIssuesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53256](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53256)_
+
+### `GetManagedIssuesResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        readonly entity: {
+            readonly id: number;
+            readonly label: string;
+            readonly type: 'ticket';
+            readonly url: string;
+        };
+        readonly id: number;
+        readonly services: Array<number>;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53334](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53334)_
+
+### `GetManagedIssuesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            readonly entity: {
+                readonly id: number;
+                readonly label: string;
+                readonly type: 'ticket';
+                readonly url: string;
+            };
+            readonly id: number;
+            readonly services: Array<number>;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53279](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53279)_
+
+### `GetManagedLinodeSettingData`
+
+```ts
+{
+    body?: never;
+    path: {
+        linodeId: number;
+    };
+    query?: never;
+    url: 'managed/linode-settings/{linodeId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53518](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53518)_
+
+### `GetManagedLinodeSettingError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53551](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53551)_
+
+### `GetManagedLinodeSettingErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53530](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53530)_
+
+### `GetManagedLinodeSettingResponse`
+
+```ts
+{
+    readonly group: string;
+    readonly id: number;
+    readonly label: string;
+    ssh: {
+        access: boolean;
+        ip: string;
+        port: number | null;
+        user: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53602](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53602)_
+
+### `GetManagedLinodeSettingResponses`
+
+```ts
+{
+    200: {
+        readonly group: string;
+        readonly id: number;
+        readonly label: string;
+        ssh: {
+            access: boolean;
+            ip: string;
+            port: number | null;
+            user: string | null;
+        };
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53553](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53553)_
+
+### `GetManagedLinodeSettingsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'managed/linode-settings';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53414](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53414)_
+
+### `GetManagedLinodeSettingsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53451](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53451)_
+
+### `GetManagedLinodeSettingsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53430](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53430)_
+
+### `GetManagedLinodeSettingsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly group: string;
+        readonly id: number;
+        readonly label: string;
+        ssh: {
+            access: boolean;
+            ip: string;
+            port: number | null;
+            user: string | null;
+        };
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53516](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53516)_
+
+### `GetManagedLinodeSettingsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly group: string;
+            readonly id: number;
+            readonly label: string;
+            ssh: {
+                access: boolean;
+                ip: string;
+                port: number | null;
+                user: string | null;
+            };
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53453](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53453)_
+
+### `GetManagedServiceData`
+
+```ts
+{
+    body?: never;
+    path: {
+        serviceId: number;
+    };
+    query?: never;
+    url: 'managed/services/{serviceId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54034](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54034)_
+
+### `GetManagedServiceError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54067](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54067)_
+
+### `GetManagedServiceErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54046](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54046)_
+
+### `GetManagedServiceResponse`
+
+```ts
+{
+    address: string;
+    body: string | null;
+    consultation_group: string;
+    readonly created: string;
+    credentials: Array<number>;
+    readonly id: number;
+    label: string;
+    notes: string | null;
+    region: string | null;
+    service_type: 'url' | 'tcp';
+    readonly status: 'disabled' | 'pending' | 'ok' | 'problem';
+    timeout: number;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54129](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54129)_
+
+### `GetManagedServiceResponses`
+
+```ts
+{
+    200: {
+        address: string;
+        body: string | null;
+        consultation_group: string;
+        readonly created: string;
+        credentials: Array<number>;
+        readonly id: number;
+        label: string;
+        notes: string | null;
+        region: string | null;
+        service_type: 'url' | 'tcp';
+        readonly status: 'disabled' | 'pending' | 'ok' | 'problem';
+        timeout: number;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54069](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54069)_
+
+### `GetManagedServicesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'managed/services';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53735](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53735)_
+
+### `GetManagedServicesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53763](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53763)_
+
+### `GetManagedServicesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53742](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53742)_
+
+### `GetManagedServicesResponse`
+
+```ts
+{
+    data: Array<{
+        address: string;
+        body: string | null;
+        consultation_group: string;
+        readonly created: string;
+        credentials: Array<number>;
+        readonly id: number;
+        label: string;
+        notes: string | null;
+        region: string | null;
+        service_type: 'url' | 'tcp';
+        readonly status: 'disabled' | 'pending' | 'ok' | 'problem';
+        timeout: number;
+        readonly updated: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53839](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53839)_
+
+### `GetManagedServicesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            address: string;
+            body: string | null;
+            consultation_group: string;
+            readonly created: string;
+            credentials: Array<number>;
+            readonly id: number;
+            label: string;
+            notes: string | null;
+            region: string | null;
+            service_type: 'url' | 'tcp';
+            readonly status: 'disabled' | 'pending' | 'ok' | 'problem';
+            timeout: number;
+            readonly updated: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53765](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53765)_
+
+### `GetManagedSshKeyData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'managed/credentials/sshkey';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52965](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52965)_
+
+### `GetManagedSshKeyError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52993](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52993)_
+
+### `GetManagedSshKeyErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52972](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52972)_
+
+### `GetManagedSshKeyResponse`
+
+```ts
+{
+    readonly ssh_key: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53007](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53007)_
+
+### `GetManagedSshKeyResponses`
+
+```ts
+{
+    200: {
+        readonly ssh_key: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52995](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52995)_
+
+### `GetManagedStatsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'managed/stats';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54478](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54478)_
+
+### `GetManagedStatsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54506](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54506)_
+
+### `GetManagedStatsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54485](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54485)_
+
+### `GetManagedStatsResponse`
+
+```ts
+{
+    data: {
+        cpu: Array<{
+            readonly x: number;
+            readonly y: number;
+        }>;
+        disk: Array<{
+            readonly x: number;
+            readonly y: number;
+        }>;
+        net_in: Array<{
+            readonly x: number;
+            readonly y: number;
+        }>;
+        net_out: Array<{
+            readonly x: number;
+            readonly y: number;
+        }>;
+        swap: Array<{
+            readonly x: number;
+            readonly y: number;
+        }>;
+    } | Array<string>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54583](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54583)_
+
+### `GetManagedStatsResponses`
+
+```ts
+{
+    200: {
+        data: {
+            cpu: Array<{
+                readonly x: number;
+                readonly y: number;
+            }>;
+            disk: Array<{
+                readonly x: number;
+                readonly y: number;
+            }>;
+            net_in: Array<{
+                readonly x: number;
+                readonly y: number;
+            }>;
+            net_out: Array<{
+                readonly x: number;
+                readonly y: number;
+            }>;
+            swap: Array<{
+                readonly x: number;
+                readonly y: number;
+            }>;
+        } | Array<string>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54508](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54508)_
+
+### `PostDisableManagedServiceData`
+
+```ts
+{
+    body?: never;
+    path: {
+        serviceId: number;
+    };
+    query?: never;
+    url: 'managed/services/{serviceId}/disable';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54284](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54284)_
+
+### `PostDisableManagedServiceError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54317](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54317)_
+
+### `PostDisableManagedServiceErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54296](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54296)_
+
+### `PostDisableManagedServiceResponse`
+
+```ts
+{
+    address: string;
+    body: string | null;
+    consultation_group: string;
+    readonly created: string;
+    credentials: Array<number>;
+    readonly id: number;
+    label: string;
+    notes: string | null;
+    region: string | null;
+    service_type: 'url' | 'tcp';
+    readonly status: 'disabled' | 'pending' | 'ok' | 'problem';
+    timeout: number;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54379](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54379)_
+
+### `PostDisableManagedServiceResponses`
+
+```ts
+{
+    200: {
+        address: string;
+        body: string | null;
+        consultation_group: string;
+        readonly created: string;
+        credentials: Array<number>;
+        readonly id: number;
+        label: string;
+        notes: string | null;
+        region: string | null;
+        service_type: 'url' | 'tcp';
+        readonly status: 'disabled' | 'pending' | 'ok' | 'problem';
+        timeout: number;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54319](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54319)_
+
+### `PostEnableManagedServiceData`
+
+```ts
+{
+    body?: never;
+    path: {
+        serviceId: number;
+    };
+    query?: never;
+    url: 'managed/services/{serviceId}/enable';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54381](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54381)_
+
+### `PostEnableManagedServiceError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54414](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54414)_
+
+### `PostEnableManagedServiceErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54393](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54393)_
+
+### `PostEnableManagedServiceResponse`
+
+```ts
+{
+    address: string;
+    body: string | null;
+    consultation_group: string;
+    readonly created: string;
+    credentials: Array<number>;
+    readonly id: number;
+    label: string;
+    notes: string | null;
+    region: string | null;
+    service_type: 'url' | 'tcp';
+    readonly status: 'disabled' | 'pending' | 'ok' | 'problem';
+    timeout: number;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54476](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54476)_
+
+### `PostEnableManagedServiceResponses`
+
+```ts
+{
+    200: {
+        address: string;
+        body: string | null;
+        consultation_group: string;
+        readonly created: string;
+        credentials: Array<number>;
+        readonly id: number;
+        label: string;
+        notes: string | null;
+        region: string | null;
+        service_type: 'url' | 'tcp';
+        readonly status: 'disabled' | 'pending' | 'ok' | 'problem';
+        timeout: number;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54416](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54416)_
+
+### `PostManagedContactData`
+
+```ts
+{
+    body?: {
+        email?: string;
+        group?: string | null;
+        readonly id?: number;
+        name?: string;
+        phone?: {
+            primary?: string | null;
+            secondary?: string | null;
+        };
+        readonly updated?: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'managed/contacts';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52476](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52476)_
+
+### `PostManagedContactError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52541](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52541)_
+
+### `PostManagedContactErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52520](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52520)_
+
+### `PostManagedContactResponse`
+
+```ts
+{
+    email: string;
+    group: string | null;
+    readonly id: number;
+    name: string;
+    phone: {
+        primary: string | null;
+        secondary: string | null;
+    };
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52584](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52584)_
+
+### `PostManagedContactResponses`
+
+```ts
+{
+    200: {
+        email: string;
+        group: string | null;
+        readonly id: number;
+        name: string;
+        phone: {
+            primary: string | null;
+            secondary: string | null;
+        };
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52543](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52543)_
+
+### `PostManagedCredentialData`
+
+```ts
+{
+    body: {
+        label: string;
+        password: string;
+        username?: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'managed/credentials';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52900](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52900)_
+
+### `PostManagedCredentialError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52941](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52941)_
+
+### `PostManagedCredentialErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52920](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52920)_
+
+### `PostManagedCredentialResponse`
+
+```ts
+{
+    readonly id: number;
+    label: string;
+    readonly last_decrypted: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52963](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52963)_
+
+### `PostManagedCredentialResponses`
+
+```ts
+{
+    200: {
+        readonly id: number;
+        label: string;
+        readonly last_decrypted: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52943](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52943)_
+
+### `PostManagedCredentialRevokeData`
+
+```ts
+{
+    body?: never;
+    path: {
+        credentialId: number;
+    };
+    query?: never;
+    url: 'managed/credentials/{credentialId}/revoke';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53139](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53139)_
+
+### `PostManagedCredentialRevokeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53172](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53172)_
+
+### `PostManagedCredentialRevokeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53151](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53151)_
+
+### `PostManagedCredentialRevokeResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53183](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53183)_
+
+### `PostManagedCredentialRevokeResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53174](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53174)_
+
+### `PostManagedCredentialUsernamePasswordData`
+
+```ts
+{
+    body: {
+        password: string;
+        username?: string;
+    };
+    path: {
+        credentialId: number;
+    };
+    query?: never;
+    url: 'managed/credentials/{credentialId}/update';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53185](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53185)_
+
+### `PostManagedCredentialUsernamePasswordError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53227](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53227)_
+
+### `PostManagedCredentialUsernamePasswordErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53206](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53206)_
+
+### `PostManagedCredentialUsernamePasswordResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53238](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53238)_
+
+### `PostManagedCredentialUsernamePasswordResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53229](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53229)_
+
+### `PostManagedServiceData`
+
+```ts
+{
+    body?: {
+        address?: string;
+        body?: string | null;
+        consultation_group?: string;
+        readonly created?: string;
+        credentials?: Array<number>;
+        readonly id?: number;
+        label?: string;
+        notes?: string | null;
+        region?: string | null;
+        service_type?: 'url' | 'tcp';
+        readonly status?: 'disabled' | 'pending' | 'ok' | 'problem';
+        timeout?: number;
+        readonly updated?: string;
+    } & {
+        [key: string]: unknown;
+    };
+    path?: never;
+    query?: never;
+    url: 'managed/services';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53841](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53841)_
+
+### `PostManagedServiceError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53924](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53924)_
+
+### `PostManagedServiceErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53903](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53903)_
+
+### `PostManagedServiceResponse`
+
+```ts
+{
+    address: string;
+    body: string | null;
+    consultation_group: string;
+    readonly created: string;
+    credentials: Array<number>;
+    readonly id: number;
+    label: string;
+    notes: string | null;
+    region: string | null;
+    service_type: 'url' | 'tcp';
+    readonly status: 'disabled' | 'pending' | 'ok' | 'problem';
+    timeout: number;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53986](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53986)_
+
+### `PostManagedServiceResponses`
+
+```ts
+{
+    200: {
+        address: string;
+        body: string | null;
+        consultation_group: string;
+        readonly created: string;
+        credentials: Array<number>;
+        readonly id: number;
+        label: string;
+        notes: string | null;
+        region: string | null;
+        service_type: 'url' | 'tcp';
+        readonly status: 'disabled' | 'pending' | 'ok' | 'problem';
+        timeout: number;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53926](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53926)_
+
+### `PutManagedContactData`
+
+```ts
+{
+    body: {
+        email?: string;
+        group?: string | null;
+        readonly id?: number;
+        name?: string;
+        phone?: {
+            primary?: string | null;
+            secondary?: string | null;
+        };
+        readonly updated?: string;
+    };
+    path: {
+        contactId: number;
+    };
+    query?: never;
+    url: 'managed/contacts/{contactId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52710](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52710)_
+
+### `PutManagedContactError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52780](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52780)_
+
+### `PutManagedContactErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52759](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52759)_
+
+### `PutManagedContactResponse`
+
+```ts
+{
+    email: string;
+    group: string | null;
+    readonly id: number;
+    name: string;
+    phone: {
+        primary: string | null;
+        secondary: string | null;
+    };
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52823](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52823)_
+
+### `PutManagedContactResponses`
+
+```ts
+{
+    200: {
+        email: string;
+        group: string | null;
+        readonly id: number;
+        name: string;
+        phone: {
+            primary: string | null;
+            secondary: string | null;
+        };
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:52782](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L52782)_
+
+### `PutManagedCredentialData`
+
+```ts
+{
+    body: {
+        readonly id?: number;
+        label?: string;
+        readonly last_decrypted?: string;
+    };
+    path: {
+        credentialId: number;
+    };
+    query?: never;
+    url: 'managed/credentials/{credentialId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53066](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53066)_
+
+### `PutManagedCredentialError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53115](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53115)_
+
+### `PutManagedCredentialErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53094](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53094)_
+
+### `PutManagedCredentialResponse`
+
+```ts
+{
+    readonly id: number;
+    label: string;
+    readonly last_decrypted: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53137](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53137)_
+
+### `PutManagedCredentialResponses`
+
+```ts
+{
+    200: {
+        readonly id: number;
+        label: string;
+        readonly last_decrypted: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53117](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53117)_
+
+### `PutManagedLinodeSettingData`
+
+```ts
+{
+    body: {
+        readonly group?: string;
+        readonly id?: number;
+        readonly label?: string;
+        ssh?: {
+            access?: boolean;
+            ip?: string;
+            port?: number | null;
+            user?: string | null;
+        };
+    };
+    path: {
+        linodeId: number;
+    };
+    query?: never;
+    url: 'managed/linode-settings/{linodeId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53604](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53604)_
+
+### `PutManagedLinodeSettingError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53682](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53682)_
+
+### `PutManagedLinodeSettingErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53661](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53661)_
+
+### `PutManagedLinodeSettingResponse`
+
+```ts
+{
+    readonly group: string;
+    readonly id: number;
+    readonly label: string;
+    ssh: {
+        access: boolean;
+        ip: string;
+        port: number | null;
+        user: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53733](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53733)_
+
+### `PutManagedLinodeSettingResponses`
+
+```ts
+{
+    200: {
+        readonly group: string;
+        readonly id: number;
+        readonly label: string;
+        ssh: {
+            access: boolean;
+            ip: string;
+            port: number | null;
+            user: string | null;
+        };
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:53684](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L53684)_
+
+### `PutManagedServiceData`
+
+```ts
+{
+    body: {
+        address?: string;
+        body?: string | null;
+        consultation_group?: string;
+        readonly created?: string;
+        credentials?: Array<number>;
+        readonly id?: number;
+        label?: string;
+        notes?: string | null;
+        region?: string | null;
+        service_type?: 'url' | 'tcp';
+        readonly status?: 'disabled' | 'pending' | 'ok' | 'problem';
+        timeout?: number;
+        readonly updated?: string;
+    };
+    path: {
+        serviceId: number;
+    };
+    query?: never;
+    url: 'managed/services/{serviceId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54131](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54131)_
+
+### `PutManagedServiceError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54220](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54220)_
+
+### `PutManagedServiceErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54199](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54199)_
+
+### `PutManagedServiceResponse`
+
+```ts
+{
+    address: string;
+    body: string | null;
+    consultation_group: string;
+    readonly created: string;
+    credentials: Array<number>;
+    readonly id: number;
+    label: string;
+    notes: string | null;
+    region: string | null;
+    service_type: 'url' | 'tcp';
+    readonly status: 'disabled' | 'pending' | 'ok' | 'problem';
+    timeout: number;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54282](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54282)_
+
+### `PutManagedServiceResponses`
+
+```ts
+{
+    200: {
+        address: string;
+        body: string | null;
+        consultation_group: string;
+        readonly created: string;
+        credentials: Array<number>;
+        readonly id: number;
+        label: string;
+        notes: string | null;
+        region: string | null;
+        service_type: 'url' | 'tcp';
+        readonly status: 'disabled' | 'pending' | 'ok' | 'problem';
+        timeout: number;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54222](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54222)_

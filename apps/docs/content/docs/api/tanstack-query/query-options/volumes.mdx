@@ -1,0 +1,138 @@
+---
+title: Volumes
+description: Query options for Volumes API operations.
+---
+
+### `getLinodeVolumesInfiniteOptions`
+
+```ts
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getLinodeVolumesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getLinodeVolumesInfiniteOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9485](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9485)_
+
+### `getLinodeVolumesOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getLinodeVolumesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLinodeVolumesOptions({
+  path: {
+    linodeId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9455](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9455)_
+
+### `getVolumeInfiniteOptions`
+
+```ts
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getVolumeInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getVolumeInfiniteOptions({
+  path: {
+    volumeId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19809](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19809)_
+
+### `getVolumeOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getVolumeOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getVolumeOptions({
+  path: {
+    volumeId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19779](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19779)_
+
+### `getVolumeQuotaOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getVolumeQuotaOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getVolumeQuotaOptions({
+  path: {
+    quotaId: "example"
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19658](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19658)_
+
+### `getVolumeQuotasOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getVolumeQuotasOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getVolumeQuotasOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19630](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19630)_
+
+### `getVolumeQuotaUsageOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getVolumeQuotaUsageOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getVolumeQuotaUsageOptions({
+  path: {
+    quotaId: "example"
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19686](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19686)_
+
+### `getVolumesInfiniteOptions`
+
+```ts
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getVolumesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getVolumesInfiniteOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19557](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19557)_
+
+### `getVolumesOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getVolumesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getVolumesOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19527](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19527)_
+
+### `getVolumeTypesOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getVolumeTypesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getVolumeTypesOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19712](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19712)_

@@ -1,0 +1,587 @@
+---
+title: Tags
+description: TypeScript types for Tags API operations.
+---
+
+### `DeleteTagData`
+
+```ts
+{
+    body?: never;
+    path: {
+        tagLabel: string;
+    };
+    query?: never;
+    url: 'tags/{tagLabel}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85086](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85086)_
+
+### `DeleteTagError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85119](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85119)_
+
+### `DeleteTagErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85098](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85098)_
+
+### `DeleteTagResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85130](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85130)_
+
+### `DeleteTagResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85121](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85121)_
+
+### `GetTaggedObjectsData`
+
+```ts
+{
+    body?: never;
+    path: {
+        tagLabel: string;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'tags/{tagLabel}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85132](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85132)_
+
+### `GetTaggedObjectsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85174](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85174)_
+
+### `GetTaggedObjectsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85153](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85153)_
+
+### `GetTaggedObjectsResponse`
+
+```ts
+{
+    data: Array<{
+        data: {
+            alerts: {
+                cpu: number;
+                io: number;
+                network_in: number;
+                network_out: number;
+                system_alerts: Array<number>;
+                transfer_quota: number;
+                user_alerts: Array<number>;
+            } | {
+                cpu: number;
+                io: number;
+                network_in: number;
+                network_out: number;
+                system_alerts: Array<number>;
+                transfer_quota: number;
+                user_alerts: Array<number>;
+            };
+            backups: {
+                readonly available: boolean;
+                readonly enabled: boolean;
+                readonly last_successful: string | null;
+                schedule: {
+                    day: 'Scheduling' | 'Sunday' | 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday';
+                    window: 'Scheduling' | 'W0' | 'W2' | 'W4' | 'W6' | 'W8' | 'W10' | 'W12' | 'W14' | 'W16' | 'W18' | 'W20' | 'W22';
+                };
+            };
+            readonly capabilities: Array<string>;
+            readonly created: string;
+            readonly disk_encryption: 'enabled' | 'disabled';
+            group: string;
+            readonly has_user_data: boolean;
+            readonly host_uuid: string;
+            readonly hypervisor: 'kvm';
+            readonly id: number;
+            image: string | null;
+            readonly interface_generation: 'legacy_config' | 'linode';
+            readonly ipv4: Array<string>;
+            readonly ipv6: string | null;
+            label: string;
+            readonly lke_cluster_id: number | null;
+            locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+            readonly maintenance_policy: 'linode/migrate' | 'linode/power_off_on';
+            readonly placement_group: {
+                id: number;
+                label: string;
+                readonly migrating_to: number | null;
+                placement_group_policy: 'strict' | 'flexible';
+                readonly placement_group_type: 'anti_affinity:local';
+            } | null;
+            readonly region: string;
+            readonly site_type: 'core' | 'distributed';
+            readonly specs: {
+                readonly accelerated_devices: number;
+                readonly disk: number;
+                readonly gpus: number;
+                readonly memory: number;
+                readonly transfer: number;
+                readonly vcpus: number;
+            };
+            readonly status: 'running' | 'offline' | 'booting' | 'busy' | 'rebooting' | 'shutting_down' | 'provisioning' | 'deleting' | 'migrating' | 'rebuilding' | 'cloning' | 'restoring' | 'stopped' | 'billing_suspension';
+            tags: Array<string>;
+            readonly type: string;
+            readonly updated: string;
+            watchdog_enabled: boolean;
+        } | {
+            axfr_ips: Array<string>;
+            description: string | null;
+            domain: string;
+            expire_sec: number;
+            group: string | null;
+            readonly id: number;
+            master_ips: Array<string>;
+            refresh_sec: number;
+            retry_sec: number;
+            soa_email: string;
+            status: 'disabled' | 'active';
+            tags: Array<string>;
+            ttl_sec: number;
+            type: 'master' | 'slave';
+        } | {
+            readonly created: string;
+            readonly encryption: 'enabled' | 'disabled';
+            readonly filesystem_path: string;
+            readonly hardware_type: 'hdd' | 'nvme';
+            readonly id: number;
+            readonly io_ready: boolean;
+            label: string;
+            linode_id: number | null;
+            readonly linode_label: string | null;
+            locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+            region: string;
+            size: number;
+            readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+            tags: Array<string>;
+            readonly updated: string;
+        } | {
+            readonly backend_connectivity: string;
+            readonly backend_ipv6_prefix: string | null;
+            client_conn_throttle: number;
+            readonly created: string;
+            readonly hostname: string;
+            readonly id: number;
+            readonly ipv4: string;
+            readonly ipv6: string | null;
+            label: string;
+            readonly lke_cluster: {
+                id: number;
+                label: string;
+                readonly type: string;
+                url: string;
+            } | null;
+            readonly locks: Array<'cannot_delete_with_subresources' | 'cannot_delete'> | null;
+            readonly region: string;
+            tags: Array<string>;
+            readonly transfer: {
+                readonly in: number | null;
+                readonly out: number | null;
+                readonly total: number | null;
+            };
+            readonly type: 'common' | 'premium';
+            readonly updated: string;
+        } | {
+            readonly address: string;
+            readonly assigned_entity: {
+                id: number;
+                label: string;
+                type: 'linode' | 'nodebalancer' | 'natgateway';
+                url: string;
+            } | null;
+            readonly gateway: string | null;
+            readonly interface_id: number | null;
+            readonly linode_id: number | null;
+            readonly prefix: number;
+            readonly public: boolean;
+            rdns: string | null;
+            readonly region: string;
+            readonly reserved: boolean;
+            readonly subnet_mask: string;
+            readonly tags: Array<string>;
+            readonly type: 'ipv4';
+            readonly vpc_nat_1_1: {
+                address: string;
+                subnet_id: number;
+                readonly vpc_id: number;
+            } | null;
+        };
+        type: 'domain' | 'linode' | 'nodebalancer' | 'volume' | 'reserved_ipv4_address';
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85905](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85905)_
+
+### `GetTaggedObjectsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            data: {
+                alerts: {
+                    cpu: number;
+                    io: number;
+                    network_in: number;
+                    network_out: number;
+                    system_alerts: Array<number>;
+                    transfer_quota: number;
+                    user_alerts: Array<number>;
+                } | {
+                    cpu: number;
+                    io: number;
+                    network_in: number;
+                    network_out: number;
+                    system_alerts: Array<number>;
+                    transfer_quota: number;
+                    user_alerts: Array<number>;
+                };
+                backups: {
+                    readonly available: boolean;
+                    readonly enabled: boolean;
+                    readonly last_successful: string | null;
+                    schedule: {
+                        day: 'Scheduling' | 'Sunday' | 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday';
+                        window: 'Scheduling' | 'W0' | 'W2' | 'W4' | 'W6' | 'W8' | 'W10' | 'W12' | 'W14' | 'W16' | 'W18' | 'W20' | 'W22';
+                    };
+                };
+                readonly capabilities: Array<string>;
+                readonly created: string;
+                readonly disk_encryption: 'enabled' | 'disabled';
+                group: string;
+                readonly has_user_data: boolean;
+                readonly host_uuid: string;
+                readonly hypervisor: 'kvm';
+                readonly id: number;
+                image: string | null;
+                readonly interface_generation: 'legacy_config' | 'linode';
+                readonly ipv4: Array<string>;
+                readonly ipv6: string | null;
+                label: string;
+                readonly lke_cluster_id: number | null;
+                locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+                readonly maintenance_policy: 'linode/migrate' | 'linode/power_off_on';
+                readonly placement_group: {
+                    id: number;
+                    label: string;
+                    readonly migrating_to: number | null;
+                    placement_group_policy: 'strict' | 'flexible';
+                    readonly placement_group_type: 'anti_affinity:local';
+                } | null;
+                readonly region: string;
+                readonly site_type: 'core' | 'distributed';
+                readonly specs: {
+                    readonly accelerated_devices: number;
+                    readonly disk: number;
+                    readonly gpus: number;
+                    readonly memory: number;
+                    readonly transfer: number;
+                    readonly vcpus: number;
+                };
+                readonly status: 'running' | 'offline' | 'booting' | 'busy' | 'rebooting' | 'shutting_down' | 'provisioning' | 'deleting' | 'migrating' | 'rebuilding' | 'cloning' | 'restoring' | 'stopped' | 'billing_suspension';
+                tags: Array<string>;
+                readonly type: string;
+                readonly updated: string;
+                watchdog_enabled: boolean;
+            } | {
+                axfr_ips: Array<string>;
+                description: string | null;
+                domain: string;
+                expire_sec: number;
+                group: string | null;
+                readonly id: number;
+                master_ips: Array<string>;
+                refresh_sec: number;
+                retry_sec: number;
+                soa_email: string;
+                status: 'disabled' | 'active';
+                tags: Array<string>;
+                ttl_sec: number;
+                type: 'master' | 'slave';
+            } | {
+                readonly created: string;
+                readonly encryption: 'enabled' | 'disabled';
+                readonly filesystem_path: string;
+                readonly hardware_type: 'hdd' | 'nvme';
+                readonly id: number;
+                readonly io_ready: boolean;
+                label: string;
+                linode_id: number | null;
+                readonly linode_label: string | null;
+                locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+                region: string;
+                size: number;
+                readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+                tags: Array<string>;
+                readonly updated: string;
+            } | {
+                readonly backend_connectivity: string;
+                readonly backend_ipv6_prefix: string | null;
+                client_conn_throttle: number;
+                readonly created: string;
+                readonly hostname: string;
+                readonly id: number;
+                readonly ipv4: string;
+                readonly ipv6: string | null;
+                label: string;
+                readonly lke_cluster: {
+                    id: number;
+                    label: string;
+                    readonly type: string;
+                    url: string;
+                } | null;
+                readonly locks: Array<'cannot_delete_with_subresources' | 'cannot_delete'> | null;
+                readonly region: string;
+                tags: Array<string>;
+                readonly transfer: {
+                    readonly in: number | null;
+                    readonly out: number | null;
+                    readonly total: number | null;
+                };
+                readonly type: 'common' | 'premium';
+                readonly updated: string;
+            } | {
+                readonly address: string;
+                readonly assigned_entity: {
+                    id: number;
+                    label: string;
+                    type: 'linode' | 'nodebalancer' | 'natgateway';
+                    url: string;
+                } | null;
+                readonly gateway: string | null;
+                readonly interface_id: number | null;
+                readonly linode_id: number | null;
+                readonly prefix: number;
+                readonly public: boolean;
+                rdns: string | null;
+                readonly region: string;
+                readonly reserved: boolean;
+                readonly subnet_mask: string;
+                readonly tags: Array<string>;
+                readonly type: 'ipv4';
+                readonly vpc_nat_1_1: {
+                    address: string;
+                    subnet_id: number;
+                    readonly vpc_id: number;
+                } | null;
+            };
+            type: 'domain' | 'linode' | 'nodebalancer' | 'volume' | 'reserved_ipv4_address';
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85176](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85176)_
+
+### `GetTagsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'tags';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84947](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84947)_
+
+### `GetTagsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84984](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84984)_
+
+### `GetTagsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84963](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84963)_
+
+### `GetTagsResponse`
+
+```ts
+{
+    data: Array<{
+        label: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85015](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85015)_
+
+### `GetTagsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            label: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:84986](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L84986)_
+
+### `PostTagData`
+
+```ts
+{
+    body: {
+        domains?: Array<number>;
+        label: string;
+        linodes?: Array<number>;
+        nodebalancers?: Array<number>;
+        reserved_ipv4_addresses?: Array<string>;
+        volumes?: Array<number>;
+    };
+    path?: never;
+    query?: never;
+    url: 'tags';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85017](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85017)_
+
+### `PostTagError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85070](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85070)_
+
+### `PostTagErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85049](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85049)_
+
+### `PostTagResponse`
+
+```ts
+{
+    label: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85084](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85084)_
+
+### `PostTagResponses`
+
+```ts
+{
+    200: {
+        label: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85072](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85072)_

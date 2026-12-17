@@ -1,0 +1,789 @@
+---
+title: Profile
+description: Zod schemas for Profile API operations.
+---
+
+### `deletePersonalAccessTokenResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26241](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26241)_
+
+### `deleteProfileAppResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25856](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25856)_
+
+### `deleteProfilePhoneNumberResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26025](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26025)_
+
+### `deleteSshKeyResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26141](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26141)_
+
+### `deleteTrustedDeviceResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25899](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25899)_
+
+### `getDevicesResponseSchema`
+
+Returns a paginated list of TrustedDevice objects.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        expiry: z.ZodReadonly<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        last_authenticated: z.ZodReadonly<z.ZodString>;
+        last_remote_addr: z.ZodReadonly<z.ZodString>;
+        user_agent: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25878](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25878)_
+
+### `getPersonalAccessTokenResponseSchema`
+
+A Personal Access Token is a token generated manually to access the API without going through an OAuth login.  Personal Access Tokens can have scopes just like OAuth tokens do, and are commonly used to give access to command-line tools like the Linode CLI, or when writing your own integrations.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    expiry: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    scopes: z.ZodReadonly<z.ZodString>;
+    token: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26250](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26250)_
+
+### `getPersonalAccessTokensResponseSchema`
+
+A paginated list of active tokens.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        expiry: z.ZodReadonly<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodString;
+        scopes: z.ZodReadonly<z.ZodString>;
+        token: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26202](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26202)_
+
+### `getProfileAppResponseSchema`
+
+An application that's authorized to access your account through OAuth.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodReadonly<z.ZodString>;
+    scopes: z.ZodReadonly<z.ZodString>;
+    thumbnail_url: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    website: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25865](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25865)_
+
+### `getProfileAppsResponseSchema`
+
+A paginated list of apps you've authorized.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        expiry: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodReadonly<z.ZodString>;
+        scopes: z.ZodReadonly<z.ZodString>;
+        thumbnail_url: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        website: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25834](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25834)_
+
+### `getProfileGrantsResponseSchema`
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        database: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        domain: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        firewall: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        global: z.ZodObject<{
+            account_access: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+            add_databases: z.ZodBoolean;
+            add_domains: z.ZodBoolean;
+            add_firewalls: z.ZodBoolean;
+            add_images: z.ZodBoolean;
+            add_linodes: z.ZodBoolean;
+            add_longview: z.ZodBoolean;
+            add_nodebalancers: z.ZodBoolean;
+            add_stackscripts: z.ZodBoolean;
+            add_volumes: z.ZodBoolean;
+            add_vpcs: z.ZodBoolean;
+            cancel_account: z.ZodBoolean;
+            child_account_access: z.ZodNullable<z.ZodBoolean>;
+            longview_subscription: z.ZodBoolean;
+        }, z.core.$strip>;
+        image: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        linode: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        longview: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        nodebalancer: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        stackscript: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        volume: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+        vpc: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodReadonly<z.ZodString>;
+            permissions: z.ZodEnum<{
+                read_only: "read_only";
+                read_write: "read_write";
+            }>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>,
+    z.ZodVoid
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25917](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25917)_
+
+### `getProfileLoginResponseSchema`
+
+A previous successful login for a user.
+
+```ts
+z.ZodObject<{
+    datetime: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    ip: z.ZodReadonly<z.ZodString>;
+    restricted: z.ZodReadonly<z.ZodBoolean>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        failed: "failed";
+        successful: "successful";
+    }>>;
+    username: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26013](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26013)_
+
+### `getProfileLoginsResponseSchema`
+
+An array of successful account logins from this user during the last 90 days.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        datetime: z.ZodReadonly<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        ip: z.ZodReadonly<z.ZodString>;
+        restricted: z.ZodReadonly<z.ZodBoolean>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            failed: "failed";
+            successful: "successful";
+        }>>;
+        username: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25992](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25992)_
+
+### `getProfileResponseSchema`
+
+A profile represents your user in our system. This is where you can change information about your user. This information is available to any OAuth client regardless of requested scopes, and you can use it to populate user information in third-party applications.
+
+```ts
+z.ZodObject<{
+    authentication_type: z.ZodReadonly<z.ZodEnum<{
+        github: "github";
+        password: "password";
+    }>>;
+    authorized_keys: z.ZodNullable<z.ZodArray<z.ZodString>>;
+    email: z.ZodEmail;
+    email_notifications: z.ZodBoolean;
+    ip_whitelist_enabled: z.ZodBoolean;
+    lish_auth_method: z.ZodEnum<{
+        disabled: "disabled";
+        keys_only: "keys_only";
+        password_keys: "password_keys";
+    }>;
+    referrals: z.ZodReadonly<z.ZodObject<{
+        code: z.ZodReadonly<z.ZodString>;
+        completed: z.ZodReadonly<z.ZodInt>;
+        credit: z.ZodReadonly<z.ZodInt>;
+        pending: z.ZodReadonly<z.ZodInt>;
+        total: z.ZodReadonly<z.ZodInt>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    restricted: z.ZodBoolean;
+    tfa_enforced: z.ZodReadonly<z.ZodBoolean>;
+    timezone: z.ZodString;
+    two_factor_auth: z.ZodBoolean;
+    uid: z.ZodReadonly<z.ZodInt>;
+    username: z.ZodReadonly<z.ZodString>;
+    verified_phone_number: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25736](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25736)_
+
+### `getSecurityQuestionsResponseSchema`
+
+Security questions and responses object for GET operation.
+
+```ts
+z.ZodObject<{
+    security_questions: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        question: z.ZodReadonly<z.ZodString>;
+        response: z.ZodString;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26064](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26064)_
+
+### `getSshKeyResponseSchema`
+
+An SSH key that serves as a credential to authenticate a user's secure shell connection to a Linode.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    ssh_key: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26150](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26150)_
+
+### `getSshKeysResponseSchema`
+
+Returns a paginated list of SSH Key objects.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodString;
+        ssh_key: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26102](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26102)_
+
+### `getTrustedDeviceResponseSchema`
+
+A trusted device object represents an active Remember Me session with [login.linode.com](https://login.linode.com).
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    expiry: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    last_authenticated: z.ZodReadonly<z.ZodString>;
+    last_remote_addr: z.ZodReadonly<z.ZodString>;
+    user_agent: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25908](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25908)_
+
+### `getUserPreferencesResponseSchema`
+
+A dictionary of user preferences.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodString>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26049](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26049)_
+
+### `postAddSshKeyResponseSchema`
+
+An SSH key that serves as a credential to authenticate a user's secure shell connection to a Linode.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    ssh_key: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26127](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26127)_
+
+### `postPersonalAccessTokenResponseSchema`
+
+A Personal Access Token is a token generated manually to access the API without going through an OAuth login.  Personal Access Tokens can have scopes just like OAuth tokens do, and are commonly used to give access to command-line tools like the Linode CLI, or when writing your own integrations.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    expiry: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    scopes: z.ZodReadonly<z.ZodString>;
+    token: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26225](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26225)_
+
+### `postProfilePhoneNumberResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26035](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26035)_
+
+### `postProfilePhoneNumberVerifyResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26044](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26044)_
+
+### `postSecurityQuestionsResponseSchema`
+
+Security questions and responses object for POST operation.
+
+```ts
+z.ZodObject<{
+    security_questions: z.ZodArray<z.ZodObject<{
+        question_id: z.ZodInt;
+        response: z.ZodString;
+        security_question: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26086](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26086)_
+
+### `postTfaConfirmResponseSchema`
+
+TFA enabled successfully.
+
+```ts
+z.ZodObject<{
+    scratch: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26195](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26195)_
+
+### `postTfaDisableResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26178](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26178)_
+
+### `postTfaEnableResponseSchema`
+
+Secret key generated.
+
+```ts
+z.ZodObject<{
+    expiry: z.ZodString;
+    secret: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26183](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26183)_
+
+### `putPersonalAccessTokenResponseSchema`
+
+A Personal Access Token is a token generated manually to access the API without going through an OAuth login.  Personal Access Tokens can have scopes just like OAuth tokens do, and are commonly used to give access to command-line tools like the Linode CLI, or when writing your own integrations.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    expiry: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    scopes: z.ZodReadonly<z.ZodString>;
+    token: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26278](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26278)_
+
+### `putProfileResponseSchema`
+
+A profile represents your user in our system. This is where you can change information about your user. This information is available to any OAuth client regardless of requested scopes, and you can use it to populate user information in third-party applications.
+
+```ts
+z.ZodObject<{
+    authentication_type: z.ZodReadonly<z.ZodEnum<{
+        github: "github";
+        password: "password";
+    }>>;
+    authorized_keys: z.ZodNullable<z.ZodArray<z.ZodString>>;
+    email: z.ZodEmail;
+    email_notifications: z.ZodBoolean;
+    ip_whitelist_enabled: z.ZodBoolean;
+    lish_auth_method: z.ZodEnum<{
+        disabled: "disabled";
+        keys_only: "keys_only";
+        password_keys: "password_keys";
+    }>;
+    referrals: z.ZodReadonly<z.ZodObject<{
+        code: z.ZodReadonly<z.ZodString>;
+        completed: z.ZodReadonly<z.ZodInt>;
+        credit: z.ZodReadonly<z.ZodInt>;
+        pending: z.ZodReadonly<z.ZodInt>;
+        total: z.ZodReadonly<z.ZodInt>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    restricted: z.ZodBoolean;
+    tfa_enforced: z.ZodReadonly<z.ZodBoolean>;
+    timezone: z.ZodString;
+    two_factor_auth: z.ZodBoolean;
+    uid: z.ZodReadonly<z.ZodInt>;
+    username: z.ZodReadonly<z.ZodString>;
+    verified_phone_number: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25798](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25798)_
+
+### `putSshKeyResponseSchema`
+
+An SSH key that serves as a credential to authenticate a user's secure shell connection to a Linode.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    ssh_key: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26168](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26168)_
+
+### `putUserPreferencesResponseSchema`
+
+An object of user preferences.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodString>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26059](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26059)_
+
+### `sshKeysSchema`
+
+__Read-only__ A list of the labels for SSH keys added by this user. Users can add keys with the [Add an SSH key](https://techdocs.akamai.com/linode-api/reference/post-add-ssh-key) operation. These keys are deployed when this user is included in the `authorized_users` field of the following requests:
+
+- [Create a Linode](https://techdocs.akamai.com/linode-api/reference/post-linode-instance)
+
+- [Rebuild a Linode](https://techdocs.akamai.com/linode-api/reference/post-rebuild-linode-instance)
+
+- [Create a disk](https://techdocs.akamai.com/linode-api/reference/post-add-linode-disk)
+
+```ts
+z.ZodReadonly<z.ZodArray<z.ZodString>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1748](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1748)_
+
+### `tfaEnabledSchema`
+
+__Read-only__ Whether this user has Two Factor Authentication (TFA) enabled. Run the [Create a two factor secret](https://techdocs.akamai.com/linode-api/reference/post-tfa-enable) operation to enable TFA.
+
+```ts
+z.ZodReadonly<z.ZodBoolean>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:1767](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L1767)_
+
+### `zPostAddSshKeyBody`
+
+An SSH key that serves as a credential to authenticate a user's secure shell connection to a Linode.
+
+```ts
+z.ZodObject<{
+    created: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    label: z.ZodOptional<z.ZodString>;
+    ssh_key: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26117](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26117)_
+
+### `zPostPersonalAccessTokenBody`
+
+```ts
+z.ZodObject<{
+    expiry: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    label: z.ZodOptional<z.ZodString>;
+    scopes: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26216](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26216)_
+
+### `zPostProfilePhoneNumberBody`
+
+```ts
+z.ZodObject<{
+    iso_code: z.ZodString;
+    phone_number: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26027](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26027)_
+
+### `zPostProfilePhoneNumberVerifyBody`
+
+```ts
+z.ZodObject<{
+    otp_code: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26037](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26037)_
+
+### `zPostSecurityQuestionsBody`
+
+Security questions and responses object for POST operation.
+
+```ts
+z.ZodObject<{
+    security_questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        question_id: z.ZodOptional<z.ZodInt>;
+        response: z.ZodOptional<z.ZodString>;
+        security_question: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26075](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26075)_
+
+### `zPostTfaConfirmBody`
+
+```ts
+z.ZodObject<{
+    tfa_code: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26188](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26188)_
+
+### `zPutPersonalAccessTokenBody`
+
+A Personal Access Token is a token generated manually to access the API without going through an OAuth login.  Personal Access Tokens can have scopes just like OAuth tokens do, and are commonly used to give access to command-line tools like the Linode CLI, or when writing your own integrations.
+
+```ts
+z.ZodObject<{
+    created: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    expiry: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    label: z.ZodOptional<z.ZodString>;
+    scopes: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    token: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26262](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26262)_
+
+### `zPutProfileBody`
+
+A profile represents your user in our system. This is where you can change information about your user. This information is available to any OAuth client regardless of requested scopes, and you can use it to populate user information in third-party applications.
+
+```ts
+z.ZodObject<{
+    authentication_type: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+        github: "github";
+        password: "password";
+    }>>>;
+    authorized_keys: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodString>>>;
+    email: z.ZodOptional<z.ZodEmail>;
+    email_notifications: z.ZodOptional<z.ZodBoolean>;
+    ip_whitelist_enabled: z.ZodOptional<z.ZodBoolean>;
+    lish_auth_method: z.ZodOptional<z.ZodEnum<{
+        disabled: "disabled";
+        keys_only: "keys_only";
+        password_keys: "password_keys";
+    }>>;
+    referrals: z.ZodOptional<z.ZodReadonly<z.ZodObject<{
+        code: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        completed: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        credit: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        pending: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        total: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        url: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>>;
+    restricted: z.ZodOptional<z.ZodBoolean>;
+    tfa_enforced: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+    timezone: z.ZodOptional<z.ZodString>;
+    two_factor_auth: z.ZodOptional<z.ZodBoolean>;
+    uid: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    username: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    verified_phone_number: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:25767](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L25767)_
+
+### `zPutSshKeyBody`
+
+```ts
+z.ZodObject<{
+    label: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26157](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26157)_
+
+### `zPutUserPreferencesBody`
+
+Arbitrary JSON of your choosing. The total length can't exceed 65,535 characters. Overwrites any existing preferences for this user.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:26054](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L26054)_

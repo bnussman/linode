@@ -1,0 +1,2473 @@
+---
+title: Profile
+description: TypeScript types for Profile API operations.
+---
+
+### `DeletePersonalAccessTokenData`
+
+```ts
+{
+    body?: never;
+    path: {
+        tokenId: number;
+    };
+    query?: never;
+    url: 'profile/tokens/{tokenId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83452](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83452)_
+
+### `DeletePersonalAccessTokenError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83485](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83485)_
+
+### `DeletePersonalAccessTokenErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83464](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83464)_
+
+### `DeletePersonalAccessTokenResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83496](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83496)_
+
+### `DeletePersonalAccessTokenResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83487](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83487)_
+
+### `DeleteProfileAppData`
+
+```ts
+{
+    body?: never;
+    path: {
+        appId: number;
+    };
+    query?: never;
+    url: 'profile/apps/{appId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81676](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81676)_
+
+### `DeleteProfileAppError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81709](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81709)_
+
+### `DeleteProfileAppErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81688](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81688)_
+
+### `DeleteProfileAppResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81720](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81720)_
+
+### `DeleteProfileAppResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81711](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81711)_
+
+### `DeleteProfilePhoneNumberData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'profile/phone-number';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82423](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82423)_
+
+### `DeleteProfilePhoneNumberError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82451](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82451)_
+
+### `DeleteProfilePhoneNumberErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82430](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82430)_
+
+### `DeleteProfilePhoneNumberResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82462](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82462)_
+
+### `DeleteProfilePhoneNumberResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82453](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82453)_
+
+### `DeleteSshKeyData`
+
+```ts
+{
+    body?: never;
+    path: {
+        sshKeyId: number;
+    };
+    query?: never;
+    url: 'profile/sshkeys/{sshKeyId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82964](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82964)_
+
+### `DeleteSshKeyError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82997](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82997)_
+
+### `DeleteSshKeyErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82976](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82976)_
+
+### `DeleteSshKeyResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83008](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83008)_
+
+### `DeleteSshKeyResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82999](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82999)_
+
+### `DeleteTrustedDeviceData`
+
+```ts
+{
+    body?: never;
+    path: {
+        deviceId: number;
+    };
+    query?: never;
+    url: 'profile/devices/{deviceId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81873](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81873)_
+
+### `DeleteTrustedDeviceError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81906](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81906)_
+
+### `DeleteTrustedDeviceErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81885](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81885)_
+
+### `DeleteTrustedDeviceResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81917](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81917)_
+
+### `DeleteTrustedDeviceResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81908](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81908)_
+
+### `GetDevicesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'profile/devices';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81795](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81795)_
+
+### `GetDevicesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81823](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81823)_
+
+### `GetDevicesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81802](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81802)_
+
+### `GetDevicesResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        readonly expiry: string;
+        readonly id: number;
+        readonly last_authenticated: string;
+        readonly last_remote_addr: string;
+        readonly user_agent: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81871](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81871)_
+
+### `GetDevicesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            readonly expiry: string;
+            readonly id: number;
+            readonly last_authenticated: string;
+            readonly last_remote_addr: string;
+            readonly user_agent: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81825](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81825)_
+
+### `GetPersonalAccessTokenData`
+
+```ts
+{
+    body?: never;
+    path: {
+        tokenId: number;
+    };
+    query?: never;
+    url: 'profile/tokens/{tokenId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83498](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83498)_
+
+### `GetPersonalAccessTokenError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83531](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83531)_
+
+### `GetPersonalAccessTokenErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83510](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83510)_
+
+### `GetPersonalAccessTokenResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly expiry: string;
+    readonly id: number;
+    label: string;
+    readonly scopes: string;
+    readonly token: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83565](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83565)_
+
+### `GetPersonalAccessTokenResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly expiry: string;
+        readonly id: number;
+        label: string;
+        readonly scopes: string;
+        readonly token: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83533](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83533)_
+
+### `GetPersonalAccessTokensData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'profile/tokens';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83291](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83291)_
+
+### `GetPersonalAccessTokensError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83319](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83319)_
+
+### `GetPersonalAccessTokensErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83298](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83298)_
+
+### `GetPersonalAccessTokensResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        readonly expiry: string;
+        readonly id: number;
+        label: string;
+        readonly scopes: string;
+        readonly token: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83367](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83367)_
+
+### `GetPersonalAccessTokensResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            readonly expiry: string;
+            readonly id: number;
+            label: string;
+            readonly scopes: string;
+            readonly token: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83321](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83321)_
+
+### `GetProfileAppData`
+
+```ts
+{
+    body?: never;
+    path: {
+        appId: number;
+    };
+    query?: never;
+    url: 'profile/apps/{appId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81722](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81722)_
+
+### `GetProfileAppError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81755](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81755)_
+
+### `GetProfileAppErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81734](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81734)_
+
+### `GetProfileAppResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly expiry: string | null;
+    readonly id: number;
+    readonly label: string;
+    readonly scopes: string;
+    readonly thumbnail_url: string | null;
+    readonly website: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81793](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81793)_
+
+### `GetProfileAppResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly expiry: string | null;
+        readonly id: number;
+        readonly label: string;
+        readonly scopes: string;
+        readonly thumbnail_url: string | null;
+        readonly website: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81757](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81757)_
+
+### `GetProfileAppsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'profile/apps';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81582](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81582)_
+
+### `GetProfileAppsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81619](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81619)_
+
+### `GetProfileAppsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81598](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81598)_
+
+### `GetProfileAppsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        readonly expiry: string | null;
+        readonly id: number;
+        readonly label: string;
+        readonly scopes: string;
+        readonly thumbnail_url: string | null;
+        readonly website: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81674](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81674)_
+
+### `GetProfileAppsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            readonly expiry: string | null;
+            readonly id: number;
+            readonly label: string;
+            readonly scopes: string;
+            readonly thumbnail_url: string | null;
+            readonly website: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81621](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81621)_
+
+### `GetProfileData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'profile';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81213](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81213)_
+
+### `GetProfileError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81241](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81241)_
+
+### `GetProfileErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81220](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81220)_
+
+### `GetProfileGrantsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'profile/grants';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81988](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81988)_
+
+### `GetProfileGrantsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82016](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82016)_
+
+### `GetProfileGrantsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81995](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81995)_
+
+### `GetProfileGrantsResponse`
+
+```ts
+void | {
+    database: Array<{
+        id: number;
+        readonly label: string;
+        permissions: 'read_only' | 'read_write';
+    }>;
+    domain: Array<{
+        id: number;
+        readonly label: string;
+        permissions: 'read_only' | 'read_write';
+    }>;
+    firewall: Array<{
+        id: number;
+        readonly label: string;
+        permissions: 'read_only' | 'read_write';
+    }>;
+    global: {
+        account_access: 'read_only' | 'read_write';
+        add_databases: boolean;
+        add_domains: boolean;
+        add_firewalls: boolean;
+        add_images: boolean;
+        add_linodes: boolean;
+        add_longview: boolean;
+        add_nodebalancers: boolean;
+        add_stackscripts: boolean;
+        add_volumes: boolean;
+        add_vpcs: boolean;
+        cancel_account: boolean;
+        child_account_access: boolean | null;
+        longview_subscription: boolean;
+    };
+    image: Array<{
+        id: number;
+        readonly label: string;
+        permissions: 'read_only' | 'read_write';
+    }>;
+    linode: Array<{
+        id: number;
+        readonly label: string;
+        permissions: 'read_only' | 'read_write';
+    }>;
+    longview: Array<{
+        id: number;
+        readonly label: string;
+        permissions: 'read_only' | 'read_write';
+    }>;
+    nodebalancer: Array<{
+        id: number;
+        readonly label: string;
+        permissions: 'read_only' | 'read_write';
+    }>;
+    stackscript: Array<{
+        id: number;
+        readonly label: string;
+        permissions: 'read_only' | 'read_write';
+    }>;
+    volume: Array<{
+        id: number;
+        readonly label: string;
+        permissions: 'read_only' | 'read_write';
+    }>;
+    vpc: Array<{
+        id: number;
+        readonly label: string;
+        permissions: 'read_only' | 'read_write';
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82271](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82271)_
+
+### `GetProfileGrantsResponses`
+
+```ts
+{
+    200: {
+        database: Array<{
+            id: number;
+            readonly label: string;
+            permissions: 'read_only' | 'read_write';
+        }>;
+        domain: Array<{
+            id: number;
+            readonly label: string;
+            permissions: 'read_only' | 'read_write';
+        }>;
+        firewall: Array<{
+            id: number;
+            readonly label: string;
+            permissions: 'read_only' | 'read_write';
+        }>;
+        global: {
+            account_access: 'read_only' | 'read_write';
+            add_databases: boolean;
+            add_domains: boolean;
+            add_firewalls: boolean;
+            add_images: boolean;
+            add_linodes: boolean;
+            add_longview: boolean;
+            add_nodebalancers: boolean;
+            add_stackscripts: boolean;
+            add_volumes: boolean;
+            add_vpcs: boolean;
+            cancel_account: boolean;
+            child_account_access: boolean | null;
+            longview_subscription: boolean;
+        };
+        image: Array<{
+            id: number;
+            readonly label: string;
+            permissions: 'read_only' | 'read_write';
+        }>;
+        linode: Array<{
+            id: number;
+            readonly label: string;
+            permissions: 'read_only' | 'read_write';
+        }>;
+        longview: Array<{
+            id: number;
+            readonly label: string;
+            permissions: 'read_only' | 'read_write';
+        }>;
+        nodebalancer: Array<{
+            id: number;
+            readonly label: string;
+            permissions: 'read_only' | 'read_write';
+        }>;
+        stackscript: Array<{
+            id: number;
+            readonly label: string;
+            permissions: 'read_only' | 'read_write';
+        }>;
+        volume: Array<{
+            id: number;
+            readonly label: string;
+            permissions: 'read_only' | 'read_write';
+        }>;
+        vpc: Array<{
+            id: number;
+            readonly label: string;
+            permissions: 'read_only' | 'read_write';
+        }>;
+    };
+    204: void;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82018](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82018)_
+
+### `GetProfileLoginData`
+
+```ts
+{
+    body?: never;
+    path: {
+        loginId: number;
+    };
+    query?: never;
+    url: 'profile/logins/{loginId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82354](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82354)_
+
+### `GetProfileLoginError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82387](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82387)_
+
+### `GetProfileLoginErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82366](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82366)_
+
+### `GetProfileLoginResponse`
+
+```ts
+{
+    readonly datetime: string;
+    readonly id: number;
+    readonly ip: string;
+    readonly restricted: boolean;
+    readonly status: 'successful' | 'failed';
+    readonly username: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82421](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82421)_
+
+### `GetProfileLoginResponses`
+
+```ts
+{
+    200: {
+        readonly datetime: string;
+        readonly id: number;
+        readonly ip: string;
+        readonly restricted: boolean;
+        readonly status: 'successful' | 'failed';
+        readonly username: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82389](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82389)_
+
+### `GetProfileLoginsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'profile/logins';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82273](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82273)_
+
+### `GetProfileLoginsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82301](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82301)_
+
+### `GetProfileLoginsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82280](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82280)_
+
+### `GetProfileLoginsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly datetime: string;
+        readonly id: number;
+        readonly ip: string;
+        readonly restricted: boolean;
+        readonly status: 'successful' | 'failed';
+        readonly username: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82352](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82352)_
+
+### `GetProfileLoginsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly datetime: string;
+            readonly id: number;
+            readonly ip: string;
+            readonly restricted: boolean;
+            readonly status: 'successful' | 'failed';
+            readonly username: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82303](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82303)_
+
+### `GetProfileResponse`
+
+```ts
+{
+    readonly authentication_type: 'password' | 'github';
+    authorized_keys: Array<string> | null;
+    email: string;
+    email_notifications: boolean;
+    ip_whitelist_enabled: boolean;
+    lish_auth_method: 'password_keys' | 'keys_only' | 'disabled';
+    readonly referrals: {
+        readonly code: string;
+        readonly completed: number;
+        readonly credit: number;
+        readonly pending: number;
+        readonly total: number;
+        readonly url: string;
+    };
+    restricted: boolean;
+    readonly tfa_enforced: boolean;
+    timezone: string;
+    two_factor_auth: boolean;
+    readonly uid: number;
+    readonly username: string;
+    readonly verified_phone_number: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81346](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81346)_
+
+### `GetProfileResponses`
+
+```ts
+{
+    200: {
+        readonly authentication_type: 'password' | 'github';
+        authorized_keys: Array<string> | null;
+        email: string;
+        email_notifications: boolean;
+        ip_whitelist_enabled: boolean;
+        lish_auth_method: 'password_keys' | 'keys_only' | 'disabled';
+        readonly referrals: {
+            readonly code: string;
+            readonly completed: number;
+            readonly credit: number;
+            readonly pending: number;
+            readonly total: number;
+            readonly url: string;
+        };
+        restricted: boolean;
+        readonly tfa_enforced: boolean;
+        timezone: string;
+        two_factor_auth: boolean;
+        readonly uid: number;
+        readonly username: string;
+        readonly verified_phone_number: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81243](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81243)_
+
+### `GetSecurityQuestionsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'profile/security-questions';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82647](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82647)_
+
+### `GetSecurityQuestionsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82675](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82675)_
+
+### `GetSecurityQuestionsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82654](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82654)_
+
+### `GetSecurityQuestionsResponse`
+
+```ts
+{
+    security_questions: Array<{
+        id: number;
+        readonly question: string;
+        response: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82702](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82702)_
+
+### `GetSecurityQuestionsResponses`
+
+```ts
+{
+    200: {
+        security_questions: Array<{
+            id: number;
+            readonly question: string;
+            response: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82677](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82677)_
+
+### `GetSshKeyData`
+
+```ts
+{
+    body?: never;
+    path: {
+        sshKeyId: number;
+    };
+    query?: never;
+    url: 'profile/sshkeys/{sshKeyId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83010](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83010)_
+
+### `GetSshKeyError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83043](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83043)_
+
+### `GetSshKeyErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83022](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83022)_
+
+### `GetSshKeyResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly id: number;
+    label: string;
+    ssh_key: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83077](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83077)_
+
+### `GetSshKeyResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly id: number;
+        label: string;
+        ssh_key: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83045](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83045)_
+
+### `GetSshKeysData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'profile/sshkeys';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82782](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82782)_
+
+### `GetSshKeysError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82819](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82819)_
+
+### `GetSshKeysErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82798](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82798)_
+
+### `GetSshKeysResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        readonly id: number;
+        label: string;
+        ssh_key: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82870](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82870)_
+
+### `GetSshKeysResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            readonly id: number;
+            label: string;
+            ssh_key: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82821](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82821)_
+
+### `GetTrustedDeviceData`
+
+```ts
+{
+    body?: never;
+    path: {
+        deviceId: number;
+    };
+    query?: never;
+    url: 'profile/devices/{deviceId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81919](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81919)_
+
+### `GetTrustedDeviceError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81952](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81952)_
+
+### `GetTrustedDeviceErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81931](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81931)_
+
+### `GetTrustedDeviceResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly expiry: string;
+    readonly id: number;
+    readonly last_authenticated: string;
+    readonly last_remote_addr: string;
+    readonly user_agent: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81986](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81986)_
+
+### `GetTrustedDeviceResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly expiry: string;
+        readonly id: number;
+        readonly last_authenticated: string;
+        readonly last_remote_addr: string;
+        readonly user_agent: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81954](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81954)_
+
+### `GetUserPreferencesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'profile/preferences';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82560](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82560)_
+
+### `GetUserPreferencesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82588](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82588)_
+
+### `GetUserPreferencesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82567](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82567)_
+
+### `GetUserPreferencesResponse`
+
+```ts
+{
+    [key: string]: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82599](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82599)_
+
+### `GetUserPreferencesResponses`
+
+```ts
+{
+    200: {
+        [key: string]: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82590](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82590)_
+
+### `PostAddSshKeyData`
+
+```ts
+{
+    body?: {
+        readonly created?: string;
+        readonly id?: number;
+        label?: string;
+        ssh_key?: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'profile/sshkeys';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82872](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82872)_
+
+### `PostAddSshKeyError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82928](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82928)_
+
+### `PostAddSshKeyErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82907](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82907)_
+
+### `PostAddSshKeyResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly id: number;
+    label: string;
+    ssh_key: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82962](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82962)_
+
+### `PostAddSshKeyResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly id: number;
+        label: string;
+        ssh_key: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82930](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82930)_
+
+### `PostPersonalAccessTokenData`
+
+```ts
+{
+    body: {
+        expiry?: string | null;
+        label?: string;
+        scopes?: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'profile/tokens';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83369](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83369)_
+
+### `PostPersonalAccessTokenError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83416](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83416)_
+
+### `PostPersonalAccessTokenErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83395](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83395)_
+
+### `PostPersonalAccessTokenResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly expiry: string;
+    readonly id: number;
+    label: string;
+    readonly scopes: string;
+    readonly token: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83450](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83450)_
+
+### `PostPersonalAccessTokenResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly expiry: string;
+        readonly id: number;
+        label: string;
+        readonly scopes: string;
+        readonly token: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83418](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83418)_
+
+### `PostProfilePhoneNumberData`
+
+```ts
+{
+    body: {
+        iso_code: string;
+        phone_number: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'profile/phone-number';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82464](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82464)_
+
+### `PostProfilePhoneNumberError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82501](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82501)_
+
+### `PostProfilePhoneNumberErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82480](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82480)_
+
+### `PostProfilePhoneNumberResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82512](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82512)_
+
+### `PostProfilePhoneNumberResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82503](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82503)_
+
+### `PostProfilePhoneNumberVerifyData`
+
+```ts
+{
+    body: {
+        otp_code: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'profile/phone-number/verify';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82514](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82514)_
+
+### `PostProfilePhoneNumberVerifyError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82547](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82547)_
+
+### `PostProfilePhoneNumberVerifyErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82526](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82526)_
+
+### `PostProfilePhoneNumberVerifyResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82558](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82558)_
+
+### `PostProfilePhoneNumberVerifyResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82549](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82549)_
+
+### `PostSecurityQuestionsData`
+
+```ts
+{
+    body?: {
+        security_questions?: Array<{
+            question_id?: number;
+            response?: string;
+            readonly security_question?: string;
+        }>;
+    };
+    path?: never;
+    query?: never;
+    url: 'profile/security-questions';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82704](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82704)_
+
+### `PostSecurityQuestionsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82753](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82753)_
+
+### `PostSecurityQuestionsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82732](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82732)_
+
+### `PostSecurityQuestionsResponse`
+
+```ts
+{
+    security_questions: Array<{
+        question_id: number;
+        response: string;
+        readonly security_question: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82780](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82780)_
+
+### `PostSecurityQuestionsResponses`
+
+```ts
+{
+    200: {
+        security_questions: Array<{
+            question_id: number;
+            response: string;
+            readonly security_question: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82755](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82755)_
+
+### `PostTfaConfirmData`
+
+```ts
+{
+    body: {
+        tfa_code?: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'profile/tfa-enable-confirm';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83242](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83242)_
+
+### `PostTfaConfirmError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83275](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83275)_
+
+### `PostTfaConfirmErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83254](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83254)_
+
+### `PostTfaConfirmResponse`
+
+```ts
+{
+    scratch: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83289](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83289)_
+
+### `PostTfaConfirmResponses`
+
+```ts
+{
+    200: {
+        scratch: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83277](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83277)_
+
+### `PostTfaDisableData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'profile/tfa-disable';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83153](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83153)_
+
+### `PostTfaDisableError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83181](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83181)_
+
+### `PostTfaDisableErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83160](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83160)_
+
+### `PostTfaDisableResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83192](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83192)_
+
+### `PostTfaDisableResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83183](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83183)_
+
+### `PostTfaEnableData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'profile/tfa-enable';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83194](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83194)_
+
+### `PostTfaEnableError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83222](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83222)_
+
+### `PostTfaEnableErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83201](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83201)_
+
+### `PostTfaEnableResponse`
+
+```ts
+{
+    expiry: string;
+    secret: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83240](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83240)_
+
+### `PostTfaEnableResponses`
+
+```ts
+{
+    200: {
+        expiry: string;
+        secret: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83224](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83224)_
+
+### `PutPersonalAccessTokenData`
+
+```ts
+{
+    body: {
+        readonly created?: string;
+        readonly expiry?: string;
+        readonly id?: number;
+        label?: string;
+        readonly scopes?: string;
+        readonly token?: string;
+    };
+    path: {
+        tokenId: number;
+    };
+    query?: never;
+    url: 'profile/tokens/{tokenId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83567](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83567)_
+
+### `PutPersonalAccessTokenError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83628](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83628)_
+
+### `PutPersonalAccessTokenErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83607](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83607)_
+
+### `PutPersonalAccessTokenResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly expiry: string;
+    readonly id: number;
+    label: string;
+    readonly scopes: string;
+    readonly token: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83662](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83662)_
+
+### `PutPersonalAccessTokenResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly expiry: string;
+        readonly id: number;
+        label: string;
+        readonly scopes: string;
+        readonly token: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83630](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83630)_
+
+### `PutProfileData`
+
+```ts
+{
+    body: {
+        readonly authentication_type?: 'password' | 'github';
+        authorized_keys?: Array<string> | null;
+        email?: string;
+        email_notifications?: boolean;
+        ip_whitelist_enabled?: boolean;
+        lish_auth_method?: 'password_keys' | 'keys_only' | 'disabled';
+        readonly referrals?: {
+            readonly code?: string;
+            readonly completed?: number;
+            readonly credit?: number;
+            readonly pending?: number;
+            readonly total?: number;
+            readonly url?: string;
+        };
+        restricted?: boolean;
+        readonly tfa_enforced?: boolean;
+        timezone?: string;
+        two_factor_auth?: boolean;
+        readonly uid?: number;
+        readonly username?: string;
+        readonly verified_phone_number?: string | null;
+    };
+    path?: never;
+    query?: never;
+    url: 'profile';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81348](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81348)_
+
+### `PutProfileError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81475](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81475)_
+
+### `PutProfileErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81454](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81454)_
+
+### `PutProfileResponse`
+
+```ts
+{
+    readonly authentication_type: 'password' | 'github';
+    authorized_keys: Array<string> | null;
+    email: string;
+    email_notifications: boolean;
+    ip_whitelist_enabled: boolean;
+    lish_auth_method: 'password_keys' | 'keys_only' | 'disabled';
+    readonly referrals: {
+        readonly code: string;
+        readonly completed: number;
+        readonly credit: number;
+        readonly pending: number;
+        readonly total: number;
+        readonly url: string;
+    };
+    restricted: boolean;
+    readonly tfa_enforced: boolean;
+    timezone: string;
+    two_factor_auth: boolean;
+    readonly uid: number;
+    readonly username: string;
+    readonly verified_phone_number: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81580](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81580)_
+
+### `PutProfileResponses`
+
+```ts
+{
+    200: {
+        readonly authentication_type: 'password' | 'github';
+        authorized_keys: Array<string> | null;
+        email: string;
+        email_notifications: boolean;
+        ip_whitelist_enabled: boolean;
+        lish_auth_method: 'password_keys' | 'keys_only' | 'disabled';
+        readonly referrals: {
+            readonly code: string;
+            readonly completed: number;
+            readonly credit: number;
+            readonly pending: number;
+            readonly total: number;
+            readonly url: string;
+        };
+        restricted: boolean;
+        readonly tfa_enforced: boolean;
+        timezone: string;
+        two_factor_auth: boolean;
+        readonly uid: number;
+        readonly username: string;
+        readonly verified_phone_number: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:81477](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L81477)_
+
+### `PutSshKeyData`
+
+```ts
+{
+    body: {
+        label?: string;
+    };
+    path: {
+        sshKeyId: number;
+    };
+    query?: never;
+    url: 'profile/sshkeys/{sshKeyId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83079](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83079)_
+
+### `PutSshKeyError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83117](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83117)_
+
+### `PutSshKeyErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83096](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83096)_
+
+### `PutSshKeyResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly id: number;
+    label: string;
+    ssh_key: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83151](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83151)_
+
+### `PutSshKeyResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly id: number;
+        label: string;
+        ssh_key: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:83119](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L83119)_
+
+### `PutUserPreferencesData`
+
+```ts
+{
+    body: {
+        [key: string]: unknown;
+    };
+    path?: never;
+    query?: never;
+    url: 'profile/preferences';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82601](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82601)_
+
+### `PutUserPreferencesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82634](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82634)_
+
+### `PutUserPreferencesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82613](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82613)_
+
+### `PutUserPreferencesResponse`
+
+```ts
+{
+    [key: string]: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82645](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82645)_
+
+### `PutUserPreferencesResponses`
+
+```ts
+{
+    200: {
+        [key: string]: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:82636](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L82636)_
+
+### `SshKeys`
+
+__Read-only__ A list of the labels for SSH keys added by this user. Users can add keys with the [Add an SSH key](https://techdocs.akamai.com/linode-api/reference/post-add-ssh-key) operation. These keys are deployed when this user is included in the `authorized_users` field of the following requests:
+
+- [Create a Linode](https://techdocs.akamai.com/linode-api/reference/post-linode-instance)
+
+- [Rebuild a Linode](https://techdocs.akamai.com/linode-api/reference/post-rebuild-linode-instance)
+
+- [Create a disk](https://techdocs.akamai.com/linode-api/reference/post-add-linode-disk)
+
+```ts
+string[]
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3170](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3170)_
+
+### `TfaEnabled`
+
+__Read-only__ Whether this user has Two Factor Authentication (TFA) enabled. Run the [Create a two factor secret](https://techdocs.akamai.com/linode-api/reference/post-tfa-enable) operation to enable TFA.
+
+```ts
+boolean
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:3191](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L3191)_

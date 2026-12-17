@@ -1,0 +1,1292 @@
+---
+title: Volumes
+description: TypeScript types for Volumes API operations.
+---
+
+### `DeleteVolumeData`
+
+```ts
+{
+    body?: never;
+    path: {
+        volumeId: number;
+    };
+    query?: never;
+    url: 'volumes/{volumeId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86579](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86579)_
+
+### `DeleteVolumeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86612](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86612)_
+
+### `DeleteVolumeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86591](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86591)_
+
+### `DeleteVolumeResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86623](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86623)_
+
+### `DeleteVolumeResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86614](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86614)_
+
+### `GetLinodeVolumesData`
+
+```ts
+{
+    body?: never;
+    path: {
+        linodeId: number;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'linode/instances/{linodeId}/volumes';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46194](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46194)_
+
+### `GetLinodeVolumesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46236](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46236)_
+
+### `GetLinodeVolumesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46215](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46215)_
+
+### `GetLinodeVolumesResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        readonly encryption: 'enabled' | 'disabled';
+        readonly filesystem_path: string;
+        readonly hardware_type: 'hdd' | 'nvme';
+        readonly id: number;
+        readonly io_ready: boolean;
+        label: string;
+        linode_id: number | null;
+        readonly linode_label: string | null;
+        locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+        region: string;
+        size: number;
+        readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+        tags: Array<string>;
+        readonly updated: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46338](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46338)_
+
+### `GetLinodeVolumesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            readonly encryption: 'enabled' | 'disabled';
+            readonly filesystem_path: string;
+            readonly hardware_type: 'hdd' | 'nvme';
+            readonly id: number;
+            readonly io_ready: boolean;
+            label: string;
+            linode_id: number | null;
+            readonly linode_label: string | null;
+            locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+            region: string;
+            size: number;
+            readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+            tags: Array<string>;
+            readonly updated: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:46238](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L46238)_
+
+### `GetVolumeData`
+
+```ts
+{
+    body?: never;
+    headers?: {
+        'X-Filter'?: {
+            [key: string]: string;
+        } | {
+            '+and'?: Array<{
+                [key: string]: string;
+            }>;
+            '+contains'?: string;
+            '+gt'?: number;
+            '+gte'?: number;
+            '+lt'?: number;
+            '+lte'?: number;
+            '+neq'?: string;
+            '+or'?: Array<{
+                [key: string]: string;
+            }>;
+            '+order'?: 'asc' | 'desc';
+            '+order_by'?: string;
+        };
+    };
+    path: {
+        volumeId: number;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'volumes/{volumeId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86625](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86625)_
+
+### `GetVolumeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86720](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86720)_
+
+### `GetVolumeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86699](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86699)_
+
+### `GetVolumeQuotaData`
+
+```ts
+{
+    body?: never;
+    path: {
+        quotaId: string;
+    };
+    query?: never;
+    url: 'volumes/quotas/{quotaId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86344](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86344)_
+
+### `GetVolumeQuotaError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86377](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86377)_
+
+### `GetVolumeQuotaErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86356](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86356)_
+
+### `GetVolumeQuotaResponse`
+
+```ts
+{
+    description: string;
+    has_usage: boolean;
+    quota_id: string;
+    quota_limit: number;
+    quota_name: 'Block Storage Capacity' | 'Block Storage Volume Count' | 'Block Storage Attachment Count';
+    quota_type: 'vol-capacity' | 'vol-volumes' | 'vol-attachments';
+    region: string | null;
+    resource_metric: 'gigabyte' | 'volume' | 'attachment';
+    scope: 'global' | 'region';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86428](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86428)_
+
+### `GetVolumeQuotaResponses`
+
+```ts
+{
+    200: {
+        description: string;
+        has_usage: boolean;
+        quota_id: string;
+        quota_limit: number;
+        quota_name: 'Block Storage Capacity' | 'Block Storage Volume Count' | 'Block Storage Attachment Count';
+        quota_type: 'vol-capacity' | 'vol-volumes' | 'vol-attachments';
+        region: string | null;
+        resource_metric: 'gigabyte' | 'volume' | 'attachment';
+        scope: 'global' | 'region';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86379](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86379)_
+
+### `GetVolumeQuotasData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'volumes/quotas';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86246](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86246)_
+
+### `GetVolumeQuotasError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86274](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86274)_
+
+### `GetVolumeQuotasErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86253](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86253)_
+
+### `GetVolumeQuotasResponse`
+
+```ts
+{
+    data: Array<{
+        description: string;
+        has_usage: boolean;
+        quota_id: string;
+        quota_limit: number;
+        quota_name: 'Block Storage Capacity' | 'Block Storage Volume Count' | 'Block Storage Attachment Count';
+        quota_type: 'vol-capacity' | 'vol-volumes' | 'vol-attachments';
+        region: string | null;
+        resource_metric: 'gigabyte' | 'volume' | 'attachment';
+        scope: 'global' | 'region';
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86342](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86342)_
+
+### `GetVolumeQuotasResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            description: string;
+            has_usage: boolean;
+            quota_id: string;
+            quota_limit: number;
+            quota_name: 'Block Storage Capacity' | 'Block Storage Volume Count' | 'Block Storage Attachment Count';
+            quota_type: 'vol-capacity' | 'vol-volumes' | 'vol-attachments';
+            region: string | null;
+            resource_metric: 'gigabyte' | 'volume' | 'attachment';
+            scope: 'global' | 'region';
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86276](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86276)_
+
+### `GetVolumeQuotaUsageData`
+
+```ts
+{
+    body?: never;
+    path: {
+        quotaId: string;
+    };
+    query?: never;
+    url: 'volumes/quotas/{quotaId}/usage';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86430](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86430)_
+
+### `GetVolumeQuotaUsageError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86463](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86463)_
+
+### `GetVolumeQuotaUsageErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86442](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86442)_
+
+### `GetVolumeQuotaUsageResponse`
+
+```ts
+{
+    quota_limit: number;
+    usage: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86481](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86481)_
+
+### `GetVolumeQuotaUsageResponses`
+
+```ts
+{
+    200: {
+        quota_limit: number;
+        usage: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86465](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86465)_
+
+### `GetVolumeResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly encryption: 'enabled' | 'disabled';
+    readonly filesystem_path: string;
+    readonly hardware_type: 'hdd' | 'nvme';
+    readonly id: number;
+    readonly io_ready: boolean;
+    label: string;
+    linode_id: number | null;
+    readonly linode_label: string | null;
+    locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+    region: string;
+    size: number;
+    readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+    tags: Array<string>;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86810](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86810)_
+
+### `GetVolumeResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly encryption: 'enabled' | 'disabled';
+        readonly filesystem_path: string;
+        readonly hardware_type: 'hdd' | 'nvme';
+        readonly id: number;
+        readonly io_ready: boolean;
+        label: string;
+        linode_id: number | null;
+        readonly linode_label: string | null;
+        locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+        region: string;
+        size: number;
+        readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+        tags: Array<string>;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86722](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86722)_
+
+### `GetVolumesData`
+
+```ts
+{
+    body?: never;
+    headers?: {
+        'X-Filter'?: {
+            [key: string]: string;
+        } | {
+            '+and'?: Array<{
+                [key: string]: string;
+            }>;
+            '+contains'?: string;
+            '+gt'?: number;
+            '+gte'?: number;
+            '+lt'?: number;
+            '+lte'?: number;
+            '+neq'?: string;
+            '+or'?: Array<{
+                [key: string]: string;
+            }>;
+            '+order'?: 'asc' | 'desc';
+            '+order_by'?: string;
+        };
+    };
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'volumes';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85907](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85907)_
+
+### `GetVolumesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85997](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85997)_
+
+### `GetVolumesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85976](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85976)_
+
+### `GetVolumesResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        readonly encryption: 'enabled' | 'disabled';
+        readonly filesystem_path: string;
+        readonly hardware_type: 'hdd' | 'nvme';
+        readonly id: number;
+        readonly io_ready: boolean;
+        label: string;
+        linode_id: number | null;
+        readonly linode_label: string | null;
+        locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+        region: string;
+        size: number;
+        readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+        tags: Array<string>;
+        readonly updated: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86099](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86099)_
+
+### `GetVolumesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            readonly encryption: 'enabled' | 'disabled';
+            readonly filesystem_path: string;
+            readonly hardware_type: 'hdd' | 'nvme';
+            readonly id: number;
+            readonly io_ready: boolean;
+            label: string;
+            linode_id: number | null;
+            readonly linode_label: string | null;
+            locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+            region: string;
+            size: number;
+            readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+            tags: Array<string>;
+            readonly updated: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:85999](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L85999)_
+
+### `GetVolumeTypesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'volumes/types';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86483](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86483)_
+
+### `GetVolumeTypesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86511](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86511)_
+
+### `GetVolumeTypesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86490](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86490)_
+
+### `GetVolumeTypesResponse`
+
+```ts
+{
+    data: Array<{
+        readonly id: string;
+        readonly label: string;
+        readonly price: {
+            hourly: number;
+            monthly: number;
+        };
+        region_prices: Array<{
+            hourly: number;
+            id: string;
+            monthly: number;
+        }>;
+        readonly transfer: number;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86577](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86577)_
+
+### `GetVolumeTypesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly id: string;
+            readonly label: string;
+            readonly price: {
+                hourly: number;
+                monthly: number;
+            };
+            region_prices: Array<{
+                hourly: number;
+                id: string;
+                monthly: number;
+            }>;
+            readonly transfer: number;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86513](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86513)_
+
+### `PostAttachVolumeData`
+
+```ts
+{
+    body: {
+        config_id?: number;
+        linode_id: number;
+        persist_across_boots?: boolean;
+    };
+    path: {
+        volumeId: number;
+    };
+    query?: never;
+    url: 'volumes/{volumeId}/attach';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86946](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86946)_
+
+### `PostAttachVolumeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87002](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87002)_
+
+### `PostAttachVolumeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86981](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86981)_
+
+### `PostAttachVolumeResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly encryption: 'enabled' | 'disabled';
+    readonly filesystem_path: string;
+    readonly hardware_type: 'hdd' | 'nvme';
+    readonly id: number;
+    readonly io_ready: boolean;
+    label: string;
+    linode_id: number | null;
+    readonly linode_label: string | null;
+    locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+    region: string;
+    size: number;
+    readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+    tags: Array<string>;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87092](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87092)_
+
+### `PostAttachVolumeResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly encryption: 'enabled' | 'disabled';
+        readonly filesystem_path: string;
+        readonly hardware_type: 'hdd' | 'nvme';
+        readonly id: number;
+        readonly io_ready: boolean;
+        label: string;
+        linode_id: number | null;
+        readonly linode_label: string | null;
+        locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+        region: string;
+        size: number;
+        readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+        tags: Array<string>;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87004](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87004)_
+
+### `PostCloneVolumeData`
+
+```ts
+{
+    body: {
+        label: string;
+    };
+    path: {
+        volumeId: number;
+    };
+    query?: never;
+    url: 'volumes/{volumeId}/clone';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87094](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87094)_
+
+### `PostCloneVolumeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87132](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87132)_
+
+### `PostCloneVolumeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87111](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87111)_
+
+### `PostCloneVolumeResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly encryption: 'enabled' | 'disabled';
+    readonly filesystem_path: string;
+    readonly hardware_type: 'hdd' | 'nvme';
+    readonly id: number;
+    readonly io_ready: boolean;
+    label: string;
+    linode_id: number | null;
+    readonly linode_label: string | null;
+    locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+    region: string;
+    size: number;
+    readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+    tags: Array<string>;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87222](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87222)_
+
+### `PostCloneVolumeResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly encryption: 'enabled' | 'disabled';
+        readonly filesystem_path: string;
+        readonly hardware_type: 'hdd' | 'nvme';
+        readonly id: number;
+        readonly io_ready: boolean;
+        label: string;
+        linode_id: number | null;
+        readonly linode_label: string | null;
+        locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+        region: string;
+        size: number;
+        readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+        tags: Array<string>;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87134](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87134)_
+
+### `PostDetachVolumeData`
+
+```ts
+{
+    body?: never;
+    path: {
+        volumeId: number;
+    };
+    query?: never;
+    url: 'volumes/{volumeId}/detach';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87224](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87224)_
+
+### `PostDetachVolumeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87257](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87257)_
+
+### `PostDetachVolumeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87236](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87236)_
+
+### `PostDetachVolumeResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87268](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87268)_
+
+### `PostDetachVolumeResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87259](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87259)_
+
+### `PostResizeVolumeData`
+
+```ts
+{
+    body: {
+        size: number;
+    };
+    path: {
+        volumeId: number;
+    };
+    query?: never;
+    url: 'volumes/{volumeId}/resize';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87270](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87270)_
+
+### `PostResizeVolumeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87308](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87308)_
+
+### `PostResizeVolumeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87287](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87287)_
+
+### `PostResizeVolumeResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly encryption: 'enabled' | 'disabled';
+    readonly filesystem_path: string;
+    readonly hardware_type: 'hdd' | 'nvme';
+    readonly id: number;
+    readonly io_ready: boolean;
+    label: string;
+    linode_id: number | null;
+    readonly linode_label: string | null;
+    locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+    region: string;
+    size: number;
+    readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+    tags: Array<string>;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87398](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87398)_
+
+### `PostResizeVolumeResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly encryption: 'enabled' | 'disabled';
+        readonly filesystem_path: string;
+        readonly hardware_type: 'hdd' | 'nvme';
+        readonly id: number;
+        readonly io_ready: boolean;
+        label: string;
+        linode_id: number | null;
+        readonly linode_label: string | null;
+        locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+        region: string;
+        size: number;
+        readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+        tags: Array<string>;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:87310](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L87310)_
+
+### `PostVolumeData`
+
+```ts
+{
+    body: {
+        config_id?: number;
+        encryption?: 'enabled' | 'disabled';
+        label: string;
+        linode_id?: number;
+        region?: string | null;
+        size?: number;
+        tags?: Array<string>;
+    };
+    path?: never;
+    query?: never;
+    url: 'volumes';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86101](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86101)_
+
+### `PostVolumeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86168](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86168)_
+
+### `PostVolumeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86147](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86147)_
+
+### `PostVolumeResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly encryption: 'enabled' | 'disabled';
+    readonly filesystem_path: string;
+    readonly hardware_type: 'hdd' | 'nvme';
+    readonly id: number;
+    readonly io_ready: boolean;
+    label: string;
+    linode_id: number | null;
+    readonly linode_label: string | null;
+    region: string;
+    size: number;
+    readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+    tags: Array<string>;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86244](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86244)_
+
+### `PostVolumeResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly encryption: 'enabled' | 'disabled';
+        readonly filesystem_path: string;
+        readonly hardware_type: 'hdd' | 'nvme';
+        readonly id: number;
+        readonly io_ready: boolean;
+        label: string;
+        linode_id: number | null;
+        readonly linode_label: string | null;
+        region: string;
+        size: number;
+        readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+        tags: Array<string>;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86170](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86170)_
+
+### `PutVolumeData`
+
+```ts
+{
+    body: {
+        label?: string;
+        tags?: Array<string>;
+    };
+    path: {
+        volumeId: number;
+    };
+    query?: never;
+    url: 'volumes/{volumeId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86812](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86812)_
+
+### `PutVolumeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86854](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86854)_
+
+### `PutVolumeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86833](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86833)_
+
+### `PutVolumeResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly encryption: 'enabled' | 'disabled';
+    readonly filesystem_path: string;
+    readonly hardware_type: 'hdd' | 'nvme';
+    readonly id: number;
+    readonly io_ready: boolean;
+    label: string;
+    linode_id: number | null;
+    readonly linode_label: string | null;
+    locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+    region: string;
+    size: number;
+    readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+    tags: Array<string>;
+    readonly updated: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86944](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86944)_
+
+### `PutVolumeResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly encryption: 'enabled' | 'disabled';
+        readonly filesystem_path: string;
+        readonly hardware_type: 'hdd' | 'nvme';
+        readonly id: number;
+        readonly io_ready: boolean;
+        label: string;
+        linode_id: number | null;
+        readonly linode_label: string | null;
+        locks: Array<'cannot_delete' | 'cannot_delete_with_subresources'>;
+        region: string;
+        size: number;
+        readonly status: 'creating' | 'active' | 'resizing' | 'key_rotating';
+        tags: Array<string>;
+        readonly updated: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:86856](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L86856)_

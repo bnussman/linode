@@ -1,0 +1,543 @@
+---
+title: Domains
+description: Zod schemas for Domains API operations.
+---
+
+### `deleteDomainRecordResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8442](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8442)_
+
+### `deleteDomainResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8211](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8211)_
+
+### `getDomainRecordResponseSchema`
+
+A single record on a Domain.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    id: z.ZodReadonly<z.ZodInt>;
+    name: z.ZodString;
+    port: z.ZodInt;
+    priority: z.ZodInt;
+    protocol: z.ZodNullable<z.ZodString>;
+    service: z.ZodNullable<z.ZodString>;
+    tag: z.ZodEnum<{
+        iodef: "iodef";
+        issue: "issue";
+        issuewild: "issuewild";
+    }>;
+    target: z.ZodString;
+    ttl_sec: z.ZodInt;
+    type: z.ZodEnum<{
+        A: "A";
+        AAAA: "AAAA";
+        CAA: "CAA";
+        CNAME: "CNAME";
+        MX: "MX";
+        NS: "NS";
+        PTR: "PTR";
+        SRV: "SRV";
+        TXT: "TXT";
+    }>;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+    weight: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8452](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8452)_
+
+### `getDomainRecordsResponseSchema`
+
+A list of Domain Records.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        id: z.ZodReadonly<z.ZodInt>;
+        name: z.ZodString;
+        port: z.ZodInt;
+        priority: z.ZodInt;
+        protocol: z.ZodNullable<z.ZodString>;
+        service: z.ZodNullable<z.ZodString>;
+        tag: z.ZodEnum<{
+            iodef: "iodef";
+            issue: "issue";
+            issuewild: "issuewild";
+        }>;
+        target: z.ZodString;
+        ttl_sec: z.ZodInt;
+        type: z.ZodEnum<{
+            A: "A";
+            AAAA: "AAAA";
+            CAA: "CAA";
+            CNAME: "CNAME";
+            MX: "MX";
+            NS: "NS";
+            PTR: "PTR";
+            SRV: "SRV";
+            TXT: "TXT";
+        }>;
+        updated: z.ZodReadonly<z.ZodISODateTime>;
+        weight: z.ZodInt;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8329](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8329)_
+
+### `getDomainResponseSchema`
+
+Domain
+
+A domain zonefile in our DNS system.  You must own the domain name and tell your registrar to use Linode's nameservers in order for a domain in our system to be treated as authoritative.
+
+```ts
+z.ZodObject<{
+    axfr_ips: z.ZodArray<z.ZodString>;
+    description: z.ZodNullable<z.ZodString>;
+    domain: z.ZodString;
+    expire_sec: z.ZodDefault<z.ZodInt>;
+    group: z.ZodNullable<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    master_ips: z.ZodArray<z.ZodString>;
+    refresh_sec: z.ZodDefault<z.ZodInt>;
+    retry_sec: z.ZodDefault<z.ZodInt>;
+    soa_email: z.ZodEmail;
+    status: z.ZodDefault<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    ttl_sec: z.ZodDefault<z.ZodInt>;
+    type: z.ZodEnum<{
+        master: "master";
+        slave: "slave";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8222](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8222)_
+
+### `getDomainsResponseSchema`
+
+A paginated list of Domains you have registered.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        axfr_ips: z.ZodArray<z.ZodString>;
+        description: z.ZodNullable<z.ZodString>;
+        domain: z.ZodString;
+        expire_sec: z.ZodDefault<z.ZodInt>;
+        group: z.ZodNullable<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        master_ips: z.ZodArray<z.ZodString>;
+        refresh_sec: z.ZodDefault<z.ZodInt>;
+        retry_sec: z.ZodDefault<z.ZodInt>;
+        soa_email: z.ZodEmail;
+        status: z.ZodDefault<z.ZodEnum<{
+            active: "active";
+            disabled: "disabled";
+        }>>;
+        tags: z.ZodArray<z.ZodString>;
+        ttl_sec: z.ZodDefault<z.ZodInt>;
+        type: z.ZodEnum<{
+            master: "master";
+            slave: "slave";
+        }>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8111](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8111)_
+
+### `getDomainZoneResponseSchema`
+
+An array containing the lines of the domain zone file.
+
+```ts
+z.ZodObject<{
+    zone_file: z.ZodArray<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8546](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8546)_
+
+### `postCloneDomainResponseSchema`
+
+Domain
+
+A domain zonefile in our DNS system.  You must own the domain name and tell your registrar to use Linode's nameservers in order for a domain in our system to be treated as authoritative.
+
+```ts
+z.ZodObject<{
+    axfr_ips: z.ZodArray<z.ZodString>;
+    description: z.ZodNullable<z.ZodString>;
+    domain: z.ZodString;
+    expire_sec: z.ZodDefault<z.ZodInt>;
+    group: z.ZodNullable<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    master_ips: z.ZodArray<z.ZodString>;
+    refresh_sec: z.ZodDefault<z.ZodInt>;
+    retry_sec: z.ZodDefault<z.ZodInt>;
+    soa_email: z.ZodEmail;
+    status: z.ZodDefault<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    ttl_sec: z.ZodDefault<z.ZodInt>;
+    type: z.ZodEnum<{
+        master: "master";
+        slave: "slave";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8300](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8300)_
+
+### `postDomainRecordResponseSchema`
+
+A single record on a Domain.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    id: z.ZodReadonly<z.ZodInt>;
+    name: z.ZodString;
+    port: z.ZodInt;
+    priority: z.ZodInt;
+    protocol: z.ZodNullable<z.ZodString>;
+    service: z.ZodNullable<z.ZodString>;
+    tag: z.ZodEnum<{
+        iodef: "iodef";
+        issue: "issue";
+        issuewild: "issuewild";
+    }>;
+    target: z.ZodString;
+    ttl_sec: z.ZodInt;
+    type: z.ZodEnum<{
+        A: "A";
+        AAAA: "AAAA";
+        CAA: "CAA";
+        CNAME: "CNAME";
+        MX: "MX";
+        NS: "NS";
+        PTR: "PTR";
+        SRV: "SRV";
+        TXT: "TXT";
+    }>;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+    weight: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8404](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8404)_
+
+### `postDomainResponseSchema`
+
+Domain
+
+A domain zonefile in our DNS system.  You must own the domain name and tell your registrar to use Linode's nameservers in order for a domain in our system to be treated as authoritative.
+
+```ts
+z.ZodObject<{
+    axfr_ips: z.ZodArray<z.ZodString>;
+    description: z.ZodNullable<z.ZodString>;
+    domain: z.ZodString;
+    expire_sec: z.ZodDefault<z.ZodInt>;
+    group: z.ZodNullable<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    master_ips: z.ZodArray<z.ZodString>;
+    refresh_sec: z.ZodDefault<z.ZodInt>;
+    retry_sec: z.ZodDefault<z.ZodInt>;
+    soa_email: z.ZodEmail;
+    status: z.ZodDefault<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    ttl_sec: z.ZodDefault<z.ZodInt>;
+    type: z.ZodEnum<{
+        master: "master";
+        slave: "slave";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8160](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8160)_
+
+### `postImportDomainResponseSchema`
+
+Domain
+
+A domain zonefile in our DNS system.  You must own the domain name and tell your registrar to use Linode's nameservers in order for a domain in our system to be treated as authoritative.
+
+```ts
+z.ZodObject<{
+    axfr_ips: z.ZodArray<z.ZodString>;
+    description: z.ZodNullable<z.ZodString>;
+    domain: z.ZodString;
+    expire_sec: z.ZodDefault<z.ZodInt>;
+    group: z.ZodNullable<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    master_ips: z.ZodArray<z.ZodString>;
+    refresh_sec: z.ZodDefault<z.ZodInt>;
+    retry_sec: z.ZodDefault<z.ZodInt>;
+    soa_email: z.ZodEmail;
+    status: z.ZodDefault<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    ttl_sec: z.ZodDefault<z.ZodInt>;
+    type: z.ZodEnum<{
+        master: "master";
+        slave: "slave";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8187](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8187)_
+
+### `putDomainRecordResponseSchema`
+
+A single record on a Domain.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    id: z.ZodReadonly<z.ZodInt>;
+    name: z.ZodString;
+    port: z.ZodInt;
+    priority: z.ZodInt;
+    protocol: z.ZodNullable<z.ZodString>;
+    service: z.ZodNullable<z.ZodString>;
+    tag: z.ZodEnum<{
+        iodef: "iodef";
+        issue: "issue";
+        issuewild: "issuewild";
+    }>;
+    target: z.ZodString;
+    ttl_sec: z.ZodInt;
+    type: z.ZodEnum<{
+        A: "A";
+        AAAA: "AAAA";
+        CAA: "CAA";
+        CNAME: "CNAME";
+        MX: "MX";
+        NS: "NS";
+        PTR: "PTR";
+        SRV: "SRV";
+        TXT: "TXT";
+    }>;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+    weight: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8509](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8509)_
+
+### `putDomainResponseSchema`
+
+Domain
+
+A domain zonefile in our DNS system.  You must own the domain name and tell your registrar to use Linode's nameservers in order for a domain in our system to be treated as authoritative.
+
+```ts
+z.ZodObject<{
+    axfr_ips: z.ZodArray<z.ZodString>;
+    description: z.ZodNullable<z.ZodString>;
+    domain: z.ZodString;
+    expire_sec: z.ZodDefault<z.ZodInt>;
+    group: z.ZodNullable<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    master_ips: z.ZodArray<z.ZodString>;
+    refresh_sec: z.ZodDefault<z.ZodInt>;
+    retry_sec: z.ZodDefault<z.ZodInt>;
+    soa_email: z.ZodEmail;
+    status: z.ZodDefault<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    ttl_sec: z.ZodDefault<z.ZodInt>;
+    type: z.ZodEnum<{
+        master: "master";
+        slave: "slave";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8270](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8270)_
+
+### `zPostCloneDomainBody`
+
+```ts
+z.ZodObject<{
+    domain: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8287](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8287)_
+
+### `zPostDomainBody`
+
+Domain
+
+A domain zonefile in our DNS system.  You must own the domain name and tell your registrar to use Linode's nameservers in order for a domain in our system to be treated as authoritative.
+
+```ts
+z.ZodObject<{
+    axfr_ips: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    description: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    domain: z.ZodString;
+    expire_sec: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    group: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    master_ips: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    refresh_sec: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    retry_sec: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    soa_email: z.ZodOptional<z.ZodEmail>;
+    status: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+    }>>>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    ttl_sec: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    type: z.ZodEnum<{
+        master: "master";
+        slave: "slave";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8138](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8138)_
+
+### `zPostDomainRecordBody`
+
+A single record on a Domain.
+
+```ts
+z.ZodObject<{
+    created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    name: z.ZodOptional<z.ZodString>;
+    port: z.ZodOptional<z.ZodInt>;
+    priority: z.ZodOptional<z.ZodInt>;
+    protocol: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    service: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    tag: z.ZodOptional<z.ZodEnum<{
+        iodef: "iodef";
+        issue: "issue";
+        issuewild: "issuewild";
+    }>>;
+    target: z.ZodOptional<z.ZodString>;
+    ttl_sec: z.ZodOptional<z.ZodInt>;
+    type: z.ZodEnum<{
+        A: "A";
+        AAAA: "AAAA";
+        CAA: "CAA";
+        CNAME: "CNAME";
+        MX: "MX";
+        NS: "NS";
+        PTR: "PTR";
+        SRV: "SRV";
+        TXT: "TXT";
+    }>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    weight: z.ZodOptional<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8367](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8367)_
+
+### `zPostImportDomainBody`
+
+```ts
+z.ZodObject<{
+    domain: z.ZodString;
+    remote_nameserver: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8177](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8177)_
+
+### `zPutDomainBody`
+
+Domain
+
+A domain zonefile in our DNS system.  You must own the domain name and tell your registrar to use Linode's nameservers in order for a domain in our system to be treated as authoritative.
+
+```ts
+z.ZodObject<{
+    axfr_ips: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    description: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    domain: z.ZodOptional<z.ZodString>;
+    expire_sec: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    group: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    master_ips: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    refresh_sec: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    retry_sec: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    soa_email: z.ZodOptional<z.ZodEmail>;
+    status: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+        active: "active";
+        disabled: "disabled";
+    }>>>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    ttl_sec: z.ZodDefault<z.ZodOptional<z.ZodInt>>;
+    type: z.ZodOptional<z.ZodEnum<{
+        master: "master";
+        slave: "slave";
+    }>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8244](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8244)_
+
+### `zPutDomainRecordBody`
+
+A Domain Record Update request object.
+
+```ts
+z.ZodObject<{
+    name: z.ZodOptional<z.ZodString>;
+    port: z.ZodOptional<z.ZodInt>;
+    priority: z.ZodOptional<z.ZodInt>;
+    protocol: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    service: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    tag: z.ZodOptional<z.ZodEnum<{
+        iodef: "iodef";
+        issue: "issue";
+        issuewild: "issuewild";
+    }>>;
+    target: z.ZodOptional<z.ZodString>;
+    ttl_sec: z.ZodOptional<z.ZodInt>;
+    weight: z.ZodOptional<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:8485](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L8485)_

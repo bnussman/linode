@@ -1,0 +1,2514 @@
+---
+title: Object Storage
+description: TypeScript types for Object Storage API operations.
+---
+
+### `DeleteObjectStorageBucketData`
+
+```ts
+{
+    body?: never;
+    path: {
+        regionId: string;
+        bucket: string;
+    };
+    query?: never;
+    url: 'object-storage/buckets/{regionId}/{bucket}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78124](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78124)_
+
+### `DeleteObjectStorageBucketError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78165](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78165)_
+
+### `DeleteObjectStorageBucketErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78144](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78144)_
+
+### `DeleteObjectStorageBucketResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78176](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78176)_
+
+### `DeleteObjectStorageBucketResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78167](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78167)_
+
+### `DeleteObjectStorageKeyData`
+
+```ts
+{
+    body?: never;
+    path: {
+        keyId: number;
+    };
+    query?: never;
+    url: 'object-storage/keys/{keyId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79725](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79725)_
+
+### `DeleteObjectStorageKeyError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79758](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79758)_
+
+### `DeleteObjectStorageKeyErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79737](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79737)_
+
+### `DeleteObjectStorageKeyResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79769](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79769)_
+
+### `DeleteObjectStorageKeyResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79760](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79760)_
+
+### `DeleteObjectStorageSslData`
+
+```ts
+{
+    body?: never;
+    path: {
+        regionId: string;
+        bucket: string;
+    };
+    query?: never;
+    url: 'object-storage/buckets/{regionId}/{bucket}/ssl';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78780](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78780)_
+
+### `DeleteObjectStorageSslError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78821](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78821)_
+
+### `DeleteObjectStorageSslErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78800](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78800)_
+
+### `DeleteObjectStorageSslResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78832](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78832)_
+
+### `DeleteObjectStorageSslResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78823](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78823)_
+
+### `GetObjectStorageBucketAccessData`
+
+```ts
+{
+    body?: never;
+    path: {
+        regionId: string;
+        bucket: string;
+    };
+    query?: never;
+    url: 'object-storage/buckets/{regionId}/{bucket}/access';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78275](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78275)_
+
+### `GetObjectStorageBucketAccessError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78316](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78316)_
+
+### `GetObjectStorageBucketAccessErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78295](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78295)_
+
+### `GetObjectStorageBucketAccessResponse`
+
+```ts
+{
+    acl: 'private' | 'public-read' | 'authenticated-read' | 'public-read-write' | 'custom';
+    acl_xml: string;
+    cors_enabled: boolean | null;
+    cors_xml: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78342](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78342)_
+
+### `GetObjectStorageBucketAccessResponses`
+
+```ts
+{
+    200: {
+        acl: 'private' | 'public-read' | 'authenticated-read' | 'public-read-write' | 'custom';
+        acl_xml: string;
+        cors_enabled: boolean | null;
+        cors_xml: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78318](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78318)_
+
+### `GetObjectStorageBucketAclData`
+
+```ts
+{
+    body?: never;
+    path: {
+        regionId: string;
+        bucket: string;
+    };
+    query: {
+        name: string;
+    };
+    url: 'object-storage/buckets/{regionId}/{bucket}/object-acl';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78470](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78470)_
+
+### `GetObjectStorageBucketAclError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78516](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78516)_
+
+### `GetObjectStorageBucketAclErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78495](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78495)_
+
+### `GetObjectStorageBucketAclResponse`
+
+```ts
+{
+    acl: 'private' | 'public-read' | 'authenticated-read' | 'public-read-write' | 'custom';
+    acl_xml: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78534](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78534)_
+
+### `GetObjectStorageBucketAclResponses`
+
+```ts
+{
+    200: {
+        acl: 'private' | 'public-read' | 'authenticated-read' | 'public-read-write' | 'custom';
+        acl_xml: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78518](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78518)_
+
+### `GetObjectStorageBucketContentData`
+
+```ts
+{
+    body?: never;
+    path: {
+        regionId: string;
+        bucket: string;
+    };
+    query?: {
+        marker?: string;
+        delimiter?: string;
+        prefix?: string;
+        page_size?: number;
+    };
+    url: 'object-storage/buckets/{regionId}/{bucket}/object-list';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78599](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78599)_
+
+### `GetObjectStorageBucketContentError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78657](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78657)_
+
+### `GetObjectStorageBucketContentErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78636](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78636)_
+
+### `GetObjectStorageBucketContentResponse`
+
+```ts
+{
+    data: Array<{
+        etag: string;
+        last_modified: string;
+        name: string;
+        owner: string;
+        size: number;
+    }>;
+    is_truncated: boolean;
+    next_marker: string | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78700](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78700)_
+
+### `GetObjectStorageBucketContentResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            etag: string;
+            last_modified: string;
+            name: string;
+            owner: string;
+            size: number;
+        }>;
+        is_truncated: boolean;
+        next_marker: string | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78659](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78659)_
+
+### `GetObjectStorageBucketData`
+
+```ts
+{
+    body?: never;
+    path: {
+        regionId: string;
+        bucket: string;
+    };
+    query?: never;
+    url: 'object-storage/buckets/{regionId}/{bucket}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78178](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78178)_
+
+### `GetObjectStorageBucketError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78219](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78219)_
+
+### `GetObjectStorageBucketErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78198](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78198)_
+
+### `GetObjectStorageBucketinClusterData`
+
+```ts
+{
+    body?: never;
+    path: {
+        regionId: string;
+    };
+    query?: never;
+    url: 'object-storage/buckets/{regionId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78014](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78014)_
+
+### `GetObjectStorageBucketinClusterError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78051](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78051)_
+
+### `GetObjectStorageBucketinClusterErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78030](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78030)_
+
+### `GetObjectStorageBucketinClusterResponse`
+
+```ts
+{
+    data: Array<{
+        cluster: string;
+        created: string;
+        endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+        hostname: string;
+        label: string;
+        objects: number;
+        region: string;
+        s3_endpoint: string;
+        size: number;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78122](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78122)_
+
+### `GetObjectStorageBucketinClusterResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            cluster: string;
+            created: string;
+            endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+            hostname: string;
+            label: string;
+            objects: number;
+            region: string;
+            s3_endpoint: string;
+            size: number;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78053](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78053)_
+
+### `GetObjectStorageBucketResponse`
+
+```ts
+{
+    cluster: string;
+    created: string;
+    endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+    hostname: string;
+    label: string;
+    objects: number;
+    region: string;
+    s3_endpoint: string;
+    size: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78273](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78273)_
+
+### `GetObjectStorageBucketResponses`
+
+```ts
+{
+    200: {
+        cluster: string;
+        created: string;
+        endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+        hostname: string;
+        label: string;
+        objects: number;
+        region: string;
+        s3_endpoint: string;
+        size: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78221](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78221)_
+
+### `GetObjectStorageBucketsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'object-storage/buckets';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77795](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77795)_
+
+### `GetObjectStorageBucketsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77823](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77823)_
+
+### `GetObjectStorageBucketsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77802](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77802)_
+
+### `GetObjectStorageBucketsResponse`
+
+```ts
+{
+    data: Array<{
+        cluster: string;
+        created: string;
+        endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+        hostname: string;
+        label: string;
+        objects: number;
+        region: string;
+        s3_endpoint: string;
+        size: number;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77894](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77894)_
+
+### `GetObjectStorageBucketsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            cluster: string;
+            created: string;
+            endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+            hostname: string;
+            label: string;
+            objects: number;
+            region: string;
+            s3_endpoint: string;
+            size: number;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77825](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77825)_
+
+### `GetObjectStorageClusterData`
+
+```ts
+{
+    body?: never;
+    path: {
+        clusterId: string;
+    };
+    query?: never;
+    url: 'object-storage/clusters/{clusterId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79078](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79078)_
+
+### `GetObjectStorageClusterError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79115](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79115)_
+
+### `GetObjectStorageClusterErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79094](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79094)_
+
+### `GetObjectStorageClusterResponse`
+
+```ts
+{
+    domain: string;
+    id: string;
+    region: string;
+    static_site_domain: string;
+    status: 'available' | 'unavailable';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79145](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79145)_
+
+### `GetObjectStorageClusterResponses`
+
+```ts
+{
+    200: {
+        domain: string;
+        id: string;
+        region: string;
+        static_site_domain: string;
+        status: 'available' | 'unavailable';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79117](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79117)_
+
+### `GetObjectStorageClustersData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'object-storage/clusters';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79001](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79001)_
+
+### `GetObjectStorageClustersError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79029](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79029)_
+
+### `GetObjectStorageClustersErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79008](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79008)_
+
+### `GetObjectStorageClustersResponse`
+
+```ts
+{
+    data: Array<{
+        domain: string;
+        id: string;
+        region: string;
+        static_site_domain: string;
+        status: 'available' | 'unavailable';
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79076](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79076)_
+
+### `GetObjectStorageClustersResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            domain: string;
+            id: string;
+            region: string;
+            static_site_domain: string;
+            status: 'available' | 'unavailable';
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79031](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79031)_
+
+### `GetObjectStorageEndpointsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'object-storage/endpoints';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79147](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79147)_
+
+### `GetObjectStorageEndpointsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79175](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79175)_
+
+### `GetObjectStorageEndpointsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79154](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79154)_
+
+### `GetObjectStorageEndpointsResponse`
+
+```ts
+{
+    data: Array<{
+        endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+        region: string;
+        s3_endpoint: string | null;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79214](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79214)_
+
+### `GetObjectStorageEndpointsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+            region: string;
+            s3_endpoint: string | null;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79177](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79177)_
+
+### `GetObjectStorageGlobalQuotaData`
+
+```ts
+{
+    body?: never;
+    path: {
+        objGlobalQuotaId: 'keys';
+    };
+    query?: never;
+    url: 'object-storage/global-quotas/{objGlobalQuotaId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79303](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79303)_
+
+### `GetObjectStorageGlobalQuotaError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79336](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79336)_
+
+### `GetObjectStorageGlobalQuotaErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79315](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79315)_
+
+### `GetObjectStorageGlobalQuotaResponse`
+
+```ts
+{
+    description: string;
+    has_usage: boolean;
+    quota_id: string;
+    quota_limit: number;
+    quota_name: 'Number of Access Keys';
+    quota_type: 'keys';
+    resource_metric: 'key';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79376](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79376)_
+
+### `GetObjectStorageGlobalQuotaResponses`
+
+```ts
+{
+    200: {
+        description: string;
+        has_usage: boolean;
+        quota_id: string;
+        quota_limit: number;
+        quota_name: 'Number of Access Keys';
+        quota_type: 'keys';
+        resource_metric: 'key';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79338](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79338)_
+
+### `GetObjectStorageGlobalQuotasData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'object-storage/global-quotas';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79216](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79216)_
+
+### `GetObjectStorageGlobalQuotasError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79244](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79244)_
+
+### `GetObjectStorageGlobalQuotasErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79223](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79223)_
+
+### `GetObjectStorageGlobalQuotasResponse`
+
+```ts
+{
+    data: Array<{
+        description: string;
+        has_usage: boolean;
+        quota_id: string;
+        quota_limit: number;
+        quota_name: 'Number of Access Keys';
+        quota_type: 'keys';
+        resource_metric: 'key';
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79301](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79301)_
+
+### `GetObjectStorageGlobalQuotasResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            description: string;
+            has_usage: boolean;
+            quota_id: string;
+            quota_limit: number;
+            quota_name: 'Number of Access Keys';
+            quota_type: 'keys';
+            resource_metric: 'key';
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79246](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79246)_
+
+### `GetObjectStorageGlobalQuotaUsageData`
+
+```ts
+{
+    body?: never;
+    path: {
+        objGlobalQuotaId: 'keys';
+    };
+    query?: never;
+    url: 'object-storage/global-quotas/{objGlobalQuotaId}/usage';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79378](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79378)_
+
+### `GetObjectStorageGlobalQuotaUsageError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79411](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79411)_
+
+### `GetObjectStorageGlobalQuotaUsageErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79390](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79390)_
+
+### `GetObjectStorageGlobalQuotaUsageResponse`
+
+```ts
+{
+    quota_limit: number;
+    usage: number | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79429](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79429)_
+
+### `GetObjectStorageGlobalQuotaUsageResponses`
+
+```ts
+{
+    200: {
+        quota_limit: number;
+        usage: number | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79413](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79413)_
+
+### `GetObjectStorageKeyData`
+
+```ts
+{
+    body?: never;
+    path: {
+        keyId: number;
+    };
+    query?: never;
+    url: 'object-storage/keys/{keyId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79771](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79771)_
+
+### `GetObjectStorageKeyError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79804](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79804)_
+
+### `GetObjectStorageKeyErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79783](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79783)_
+
+### `GetObjectStorageKeyResponse`
+
+```ts
+{
+    access_key: string;
+    bucket_access: Array<{
+        bucket_name: string;
+        cluster: string;
+        permissions: 'read_write' | 'read_only';
+        region: string;
+    }>;
+    id: number;
+    label: string;
+    limited: boolean;
+    regions: Array<{
+        endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+        id: string;
+        s3_endpoint: string;
+    }>;
+    secret_key: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79886](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79886)_
+
+### `GetObjectStorageKeyResponses`
+
+```ts
+{
+    200: {
+        access_key: string;
+        bucket_access: Array<{
+            bucket_name: string;
+            cluster: string;
+            permissions: 'read_write' | 'read_only';
+            region: string;
+        }>;
+        id: number;
+        label: string;
+        limited: boolean;
+        regions: Array<{
+            endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+            id: string;
+            s3_endpoint: string;
+        }>;
+        secret_key: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79806](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79806)_
+
+### `GetObjectStorageKeysData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'object-storage/keys';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79431](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79431)_
+
+### `GetObjectStorageKeysError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79459](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79459)_
+
+### `GetObjectStorageKeysErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79438](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79438)_
+
+### `GetObjectStorageKeysResponse`
+
+```ts
+{
+    data: Array<{
+        access_key: string;
+        bucket_access: Array<{
+            bucket_name: string;
+            cluster: string;
+            permissions: 'read_write' | 'read_only';
+            region: string;
+        }>;
+        id: number;
+        label: string;
+        limited: boolean;
+        regions: Array<{
+            endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+            id: string;
+            s3_endpoint: string;
+        }>;
+        secret_key: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79558](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79558)_
+
+### `GetObjectStorageKeysResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            access_key: string;
+            bucket_access: Array<{
+                bucket_name: string;
+                cluster: string;
+                permissions: 'read_write' | 'read_only';
+                region: string;
+            }>;
+            id: number;
+            label: string;
+            limited: boolean;
+            regions: Array<{
+                endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+                id: string;
+                s3_endpoint: string;
+            }>;
+            secret_key: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79461](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79461)_
+
+### `GetObjectStorageQuotaData`
+
+```ts
+{
+    body?: never;
+    path: {
+        objQuotaId: string;
+    };
+    query?: never;
+    url: 'object-storage/quotas/{objQuotaId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80104](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80104)_
+
+### `GetObjectStorageQuotaError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80137](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80137)_
+
+### `GetObjectStorageQuotaErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80116](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80116)_
+
+### `GetObjectStorageQuotaResponse`
+
+```ts
+{
+    description: string;
+    endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+    has_usage: boolean;
+    quota_id: string;
+    quota_limit: number;
+    quota_name: 'Number of Objects' | 'Number of Buckets' | 'Total Capacity' | 'Ingress Throughput (per endpoint)' | 'Egress Throughput (per endpoint)' | 'Ingress Throughput (per IP)' | 'Egress Throughput (per IP)';
+    quota_type: 'obj-buckets' | 'obj-objects' | 'obj-bytes' | 'obj-total-ingress-throughput' | 'obj-total-egress-throughput' | 'obj-per-ip-ingress-throughput' | 'obj-per-ip-egress-throughput';
+    resource_metric: 'bucket' | 'object' | 'byte' | 'byte_per_second';
+    s3_endpoint: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80199](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80199)_
+
+### `GetObjectStorageQuotaResponses`
+
+```ts
+{
+    200: {
+        description: string;
+        endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+        has_usage: boolean;
+        quota_id: string;
+        quota_limit: number;
+        quota_name: 'Number of Objects' | 'Number of Buckets' | 'Total Capacity' | 'Ingress Throughput (per endpoint)' | 'Egress Throughput (per endpoint)' | 'Ingress Throughput (per IP)' | 'Egress Throughput (per IP)';
+        quota_type: 'obj-buckets' | 'obj-objects' | 'obj-bytes' | 'obj-total-ingress-throughput' | 'obj-total-egress-throughput' | 'obj-per-ip-ingress-throughput' | 'obj-per-ip-egress-throughput';
+        resource_metric: 'bucket' | 'object' | 'byte' | 'byte_per_second';
+        s3_endpoint: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80139](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80139)_
+
+### `GetObjectStorageQuotasData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'object-storage/quotas';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79995](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79995)_
+
+### `GetObjectStorageQuotasError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80023](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80023)_
+
+### `GetObjectStorageQuotasErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80002](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80002)_
+
+### `GetObjectStorageQuotasResponse`
+
+```ts
+{
+    data: Array<{
+        description: string;
+        endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+        has_usage: boolean;
+        quota_id: string;
+        quota_limit: number;
+        quota_name: 'Number of Objects' | 'Number of Buckets' | 'Total Capacity' | 'Ingress Throughput (per endpoint)' | 'Egress Throughput (per endpoint)' | 'Ingress Throughput (per IP)' | 'Egress Throughput (per IP)';
+        quota_type: 'obj-buckets' | 'obj-objects' | 'obj-bytes' | 'obj-total-ingress-throughput' | 'obj-total-egress-throughput' | 'obj-per-ip-ingress-throughput' | 'obj-per-ip-egress-throughput';
+        resource_metric: 'bucket' | 'object' | 'byte' | 'byte_per_second';
+        s3_endpoint: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80102](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80102)_
+
+### `GetObjectStorageQuotasResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            description: string;
+            endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+            has_usage: boolean;
+            quota_id: string;
+            quota_limit: number;
+            quota_name: 'Number of Objects' | 'Number of Buckets' | 'Total Capacity' | 'Ingress Throughput (per endpoint)' | 'Egress Throughput (per endpoint)' | 'Ingress Throughput (per IP)' | 'Egress Throughput (per IP)';
+            quota_type: 'obj-buckets' | 'obj-objects' | 'obj-bytes' | 'obj-total-ingress-throughput' | 'obj-total-egress-throughput' | 'obj-per-ip-ingress-throughput' | 'obj-per-ip-egress-throughput';
+            resource_metric: 'bucket' | 'object' | 'byte' | 'byte_per_second';
+            s3_endpoint: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80025](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80025)_
+
+### `GetObjectStorageQuotaUsageData`
+
+```ts
+{
+    body?: never;
+    path: {
+        objQuotaId: string;
+    };
+    query?: never;
+    url: 'object-storage/quotas/{objQuotaId}/usage';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80201](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80201)_
+
+### `GetObjectStorageQuotaUsageError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80234](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80234)_
+
+### `GetObjectStorageQuotaUsageErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80213](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80213)_
+
+### `GetObjectStorageQuotaUsageResponse`
+
+```ts
+{
+    quota_limit: number;
+    usage: number | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80252](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80252)_
+
+### `GetObjectStorageQuotaUsageResponses`
+
+```ts
+{
+    200: {
+        quota_limit: number;
+        usage: number | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80236](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80236)_
+
+### `GetObjectStorageSslData`
+
+```ts
+{
+    body?: never;
+    path: {
+        regionId: string;
+        bucket: string;
+    };
+    query?: never;
+    url: 'object-storage/buckets/{regionId}/{bucket}/ssl';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78834](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78834)_
+
+### `GetObjectStorageSslError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78875](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78875)_
+
+### `GetObjectStorageSslErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78854](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78854)_
+
+### `GetObjectStorageSslResponse`
+
+```ts
+{
+    readonly ssl: boolean | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78889](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78889)_
+
+### `GetObjectStorageSslResponses`
+
+```ts
+{
+    200: {
+        readonly ssl: boolean | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78877](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78877)_
+
+### `GetObjectStorageTransferData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'object-storage/transfer';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80254](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80254)_
+
+### `GetObjectStorageTransferError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80282](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80282)_
+
+### `GetObjectStorageTransferErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80261](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80261)_
+
+### `GetObjectStorageTransferResponse`
+
+```ts
+{
+    region_transfers: Array<{
+        readonly billable: number;
+        id: string;
+        readonly quota: number;
+        readonly used: number;
+    } | null>;
+    readonly used: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80314](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80314)_
+
+### `GetObjectStorageTransferResponses`
+
+```ts
+{
+    200: {
+        region_transfers: Array<{
+            readonly billable: number;
+            id: string;
+            readonly quota: number;
+            readonly used: number;
+        } | null>;
+        readonly used: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80284](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80284)_
+
+### `GetObjectStorageTypesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'object-storage/types';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80316](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80316)_
+
+### `GetObjectStorageTypesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80344](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80344)_
+
+### `GetObjectStorageTypesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80323](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80323)_
+
+### `GetObjectStorageTypesResponse`
+
+```ts
+{
+    data: Array<{
+        readonly id: string;
+        readonly label: string;
+        readonly price: {
+            hourly: number;
+            monthly: number | null;
+        };
+        region_prices: Array<{
+            hourly: number;
+            id: string;
+            monthly: number | null;
+        }>;
+        readonly transfer: number;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80412](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80412)_
+
+### `GetObjectStorageTypesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly id: string;
+            readonly label: string;
+            readonly price: {
+                hourly: number;
+                monthly: number | null;
+            };
+            region_prices: Array<{
+                hourly: number;
+                id: string;
+                monthly: number | null;
+            }>;
+            readonly transfer: number;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:80346](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L80346)_
+
+### `PostCancelObjectStorageData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'object-storage/cancel';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78960](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78960)_
+
+### `PostCancelObjectStorageError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78988](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78988)_
+
+### `PostCancelObjectStorageErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78967](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78967)_
+
+### `PostCancelObjectStorageResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78999](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78999)_
+
+### `PostCancelObjectStorageResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78990](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78990)_
+
+### `PostObjectStorageBucketAccessData`
+
+```ts
+{
+    body?: {
+        acl?: 'private' | 'public-read' | 'authenticated-read' | 'public-read-write' | 'custom';
+        cors_enabled?: boolean | null;
+    };
+    path: {
+        regionId: string;
+        bucket: string;
+    };
+    query?: never;
+    url: 'object-storage/buckets/{regionId}/{bucket}/access';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78344](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78344)_
+
+### `PostObjectStorageBucketAccessError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78394](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78394)_
+
+### `PostObjectStorageBucketAccessErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78373](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78373)_
+
+### `PostObjectStorageBucketAccessResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78405](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78405)_
+
+### `PostObjectStorageBucketAccessResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78396](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78396)_
+
+### `PostObjectStorageBucketData`
+
+```ts
+{
+    body: {
+        acl?: 'private' | 'public-read' | 'authenticated-read' | 'public-read-write';
+        cors_enabled?: boolean;
+        endpoint_type?: 'E0' | 'E1' | 'E2' | 'E3';
+        label: string;
+        region: string;
+        s3_endpoint?: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'object-storage/buckets';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77896](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77896)_
+
+### `PostObjectStorageBucketError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77958](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77958)_
+
+### `PostObjectStorageBucketErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77937](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77937)_
+
+### `PostObjectStorageBucketResponse`
+
+```ts
+{
+    cluster: string;
+    created: string;
+    endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+    hostname: string;
+    label: string;
+    objects: number;
+    region: string;
+    s3_endpoint: string;
+    size: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78012](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78012)_
+
+### `PostObjectStorageBucketResponses`
+
+```ts
+{
+    200: {
+        cluster: string;
+        created: string;
+        endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+        hostname: string;
+        label: string;
+        objects: number;
+        region: string;
+        s3_endpoint: string;
+        size: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:77960](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L77960)_
+
+### `PostObjectStorageKeysData`
+
+```ts
+{
+    body?: {
+        bucket_access?: Array<{
+            bucket_name?: string;
+            permissions?: 'read_write' | 'read_only';
+            region?: string;
+        } | {
+            bucket_name?: string;
+            cluster?: string;
+            permissions?: 'read_write' | 'read_only';
+        }>;
+        label?: string;
+    } | {
+        label?: string;
+        regions?: Array<string>;
+    };
+    path?: never;
+    query?: never;
+    url: 'object-storage/keys';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79560](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79560)_
+
+### `PostObjectStorageKeysError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79641](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79641)_
+
+### `PostObjectStorageKeysErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79620](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79620)_
+
+### `PostObjectStorageKeysResponse`
+
+```ts
+{
+    readonly access_key: string;
+    bucket_access: Array<{
+        bucket_name: string;
+        cluster: string;
+        permissions: 'read_write' | 'read_only';
+        region: string;
+    }> | null;
+    readonly id: number;
+    label: string;
+    readonly limited: boolean;
+    regions: Array<{
+        endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+        id: string;
+        s3_endpoint: string;
+    }>;
+    readonly secret_key: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79723](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79723)_
+
+### `PostObjectStorageKeysResponses`
+
+```ts
+{
+    200: {
+        readonly access_key: string;
+        bucket_access: Array<{
+            bucket_name: string;
+            cluster: string;
+            permissions: 'read_write' | 'read_only';
+            region: string;
+        }> | null;
+        readonly id: number;
+        label: string;
+        readonly limited: boolean;
+        regions: Array<{
+            endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+            id: string;
+            s3_endpoint: string;
+        }>;
+        readonly secret_key: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79643](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79643)_
+
+### `PostObjectStorageObjectUrlData`
+
+```ts
+{
+    body: {
+        content_type?: string | null;
+        expires_in?: number | null;
+        method: string;
+        name: string;
+    };
+    path: {
+        regionId: string;
+        bucket: string;
+    };
+    query?: never;
+    url: 'object-storage/buckets/{regionId}/{bucket}/object-url';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78702](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78702)_
+
+### `PostObjectStorageObjectUrlError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78760](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78760)_
+
+### `PostObjectStorageObjectUrlErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78739](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78739)_
+
+### `PostObjectStorageObjectUrlResponse`
+
+```ts
+{
+    exists: boolean;
+    url: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78778](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78778)_
+
+### `PostObjectStorageObjectUrlResponses`
+
+```ts
+{
+    200: {
+        exists: boolean;
+        url: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78762](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78762)_
+
+### `PostObjectStorageSslData`
+
+```ts
+{
+    body: {
+        certificate: string;
+        private_key: string;
+    };
+    path: {
+        regionId: string;
+        bucket: string;
+    };
+    query?: never;
+    url: 'object-storage/buckets/{regionId}/{bucket}/ssl';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78891](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78891)_
+
+### `PostObjectStorageSslError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78944](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78944)_
+
+### `PostObjectStorageSslErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78923](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78923)_
+
+### `PostObjectStorageSslResponse`
+
+```ts
+{
+    readonly ssl: boolean | null;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78958](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78958)_
+
+### `PostObjectStorageSslResponses`
+
+```ts
+{
+    200: {
+        readonly ssl: boolean | null;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78946](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78946)_
+
+### `PutObjectStorageBucketAclData`
+
+```ts
+{
+    body: {
+        acl: 'private' | 'public-read' | 'authenticated-read' | 'public-read-write' | 'custom';
+        name: string;
+    };
+    path: {
+        regionId: string;
+        bucket: string;
+    };
+    query?: never;
+    url: 'object-storage/buckets/{regionId}/{bucket}/object-acl';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78536](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78536)_
+
+### `PutObjectStorageBucketAclError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78586](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78586)_
+
+### `PutObjectStorageBucketAclErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78565](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78565)_
+
+### `PutObjectStorageBucketAclResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78597](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78597)_
+
+### `PutObjectStorageBucketAclResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78588](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78588)_
+
+### `PutObjectStorageKeyData`
+
+```ts
+{
+    body?: {
+        label?: string;
+        regions?: Array<string>;
+    };
+    path: {
+        keyId: number;
+    };
+    query?: never;
+    url: 'object-storage/keys/{keyId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79888](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79888)_
+
+### `PutObjectStorageKeyError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79938](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79938)_
+
+### `PutObjectStorageKeyErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79917](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79917)_
+
+### `PutObjectStorageKeyResponse`
+
+```ts
+{
+    access_key: string;
+    id: number;
+    label: string;
+    limited: boolean;
+    regions: Array<{
+        endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+        id: string;
+        s3_endpoint: string;
+    }>;
+    secret_key: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79993](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79993)_
+
+### `PutObjectStorageKeyResponses`
+
+```ts
+{
+    200: {
+        access_key: string;
+        id: number;
+        label: string;
+        limited: boolean;
+        regions: Array<{
+            endpoint_type: 'E0' | 'E1' | 'E2' | 'E3';
+            id: string;
+            s3_endpoint: string;
+        }>;
+        secret_key: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:79940](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L79940)_
+
+### `PutStorageBucketAccessData`
+
+```ts
+{
+    body?: {
+        acl?: 'private' | 'public-read' | 'authenticated-read' | 'public-read-write' | 'custom';
+        cors_enabled?: boolean | null;
+    };
+    path: {
+        regionId: string;
+        bucket: string;
+    };
+    query?: never;
+    url: 'object-storage/buckets/{regionId}/{bucket}/access';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78407](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78407)_
+
+### `PutStorageBucketAccessError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78457](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78457)_
+
+### `PutStorageBucketAccessErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78436](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78436)_
+
+### `PutStorageBucketAccessResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78468](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78468)_
+
+### `PutStorageBucketAccessResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:78459](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L78459)_

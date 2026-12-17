@@ -1,0 +1,1155 @@
+---
+title: Domains
+description: TypeScript types for Domains API operations.
+---
+
+### `DeleteDomainData`
+
+```ts
+{
+    body?: never;
+    path: {
+        domainId: number;
+    };
+    query?: never;
+    url: 'domains/{domainId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24252](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24252)_
+
+### `DeleteDomainError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24285](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24285)_
+
+### `DeleteDomainErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24264](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24264)_
+
+### `DeleteDomainRecordData`
+
+```ts
+{
+    body?: never;
+    path: {
+        domainId: number;
+        recordId: number;
+    };
+    query?: never;
+    url: 'domains/{domainId}/records/{recordId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25209](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25209)_
+
+### `DeleteDomainRecordError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25246](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25246)_
+
+### `DeleteDomainRecordErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25225](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25225)_
+
+### `DeleteDomainRecordResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25257](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25257)_
+
+### `DeleteDomainRecordResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25248](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25248)_
+
+### `DeleteDomainResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24296](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24296)_
+
+### `DeleteDomainResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24287](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24287)_
+
+### `GetDomainData`
+
+```ts
+{
+    body?: never;
+    path: {
+        domainId: number;
+    };
+    query?: never;
+    url: 'domains/{domainId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24298](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24298)_
+
+### `GetDomainError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24331](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24331)_
+
+### `GetDomainErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24310](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24310)_
+
+### `GetDomainRecordData`
+
+```ts
+{
+    body?: never;
+    path: {
+        domainId: number;
+        recordId: number;
+    };
+    query?: never;
+    url: 'domains/{domainId}/records/{recordId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25259](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25259)_
+
+### `GetDomainRecordError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25296](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25296)_
+
+### `GetDomainRecordErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25275](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25275)_
+
+### `GetDomainRecordResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly id: number;
+    name: string;
+    port: number;
+    priority: number;
+    protocol: string | null;
+    service: string | null;
+    tag: 'issue' | 'issuewild' | 'iodef';
+    target: string;
+    ttl_sec: number;
+    type: 'A' | 'AAAA' | 'NS' | 'MX' | 'CNAME' | 'TXT' | 'SRV' | 'PTR' | 'CAA';
+    readonly updated: string;
+    weight: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25413](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25413)_
+
+### `GetDomainRecordResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly id: number;
+        name: string;
+        port: number;
+        priority: number;
+        protocol: string | null;
+        service: string | null;
+        tag: 'issue' | 'issuewild' | 'iodef';
+        target: string;
+        ttl_sec: number;
+        type: 'A' | 'AAAA' | 'NS' | 'MX' | 'CNAME' | 'TXT' | 'SRV' | 'PTR' | 'CAA';
+        readonly updated: string;
+        weight: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25298](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25298)_
+
+### `GetDomainRecordsData`
+
+```ts
+{
+    body?: never;
+    path: {
+        domainId: number;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'domains/{domainId}/records';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24794](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24794)_
+
+### `GetDomainRecordsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        readonly id: number;
+        name: string;
+        port: number;
+        priority: number;
+        protocol: string | null;
+        service: string | null;
+        tag: 'issue' | 'issuewild' | 'iodef';
+        target: string;
+        ttl_sec: number;
+        type: 'A' | 'AAAA' | 'NS' | 'MX' | 'CNAME' | 'TXT' | 'SRV' | 'PTR' | 'CAA';
+        readonly updated: string;
+        weight: number;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24944](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24944)_
+
+### `GetDomainRecordsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            readonly id: number;
+            name: string;
+            port: number;
+            priority: number;
+            protocol: string | null;
+            service: string | null;
+            tag: 'issue' | 'issuewild' | 'iodef';
+            target: string;
+            ttl_sec: number;
+            type: 'A' | 'AAAA' | 'NS' | 'MX' | 'CNAME' | 'TXT' | 'SRV' | 'PTR' | 'CAA';
+            readonly updated: string;
+            weight: number;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24815](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24815)_
+
+### `GetDomainResponse`
+
+```ts
+{
+    axfr_ips: Array<string>;
+    description: string | null;
+    domain: string;
+    expire_sec: number;
+    group: string | null;
+    readonly id: number;
+    master_ips: Array<string>;
+    refresh_sec: number;
+    retry_sec: number;
+    soa_email: string;
+    status: 'disabled' | 'active';
+    tags: Array<string>;
+    ttl_sec: number;
+    type: 'master' | 'slave';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24429](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24429)_
+
+### `GetDomainResponses`
+
+```ts
+{
+    200: {
+        axfr_ips: Array<string>;
+        description: string | null;
+        domain: string;
+        expire_sec: number;
+        group: string | null;
+        readonly id: number;
+        master_ips: Array<string>;
+        refresh_sec: number;
+        retry_sec: number;
+        soa_email: string;
+        status: 'disabled' | 'active';
+        tags: Array<string>;
+        ttl_sec: number;
+        type: 'master' | 'slave';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24333](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24333)_
+
+### `GetDomainsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: 'domains';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:23746](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L23746)_
+
+### `GetDomainsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:23783](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L23783)_
+
+### `GetDomainsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:23762](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L23762)_
+
+### `GetDomainsResponse`
+
+```ts
+{
+    data: Array<{
+        axfr_ips: Array<string>;
+        description: string | null;
+        domain: string;
+        expire_sec: number;
+        group: string | null;
+        readonly id: number;
+        master_ips: Array<string>;
+        refresh_sec: number;
+        retry_sec: number;
+        soa_email: string;
+        status: 'disabled' | 'active';
+        tags: Array<string>;
+        ttl_sec: number;
+        type: 'master' | 'slave';
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:23893](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L23893)_
+
+### `GetDomainsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            axfr_ips: Array<string>;
+            description: string | null;
+            domain: string;
+            expire_sec: number;
+            group: string | null;
+            readonly id: number;
+            master_ips: Array<string>;
+            refresh_sec: number;
+            retry_sec: number;
+            soa_email: string;
+            status: 'disabled' | 'active';
+            tags: Array<string>;
+            ttl_sec: number;
+            type: 'master' | 'slave';
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:23785](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L23785)_
+
+### `GetDomainZoneData`
+
+```ts
+{
+    body?: never;
+    path: {
+        domainId: string;
+    };
+    query?: never;
+    url: 'domains/{domainId}/zone-file';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25666](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25666)_
+
+### `GetDomainZoneError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25699](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25699)_
+
+### `GetDomainZoneErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25678](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25678)_
+
+### `GetDomainZoneResponse`
+
+```ts
+{
+    zone_file: Array<string>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25713](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25713)_
+
+### `GetDomainZoneResponses`
+
+```ts
+{
+    200: {
+        zone_file: Array<string>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25701](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25701)_
+
+### `PostCloneDomainData`
+
+```ts
+{
+    body: {
+        domain: string;
+    };
+    path: {
+        domainId: number;
+    };
+    query?: never;
+    url: 'domains/{domainId}/clone';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24656](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24656)_
+
+### `PostCloneDomainError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24694](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24694)_
+
+### `PostCloneDomainErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24673](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24673)_
+
+### `PostCloneDomainResponse`
+
+```ts
+{
+    axfr_ips: Array<string>;
+    description: string | null;
+    domain: string;
+    expire_sec: number;
+    group: string | null;
+    readonly id: number;
+    master_ips: Array<string>;
+    refresh_sec: number;
+    retry_sec: number;
+    soa_email: string;
+    status: 'disabled' | 'active';
+    tags: Array<string>;
+    ttl_sec: number;
+    type: 'master' | 'slave';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24792](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24792)_
+
+### `PostCloneDomainResponses`
+
+```ts
+{
+    200: {
+        axfr_ips: Array<string>;
+        description: string | null;
+        domain: string;
+        expire_sec: number;
+        group: string | null;
+        readonly id: number;
+        master_ips: Array<string>;
+        refresh_sec: number;
+        retry_sec: number;
+        soa_email: string;
+        status: 'disabled' | 'active';
+        tags: Array<string>;
+        ttl_sec: number;
+        type: 'master' | 'slave';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24696](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24696)_
+
+### `PostDomainData`
+
+```ts
+{
+    body: {
+        axfr_ips?: Array<string>;
+        description?: string | null;
+        domain: string;
+        expire_sec?: number;
+        group?: string | null;
+        readonly id?: number;
+        master_ips?: Array<string>;
+        refresh_sec?: number;
+        retry_sec?: number;
+        soa_email?: string;
+        status?: 'disabled' | 'active';
+        tags?: Array<string>;
+        ttl_sec?: number;
+        type: 'master' | 'slave';
+    };
+    path?: never;
+    query?: never;
+    url: 'domains';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:23895](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L23895)_
+
+### `PostDomainError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24015](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24015)_
+
+### `PostDomainErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:23994](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L23994)_
+
+### `PostDomainRecordData`
+
+```ts
+{
+    body: {
+        readonly created?: string;
+        readonly id?: number;
+        name?: string;
+        port?: number;
+        priority?: number;
+        protocol?: string | null;
+        service?: string | null;
+        tag?: 'issue' | 'issuewild' | 'iodef';
+        target?: string;
+        ttl_sec?: number;
+        type: 'A' | 'AAAA' | 'NS' | 'MX' | 'CNAME' | 'TXT' | 'SRV' | 'PTR' | 'CAA';
+        readonly updated?: string;
+        weight?: number;
+    };
+    path: {
+        domainId: number;
+    };
+    query?: never;
+    url: 'domains/{domainId}/records';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24946](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24946)_
+
+### `PostDomainRecordError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25090](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25090)_
+
+### `PostDomainRecordErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25069](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25069)_
+
+### `PostDomainRecordResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly id: number;
+    name: string;
+    port: number;
+    priority: number;
+    protocol: string | null;
+    service: string | null;
+    tag: 'issue' | 'issuewild' | 'iodef';
+    target: string;
+    ttl_sec: number;
+    type: 'A' | 'AAAA' | 'NS' | 'MX' | 'CNAME' | 'TXT' | 'SRV' | 'PTR' | 'CAA';
+    readonly updated: string;
+    weight: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25207](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25207)_
+
+### `PostDomainRecordResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly id: number;
+        name: string;
+        port: number;
+        priority: number;
+        protocol: string | null;
+        service: string | null;
+        tag: 'issue' | 'issuewild' | 'iodef';
+        target: string;
+        ttl_sec: number;
+        type: 'A' | 'AAAA' | 'NS' | 'MX' | 'CNAME' | 'TXT' | 'SRV' | 'PTR' | 'CAA';
+        readonly updated: string;
+        weight: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25092](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25092)_
+
+### `PostDomainResponse`
+
+```ts
+{
+    axfr_ips: Array<string>;
+    description: string | null;
+    domain: string;
+    expire_sec: number;
+    group: string | null;
+    readonly id: number;
+    master_ips: Array<string>;
+    refresh_sec: number;
+    retry_sec: number;
+    soa_email: string;
+    status: 'disabled' | 'active';
+    tags: Array<string>;
+    ttl_sec: number;
+    type: 'master' | 'slave';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24113](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24113)_
+
+### `PostDomainResponses`
+
+```ts
+{
+    200: {
+        axfr_ips: Array<string>;
+        description: string | null;
+        domain: string;
+        expire_sec: number;
+        group: string | null;
+        readonly id: number;
+        master_ips: Array<string>;
+        refresh_sec: number;
+        retry_sec: number;
+        soa_email: string;
+        status: 'disabled' | 'active';
+        tags: Array<string>;
+        ttl_sec: number;
+        type: 'master' | 'slave';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24017](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24017)_
+
+### `PostImportDomainData`
+
+```ts
+{
+    body: {
+        domain: string;
+        remote_nameserver: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'domains/import';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24115](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24115)_
+
+### `PostImportDomainError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24152](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24152)_
+
+### `PostImportDomainErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24131](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24131)_
+
+### `PostImportDomainResponse`
+
+```ts
+{
+    axfr_ips: Array<string>;
+    description: string | null;
+    domain: string;
+    expire_sec: number;
+    group: string | null;
+    readonly id: number;
+    master_ips: Array<string>;
+    refresh_sec: number;
+    retry_sec: number;
+    soa_email: string;
+    status: 'disabled' | 'active';
+    tags: Array<string>;
+    ttl_sec: number;
+    type: 'master' | 'slave';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24250](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24250)_
+
+### `PostImportDomainResponses`
+
+```ts
+{
+    200: {
+        axfr_ips: Array<string>;
+        description: string | null;
+        domain: string;
+        expire_sec: number;
+        group: string | null;
+        readonly id: number;
+        master_ips: Array<string>;
+        refresh_sec: number;
+        retry_sec: number;
+        soa_email: string;
+        status: 'disabled' | 'active';
+        tags: Array<string>;
+        ttl_sec: number;
+        type: 'master' | 'slave';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24154](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24154)_
+
+### `PutDomainData`
+
+```ts
+{
+    body: {
+        axfr_ips?: Array<string>;
+        description?: string | null;
+        domain?: string;
+        expire_sec?: number;
+        group?: string | null;
+        readonly id?: number;
+        master_ips?: Array<string>;
+        refresh_sec?: number;
+        retry_sec?: number;
+        soa_email?: string;
+        status?: 'disabled' | 'active';
+        tags?: Array<string>;
+        ttl_sec?: number;
+        type?: 'master' | 'slave';
+    };
+    path: {
+        domainId: number;
+    };
+    query?: never;
+    url: 'domains/{domainId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24431](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24431)_
+
+### `PutDomainError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24556](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24556)_
+
+### `PutDomainErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24535](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24535)_
+
+### `PutDomainRecordData`
+
+```ts
+{
+    body: {
+        name?: string;
+        port?: number;
+        priority?: number;
+        protocol?: string | null;
+        service?: string | null;
+        tag?: 'issue' | 'issuewild' | 'iodef';
+        target?: string;
+        ttl_sec?: number;
+        weight?: number;
+    };
+    path: {
+        domainId: number;
+        recordId: number;
+    };
+    query?: never;
+    url: 'domains/{domainId}/records/{recordId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25415](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25415)_
+
+### `PutDomainRecordError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25547](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25547)_
+
+### `PutDomainRecordErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25526](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25526)_
+
+### `PutDomainRecordResponse`
+
+```ts
+{
+    readonly created: string;
+    readonly id: number;
+    name: string;
+    port: number;
+    priority: number;
+    protocol: string | null;
+    service: string | null;
+    tag: 'issue' | 'issuewild' | 'iodef';
+    target: string;
+    ttl_sec: number;
+    type: 'A' | 'AAAA' | 'NS' | 'MX' | 'CNAME' | 'TXT' | 'SRV' | 'PTR' | 'CAA';
+    readonly updated: string;
+    weight: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25664](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25664)_
+
+### `PutDomainRecordResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        readonly id: number;
+        name: string;
+        port: number;
+        priority: number;
+        protocol: string | null;
+        service: string | null;
+        tag: 'issue' | 'issuewild' | 'iodef';
+        target: string;
+        ttl_sec: number;
+        type: 'A' | 'AAAA' | 'NS' | 'MX' | 'CNAME' | 'TXT' | 'SRV' | 'PTR' | 'CAA';
+        readonly updated: string;
+        weight: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:25549](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L25549)_
+
+### `PutDomainResponse`
+
+```ts
+{
+    axfr_ips: Array<string>;
+    description: string | null;
+    domain: string;
+    expire_sec: number;
+    group: string | null;
+    readonly id: number;
+    master_ips: Array<string>;
+    refresh_sec: number;
+    retry_sec: number;
+    soa_email: string;
+    status: 'disabled' | 'active';
+    tags: Array<string>;
+    ttl_sec: number;
+    type: 'master' | 'slave';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24654](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24654)_
+
+### `PutDomainResponses`
+
+```ts
+{
+    200: {
+        axfr_ips: Array<string>;
+        description: string | null;
+        domain: string;
+        expire_sec: number;
+        group: string | null;
+        readonly id: number;
+        master_ips: Array<string>;
+        refresh_sec: number;
+        retry_sec: number;
+        soa_email: string;
+        status: 'disabled' | 'active';
+        tags: Array<string>;
+        ttl_sec: number;
+        type: 'master' | 'slave';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:24558](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L24558)_

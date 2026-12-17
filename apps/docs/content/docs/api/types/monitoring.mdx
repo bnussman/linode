@@ -1,0 +1,4702 @@
+---
+title: Monitoring
+description: TypeScript types for Monitoring API operations.
+---
+
+### `DeleteAlertDefinitionData`
+
+```ts
+{
+    body?: never;
+    path: {
+        serviceType: string;
+        alertId: number;
+    };
+    query?: never;
+    url: 'monitor/services/{serviceType}/alert-definitions/{alertId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57596](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57596)_
+
+### `DeleteAlertDefinitionError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57633](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57633)_
+
+### `DeleteAlertDefinitionErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57612](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57612)_
+
+### `DeleteAlertDefinitionResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57644](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57644)_
+
+### `DeleteAlertDefinitionResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57635](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57635)_
+
+### `DeleteDestinationData`
+
+```ts
+{
+    body?: never;
+    path: {
+        destinationId: number;
+    };
+    query?: never;
+    url: 'monitor/streams/destinations/{destinationId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60781](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60781)_
+
+### `DeleteDestinationError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60814](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60814)_
+
+### `DeleteDestinationErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60793](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60793)_
+
+### `DeleteDestinationResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60825](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60825)_
+
+### `DeleteDestinationResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60816](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60816)_
+
+### `DeleteNotificationChannelData`
+
+```ts
+{
+    body?: never;
+    path: {
+        channelId: number;
+    };
+    query?: never;
+    url: 'monitor/alert-channels/{channelId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55299](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55299)_
+
+### `DeleteNotificationChannelError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55332](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55332)_
+
+### `DeleteNotificationChannelErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55311](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55311)_
+
+### `DeleteNotificationChannelResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55343](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55343)_
+
+### `DeleteNotificationChannelResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55334](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55334)_
+
+### `DeleteStreamData`
+
+```ts
+{
+    body?: never;
+    path: {
+        streamId: number;
+    };
+    query?: never;
+    url: 'monitor/streams/{streamId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61545](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61545)_
+
+### `DeleteStreamError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61578](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61578)_
+
+### `DeleteStreamErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61557](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61557)_
+
+### `DeleteStreamResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61589](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61589)_
+
+### `DeleteStreamResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61580](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61580)_
+
+### `GetAlertDefinitionData`
+
+```ts
+{
+    body?: never;
+    path: {
+        serviceType: string;
+        alertId: number;
+    };
+    query?: never;
+    url: 'monitor/services/{serviceType}/alert-definitions/{alertId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57646](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57646)_
+
+### `GetAlertDefinitionEntitiesData`
+
+```ts
+{
+    body?: never;
+    path: {
+        serviceType: string;
+        alertId: number;
+    };
+    query?: never;
+    url: 'monitor/services/{serviceType}/alert-definitions/{alertId}/entities';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:58997](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L58997)_
+
+### `GetAlertDefinitionEntitiesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59034](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59034)_
+
+### `GetAlertDefinitionEntitiesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59013](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59013)_
+
+### `GetAlertDefinitionEntitiesResponse`
+
+```ts
+{
+    data: Array<{
+        id: number | string;
+        readonly label: string;
+        readonly type: string;
+        readonly url: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59077](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59077)_
+
+### `GetAlertDefinitionEntitiesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            id: number | string;
+            readonly label: string;
+            readonly type: string;
+            readonly url: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59036](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59036)_
+
+### `GetAlertDefinitionError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57683](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57683)_
+
+### `GetAlertDefinitionErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57662](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57662)_
+
+### `GetAlertDefinitionResponse`
+
+```ts
+{
+    readonly alert_channels: Array<{
+        id: number;
+        label: string;
+        type: 'email';
+        url: string;
+    }>;
+    readonly class: 'shared' | 'dedicated';
+    readonly created: string;
+    readonly created_by: string;
+    description: string;
+    entities: {
+        readonly count: number;
+        readonly has_more_resources: boolean;
+        readonly url: string;
+    };
+    group_by: Array<string>;
+    id: number;
+    label: string;
+    regions: Array<string>;
+    rule_criteria: {
+        rules: Array<{
+            aggregate_function: 'avg' | 'sum' | 'min' | 'max';
+            dimension_filters: Array<{
+                dimension_label: string;
+                label: string;
+                operator: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                value: string;
+            }>;
+            label: string;
+            metric: string;
+            operator: 'eq' | 'gt' | 'lt' | 'gte' | 'lt';
+            threshold: number;
+            readonly unit: 'number' | 'byte' | 'second' | 'percent' | 'bit_per_second' | 'millisecond' | 'KB' | 'MB' | 'GB';
+        }>;
+    };
+    scope: 'account' | 'entity' | 'region';
+    readonly service_type: string;
+    severity: 0 | 1 | 2 | 3;
+    readonly status: 'enabling' | 'enabled' | 'disabling' | 'disabled' | 'failed' | 'provisioning';
+    trigger_conditions: {
+        criteria_condition: 'ALL';
+        evaluation_period_seconds: 300 | 900 | 1800 | 3600;
+        polling_interval_seconds: 300 | 900 | 1800 | 3600;
+        trigger_occurrences: number;
+    };
+    readonly type: 'user' | 'system';
+    readonly updated: string;
+    readonly updated_by: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57887](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57887)_
+
+### `GetAlertDefinitionResponses`
+
+```ts
+{
+    200: {
+        readonly alert_channels: Array<{
+            id: number;
+            label: string;
+            type: 'email';
+            url: string;
+        }>;
+        readonly class: 'shared' | 'dedicated';
+        readonly created: string;
+        readonly created_by: string;
+        description: string;
+        entities: {
+            readonly count: number;
+            readonly has_more_resources: boolean;
+            readonly url: string;
+        };
+        group_by: Array<string>;
+        id: number;
+        label: string;
+        regions: Array<string>;
+        rule_criteria: {
+            rules: Array<{
+                aggregate_function: 'avg' | 'sum' | 'min' | 'max';
+                dimension_filters: Array<{
+                    dimension_label: string;
+                    label: string;
+                    operator: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                    value: string;
+                }>;
+                label: string;
+                metric: string;
+                operator: 'eq' | 'gt' | 'lt' | 'gte' | 'lt';
+                threshold: number;
+                readonly unit: 'number' | 'byte' | 'second' | 'percent' | 'bit_per_second' | 'millisecond' | 'KB' | 'MB' | 'GB';
+            }>;
+        };
+        scope: 'account' | 'entity' | 'region';
+        readonly service_type: string;
+        severity: 0 | 1 | 2 | 3;
+        readonly status: 'enabling' | 'enabled' | 'disabling' | 'disabled' | 'failed' | 'provisioning';
+        trigger_conditions: {
+            criteria_condition: 'ALL';
+            evaluation_period_seconds: 300 | 900 | 1800 | 3600;
+            polling_interval_seconds: 300 | 900 | 1800 | 3600;
+            trigger_occurrences: number;
+        };
+        readonly type: 'user' | 'system';
+        readonly updated: string;
+        readonly updated_by: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57685](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57685)_
+
+### `GetAlertDefinitionsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'monitor/alert-definitions';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55968](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55968)_
+
+### `GetAlertDefinitionsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55996](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55996)_
+
+### `GetAlertDefinitionsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55975](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55975)_
+
+### `GetAlertDefinitionsForServiceTypeData`
+
+```ts
+{
+    body?: never;
+    path: {
+        serviceType: string;
+    };
+    query?: never;
+    url: 'monitor/services/{serviceType}/alert-definitions';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56775](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56775)_
+
+### `GetAlertDefinitionsForServiceTypeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56808](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56808)_
+
+### `GetAlertDefinitionsForServiceTypeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56787](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56787)_
+
+### `GetAlertDefinitionsForServiceTypeResponse`
+
+```ts
+{
+    data: Array<{
+        readonly alert_channels: Array<{
+            id: number;
+            label: string;
+            type: 'email';
+            url: string;
+        }>;
+        readonly class: 'shared' | 'dedicated';
+        readonly created: string;
+        readonly created_by: string;
+        description: string;
+        entities: {
+            readonly count: number;
+            readonly has_more_resources: boolean;
+            readonly url: string;
+        };
+        group_by: Array<string>;
+        id: number;
+        label: string;
+        regions: Array<string>;
+        rule_criteria: {
+            rules: Array<{
+                aggregate_function: 'avg' | 'sum' | 'min' | 'max';
+                dimension_filters: Array<{
+                    dimension_label: string;
+                    label: string;
+                    operator: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                    value: string;
+                }>;
+                label: string;
+                metric: string;
+                operator: 'eq' | 'gt' | 'lt' | 'gte' | 'lt';
+                threshold: number;
+                readonly unit: 'number' | 'byte' | 'second' | 'percent' | 'bit_per_second' | 'millisecond' | 'KB' | 'MB' | 'GB';
+            }>;
+        };
+        scope: 'account' | 'entity' | 'region';
+        readonly service_type: string;
+        severity: 0 | 1 | 2 | 3;
+        readonly status: 'enabling' | 'enabled' | 'disabling' | 'disabled' | 'failed' | 'provisioning';
+        trigger_conditions: {
+            criteria_condition: 'ALL';
+            evaluation_period_seconds: 300 | 900 | 1800 | 3600;
+            polling_interval_seconds: 300 | 900 | 1800 | 3600;
+            trigger_occurrences: number;
+        };
+        readonly type: 'user' | 'system';
+        readonly updated: string;
+        readonly updated_by: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57029](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57029)_
+
+### `GetAlertDefinitionsForServiceTypeResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly alert_channels: Array<{
+                id: number;
+                label: string;
+                type: 'email';
+                url: string;
+            }>;
+            readonly class: 'shared' | 'dedicated';
+            readonly created: string;
+            readonly created_by: string;
+            description: string;
+            entities: {
+                readonly count: number;
+                readonly has_more_resources: boolean;
+                readonly url: string;
+            };
+            group_by: Array<string>;
+            id: number;
+            label: string;
+            regions: Array<string>;
+            rule_criteria: {
+                rules: Array<{
+                    aggregate_function: 'avg' | 'sum' | 'min' | 'max';
+                    dimension_filters: Array<{
+                        dimension_label: string;
+                        label: string;
+                        operator: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                        value: string;
+                    }>;
+                    label: string;
+                    metric: string;
+                    operator: 'eq' | 'gt' | 'lt' | 'gte' | 'lt';
+                    threshold: number;
+                    readonly unit: 'number' | 'byte' | 'second' | 'percent' | 'bit_per_second' | 'millisecond' | 'KB' | 'MB' | 'GB';
+                }>;
+            };
+            scope: 'account' | 'entity' | 'region';
+            readonly service_type: string;
+            severity: 0 | 1 | 2 | 3;
+            readonly status: 'enabling' | 'enabled' | 'disabling' | 'disabled' | 'failed' | 'provisioning';
+            trigger_conditions: {
+                criteria_condition: 'ALL';
+                evaluation_period_seconds: 300 | 900 | 1800 | 3600;
+                polling_interval_seconds: 300 | 900 | 1800 | 3600;
+                trigger_occurrences: number;
+            };
+            readonly type: 'user' | 'system';
+            readonly updated: string;
+            readonly updated_by: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56810](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56810)_
+
+### `GetAlertDefinitionsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly alert_channels: Array<{
+            id: number;
+            label: string;
+            type: 'email';
+            url: string;
+        }>;
+        readonly class: 'shared' | 'dedicated';
+        readonly created: string;
+        readonly created_by: string;
+        description: string;
+        entities: {
+            readonly count: number;
+            readonly has_more_resources: boolean;
+            readonly url: string;
+        };
+        group_by: Array<string>;
+        id: number;
+        label: string;
+        regions: Array<string>;
+        rule_criteria: {
+            rules: Array<{
+                aggregate_function: 'avg' | 'sum' | 'min' | 'max';
+                dimension_filters: Array<{
+                    dimension_label: string;
+                    label: string;
+                    operator: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                    value: string;
+                }>;
+                label: string;
+                metric: string;
+                operator: 'eq' | 'gt' | 'lt' | 'gte' | 'lt';
+                threshold: number;
+                readonly unit: 'number' | 'byte' | 'second' | 'percent' | 'bit_per_second' | 'millisecond' | 'KB' | 'MB' | 'GB';
+            }>;
+        };
+        scope: 'account' | 'entity' | 'region';
+        readonly service_type: string;
+        severity: 0 | 1 | 2 | 3;
+        readonly status: 'enabling' | 'enabled' | 'disabling' | 'disabled' | 'failed' | 'provisioning';
+        trigger_conditions: {
+            criteria_condition: 'ALL';
+            evaluation_period_seconds: 300 | 900 | 1800 | 3600;
+            polling_interval_seconds: 300 | 900 | 1800 | 3600;
+            trigger_occurrences: number;
+        };
+        readonly type: 'user' | 'system';
+        readonly updated: string;
+        readonly updated_by: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56217](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56217)_
+
+### `GetAlertDefinitionsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly alert_channels: Array<{
+                id: number;
+                label: string;
+                type: 'email';
+                url: string;
+            }>;
+            readonly class: 'shared' | 'dedicated';
+            readonly created: string;
+            readonly created_by: string;
+            description: string;
+            entities: {
+                readonly count: number;
+                readonly has_more_resources: boolean;
+                readonly url: string;
+            };
+            group_by: Array<string>;
+            id: number;
+            label: string;
+            regions: Array<string>;
+            rule_criteria: {
+                rules: Array<{
+                    aggregate_function: 'avg' | 'sum' | 'min' | 'max';
+                    dimension_filters: Array<{
+                        dimension_label: string;
+                        label: string;
+                        operator: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                        value: string;
+                    }>;
+                    label: string;
+                    metric: string;
+                    operator: 'eq' | 'gt' | 'lt' | 'gte' | 'lt';
+                    threshold: number;
+                    readonly unit: 'number' | 'byte' | 'second' | 'percent' | 'bit_per_second' | 'millisecond' | 'KB' | 'MB' | 'GB';
+                }>;
+            };
+            scope: 'account' | 'entity' | 'region';
+            readonly service_type: string;
+            severity: 0 | 1 | 2 | 3;
+            readonly status: 'enabling' | 'enabled' | 'disabling' | 'disabled' | 'failed' | 'provisioning';
+            trigger_conditions: {
+                criteria_condition: 'ALL';
+                evaluation_period_seconds: 300 | 900 | 1800 | 3600;
+                polling_interval_seconds: 300 | 900 | 1800 | 3600;
+                trigger_occurrences: number;
+            };
+            readonly type: 'user' | 'system';
+            readonly updated: string;
+            readonly updated_by: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55998](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55998)_
+
+### `GetDashboardsAllData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'monitor/dashboards';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56219](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56219)_
+
+### `GetDashboardsAllError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56247](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56247)_
+
+### `GetDashboardsAllErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56226](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56226)_
+
+### `GetDashboardsAllResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        description?: string;
+        readonly group_by?: Array<string>;
+        id: number;
+        label: string;
+        service_type: string;
+        type: 'standard';
+        readonly updated: string;
+        widget_groups?: Array<{
+            options: {
+                toggles: Array<{
+                    dimension: string;
+                    is_checked: boolean;
+                    name: string;
+                }>;
+            };
+            group_by_type: 'toggles';
+            name: string;
+        }>;
+        widgets: Array<{
+            aggregate_function: 'min' | 'max' | 'avg' | 'sum' | 'rate';
+            chart_type: 'line' | 'area';
+            color: string;
+            description: string;
+            readonly group_by: Array<string>;
+            label: string;
+            legacy_legend: boolean;
+            metric: string;
+            metrics: Array<{
+                metric: string;
+                unit: '%' | 'Bytes' | 'sec' | 'bps' | 'msec' | 'Bps' | 'KB' | 'MB' | 'GB' | 'rate' | 'percentile' | 'ratio' | 'OPS' | 'IOPS';
+                y_label: string;
+            }>;
+            size: '6' | '12';
+            summary_level_aggregate_function: 'min' | 'max' | 'avg' | 'sum';
+            topN: number;
+            unit: '%' | 'Bytes' | 'sec' | 'bps' | 'msec' | 'Bps' | 'KB' | 'MB' | 'GB' | 'rate' | 'percentile' | 'ratio' | 'OPS' | 'IOPS';
+            widget_grouping: string;
+            widget_order: number;
+            y_label: string;
+        }>;
+    }>;
+} & {
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56434](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56434)_
+
+### `GetDashboardsAllResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            description?: string;
+            readonly group_by?: Array<string>;
+            id: number;
+            label: string;
+            service_type: string;
+            type: 'standard';
+            readonly updated: string;
+            widget_groups?: Array<{
+                options: {
+                    toggles: Array<{
+                        dimension: string;
+                        is_checked: boolean;
+                        name: string;
+                    }>;
+                };
+                group_by_type: 'toggles';
+                name: string;
+            }>;
+            widgets: Array<{
+                aggregate_function: 'min' | 'max' | 'avg' | 'sum' | 'rate';
+                chart_type: 'line' | 'area';
+                color: string;
+                description: string;
+                readonly group_by: Array<string>;
+                label: string;
+                legacy_legend: boolean;
+                metric: string;
+                metrics: Array<{
+                    metric: string;
+                    unit: '%' | 'Bytes' | 'sec' | 'bps' | 'msec' | 'Bps' | 'KB' | 'MB' | 'GB' | 'rate' | 'percentile' | 'ratio' | 'OPS' | 'IOPS';
+                    y_label: string;
+                }>;
+                size: '6' | '12';
+                summary_level_aggregate_function: 'min' | 'max' | 'avg' | 'sum';
+                topN: number;
+                unit: '%' | 'Bytes' | 'sec' | 'bps' | 'msec' | 'Bps' | 'KB' | 'MB' | 'GB' | 'rate' | 'percentile' | 'ratio' | 'OPS' | 'IOPS';
+                widget_grouping: string;
+                widget_order: number;
+                y_label: string;
+            }>;
+        }>;
+    } & {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56249](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56249)_
+
+### `GetDashboardsByIdData`
+
+```ts
+{
+    body?: never;
+    path: {
+        dashboardId: number;
+    };
+    query?: never;
+    url: 'monitor/dashboards/{dashboardId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56436](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56436)_
+
+### `GetDashboardsByIdError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56469](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56469)_
+
+### `GetDashboardsByIdErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56448](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56448)_
+
+### `GetDashboardsByIdResponse`
+
+```ts
+{
+    readonly created: string;
+    description?: string;
+    readonly group_by?: Array<string>;
+    id: number;
+    label: string;
+    service_type: string;
+    type: 'standard';
+    readonly updated: string;
+    widget_groups?: Array<{
+        options: {
+            toggles: Array<{
+                dimension: string;
+                is_checked: boolean;
+                name: string;
+            }>;
+        };
+        group_by_type: 'toggles';
+        name: string;
+    }>;
+    widgets: Array<{
+        aggregate_function: 'min' | 'max' | 'avg' | 'sum' | 'rate';
+        chart_type: 'line' | 'area';
+        color: string;
+        description: string;
+        readonly group_by: Array<string>;
+        label: string;
+        legacy_legend: boolean;
+        metric: string;
+        metrics: Array<{
+            metric: string;
+            unit: '%' | 'Bytes' | 'sec' | 'bps' | 'msec' | 'Bps' | 'KB' | 'MB' | 'GB' | 'rate' | 'percentile' | 'ratio' | 'OPS' | 'IOPS';
+            y_label: string;
+        }>;
+        size: '6' | '12';
+        summary_level_aggregate_function: 'min' | 'max' | 'avg' | 'sum';
+        topN: number;
+        unit: '%' | 'Bytes' | 'sec' | 'bps' | 'msec' | 'Bps' | 'KB' | 'MB' | 'GB' | 'rate' | 'percentile' | 'ratio' | 'OPS' | 'IOPS';
+        widget_grouping: string;
+        widget_order: number;
+        y_label: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56638](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56638)_
+
+### `GetDashboardsByIdResponses`
+
+```ts
+{
+    200: {
+        readonly created: string;
+        description?: string;
+        readonly group_by?: Array<string>;
+        id: number;
+        label: string;
+        service_type: string;
+        type: 'standard';
+        readonly updated: string;
+        widget_groups?: Array<{
+            options: {
+                toggles: Array<{
+                    dimension: string;
+                    is_checked: boolean;
+                    name: string;
+                }>;
+            };
+            group_by_type: 'toggles';
+            name: string;
+        }>;
+        widgets: Array<{
+            aggregate_function: 'min' | 'max' | 'avg' | 'sum' | 'rate';
+            chart_type: 'line' | 'area';
+            color: string;
+            description: string;
+            readonly group_by: Array<string>;
+            label: string;
+            legacy_legend: boolean;
+            metric: string;
+            metrics: Array<{
+                metric: string;
+                unit: '%' | 'Bytes' | 'sec' | 'bps' | 'msec' | 'Bps' | 'KB' | 'MB' | 'GB' | 'rate' | 'percentile' | 'ratio' | 'OPS' | 'IOPS';
+                y_label: string;
+            }>;
+            size: '6' | '12';
+            summary_level_aggregate_function: 'min' | 'max' | 'avg' | 'sum';
+            topN: number;
+            unit: '%' | 'Bytes' | 'sec' | 'bps' | 'msec' | 'Bps' | 'KB' | 'MB' | 'GB' | 'rate' | 'percentile' | 'ratio' | 'OPS' | 'IOPS';
+            widget_grouping: string;
+            widget_order: number;
+            y_label: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56471](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56471)_
+
+### `GetDashboardsData`
+
+```ts
+{
+    body?: never;
+    path: {
+        serviceType: string;
+    };
+    query?: never;
+    url: 'monitor/services/{serviceType}/dashboards';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59079](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59079)_
+
+### `GetDashboardsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59112](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59112)_
+
+### `GetDashboardsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59091](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59091)_
+
+### `GetDashboardsResponse`
+
+```ts
+{
+    data: Array<{
+        readonly created: string;
+        description?: string;
+        readonly group_by?: Array<string>;
+        id: number;
+        label: string;
+        service_type: string;
+        type: 'standard';
+        readonly updated: string;
+        widget_groups?: Array<{
+            options: {
+                toggles: Array<{
+                    dimension: string;
+                    is_checked: boolean;
+                    name: string;
+                }>;
+            };
+            group_by_type: 'toggles';
+            name: string;
+        }>;
+        widgets: Array<{
+            aggregate_function: 'min' | 'max' | 'avg' | 'sum' | 'rate';
+            chart_type: 'line' | 'area';
+            color: string;
+            description: string;
+            readonly group_by: Array<string>;
+            label: string;
+            legacy_legend: boolean;
+            metric: string;
+            metrics: Array<{
+                metric: string;
+                unit: '%' | 'Bytes' | 'sec' | 'bps' | 'msec' | 'Bps' | 'KB' | 'MB' | 'GB' | 'rate' | 'percentile' | 'ratio' | 'OPS' | 'IOPS';
+                y_label: string;
+            }>;
+            size: '6' | '12';
+            summary_level_aggregate_function: 'min' | 'max' | 'avg' | 'sum';
+            topN: number;
+            unit: '%' | 'Bytes' | 'sec' | 'bps' | 'msec' | 'Bps' | 'KB' | 'MB' | 'GB' | 'rate' | 'percentile' | 'ratio' | 'OPS' | 'IOPS';
+            widget_grouping: string;
+            widget_order: number;
+            y_label: string;
+        }>;
+    }>;
+} & {
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59299](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59299)_
+
+### `GetDashboardsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            readonly created: string;
+            description?: string;
+            readonly group_by?: Array<string>;
+            id: number;
+            label: string;
+            service_type: string;
+            type: 'standard';
+            readonly updated: string;
+            widget_groups?: Array<{
+                options: {
+                    toggles: Array<{
+                        dimension: string;
+                        is_checked: boolean;
+                        name: string;
+                    }>;
+                };
+                group_by_type: 'toggles';
+                name: string;
+            }>;
+            widgets: Array<{
+                aggregate_function: 'min' | 'max' | 'avg' | 'sum' | 'rate';
+                chart_type: 'line' | 'area';
+                color: string;
+                description: string;
+                readonly group_by: Array<string>;
+                label: string;
+                legacy_legend: boolean;
+                metric: string;
+                metrics: Array<{
+                    metric: string;
+                    unit: '%' | 'Bytes' | 'sec' | 'bps' | 'msec' | 'Bps' | 'KB' | 'MB' | 'GB' | 'rate' | 'percentile' | 'ratio' | 'OPS' | 'IOPS';
+                    y_label: string;
+                }>;
+                size: '6' | '12';
+                summary_level_aggregate_function: 'min' | 'max' | 'avg' | 'sum';
+                topN: number;
+                unit: '%' | 'Bytes' | 'sec' | 'bps' | 'msec' | 'Bps' | 'KB' | 'MB' | 'GB' | 'rate' | 'percentile' | 'ratio' | 'OPS' | 'IOPS';
+                widget_grouping: string;
+                widget_order: number;
+                y_label: string;
+            }>;
+        }>;
+    } & {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59114](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59114)_
+
+### `GetDestinationData`
+
+```ts
+{
+    body?: never;
+    path: {
+        destinationId: number;
+    };
+    query?: never;
+    url: 'monitor/streams/destinations/{destinationId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60827](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60827)_
+
+### `GetDestinationError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60860](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60860)_
+
+### `GetDestinationErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60839](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60839)_
+
+### `GetDestinationHistoryData`
+
+```ts
+{
+    body?: never;
+    path: {
+        destinationId: number;
+    };
+    query?: never;
+    url: 'monitor/streams/destinations/{destinationId}/history';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61342](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61342)_
+
+### `GetDestinationHistoryError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61375](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61375)_
+
+### `GetDestinationHistoryErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61354](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61354)_
+
+### `GetDestinationHistoryResponse`
+
+```ts
+{
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+} & {
+    data: Array<{
+        readonly created?: string;
+        readonly created_by?: string;
+        details: {
+            access_key_id: number;
+            bucket_name: string;
+            host: string;
+            path?: string;
+        } | {
+            authentication: {
+                details?: {
+                    basic_authentication_password: string;
+                    basic_authentication_user: string;
+                };
+                type: 'none' | 'basic';
+            };
+            client_certificate_details?: {
+                client_ca_certificate: string;
+                client_certificate: string;
+                client_private_key: string;
+                tls_hostname: string;
+            };
+            content_type: 'application/json' | 'application/json; charset=utf-8';
+            custom_headers?: Array<{
+                name: string;
+                value: string;
+            }>;
+            data_compression: 'gzip' | 'none';
+            endpoint_url: string;
+        };
+        readonly id?: number;
+        label: string;
+        status?: 'active' | 'inactive';
+        type: 'akamai_object_storage' | 'custom_https';
+        readonly updated?: string;
+        readonly updated_by?: string;
+        readonly version?: number;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61543](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61543)_
+
+### `GetDestinationHistoryResponses`
+
+```ts
+{
+    200: {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    } & {
+        data: Array<{
+            readonly created?: string;
+            readonly created_by?: string;
+            details: {
+                access_key_id: number;
+                bucket_name: string;
+                host: string;
+                path?: string;
+            } | {
+                authentication: {
+                    details?: {
+                        basic_authentication_password: string;
+                        basic_authentication_user: string;
+                    };
+                    type: 'none' | 'basic';
+                };
+                client_certificate_details?: {
+                    client_ca_certificate: string;
+                    client_certificate: string;
+                    client_private_key: string;
+                    tls_hostname: string;
+                };
+                content_type: 'application/json' | 'application/json; charset=utf-8';
+                custom_headers?: Array<{
+                    name: string;
+                    value: string;
+                }>;
+                data_compression: 'gzip' | 'none';
+                endpoint_url: string;
+            };
+            readonly id?: number;
+            label: string;
+            status?: 'active' | 'inactive';
+            type: 'akamai_object_storage' | 'custom_https';
+            readonly updated?: string;
+            readonly updated_by?: string;
+            readonly version?: number;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61377](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61377)_
+
+### `GetDestinationResponse`
+
+```ts
+{
+    readonly created?: string;
+    readonly created_by?: string;
+    details: {
+        access_key_id: number;
+        bucket_name: string;
+        host: string;
+        path?: string;
+    } | {
+        authentication: {
+            details?: {
+                basic_authentication_password: string;
+                basic_authentication_user: string;
+            };
+            type: 'none' | 'basic';
+        };
+        client_certificate_details?: {
+            client_ca_certificate: string;
+            client_certificate: string;
+            client_private_key: string;
+            tls_hostname: string;
+        };
+        content_type: 'application/json' | 'application/json; charset=utf-8';
+        custom_headers?: Array<{
+            name: string;
+            value: string;
+        }>;
+        data_compression: 'gzip' | 'none';
+        endpoint_url: string;
+    };
+    readonly id?: number;
+    label: string;
+    status?: 'active' | 'inactive';
+    type: 'akamai_object_storage' | 'custom_https';
+    readonly updated?: string;
+    readonly updated_by?: string;
+    readonly version?: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61010](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61010)_
+
+### `GetDestinationResponses`
+
+```ts
+{
+    200: {
+        readonly created?: string;
+        readonly created_by?: string;
+        details: {
+            access_key_id: number;
+            bucket_name: string;
+            host: string;
+            path?: string;
+        } | {
+            authentication: {
+                details?: {
+                    basic_authentication_password: string;
+                    basic_authentication_user: string;
+                };
+                type: 'none' | 'basic';
+            };
+            client_certificate_details?: {
+                client_ca_certificate: string;
+                client_certificate: string;
+                client_private_key: string;
+                tls_hostname: string;
+            };
+            content_type: 'application/json' | 'application/json; charset=utf-8';
+            custom_headers?: Array<{
+                name: string;
+                value: string;
+            }>;
+            data_compression: 'gzip' | 'none';
+            endpoint_url: string;
+        };
+        readonly id?: number;
+        label: string;
+        status?: 'active' | 'inactive';
+        type: 'akamai_object_storage' | 'custom_https';
+        readonly updated?: string;
+        readonly updated_by?: string;
+        readonly version?: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60862](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60862)_
+
+### `GetDestinationsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'monitor/streams/destinations';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60278](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60278)_
+
+### `GetDestinationsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60306](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60306)_
+
+### `GetDestinationsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60285](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60285)_
+
+### `GetDestinationsResponse`
+
+```ts
+{
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+} & {
+    data: Array<{
+        readonly created?: string;
+        readonly created_by?: string;
+        details: {
+            access_key_id: number;
+            bucket_name: string;
+            host: string;
+            path?: string;
+        } | {
+            authentication: {
+                details?: {
+                    basic_authentication_password: string;
+                    basic_authentication_user: string;
+                };
+                type: 'none' | 'basic';
+            };
+            client_certificate_details?: {
+                client_ca_certificate: string;
+                client_certificate: string;
+                client_private_key: string;
+                tls_hostname: string;
+            };
+            content_type: 'application/json' | 'application/json; charset=utf-8';
+            custom_headers?: Array<{
+                name: string;
+                value: string;
+            }>;
+            data_compression: 'gzip' | 'none';
+            endpoint_url: string;
+        };
+        readonly id?: number;
+        label: string;
+        status?: 'active' | 'inactive';
+        type: 'akamai_object_storage' | 'custom_https';
+        readonly updated?: string;
+        readonly updated_by?: string;
+        readonly version?: number;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60474](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60474)_
+
+### `GetDestinationsResponses`
+
+```ts
+{
+    200: {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    } & {
+        data: Array<{
+            readonly created?: string;
+            readonly created_by?: string;
+            details: {
+                access_key_id: number;
+                bucket_name: string;
+                host: string;
+                path?: string;
+            } | {
+                authentication: {
+                    details?: {
+                        basic_authentication_password: string;
+                        basic_authentication_user: string;
+                    };
+                    type: 'none' | 'basic';
+                };
+                client_certificate_details?: {
+                    client_ca_certificate: string;
+                    client_certificate: string;
+                    client_private_key: string;
+                    tls_hostname: string;
+                };
+                content_type: 'application/json' | 'application/json; charset=utf-8';
+                custom_headers?: Array<{
+                    name: string;
+                    value: string;
+                }>;
+                data_compression: 'gzip' | 'none';
+                endpoint_url: string;
+            };
+            readonly id?: number;
+            label: string;
+            status?: 'active' | 'inactive';
+            type: 'akamai_object_storage' | 'custom_https';
+            readonly updated?: string;
+            readonly updated_by?: string;
+            readonly version?: number;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60308](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60308)_
+
+### `GetMonitorInformationData`
+
+```ts
+{
+    body?: never;
+    headers?: {
+        'X-Filter'?: {
+            '+and'?: Array<{
+                is_alertable?: boolean;
+                metric_type?: 'counter' | 'histogram' | 'gauge' | 'summary';
+            }>;
+            '+or'?: Array<{
+                is_alertable?: boolean;
+                metric_type?: 'counter' | 'histogram' | 'gauge' | 'summary';
+            }>;
+            is_alertable?: boolean;
+            metric_type?: 'counter' | 'histogram' | 'gauge' | 'summary';
+        };
+    };
+    path: {
+        serviceType: string;
+    };
+    query?: never;
+    url: 'monitor/services/{serviceType}/metric-definitions';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59301](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59301)_
+
+### `GetMonitorInformationError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59375](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59375)_
+
+### `GetMonitorInformationErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59354](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59354)_
+
+### `GetMonitorInformationResponse`
+
+```ts
+{
+    data: Array<{
+        available_aggregate_functions: Array<'min' | 'max' | 'avg' | 'sum' | 'rate' | 'increase'>;
+        dimensions: Array<{
+            dimension_label: string;
+            label: string;
+            values: Array<string>;
+        }>;
+        is_alertable: boolean;
+        label: string;
+        metric: string;
+        metric_type: 'counter' | 'histogram' | 'gauge' | 'summary';
+        scrape_interval: string;
+        unit: '%' | 'Bytes' | 'sec' | 'bps' | 'msec' | 'Bps' | 'KB' | 'MB' | 'GB' | 'rate' | 'percentile' | 'ratio' | 'OPS' | 'IOPS';
+    }>;
+    page: number;
+    pages: number;
+    results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59447](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59447)_
+
+### `GetMonitorInformationResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            available_aggregate_functions: Array<'min' | 'max' | 'avg' | 'sum' | 'rate' | 'increase'>;
+            dimensions: Array<{
+                dimension_label: string;
+                label: string;
+                values: Array<string>;
+            }>;
+            is_alertable: boolean;
+            label: string;
+            metric: string;
+            metric_type: 'counter' | 'histogram' | 'gauge' | 'summary';
+            scrape_interval: string;
+            unit: '%' | 'Bytes' | 'sec' | 'bps' | 'msec' | 'Bps' | 'KB' | 'MB' | 'GB' | 'rate' | 'percentile' | 'ratio' | 'OPS' | 'IOPS';
+        }>;
+        page: number;
+        pages: number;
+        results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59377](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59377)_
+
+### `GetMonitorServicesData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'monitor/services';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56640](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56640)_
+
+### `GetMonitorServicesError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56668](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56668)_
+
+### `GetMonitorServicesErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56647](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56647)_
+
+### `GetMonitorServicesForServiceTypeData`
+
+```ts
+{
+    body?: never;
+    path: {
+        serviceType: string;
+    };
+    query?: never;
+    url: 'monitor/services/{serviceType}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56705](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56705)_
+
+### `GetMonitorServicesForServiceTypeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56738](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56738)_
+
+### `GetMonitorServicesForServiceTypeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56717](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56717)_
+
+### `GetMonitorServicesForServiceTypeResponse`
+
+```ts
+{
+    data: Array<{
+        label: string;
+        service_type: string;
+    }>;
+    page: number;
+    pages: number;
+    results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56773](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56773)_
+
+### `GetMonitorServicesForServiceTypeResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            label: string;
+            service_type: string;
+        }>;
+        page: number;
+        pages: number;
+        results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56740](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56740)_
+
+### `GetMonitorServicesResponse`
+
+```ts
+{
+    data: Array<{
+        label: string;
+        service_type: string;
+    }>;
+    page: number;
+    pages: number;
+    results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56703](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56703)_
+
+### `GetMonitorServicesResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            label: string;
+            service_type: string;
+        }>;
+        page: number;
+        pages: number;
+        results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:56670](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L56670)_
+
+### `GetNotificationChannelAlertsData`
+
+```ts
+{
+    body?: never;
+    path: {
+        channelId: number;
+    };
+    query?: never;
+    url: 'monitor/alert-channels/{channelId}/alerts';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55886](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55886)_
+
+### `GetNotificationChannelAlertsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55919](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55919)_
+
+### `GetNotificationChannelAlertsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55898](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55898)_
+
+### `GetNotificationChannelAlertsResponse`
+
+```ts
+{
+    data: Array<{
+        id: number;
+        label: string;
+        service_type: string;
+        type: 'system' | 'user';
+        url: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55966](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55966)_
+
+### `GetNotificationChannelAlertsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            id: number;
+            label: string;
+            service_type: string;
+            type: 'system' | 'user';
+            url: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55921](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55921)_
+
+### `GetNotificationChannelData`
+
+```ts
+{
+    body?: never;
+    path: {
+        channelId: number;
+    };
+    query?: never;
+    url: 'monitor/alert-channels/{channelId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55345](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55345)_
+
+### `GetNotificationChannelError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55378](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55378)_
+
+### `GetNotificationChannelErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55357](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55357)_
+
+### `GetNotificationChannelResponse`
+
+```ts
+{
+    alerts: {
+        alert_count: number;
+        type: 'alert-definitions';
+        url: string;
+    };
+    channel_type: 'email' | 'webhook';
+    created: string;
+    created_by: string;
+    details: {
+        email: {
+            readonly recipient_type: 'user' | 'read_write_users' | 'read_users';
+            usernames: Array<string>;
+        };
+    } | {
+        webhook: {
+            authentication: {
+                details?: {
+                    basic_authentication_password: string;
+                    basic_authentication_user: string;
+                } | null;
+                type: 'none' | 'basic';
+            };
+            client_certificate_details?: {
+                client_ca_certificate: string;
+                client_certificate: string;
+                client_private_key: string;
+                tls_hostname?: string;
+            };
+            custom_headers?: Array<{
+                name: string;
+                value: string;
+            }>;
+            data_compression?: 'gzip' | 'none';
+            endpoint_url: string;
+        };
+    };
+    id: number;
+    readonly label: string;
+    type: 'system' | 'user';
+    updated: string;
+    updated_by: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55553](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55553)_
+
+### `GetNotificationChannelResponses`
+
+```ts
+{
+    200: {
+        alerts: {
+            alert_count: number;
+            type: 'alert-definitions';
+            url: string;
+        };
+        channel_type: 'email' | 'webhook';
+        created: string;
+        created_by: string;
+        details: {
+            email: {
+                readonly recipient_type: 'user' | 'read_write_users' | 'read_users';
+                usernames: Array<string>;
+            };
+        } | {
+            webhook: {
+                authentication: {
+                    details?: {
+                        basic_authentication_password: string;
+                        basic_authentication_user: string;
+                    } | null;
+                    type: 'none' | 'basic';
+                };
+                client_certificate_details?: {
+                    client_ca_certificate: string;
+                    client_certificate: string;
+                    client_private_key: string;
+                    tls_hostname?: string;
+                };
+                custom_headers?: Array<{
+                    name: string;
+                    value: string;
+                }>;
+                data_compression?: 'gzip' | 'none';
+                endpoint_url: string;
+            };
+        };
+        id: number;
+        readonly label: string;
+        type: 'system' | 'user';
+        updated: string;
+        updated_by: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55380](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55380)_
+
+### `GetNotificationChannelsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'monitor/alert-channels';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54585](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54585)_
+
+### `GetNotificationChannelsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54613](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54613)_
+
+### `GetNotificationChannelsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54592](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54592)_
+
+### `GetNotificationChannelsResponse`
+
+```ts
+{
+    data: Array<{
+        alerts: {
+            alert_count: number;
+            type: 'alert-definitions';
+            url: string;
+        };
+        channel_type: 'email' | 'webhook';
+        created: string;
+        created_by: string;
+        details: {
+            email: {
+                readonly recipient_type: 'user' | 'read_write_users' | 'read_users';
+                usernames: Array<string>;
+            };
+        } | {
+            webhook: {
+                authentication: {
+                    details?: {
+                        basic_authentication_password: string;
+                        basic_authentication_user: string;
+                    } | null;
+                    type: 'none' | 'basic';
+                };
+                client_certificate_details?: {
+                    client_ca_certificate: string;
+                    client_certificate: string;
+                    client_private_key: string;
+                    tls_hostname?: string;
+                };
+                custom_headers?: Array<{
+                    name: string;
+                    value: string;
+                }>;
+                data_compression?: 'gzip' | 'none';
+                endpoint_url: string;
+            };
+        };
+        id: number;
+        readonly label: string;
+        type: 'system' | 'user';
+        updated: string;
+        updated_by: string;
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54805](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54805)_
+
+### `GetNotificationChannelsResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            alerts: {
+                alert_count: number;
+                type: 'alert-definitions';
+                url: string;
+            };
+            channel_type: 'email' | 'webhook';
+            created: string;
+            created_by: string;
+            details: {
+                email: {
+                    readonly recipient_type: 'user' | 'read_write_users' | 'read_users';
+                    usernames: Array<string>;
+                };
+            } | {
+                webhook: {
+                    authentication: {
+                        details?: {
+                            basic_authentication_password: string;
+                            basic_authentication_user: string;
+                        } | null;
+                        type: 'none' | 'basic';
+                    };
+                    client_certificate_details?: {
+                        client_ca_certificate: string;
+                        client_certificate: string;
+                        client_private_key: string;
+                        tls_hostname?: string;
+                    };
+                    custom_headers?: Array<{
+                        name: string;
+                        value: string;
+                    }>;
+                    data_compression?: 'gzip' | 'none';
+                    endpoint_url: string;
+                };
+            };
+            id: number;
+            readonly label: string;
+            type: 'system' | 'user';
+            updated: string;
+            updated_by: string;
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54615](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54615)_
+
+### `GetStreamData`
+
+```ts
+{
+    body?: never;
+    path: {
+        streamId: number;
+    };
+    query?: never;
+    url: 'monitor/streams/{streamId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61591](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61591)_
+
+### `GetStreamError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61624](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61624)_
+
+### `GetStreamErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61603](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61603)_
+
+### `GetStreamHistoryData`
+
+```ts
+{
+    body?: never;
+    path: {
+        streamId: number;
+    };
+    query?: never;
+    url: 'monitor/streams/{streamId}/history';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61903](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61903)_
+
+### `GetStreamHistoryError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61936](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61936)_
+
+### `GetStreamHistoryErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61915](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61915)_
+
+### `GetStreamHistoryResponse`
+
+```ts
+{
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+} & {
+    data: Array<{
+        readonly created?: string;
+        readonly created_by?: string;
+        destinations: Array<{
+            details: {
+                access_key_id: number;
+                bucket_name: string;
+                host: string;
+                path?: string;
+            };
+            id: number;
+            label: string;
+            type: 'akamai_object_storage';
+        }>;
+        details?: {
+            cluster_ids: Array<number>;
+            is_auto_add_all_clusters_enabled: boolean;
+        };
+        readonly id?: number;
+        label: string;
+        status?: 'active' | 'inactive';
+        readonly type: 'audit_logs' | 'lke_audit_logs';
+        readonly updated?: string;
+        readonly updated_by?: string;
+        readonly version?: number;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:62055](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L62055)_
+
+### `GetStreamHistoryResponses`
+
+```ts
+{
+    200: {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    } & {
+        data: Array<{
+            readonly created?: string;
+            readonly created_by?: string;
+            destinations: Array<{
+                details: {
+                    access_key_id: number;
+                    bucket_name: string;
+                    host: string;
+                    path?: string;
+                };
+                id: number;
+                label: string;
+                type: 'akamai_object_storage';
+            }>;
+            details?: {
+                cluster_ids: Array<number>;
+                is_auto_add_all_clusters_enabled: boolean;
+            };
+            readonly id?: number;
+            label: string;
+            status?: 'active' | 'inactive';
+            readonly type: 'audit_logs' | 'lke_audit_logs';
+            readonly updated?: string;
+            readonly updated_by?: string;
+            readonly version?: number;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61938](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61938)_
+
+### `GetStreamResponse`
+
+```ts
+{
+    readonly created?: string;
+    readonly created_by?: string;
+    destinations: Array<{
+        details: {
+            access_key_id: number;
+            bucket_name: string;
+            host: string;
+            path?: string;
+        };
+        id: number;
+        label: string;
+        type: 'akamai_object_storage';
+    }>;
+    details?: {
+        cluster_ids: Array<number>;
+        is_auto_add_all_clusters_enabled: boolean;
+    };
+    readonly id?: number;
+    label: string;
+    status?: 'active' | 'inactive';
+    readonly type: 'audit_logs' | 'lke_audit_logs';
+    readonly updated?: string;
+    readonly updated_by?: string;
+    readonly version?: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61725](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61725)_
+
+### `GetStreamResponses`
+
+```ts
+{
+    200: {
+        readonly created?: string;
+        readonly created_by?: string;
+        destinations: Array<{
+            details: {
+                access_key_id: number;
+                bucket_name: string;
+                host: string;
+                path?: string;
+            };
+            id: number;
+            label: string;
+            type: 'akamai_object_storage';
+        }>;
+        details?: {
+            cluster_ids: Array<number>;
+            is_auto_add_all_clusters_enabled: boolean;
+        };
+        readonly id?: number;
+        label: string;
+        status?: 'active' | 'inactive';
+        readonly type: 'audit_logs' | 'lke_audit_logs';
+        readonly updated?: string;
+        readonly updated_by?: string;
+        readonly version?: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61626](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61626)_
+
+### `GetStreamsData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'monitor/streams';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59956](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59956)_
+
+### `GetStreamsError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59984](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59984)_
+
+### `GetStreamsErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59963](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59963)_
+
+### `GetStreamsResponse`
+
+```ts
+{
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+} & {
+    data: Array<{
+        readonly created?: string;
+        readonly created_by?: string;
+        destinations: Array<{
+            details: {
+                access_key_id: number;
+                bucket_name: string;
+                host: string;
+                path?: string;
+            };
+            id: number;
+            label: string;
+            type: 'akamai_object_storage';
+        }>;
+        details?: {
+            cluster_ids: Array<number>;
+            is_auto_add_all_clusters_enabled: boolean;
+        };
+        readonly id?: number;
+        label: string;
+        status?: 'active' | 'inactive';
+        readonly type: 'audit_logs' | 'lke_audit_logs';
+        readonly updated?: string;
+        readonly updated_by?: string;
+        readonly version?: number;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60103](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60103)_
+
+### `GetStreamsResponses`
+
+```ts
+{
+    200: {
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    } & {
+        data: Array<{
+            readonly created?: string;
+            readonly created_by?: string;
+            destinations: Array<{
+                details: {
+                    access_key_id: number;
+                    bucket_name: string;
+                    host: string;
+                    path?: string;
+                };
+                id: number;
+                label: string;
+                type: 'akamai_object_storage';
+            }>;
+            details?: {
+                cluster_ids: Array<number>;
+                is_auto_add_all_clusters_enabled: boolean;
+            };
+            readonly id?: number;
+            label: string;
+            status?: 'active' | 'inactive';
+            readonly type: 'audit_logs' | 'lke_audit_logs';
+            readonly updated?: string;
+            readonly updated_by?: string;
+            readonly version?: number;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59986](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59986)_
+
+### `PostAlertDefinitionForServiceTypeData`
+
+```ts
+{
+    body: {
+        channel_ids: Array<number>;
+        description?: string;
+        group_by?: Array<string>;
+        label: string;
+        rule_criteria: {
+            rules?: Array<{
+                aggregate_function?: 'avg' | 'sum' | 'min' | 'max';
+                dimension_filters?: Array<{
+                    dimension_label?: string;
+                    operator?: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                    value?: string;
+                }>;
+                metric?: string;
+                operator?: 'eq' | 'gt' | 'lt' | 'gte' | 'lte';
+                threshold?: number;
+            }>;
+        };
+        scope: 'account';
+        severity: 0 | 1 | 2 | 3;
+        trigger_conditions: {
+            criteria_condition?: 'ALL';
+            evaluation_period_seconds?: 300 | 900 | 1800 | 3600;
+            polling_interval_seconds?: 300 | 900 | 1800 | 3600;
+            trigger_occurrences?: number;
+        };
+    } | {
+        channel_ids: Array<number>;
+        description?: string;
+        entity_ids: Array<string>;
+        group_by?: Array<string>;
+        label: string;
+        rule_criteria: {
+            rules?: Array<{
+                aggregate_function?: 'avg' | 'sum' | 'min' | 'max';
+                dimension_filters?: Array<{
+                    dimension_label?: string;
+                    operator?: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                    value?: string;
+                }>;
+                metric?: string;
+                operator?: 'eq' | 'gt' | 'lt' | 'gte' | 'lte';
+                threshold?: number;
+            }>;
+        };
+        scope?: 'entity';
+        severity: 0 | 1 | 2 | 3;
+        trigger_conditions: {
+            criteria_condition?: 'ALL';
+            evaluation_period_seconds?: 300 | 900 | 1800 | 3600;
+            polling_interval_seconds?: 300 | 900 | 1800 | 3600;
+            trigger_occurrences?: number;
+        };
+    } | {
+        channel_ids: Array<number>;
+        description?: string;
+        group_by?: Array<string>;
+        label: string;
+        regions: Array<string>;
+        rule_criteria: {
+            rules?: Array<{
+                aggregate_function?: 'avg' | 'sum' | 'min' | 'max';
+                dimension_filters?: Array<{
+                    dimension_label?: string;
+                    operator?: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                    value?: string;
+                }>;
+                metric?: string;
+                operator?: 'eq' | 'gt' | 'lt' | 'gte' | 'lte';
+                threshold?: number;
+            }>;
+        };
+        scope: 'region';
+        severity: 0 | 1 | 2 | 3;
+        trigger_conditions: {
+            criteria_condition?: 'ALL';
+            evaluation_period_seconds?: 300 | 900 | 1800 | 3600;
+            polling_interval_seconds?: 300 | 900 | 1800 | 3600;
+            trigger_occurrences?: number;
+        };
+    };
+    path: {
+        serviceType: string;
+    };
+    query?: never;
+    url: 'monitor/services/{serviceType}/alert-definitions';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57031](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57031)_
+
+### `PostAlertDefinitionForServiceTypeError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57390](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57390)_
+
+### `PostAlertDefinitionForServiceTypeErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57369](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57369)_
+
+### `PostAlertDefinitionForServiceTypeResponse`
+
+```ts
+{
+    readonly alert_channels: Array<{
+        id: number;
+        label: string;
+        type: 'email';
+        url: string;
+    }>;
+    readonly class: 'shared' | 'dedicated';
+    readonly created: string;
+    readonly created_by: string;
+    description: string;
+    entities: {
+        readonly count: number;
+        readonly has_more_resources: boolean;
+        readonly url: string;
+    };
+    group_by: Array<string>;
+    id: number;
+    label: string;
+    regions: Array<string>;
+    rule_criteria: {
+        rules: Array<{
+            aggregate_function: 'avg' | 'sum' | 'min' | 'max';
+            dimension_filters: Array<{
+                dimension_label: string;
+                label: string;
+                operator: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                value: string;
+            }>;
+            label: string;
+            metric: string;
+            operator: 'eq' | 'gt' | 'lt' | 'gte' | 'lt';
+            threshold: number;
+            readonly unit: 'number' | 'byte' | 'second' | 'percent' | 'bit_per_second' | 'millisecond' | 'KB' | 'MB' | 'GB';
+        }>;
+    };
+    scope: 'account' | 'entity' | 'region';
+    readonly service_type: string;
+    severity: 0 | 1 | 2 | 3;
+    readonly status: 'enabling' | 'enabled' | 'disabling' | 'disabled' | 'failed' | 'provisioning';
+    trigger_conditions: {
+        criteria_condition: 'ALL';
+        evaluation_period_seconds: 300 | 900 | 1800 | 3600;
+        polling_interval_seconds: 300 | 900 | 1800 | 3600;
+        trigger_occurrences: number;
+    };
+    readonly type: 'user' | 'system';
+    readonly updated: string;
+    readonly updated_by: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57594](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57594)_
+
+### `PostAlertDefinitionForServiceTypeResponses`
+
+```ts
+{
+    200: {
+        readonly alert_channels: Array<{
+            id: number;
+            label: string;
+            type: 'email';
+            url: string;
+        }>;
+        readonly class: 'shared' | 'dedicated';
+        readonly created: string;
+        readonly created_by: string;
+        description: string;
+        entities: {
+            readonly count: number;
+            readonly has_more_resources: boolean;
+            readonly url: string;
+        };
+        group_by: Array<string>;
+        id: number;
+        label: string;
+        regions: Array<string>;
+        rule_criteria: {
+            rules: Array<{
+                aggregate_function: 'avg' | 'sum' | 'min' | 'max';
+                dimension_filters: Array<{
+                    dimension_label: string;
+                    label: string;
+                    operator: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                    value: string;
+                }>;
+                label: string;
+                metric: string;
+                operator: 'eq' | 'gt' | 'lt' | 'gte' | 'lt';
+                threshold: number;
+                readonly unit: 'number' | 'byte' | 'second' | 'percent' | 'bit_per_second' | 'millisecond' | 'KB' | 'MB' | 'GB';
+            }>;
+        };
+        scope: 'account' | 'entity' | 'region';
+        readonly service_type: string;
+        severity: 0 | 1 | 2 | 3;
+        readonly status: 'enabling' | 'enabled' | 'disabling' | 'disabled' | 'failed' | 'provisioning';
+        trigger_conditions: {
+            criteria_condition: 'ALL';
+            evaluation_period_seconds: 300 | 900 | 1800 | 3600;
+            polling_interval_seconds: 300 | 900 | 1800 | 3600;
+            trigger_occurrences: number;
+        };
+        readonly type: 'user' | 'system';
+        readonly updated: string;
+        readonly updated_by: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57392](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57392)_
+
+### `PostCloneAlertDefinitionData`
+
+```ts
+{
+    body: {
+        channel_ids?: Array<number>;
+        description?: string;
+        group_by?: Array<string>;
+        label: string;
+        rule_criteria?: {
+            rules?: Array<{
+                aggregate_function?: 'avg' | 'sum' | 'min' | 'max';
+                dimension_filters?: Array<{
+                    dimension_label?: string;
+                    operator?: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                    value?: string;
+                }>;
+                metric?: string;
+                operator?: 'eq' | 'gt' | 'lt' | 'gte' | 'lte';
+                threshold?: number;
+            }>;
+        };
+        severity?: 0 | 1 | 2 | 3;
+        trigger_conditions?: {
+            criteria_condition?: 'ALL';
+            evaluation_period_seconds?: 300 | 900 | 1800 | 3600;
+            polling_interval_seconds?: 300 | 900 | 1800 | 3600;
+            trigger_occurrences?: number;
+        };
+    } | {
+        channel_ids?: Array<number>;
+        description?: string;
+        entity_ids?: Array<string>;
+        group_by?: Array<string>;
+        label: string;
+        rule_criteria?: {
+            rules?: Array<{
+                aggregate_function?: 'avg' | 'sum' | 'min' | 'max';
+                dimension_filters?: Array<{
+                    dimension_label?: string;
+                    operator?: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                    value?: string;
+                }>;
+                metric?: string;
+                operator?: 'eq' | 'gt' | 'lt' | 'gte' | 'lte';
+                threshold?: number;
+            }>;
+        };
+        severity?: 0 | 1 | 2 | 3;
+        trigger_conditions?: {
+            criteria_condition?: 'ALL';
+            evaluation_period_seconds?: 300 | 900 | 1800 | 3600;
+            polling_interval_seconds?: 300 | 900 | 1800 | 3600;
+            trigger_occurrences?: number;
+        };
+    } | {
+        channel_ids?: Array<number>;
+        description?: string;
+        group_by?: Array<string>;
+        label: string;
+        regions?: Array<string>;
+        rule_criteria?: {
+            rules?: Array<{
+                aggregate_function?: 'avg' | 'sum' | 'min' | 'max';
+                dimension_filters?: Array<{
+                    dimension_label?: string;
+                    operator?: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                    value?: string;
+                }>;
+                metric?: string;
+                operator?: 'eq' | 'gt' | 'lt' | 'gte' | 'lte';
+                threshold?: number;
+            }>;
+        };
+        severity?: 0 | 1 | 2 | 3;
+        trigger_conditions?: {
+            criteria_condition?: 'ALL';
+            evaluation_period_seconds?: 300 | 900 | 1800 | 3600;
+            polling_interval_seconds?: 300 | 900 | 1800 | 3600;
+            trigger_occurrences?: number;
+        };
+    };
+    path: {
+        serviceType: string;
+        alertId: number;
+    };
+    query?: never;
+    url: 'monitor/services/{serviceType}/alert-definitions/{alertId}/clone';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:58450](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L58450)_
+
+### `PostCloneAlertDefinitionError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:58791](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L58791)_
+
+### `PostCloneAlertDefinitionErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:58770](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L58770)_
+
+### `PostCloneAlertDefinitionResponse`
+
+```ts
+{
+    readonly alert_channels: Array<{
+        id: number;
+        label: string;
+        type: 'email';
+        url: string;
+    }>;
+    readonly class: 'shared' | 'dedicated';
+    readonly created: string;
+    readonly created_by: string;
+    description: string;
+    entities: {
+        readonly count: number;
+        readonly has_more_resources: boolean;
+        readonly url: string;
+    };
+    group_by: Array<string>;
+    id: number;
+    label: string;
+    regions: Array<string>;
+    rule_criteria: {
+        rules: Array<{
+            aggregate_function: 'avg' | 'sum' | 'min' | 'max';
+            dimension_filters: Array<{
+                dimension_label: string;
+                label: string;
+                operator: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                value: string;
+            }>;
+            label: string;
+            metric: string;
+            operator: 'eq' | 'gt' | 'lt' | 'gte' | 'lt';
+            threshold: number;
+            readonly unit: 'number' | 'byte' | 'second' | 'percent' | 'bit_per_second' | 'millisecond' | 'KB' | 'MB' | 'GB';
+        }>;
+    };
+    scope: 'account' | 'entity' | 'region';
+    readonly service_type: string;
+    severity: 0 | 1 | 2 | 3;
+    readonly status: 'enabling' | 'enabled' | 'disabling' | 'disabled' | 'failed' | 'provisioning';
+    trigger_conditions: {
+        criteria_condition: 'ALL';
+        evaluation_period_seconds: 300 | 900 | 1800 | 3600;
+        polling_interval_seconds: 300 | 900 | 1800 | 3600;
+        trigger_occurrences: number;
+    };
+    readonly type: 'user' | 'system';
+    readonly updated: string;
+    readonly updated_by: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:58995](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L58995)_
+
+### `PostCloneAlertDefinitionResponses`
+
+```ts
+{
+    200: {
+        readonly alert_channels: Array<{
+            id: number;
+            label: string;
+            type: 'email';
+            url: string;
+        }>;
+        readonly class: 'shared' | 'dedicated';
+        readonly created: string;
+        readonly created_by: string;
+        description: string;
+        entities: {
+            readonly count: number;
+            readonly has_more_resources: boolean;
+            readonly url: string;
+        };
+        group_by: Array<string>;
+        id: number;
+        label: string;
+        regions: Array<string>;
+        rule_criteria: {
+            rules: Array<{
+                aggregate_function: 'avg' | 'sum' | 'min' | 'max';
+                dimension_filters: Array<{
+                    dimension_label: string;
+                    label: string;
+                    operator: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                    value: string;
+                }>;
+                label: string;
+                metric: string;
+                operator: 'eq' | 'gt' | 'lt' | 'gte' | 'lt';
+                threshold: number;
+                readonly unit: 'number' | 'byte' | 'second' | 'percent' | 'bit_per_second' | 'millisecond' | 'KB' | 'MB' | 'GB';
+            }>;
+        };
+        scope: 'account' | 'entity' | 'region';
+        readonly service_type: string;
+        severity: 0 | 1 | 2 | 3;
+        readonly status: 'enabling' | 'enabled' | 'disabling' | 'disabled' | 'failed' | 'provisioning';
+        trigger_conditions: {
+            criteria_condition: 'ALL';
+            evaluation_period_seconds: 300 | 900 | 1800 | 3600;
+            polling_interval_seconds: 300 | 900 | 1800 | 3600;
+            trigger_occurrences: number;
+        };
+        readonly type: 'user' | 'system';
+        readonly updated: string;
+        readonly updated_by: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:58793](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L58793)_
+
+### `PostDestinationData`
+
+```ts
+{
+    body: {
+        details: {
+            access_key_id: string;
+            access_key_secret: string;
+            bucket_name: string;
+            host: string;
+            path?: string;
+        } | {
+            authentication: {
+                details?: {
+                    basic_authentication_password: string;
+                    basic_authentication_user: string;
+                };
+                type: 'none' | 'basic';
+            };
+            client_certificate_details?: {
+                client_ca_certificate: string;
+                client_certificate: string;
+                client_private_key: string;
+                tls_hostname: string;
+            };
+            content_type: 'application/json' | 'application/json; charset=utf-8';
+            custom_headers?: Array<{
+                name: string;
+                value: string;
+            }>;
+            data_compression: 'gzip' | 'none';
+            endpoint_url: string;
+        };
+        readonly id?: number;
+        label: string;
+        type: 'akamai_object_storage' | 'custom_https';
+    };
+    path?: never;
+    query?: never;
+    url: 'monitor/streams/destinations';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60476](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60476)_
+
+### `PostDestinationError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60629](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60629)_
+
+### `PostDestinationErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60608](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60608)_
+
+### `PostDestinationResponse`
+
+```ts
+{
+    readonly created?: string;
+    readonly created_by?: string;
+    details: {
+        access_key_id: number;
+        bucket_name: string;
+        host: string;
+        path?: string;
+    } | {
+        authentication: {
+            details?: {
+                basic_authentication_password: string;
+                basic_authentication_user: string;
+            };
+            type: 'none' | 'basic';
+        };
+        client_certificate_details?: {
+            client_ca_certificate: string;
+            client_certificate: string;
+            client_private_key: string;
+            tls_hostname: string;
+        };
+        content_type: 'application/json' | 'application/json; charset=utf-8';
+        custom_headers?: Array<{
+            name: string;
+            value: string;
+        }>;
+        data_compression: 'gzip' | 'none';
+        endpoint_url: string;
+    };
+    readonly id?: number;
+    label: string;
+    status?: 'active' | 'inactive';
+    type: 'akamai_object_storage' | 'custom_https';
+    readonly updated?: string;
+    readonly updated_by?: string;
+    readonly version?: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60779](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60779)_
+
+### `PostDestinationResponses`
+
+```ts
+{
+    200: {
+        readonly created?: string;
+        readonly created_by?: string;
+        details: {
+            access_key_id: number;
+            bucket_name: string;
+            host: string;
+            path?: string;
+        } | {
+            authentication: {
+                details?: {
+                    basic_authentication_password: string;
+                    basic_authentication_user: string;
+                };
+                type: 'none' | 'basic';
+            };
+            client_certificate_details?: {
+                client_ca_certificate: string;
+                client_certificate: string;
+                client_private_key: string;
+                tls_hostname: string;
+            };
+            content_type: 'application/json' | 'application/json; charset=utf-8';
+            custom_headers?: Array<{
+                name: string;
+                value: string;
+            }>;
+            data_compression: 'gzip' | 'none';
+            endpoint_url: string;
+        };
+        readonly id?: number;
+        label: string;
+        status?: 'active' | 'inactive';
+        type: 'akamai_object_storage' | 'custom_https';
+        readonly updated?: string;
+        readonly updated_by?: string;
+        readonly version?: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60631](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60631)_
+
+### `PostGetTokenData`
+
+```ts
+{
+    body: {
+        entity_ids?: Array<string>;
+    } | {
+        entity_ids: Array<number>;
+    };
+    path: {
+        serviceType: string;
+    };
+    query?: never;
+    url: 'monitor/services/{serviceType}/token';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59882](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59882)_
+
+### `PostGetTokenError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59940](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59940)_
+
+### `PostGetTokenErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59919](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59919)_
+
+### `PostGetTokenResponse`
+
+```ts
+{
+    token: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59954](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59954)_
+
+### `PostGetTokenResponses`
+
+```ts
+{
+    200: {
+        token: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59942](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59942)_
+
+### `PostNotificationChannelData`
+
+```ts
+{
+    body: {
+        channel_type: 'email' | 'webhook';
+        details: {
+            email?: {
+                readonly recipient_type?: 'user' | 'read_write_users' | 'read_users';
+                usernames?: Array<string>;
+            };
+        } | {
+            webhook?: {
+                authentication: {
+                    details?: {
+                        basic_authentication_password: string;
+                        basic_authentication_user: string;
+                    } | null;
+                    type: 'none' | 'basic';
+                };
+                client_certificate_details?: {
+                    client_ca_certificate: string;
+                    client_certificate: string;
+                    client_private_key: string;
+                    tls_hostname?: string;
+                };
+                custom_headers?: Array<{
+                    name: string;
+                    value: string;
+                }>;
+                data_compression?: 'gzip' | 'none';
+                endpoint_url: string;
+            };
+        };
+        label?: string;
+    };
+    path?: never;
+    query?: never;
+    url: 'monitor/alert-channels';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54807](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54807)_
+
+### `PostNotificationChannelError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54964](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54964)_
+
+### `PostNotificationChannelErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54943](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54943)_
+
+### `PostNotificationChannelResponse`
+
+```ts
+{
+    alerts: {
+        alert_count: number;
+        type: 'alert-definitions';
+        url: string;
+    };
+    channel_type: 'email' | 'webhook';
+    created: string;
+    created_by: string;
+    details: {
+        email: {
+            readonly recipient_type: 'user' | 'read_write_users' | 'read_users';
+            usernames: Array<string>;
+        };
+    } | {
+        webhook: {
+            authentication: {
+                details?: {
+                    basic_authentication_password: string;
+                    basic_authentication_user: string;
+                } | null;
+                type: 'none' | 'basic';
+            };
+            client_certificate_details?: {
+                client_ca_certificate: string;
+                client_certificate: string;
+                client_private_key: string;
+                tls_hostname?: string;
+            };
+            custom_headers?: Array<{
+                name: string;
+                value: string;
+            }>;
+            data_compression?: 'gzip' | 'none';
+            endpoint_url: string;
+        };
+    };
+    id: number;
+    label: string;
+    type: 'system' | 'user';
+    updated: string;
+    updated_by: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55139](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55139)_
+
+### `PostNotificationChannelResponses`
+
+```ts
+{
+    200: {
+        alerts: {
+            alert_count: number;
+            type: 'alert-definitions';
+            url: string;
+        };
+        channel_type: 'email' | 'webhook';
+        created: string;
+        created_by: string;
+        details: {
+            email: {
+                readonly recipient_type: 'user' | 'read_write_users' | 'read_users';
+                usernames: Array<string>;
+            };
+        } | {
+            webhook: {
+                authentication: {
+                    details?: {
+                        basic_authentication_password: string;
+                        basic_authentication_user: string;
+                    } | null;
+                    type: 'none' | 'basic';
+                };
+                client_certificate_details?: {
+                    client_ca_certificate: string;
+                    client_certificate: string;
+                    client_private_key: string;
+                    tls_hostname?: string;
+                };
+                custom_headers?: Array<{
+                    name: string;
+                    value: string;
+                }>;
+                data_compression?: 'gzip' | 'none';
+                endpoint_url: string;
+            };
+        };
+        id: number;
+        label: string;
+        type: 'system' | 'user';
+        updated: string;
+        updated_by: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:54966](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L54966)_
+
+### `PostReadMetricData`
+
+```ts
+{
+    body: ({
+        entity_region: string;
+        filters?: Array<{
+            dimension_label?: string;
+            operator?: 'eq' | 'neq' | 'startswith' | 'endswith';
+            value?: string;
+        }>;
+        group_by?: Array<string>;
+        metrics: Array<{
+            aggregate_function?: 'min' | 'max' | 'avg' | 'sum';
+            name?: string;
+        }>;
+        time_granularity?: {
+            unit?: 'sec' | 'min' | 'hr' | 'days';
+            value?: number;
+        };
+    } & {
+        relative_time_duration: {
+            unit?: 'sec' | 'min' | 'hr' | 'days';
+            value?: number;
+        };
+    }) | ({
+        entity_region: string;
+        filters?: Array<{
+            dimension_label?: string;
+            operator?: 'eq' | 'neq' | 'startswith' | 'endswith';
+            value?: string;
+        }>;
+        group_by?: Array<string>;
+        metrics: Array<{
+            aggregate_function?: 'min' | 'max' | 'avg' | 'sum';
+            name?: string;
+        }>;
+        time_granularity?: {
+            unit?: 'sec' | 'min' | 'hr' | 'days';
+            value?: number;
+        };
+    } & {
+        absolute_time_duration: {
+            end?: string;
+            start?: string;
+        };
+    }) | ({
+        entity_ids: Array<number>;
+        filters?: Array<{
+            dimension_label?: string;
+            operator?: 'eq' | 'neq' | 'startswith' | 'endswith';
+            value?: string;
+        }>;
+        group_by?: Array<string>;
+        metrics: Array<{
+            aggregate_function?: 'min' | 'max' | 'avg' | 'sum';
+            name?: string;
+        }>;
+        time_granularity?: {
+            unit?: 'sec' | 'min' | 'hr' | 'days';
+            value?: number;
+        };
+    } & {
+        relative_time_duration: {
+            unit?: 'sec' | 'min' | 'hr' | 'days';
+            value?: number;
+        };
+    }) | ({
+        entity_ids: Array<number>;
+        filters?: Array<{
+            dimension_label?: string;
+            operator?: 'eq' | 'neq' | 'startswith' | 'endswith';
+            value?: string;
+        }>;
+        group_by?: Array<string>;
+        metrics: Array<{
+            aggregate_function?: 'min' | 'max' | 'avg' | 'sum';
+            name?: string;
+        }>;
+        time_granularity?: {
+            unit?: 'sec' | 'min' | 'hr' | 'days';
+            value?: number;
+        };
+    } & {
+        absolute_time_duration: {
+            end?: string;
+            start?: string;
+        };
+    });
+    path: {
+        serviceType: string;
+    };
+    query?: never;
+    url: 'monitor/services/{serviceType}/metrics';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59449](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59449)_
+
+### `PostReadMetricError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59825](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59825)_
+
+### `PostReadMetricErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59804](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59804)_
+
+### `PostReadMetricResponse`
+
+```ts
+{
+    data: {
+        result: Array<{
+            metric: {
+                [key: string]: string;
+            };
+            values: Array<Array<number | string>>;
+        }>;
+        resultType: 'matrix';
+    };
+    isPartial: boolean;
+    stats: {
+        executionTimeMsec: number;
+        seriesFetched: string;
+    };
+    status: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59880](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59880)_
+
+### `PostReadMetricResponses`
+
+```ts
+{
+    200: {
+        data: {
+            result: Array<{
+                metric: {
+                    [key: string]: string;
+                };
+                values: Array<Array<number | string>>;
+            }>;
+            resultType: 'matrix';
+        };
+        isPartial: boolean;
+        stats: {
+            executionTimeMsec: number;
+            seriesFetched: string;
+        };
+        status: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:59827](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L59827)_
+
+### `PostStreamData`
+
+```ts
+{
+    body: {
+        destinations: Array<number>;
+        details?: {
+            cluster_ids?: Array<number>;
+            is_auto_add_all_clusters_enabled?: boolean;
+        };
+        label: string;
+        status?: 'active' | 'inactive';
+        type: 'audit_logs' | 'lke_audit_logs';
+    };
+    path?: never;
+    query?: never;
+    url: 'monitor/streams';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60105](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60105)_
+
+### `PostStreamError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60175](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60175)_
+
+### `PostStreamErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60154](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60154)_
+
+### `PostStreamResponse`
+
+```ts
+{
+    readonly created?: string;
+    readonly created_by?: string;
+    destinations: Array<{
+        details: {
+            access_key_id: number;
+            bucket_name: string;
+            host: string;
+            path?: string;
+        };
+        id: number;
+        label: string;
+        type: 'akamai_object_storage';
+    }>;
+    details?: {
+        cluster_ids: Array<number>;
+        is_auto_add_all_clusters_enabled: boolean;
+    };
+    readonly id?: number;
+    label: string;
+    status?: 'active' | 'inactive';
+    readonly type: 'audit_logs' | 'lke_audit_logs';
+    readonly updated?: string;
+    readonly updated_by?: string;
+    readonly version?: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60276](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60276)_
+
+### `PostStreamResponses`
+
+```ts
+{
+    200: {
+        readonly created?: string;
+        readonly created_by?: string;
+        destinations: Array<{
+            details: {
+                access_key_id: number;
+                bucket_name: string;
+                host: string;
+                path?: string;
+            };
+            id: number;
+            label: string;
+            type: 'akamai_object_storage';
+        }>;
+        details?: {
+            cluster_ids: Array<number>;
+            is_auto_add_all_clusters_enabled: boolean;
+        };
+        readonly id?: number;
+        label: string;
+        status?: 'active' | 'inactive';
+        readonly type: 'audit_logs' | 'lke_audit_logs';
+        readonly updated?: string;
+        readonly updated_by?: string;
+        readonly version?: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:60177](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L60177)_
+
+### `PutAlertDefinitionData`
+
+```ts
+{
+    body: {
+        channel_ids?: Array<number>;
+        description?: string;
+        group_by?: Array<string>;
+        label?: string;
+        rule_criteria?: {
+            rules?: Array<{
+                aggregate_function?: 'avg' | 'sum' | 'min' | 'max';
+                dimension_filters?: Array<{
+                    dimension_label?: string;
+                    operator?: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                    value?: string;
+                }>;
+                metric?: string;
+                operator?: 'eq' | 'gt' | 'lt' | 'gte' | 'lte';
+                threshold?: number;
+            }>;
+        };
+        severity?: 0 | 1 | 2 | 3;
+        status?: 'enabled' | 'disabled';
+        trigger_conditions?: {
+            criteria_condition?: 'ALL';
+            evaluation_period_seconds?: 300 | 900 | 1800 | 3600;
+            polling_interval_seconds?: 300 | 900 | 1800 | 3600;
+            trigger_occurrences?: number;
+        };
+    } | {
+        channel_ids?: Array<number>;
+        description?: string;
+        entity_ids?: Array<string>;
+        group_by?: Array<string>;
+        label?: string;
+        rule_criteria?: {
+            rules?: Array<{
+                aggregate_function?: 'avg' | 'sum' | 'min' | 'max';
+                dimension_filters?: Array<{
+                    dimension_label?: string;
+                    operator?: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                    value?: string;
+                }>;
+                metric?: string;
+                operator?: 'eq' | 'gt' | 'lt' | 'gte' | 'lte';
+                threshold?: number;
+            }>;
+        };
+        severity?: 0 | 1 | 2 | 3;
+        status?: 'enabled' | 'disabled';
+        trigger_conditions?: {
+            criteria_condition?: 'ALL';
+            evaluation_period_seconds?: 300 | 900 | 1800 | 3600;
+            polling_interval_seconds?: 300 | 900 | 1800 | 3600;
+            trigger_occurrences?: number;
+        };
+    } | {
+        channel_ids?: Array<number>;
+        description?: string;
+        group_by?: Array<string>;
+        label?: string;
+        regions?: Array<string>;
+        rule_criteria?: {
+            rules?: Array<{
+                aggregate_function?: 'avg' | 'sum' | 'min' | 'max';
+                dimension_filters?: Array<{
+                    dimension_label?: string;
+                    operator?: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                    value?: string;
+                }>;
+                metric?: string;
+                operator?: 'eq' | 'gt' | 'lt' | 'gte' | 'lte';
+                threshold?: number;
+            }>;
+        };
+        severity?: 0 | 1 | 2 | 3;
+        status?: 'enabled' | 'disabled';
+        trigger_conditions?: {
+            criteria_condition?: 'ALL';
+            evaluation_period_seconds?: 300 | 900 | 1800 | 3600;
+            polling_interval_seconds?: 300 | 900 | 1800 | 3600;
+            trigger_occurrences?: number;
+        };
+    };
+    path: {
+        serviceType: string;
+        alertId: number;
+    };
+    query?: never;
+    url: 'monitor/services/{serviceType}/alert-definitions/{alertId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:57889](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L57889)_
+
+### `PutAlertDefinitionError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:58244](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L58244)_
+
+### `PutAlertDefinitionErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:58223](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L58223)_
+
+### `PutAlertDefinitionResponse`
+
+```ts
+{
+    readonly alert_channels: Array<{
+        id: number;
+        label: string;
+        type: 'email';
+        url: string;
+    }>;
+    readonly class: 'shared' | 'dedicated';
+    readonly created: string;
+    readonly created_by: string;
+    description: string;
+    entities: {
+        readonly count: number;
+        readonly has_more_resources: boolean;
+        readonly url: string;
+    };
+    group_by: Array<string>;
+    id: number;
+    label: string;
+    regions: Array<string>;
+    rule_criteria: {
+        rules: Array<{
+            aggregate_function: 'avg' | 'sum' | 'min' | 'max';
+            dimension_filters: Array<{
+                dimension_label: string;
+                label: string;
+                operator: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                value: string;
+            }>;
+            label: string;
+            metric: string;
+            operator: 'eq' | 'gt' | 'lt' | 'gte' | 'lt';
+            threshold: number;
+            readonly unit: 'number' | 'byte' | 'second' | 'percent' | 'bit_per_second' | 'millisecond' | 'KB' | 'MB' | 'GB';
+        }>;
+    };
+    scope: 'account' | 'entity' | 'region';
+    readonly service_type: string;
+    severity: 0 | 1 | 2 | 3;
+    readonly status: 'enabling' | 'enabled' | 'disabling' | 'disabled' | 'failed' | 'provisioning';
+    trigger_conditions: {
+        criteria_condition: 'ALL';
+        evaluation_period_seconds: 300 | 900 | 1800 | 3600;
+        polling_interval_seconds: 300 | 900 | 1800 | 3600;
+        trigger_occurrences: number;
+    };
+    readonly type: 'user' | 'system';
+    readonly updated: string;
+    readonly updated_by: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:58448](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L58448)_
+
+### `PutAlertDefinitionResponses`
+
+```ts
+{
+    200: {
+        readonly alert_channels: Array<{
+            id: number;
+            label: string;
+            type: 'email';
+            url: string;
+        }>;
+        readonly class: 'shared' | 'dedicated';
+        readonly created: string;
+        readonly created_by: string;
+        description: string;
+        entities: {
+            readonly count: number;
+            readonly has_more_resources: boolean;
+            readonly url: string;
+        };
+        group_by: Array<string>;
+        id: number;
+        label: string;
+        regions: Array<string>;
+        rule_criteria: {
+            rules: Array<{
+                aggregate_function: 'avg' | 'sum' | 'min' | 'max';
+                dimension_filters: Array<{
+                    dimension_label: string;
+                    label: string;
+                    operator: 'eq' | 'neq' | 'startswith' | 'endswith' | 'in';
+                    value: string;
+                }>;
+                label: string;
+                metric: string;
+                operator: 'eq' | 'gt' | 'lt' | 'gte' | 'lt';
+                threshold: number;
+                readonly unit: 'number' | 'byte' | 'second' | 'percent' | 'bit_per_second' | 'millisecond' | 'KB' | 'MB' | 'GB';
+            }>;
+        };
+        scope: 'account' | 'entity' | 'region';
+        readonly service_type: string;
+        severity: 0 | 1 | 2 | 3;
+        readonly status: 'enabling' | 'enabled' | 'disabling' | 'disabled' | 'failed' | 'provisioning';
+        trigger_conditions: {
+            criteria_condition: 'ALL';
+            evaluation_period_seconds: 300 | 900 | 1800 | 3600;
+            polling_interval_seconds: 300 | 900 | 1800 | 3600;
+            trigger_occurrences: number;
+        };
+        readonly type: 'user' | 'system';
+        readonly updated: string;
+        readonly updated_by: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:58246](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L58246)_
+
+### `PutDestinationData`
+
+```ts
+{
+    body: {
+        readonly created?: string;
+        readonly created_by?: string;
+        details?: {
+            access_key_id: string;
+            access_key_secret: string;
+            bucket_name: string;
+            host: string;
+            path?: string;
+        } | {
+            authentication: {
+                details?: {
+                    basic_authentication_password: string;
+                    basic_authentication_user: string;
+                };
+                type: 'none' | 'basic';
+            };
+            client_certificate_details?: {
+                client_ca_certificate: string;
+                client_certificate: string;
+                client_private_key: string;
+                tls_hostname: string;
+            };
+            content_type: 'application/json' | 'application/json; charset=utf-8';
+            custom_headers?: Array<{
+                name: string;
+                value: string;
+            }>;
+            data_compression: 'gzip' | 'none';
+            endpoint_url: string;
+        };
+        readonly id?: number;
+        label?: string;
+        type?: 'akamai_object_storage' | 'custom_https';
+        readonly updated?: string;
+        readonly updated_by?: string;
+        readonly version?: number;
+    };
+    path: {
+        destinationId: number;
+    };
+    query?: never;
+    url: 'monitor/streams/destinations/{destinationId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61012](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61012)_
+
+### `PutDestinationError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61190](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61190)_
+
+### `PutDestinationErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61169](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61169)_
+
+### `PutDestinationResponse`
+
+```ts
+{
+    readonly created?: string;
+    readonly created_by?: string;
+    details: {
+        access_key_id: number;
+        bucket_name: string;
+        host: string;
+        path?: string;
+    } | {
+        authentication: {
+            details?: {
+                basic_authentication_password: string;
+                basic_authentication_user: string;
+            };
+            type: 'none' | 'basic';
+        };
+        client_certificate_details?: {
+            client_ca_certificate: string;
+            client_certificate: string;
+            client_private_key: string;
+            tls_hostname: string;
+        };
+        content_type: 'application/json' | 'application/json; charset=utf-8';
+        custom_headers?: Array<{
+            name: string;
+            value: string;
+        }>;
+        data_compression: 'gzip' | 'none';
+        endpoint_url: string;
+    };
+    readonly id?: number;
+    label: string;
+    status?: 'active' | 'inactive';
+    type: 'akamai_object_storage' | 'custom_https';
+    readonly updated?: string;
+    readonly updated_by?: string;
+    readonly version?: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61340](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61340)_
+
+### `PutDestinationResponses`
+
+```ts
+{
+    200: {
+        readonly created?: string;
+        readonly created_by?: string;
+        details: {
+            access_key_id: number;
+            bucket_name: string;
+            host: string;
+            path?: string;
+        } | {
+            authentication: {
+                details?: {
+                    basic_authentication_password: string;
+                    basic_authentication_user: string;
+                };
+                type: 'none' | 'basic';
+            };
+            client_certificate_details?: {
+                client_ca_certificate: string;
+                client_certificate: string;
+                client_private_key: string;
+                tls_hostname: string;
+            };
+            content_type: 'application/json' | 'application/json; charset=utf-8';
+            custom_headers?: Array<{
+                name: string;
+                value: string;
+            }>;
+            data_compression: 'gzip' | 'none';
+            endpoint_url: string;
+        };
+        readonly id?: number;
+        label: string;
+        status?: 'active' | 'inactive';
+        type: 'akamai_object_storage' | 'custom_https';
+        readonly updated?: string;
+        readonly updated_by?: string;
+        readonly version?: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61192](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61192)_
+
+### `PutNotificationChannelData`
+
+```ts
+{
+    body: {
+        details?: {
+            email?: {
+                readonly recipient_type?: 'user' | 'read_write_users' | 'read_users';
+                usernames?: Array<string>;
+            };
+        } | {
+            webhook?: {
+                authentication: {
+                    details?: {
+                        basic_authentication_password: string;
+                        basic_authentication_user: string;
+                    } | null;
+                    type: 'none' | 'basic';
+                };
+                client_certificate_details?: {
+                    client_ca_certificate: string;
+                    client_certificate: string;
+                    client_private_key: string;
+                    tls_hostname?: string;
+                };
+                custom_headers?: Array<{
+                    name: string;
+                    value: string;
+                }>;
+                data_compression?: 'gzip' | 'none';
+                endpoint_url: string;
+            };
+        };
+        label?: string;
+    };
+    path: {
+        channelId: number;
+    };
+    query?: never;
+    url: 'monitor/alert-channels/{channelId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55555](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55555)_
+
+### `PutNotificationChannelError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55709](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55709)_
+
+### `PutNotificationChannelErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55688](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55688)_
+
+### `PutNotificationChannelResponse`
+
+```ts
+{
+    alerts: {
+        alert_count: number;
+        type: 'alert-definitions';
+        url: string;
+    };
+    channel_type: 'email' | 'webhook';
+    created: string;
+    created_by: string;
+    details: {
+        email: {
+            readonly recipient_type: 'user' | 'read_write_users' | 'read_users';
+            usernames: Array<string>;
+        };
+    } | {
+        webhook: {
+            authentication: {
+                details?: {
+                    basic_authentication_password: string;
+                    basic_authentication_user: string;
+                } | null;
+                type: 'none' | 'basic';
+            };
+            client_certificate_details?: {
+                client_ca_certificate: string;
+                client_certificate: string;
+                client_private_key: string;
+                tls_hostname?: string;
+            };
+            custom_headers?: Array<{
+                name: string;
+                value: string;
+            }>;
+            data_compression?: 'gzip' | 'none';
+            endpoint_url: string;
+        };
+    };
+    id: number;
+    label: string;
+    type: 'system' | 'user';
+    updated: string;
+    updated_by: string;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55884](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55884)_
+
+### `PutNotificationChannelResponses`
+
+```ts
+{
+    200: {
+        alerts: {
+            alert_count: number;
+            type: 'alert-definitions';
+            url: string;
+        };
+        channel_type: 'email' | 'webhook';
+        created: string;
+        created_by: string;
+        details: {
+            email: {
+                readonly recipient_type: 'user' | 'read_write_users' | 'read_users';
+                usernames: Array<string>;
+            };
+        } | {
+            webhook: {
+                authentication: {
+                    details?: {
+                        basic_authentication_password: string;
+                        basic_authentication_user: string;
+                    } | null;
+                    type: 'none' | 'basic';
+                };
+                client_certificate_details?: {
+                    client_ca_certificate: string;
+                    client_certificate: string;
+                    client_private_key: string;
+                    tls_hostname?: string;
+                };
+                custom_headers?: Array<{
+                    name: string;
+                    value: string;
+                }>;
+                data_compression?: 'gzip' | 'none';
+                endpoint_url: string;
+            };
+        };
+        id: number;
+        label: string;
+        type: 'system' | 'user';
+        updated: string;
+        updated_by: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55711](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55711)_
+
+### `PutStreamData`
+
+```ts
+{
+    body: {
+        destinations?: Array<number>;
+        details?: {
+            cluster_ids?: Array<number>;
+            is_auto_add_all_clusters_enabled?: boolean;
+        };
+        label?: string;
+        status?: 'active' | 'inactive';
+    };
+    path: {
+        streamId: number;
+    };
+    query?: never;
+    url: 'monitor/streams/{streamId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61727](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61727)_
+
+### `PutStreamError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61800](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61800)_
+
+### `PutStreamErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61779](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61779)_
+
+### `PutStreamResponse`
+
+```ts
+{
+    readonly created?: string;
+    readonly created_by?: string;
+    destinations: Array<{
+        details: {
+            access_key_id: number;
+            bucket_name: string;
+            host: string;
+            path?: string;
+        };
+        id: number;
+        label: string;
+        type: 'akamai_object_storage';
+    }>;
+    details?: {
+        cluster_ids: Array<number>;
+        is_auto_add_all_clusters_enabled: boolean;
+    };
+    readonly id?: number;
+    label: string;
+    status?: 'active' | 'inactive';
+    readonly type: 'audit_logs' | 'lke_audit_logs';
+    readonly updated?: string;
+    readonly updated_by?: string;
+    readonly version?: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61901](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61901)_
+
+### `PutStreamResponses`
+
+```ts
+{
+    200: {
+        readonly created?: string;
+        readonly created_by?: string;
+        destinations: Array<{
+            details: {
+                access_key_id: number;
+                bucket_name: string;
+                host: string;
+                path?: string;
+            };
+            id: number;
+            label: string;
+            type: 'akamai_object_storage';
+        }>;
+        details?: {
+            cluster_ids: Array<number>;
+            is_auto_add_all_clusters_enabled: boolean;
+        };
+        readonly id?: number;
+        label: string;
+        status?: 'active' | 'inactive';
+        readonly type: 'audit_logs' | 'lke_audit_logs';
+        readonly updated?: string;
+        readonly updated_by?: string;
+        readonly version?: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:61802](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L61802)_
+
+### `VerifyNotificationChannelData`
+
+```ts
+{
+    body: {
+        webhook: {
+            authentication: {
+                details?: {
+                    basic_authentication_password: string;
+                    basic_authentication_user: string;
+                } | null;
+                type: 'none' | 'basic';
+            };
+            client_certification_details?: {
+                client_ca_certificate: string;
+                client_certificate: string;
+                client_private_key: string;
+                tls_hostname?: string;
+            };
+            custom_headers?: Array<{
+                name: string;
+                value: string;
+            }>;
+            data_compression?: 'gzip' | 'none';
+            endpoint_url: string;
+        };
+    };
+    path?: never;
+    query?: never;
+    url: 'monitor/alert-channels/verify';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55141](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55141)_
+
+### `VerifyNotificationChannelError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55268](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55268)_
+
+### `VerifyNotificationChannelErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55247](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55247)_
+
+### `VerifyNotificationChannelResponse`
+
+```ts
+{
+    webhook: {
+        http_status: number;
+        response: string;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55297](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55297)_
+
+### `VerifyNotificationChannelResponses`
+
+```ts
+{
+    200: {
+        webhook: {
+            http_status: number;
+            response: string;
+        };
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:55270](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L55270)_

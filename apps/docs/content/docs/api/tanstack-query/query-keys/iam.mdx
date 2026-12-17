@@ -1,0 +1,303 @@
+---
+title: IAM
+description: Query keys for IAM API operations.
+---
+
+### `getDelegationProfileChildAccountQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getDelegationProfileChildAccountQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getDelegationProfileChildAccountQueryKey({
+  path: {
+    euuid: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5315](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5315)_
+
+### `getIamDelegationAllChildAccountsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIamDelegationAllChildAccountsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIamDelegationAllChildAccountsQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5143](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5143)_
+
+### `getIamDelegationChildAccountUsersQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIamDelegationChildAccountUsersQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIamDelegationChildAccountUsersQueryKey({
+  path: {
+    euuid: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5172](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5172)_
+
+### `getIamDelegationDefaultRolePermissionsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIamDelegationDefaultRolePermissionsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIamDelegationDefaultRolePermissionsQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5229](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5229)_
+
+### `getIamDelegationProfileChildAccountQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIamDelegationProfileChildAccountQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIamDelegationProfileChildAccountQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5286](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5286)_
+
+### `getIamDelegationUserChildAccountsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIamDelegationUserChildAccountsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIamDelegationUserChildAccountsQueryKey({
+  path: {
+    username: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5390](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5390)_
+
+### `getIamUsersRolePermissionsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIamUsersRolePermissionsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIamUsersRolePermissionsQueryKey({
+  path: {
+    username: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5911](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5911)_
+
+### `getIdpConfigCertificatesInfiniteQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigCertificatesInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigCertificatesInfiniteQueryKey({
+  path: {
+    idpConfigId: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5622](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5622)_
+
+### `getIdpConfigCertificatesQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigCertificatesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigCertificatesQueryKey({
+  path: {
+    idpConfigId: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5597](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5597)_
+
+### `getIdpConfigQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigQueryKey({
+  path: {
+    idpConfigId: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5548](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5548)_
+
+### `getIdpConfigsInfiniteQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigsInfiniteQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5444](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5444)_
+
+### `getIdpConfigsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigsQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5419](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5419)_
+
+### `getIdpConfigUsersExcludedInfiniteQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigUsersExcludedInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigUsersExcludedInfiniteQueryKey({
+  path: {
+    idpConfigId: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5731](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5731)_
+
+### `getIdpConfigUsersExcludedQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigUsersExcludedQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigUsersExcludedQueryKey({
+  path: {
+    idpConfigId: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5706](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5706)_
+
+### `getIdpConfigUsersIncludedInfiniteQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigUsersIncludedInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigUsersIncludedInfiniteQueryKey({
+  path: {
+    idpConfigId: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5816](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5816)_
+
+### `getIdpConfigUsersIncludedQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIdpConfigUsersIncludedQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIdpConfigUsersIncludedQueryKey({
+  path: {
+    idpConfigId: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5791](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5791)_
+
+### `getRolePermissionsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getRolePermissionsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRolePermissionsQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5876](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5876)_

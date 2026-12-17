@@ -1,0 +1,205 @@
+---
+title: Kubernetes
+description: Query options for Kubernetes API operations.
+---
+
+### `getLkeClusterAclOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getLkeClusterAclOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeClusterAclOptions({
+  path: {
+    clusterId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10122](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10122)_
+
+### `getLkeClusterApiEndpointsOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getLkeClusterApiEndpointsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeClusterApiEndpointsOptions({
+  path: {
+    clusterId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10063](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10063)_
+
+### `getLkeClusterDashboardOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getLkeClusterDashboardOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeClusterDashboardOptions({
+  path: {
+    clusterId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10187](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10187)_
+
+### `getLkeClusterKubeconfigOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getLkeClusterKubeconfigOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeClusterKubeconfigOptions({
+  path: {
+    clusterId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10246](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10246)_
+
+### `getLkeClusterNodeOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getLkeClusterNodeOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeClusterNodeOptions({
+  path: {
+    clusterId: 1,
+    nodeId: "example"
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10309](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10309)_
+
+### `getLkeClusterOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getLkeClusterOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeClusterOptions({
+  path: {
+    clusterId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10004](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10004)_
+
+### `getLkeClusterPoolsOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getLkeClusterPoolsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeClusterPoolsOptions({
+  path: {
+    clusterId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10370](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10370)_
+
+### `getLkeClustersOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getLkeClustersOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeClustersOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9906](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9906)_
+
+### `getLkeNodePoolOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getLkeNodePoolOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeNodePoolOptions({
+  path: {
+    clusterId: 1,
+    poolId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10464](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10464)_
+
+### `getLkeTiersVersionOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getLkeTiersVersionOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeTiersVersionOptions({
+  path: {
+    tier: "enterprise",
+    version: "example"
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10689](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10689)_
+
+### `getLkeTiersVersionsOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getLkeTiersVersionsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeTiersVersionsOptions({
+  path: {
+    tier: "enterprise"
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10659](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10659)_
+
+### `getLkeTypesOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getLkeTypesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeTypesOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10715](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10715)_
+
+### `getLkeVersionOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getLkeVersionOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeVersionOptions({
+  path: {
+    version: "example"
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10775](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10775)_
+
+### `getLkeVersionsOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getLkeVersionsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getLkeVersionsOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10745](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10745)_

@@ -1,0 +1,320 @@
+---
+title: Resource Locks
+description: TypeScript types for Resource Locks API operations.
+---
+
+### `DeleteResourceLockData`
+
+```ts
+{
+    body?: never;
+    path: {
+        resourceLockId: number;
+    };
+    query?: never;
+    url: 'locks/{resourceLockId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51254](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51254)_
+
+### `DeleteResourceLockError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51287](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51287)_
+
+### `DeleteResourceLockErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51266](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51266)_
+
+### `DeleteResourceLockResponse`
+
+```ts
+{
+    [key: string]: unknown;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51298](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51298)_
+
+### `DeleteResourceLockResponses`
+
+```ts
+{
+    200: {
+        [key: string]: unknown;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51289](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51289)_
+
+### `GetResourceLockData`
+
+```ts
+{
+    body?: never;
+    path: {
+        resourceLockId: number;
+    };
+    query?: never;
+    url: 'locks/{resourceLockId}';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51300](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51300)_
+
+### `GetResourceLockError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51333](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51333)_
+
+### `GetResourceLockErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51312](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51312)_
+
+### `GetResourceLockResponse`
+
+```ts
+{
+    entity: {
+        id: number;
+        label: string;
+        type: 'linode' | 'lkecluster' | 'lkenodepool' | 'nodebalancer' | 'volume';
+        url: string;
+    };
+    id: number;
+    lock_type: 'cannot_delete' | 'cannot_delete_with_subresources';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51380](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51380)_
+
+### `GetResourceLockResponses`
+
+```ts
+{
+    200: {
+        entity: {
+            id: number;
+            label: string;
+            type: 'linode' | 'lkecluster' | 'lkenodepool' | 'nodebalancer' | 'volume';
+            url: string;
+        };
+        id: number;
+        lock_type: 'cannot_delete' | 'cannot_delete_with_subresources';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51335](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51335)_
+
+### `GetResourceLocksData`
+
+```ts
+{
+    body?: never;
+    path?: never;
+    query?: never;
+    url: 'locks';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51038](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51038)_
+
+### `GetResourceLocksError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51066](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51066)_
+
+### `GetResourceLocksErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51045](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51045)_
+
+### `GetResourceLocksResponse`
+
+```ts
+{
+    data: Array<{
+        entity: {
+            id: number;
+            label: string;
+            type: 'linode' | 'lkecluster' | 'lkenodepool' | 'nodebalancer' | 'volume';
+            url: string;
+        };
+        id: number;
+        lock_type: 'cannot_delete' | 'cannot_delete_with_subresources';
+    }>;
+    readonly page: number;
+    readonly pages: number;
+    readonly results: number;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51130](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51130)_
+
+### `GetResourceLocksResponses`
+
+```ts
+{
+    200: {
+        data: Array<{
+            entity: {
+                id: number;
+                label: string;
+                type: 'linode' | 'lkecluster' | 'lkenodepool' | 'nodebalancer' | 'volume';
+                url: string;
+            };
+            id: number;
+            lock_type: 'cannot_delete' | 'cannot_delete_with_subresources';
+        }>;
+        readonly page: number;
+        readonly pages: number;
+        readonly results: number;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51068](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51068)_
+
+### `PostResourceLockData`
+
+```ts
+{
+    body: {
+        entity_id: number;
+        entity_type: 'linode' | 'nodebalancer' | 'volume';
+        lock_type: 'cannot_delete' | 'cannot_delete_with_subresources';
+    } | {
+        entity_id: number;
+        entity_type: 'lkecluster' | 'lkenodepool';
+        lock_type: 'cannot_delete';
+    };
+    path?: never;
+    query?: never;
+    url: 'locks';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51132](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51132)_
+
+### `PostResourceLockError`
+
+```ts
+{
+    errors: Array<{
+        field: string;
+        reason: string;
+    }>;
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51205](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51205)_
+
+### `PostResourceLockErrors`
+
+```ts
+{
+    default: {
+        errors: Array<{
+            field: string;
+            reason: string;
+        }>;
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51184](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51184)_
+
+### `PostResourceLockResponse`
+
+```ts
+{
+    entity: {
+        id: number;
+        label: string;
+        type: 'linode' | 'lkecluster' | 'lkenodepool' | 'nodebalancer' | 'volume';
+        url: string;
+    };
+    id: number;
+    lock_type: 'cannot_delete' | 'cannot_delete_with_subresources';
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51252](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51252)_
+
+### `PostResourceLockResponses`
+
+```ts
+{
+    200: {
+        entity: {
+            id: number;
+            label: string;
+            type: 'linode' | 'lkecluster' | 'lkenodepool' | 'nodebalancer' | 'volume';
+            url: string;
+        };
+        id: number;
+        lock_type: 'cannot_delete' | 'cannot_delete_with_subresources';
+    };
+}
+```
+
+_Source: [packages/api/src/generated/types.gen.ts:51207](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/types.gen.ts#L51207)_

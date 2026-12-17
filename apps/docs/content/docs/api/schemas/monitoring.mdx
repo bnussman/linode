@@ -1,0 +1,3241 @@
+---
+title: Monitoring
+description: Zod schemas for Monitoring API operations.
+---
+
+### `deleteAlertDefinitionResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:18361](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L18361)_
+
+### `deleteDestinationResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19698](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19698)_
+
+### `deleteNotificationChannelResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17436](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17436)_
+
+### `deleteStreamResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19902](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19902)_
+
+### `getAlertDefinitionEntitiesResponseSchema`
+
+Returns entities for the specified alert definition.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodUnion<readonly [
+            z.ZodInt,
+            z.ZodString
+        ]>;
+        label: z.ZodReadonly<z.ZodString>;
+        type: z.ZodReadonly<z.ZodString>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19074](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19074)_
+
+### `getAlertDefinitionResponseSchema`
+
+Returns the specified alert definition.
+
+```ts
+z.ZodObject<{
+    alert_channels: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodEnum<{
+            email: "email";
+        }>;
+        url: z.ZodString;
+    }, z.core.$strip>>>;
+    class: z.ZodReadonly<z.ZodEnum<{
+        dedicated: "dedicated";
+        shared: "shared";
+    }>>;
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    created_by: z.ZodReadonly<z.ZodString>;
+    description: z.ZodString;
+    entities: z.ZodObject<{
+        count: z.ZodReadonly<z.ZodInt>;
+        has_more_resources: z.ZodReadonly<z.ZodBoolean>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>;
+    group_by: z.ZodArray<z.ZodString>;
+    id: z.ZodInt;
+    label: z.ZodString;
+    regions: z.ZodArray<z.ZodString>;
+    rule_criteria: z.ZodObject<{
+        rules: z.ZodArray<z.ZodObject<{
+            aggregate_function: z.ZodEnum<{
+                avg: "avg";
+                max: "max";
+                min: "min";
+                sum: "sum";
+            }>;
+            dimension_filters: z.ZodArray<z.ZodObject<{
+                dimension_label: z.ZodString;
+                label: z.ZodString;
+                operator: z.ZodEnum<{
+                    endswith: "endswith";
+                    eq: "eq";
+                    in: "in";
+                    neq: "neq";
+                    startswith: "startswith";
+                }>;
+                value: z.ZodString;
+            }, z.core.$strip>>;
+            label: z.ZodString;
+            metric: z.ZodString;
+            operator: z.ZodEnum<{
+                eq: "eq";
+                gt: "gt";
+                gte: "gte";
+                lt: "lt";
+            }>;
+            threshold: z.ZodNumber;
+            unit: z.ZodReadonly<z.ZodEnum<{
+                GB: "GB";
+                KB: "KB";
+                MB: "MB";
+                bit_per_second: "bit_per_second";
+                byte: "byte";
+                millisecond: "millisecond";
+                number: "number";
+                percent: "percent";
+                second: "second";
+            }>>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>;
+    scope: z.ZodEnum<{
+        account: "account";
+        entity: "entity";
+        region: "region";
+    }>;
+    service_type: z.ZodReadonly<z.ZodString>;
+    severity: z.ZodUnion<readonly [
+        z.ZodLiteral<0>,
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>
+    ]>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        disabling: "disabling";
+        enabled: "enabled";
+        enabling: "enabling";
+        failed: "failed";
+        provisioning: "provisioning";
+    }>>;
+    trigger_conditions: z.ZodObject<{
+        criteria_condition: z.ZodEnum<{
+            ALL: "ALL";
+        }>;
+        evaluation_period_seconds: z.ZodUnion<readonly [
+            z.ZodLiteral<300>,
+            z.ZodLiteral<900>,
+            z.ZodLiteral<1800>,
+            z.ZodLiteral<3600>
+        ]>;
+        polling_interval_seconds: z.ZodUnion<readonly [
+            z.ZodLiteral<300>,
+            z.ZodLiteral<900>,
+            z.ZodLiteral<1800>,
+            z.ZodLiteral<3600>
+        ]>;
+        trigger_occurrences: z.ZodInt;
+    }, z.core.$strip>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        system: "system";
+        user: "user";
+    }>>;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+    updated_by: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:18371](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L18371)_
+
+### `getAlertDefinitionsForServiceTypeResponseSchema`
+
+Returns a paginated list of alert definitions for the specified service type.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        alert_channels: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodString;
+            type: z.ZodEnum<{
+                email: "email";
+            }>;
+            url: z.ZodString;
+        }, z.core.$strip>>>;
+        class: z.ZodReadonly<z.ZodEnum<{
+            dedicated: "dedicated";
+            shared: "shared";
+        }>>;
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        created_by: z.ZodReadonly<z.ZodString>;
+        description: z.ZodString;
+        entities: z.ZodObject<{
+            count: z.ZodReadonly<z.ZodInt>;
+            has_more_resources: z.ZodReadonly<z.ZodBoolean>;
+            url: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>;
+        group_by: z.ZodArray<z.ZodString>;
+        id: z.ZodInt;
+        label: z.ZodString;
+        regions: z.ZodArray<z.ZodString>;
+        rule_criteria: z.ZodObject<{
+            rules: z.ZodArray<z.ZodObject<{
+                aggregate_function: z.ZodEnum<{
+                    avg: "avg";
+                    max: "max";
+                    min: "min";
+                    sum: "sum";
+                }>;
+                dimension_filters: z.ZodArray<z.ZodObject<{
+                    dimension_label: z.ZodString;
+                    label: z.ZodString;
+                    operator: z.ZodEnum<{
+                        endswith: "endswith";
+                        eq: "eq";
+                        in: "in";
+                        neq: "neq";
+                        startswith: "startswith";
+                    }>;
+                    value: z.ZodString;
+                }, z.core.$strip>>;
+                label: z.ZodString;
+                metric: z.ZodString;
+                operator: z.ZodEnum<{
+                    eq: "eq";
+                    gt: "gt";
+                    gte: "gte";
+                    lt: "lt";
+                }>;
+                threshold: z.ZodNumber;
+                unit: z.ZodReadonly<z.ZodEnum<{
+                    GB: "GB";
+                    KB: "KB";
+                    MB: "MB";
+                    bit_per_second: "bit_per_second";
+                    byte: "byte";
+                    millisecond: "millisecond";
+                    number: "number";
+                    percent: "percent";
+                    second: "second";
+                }>>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+        scope: z.ZodEnum<{
+            account: "account";
+            entity: "entity";
+            region: "region";
+        }>;
+        service_type: z.ZodReadonly<z.ZodString>;
+        severity: z.ZodUnion<readonly [
+            z.ZodLiteral<0>,
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            disabled: "disabled";
+            disabling: "disabling";
+            enabled: "enabled";
+            enabling: "enabling";
+            failed: "failed";
+            provisioning: "provisioning";
+        }>>;
+        trigger_conditions: z.ZodObject<{
+            criteria_condition: z.ZodEnum<{
+                ALL: "ALL";
+            }>;
+            evaluation_period_seconds: z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>;
+            polling_interval_seconds: z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>;
+            trigger_occurrences: z.ZodInt;
+        }, z.core.$strip>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            system: "system";
+            user: "user";
+        }>>;
+        updated: z.ZodReadonly<z.ZodISODateTime>;
+        updated_by: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17948](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17948)_
+
+### `getAlertDefinitionsResponseSchema`
+
+Returns a paginated list of all alert definitions.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        alert_channels: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodString;
+            type: z.ZodEnum<{
+                email: "email";
+            }>;
+            url: z.ZodString;
+        }, z.core.$strip>>>;
+        class: z.ZodReadonly<z.ZodEnum<{
+            dedicated: "dedicated";
+            shared: "shared";
+        }>>;
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        created_by: z.ZodReadonly<z.ZodString>;
+        description: z.ZodString;
+        entities: z.ZodObject<{
+            count: z.ZodReadonly<z.ZodInt>;
+            has_more_resources: z.ZodReadonly<z.ZodBoolean>;
+            url: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>;
+        group_by: z.ZodArray<z.ZodString>;
+        id: z.ZodInt;
+        label: z.ZodString;
+        regions: z.ZodArray<z.ZodString>;
+        rule_criteria: z.ZodObject<{
+            rules: z.ZodArray<z.ZodObject<{
+                aggregate_function: z.ZodEnum<{
+                    avg: "avg";
+                    max: "max";
+                    min: "min";
+                    sum: "sum";
+                }>;
+                dimension_filters: z.ZodArray<z.ZodObject<{
+                    dimension_label: z.ZodString;
+                    label: z.ZodString;
+                    operator: z.ZodEnum<{
+                        endswith: "endswith";
+                        eq: "eq";
+                        in: "in";
+                        neq: "neq";
+                        startswith: "startswith";
+                    }>;
+                    value: z.ZodString;
+                }, z.core.$strip>>;
+                label: z.ZodString;
+                metric: z.ZodString;
+                operator: z.ZodEnum<{
+                    eq: "eq";
+                    gt: "gt";
+                    gte: "gte";
+                    lt: "lt";
+                }>;
+                threshold: z.ZodNumber;
+                unit: z.ZodReadonly<z.ZodEnum<{
+                    GB: "GB";
+                    KB: "KB";
+                    MB: "MB";
+                    bit_per_second: "bit_per_second";
+                    byte: "byte";
+                    millisecond: "millisecond";
+                    number: "number";
+                    percent: "percent";
+                    second: "second";
+                }>>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+        scope: z.ZodEnum<{
+            account: "account";
+            entity: "entity";
+            region: "region";
+        }>;
+        service_type: z.ZodReadonly<z.ZodString>;
+        severity: z.ZodUnion<readonly [
+            z.ZodLiteral<0>,
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            disabled: "disabled";
+            disabling: "disabling";
+            enabled: "enabled";
+            enabling: "enabling";
+            failed: "failed";
+            provisioning: "provisioning";
+        }>>;
+        trigger_conditions: z.ZodObject<{
+            criteria_condition: z.ZodEnum<{
+                ALL: "ALL";
+            }>;
+            evaluation_period_seconds: z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>;
+            polling_interval_seconds: z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>;
+            trigger_occurrences: z.ZodInt;
+        }, z.core.$strip>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            system: "system";
+            user: "user";
+        }>>;
+        updated: z.ZodReadonly<z.ZodISODateTime>;
+        updated_by: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17616](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17616)_
+
+### `getDashboardsAllResponseSchema`
+
+Returns a paginated list of dashboards.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        description: z.ZodOptional<z.ZodString>;
+        group_by: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodString>>>;
+        id: z.ZodInt;
+        label: z.ZodString;
+        service_type: z.ZodString;
+        type: z.ZodEnum<{
+            standard: "standard";
+        }>;
+        updated: z.ZodReadonly<z.ZodISODateTime>;
+        widget_groups: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            options: z.ZodObject<{
+                toggles: z.ZodArray<z.ZodObject<{
+                    dimension: z.ZodString;
+                    is_checked: z.ZodBoolean;
+                    name: z.ZodString;
+                }, z.core.$strip>>;
+            }, z.core.$strip>;
+            group_by_type: z.ZodEnum<{
+                toggles: "toggles";
+            }>;
+            name: z.ZodString;
+        }, z.core.$strip>>>;
+        widgets: z.ZodArray<z.ZodObject<{
+            aggregate_function: z.ZodDefault<z.ZodEnum<{
+                avg: "avg";
+                max: "max";
+                min: "min";
+                rate: "rate";
+                sum: "sum";
+            }>>;
+            chart_type: z.ZodEnum<{
+                area: "area";
+                line: "line";
+            }>;
+            color: z.ZodString;
+            description: z.ZodString;
+            group_by: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+            label: z.ZodString;
+            legacy_legend: z.ZodDefault<z.ZodBoolean>;
+            metric: z.ZodString;
+            metrics: z.ZodArray<z.ZodObject<{
+                metric: z.ZodString;
+                unit: z.ZodEnum<{
+                    "%": "%";
+                    Bps: "Bps";
+                    Bytes: "Bytes";
+                    GB: "GB";
+                    IOPS: "IOPS";
+                    KB: "KB";
+                    MB: "MB";
+                    OPS: "OPS";
+                    bps: "bps";
+                    msec: "msec";
+                    percentile: "percentile";
+                    rate: "rate";
+                    ratio: "ratio";
+                    sec: "sec";
+                }>;
+                y_label: z.ZodString;
+            }, z.core.$strip>>;
+            size: z.ZodEnum<{
+                12: "12";
+                6: "6";
+            }>;
+            summary_level_aggregate_function: z.ZodEnum<{
+                avg: "avg";
+                max: "max";
+                min: "min";
+                sum: "sum";
+            }>;
+            topN: z.ZodInt;
+            unit: z.ZodEnum<{
+                "%": "%";
+                Bps: "Bps";
+                Bytes: "Bytes";
+                GB: "GB";
+                IOPS: "IOPS";
+                KB: "KB";
+                MB: "MB";
+                OPS: "OPS";
+                bps: "bps";
+                msec: "msec";
+                percentile: "percentile";
+                rate: "rate";
+                ratio: "ratio";
+                sec: "sec";
+            }>;
+            widget_grouping: z.ZodString;
+            widget_order: z.ZodInt;
+            y_label: z.ZodString;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
+}, z.core.$strip>, z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17728](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17728)_
+
+### `getDashboardsByIdResponseSchema`
+
+Returns a dashboard.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    description: z.ZodOptional<z.ZodString>;
+    group_by: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodString>>>;
+    id: z.ZodInt;
+    label: z.ZodString;
+    service_type: z.ZodString;
+    type: z.ZodEnum<{
+        standard: "standard";
+    }>;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+    widget_groups: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        options: z.ZodObject<{
+            toggles: z.ZodArray<z.ZodObject<{
+                dimension: z.ZodString;
+                is_checked: z.ZodBoolean;
+                name: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+        group_by_type: z.ZodEnum<{
+            toggles: "toggles";
+        }>;
+        name: z.ZodString;
+    }, z.core.$strip>>>;
+    widgets: z.ZodArray<z.ZodObject<{
+        aggregate_function: z.ZodDefault<z.ZodEnum<{
+            avg: "avg";
+            max: "max";
+            min: "min";
+            rate: "rate";
+            sum: "sum";
+        }>>;
+        chart_type: z.ZodEnum<{
+            area: "area";
+            line: "line";
+        }>;
+        color: z.ZodString;
+        description: z.ZodString;
+        group_by: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+        label: z.ZodString;
+        legacy_legend: z.ZodDefault<z.ZodBoolean>;
+        metric: z.ZodString;
+        metrics: z.ZodArray<z.ZodObject<{
+            metric: z.ZodString;
+            unit: z.ZodEnum<{
+                "%": "%";
+                Bps: "Bps";
+                Bytes: "Bytes";
+                GB: "GB";
+                IOPS: "IOPS";
+                KB: "KB";
+                MB: "MB";
+                OPS: "OPS";
+                bps: "bps";
+                msec: "msec";
+                percentile: "percentile";
+                rate: "rate";
+                ratio: "ratio";
+                sec: "sec";
+            }>;
+            y_label: z.ZodString;
+        }, z.core.$strip>>;
+        size: z.ZodEnum<{
+            12: "12";
+            6: "6";
+        }>;
+        summary_level_aggregate_function: z.ZodEnum<{
+            avg: "avg";
+            max: "max";
+            min: "min";
+            sum: "sum";
+        }>;
+        topN: z.ZodInt;
+        unit: z.ZodEnum<{
+            "%": "%";
+            Bps: "Bps";
+            Bytes: "Bytes";
+            GB: "GB";
+            IOPS: "IOPS";
+            KB: "KB";
+            MB: "MB";
+            OPS: "OPS";
+            bps: "bps";
+            msec: "msec";
+            percentile: "percentile";
+            rate: "rate";
+            ratio: "ratio";
+            sec: "sec";
+        }>;
+        widget_grouping: z.ZodString;
+        widget_order: z.ZodInt;
+        y_label: z.ZodString;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17826](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17826)_
+
+### `getDashboardsResponseSchema`
+
+Returns a paginated list of dashboards.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        description: z.ZodOptional<z.ZodString>;
+        group_by: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodString>>>;
+        id: z.ZodInt;
+        label: z.ZodString;
+        service_type: z.ZodString;
+        type: z.ZodEnum<{
+            standard: "standard";
+        }>;
+        updated: z.ZodReadonly<z.ZodISODateTime>;
+        widget_groups: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            options: z.ZodObject<{
+                toggles: z.ZodArray<z.ZodObject<{
+                    dimension: z.ZodString;
+                    is_checked: z.ZodBoolean;
+                    name: z.ZodString;
+                }, z.core.$strip>>;
+            }, z.core.$strip>;
+            group_by_type: z.ZodEnum<{
+                toggles: "toggles";
+            }>;
+            name: z.ZodString;
+        }, z.core.$strip>>>;
+        widgets: z.ZodArray<z.ZodObject<{
+            aggregate_function: z.ZodDefault<z.ZodEnum<{
+                avg: "avg";
+                max: "max";
+                min: "min";
+                rate: "rate";
+                sum: "sum";
+            }>>;
+            chart_type: z.ZodEnum<{
+                area: "area";
+                line: "line";
+            }>;
+            color: z.ZodString;
+            description: z.ZodString;
+            group_by: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+            label: z.ZodString;
+            legacy_legend: z.ZodDefault<z.ZodBoolean>;
+            metric: z.ZodString;
+            metrics: z.ZodArray<z.ZodObject<{
+                metric: z.ZodString;
+                unit: z.ZodEnum<{
+                    "%": "%";
+                    Bps: "Bps";
+                    Bytes: "Bytes";
+                    GB: "GB";
+                    IOPS: "IOPS";
+                    KB: "KB";
+                    MB: "MB";
+                    OPS: "OPS";
+                    bps: "bps";
+                    msec: "msec";
+                    percentile: "percentile";
+                    rate: "rate";
+                    ratio: "ratio";
+                    sec: "sec";
+                }>;
+                y_label: z.ZodString;
+            }, z.core.$strip>>;
+            size: z.ZodEnum<{
+                12: "12";
+                6: "6";
+            }>;
+            summary_level_aggregate_function: z.ZodEnum<{
+                avg: "avg";
+                max: "max";
+                min: "min";
+                sum: "sum";
+            }>;
+            topN: z.ZodInt;
+            unit: z.ZodEnum<{
+                "%": "%";
+                Bps: "Bps";
+                Bytes: "Bytes";
+                GB: "GB";
+                IOPS: "IOPS";
+                KB: "KB";
+                MB: "MB";
+                OPS: "OPS";
+                bps: "bps";
+                msec: "msec";
+                percentile: "percentile";
+                rate: "rate";
+                ratio: "ratio";
+                sec: "sec";
+            }>;
+            widget_grouping: z.ZodString;
+            widget_order: z.ZodInt;
+            y_label: z.ZodString;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
+}, z.core.$strip>, z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19096](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19096)_
+
+### `getDestinationHistoryResponseSchema`
+
+Returns all versions of the requested logs destination.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>, z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+        created_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        details: z.ZodUnion<readonly [
+            z.ZodObject<{
+                access_key_id: z.ZodInt;
+                bucket_name: z.ZodString;
+                host: z.ZodString;
+                path: z.ZodOptional<z.ZodString>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                authentication: z.ZodObject<{
+                    details: z.ZodOptional<z.ZodObject<{
+                        basic_authentication_password: z.ZodString;
+                        basic_authentication_user: z.ZodString;
+                    }, z.core.$strip>>;
+                    type: z.ZodEnum<{
+                        basic: "basic";
+                        none: "none";
+                    }>;
+                }, z.core.$strip>;
+                client_certificate_details: z.ZodOptional<z.ZodObject<{
+                    client_ca_certificate: z.ZodString;
+                    client_certificate: z.ZodString;
+                    client_private_key: z.ZodString;
+                    tls_hostname: z.ZodString;
+                }, z.core.$strip>>;
+                content_type: z.ZodEnum<{
+                    "application/json": "application/json";
+                    "application/json; charset=utf-8": "application/json; charset=utf-8";
+                }>;
+                custom_headers: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    name: z.ZodString;
+                    value: z.ZodString;
+                }, z.core.$strip>>>;
+                data_compression: z.ZodEnum<{
+                    gzip: "gzip";
+                    none: "none";
+                }>;
+                endpoint_url: z.ZodString;
+            }, z.core.$strip>
+        ]>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        label: z.ZodString;
+        status: z.ZodOptional<z.ZodEnum<{
+            active: "active";
+            inactive: "inactive";
+        }>>;
+        type: z.ZodEnum<{
+            akamai_object_storage: "akamai_object_storage";
+            custom_https: "custom_https";
+        }>;
+        updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+        updated_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    }, z.core.$strip>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19847](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19847)_
+
+### `getDestinationResponseSchema`
+
+Returns the requested logs destination.
+
+```ts
+z.ZodObject<{
+    created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    created_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    details: z.ZodUnion<readonly [
+        z.ZodObject<{
+            access_key_id: z.ZodInt;
+            bucket_name: z.ZodString;
+            host: z.ZodString;
+            path: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            authentication: z.ZodObject<{
+                details: z.ZodOptional<z.ZodObject<{
+                    basic_authentication_password: z.ZodString;
+                    basic_authentication_user: z.ZodString;
+                }, z.core.$strip>>;
+                type: z.ZodEnum<{
+                    basic: "basic";
+                    none: "none";
+                }>;
+            }, z.core.$strip>;
+            client_certificate_details: z.ZodOptional<z.ZodObject<{
+                client_ca_certificate: z.ZodString;
+                client_certificate: z.ZodString;
+                client_private_key: z.ZodString;
+                tls_hostname: z.ZodString;
+            }, z.core.$strip>>;
+            content_type: z.ZodEnum<{
+                "application/json": "application/json";
+                "application/json; charset=utf-8": "application/json; charset=utf-8";
+            }>;
+            custom_headers: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                name: z.ZodString;
+                value: z.ZodString;
+            }, z.core.$strip>>>;
+            data_compression: z.ZodEnum<{
+                gzip: "gzip";
+                none: "none";
+            }>;
+            endpoint_url: z.ZodString;
+        }, z.core.$strip>
+    ]>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    label: z.ZodString;
+    status: z.ZodOptional<z.ZodEnum<{
+        active: "active";
+        inactive: "inactive";
+    }>>;
+    type: z.ZodEnum<{
+        akamai_object_storage: "akamai_object_storage";
+        custom_https: "custom_https";
+    }>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    updated_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19707](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19707)_
+
+### `getDestinationsResponseSchema`
+
+Returns a paginated list of logs destinations.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>, z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+        created_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        details: z.ZodUnion<readonly [
+            z.ZodObject<{
+                access_key_id: z.ZodInt;
+                bucket_name: z.ZodString;
+                host: z.ZodString;
+                path: z.ZodOptional<z.ZodString>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                authentication: z.ZodObject<{
+                    details: z.ZodOptional<z.ZodObject<{
+                        basic_authentication_password: z.ZodString;
+                        basic_authentication_user: z.ZodString;
+                    }, z.core.$strip>>;
+                    type: z.ZodEnum<{
+                        basic: "basic";
+                        none: "none";
+                    }>;
+                }, z.core.$strip>;
+                client_certificate_details: z.ZodOptional<z.ZodObject<{
+                    client_ca_certificate: z.ZodString;
+                    client_certificate: z.ZodString;
+                    client_private_key: z.ZodString;
+                    tls_hostname: z.ZodString;
+                }, z.core.$strip>>;
+                content_type: z.ZodEnum<{
+                    "application/json": "application/json";
+                    "application/json; charset=utf-8": "application/json; charset=utf-8";
+                }>;
+                custom_headers: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    name: z.ZodString;
+                    value: z.ZodString;
+                }, z.core.$strip>>>;
+                data_compression: z.ZodEnum<{
+                    gzip: "gzip";
+                    none: "none";
+                }>;
+                endpoint_url: z.ZodString;
+            }, z.core.$strip>
+        ]>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        label: z.ZodString;
+        status: z.ZodOptional<z.ZodEnum<{
+            active: "active";
+            inactive: "inactive";
+        }>>;
+        type: z.ZodEnum<{
+            akamai_object_storage: "akamai_object_storage";
+            custom_https: "custom_https";
+        }>;
+        updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+        updated_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    }, z.core.$strip>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19561](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19561)_
+
+### `getMonitorInformationResponseSchema`
+
+Returns a paginated list of metric information.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        available_aggregate_functions: z.ZodArray<z.ZodEnum<{
+            avg: "avg";
+            increase: "increase";
+            max: "max";
+            min: "min";
+            rate: "rate";
+            sum: "sum";
+        }>>;
+        dimensions: z.ZodArray<z.ZodObject<{
+            dimension_label: z.ZodString;
+            label: z.ZodString;
+            values: z.ZodArray<z.ZodString>;
+        }, z.core.$strip>>;
+        is_alertable: z.ZodBoolean;
+        label: z.ZodString;
+        metric: z.ZodString;
+        metric_type: z.ZodEnum<{
+            counter: "counter";
+            gauge: "gauge";
+            histogram: "histogram";
+            summary: "summary";
+        }>;
+        scrape_interval: z.ZodString;
+        unit: z.ZodEnum<{
+            "%": "%";
+            Bps: "Bps";
+            Bytes: "Bytes";
+            GB: "GB";
+            IOPS: "IOPS";
+            KB: "KB";
+            MB: "MB";
+            OPS: "OPS";
+            bps: "bps";
+            msec: "msec";
+            percentile: "percentile";
+            rate: "rate";
+            ratio: "ratio";
+            sec: "sec";
+        }>;
+    }, z.core.$strip>>;
+    page: z.ZodInt;
+    pages: z.ZodInt;
+    results: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19224](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19224)_
+
+### `getMonitorServicesForServiceTypeResponseSchema`
+
+Returns a paginated list of metric definitions.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        label: z.ZodString;
+        service_type: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodInt;
+    pages: z.ZodInt;
+    results: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17931](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17931)_
+
+### `getMonitorServicesResponseSchema`
+
+Returns a paginated list of metric definitions.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        label: z.ZodString;
+        service_type: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodInt;
+    pages: z.ZodInt;
+    results: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17914](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17914)_
+
+### `getNotificationChannelAlertsResponseSchema`
+
+Returns a paginated list of the alerts definitions that use the target `channelId`.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodString;
+        service_type: z.ZodString;
+        type: z.ZodEnum<{
+            system: "system";
+            user: "user";
+        }>;
+        url: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17600](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17600)_
+
+### `getNotificationChannelResponseSchema`
+
+Returns a specific notification channels.
+
+```ts
+z.ZodObject<{
+    alerts: z.ZodObject<{
+        alert_count: z.ZodInt;
+        type: z.ZodEnum<{
+            "alert-definitions": "alert-definitions";
+        }>;
+        url: z.ZodString;
+    }, z.core.$strip>;
+    channel_type: z.ZodEnum<{
+        email: "email";
+        webhook: "webhook";
+    }>;
+    created: z.ZodISODateTime;
+    created_by: z.ZodString;
+    details: z.ZodUnion<readonly [
+        z.ZodObject<{
+            email: z.ZodObject<{
+                recipient_type: z.ZodReadonly<z.ZodEnum<{
+                    read_users: "read_users";
+                    read_write_users: "read_write_users";
+                    user: "user";
+                }>>;
+                usernames: z.ZodArray<z.ZodString>;
+            }, z.core.$strip>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            webhook: z.ZodObject<{
+                authentication: z.ZodObject<{
+                    details: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                        basic_authentication_password: z.ZodString;
+                        basic_authentication_user: z.ZodString;
+                    }, z.core.$strip>>>;
+                    type: z.ZodEnum<{
+                        basic: "basic";
+                        none: "none";
+                    }>;
+                }, z.core.$strip>;
+                client_certificate_details: z.ZodOptional<z.ZodObject<{
+                    client_ca_certificate: z.ZodString;
+                    client_certificate: z.ZodString;
+                    client_private_key: z.ZodString;
+                    tls_hostname: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>;
+                custom_headers: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    name: z.ZodString;
+                    value: z.ZodString;
+                }, z.core.$strip>>>;
+                data_compression: z.ZodOptional<z.ZodEnum<{
+                    gzip: "gzip";
+                    none: "none";
+                }>>;
+                endpoint_url: z.ZodString;
+            }, z.core.$strip>;
+        }, z.core.$strip>
+    ]>;
+    id: z.ZodInt;
+    label: z.ZodReadonly<z.ZodString>;
+    type: z.ZodEnum<{
+        system: "system";
+        user: "user";
+    }>;
+    updated: z.ZodISODateTime;
+    updated_by: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17445](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17445)_
+
+### `getNotificationChannelsResponseSchema`
+
+Returns a paginated list of monitoring alerts notification channels.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        alerts: z.ZodObject<{
+            alert_count: z.ZodInt;
+            type: z.ZodEnum<{
+                "alert-definitions": "alert-definitions";
+            }>;
+            url: z.ZodString;
+        }, z.core.$strip>;
+        channel_type: z.ZodEnum<{
+            email: "email";
+            webhook: "webhook";
+        }>;
+        created: z.ZodISODateTime;
+        created_by: z.ZodString;
+        details: z.ZodUnion<readonly [
+            z.ZodObject<{
+                email: z.ZodObject<{
+                    recipient_type: z.ZodReadonly<z.ZodEnum<{
+                        read_users: "read_users";
+                        read_write_users: "read_write_users";
+                        user: "user";
+                    }>>;
+                    usernames: z.ZodArray<z.ZodString>;
+                }, z.core.$strip>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                webhook: z.ZodObject<{
+                    authentication: z.ZodObject<{
+                        details: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                            basic_authentication_password: z.ZodString;
+                            basic_authentication_user: z.ZodString;
+                        }, z.core.$strip>>>;
+                        type: z.ZodEnum<{
+                            basic: "basic";
+                            none: "none";
+                        }>;
+                    }, z.core.$strip>;
+                    client_certificate_details: z.ZodOptional<z.ZodObject<{
+                        client_ca_certificate: z.ZodString;
+                        client_certificate: z.ZodString;
+                        client_private_key: z.ZodString;
+                        tls_hostname: z.ZodOptional<z.ZodString>;
+                    }, z.core.$strip>>;
+                    custom_headers: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                        name: z.ZodString;
+                        value: z.ZodString;
+                    }, z.core.$strip>>>;
+                    data_compression: z.ZodOptional<z.ZodEnum<{
+                        gzip: "gzip";
+                        none: "none";
+                    }>>;
+                    endpoint_url: z.ZodString;
+                }, z.core.$strip>;
+            }, z.core.$strip>
+        ]>;
+        id: z.ZodInt;
+        label: z.ZodReadonly<z.ZodString>;
+        type: z.ZodEnum<{
+            system: "system";
+            user: "user";
+        }>;
+        updated: z.ZodISODateTime;
+        updated_by: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17245](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17245)_
+
+### `getStreamHistoryResponseSchema`
+
+Returns all versions of the requested logs stream.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>, z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+        created_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        destinations: z.ZodArray<z.ZodObject<{
+            details: z.ZodObject<{
+                access_key_id: z.ZodInt;
+                bucket_name: z.ZodString;
+                host: z.ZodString;
+                path: z.ZodOptional<z.ZodString>;
+            }, z.core.$strip>;
+            id: z.ZodInt;
+            label: z.ZodString;
+            type: z.ZodEnum<{
+                akamai_object_storage: "akamai_object_storage";
+            }>;
+        }, z.core.$strip>>;
+        details: z.ZodOptional<z.ZodObject<{
+            cluster_ids: z.ZodArray<z.ZodInt>;
+            is_auto_add_all_clusters_enabled: z.ZodDefault<z.ZodBoolean>;
+        }, z.core.$strip>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        label: z.ZodString;
+        status: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            active: "active";
+            inactive: "inactive";
+        }>>>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            audit_logs: "audit_logs";
+            lke_audit_logs: "lke_audit_logs";
+        }>>;
+        updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+        updated_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    }, z.core.$strip>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19989](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19989)_
+
+### `getStreamResponseSchema`
+
+Returns the specified logs stream.
+
+```ts
+z.ZodObject<{
+    created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    created_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    destinations: z.ZodArray<z.ZodObject<{
+        details: z.ZodObject<{
+            access_key_id: z.ZodInt;
+            bucket_name: z.ZodString;
+            host: z.ZodString;
+            path: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>;
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodEnum<{
+            akamai_object_storage: "akamai_object_storage";
+        }>;
+    }, z.core.$strip>>;
+    details: z.ZodOptional<z.ZodObject<{
+        cluster_ids: z.ZodArray<z.ZodInt>;
+        is_auto_add_all_clusters_enabled: z.ZodDefault<z.ZodBoolean>;
+    }, z.core.$strip>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    label: z.ZodString;
+    status: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+        active: "active";
+        inactive: "inactive";
+    }>>>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        audit_logs: "audit_logs";
+        lke_audit_logs: "lke_audit_logs";
+    }>>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    updated_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19911](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19911)_
+
+### `getStreamsResponseSchema`
+
+Returns a paginated list of logs streams.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>, z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+        created_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        destinations: z.ZodArray<z.ZodObject<{
+            details: z.ZodObject<{
+                access_key_id: z.ZodInt;
+                bucket_name: z.ZodString;
+                host: z.ZodString;
+                path: z.ZodOptional<z.ZodString>;
+            }, z.core.$strip>;
+            id: z.ZodInt;
+            label: z.ZodString;
+            type: z.ZodEnum<{
+                akamai_object_storage: "akamai_object_storage";
+            }>;
+        }, z.core.$strip>>;
+        details: z.ZodOptional<z.ZodObject<{
+            cluster_ids: z.ZodArray<z.ZodInt>;
+            is_auto_add_all_clusters_enabled: z.ZodDefault<z.ZodBoolean>;
+        }, z.core.$strip>>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        label: z.ZodString;
+        status: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            active: "active";
+            inactive: "inactive";
+        }>>>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            audit_logs: "audit_logs";
+            lke_audit_logs: "lke_audit_logs";
+        }>>;
+        updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+        updated_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    }, z.core.$strip>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19484](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19484)_
+
+### `postAlertDefinitionForServiceTypeResponseSchema`
+
+The alert definition is created.
+
+```ts
+z.ZodObject<{
+    alert_channels: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodEnum<{
+            email: "email";
+        }>;
+        url: z.ZodString;
+    }, z.core.$strip>>>;
+    class: z.ZodReadonly<z.ZodEnum<{
+        dedicated: "dedicated";
+        shared: "shared";
+    }>>;
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    created_by: z.ZodReadonly<z.ZodString>;
+    description: z.ZodString;
+    entities: z.ZodObject<{
+        count: z.ZodReadonly<z.ZodInt>;
+        has_more_resources: z.ZodReadonly<z.ZodBoolean>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>;
+    group_by: z.ZodArray<z.ZodString>;
+    id: z.ZodInt;
+    label: z.ZodString;
+    regions: z.ZodArray<z.ZodString>;
+    rule_criteria: z.ZodObject<{
+        rules: z.ZodArray<z.ZodObject<{
+            aggregate_function: z.ZodEnum<{
+                avg: "avg";
+                max: "max";
+                min: "min";
+                sum: "sum";
+            }>;
+            dimension_filters: z.ZodArray<z.ZodObject<{
+                dimension_label: z.ZodString;
+                label: z.ZodString;
+                operator: z.ZodEnum<{
+                    endswith: "endswith";
+                    eq: "eq";
+                    in: "in";
+                    neq: "neq";
+                    startswith: "startswith";
+                }>;
+                value: z.ZodString;
+            }, z.core.$strip>>;
+            label: z.ZodString;
+            metric: z.ZodString;
+            operator: z.ZodEnum<{
+                eq: "eq";
+                gt: "gt";
+                gte: "gte";
+                lt: "lt";
+            }>;
+            threshold: z.ZodNumber;
+            unit: z.ZodReadonly<z.ZodEnum<{
+                GB: "GB";
+                KB: "KB";
+                MB: "MB";
+                bit_per_second: "bit_per_second";
+                byte: "byte";
+                millisecond: "millisecond";
+                number: "number";
+                percent: "percent";
+                second: "second";
+            }>>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>;
+    scope: z.ZodEnum<{
+        account: "account";
+        entity: "entity";
+        region: "region";
+    }>;
+    service_type: z.ZodReadonly<z.ZodString>;
+    severity: z.ZodUnion<readonly [
+        z.ZodLiteral<0>,
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>
+    ]>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        disabling: "disabling";
+        enabled: "enabled";
+        enabling: "enabling";
+        failed: "failed";
+        provisioning: "provisioning";
+    }>>;
+    trigger_conditions: z.ZodObject<{
+        criteria_condition: z.ZodEnum<{
+            ALL: "ALL";
+        }>;
+        evaluation_period_seconds: z.ZodUnion<readonly [
+            z.ZodLiteral<300>,
+            z.ZodLiteral<900>,
+            z.ZodLiteral<1800>,
+            z.ZodLiteral<3600>
+        ]>;
+        polling_interval_seconds: z.ZodUnion<readonly [
+            z.ZodLiteral<300>,
+            z.ZodLiteral<900>,
+            z.ZodLiteral<1800>,
+            z.ZodLiteral<3600>
+        ]>;
+        trigger_occurrences: z.ZodInt;
+    }, z.core.$strip>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        system: "system";
+        user: "user";
+    }>>;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+    updated_by: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:18249](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L18249)_
+
+### `postCloneAlertDefinitionResponseSchema`
+
+A new alert definition, based on a clone source.
+
+```ts
+z.ZodObject<{
+    alert_channels: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodEnum<{
+            email: "email";
+        }>;
+        url: z.ZodString;
+    }, z.core.$strip>>>;
+    class: z.ZodReadonly<z.ZodEnum<{
+        dedicated: "dedicated";
+        shared: "shared";
+    }>>;
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    created_by: z.ZodReadonly<z.ZodString>;
+    description: z.ZodString;
+    entities: z.ZodObject<{
+        count: z.ZodReadonly<z.ZodInt>;
+        has_more_resources: z.ZodReadonly<z.ZodBoolean>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>;
+    group_by: z.ZodArray<z.ZodString>;
+    id: z.ZodInt;
+    label: z.ZodString;
+    regions: z.ZodArray<z.ZodString>;
+    rule_criteria: z.ZodObject<{
+        rules: z.ZodArray<z.ZodObject<{
+            aggregate_function: z.ZodEnum<{
+                avg: "avg";
+                max: "max";
+                min: "min";
+                sum: "sum";
+            }>;
+            dimension_filters: z.ZodArray<z.ZodObject<{
+                dimension_label: z.ZodString;
+                label: z.ZodString;
+                operator: z.ZodEnum<{
+                    endswith: "endswith";
+                    eq: "eq";
+                    in: "in";
+                    neq: "neq";
+                    startswith: "startswith";
+                }>;
+                value: z.ZodString;
+            }, z.core.$strip>>;
+            label: z.ZodString;
+            metric: z.ZodString;
+            operator: z.ZodEnum<{
+                eq: "eq";
+                gt: "gt";
+                gte: "gte";
+                lt: "lt";
+            }>;
+            threshold: z.ZodNumber;
+            unit: z.ZodReadonly<z.ZodEnum<{
+                GB: "GB";
+                KB: "KB";
+                MB: "MB";
+                bit_per_second: "bit_per_second";
+                byte: "byte";
+                millisecond: "millisecond";
+                number: "number";
+                percent: "percent";
+                second: "second";
+            }>>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>;
+    scope: z.ZodEnum<{
+        account: "account";
+        entity: "entity";
+        region: "region";
+    }>;
+    service_type: z.ZodReadonly<z.ZodString>;
+    severity: z.ZodUnion<readonly [
+        z.ZodLiteral<0>,
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>
+    ]>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        disabling: "disabling";
+        enabled: "enabled";
+        enabling: "enabling";
+        failed: "failed";
+        provisioning: "provisioning";
+    }>>;
+    trigger_conditions: z.ZodObject<{
+        criteria_condition: z.ZodEnum<{
+            ALL: "ALL";
+        }>;
+        evaluation_period_seconds: z.ZodUnion<readonly [
+            z.ZodLiteral<300>,
+            z.ZodLiteral<900>,
+            z.ZodLiteral<1800>,
+            z.ZodLiteral<3600>
+        ]>;
+        polling_interval_seconds: z.ZodUnion<readonly [
+            z.ZodLiteral<300>,
+            z.ZodLiteral<900>,
+            z.ZodLiteral<1800>,
+            z.ZodLiteral<3600>
+        ]>;
+        trigger_occurrences: z.ZodInt;
+    }, z.core.$strip>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        system: "system";
+        user: "user";
+    }>>;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+    updated_by: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:18962](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L18962)_
+
+### `postDestinationResponseSchema`
+
+The Logs destination is created.
+
+```ts
+z.ZodObject<{
+    created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    created_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    details: z.ZodUnion<readonly [
+        z.ZodObject<{
+            access_key_id: z.ZodInt;
+            bucket_name: z.ZodString;
+            host: z.ZodString;
+            path: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            authentication: z.ZodObject<{
+                details: z.ZodOptional<z.ZodObject<{
+                    basic_authentication_password: z.ZodString;
+                    basic_authentication_user: z.ZodString;
+                }, z.core.$strip>>;
+                type: z.ZodEnum<{
+                    basic: "basic";
+                    none: "none";
+                }>;
+            }, z.core.$strip>;
+            client_certificate_details: z.ZodOptional<z.ZodObject<{
+                client_ca_certificate: z.ZodString;
+                client_certificate: z.ZodString;
+                client_private_key: z.ZodString;
+                tls_hostname: z.ZodString;
+            }, z.core.$strip>>;
+            content_type: z.ZodEnum<{
+                "application/json": "application/json";
+                "application/json; charset=utf-8": "application/json; charset=utf-8";
+            }>;
+            custom_headers: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                name: z.ZodString;
+                value: z.ZodString;
+            }, z.core.$strip>>>;
+            data_compression: z.ZodEnum<{
+                gzip: "gzip";
+                none: "none";
+            }>;
+            endpoint_url: z.ZodString;
+        }, z.core.$strip>
+    ]>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    label: z.ZodString;
+    status: z.ZodOptional<z.ZodEnum<{
+        active: "active";
+        inactive: "inactive";
+    }>>;
+    type: z.ZodEnum<{
+        akamai_object_storage: "akamai_object_storage";
+        custom_https: "custom_https";
+    }>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    updated_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19649](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19649)_
+
+### `postGetTokenResponseSchema`
+
+The response provides the token.
+
+```ts
+z.ZodObject<{
+    token: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19477](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19477)_
+
+### `postNotificationChannelResponseSchema`
+
+A notification channel was created.
+
+```ts
+z.ZodObject<{
+    alerts: z.ZodObject<{
+        alert_count: z.ZodInt;
+        type: z.ZodEnum<{
+            "alert-definitions": "alert-definitions";
+        }>;
+        url: z.ZodString;
+    }, z.core.$strip>;
+    channel_type: z.ZodEnum<{
+        email: "email";
+        webhook: "webhook";
+    }>;
+    created: z.ZodISODateTime;
+    created_by: z.ZodString;
+    details: z.ZodUnion<readonly [
+        z.ZodObject<{
+            email: z.ZodObject<{
+                recipient_type: z.ZodReadonly<z.ZodEnum<{
+                    read_users: "read_users";
+                    read_write_users: "read_write_users";
+                    user: "user";
+                }>>;
+                usernames: z.ZodArray<z.ZodString>;
+            }, z.core.$strip>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            webhook: z.ZodObject<{
+                authentication: z.ZodObject<{
+                    details: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                        basic_authentication_password: z.ZodString;
+                        basic_authentication_user: z.ZodString;
+                    }, z.core.$strip>>>;
+                    type: z.ZodEnum<{
+                        basic: "basic";
+                        none: "none";
+                    }>;
+                }, z.core.$strip>;
+                client_certificate_details: z.ZodOptional<z.ZodObject<{
+                    client_ca_certificate: z.ZodString;
+                    client_certificate: z.ZodString;
+                    client_private_key: z.ZodString;
+                    tls_hostname: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>;
+                custom_headers: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    name: z.ZodString;
+                    value: z.ZodString;
+                }, z.core.$strip>>>;
+                data_compression: z.ZodOptional<z.ZodEnum<{
+                    gzip: "gzip";
+                    none: "none";
+                }>>;
+                endpoint_url: z.ZodString;
+            }, z.core.$strip>;
+        }, z.core.$strip>
+    ]>;
+    id: z.ZodInt;
+    label: z.ZodString;
+    type: z.ZodEnum<{
+        system: "system";
+        user: "user";
+    }>;
+    updated: z.ZodISODateTime;
+    updated_by: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17344](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17344)_
+
+### `postReadMetricResponseSchema`
+
+Metrics returned.
+
+```ts
+z.ZodObject<{
+    data: z.ZodObject<{
+        result: z.ZodArray<z.ZodObject<{
+            metric: z.ZodRecord<z.ZodString, z.ZodString>;
+            values: z.ZodArray<z.ZodArray<z.ZodUnion<readonly [
+                z.ZodInt,
+                z.ZodString
+            ]>>>;
+        }, z.core.$strip>>;
+        resultType: z.ZodEnum<{
+            matrix: "matrix";
+        }>;
+    }, z.core.$strip>;
+    isPartial: z.ZodBoolean;
+    stats: z.ZodObject<{
+        executionTimeMsec: z.ZodInt;
+        seriesFetched: z.ZodString;
+    }, z.core.$strip>;
+    status: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19442](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19442)_
+
+### `postStreamResponseSchema`
+
+The logs stream was created.
+
+```ts
+z.ZodObject<{
+    created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    created_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    destinations: z.ZodArray<z.ZodObject<{
+        details: z.ZodObject<{
+            access_key_id: z.ZodInt;
+            bucket_name: z.ZodString;
+            host: z.ZodString;
+            path: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>;
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodEnum<{
+            akamai_object_storage: "akamai_object_storage";
+        }>;
+    }, z.core.$strip>>;
+    details: z.ZodOptional<z.ZodObject<{
+        cluster_ids: z.ZodArray<z.ZodInt>;
+        is_auto_add_all_clusters_enabled: z.ZodDefault<z.ZodBoolean>;
+    }, z.core.$strip>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    label: z.ZodString;
+    status: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+        active: "active";
+        inactive: "inactive";
+    }>>>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        audit_logs: "audit_logs";
+        lke_audit_logs: "lke_audit_logs";
+    }>>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    updated_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19531](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19531)_
+
+### `putAlertDefinitionResponseSchema`
+
+The alert definition is updated.
+
+```ts
+z.ZodObject<{
+    alert_channels: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodEnum<{
+            email: "email";
+        }>;
+        url: z.ZodString;
+    }, z.core.$strip>>>;
+    class: z.ZodReadonly<z.ZodEnum<{
+        dedicated: "dedicated";
+        shared: "shared";
+    }>>;
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    created_by: z.ZodReadonly<z.ZodString>;
+    description: z.ZodString;
+    entities: z.ZodObject<{
+        count: z.ZodReadonly<z.ZodInt>;
+        has_more_resources: z.ZodReadonly<z.ZodBoolean>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>;
+    group_by: z.ZodArray<z.ZodString>;
+    id: z.ZodInt;
+    label: z.ZodString;
+    regions: z.ZodArray<z.ZodString>;
+    rule_criteria: z.ZodObject<{
+        rules: z.ZodArray<z.ZodObject<{
+            aggregate_function: z.ZodEnum<{
+                avg: "avg";
+                max: "max";
+                min: "min";
+                sum: "sum";
+            }>;
+            dimension_filters: z.ZodArray<z.ZodObject<{
+                dimension_label: z.ZodString;
+                label: z.ZodString;
+                operator: z.ZodEnum<{
+                    endswith: "endswith";
+                    eq: "eq";
+                    in: "in";
+                    neq: "neq";
+                    startswith: "startswith";
+                }>;
+                value: z.ZodString;
+            }, z.core.$strip>>;
+            label: z.ZodString;
+            metric: z.ZodString;
+            operator: z.ZodEnum<{
+                eq: "eq";
+                gt: "gt";
+                gte: "gte";
+                lt: "lt";
+            }>;
+            threshold: z.ZodNumber;
+            unit: z.ZodReadonly<z.ZodEnum<{
+                GB: "GB";
+                KB: "KB";
+                MB: "MB";
+                bit_per_second: "bit_per_second";
+                byte: "byte";
+                millisecond: "millisecond";
+                number: "number";
+                percent: "percent";
+                second: "second";
+            }>>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>;
+    scope: z.ZodEnum<{
+        account: "account";
+        entity: "entity";
+        region: "region";
+    }>;
+    service_type: z.ZodReadonly<z.ZodString>;
+    severity: z.ZodUnion<readonly [
+        z.ZodLiteral<0>,
+        z.ZodLiteral<1>,
+        z.ZodLiteral<2>,
+        z.ZodLiteral<3>
+    ]>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        disabling: "disabling";
+        enabled: "enabled";
+        enabling: "enabling";
+        failed: "failed";
+        provisioning: "provisioning";
+    }>>;
+    trigger_conditions: z.ZodObject<{
+        criteria_condition: z.ZodEnum<{
+            ALL: "ALL";
+        }>;
+        evaluation_period_seconds: z.ZodUnion<readonly [
+            z.ZodLiteral<300>,
+            z.ZodLiteral<900>,
+            z.ZodLiteral<1800>,
+            z.ZodLiteral<3600>
+        ]>;
+        polling_interval_seconds: z.ZodUnion<readonly [
+            z.ZodLiteral<300>,
+            z.ZodLiteral<900>,
+            z.ZodLiteral<1800>,
+            z.ZodLiteral<3600>
+        ]>;
+        trigger_occurrences: z.ZodInt;
+    }, z.core.$strip>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        system: "system";
+        user: "user";
+    }>>;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+    updated_by: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:18668](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L18668)_
+
+### `putDestinationResponseSchema`
+
+The logs destination is updated.
+
+```ts
+z.ZodObject<{
+    created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    created_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    details: z.ZodUnion<readonly [
+        z.ZodObject<{
+            access_key_id: z.ZodInt;
+            bucket_name: z.ZodString;
+            host: z.ZodString;
+            path: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            authentication: z.ZodObject<{
+                details: z.ZodOptional<z.ZodObject<{
+                    basic_authentication_password: z.ZodString;
+                    basic_authentication_user: z.ZodString;
+                }, z.core.$strip>>;
+                type: z.ZodEnum<{
+                    basic: "basic";
+                    none: "none";
+                }>;
+            }, z.core.$strip>;
+            client_certificate_details: z.ZodOptional<z.ZodObject<{
+                client_ca_certificate: z.ZodString;
+                client_certificate: z.ZodString;
+                client_private_key: z.ZodString;
+                tls_hostname: z.ZodString;
+            }, z.core.$strip>>;
+            content_type: z.ZodEnum<{
+                "application/json": "application/json";
+                "application/json; charset=utf-8": "application/json; charset=utf-8";
+            }>;
+            custom_headers: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                name: z.ZodString;
+                value: z.ZodString;
+            }, z.core.$strip>>>;
+            data_compression: z.ZodEnum<{
+                gzip: "gzip";
+                none: "none";
+            }>;
+            endpoint_url: z.ZodString;
+        }, z.core.$strip>
+    ]>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    label: z.ZodString;
+    status: z.ZodOptional<z.ZodEnum<{
+        active: "active";
+        inactive: "inactive";
+    }>>;
+    type: z.ZodEnum<{
+        akamai_object_storage: "akamai_object_storage";
+        custom_https: "custom_https";
+    }>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    updated_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19798](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19798)_
+
+### `putNotificationChannelResponseSchema`
+
+The notification channel was updated.
+
+```ts
+z.ZodObject<{
+    alerts: z.ZodObject<{
+        alert_count: z.ZodInt;
+        type: z.ZodEnum<{
+            "alert-definitions": "alert-definitions";
+        }>;
+        url: z.ZodString;
+    }, z.core.$strip>;
+    channel_type: z.ZodEnum<{
+        email: "email";
+        webhook: "webhook";
+    }>;
+    created: z.ZodISODateTime;
+    created_by: z.ZodString;
+    details: z.ZodUnion<readonly [
+        z.ZodObject<{
+            email: z.ZodObject<{
+                recipient_type: z.ZodReadonly<z.ZodEnum<{
+                    read_users: "read_users";
+                    read_write_users: "read_write_users";
+                    user: "user";
+                }>>;
+                usernames: z.ZodArray<z.ZodString>;
+            }, z.core.$strip>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            webhook: z.ZodObject<{
+                authentication: z.ZodObject<{
+                    details: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                        basic_authentication_password: z.ZodString;
+                        basic_authentication_user: z.ZodString;
+                    }, z.core.$strip>>>;
+                    type: z.ZodEnum<{
+                        basic: "basic";
+                        none: "none";
+                    }>;
+                }, z.core.$strip>;
+                client_certificate_details: z.ZodOptional<z.ZodObject<{
+                    client_ca_certificate: z.ZodString;
+                    client_certificate: z.ZodString;
+                    client_private_key: z.ZodString;
+                    tls_hostname: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>;
+                custom_headers: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    name: z.ZodString;
+                    value: z.ZodString;
+                }, z.core.$strip>>>;
+                data_compression: z.ZodOptional<z.ZodEnum<{
+                    gzip: "gzip";
+                    none: "none";
+                }>>;
+                endpoint_url: z.ZodString;
+            }, z.core.$strip>;
+        }, z.core.$strip>
+    ]>;
+    id: z.ZodInt;
+    label: z.ZodString;
+    type: z.ZodEnum<{
+        system: "system";
+        user: "user";
+    }>;
+    updated: z.ZodISODateTime;
+    updated_by: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17542](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17542)_
+
+### `putStreamResponseSchema`
+
+The logs stream was updated.
+
+```ts
+z.ZodObject<{
+    created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    created_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    destinations: z.ZodArray<z.ZodObject<{
+        details: z.ZodObject<{
+            access_key_id: z.ZodInt;
+            bucket_name: z.ZodString;
+            host: z.ZodString;
+            path: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>;
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodEnum<{
+            akamai_object_storage: "akamai_object_storage";
+        }>;
+    }, z.core.$strip>>;
+    details: z.ZodOptional<z.ZodObject<{
+        cluster_ids: z.ZodArray<z.ZodInt>;
+        is_auto_add_all_clusters_enabled: z.ZodDefault<z.ZodBoolean>;
+    }, z.core.$strip>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    label: z.ZodString;
+    status: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+        active: "active";
+        inactive: "inactive";
+    }>>>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        audit_logs: "audit_logs";
+        lke_audit_logs: "lke_audit_logs";
+    }>>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    updated_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19955](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19955)_
+
+### `verifyNotificationChannelResponseSchema`
+
+A notification channel was created.
+
+```ts
+z.ZodObject<{
+    webhook: z.ZodObject<{
+        http_status: z.ZodInt;
+        response: z.ZodString;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17422](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17422)_
+
+### `zPostAlertDefinitionForServiceTypeBody`
+
+Settings used to set up the alert definition to use a specific `scope` classification--`account`, `entity`, or `region`.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        channel_ids: z.ZodArray<z.ZodInt>;
+        description: z.ZodOptional<z.ZodString>;
+        group_by: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        label: z.ZodString;
+        rule_criteria: z.ZodObject<{
+            rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                aggregate_function: z.ZodOptional<z.ZodEnum<{
+                    avg: "avg";
+                    max: "max";
+                    min: "min";
+                    sum: "sum";
+                }>>;
+                dimension_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    dimension_label: z.ZodOptional<z.ZodString>;
+                    operator: z.ZodOptional<z.ZodEnum<{
+                        endswith: "endswith";
+                        eq: "eq";
+                        in: "in";
+                        neq: "neq";
+                        startswith: "startswith";
+                    }>>;
+                    value: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>>;
+                metric: z.ZodOptional<z.ZodString>;
+                operator: z.ZodOptional<z.ZodEnum<{
+                    eq: "eq";
+                    gt: "gt";
+                    gte: "gte";
+                    lt: "lt";
+                    lte: "lte";
+                }>>;
+                threshold: z.ZodOptional<z.ZodNumber>;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>;
+        scope: z.ZodEnum<{
+            account: "account";
+        }>;
+        severity: z.ZodUnion<readonly [
+            z.ZodLiteral<0>,
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>;
+        trigger_conditions: z.ZodObject<{
+            criteria_condition: z.ZodOptional<z.ZodEnum<{
+                ALL: "ALL";
+            }>>;
+            evaluation_period_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            polling_interval_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            trigger_occurrences: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        channel_ids: z.ZodArray<z.ZodInt>;
+        description: z.ZodOptional<z.ZodString>;
+        entity_ids: z.ZodArray<z.ZodString>;
+        group_by: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        label: z.ZodString;
+        rule_criteria: z.ZodObject<{
+            rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                aggregate_function: z.ZodOptional<z.ZodEnum<{
+                    avg: "avg";
+                    max: "max";
+                    min: "min";
+                    sum: "sum";
+                }>>;
+                dimension_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    dimension_label: z.ZodOptional<z.ZodString>;
+                    operator: z.ZodOptional<z.ZodEnum<{
+                        endswith: "endswith";
+                        eq: "eq";
+                        in: "in";
+                        neq: "neq";
+                        startswith: "startswith";
+                    }>>;
+                    value: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>>;
+                metric: z.ZodOptional<z.ZodString>;
+                operator: z.ZodOptional<z.ZodEnum<{
+                    eq: "eq";
+                    gt: "gt";
+                    gte: "gte";
+                    lt: "lt";
+                    lte: "lte";
+                }>>;
+                threshold: z.ZodOptional<z.ZodNumber>;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>;
+        scope: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            entity: "entity";
+        }>>>;
+        severity: z.ZodUnion<readonly [
+            z.ZodLiteral<0>,
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>;
+        trigger_conditions: z.ZodObject<{
+            criteria_condition: z.ZodOptional<z.ZodEnum<{
+                ALL: "ALL";
+            }>>;
+            evaluation_period_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            polling_interval_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            trigger_occurrences: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        channel_ids: z.ZodArray<z.ZodInt>;
+        description: z.ZodOptional<z.ZodString>;
+        group_by: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        label: z.ZodString;
+        regions: z.ZodArray<z.ZodString>;
+        rule_criteria: z.ZodObject<{
+            rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                aggregate_function: z.ZodOptional<z.ZodEnum<{
+                    avg: "avg";
+                    max: "max";
+                    min: "min";
+                    sum: "sum";
+                }>>;
+                dimension_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    dimension_label: z.ZodOptional<z.ZodString>;
+                    operator: z.ZodOptional<z.ZodEnum<{
+                        endswith: "endswith";
+                        eq: "eq";
+                        in: "in";
+                        neq: "neq";
+                        startswith: "startswith";
+                    }>>;
+                    value: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>>;
+                metric: z.ZodOptional<z.ZodString>;
+                operator: z.ZodOptional<z.ZodEnum<{
+                    eq: "eq";
+                    gt: "gt";
+                    gte: "gte";
+                    lt: "lt";
+                    lte: "lte";
+                }>>;
+                threshold: z.ZodOptional<z.ZodNumber>;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>;
+        scope: z.ZodEnum<{
+            region: "region";
+        }>;
+        severity: z.ZodUnion<readonly [
+            z.ZodLiteral<0>,
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>;
+        trigger_conditions: z.ZodObject<{
+            criteria_condition: z.ZodOptional<z.ZodEnum<{
+                ALL: "ALL";
+            }>>;
+            evaluation_period_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            polling_interval_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            trigger_occurrences: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:18060](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L18060)_
+
+### `zPostCloneAlertDefinitionBody`
+
+Settings used to clone an existing alert definition.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        channel_ids: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+        description: z.ZodOptional<z.ZodString>;
+        group_by: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        label: z.ZodString;
+        rule_criteria: z.ZodOptional<z.ZodObject<{
+            rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                aggregate_function: z.ZodOptional<z.ZodEnum<{
+                    avg: "avg";
+                    max: "max";
+                    min: "min";
+                    sum: "sum";
+                }>>;
+                dimension_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    dimension_label: z.ZodOptional<z.ZodString>;
+                    operator: z.ZodOptional<z.ZodEnum<{
+                        endswith: "endswith";
+                        eq: "eq";
+                        in: "in";
+                        neq: "neq";
+                        startswith: "startswith";
+                    }>>;
+                    value: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>>;
+                metric: z.ZodOptional<z.ZodString>;
+                operator: z.ZodOptional<z.ZodEnum<{
+                    eq: "eq";
+                    gt: "gt";
+                    gte: "gte";
+                    lt: "lt";
+                    lte: "lte";
+                }>>;
+                threshold: z.ZodOptional<z.ZodNumber>;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>>;
+        severity: z.ZodOptional<z.ZodUnion<readonly [
+            z.ZodLiteral<0>,
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>>;
+        trigger_conditions: z.ZodOptional<z.ZodObject<{
+            criteria_condition: z.ZodOptional<z.ZodEnum<{
+                ALL: "ALL";
+            }>>;
+            evaluation_period_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            polling_interval_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            trigger_occurrences: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        channel_ids: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+        description: z.ZodOptional<z.ZodString>;
+        entity_ids: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        group_by: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        label: z.ZodString;
+        rule_criteria: z.ZodOptional<z.ZodObject<{
+            rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                aggregate_function: z.ZodOptional<z.ZodEnum<{
+                    avg: "avg";
+                    max: "max";
+                    min: "min";
+                    sum: "sum";
+                }>>;
+                dimension_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    dimension_label: z.ZodOptional<z.ZodString>;
+                    operator: z.ZodOptional<z.ZodEnum<{
+                        endswith: "endswith";
+                        eq: "eq";
+                        in: "in";
+                        neq: "neq";
+                        startswith: "startswith";
+                    }>>;
+                    value: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>>;
+                metric: z.ZodOptional<z.ZodString>;
+                operator: z.ZodOptional<z.ZodEnum<{
+                    eq: "eq";
+                    gt: "gt";
+                    gte: "gte";
+                    lt: "lt";
+                    lte: "lte";
+                }>>;
+                threshold: z.ZodOptional<z.ZodNumber>;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>>;
+        severity: z.ZodOptional<z.ZodUnion<readonly [
+            z.ZodLiteral<0>,
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>>;
+        trigger_conditions: z.ZodOptional<z.ZodObject<{
+            criteria_condition: z.ZodOptional<z.ZodEnum<{
+                ALL: "ALL";
+            }>>;
+            evaluation_period_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            polling_interval_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            trigger_occurrences: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        channel_ids: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+        description: z.ZodOptional<z.ZodString>;
+        group_by: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        label: z.ZodString;
+        regions: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        rule_criteria: z.ZodOptional<z.ZodObject<{
+            rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                aggregate_function: z.ZodOptional<z.ZodEnum<{
+                    avg: "avg";
+                    max: "max";
+                    min: "min";
+                    sum: "sum";
+                }>>;
+                dimension_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    dimension_label: z.ZodOptional<z.ZodString>;
+                    operator: z.ZodOptional<z.ZodEnum<{
+                        endswith: "endswith";
+                        eq: "eq";
+                        in: "in";
+                        neq: "neq";
+                        startswith: "startswith";
+                    }>>;
+                    value: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>>;
+                metric: z.ZodOptional<z.ZodString>;
+                operator: z.ZodOptional<z.ZodEnum<{
+                    eq: "eq";
+                    gt: "gt";
+                    gte: "gte";
+                    lt: "lt";
+                    lte: "lte";
+                }>>;
+                threshold: z.ZodOptional<z.ZodNumber>;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>>;
+        severity: z.ZodOptional<z.ZodUnion<readonly [
+            z.ZodLiteral<0>,
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>>;
+        trigger_conditions: z.ZodOptional<z.ZodObject<{
+            criteria_condition: z.ZodOptional<z.ZodEnum<{
+                ALL: "ALL";
+            }>>;
+            evaluation_period_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            polling_interval_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            trigger_occurrences: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:18775](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L18775)_
+
+### `zPostDestinationBody`
+
+```ts
+z.ZodObject<{
+    details: z.ZodUnion<readonly [
+        z.ZodObject<{
+            access_key_id: z.ZodString;
+            access_key_secret: z.ZodString;
+            bucket_name: z.ZodString;
+            host: z.ZodString;
+            path: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            authentication: z.ZodObject<{
+                details: z.ZodOptional<z.ZodObject<{
+                    basic_authentication_password: z.ZodString;
+                    basic_authentication_user: z.ZodString;
+                }, z.core.$strip>>;
+                type: z.ZodEnum<{
+                    basic: "basic";
+                    none: "none";
+                }>;
+            }, z.core.$strip>;
+            client_certificate_details: z.ZodOptional<z.ZodObject<{
+                client_ca_certificate: z.ZodString;
+                client_certificate: z.ZodString;
+                client_private_key: z.ZodString;
+                tls_hostname: z.ZodString;
+            }, z.core.$strip>>;
+            content_type: z.ZodEnum<{
+                "application/json": "application/json";
+                "application/json; charset=utf-8": "application/json; charset=utf-8";
+            }>;
+            custom_headers: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                name: z.ZodString;
+                value: z.ZodString;
+            }, z.core.$strip>>>;
+            data_compression: z.ZodEnum<{
+                gzip: "gzip";
+                none: "none";
+            }>;
+            endpoint_url: z.ZodString;
+        }, z.core.$strip>
+    ]>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    label: z.ZodString;
+    type: z.ZodEnum<{
+        akamai_object_storage: "akamai_object_storage";
+        custom_https: "custom_https";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19609](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19609)_
+
+### `zPostGetTokenBody`
+
+Name the specific entities you want to include in this token.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        entity_ids: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        entity_ids: z.ZodArray<z.ZodInt>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19461](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19461)_
+
+### `zPostNotificationChannelBody`
+
+```ts
+z.ZodObject<{
+    channel_type: z.ZodEnum<{
+        email: "email";
+        webhook: "webhook";
+    }>;
+    details: z.ZodUnion<readonly [
+        z.ZodObject<{
+            email: z.ZodOptional<z.ZodObject<{
+                recipient_type: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                    read_users: "read_users";
+                    read_write_users: "read_write_users";
+                    user: "user";
+                }>>>;
+                usernames: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            webhook: z.ZodOptional<z.ZodObject<{
+                authentication: z.ZodObject<{
+                    details: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                        basic_authentication_password: z.ZodString;
+                        basic_authentication_user: z.ZodString;
+                    }, z.core.$strip>>>;
+                    type: z.ZodEnum<{
+                        basic: "basic";
+                        none: "none";
+                    }>;
+                }, z.core.$strip>;
+                client_certificate_details: z.ZodOptional<z.ZodObject<{
+                    client_ca_certificate: z.ZodString;
+                    client_certificate: z.ZodString;
+                    client_private_key: z.ZodString;
+                    tls_hostname: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>;
+                custom_headers: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    name: z.ZodString;
+                    value: z.ZodString;
+                }, z.core.$strip>>>;
+                data_compression: z.ZodOptional<z.ZodEnum<{
+                    gzip: "gzip";
+                    none: "none";
+                }>>;
+                endpoint_url: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>
+    ]>;
+    label: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17301](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17301)_
+
+### `zPostReadMetricBody`
+
+Settings used for data queries.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodIntersection<z.ZodObject<{
+        entity_region: z.ZodString;
+        filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            dimension_label: z.ZodOptional<z.ZodString>;
+            operator: z.ZodOptional<z.ZodEnum<{
+                endswith: "endswith";
+                eq: "eq";
+                neq: "neq";
+                startswith: "startswith";
+            }>>;
+            value: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>>;
+        group_by: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        metrics: z.ZodArray<z.ZodObject<{
+            aggregate_function: z.ZodOptional<z.ZodEnum<{
+                avg: "avg";
+                max: "max";
+                min: "min";
+                sum: "sum";
+            }>>;
+            name: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>;
+        time_granularity: z.ZodOptional<z.ZodObject<{
+            unit: z.ZodOptional<z.ZodEnum<{
+                days: "days";
+                hr: "hr";
+                min: "min";
+                sec: "sec";
+            }>>;
+            value: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>, z.ZodObject<{
+        relative_time_duration: z.ZodObject<{
+            unit: z.ZodOptional<z.ZodEnum<{
+                days: "days";
+                hr: "hr";
+                min: "min";
+                sec: "sec";
+            }>>;
+            value: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>;
+    }, z.core.$strip>>,
+    z.ZodIntersection<z.ZodObject<{
+        entity_region: z.ZodString;
+        filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            dimension_label: z.ZodOptional<z.ZodString>;
+            operator: z.ZodOptional<z.ZodEnum<{
+                endswith: "endswith";
+                eq: "eq";
+                neq: "neq";
+                startswith: "startswith";
+            }>>;
+            value: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>>;
+        group_by: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        metrics: z.ZodArray<z.ZodObject<{
+            aggregate_function: z.ZodOptional<z.ZodEnum<{
+                avg: "avg";
+                max: "max";
+                min: "min";
+                sum: "sum";
+            }>>;
+            name: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>;
+        time_granularity: z.ZodOptional<z.ZodObject<{
+            unit: z.ZodOptional<z.ZodEnum<{
+                days: "days";
+                hr: "hr";
+                min: "min";
+                sec: "sec";
+            }>>;
+            value: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>, z.ZodObject<{
+        absolute_time_duration: z.ZodObject<{
+            end: z.ZodOptional<z.ZodISODateTime>;
+            start: z.ZodOptional<z.ZodISODateTime>;
+        }, z.core.$strip>;
+    }, z.core.$strip>>,
+    z.ZodIntersection<z.ZodObject<{
+        entity_ids: z.ZodArray<z.ZodInt>;
+        filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            dimension_label: z.ZodOptional<z.ZodString>;
+            operator: z.ZodOptional<z.ZodEnum<{
+                endswith: "endswith";
+                eq: "eq";
+                neq: "neq";
+                startswith: "startswith";
+            }>>;
+            value: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>>;
+        group_by: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        metrics: z.ZodArray<z.ZodObject<{
+            aggregate_function: z.ZodOptional<z.ZodEnum<{
+                avg: "avg";
+                max: "max";
+                min: "min";
+                sum: "sum";
+            }>>;
+            name: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>;
+        time_granularity: z.ZodOptional<z.ZodObject<{
+            unit: z.ZodOptional<z.ZodEnum<{
+                days: "days";
+                hr: "hr";
+                min: "min";
+                sec: "sec";
+            }>>;
+            value: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>, z.ZodObject<{
+        relative_time_duration: z.ZodObject<{
+            unit: z.ZodOptional<z.ZodEnum<{
+                days: "days";
+                hr: "hr";
+                min: "min";
+                sec: "sec";
+            }>>;
+            value: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>;
+    }, z.core.$strip>>,
+    z.ZodIntersection<z.ZodObject<{
+        entity_ids: z.ZodArray<z.ZodInt>;
+        filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            dimension_label: z.ZodOptional<z.ZodString>;
+            operator: z.ZodOptional<z.ZodEnum<{
+                endswith: "endswith";
+                eq: "eq";
+                neq: "neq";
+                startswith: "startswith";
+            }>>;
+            value: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>>;
+        group_by: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        metrics: z.ZodArray<z.ZodObject<{
+            aggregate_function: z.ZodOptional<z.ZodEnum<{
+                avg: "avg";
+                max: "max";
+                min: "min";
+                sum: "sum";
+            }>>;
+            name: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>;
+        time_granularity: z.ZodOptional<z.ZodObject<{
+            unit: z.ZodOptional<z.ZodEnum<{
+                days: "days";
+                hr: "hr";
+                min: "min";
+                sec: "sec";
+            }>>;
+            value: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>, z.ZodObject<{
+        absolute_time_duration: z.ZodObject<{
+            end: z.ZodOptional<z.ZodISODateTime>;
+            start: z.ZodOptional<z.ZodISODateTime>;
+        }, z.core.$strip>;
+    }, z.core.$strip>>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19274](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19274)_
+
+### `zPostStreamBody`
+
+```ts
+z.ZodObject<{
+    destinations: z.ZodArray<z.ZodInt>;
+    details: z.ZodOptional<z.ZodObject<{
+        cluster_ids: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+        is_auto_add_all_clusters_enabled: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+    }, z.core.$strip>>;
+    label: z.ZodString;
+    status: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+        active: "active";
+        inactive: "inactive";
+    }>>>;
+    type: z.ZodEnum<{
+        audit_logs: "audit_logs";
+        lke_audit_logs: "lke_audit_logs";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19517](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19517)_
+
+### `zPutAlertDefinitionBody`
+
+Settings used to update an existing alert definition for a specific `scope` classification--`account`, `entity`, or `region`.
+
+```ts
+z.ZodUnion<readonly [
+    z.ZodObject<{
+        channel_ids: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+        description: z.ZodOptional<z.ZodString>;
+        group_by: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        label: z.ZodOptional<z.ZodString>;
+        rule_criteria: z.ZodOptional<z.ZodObject<{
+            rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                aggregate_function: z.ZodOptional<z.ZodEnum<{
+                    avg: "avg";
+                    max: "max";
+                    min: "min";
+                    sum: "sum";
+                }>>;
+                dimension_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    dimension_label: z.ZodOptional<z.ZodString>;
+                    operator: z.ZodOptional<z.ZodEnum<{
+                        endswith: "endswith";
+                        eq: "eq";
+                        in: "in";
+                        neq: "neq";
+                        startswith: "startswith";
+                    }>>;
+                    value: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>>;
+                metric: z.ZodOptional<z.ZodString>;
+                operator: z.ZodOptional<z.ZodEnum<{
+                    eq: "eq";
+                    gt: "gt";
+                    gte: "gte";
+                    lt: "lt";
+                    lte: "lte";
+                }>>;
+                threshold: z.ZodOptional<z.ZodNumber>;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>>;
+        severity: z.ZodOptional<z.ZodUnion<readonly [
+            z.ZodLiteral<0>,
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>>;
+        status: z.ZodOptional<z.ZodEnum<{
+            disabled: "disabled";
+            enabled: "enabled";
+        }>>;
+        trigger_conditions: z.ZodOptional<z.ZodObject<{
+            criteria_condition: z.ZodOptional<z.ZodEnum<{
+                ALL: "ALL";
+            }>>;
+            evaluation_period_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            polling_interval_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            trigger_occurrences: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        channel_ids: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+        description: z.ZodOptional<z.ZodString>;
+        entity_ids: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        group_by: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        label: z.ZodOptional<z.ZodString>;
+        rule_criteria: z.ZodOptional<z.ZodObject<{
+            rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                aggregate_function: z.ZodOptional<z.ZodEnum<{
+                    avg: "avg";
+                    max: "max";
+                    min: "min";
+                    sum: "sum";
+                }>>;
+                dimension_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    dimension_label: z.ZodOptional<z.ZodString>;
+                    operator: z.ZodOptional<z.ZodEnum<{
+                        endswith: "endswith";
+                        eq: "eq";
+                        in: "in";
+                        neq: "neq";
+                        startswith: "startswith";
+                    }>>;
+                    value: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>>;
+                metric: z.ZodOptional<z.ZodString>;
+                operator: z.ZodOptional<z.ZodEnum<{
+                    eq: "eq";
+                    gt: "gt";
+                    gte: "gte";
+                    lt: "lt";
+                    lte: "lte";
+                }>>;
+                threshold: z.ZodOptional<z.ZodNumber>;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>>;
+        severity: z.ZodOptional<z.ZodUnion<readonly [
+            z.ZodLiteral<0>,
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>>;
+        status: z.ZodOptional<z.ZodEnum<{
+            disabled: "disabled";
+            enabled: "enabled";
+        }>>;
+        trigger_conditions: z.ZodOptional<z.ZodObject<{
+            criteria_condition: z.ZodOptional<z.ZodEnum<{
+                ALL: "ALL";
+            }>>;
+            evaluation_period_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            polling_interval_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            trigger_occurrences: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        channel_ids: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+        description: z.ZodOptional<z.ZodString>;
+        group_by: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        label: z.ZodOptional<z.ZodString>;
+        regions: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        rule_criteria: z.ZodOptional<z.ZodObject<{
+            rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                aggregate_function: z.ZodOptional<z.ZodEnum<{
+                    avg: "avg";
+                    max: "max";
+                    min: "min";
+                    sum: "sum";
+                }>>;
+                dimension_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    dimension_label: z.ZodOptional<z.ZodString>;
+                    operator: z.ZodOptional<z.ZodEnum<{
+                        endswith: "endswith";
+                        eq: "eq";
+                        in: "in";
+                        neq: "neq";
+                        startswith: "startswith";
+                    }>>;
+                    value: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>>;
+                metric: z.ZodOptional<z.ZodString>;
+                operator: z.ZodOptional<z.ZodEnum<{
+                    eq: "eq";
+                    gt: "gt";
+                    gte: "gte";
+                    lt: "lt";
+                    lte: "lte";
+                }>>;
+                threshold: z.ZodOptional<z.ZodNumber>;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>>;
+        severity: z.ZodOptional<z.ZodUnion<readonly [
+            z.ZodLiteral<0>,
+            z.ZodLiteral<1>,
+            z.ZodLiteral<2>,
+            z.ZodLiteral<3>
+        ]>>;
+        status: z.ZodOptional<z.ZodEnum<{
+            disabled: "disabled";
+            enabled: "enabled";
+        }>>;
+        trigger_conditions: z.ZodOptional<z.ZodObject<{
+            criteria_condition: z.ZodOptional<z.ZodEnum<{
+                ALL: "ALL";
+            }>>;
+            evaluation_period_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            polling_interval_seconds: z.ZodOptional<z.ZodUnion<readonly [
+                z.ZodLiteral<300>,
+                z.ZodLiteral<900>,
+                z.ZodLiteral<1800>,
+                z.ZodLiteral<3600>
+            ]>>;
+            trigger_occurrences: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>
+]>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:18478](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L18478)_
+
+### `zPutDestinationBody`
+
+```ts
+z.ZodObject<{
+    created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    created_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    details: z.ZodOptional<z.ZodUnion<readonly [
+        z.ZodObject<{
+            access_key_id: z.ZodString;
+            access_key_secret: z.ZodString;
+            bucket_name: z.ZodString;
+            host: z.ZodString;
+            path: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            authentication: z.ZodObject<{
+                details: z.ZodOptional<z.ZodObject<{
+                    basic_authentication_password: z.ZodString;
+                    basic_authentication_user: z.ZodString;
+                }, z.core.$strip>>;
+                type: z.ZodEnum<{
+                    basic: "basic";
+                    none: "none";
+                }>;
+            }, z.core.$strip>;
+            client_certificate_details: z.ZodOptional<z.ZodObject<{
+                client_ca_certificate: z.ZodString;
+                client_certificate: z.ZodString;
+                client_private_key: z.ZodString;
+                tls_hostname: z.ZodString;
+            }, z.core.$strip>>;
+            content_type: z.ZodEnum<{
+                "application/json": "application/json";
+                "application/json; charset=utf-8": "application/json; charset=utf-8";
+            }>;
+            custom_headers: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                name: z.ZodString;
+                value: z.ZodString;
+            }, z.core.$strip>>>;
+            data_compression: z.ZodEnum<{
+                gzip: "gzip";
+                none: "none";
+            }>;
+            endpoint_url: z.ZodString;
+        }, z.core.$strip>
+    ]>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    label: z.ZodOptional<z.ZodString>;
+    type: z.ZodOptional<z.ZodEnum<{
+        akamai_object_storage: "akamai_object_storage";
+        custom_https: "custom_https";
+    }>>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    updated_by: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19749](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19749)_
+
+### `zPutNotificationChannelBody`
+
+```ts
+z.ZodObject<{
+    details: z.ZodOptional<z.ZodUnion<readonly [
+        z.ZodObject<{
+            email: z.ZodOptional<z.ZodObject<{
+                recipient_type: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+                    read_users: "read_users";
+                    read_write_users: "read_write_users";
+                    user: "user";
+                }>>>;
+                usernames: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            webhook: z.ZodOptional<z.ZodObject<{
+                authentication: z.ZodObject<{
+                    details: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                        basic_authentication_password: z.ZodString;
+                        basic_authentication_user: z.ZodString;
+                    }, z.core.$strip>>>;
+                    type: z.ZodEnum<{
+                        basic: "basic";
+                        none: "none";
+                    }>;
+                }, z.core.$strip>;
+                client_certificate_details: z.ZodOptional<z.ZodObject<{
+                    client_ca_certificate: z.ZodString;
+                    client_certificate: z.ZodString;
+                    client_private_key: z.ZodString;
+                    tls_hostname: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>;
+                custom_headers: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    name: z.ZodString;
+                    value: z.ZodString;
+                }, z.core.$strip>>>;
+                data_compression: z.ZodOptional<z.ZodEnum<{
+                    gzip: "gzip";
+                    none: "none";
+                }>>;
+                endpoint_url: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>
+    ]>>;
+    label: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17496](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17496)_
+
+### `zPutStreamBody`
+
+```ts
+z.ZodObject<{
+    destinations: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+    details: z.ZodOptional<z.ZodObject<{
+        cluster_ids: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+        is_auto_add_all_clusters_enabled: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+    }, z.core.$strip>>;
+    label: z.ZodOptional<z.ZodString>;
+    status: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+        active: "active";
+        inactive: "inactive";
+    }>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:19938](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L19938)_
+
+### `zVerifyNotificationChannelBody`
+
+```ts
+z.ZodObject<{
+    webhook: z.ZodObject<{
+        authentication: z.ZodObject<{
+            details: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                basic_authentication_password: z.ZodString;
+                basic_authentication_user: z.ZodString;
+            }, z.core.$strip>>>;
+            type: z.ZodEnum<{
+                basic: "basic";
+                none: "none";
+            }>;
+        }, z.core.$strip>;
+        client_certification_details: z.ZodOptional<z.ZodObject<{
+            client_ca_certificate: z.ZodString;
+            client_certificate: z.ZodString;
+            client_private_key: z.ZodString;
+            tls_hostname: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>;
+        custom_headers: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            name: z.ZodString;
+            value: z.ZodString;
+        }, z.core.$strip>>>;
+        data_compression: z.ZodOptional<z.ZodEnum<{
+            gzip: "gzip";
+            none: "none";
+        }>>;
+        endpoint_url: z.ZodString;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17395](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17395)_

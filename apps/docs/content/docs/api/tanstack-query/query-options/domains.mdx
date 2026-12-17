@@ -1,0 +1,102 @@
+---
+title: Domains
+description: Query options for Domains API operations.
+---
+
+### `getDomainOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getDomainOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDomainOptions({
+  path: {
+    domainId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4826](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4826)_
+
+### `getDomainRecordOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getDomainRecordOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDomainRecordOptions({
+  path: {
+    domainId: 1,
+    recordId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5045](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5045)_
+
+### `getDomainRecordsInfiniteOptions`
+
+```ts
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getDomainRecordsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getDomainRecordsInfiniteOptions({
+  path: {
+    domainId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4944](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4944)_
+
+### `getDomainRecordsOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getDomainRecordsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDomainRecordsOptions({
+  path: {
+    domainId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4914](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4914)_
+
+### `getDomainsInfiniteOptions`
+
+```ts
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getDomainsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getDomainsInfiniteOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4693](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4693)_
+
+### `getDomainsOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getDomainsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDomainsOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:4663](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L4663)_
+
+### `getDomainZoneOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getDomainZoneOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getDomainZoneOptions({
+  path: {
+    domainId: "example"
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:5104](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L5104)_

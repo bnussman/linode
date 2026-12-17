@@ -1,7 +1,12 @@
-import { mkdir, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as ts from 'typescript/async';
+import { getOpenAPIGroup } from '../src/lib/openapi-groups';
+import {
+  findOperationSource,
+  getOperationSources,
+  writeGroupedDocs,
+} from './api-docs';
 
 interface SymbolSource {
   file: string;
@@ -12,6 +17,7 @@ const docsRoot = fileURLToPath(new URL('../', import.meta.url));
 const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
 const entryPoint = join(repositoryRoot, 'packages/api/src/index.ts');
 const referenceDirectory = join(docsRoot, 'src/components');
+const schemaDirectory = join(docsRoot, 'content/docs/api/schemas');
 
 async function getSymbolSource(
   symbol: ts.Symbol,
@@ -102,6 +108,18 @@ ${signature}
 \`\`\`${sourceLink}`;
 }
 
+function getSchemaOperationName(name: string): string {
+  return name
+    .replace(/^z(?=[A-Z])/, '')
+    .replace(/Schema$/, '')
+    .replace(
+      /(?:Response|Body|Request|Writable|Data|Error|Errors)+$/,
+      '',
+    )
+    .replace(/^Added/, '')
+    .replace(/\d{3}$/, '');
+}
+
 export async function generateSchemaDocs(): Promise<void> {
   const api = new ts.API();
   let program: ts.Program | undefined;
@@ -151,18 +169,35 @@ export async function generateSchemaDocs(): Promise<void> {
       if (source?.file.endsWith('/zod.gen.ts')) symbols.push(symbol);
     }
 
-    const sections = await Promise.all(
-      symbols.map((symbol) =>
-        generateSymbolSection(symbol, checker, project, api),
-      ),
+    const operationSources = await getOperationSources();
+    const generatedSections = await Promise.all(
+      symbols.map(async (symbol) => {
+        const operation = findOperationSource(
+          getSchemaOperationName(symbol.name),
+          operationSources,
+        );
+
+        return {
+          category: getOpenAPIGroup(operation?.path ?? ''),
+          section: await generateSymbolSection(
+            symbol,
+            checker,
+            project,
+            api,
+          ),
+        };
+      }),
     );
 
-    await mkdir(referenceDirectory, { recursive: true });
-    await writeFile(
-      join(referenceDirectory, 'api-schemas-reference.mdx'),
-      `${sections.join('\n\n')}\n`,
-      'utf8',
-    );
+    await writeGroupedDocs({
+      description: (category) =>
+        `Zod schemas for ${category} API operations.`,
+      indexComponent: 'api-schemas-reference-index.mdx',
+      pageDirectory: schemaDirectory,
+      referenceDirectory,
+      route: '/docs/api/schemas',
+      sections: generatedSections,
+    });
   } finally {
     try {
       await program?.dispose();

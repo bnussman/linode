@@ -1,0 +1,907 @@
+---
+title: Kubernetes
+description: Zod schemas for Kubernetes API operations.
+---
+
+### `deleteLkeClusterAclResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15800](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15800)_
+
+### `deleteLkeClusterKubeconfigResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15870](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15870)_
+
+### `deleteLkeClusterNodeResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15891](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15891)_
+
+### `deleteLkeClusterResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15698](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15698)_
+
+### `deleteLkeNodePoolResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16051](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16051)_
+
+### `deleteLkeServiceTokenResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16206](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16206)_
+
+### `getLkeClusterAclResponseSchema`
+
+Returns a single cluster's control plane access control list. The optional field `revision-id` provided will be reflected on GET response when (and only after) the ACL stanza is verified as enforced.
+
+```ts
+z.ZodObject<{
+    acl: z.ZodObject<{
+        addresses: z.ZodDefault<z.ZodObject<{
+            ipv4: z.ZodDefault<z.ZodArray<z.ZodString>>;
+            ipv6: z.ZodDefault<z.ZodArray<z.ZodString>>;
+        }, z.core.$strip>>;
+        enabled: z.ZodDefault<z.ZodBoolean>;
+        'revision-id': z.ZodString;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15809](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15809)_
+
+### `getLkeClusterApiEndpointsResponseSchema`
+
+Returns the Kubernetes API server endpoints for this cluster.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        endpoint: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15784](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15784)_
+
+### `getLkeClusterDashboardResponseSchema`
+
+Returns a Kubernetes Cluster Dashboard URL.
+
+```ts
+z.ZodObject<{
+    url: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15859](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15859)_
+
+### `getLkeClusterKubeconfigResponseSchema`
+
+Returns the Base64-encoded Kubeconfig file for this Kubernetes cluster.
+
+```ts
+z.ZodObject<{
+    kubeconfig: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15879](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15879)_
+
+### `getLkeClusterNodeResponseSchema`
+
+Status for a node which is a member of a Kubernetes cluster.
+
+```ts
+z.ZodObject<{
+    id: z.ZodString;
+    instance_id: z.ZodNullable<z.ZodInt>;
+    pool_id: z.ZodInt;
+    status: z.ZodEnum<{
+        not_ready: "not_ready";
+        ready: "ready";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15901](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15901)_
+
+### `getLkeClusterPoolsResponseSchema`
+
+Returns all node pools in this Kubernetes cluster.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        autoscaler: z.ZodObject<{
+            enabled: z.ZodBoolean;
+            max: z.ZodInt;
+            min: z.ZodInt;
+        }, z.core.$strip>;
+        count: z.ZodInt;
+        disk_encryption: z.ZodEnum<{
+            disabled: "disabled";
+            enabled: "enabled";
+        }>;
+        disks: z.ZodArray<z.ZodObject<{
+            size: z.ZodInt;
+            type: z.ZodEnum<{
+                ext4: "ext4";
+                raw: "raw";
+            }>;
+        }, z.core.$strip>>;
+        firewall_id: z.ZodInt;
+        id: z.ZodInt;
+        k8s_version: z.ZodString;
+        label: z.ZodString;
+        labels: z.ZodRecord<z.ZodString, z.ZodString>;
+        locks: z.ZodReadonly<z.ZodArray<z.ZodEnum<{
+            cannot_delete: "cannot_delete";
+        }>>>;
+        nodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodString;
+            instance_id: z.ZodNullable<z.ZodInt>;
+            pool_id: z.ZodInt;
+            status: z.ZodEnum<{
+                not_ready: "not_ready";
+                ready: "ready";
+            }>;
+        }, z.core.$strip>>>;
+        tags: z.ZodArray<z.ZodString>;
+        taints: z.ZodArray<z.ZodObject<{
+            effect: z.ZodOptional<z.ZodEnum<{
+                NoExecute: "NoExecute";
+                NoSchedule: "NoSchedule";
+                PreferNoSchedule: "PreferNoSchedule";
+            }>>;
+            key: z.ZodOptional<z.ZodString>;
+            value: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>;
+        type: z.ZodString;
+        update_strategy: z.ZodDefault<z.ZodEnum<{
+            on_recycle: "on_recycle";
+            rolling_update: "rolling_update";
+        }>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15925](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15925)_
+
+### `getLkeClusterResponseSchema`
+
+A Kubernetes cluster.
+
+```ts
+z.ZodObject<{
+    apl_enabled: z.ZodDefault<z.ZodBoolean>;
+    control_plane: z.ZodObject<{
+        audit_logs_enabled: z.ZodDefault<z.ZodBoolean>;
+        high_availability: z.ZodDefault<z.ZodBoolean>;
+        metrics_enabled: z.ZodDefault<z.ZodBoolean>;
+    }, z.core.$strip>;
+    created: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    k8s_version: z.ZodString;
+    label: z.ZodString;
+    locks: z.ZodReadonly<z.ZodArray<z.ZodEnum<{
+        cannot_delete: "cannot_delete";
+    }>>>;
+    region: z.ZodString;
+    stack_type: z.ZodDefault<z.ZodEnum<{
+        ipv4: "ipv4";
+        "ipv4-ipv6": "ipv4-ipv6";
+    }>>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        ready: "ready";
+    }>>;
+    subnet_id: z.ZodInt;
+    tags: z.ZodArray<z.ZodString>;
+    tier: z.ZodEnum<{
+        enterprise: "enterprise";
+        standard: "standard";
+    }>;
+    updated: z.ZodReadonly<z.ZodString>;
+    vpc_id: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15707](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15707)_
+
+### `getLkeClustersResponseSchema`
+
+Returns an array of all Kubernetes clusters on your Account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        apl_enabled: z.ZodDefault<z.ZodBoolean>;
+        control_plane: z.ZodObject<{
+            audit_logs_enabled: z.ZodDefault<z.ZodBoolean>;
+            high_availability: z.ZodDefault<z.ZodBoolean>;
+            metrics_enabled: z.ZodDefault<z.ZodBoolean>;
+        }, z.core.$strip>;
+        created: z.ZodReadonly<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        k8s_version: z.ZodString;
+        label: z.ZodString;
+        locks: z.ZodReadonly<z.ZodArray<z.ZodEnum<{
+            cannot_delete: "cannot_delete";
+        }>>>;
+        region: z.ZodString;
+        stack_type: z.ZodDefault<z.ZodEnum<{
+            ipv4: "ipv4";
+            "ipv4-ipv6": "ipv4-ipv6";
+        }>>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            ready: "ready";
+        }>>;
+        subnet_id: z.ZodInt;
+        tags: z.ZodArray<z.ZodString>;
+        tier: z.ZodEnum<{
+            enterprise: "enterprise";
+            standard: "standard";
+        }>;
+        updated: z.ZodReadonly<z.ZodString>;
+        vpc_id: z.ZodInt;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15585](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15585)_
+
+### `getLkeNodePoolResponseSchema`
+
+Returns the requested node pool.
+
+```ts
+z.ZodObject<{
+    autoscaler: z.ZodObject<{
+        enabled: z.ZodBoolean;
+        max: z.ZodInt;
+        min: z.ZodInt;
+    }, z.core.$strip>;
+    count: z.ZodInt;
+    disk_encryption: z.ZodEnum<{
+        disabled: "disabled";
+        enabled: "enabled";
+    }>;
+    disks: z.ZodArray<z.ZodObject<{
+        size: z.ZodInt;
+        type: z.ZodEnum<{
+            ext4: "ext4";
+            raw: "raw";
+        }>;
+    }, z.core.$strip>>;
+    firewall_id: z.ZodInt;
+    id: z.ZodInt;
+    k8s_version: z.ZodString;
+    label: z.ZodString;
+    labels: z.ZodRecord<z.ZodString, z.ZodString>;
+    locks: z.ZodReadonly<z.ZodArray<z.ZodEnum<{
+        cannot_delete: "cannot_delete";
+    }>>>;
+    nodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        instance_id: z.ZodNullable<z.ZodInt>;
+        pool_id: z.ZodInt;
+        status: z.ZodEnum<{
+            not_ready: "not_ready";
+            ready: "ready";
+        }>;
+    }, z.core.$strip>>>;
+    tags: z.ZodArray<z.ZodString>;
+    taints: z.ZodArray<z.ZodObject<{
+        effect: z.ZodOptional<z.ZodEnum<{
+            NoExecute: "NoExecute";
+            NoSchedule: "NoSchedule";
+            PreferNoSchedule: "PreferNoSchedule";
+        }>>;
+        key: z.ZodOptional<z.ZodString>;
+        value: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>;
+    type: z.ZodString;
+    update_strategy: z.ZodDefault<z.ZodEnum<{
+        on_recycle: "on_recycle";
+        rolling_update: "rolling_update";
+    }>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16061](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16061)_
+
+### `getLkeTiersVersionResponseSchema`
+
+LKE version for a tier.
+
+```ts
+z.ZodObject<{
+    id: z.ZodString;
+    tier: z.ZodEnum<{
+        enterprise: "enterprise";
+        standard: "standard";
+    }>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16233](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16233)_
+
+### `getLkeTiersVersionsResponseSchema`
+
+Returns a list of LKE Kubernetes versions available for deployment to a Kubernetes cluster (any tier).
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        tier: z.ZodEnum<{
+            enterprise: "enterprise";
+            standard: "standard";
+        }>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16215](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16215)_
+
+### `getLkeTypesResponseSchema`
+
+A collection of Kubernetes types.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodReadonly<z.ZodString>;
+        label: z.ZodReadonly<z.ZodString>;
+        price: z.ZodReadonly<z.ZodObject<{
+            hourly: z.ZodNumber;
+            monthly: z.ZodNumber;
+        }, z.core.$strip>>;
+        region_prices: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            hourly: z.ZodNumber;
+            id: z.ZodString;
+            monthly: z.ZodNumber;
+        }, z.core.$strip>>>;
+        transfer: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16241](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16241)_
+
+### `getLkeVersionResponseSchema`
+
+LKE version.
+
+```ts
+z.ZodObject<{
+    id: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16280](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16280)_
+
+### `getLkeVersionsResponseSchema`
+
+LKE versions for the standard tier.
+
+```ts
+z.ZodObject<{
+    data: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        id: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16264](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16264)_
+
+### `postLkeClusterNodeRecycleResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15916](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15916)_
+
+### `postLkeClusterPoolRecycleResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16174](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16174)_
+
+### `postLkeClusterPoolsResponseSchema`
+
+Node pool has been created.
+
+```ts
+z.ZodObject<{
+    autoscaler: z.ZodObject<{
+        enabled: z.ZodBoolean;
+        max: z.ZodInt;
+        min: z.ZodInt;
+    }, z.core.$strip>;
+    count: z.ZodInt;
+    disk_encryption: z.ZodEnum<{
+        disabled: "disabled";
+        enabled: "enabled";
+    }>;
+    disks: z.ZodArray<z.ZodObject<{
+        size: z.ZodInt;
+        type: z.ZodEnum<{
+            ext4: "ext4";
+            raw: "raw";
+        }>;
+    }, z.core.$strip>>;
+    firewall_id: z.ZodInt;
+    id: z.ZodInt;
+    k8s_version: z.ZodString;
+    label: z.ZodString;
+    labels: z.ZodRecord<z.ZodString, z.ZodString>;
+    locks: z.ZodReadonly<z.ZodArray<z.ZodEnum<{
+        cannot_delete: "cannot_delete";
+    }>>>;
+    nodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        instance_id: z.ZodNullable<z.ZodInt>;
+        pool_id: z.ZodInt;
+        status: z.ZodEnum<{
+            not_ready: "not_ready";
+            ready: "ready";
+        }>;
+    }, z.core.$strip>>>;
+    tags: z.ZodArray<z.ZodString>;
+    taints: z.ZodArray<z.ZodObject<{
+        effect: z.ZodOptional<z.ZodEnum<{
+            NoExecute: "NoExecute";
+            NoSchedule: "NoSchedule";
+            PreferNoSchedule: "PreferNoSchedule";
+        }>>;
+        key: z.ZodOptional<z.ZodString>;
+        value: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>;
+    type: z.ZodString;
+    update_strategy: z.ZodDefault<z.ZodEnum<{
+        on_recycle: "on_recycle";
+        rolling_update: "rolling_update";
+    }>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16005](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16005)_
+
+### `postLkeClusterRecycleResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16183](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16183)_
+
+### `postLkeClusterRegenerateResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16197](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16197)_
+
+### `postLkeClusterResponseSchema`
+
+A Kubernetes cluster.
+
+```ts
+z.ZodObject<{
+    apl_enabled: z.ZodDefault<z.ZodBoolean>;
+    control_plane: z.ZodObject<{
+        audit_logs_enabled: z.ZodDefault<z.ZodBoolean>;
+        high_availability: z.ZodDefault<z.ZodBoolean>;
+        metrics_enabled: z.ZodDefault<z.ZodBoolean>;
+    }, z.core.$strip>;
+    created: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    k8s_version: z.ZodString;
+    label: z.ZodString;
+    locks: z.ZodReadonly<z.ZodArray<z.ZodEnum<{
+        cannot_delete: "cannot_delete";
+    }>>>;
+    region: z.ZodString;
+    stack_type: z.ZodDefault<z.ZodEnum<{
+        ipv4: "ipv4";
+        "ipv4-ipv6": "ipv4-ipv6";
+    }>>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        ready: "ready";
+    }>>;
+    subnet_id: z.ZodInt;
+    tags: z.ZodArray<z.ZodString>;
+    tier: z.ZodEnum<{
+        enterprise: "enterprise";
+        standard: "standard";
+    }>;
+    updated: z.ZodReadonly<z.ZodString>;
+    vpc_id: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15669](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15669)_
+
+### `putLkeClusterAclResponseSchema`
+
+Returns a single cluster's control plane access control list. The optional field `revision-id` provided will be reflected on GET response when (and only after) the ACL stanza is verified as enforced.
+
+```ts
+z.ZodObject<{
+    acl: z.ZodObject<{
+        addresses: z.ZodDefault<z.ZodObject<{
+            ipv4: z.ZodDefault<z.ZodArray<z.ZodString>>;
+            ipv6: z.ZodDefault<z.ZodArray<z.ZodString>>;
+        }, z.core.$strip>>;
+        enabled: z.ZodDefault<z.ZodBoolean>;
+        'revision-id': z.ZodString;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15841](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15841)_
+
+### `putLkeClusterResponseSchema`
+
+A Kubernetes cluster.
+
+```ts
+z.ZodObject<{
+    apl_enabled: z.ZodDefault<z.ZodBoolean>;
+    control_plane: z.ZodObject<{
+        audit_logs_enabled: z.ZodDefault<z.ZodBoolean>;
+        high_availability: z.ZodDefault<z.ZodBoolean>;
+        metrics_enabled: z.ZodDefault<z.ZodBoolean>;
+    }, z.core.$strip>;
+    created: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    k8s_version: z.ZodString;
+    label: z.ZodString;
+    locks: z.ZodReadonly<z.ZodArray<z.ZodEnum<{
+        cannot_delete: "cannot_delete";
+    }>>>;
+    region: z.ZodString;
+    stack_type: z.ZodDefault<z.ZodEnum<{
+        ipv4: "ipv4";
+        "ipv4-ipv6": "ipv4-ipv6";
+    }>>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        ready: "ready";
+    }>>;
+    subnet_id: z.ZodInt;
+    tags: z.ZodArray<z.ZodString>;
+    tier: z.ZodEnum<{
+        enterprise: "enterprise";
+        standard: "standard";
+    }>;
+    updated: z.ZodReadonly<z.ZodString>;
+    vpc_id: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15755](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15755)_
+
+### `putLkeNodePoolResponseSchema`
+
+Node pool was successfully modified.
+
+```ts
+z.ZodObject<{
+    autoscaler: z.ZodObject<{
+        enabled: z.ZodBoolean;
+        max: z.ZodInt;
+        min: z.ZodInt;
+    }, z.core.$strip>;
+    count: z.ZodInt;
+    disk_encryption: z.ZodEnum<{
+        disabled: "disabled";
+        enabled: "enabled";
+    }>;
+    disks: z.ZodArray<z.ZodObject<{
+        size: z.ZodInt;
+        type: z.ZodEnum<{
+            ext4: "ext4";
+            raw: "raw";
+        }>;
+    }, z.core.$strip>>;
+    firewall_id: z.ZodInt;
+    id: z.ZodInt;
+    k8s_version: z.ZodString;
+    label: z.ZodString;
+    labels: z.ZodRecord<z.ZodString, z.ZodString>;
+    locks: z.ZodReadonly<z.ZodArray<z.ZodEnum<{
+        cannot_delete: "cannot_delete";
+    }>>>;
+    nodes: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        instance_id: z.ZodNullable<z.ZodInt>;
+        pool_id: z.ZodInt;
+        status: z.ZodEnum<{
+            not_ready: "not_ready";
+            ready: "ready";
+        }>;
+    }, z.core.$strip>>>;
+    tags: z.ZodArray<z.ZodString>;
+    taints: z.ZodArray<z.ZodObject<{
+        effect: z.ZodOptional<z.ZodEnum<{
+            NoExecute: "NoExecute";
+            NoSchedule: "NoSchedule";
+            PreferNoSchedule: "PreferNoSchedule";
+        }>>;
+        key: z.ZodOptional<z.ZodString>;
+        value: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>;
+    type: z.ZodString;
+    update_strategy: z.ZodDefault<z.ZodEnum<{
+        on_recycle: "on_recycle";
+        rolling_update: "rolling_update";
+    }>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16128](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16128)_
+
+### `zPostLkeClusterBody`
+
+```ts
+z.ZodObject<{
+    apl_enabled: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+    control_plane: z.ZodOptional<z.ZodObject<{
+        acl: z.ZodOptional<z.ZodObject<{
+            addresses: z.ZodDefault<z.ZodOptional<z.ZodObject<{
+                ipv4: z.ZodOptional<z.ZodArray<z.ZodString>>;
+                ipv6: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            }, z.core.$strip>>>;
+            enabled: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+            'revision-id': z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>;
+        audit_logs_enabled: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        high_availability: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        metrics_enabled: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+    }, z.core.$strip>>;
+    k8s_version: z.ZodString;
+    label: z.ZodString;
+    node_pools: z.ZodArray<z.ZodObject<{
+        autoscaler: z.ZodOptional<z.ZodObject<{
+            enabled: z.ZodOptional<z.ZodBoolean>;
+            max: z.ZodOptional<z.ZodInt>;
+            min: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>>;
+        count: z.ZodInt;
+        disk_encryption: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+            disabled: "disabled";
+            enabled: "enabled";
+        }>>>;
+        disks: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            size: z.ZodOptional<z.ZodInt>;
+            type: z.ZodOptional<z.ZodEnum<{
+                ext4: "ext4";
+                raw: "raw";
+            }>>;
+        }, z.core.$strip>>>;
+        firewall_id: z.ZodOptional<z.ZodInt>;
+        k8s_version: z.ZodOptional<z.ZodString>;
+        label: z.ZodOptional<z.ZodString>;
+        labels: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+        tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        taints: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            effect: z.ZodEnum<{
+                NoExecute: "NoExecute";
+                NoSchedule: "NoSchedule";
+                PreferNoSchedule: "PreferNoSchedule";
+            }>;
+            key: z.ZodString;
+            value: z.ZodString;
+        }, z.core.$strip>>>;
+        type: z.ZodString;
+        update_strategy: z.ZodOptional<z.ZodEnum<{
+            on_recycle: "on_recycle";
+            rolling_update: "rolling_update";
+        }>>;
+    }, z.core.$strip>>;
+    region: z.ZodString;
+    stack_type: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+        ipv4: "ipv4";
+        "ipv4-ipv6": "ipv4-ipv6";
+    }>>>;
+    subnet_id: z.ZodOptional<z.ZodInt>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    tier: z.ZodOptional<z.ZodEnum<{
+        enterprise: "enterprise";
+        standard: "standard";
+    }>>;
+    vpc_id: z.ZodOptional<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15612](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15612)_
+
+### `zPostLkeClusterPoolsBody`
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    autoscaler: z.ZodOptional<z.ZodObject<{
+        enabled: z.ZodOptional<z.ZodBoolean>;
+        max: z.ZodOptional<z.ZodInt>;
+        min: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>>;
+    count: z.ZodInt;
+    disk_encryption: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+        disabled: "disabled";
+        enabled: "enabled";
+    }>>>;
+    disks: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        size: z.ZodOptional<z.ZodInt>;
+        type: z.ZodOptional<z.ZodEnum<{
+            ext4: "ext4";
+            raw: "raw";
+        }>>;
+    }, z.core.$strip>>>;
+    firewall_id: z.ZodOptional<z.ZodInt>;
+    k8s_version: z.ZodOptional<z.ZodString>;
+    label: z.ZodOptional<z.ZodString>;
+    labels: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    taints: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        effect: z.ZodEnum<{
+            NoExecute: "NoExecute";
+            NoSchedule: "NoSchedule";
+            PreferNoSchedule: "PreferNoSchedule";
+        }>;
+        key: z.ZodString;
+        value: z.ZodString;
+    }, z.core.$strip>>>;
+    type: z.ZodString;
+    update_strategy: z.ZodOptional<z.ZodEnum<{
+        on_recycle: "on_recycle";
+        rolling_update: "rolling_update";
+    }>>;
+}, z.core.$strip>, z.ZodRecord<z.ZodString, z.ZodUnknown>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15968](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15968)_
+
+### `zPostLkeClusterRegenerateBody`
+
+```ts
+z.ZodObject<{
+    kubeconfig: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+    servicetoken: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16185](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16185)_
+
+### `zPutLkeClusterAclBody`
+
+Defines settings for the Kubernetes control plane, including an IP-based Access Control List (ACL) for the control plane components.
+
+```ts
+z.ZodObject<{
+    acl: z.ZodOptional<z.ZodObject<{
+        addresses: z.ZodDefault<z.ZodOptional<z.ZodObject<{
+            ipv4: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            ipv6: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        }, z.core.$strip>>>;
+        enabled: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        'revision-id': z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15823](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15823)_
+
+### `zPutLkeClusterBody`
+
+```ts
+z.ZodObject<{
+    control_plane: z.ZodOptional<z.ZodObject<{
+        acl: z.ZodOptional<z.ZodObject<{
+            addresses: z.ZodDefault<z.ZodOptional<z.ZodObject<{
+                ipv4: z.ZodOptional<z.ZodArray<z.ZodString>>;
+                ipv6: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            }, z.core.$strip>>>;
+            enabled: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+            'revision-id': z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>;
+        audit_logs_enabled: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        high_availability: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        metrics_enabled: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+    }, z.core.$strip>>;
+    k8s_version: z.ZodOptional<z.ZodString>;
+    label: z.ZodOptional<z.ZodString>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15729](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15729)_
+
+### `zPutLkeNodePoolBody`
+
+```ts
+z.ZodObject<{
+    autoscaler: z.ZodOptional<z.ZodObject<{
+        enabled: z.ZodOptional<z.ZodBoolean>;
+        max: z.ZodOptional<z.ZodInt>;
+        min: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>>;
+    count: z.ZodOptional<z.ZodInt>;
+    firewall_id: z.ZodOptional<z.ZodInt>;
+    labels: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    taints: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        effect: z.ZodEnum<{
+            NoExecute: "NoExecute";
+            NoSchedule: "NoSchedule";
+            PreferNoSchedule: "PreferNoSchedule";
+        }>;
+        key: z.ZodString;
+        value: z.ZodString;
+    }, z.core.$strip>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16099](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16099)_

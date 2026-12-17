@@ -1,0 +1,733 @@
+---
+title: Networking
+description: Query keys for Networking API operations.
+---
+
+### `getExpandedFirewallRulesQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getExpandedFirewallRulesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getExpandedFirewallRulesQueryKey({
+  path: {
+    firewallId: 1
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14297](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14297)_
+
+### `getFirewallDeviceQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getFirewallDeviceQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getFirewallDeviceQueryKey({
+  path: {
+    firewallId: 1,
+    deviceId: 1
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14146](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14146)_
+
+### `getFirewallDevicesInfiniteQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getFirewallDevicesInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getFirewallDevicesInfiniteQueryKey({
+  path: {
+    firewallId: 1
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14026](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14026)_
+
+### `getFirewallDevicesQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getFirewallDevicesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getFirewallDevicesQueryKey({
+  path: {
+    firewallId: 1
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13996](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13996)_
+
+### `getFirewallQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getFirewallQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getFirewallQueryKey({
+  path: {
+    firewallId: 1
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13923](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13923)_
+
+### `getFirewallRulesQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getFirewallRulesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getFirewallRulesQueryKey({
+  path: {
+    firewallId: 1
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14234](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14234)_
+
+### `getFirewallRuleVersionQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getFirewallRuleVersionQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getFirewallRuleVersionQueryKey({
+  path: {
+    firewallId: 1,
+    version: 1
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14206](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14206)_
+
+### `getFirewallRuleVersionsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getFirewallRuleVersionsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getFirewallRuleVersionsQueryKey({
+  path: {
+    firewallId: 1
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14176](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14176)_
+
+### `getFirewallSettingsInfiniteQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getFirewallSettingsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getFirewallSettingsInfiniteQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13658](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13658)_
+
+### `getFirewallSettingsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getFirewallSettingsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getFirewallSettingsQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13628](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13628)_
+
+### `getFirewallsInfiniteQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getFirewallsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getFirewallsInfiniteQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13340](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13340)_
+
+### `getFirewallsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getFirewallsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getFirewallsQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13310](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13310)_
+
+### `getFirewallTemplateInfiniteQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getFirewallTemplateInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getFirewallTemplateInfiniteQueryKey({
+  path: {
+    slug: "public"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13844](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13844)_
+
+### `getFirewallTemplateQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getFirewallTemplateQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getFirewallTemplateQueryKey({
+  path: {
+    slug: "public"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13811](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13811)_
+
+### `getFirewallTemplatesInfiniteQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getFirewallTemplatesInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getFirewallTemplatesInfiniteQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13771](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13771)_
+
+### `getFirewallTemplatesQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getFirewallTemplatesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getFirewallTemplatesQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13742](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13742)_
+
+### `getIpQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIpQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIpQueryKey({
+  path: {
+    address: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14478](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14478)_
+
+### `getIpsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIpsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIpsQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14325](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14325)_
+
+### `getIpv6PoolsInfiniteQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIpv6PoolsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIpv6PoolsInfiniteQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14651](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14651)_
+
+### `getIpv6PoolsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIpv6PoolsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIpv6PoolsQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14623](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14623)_
+
+### `getIpv6RangeQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIpv6RangeQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIpv6RangeQueryKey({
+  path: {
+    range: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14839](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14839)_
+
+### `getIpv6RangesInfiniteQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIpv6RangesInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIpv6RangesInfiniteQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14724](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14724)_
+
+### `getIpv6RangesQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getIpv6RangesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getIpv6RangesQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14690](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14690)_
+
+### `getNatgatewayAddressesQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getNatgatewayAddressesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNatgatewayAddressesQueryKey({
+  path: {
+    natgatewayId: 1
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15066](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15066)_
+
+### `getNatgatewayAddressInterfacesQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getNatgatewayAddressInterfacesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNatgatewayAddressInterfacesQueryKey({
+  path: {
+    natgatewayId: 1,
+    natgatewayAddress: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15185](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15185)_
+
+### `getNatgatewayAddressQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getNatgatewayAddressQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNatgatewayAddressQueryKey({
+  path: {
+    natgatewayId: 1,
+    natgatewayAddress: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15157](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15157)_
+
+### `getNatgatewayInterfacesQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getNatgatewayInterfacesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNatgatewayInterfacesQueryKey({
+  path: {
+    natgatewayId: 1
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15213](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15213)_
+
+### `getNatgatewayQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getNatgatewayQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNatgatewayQueryKey({
+  path: {
+    natgatewayId: 1
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15011](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15011)_
+
+### `getNatgatewaySettingsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getNatgatewaySettingsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNatgatewaySettingsQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14924](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14924)_
+
+### `getNatgatewaysQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getNatgatewaysQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNatgatewaysQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14867](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14867)_
+
+### `getNatgatewayTypesQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getNatgatewayTypesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNatgatewayTypesQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:14952](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L14952)_
+
+### `getNetworkTransferPricesQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getNetworkTransferPricesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getNetworkTransferPricesQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13284](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13284)_
+
+### `getPrefixlistQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getPrefixlistQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getPrefixlistQueryKey({
+  path: {
+    prefixListId: 1
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15360](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15360)_
+
+### `getPrefixlistsInfiniteQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getPrefixlistsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getPrefixlistsInfiniteQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15295](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15295)_
+
+### `getPrefixlistsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getPrefixlistsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getPrefixlistsQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15241](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15241)_
+
+### `getReservedIpQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getReservedIpQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getReservedIpQueryKey({
+  path: {
+    address: "example"
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15536](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15536)_
+
+### `getReservedIpsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getReservedIpsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getReservedIpsQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15414](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15414)_
+
+### `getReservedIpTypesQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getReservedIpTypesQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getReservedIpTypesQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15475](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15475)_
+
+### `getRulesetQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getRulesetQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRulesetQueryKey({
+  path: {
+    ruleSetId: 1
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13567](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13567)_
+
+### `getRulesetsInfiniteQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getRulesetsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRulesetsInfiniteQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13460](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13460)_
+
+### `getRulesetsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getRulesetsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getRulesetsQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:13432](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L13432)_
+
+### `getVlansInfiniteQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getVlansInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getVlansInfiniteQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15639](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15639)_
+
+### `getVlansQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getVlansQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getVlansQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:15591](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L15591)_

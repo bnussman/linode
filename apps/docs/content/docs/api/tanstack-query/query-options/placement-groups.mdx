@@ -1,0 +1,41 @@
+---
+title: Placement Groups
+description: Query options for Placement Groups API operations.
+---
+
+### `getPlacementGroupOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getPlacementGroupOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getPlacementGroupOptions({
+  path: {
+    groupId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17793](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17793)_
+
+### `getPlacementGroupsInfiniteOptions`
+
+```ts
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getPlacementGroupsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getPlacementGroupsInfiniteOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17674](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17674)_
+
+### `getPlacementGroupsOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getPlacementGroupsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getPlacementGroupsOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17642](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17642)_

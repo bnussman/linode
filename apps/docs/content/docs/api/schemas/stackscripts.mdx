@@ -1,0 +1,217 @@
+---
+title: StackScripts
+description: Zod schemas for StackScripts API operations.
+---
+
+### `deleteStackScriptResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15380](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15380)_
+
+### `getStackScriptResponseSchema`
+
+A StackScript on your account, which you can use to automatically deploy a fully configured application.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    deployments_active: z.ZodReadonly<z.ZodInt>;
+    deployments_total: z.ZodReadonly<z.ZodInt>;
+    description: z.ZodString;
+    id: z.ZodReadonly<z.ZodInt>;
+    images: z.ZodArray<z.ZodString>;
+    is_public: z.ZodBoolean;
+    label: z.ZodString;
+    mine: z.ZodReadonly<z.ZodBoolean>;
+    rev_note: z.ZodString;
+    script: z.ZodString;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+    user_defined_fields: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        default: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        example: z.ZodReadonly<z.ZodString>;
+        label: z.ZodReadonly<z.ZodString>;
+        manyOf: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        name: z.ZodReadonly<z.ZodString>;
+        oneOf: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>>;
+    user_gravatar_id: z.ZodReadonly<z.ZodString>;
+    username: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15389](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15389)_
+
+### `getStackScriptsResponseSchema`
+
+A list of StackScripts available to the User, including private StackScripts owned by the User if the request is authenticated.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        deployments_active: z.ZodReadonly<z.ZodInt>;
+        deployments_total: z.ZodReadonly<z.ZodInt>;
+        description: z.ZodString;
+        id: z.ZodReadonly<z.ZodInt>;
+        images: z.ZodArray<z.ZodString>;
+        is_public: z.ZodBoolean;
+        label: z.ZodString;
+        mine: z.ZodReadonly<z.ZodBoolean>;
+        rev_note: z.ZodString;
+        script: z.ZodString;
+        updated: z.ZodReadonly<z.ZodISODateTime>;
+        user_defined_fields: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            default: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            example: z.ZodReadonly<z.ZodString>;
+            label: z.ZodReadonly<z.ZodString>;
+            manyOf: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            name: z.ZodReadonly<z.ZodString>;
+            oneOf: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        }, z.core.$strip>>>;
+        user_gravatar_id: z.ZodReadonly<z.ZodString>;
+        username: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15287](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15287)_
+
+### `postAddStackScriptResponseSchema`
+
+A StackScript on your account, which you can use to automatically deploy a fully configured application.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    deployments_active: z.ZodReadonly<z.ZodInt>;
+    deployments_total: z.ZodReadonly<z.ZodInt>;
+    description: z.ZodString;
+    id: z.ZodReadonly<z.ZodInt>;
+    images: z.ZodArray<z.ZodString>;
+    is_public: z.ZodBoolean;
+    label: z.ZodString;
+    mine: z.ZodReadonly<z.ZodBoolean>;
+    rev_note: z.ZodString;
+    script: z.ZodString;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+    user_defined_fields: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        default: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        example: z.ZodReadonly<z.ZodString>;
+        label: z.ZodReadonly<z.ZodString>;
+        manyOf: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        name: z.ZodReadonly<z.ZodString>;
+        oneOf: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>>;
+    user_gravatar_id: z.ZodReadonly<z.ZodString>;
+    username: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15348](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15348)_
+
+### `putStackScriptResponseSchema`
+
+A StackScript on your account, which you can use to automatically deploy a fully configured application.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    deployments_active: z.ZodReadonly<z.ZodInt>;
+    deployments_total: z.ZodReadonly<z.ZodInt>;
+    description: z.ZodString;
+    id: z.ZodReadonly<z.ZodInt>;
+    images: z.ZodArray<z.ZodString>;
+    is_public: z.ZodBoolean;
+    label: z.ZodString;
+    mine: z.ZodReadonly<z.ZodBoolean>;
+    rev_note: z.ZodString;
+    script: z.ZodString;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+    user_defined_fields: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        default: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        example: z.ZodReadonly<z.ZodString>;
+        label: z.ZodReadonly<z.ZodString>;
+        manyOf: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        name: z.ZodReadonly<z.ZodString>;
+        oneOf: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>>;
+    user_gravatar_id: z.ZodReadonly<z.ZodString>;
+    username: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15449](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15449)_
+
+### `zPostAddStackScriptBody`
+
+A StackScript on your account, which you can use to automatically deploy a fully configured application.
+
+```ts
+z.ZodObject<{
+    created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    deployments_active: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    deployments_total: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    description: z.ZodOptional<z.ZodString>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    images: z.ZodArray<z.ZodString>;
+    is_public: z.ZodOptional<z.ZodBoolean>;
+    label: z.ZodString;
+    mine: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+    rev_note: z.ZodOptional<z.ZodString>;
+    script: z.ZodString;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    user_defined_fields: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        default: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        example: z.ZodReadonly<z.ZodString>;
+        label: z.ZodReadonly<z.ZodString>;
+        manyOf: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        name: z.ZodReadonly<z.ZodString>;
+        oneOf: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>>>;
+    user_gravatar_id: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    username: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15320](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15320)_
+
+### `zPutStackScriptBody`
+
+A StackScript on your account, which you can use to automatically deploy a fully configured application.
+
+```ts
+z.ZodObject<{
+    created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    deployments_active: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    deployments_total: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    description: z.ZodOptional<z.ZodString>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    images: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    is_public: z.ZodOptional<z.ZodBoolean>;
+    label: z.ZodOptional<z.ZodString>;
+    mine: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+    rev_note: z.ZodOptional<z.ZodString>;
+    script: z.ZodOptional<z.ZodString>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    user_defined_fields: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        default: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        example: z.ZodReadonly<z.ZodString>;
+        label: z.ZodReadonly<z.ZodString>;
+        manyOf: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        name: z.ZodReadonly<z.ZodString>;
+        oneOf: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>>>;
+    user_gravatar_id: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    username: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:15417](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L15417)_

@@ -1,0 +1,41 @@
+---
+title: StackScripts
+description: Query options for StackScripts API operations.
+---
+
+### `getStackScriptOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getStackScriptOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getStackScriptOptions({
+  path: {
+    stackscriptId: "example"
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9756](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9756)_
+
+### `getStackScriptsInfiniteOptions`
+
+```ts
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getStackScriptsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getStackScriptsInfiniteOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9657](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9657)_
+
+### `getStackScriptsOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getStackScriptsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getStackScriptsOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:9625](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L9625)_

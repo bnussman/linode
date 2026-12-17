@@ -1,7 +1,12 @@
-import { mkdir, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as ts from 'typescript/async';
+import { getOpenAPIGroup } from '../src/lib/openapi-groups';
+import {
+  findOperationSource,
+  getOperationSources,
+  writeGroupedDocs,
+} from './api-docs';
 import { getExampleArgument } from './example-values';
 
 interface SymbolSource {
@@ -23,6 +28,10 @@ const docsRoot = fileURLToPath(new URL('../', import.meta.url));
 const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
 const entryPoint = join(repositoryRoot, 'packages/api/src/index.ts');
 const referenceDirectory = join(docsRoot, 'src/components');
+const tanStackQueryDirectory = join(
+  docsRoot,
+  'content/docs/api/tanstack-query',
+);
 const typeFlags =
   ts.SymbolFlags.Class |
   ts.SymbolFlags.Enum |
@@ -56,6 +65,27 @@ function getCategory(symbol: ts.Symbol): TanStackQueryCategory | undefined {
   }
 
   return undefined;
+}
+
+function getTanStackOperationName(name: string): string {
+  return name.replace(
+    /(?:Infinite)?(?:Options|QueryKey|Mutation)$/,
+    '',
+  );
+}
+
+function getCategoryDescription(
+  helperCategory: TanStackQueryCategory,
+  category: string,
+): string {
+  switch (helperCategory) {
+    case 'query-keys':
+      return `Query keys for ${category} API operations.`;
+    case 'query-options':
+      return `Query options for ${category} API operations.`;
+    case 'mutation-options':
+      return `Mutation options for ${category} API operations.`;
+  }
 }
 
 function getExample(
@@ -169,22 +199,42 @@ export async function generateTanStackQueryDocs(): Promise<void> {
       categories.map((category) => [category, []]),
     );
     for (const symbol of symbols) {
-      const category = getCategory(symbol);
-      if (category) groupedSymbols.get(category)?.push(symbol);
+      const helperCategory = getCategory(symbol);
+      if (helperCategory) {
+        groupedSymbols.get(helperCategory)?.push(symbol);
+      }
     }
 
-    await mkdir(referenceDirectory, { recursive: true });
-    for (const category of categories) {
-      const sections = await Promise.all(
-        (groupedSymbols.get(category) ?? []).map((symbol) =>
-          generateSymbolSection(symbol, checker, project, category),
-        ),
+    const operationSources = await getOperationSources();
+    for (const helperCategory of categories) {
+      const generatedSections = await Promise.all(
+        (groupedSymbols.get(helperCategory) ?? []).map(async (symbol) => {
+          const operation = findOperationSource(
+            getTanStackOperationName(symbol.name),
+            operationSources,
+          );
+
+          return {
+            category: getOpenAPIGroup(operation?.path ?? ''),
+            section: await generateSymbolSection(
+              symbol,
+              checker,
+              project,
+              helperCategory,
+            ),
+          };
+        }),
       );
-      await writeFile(
-        join(referenceDirectory, `api-${category}-reference.mdx`),
-        `${sections.join('\n\n')}\n`,
-        'utf8',
-      );
+
+      await writeGroupedDocs({
+        description: (category) =>
+          getCategoryDescription(helperCategory, category),
+        indexComponent: `api-${helperCategory}-reference-index.mdx`,
+        pageDirectory: join(tanStackQueryDirectory, helperCategory),
+        referenceDirectory,
+        route: `/docs/api/tanstack-query/${helperCategory}`,
+        sections: generatedSections,
+      });
     }
   } finally {
     try {

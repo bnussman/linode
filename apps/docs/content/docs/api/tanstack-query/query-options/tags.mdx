@@ -1,0 +1,56 @@
+---
+title: Tags
+description: Query options for Tags API operations.
+---
+
+### `getTaggedObjectsInfiniteOptions`
+
+```ts
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getTaggedObjectsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getTaggedObjectsInfiniteOptions({
+  path: {
+    tagLabel: "example"
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19486](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19486)_
+
+### `getTaggedObjectsOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getTaggedObjectsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getTaggedObjectsOptions({
+  path: {
+    tagLabel: "example"
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19458](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19458)_
+
+### `getTagsInfiniteOptions`
+
+```ts
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getTagsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getTagsInfiniteOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19355](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19355)_
+
+### `getTagsOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getTagsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getTagsOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:19327](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L19327)_

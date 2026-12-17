@@ -1,0 +1,26 @@
+---
+title: Resource Locks
+description: Mutation options for Resource Locks API operations.
+---
+
+### `deleteResourceLockMutation`
+
+```ts
+import { useMutation } from '@tanstack/react-query';
+import { deleteResourceLockMutation } from '@bnussman/linode-api';
+
+const { mutateAsync, isPending, error } = useMutation(deleteResourceLockMutation());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10866](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10866)_
+
+### `postResourceLockMutation`
+
+```ts
+import { useMutation } from '@tanstack/react-query';
+import { postResourceLockMutation } from '@bnussman/linode-api';
+
+const { mutateAsync, isPending, error } = useMutation(postResourceLockMutation());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:10835](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L10835)_

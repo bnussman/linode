@@ -1,0 +1,53 @@
+---
+title: Placement Groups
+description: Query keys for Placement Groups API operations.
+---
+
+### `getPlacementGroupQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getPlacementGroupQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getPlacementGroupQueryKey({
+  path: {
+    groupId: 1
+  }
+}),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17771](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17771)_
+
+### `getPlacementGroupsInfiniteQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getPlacementGroupsInfiniteQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getPlacementGroupsInfiniteQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17652](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17652)_
+
+### `getPlacementGroupsQueryKey`
+
+```ts
+import { QueryClient } from '@tanstack/react-query';
+import { getPlacementGroupsQueryKey } from '@bnussman/linode-api';
+
+const queryClient = new QueryClient();
+
+queryClient.invalidateQueries({
+  queryKey: getPlacementGroupsQueryKey(),
+});
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:17620](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L17620)_

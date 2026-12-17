@@ -1,0 +1,195 @@
+---
+title: Images
+description: Query options for Images API operations.
+---
+
+### `getImageOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getImageOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getImageOptions({
+  path: {
+    imageId: "example"
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6961](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6961)_
+
+### `getImagesInfiniteOptions`
+
+```ts
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getImagesInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getImagesInfiniteOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6042](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6042)_
+
+### `getImagesOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getImagesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getImagesOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6006](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6006)_
+
+### `getImagesSharegroupsImageOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getImagesSharegroupsImageOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getImagesSharegroupsImageOptions({
+  path: {
+    imageId: "example"
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:7067](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L7067)_
+
+### `getSharegroupByTokenOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getSharegroupByTokenOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSharegroupByTokenOptions({
+  path: {
+    tokenUuid: "example"
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6407](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6407)_
+
+### `getSharegroupImagesByTokenOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getSharegroupImagesByTokenOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSharegroupImagesByTokenOptions({
+  path: {
+    tokenUuid: "example"
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6439](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6439)_
+
+### `getSharegroupImagesOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getSharegroupImagesOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSharegroupImagesOptions({
+  path: {
+    sharegroupId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6573](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6573)_
+
+### `getSharegroupMembersOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getSharegroupMembersOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSharegroupMembersOptions({
+  path: {
+    sharegroupId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6714](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6714)_
+
+### `getSharegroupMemberTokenOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getSharegroupMemberTokenOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSharegroupMemberTokenOptions({
+  path: {
+    sharegroupId: 1,
+    tokenUuid: "example"
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6822](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6822)_
+
+### `getSharegroupOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getSharegroupOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSharegroupOptions({
+  path: {
+    sharegroupId: 1
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6504](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6504)_
+
+### `getSharegroupsInfiniteOptions`
+
+```ts
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { getSharegroupsInfiniteOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useInfiniteQuery(getSharegroupsInfiniteOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6158](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6158)_
+
+### `getSharegroupsOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getSharegroupsOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSharegroupsOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6122](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6122)_
+
+### `getSharegroupTokenOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getSharegroupTokenOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getSharegroupTokenOptions({
+  path: {
+    tokenUuid: "example"
+  }
+}));
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6340](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6340)_
+
+### `getUserTokensOptions`
+
+```ts
+import { useQuery } from '@tanstack/react-query';
+import { getUserTokensOptions } from '@bnussman/linode-api';
+
+const { data, isLoading, error } = useQuery(getUserTokensOptions());
+```
+
+_Source: [packages/api/src/generated/@tanstack/react-query.gen.ts:6240](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/@tanstack/react-query.gen.ts#L6240)_

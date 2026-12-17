@@ -1,0 +1,2794 @@
+---
+title: Networking
+description: Zod schemas for Networking API operations.
+---
+
+### `deleteFirewallDeviceResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20937](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20937)_
+
+### `deleteFirewallResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20664](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20664)_
+
+### `deleteIpv6RangeResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21664](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21664)_
+
+### `deleteNatgatewayAddressResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21978](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21978)_
+
+### `deleteNatgatewayResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21834](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21834)_
+
+### `deleteReservedIpResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22195](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22195)_
+
+### `deleteRulesetResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20410](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20410)_
+
+### `deleteVlanResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22303](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22303)_
+
+### `getExpandedFirewallRulesResponseSchema`
+
+The inbound and outbound access rules to apply to the firewall. A firewall can contain up to 25 effective rules. This limit includes:
+- Rules defined directly under inbound and outbound.
+- All rules contained in any referenced Rule Sets, unless the Rule Set was created by a service account. Referenced Rule Sets may contain one or more rules, and those rules contribute to the firewall’s total rule count.
+
+Multiple rules are applied in order. If two rules conflict, the first rule takes precedence. For example, if the first rule accepts inbound traffic from an address, and the second rule drops inbound traffic the same address, the first rule applies and inbound traffic from that address is accepted.
+
+```ts
+z.ZodObject<{
+    fingerprint: z.ZodReadonly<z.ZodString>;
+    inbound: z.ZodArray<z.ZodObject<{
+        action: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        addresses: z.ZodObject<{
+            ipv4: z.ZodArray<z.ZodString>;
+            ipv6: z.ZodArray<z.ZodString>;
+        }, z.core.$strip>;
+        description: z.ZodString;
+        label: z.ZodString;
+        ports: z.ZodNullable<z.ZodString>;
+        protocol: z.ZodEnum<{
+            ICMP: "ICMP";
+            IPENCAP: "IPENCAP";
+            TCP: "TCP";
+            UDP: "UDP";
+        }>;
+    }, z.core.$strip>>;
+    inbound_policy: z.ZodEnum<{
+        ACCEPT: "ACCEPT";
+        DROP: "DROP";
+    }>;
+    outbound: z.ZodArray<z.ZodObject<{
+        action: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        addresses: z.ZodObject<{
+            ipv4: z.ZodArray<z.ZodString>;
+            ipv6: z.ZodArray<z.ZodString>;
+        }, z.core.$strip>;
+        description: z.ZodString;
+        label: z.ZodString;
+        ports: z.ZodNullable<z.ZodString>;
+        protocol: z.ZodEnum<{
+            ICMP: "ICMP";
+            IPENCAP: "IPENCAP";
+            TCP: "TCP";
+            UDP: "UDP";
+        }>;
+    }, z.core.$strip>>;
+    outbound_policy: z.ZodEnum<{
+        ACCEPT: "ACCEPT";
+        DROP: "DROP";
+    }>;
+    version: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21318](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21318)_
+
+### `getFirewallDeviceResponseSchema`
+
+Associates a firewall with a Linode, a Linode interface, or a NodeBalancer service.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    entity: z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodString;
+            parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            type: z.ZodEnum<{
+                linode: "linode";
+            }>;
+            url: z.ZodString;
+        }, z.core.$strip>>>;
+        type: z.ZodEnum<{
+            linode: "linode";
+            linode_interface: "linode_interface";
+            nodebalancer: "nodebalancer";
+        }>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>;
+    id: z.ZodInt;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20947](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20947)_
+
+### `getFirewallDevicesResponseSchema`
+
+A paginated list of Firewall Devices.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        entity: z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+                id: z.ZodInt;
+                label: z.ZodString;
+                parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+                type: z.ZodEnum<{
+                    linode: "linode";
+                }>;
+                url: z.ZodString;
+            }, z.core.$strip>>>;
+            type: z.ZodEnum<{
+                linode: "linode";
+                linode_interface: "linode_interface";
+                nodebalancer: "nodebalancer";
+            }>;
+            url: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>;
+        id: z.ZodInt;
+        updated: z.ZodReadonly<z.ZodISODateTime>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20850](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20850)_
+
+### `getFirewallResponseSchema`
+
+A resource that controls incoming and outgoing network traffic to a compute service. Only one enabled Firewall can be attached to a particular service at any given time. [Create a firewall device](https://techdocs.akamai.com/linode-api/reference/post-firewall-device) to assign a Firewall to a service. Currently, Firewalls can assigned to Linode compute instances and NodeBalancers.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    entities: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodString;
+            parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            type: z.ZodEnum<{
+                linode: "linode";
+            }>;
+            url: z.ZodString;
+        }, z.core.$strip>>>;
+        type: z.ZodEnum<{
+            linode: "linode";
+            linode_interface: "linode_interface";
+            nodebalancer: "nodebalancer";
+        }>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    rules: z.ZodObject<{
+        fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        inbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+            z.ZodObject<{
+                action: z.ZodEnum<{
+                    ACCEPT: "ACCEPT";
+                    DROP: "DROP";
+                }>;
+                addresses: z.ZodObject<{
+                    ipv4: z.ZodArray<z.ZodString>;
+                    ipv6: z.ZodArray<z.ZodString>;
+                }, z.core.$strip>;
+                description: z.ZodOptional<z.ZodString>;
+                label: z.ZodOptional<z.ZodString>;
+                ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                protocol: z.ZodUnion<readonly [
+                    z.ZodLiteral<"TCP">,
+                    z.ZodLiteral<"UDP">,
+                    z.ZodLiteral<"ICMP">,
+                    z.ZodLiteral<"IPENCAP">,
+                    z.ZodLiteral<"ALL">,
+                    z.ZodString
+                ]>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                ruleset: z.ZodInt;
+            }, z.core.$strip>
+        ]>>>;
+        inbound_policy: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        outbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+            z.ZodObject<{
+                action: z.ZodEnum<{
+                    ACCEPT: "ACCEPT";
+                    DROP: "DROP";
+                }>;
+                addresses: z.ZodObject<{
+                    ipv4: z.ZodArray<z.ZodString>;
+                    ipv6: z.ZodArray<z.ZodString>;
+                }, z.core.$strip>;
+                description: z.ZodOptional<z.ZodString>;
+                label: z.ZodOptional<z.ZodString>;
+                ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                protocol: z.ZodUnion<readonly [
+                    z.ZodLiteral<"TCP">,
+                    z.ZodLiteral<"UDP">,
+                    z.ZodLiteral<"ICMP">,
+                    z.ZodLiteral<"IPENCAP">,
+                    z.ZodLiteral<"ALL">,
+                    z.ZodString
+                ]>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                ruleset: z.ZodInt;
+            }, z.core.$strip>
+        ]>>>;
+        outbound_policy: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    }, z.core.$strip>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        deleted: "deleted";
+        disabled: "disabled";
+        enabled: "enabled";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20673](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20673)_
+
+### `getFirewallRulesResponseSchema`
+
+The inbound and outbound access rules to apply to the firewall.
+
+A firewall can have up to 25 rules for both inbound and outbound traffic.
+
+A firewall can reference a Rule Set only once.
+
+Multiple rules are applied in order. If two rules conflict, the first rule takes precedence. For example, if the first rule accepts inbound traffic from an address, and the second rule drops inbound traffic the same address, the first rule applies and inbound traffic from that address is accepted.
+
+```ts
+z.ZodObject<{
+    fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    inbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+        z.ZodObject<{
+            action: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+            addresses: z.ZodObject<{
+                ipv4: z.ZodArray<z.ZodString>;
+                ipv6: z.ZodArray<z.ZodString>;
+            }, z.core.$strip>;
+            description: z.ZodOptional<z.ZodString>;
+            label: z.ZodOptional<z.ZodString>;
+            ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            protocol: z.ZodUnion<readonly [
+                z.ZodLiteral<"TCP">,
+                z.ZodLiteral<"UDP">,
+                z.ZodLiteral<"ICMP">,
+                z.ZodLiteral<"IPENCAP">,
+                z.ZodLiteral<"ALL">,
+                z.ZodString
+            ]>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            ruleset: z.ZodInt;
+        }, z.core.$strip>
+    ]>>>;
+    inbound_policy: z.ZodEnum<{
+        ACCEPT: "ACCEPT";
+        DROP: "DROP";
+    }>;
+    outbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+        z.ZodObject<{
+            action: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+            addresses: z.ZodObject<{
+                ipv4: z.ZodArray<z.ZodString>;
+                ipv6: z.ZodArray<z.ZodString>;
+            }, z.core.$strip>;
+            description: z.ZodOptional<z.ZodString>;
+            label: z.ZodOptional<z.ZodString>;
+            ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            protocol: z.ZodUnion<readonly [
+                z.ZodLiteral<"TCP">,
+                z.ZodLiteral<"UDP">,
+                z.ZodLiteral<"ICMP">,
+                z.ZodLiteral<"IPENCAP">,
+                z.ZodLiteral<"ALL">,
+                z.ZodString
+            ]>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            ruleset: z.ZodInt;
+        }, z.core.$strip>
+    ]>>>;
+    outbound_policy: z.ZodEnum<{
+        ACCEPT: "ACCEPT";
+        DROP: "DROP";
+    }>;
+    version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21150](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21150)_
+
+### `getFirewallRuleVersionResponseSchema`
+
+A resource that controls incoming and outgoing network traffic to a compute service. Only one enabled Firewall can be attached to a particular service at any given time. [Create a firewall device](https://techdocs.akamai.com/linode-api/reference/post-firewall-device) to assign a Firewall to a service. Currently, Firewalls can assigned to Linode compute instances and NodeBalancers.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    entities: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodString;
+            parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            type: z.ZodEnum<{
+                linode: "linode";
+            }>;
+            url: z.ZodString;
+        }, z.core.$strip>>>;
+        type: z.ZodEnum<{
+            linode: "linode";
+            linode_interface: "linode_interface";
+            nodebalancer: "nodebalancer";
+        }>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    rules: z.ZodObject<{
+        fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        inbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+            z.ZodObject<{
+                action: z.ZodEnum<{
+                    ACCEPT: "ACCEPT";
+                    DROP: "DROP";
+                }>;
+                addresses: z.ZodObject<{
+                    ipv4: z.ZodArray<z.ZodString>;
+                    ipv6: z.ZodArray<z.ZodString>;
+                }, z.core.$strip>;
+                description: z.ZodOptional<z.ZodString>;
+                label: z.ZodOptional<z.ZodString>;
+                ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                protocol: z.ZodUnion<readonly [
+                    z.ZodLiteral<"TCP">,
+                    z.ZodLiteral<"UDP">,
+                    z.ZodLiteral<"ICMP">,
+                    z.ZodLiteral<"IPENCAP">,
+                    z.ZodLiteral<"ALL">,
+                    z.ZodString
+                ]>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                ruleset: z.ZodInt;
+            }, z.core.$strip>
+        ]>>>;
+        inbound_policy: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        outbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+            z.ZodObject<{
+                action: z.ZodEnum<{
+                    ACCEPT: "ACCEPT";
+                    DROP: "DROP";
+                }>;
+                addresses: z.ZodObject<{
+                    ipv4: z.ZodArray<z.ZodString>;
+                    ipv6: z.ZodArray<z.ZodString>;
+                }, z.core.$strip>;
+                description: z.ZodOptional<z.ZodString>;
+                label: z.ZodOptional<z.ZodString>;
+                ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                protocol: z.ZodUnion<readonly [
+                    z.ZodLiteral<"TCP">,
+                    z.ZodLiteral<"UDP">,
+                    z.ZodLiteral<"ICMP">,
+                    z.ZodLiteral<"IPENCAP">,
+                    z.ZodLiteral<"ALL">,
+                    z.ZodString
+                ]>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                ruleset: z.ZodInt;
+            }, z.core.$strip>
+        ]>>>;
+        outbound_policy: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    }, z.core.$strip>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        deleted: "deleted";
+        disabled: "disabled";
+        enabled: "enabled";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21061](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21061)_
+
+### `getFirewallRuleVersionsResponseSchema`
+
+A resource that controls incoming and outgoing network traffic to a compute service. Only one enabled Firewall can be attached to a particular service at any given time. [Create a firewall device](https://techdocs.akamai.com/linode-api/reference/post-firewall-device) to assign a Firewall to a service. Currently, Firewalls can assigned to Linode compute instances and NodeBalancers.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    entities: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodString;
+            parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            type: z.ZodEnum<{
+                linode: "linode";
+            }>;
+            url: z.ZodString;
+        }, z.core.$strip>>>;
+        type: z.ZodEnum<{
+            linode: "linode";
+            linode_interface: "linode_interface";
+            nodebalancer: "nodebalancer";
+        }>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    rules: z.ZodObject<{
+        fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        inbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+            z.ZodObject<{
+                action: z.ZodEnum<{
+                    ACCEPT: "ACCEPT";
+                    DROP: "DROP";
+                }>;
+                addresses: z.ZodObject<{
+                    ipv4: z.ZodArray<z.ZodString>;
+                    ipv6: z.ZodArray<z.ZodString>;
+                }, z.core.$strip>;
+                description: z.ZodOptional<z.ZodString>;
+                label: z.ZodOptional<z.ZodString>;
+                ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                protocol: z.ZodUnion<readonly [
+                    z.ZodLiteral<"TCP">,
+                    z.ZodLiteral<"UDP">,
+                    z.ZodLiteral<"ICMP">,
+                    z.ZodLiteral<"IPENCAP">,
+                    z.ZodLiteral<"ALL">,
+                    z.ZodString
+                ]>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                ruleset: z.ZodInt;
+            }, z.core.$strip>
+        ]>>>;
+        inbound_policy: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        outbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+            z.ZodObject<{
+                action: z.ZodEnum<{
+                    ACCEPT: "ACCEPT";
+                    DROP: "DROP";
+                }>;
+                addresses: z.ZodObject<{
+                    ipv4: z.ZodArray<z.ZodString>;
+                    ipv6: z.ZodArray<z.ZodString>;
+                }, z.core.$strip>;
+                description: z.ZodOptional<z.ZodString>;
+                label: z.ZodOptional<z.ZodString>;
+                ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                protocol: z.ZodUnion<readonly [
+                    z.ZodLiteral<"TCP">,
+                    z.ZodLiteral<"UDP">,
+                    z.ZodLiteral<"ICMP">,
+                    z.ZodLiteral<"IPENCAP">,
+                    z.ZodLiteral<"ALL">,
+                    z.ZodString
+                ]>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                ruleset: z.ZodInt;
+            }, z.core.$strip>
+        ]>>>;
+        outbound_policy: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    }, z.core.$strip>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        deleted: "deleted";
+        disabled: "disabled";
+        enabled: "enabled";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20977](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20977)_
+
+### `getFirewallSettingsResponseSchema`
+
+Default firewalls.
+
+```ts
+z.ZodObject<{
+    default_firewall_ids: z.ZodObject<{
+        linode: z.ZodInt;
+        nodebalancer: z.ZodInt;
+        public_interface: z.ZodInt;
+        vpc_interface: z.ZodInt;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20511](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20511)_
+
+### `getFirewallsResponseSchema`
+
+Returns an array of Firewalls.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        entities: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+                id: z.ZodInt;
+                label: z.ZodString;
+                parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+                type: z.ZodEnum<{
+                    linode: "linode";
+                }>;
+                url: z.ZodString;
+            }, z.core.$strip>>>;
+            type: z.ZodEnum<{
+                linode: "linode";
+                linode_interface: "linode_interface";
+                nodebalancer: "nodebalancer";
+            }>;
+            url: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodString;
+        rules: z.ZodObject<{
+            fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+            inbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+                z.ZodObject<{
+                    action: z.ZodEnum<{
+                        ACCEPT: "ACCEPT";
+                        DROP: "DROP";
+                    }>;
+                    addresses: z.ZodObject<{
+                        ipv4: z.ZodArray<z.ZodString>;
+                        ipv6: z.ZodArray<z.ZodString>;
+                    }, z.core.$strip>;
+                    description: z.ZodOptional<z.ZodString>;
+                    label: z.ZodOptional<z.ZodString>;
+                    ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    protocol: z.ZodUnion<readonly [
+                        z.ZodLiteral<"TCP">,
+                        z.ZodLiteral<"UDP">,
+                        z.ZodLiteral<"ICMP">,
+                        z.ZodLiteral<"IPENCAP">,
+                        z.ZodLiteral<"ALL">,
+                        z.ZodString
+                    ]>;
+                }, z.core.$strip>,
+                z.ZodObject<{
+                    ruleset: z.ZodInt;
+                }, z.core.$strip>
+            ]>>>;
+            inbound_policy: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+            outbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+                z.ZodObject<{
+                    action: z.ZodEnum<{
+                        ACCEPT: "ACCEPT";
+                        DROP: "DROP";
+                    }>;
+                    addresses: z.ZodObject<{
+                        ipv4: z.ZodArray<z.ZodString>;
+                        ipv6: z.ZodArray<z.ZodString>;
+                    }, z.core.$strip>;
+                    description: z.ZodOptional<z.ZodString>;
+                    label: z.ZodOptional<z.ZodString>;
+                    ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    protocol: z.ZodUnion<readonly [
+                        z.ZodLiteral<"TCP">,
+                        z.ZodLiteral<"UDP">,
+                        z.ZodLiteral<"ICMP">,
+                        z.ZodLiteral<"IPENCAP">,
+                        z.ZodLiteral<"ALL">,
+                        z.ZodString
+                    ]>;
+                }, z.core.$strip>,
+                z.ZodObject<{
+                    ruleset: z.ZodInt;
+                }, z.core.$strip>
+            ]>>>;
+            outbound_policy: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+            version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        }, z.core.$strip>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            deleted: "deleted";
+            disabled: "disabled";
+            enabled: "enabled";
+        }>>;
+        tags: z.ZodArray<z.ZodString>;
+        updated: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20053](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20053)_
+
+### `getFirewallTemplateResponseSchema`
+
+A list of firewall templates and their `rules`.
+
+```ts
+z.ZodObject<{
+    rules: z.ZodObject<{
+        inbound: z.ZodArray<z.ZodObject<{
+            action: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+            addresses: z.ZodObject<{
+                ipv4: z.ZodArray<z.ZodString>;
+                ipv6: z.ZodArray<z.ZodString>;
+            }, z.core.$strip>;
+            description: z.ZodOptional<z.ZodString>;
+            label: z.ZodOptional<z.ZodString>;
+            ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            protocol: z.ZodUnion<readonly [
+                z.ZodLiteral<"TCP">,
+                z.ZodLiteral<"UDP">,
+                z.ZodLiteral<"ICMP">,
+                z.ZodLiteral<"IPENCAP">,
+                z.ZodLiteral<"ALL">,
+                z.ZodString
+            ]>;
+        }, z.core.$strip>>;
+        inbound_policy: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        outbound: z.ZodArray<z.ZodObject<{
+            action: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+            addresses: z.ZodObject<{
+                ipv4: z.ZodArray<z.ZodString>;
+                ipv6: z.ZodArray<z.ZodString>;
+            }, z.core.$strip>;
+            description: z.ZodOptional<z.ZodString>;
+            label: z.ZodOptional<z.ZodString>;
+            ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            protocol: z.ZodUnion<readonly [
+                z.ZodLiteral<"TCP">,
+                z.ZodLiteral<"UDP">,
+                z.ZodLiteral<"ICMP">,
+                z.ZodLiteral<"IPENCAP">,
+                z.ZodLiteral<"ALL">,
+                z.ZodString
+            ]>;
+        }, z.core.$strip>>;
+        outbound_policy: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+    }, z.core.$strip>;
+    slug: z.ZodReadonly<z.ZodEnum<{
+        public: "public";
+        vpc: "vpc";
+    }>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20613](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20613)_
+
+### `getFirewallTemplatesResponseSchema`
+
+Returns a paginated list of firewall templates.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        rules: z.ZodObject<{
+            inbound: z.ZodArray<z.ZodObject<{
+                action: z.ZodEnum<{
+                    ACCEPT: "ACCEPT";
+                    DROP: "DROP";
+                }>;
+                addresses: z.ZodObject<{
+                    ipv4: z.ZodArray<z.ZodString>;
+                    ipv6: z.ZodArray<z.ZodString>;
+                }, z.core.$strip>;
+                description: z.ZodOptional<z.ZodString>;
+                label: z.ZodOptional<z.ZodString>;
+                ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                protocol: z.ZodUnion<readonly [
+                    z.ZodLiteral<"TCP">,
+                    z.ZodLiteral<"UDP">,
+                    z.ZodLiteral<"ICMP">,
+                    z.ZodLiteral<"IPENCAP">,
+                    z.ZodLiteral<"ALL">,
+                    z.ZodString
+                ]>;
+            }, z.core.$strip>>;
+            inbound_policy: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+            outbound: z.ZodArray<z.ZodObject<{
+                action: z.ZodEnum<{
+                    ACCEPT: "ACCEPT";
+                    DROP: "DROP";
+                }>;
+                addresses: z.ZodObject<{
+                    ipv4: z.ZodArray<z.ZodString>;
+                    ipv6: z.ZodArray<z.ZodString>;
+                }, z.core.$strip>;
+                description: z.ZodOptional<z.ZodString>;
+                label: z.ZodOptional<z.ZodString>;
+                ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                protocol: z.ZodUnion<readonly [
+                    z.ZodLiteral<"TCP">,
+                    z.ZodLiteral<"UDP">,
+                    z.ZodLiteral<"ICMP">,
+                    z.ZodLiteral<"IPENCAP">,
+                    z.ZodLiteral<"ALL">,
+                    z.ZodString
+                ]>;
+            }, z.core.$strip>>;
+            outbound_policy: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+        }, z.core.$strip>;
+        slug: z.ZodReadonly<z.ZodEnum<{
+            public: "public";
+            vpc: "vpc";
+        }>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20552](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20552)_
+
+### `getIpResponseSchema`
+
+An IP address that exists in Linode's system, either IPv4 or IPv6.
+
+```ts
+z.ZodObject<{
+    address: z.ZodReadonly<z.ZodString>;
+    assigned_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodEnum<{
+            linode: "linode";
+            natgateway: "natgateway";
+            nodebalancer: "nodebalancer";
+        }>;
+        url: z.ZodString;
+    }, z.core.$strip>>>;
+    gateway: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    interface_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    linode_id: z.ZodReadonly<z.ZodInt>;
+    prefix: z.ZodReadonly<z.ZodInt>;
+    public: z.ZodReadonly<z.ZodBoolean>;
+    rdns: z.ZodNullable<z.ZodString>;
+    region: z.ZodReadonly<z.ZodString>;
+    reserved: z.ZodReadonly<z.ZodBoolean>;
+    subnet_mask: z.ZodReadonly<z.ZodString>;
+    tags: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        ipv4: "ipv4";
+        ipv6: "ipv6";
+        "ipv6/pool": "ipv6/pool";
+        "ipv6/range": "ipv6/range";
+    }>>;
+    vpc_nat_1_1: z.ZodObject<{
+        address: z.ZodIPv4;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21492](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21492)_
+
+### `getIpsResponseSchema`
+
+The response data for the [List IP addresses](https://techdocs.akamai.com/linode-api/reference/get-ips) operation.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>, z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        address: z.ZodReadonly<z.ZodString>;
+        assigned_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodString;
+            type: z.ZodEnum<{
+                linode: "linode";
+                natgateway: "natgateway";
+                nodebalancer: "nodebalancer";
+            }>;
+            url: z.ZodString;
+        }, z.core.$strip>>>;
+        gateway: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        interface_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        linode_id: z.ZodReadonly<z.ZodInt>;
+        prefix: z.ZodReadonly<z.ZodInt>;
+        public: z.ZodReadonly<z.ZodBoolean>;
+        rdns: z.ZodNullable<z.ZodString>;
+        region: z.ZodReadonly<z.ZodString>;
+        reserved: z.ZodReadonly<z.ZodBoolean>;
+        subnet_mask: z.ZodReadonly<z.ZodString>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            ipv4: "ipv4";
+            ipv6: "ipv6";
+            "ipv6/pool": "ipv6/pool";
+            "ipv6/range": "ipv6/range";
+        }>>;
+        vpc_nat_1_1: z.ZodObject<{
+            address: z.ZodIPv4;
+            subnet_id: z.ZodInt;
+            vpc_id: z.ZodReadonly<z.ZodInt>;
+        }, z.core.$strip>;
+    }, z.core.$strip>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21364](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21364)_
+
+### `getIpv6PoolsResponseSchema`
+
+The IPv6 pools on your Account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        prefix: z.ZodInt;
+        range: z.ZodReadonly<z.ZodString>;
+        region: z.ZodReadonly<z.ZodString>;
+        route_target: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21611](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21611)_
+
+### `getIpv6RangeResponseSchema`
+
+An object representing an IPv6 range.
+
+```ts
+z.ZodObject<{
+    is_bgp: z.ZodReadonly<z.ZodBoolean>;
+    linodes: z.ZodReadonly<z.ZodArray<z.ZodInt>>;
+    prefix: z.ZodInt;
+    range: z.ZodReadonly<z.ZodString>;
+    region: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21673](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21673)_
+
+### `getIpv6RangesResponseSchema`
+
+The IPv6 ranges on your Account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        prefix: z.ZodInt;
+        range: z.ZodReadonly<z.ZodString>;
+        region: z.ZodReadonly<z.ZodString>;
+        route_target: z.ZodString;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21631](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21631)_
+
+### `getNatgatewayAddressesResponseSchema`
+
+A paginated list of NAT Gateway IP addresses.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        address: z.ZodIPv4;
+        in_use: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+        interface_count: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        portset_assignments: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        portset_capacity: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21931](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21931)_
+
+### `getNatgatewayAddressInterfacesResponseSchema`
+
+Returns the active interfaces list.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        linode: z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodString;
+            type: z.ZodString;
+            url: z.ZodString;
+        }, z.core.$strip>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22004](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22004)_
+
+### `getNatgatewayAddressResponseSchema`
+
+The public IPv4 address assigned to the NAT Gateway.
+
+```ts
+z.ZodObject<{
+    address: z.ZodIPv4;
+    in_use: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+    interface_count: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    portset_assignments: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    portset_capacity: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21988](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21988)_
+
+### `getNatgatewayInterfacesResponseSchema`
+
+A list of Linodes and Linode interfaces using the NAT Gateway.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        addresses: z.ZodOptional<z.ZodArray<z.ZodIPv4>>;
+        id: z.ZodInt;
+        linode: z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodString;
+            type: z.ZodString;
+            url: z.ZodString;
+        }, z.core.$strip>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22026](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22026)_
+
+### `getNatgatewayResponseSchema`
+
+An object describing a NAT Gateway belonging to the account.
+
+```ts
+z.ZodObject<{
+    address_autoscale_max: z.ZodReadonly<z.ZodInt>;
+    addresses: z.ZodArray<z.ZodObject<{
+        address: z.ZodIPv4;
+        in_use: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+        interface_count: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        portset_assignments: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        portset_capacity: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    }, z.core.$strip>>;
+    default_ports_per_interface: z.ZodUnion<readonly [
+        z.ZodLiteral<64>,
+        z.ZodLiteral<128>,
+        z.ZodLiteral<256>,
+        z.ZodLiteral<512>,
+        z.ZodLiteral<1024>,
+        z.ZodLiteral<2048>,
+        z.ZodLiteral<4096>,
+        z.ZodLiteral<8192>,
+        z.ZodLiteral<16384>
+    ]>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    portset_assignments: z.ZodReadonly<z.ZodInt>;
+    portset_capacity: z.ZodReadonly<z.ZodInt>;
+    region: z.ZodString;
+    use_autoscaling: z.ZodBoolean;
+    vpc_subnet: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodReadonly<z.ZodString>;
+        vpc_id: z.ZodReadonly<z.ZodInt>;
+        vpc_label: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>>;
+    vpc_subnet_id: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21843](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21843)_
+
+### `getNatgatewaySettingsResponseSchema`
+
+Account-wide limits and rules for your NAT Gateways, including allowed port ranges and address limits.
+
+```ts
+z.ZodObject<{
+    allowed_ports_per_interface: z.ZodArray<z.ZodInt>;
+    maximum_autoscaling_addresses_per_natgateway: z.ZodInt;
+    maximum_reserved_addresses_per_natgateway: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21803](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21803)_
+
+### `getNatgatewaysResponseSchema`
+
+A paginated list of NAT Gateways.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        address_autoscale_max: z.ZodReadonly<z.ZodInt>;
+        addresses: z.ZodArray<z.ZodObject<{
+            address: z.ZodIPv4;
+            in_use: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+            interface_count: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            portset_assignments: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+            portset_capacity: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        }, z.core.$strip>>;
+        default_ports_per_interface: z.ZodUnion<readonly [
+            z.ZodLiteral<64>,
+            z.ZodLiteral<128>,
+            z.ZodLiteral<256>,
+            z.ZodLiteral<512>,
+            z.ZodLiteral<1024>,
+            z.ZodLiteral<2048>,
+            z.ZodLiteral<4096>,
+            z.ZodLiteral<8192>,
+            z.ZodLiteral<16384>
+        ]>;
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodString;
+        portset_assignments: z.ZodReadonly<z.ZodInt>;
+        portset_capacity: z.ZodReadonly<z.ZodInt>;
+        region: z.ZodString;
+        use_autoscaling: z.ZodBoolean;
+        vpc_subnet: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            id: z.ZodReadonly<z.ZodInt>;
+            label: z.ZodReadonly<z.ZodString>;
+            vpc_id: z.ZodReadonly<z.ZodInt>;
+            vpc_label: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>>>;
+        vpc_subnet_id: z.ZodInt;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21684](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21684)_
+
+### `getNatgatewayTypesResponseSchema`
+
+Returns NAT Gateway product types and pricing.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        label: z.ZodString;
+        price: z.ZodObject<{
+            hourly: z.ZodNumber;
+        }, z.core.$strip>;
+        region_prices: z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+        transfer: z.ZodInt;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21812](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21812)_
+
+### `getNetworkTransferPricesResponseSchema`
+
+A collection of network transfer prices.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodReadonly<z.ZodString>;
+        label: z.ZodReadonly<z.ZodString>;
+        price: z.ZodReadonly<z.ZodObject<{
+            hourly: z.ZodNumber;
+            monthly: z.ZodNullable<z.ZodNumber>;
+        }, z.core.$strip>>;
+        region_prices: z.ZodArray<z.ZodObject<{
+            hourly: z.ZodNumber;
+            id: z.ZodString;
+            monthly: z.ZodNullable<z.ZodNumber>;
+        }, z.core.$strip>>;
+        transfer: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20025](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20025)_
+
+### `getPrefixlistResponseSchema`
+
+A Prefix List that can be referenced in firewall rules.
+
+```ts
+z.ZodObject<{
+    created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    deleted: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>>;
+    description: z.ZodOptional<z.ZodString>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    ipv4: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodString>>>;
+    ipv6: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodString>>>;
+    name: z.ZodString;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    visibility: z.ZodDefault<z.ZodEnum<{
+        private: "private";
+        public: "public";
+    }>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22075](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22075)_
+
+### `getPrefixlistsResponseSchema`
+
+A paginated list of Prefix Lists.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+        deleted: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>>;
+        description: z.ZodOptional<z.ZodString>;
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        ipv4: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodString>>>;
+        ipv6: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodString>>>;
+        name: z.ZodString;
+        updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+        version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        visibility: z.ZodDefault<z.ZodEnum<{
+            private: "private";
+            public: "public";
+        }>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22050](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22050)_
+
+### `getReservedIpResponseSchema`
+
+A reserved public IPv4 address that can be assigned to any Linode or NodeBalancer in the same region.
+
+```ts
+z.ZodObject<{
+    address: z.ZodReadonly<z.ZodString>;
+    assigned_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodEnum<{
+            linode: "linode";
+            natgateway: "natgateway";
+            nodebalancer: "nodebalancer";
+        }>;
+        url: z.ZodString;
+    }, z.core.$strip>>>;
+    gateway: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    interface_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    linode_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    prefix: z.ZodReadonly<z.ZodInt>;
+    public: z.ZodReadonly<z.ZodBoolean>;
+    rdns: z.ZodNullable<z.ZodString>;
+    region: z.ZodReadonly<z.ZodString>;
+    reserved: z.ZodReadonly<z.ZodBoolean>;
+    subnet_mask: z.ZodReadonly<z.ZodString>;
+    tags: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        ipv4: "ipv4";
+    }>>;
+    vpc_nat_1_1: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        address: z.ZodIPv4;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22204](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22204)_
+
+### `getReservedIpsResponseSchema`
+
+The response data for the [List reserved IP addresses](https://techdocs.akamai.com/linode-api/reference/get-reserved-ips) operation.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>, z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        address: z.ZodReadonly<z.ZodString>;
+        assigned_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodString;
+            type: z.ZodEnum<{
+                linode: "linode";
+                natgateway: "natgateway";
+                nodebalancer: "nodebalancer";
+            }>;
+            url: z.ZodString;
+        }, z.core.$strip>>>;
+        gateway: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        interface_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        linode_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+        prefix: z.ZodReadonly<z.ZodInt>;
+        public: z.ZodReadonly<z.ZodBoolean>;
+        rdns: z.ZodNullable<z.ZodString>;
+        region: z.ZodReadonly<z.ZodString>;
+        reserved: z.ZodReadonly<z.ZodBoolean>;
+        subnet_mask: z.ZodReadonly<z.ZodString>;
+        tags: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            ipv4: "ipv4";
+        }>>;
+        vpc_nat_1_1: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            address: z.ZodIPv4;
+            subnet_id: z.ZodInt;
+            vpc_id: z.ZodReadonly<z.ZodInt>;
+        }, z.core.$strip>>>;
+    }, z.core.$strip>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22091](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22091)_
+
+### `getReservedIpTypesResponseSchema`
+
+Pricing information for reserved IPs.
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>, z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        label: z.ZodString;
+        price: z.ZodReadonly<z.ZodObject<{
+            hourly: z.ZodNumber;
+            monthly: z.ZodNumber;
+        }, z.core.$strip>>;
+        region_prices: z.ZodArray<z.ZodObject<{
+            hourly: z.ZodNumber;
+            id: z.ZodString;
+            monthly: z.ZodNumber;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22168](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22168)_
+
+### `getRulesetResponseSchema`
+
+Rule Set
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    deleted: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+    description: z.ZodString;
+    id: z.ZodReadonly<z.ZodInt>;
+    is_service_defined: z.ZodReadonly<z.ZodBoolean>;
+    label: z.ZodNullable<z.ZodString>;
+    rules: z.ZodArray<z.ZodObject<{
+        action: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        addresses: z.ZodObject<{
+            ipv4: z.ZodArray<z.ZodString>;
+            ipv6: z.ZodArray<z.ZodString>;
+        }, z.core.$strip>;
+        description: z.ZodString;
+        label: z.ZodString;
+        ports: z.ZodNullable<z.ZodString>;
+        protocol: z.ZodEnum<{
+            ICMP: "ICMP";
+            IPENCAP: "IPENCAP";
+            TCP: "TCP";
+            UDP: "UDP";
+        }>;
+    }, z.core.$strip>>;
+    type: z.ZodEnum<{
+        inbound: "inbound";
+        outbound: "outbound";
+    }>;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+    version: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20419](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20419)_
+
+### `getRulesetsResponseSchema`
+
+A paginated list of your Rule Sets.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        deleted: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+        description: z.ZodString;
+        id: z.ZodReadonly<z.ZodInt>;
+        is_service_defined: z.ZodReadonly<z.ZodBoolean>;
+        label: z.ZodNullable<z.ZodString>;
+        rules: z.ZodArray<z.ZodObject<{
+            action: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+            addresses: z.ZodObject<{
+                ipv4: z.ZodArray<z.ZodString>;
+                ipv6: z.ZodArray<z.ZodString>;
+            }, z.core.$strip>;
+            description: z.ZodString;
+            label: z.ZodString;
+            ports: z.ZodNullable<z.ZodString>;
+            protocol: z.ZodEnum<{
+                ICMP: "ICMP";
+                IPENCAP: "IPENCAP";
+                TCP: "TCP";
+                UDP: "UDP";
+            }>;
+        }, z.core.$strip>>;
+        type: z.ZodEnum<{
+            inbound: "inbound";
+            outbound: "outbound";
+        }>;
+        updated: z.ZodReadonly<z.ZodISODateTime>;
+        version: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20308](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20308)_
+
+### `getVlansResponseSchema`
+
+The VLANs available on this Account.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodISODateTime>;
+        label: z.ZodReadonly<z.ZodString>;
+        linodes: z.ZodReadonly<z.ZodArray<z.ZodInt>>;
+        region: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22283](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22283)_
+
+### `postAllocateIpResponseSchema`
+
+An IP address that exists in Linode's system, either IPv4 or IPv6.
+
+```ts
+z.ZodObject<{
+    address: z.ZodReadonly<z.ZodString>;
+    assigned_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodEnum<{
+            linode: "linode";
+            natgateway: "natgateway";
+            nodebalancer: "nodebalancer";
+        }>;
+        url: z.ZodString;
+    }, z.core.$strip>>>;
+    gateway: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    interface_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    linode_id: z.ZodReadonly<z.ZodInt>;
+    prefix: z.ZodReadonly<z.ZodInt>;
+    public: z.ZodReadonly<z.ZodBoolean>;
+    rdns: z.ZodNullable<z.ZodString>;
+    region: z.ZodReadonly<z.ZodString>;
+    reserved: z.ZodReadonly<z.ZodBoolean>;
+    subnet_mask: z.ZodReadonly<z.ZodString>;
+    tags: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        ipv4: "ipv4";
+        ipv6: "ipv6";
+        "ipv6/pool": "ipv6/pool";
+        "ipv6/range": "ipv6/range";
+    }>>;
+    vpc_nat_1_1: z.ZodObject<{
+        address: z.ZodIPv4;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21421](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21421)_
+
+### `postAssignIpsResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21470](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21470)_
+
+### `postAssignIpv4sResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21588](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21588)_
+
+### `postFirewallDeviceResponseSchema`
+
+Associates a firewall with a Linode, a Linode interface, or a NodeBalancer service.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    entity: z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodString;
+            parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            type: z.ZodEnum<{
+                linode: "linode";
+            }>;
+            url: z.ZodString;
+        }, z.core.$strip>>>;
+        type: z.ZodEnum<{
+            linode: "linode";
+            linode_interface: "linode_interface";
+            nodebalancer: "nodebalancer";
+        }>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>;
+    id: z.ZodInt;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20906](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20906)_
+
+### `postFirewallsResponseSchema`
+
+A resource that controls incoming and outgoing network traffic to a compute service. Only one enabled Firewall can be attached to a particular service at any given time. [Create a firewall device](https://techdocs.akamai.com/linode-api/reference/post-firewall-device) to assign a Firewall to a service. Currently, Firewalls can assigned to Linode compute instances and NodeBalancers.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    entities: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodString;
+            parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            type: z.ZodEnum<{
+                linode: "linode";
+            }>;
+            url: z.ZodString;
+        }, z.core.$strip>>>;
+        type: z.ZodEnum<{
+            linode: "linode";
+            linode_interface: "linode_interface";
+            nodebalancer: "nodebalancer";
+        }>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    rules: z.ZodObject<{
+        fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        inbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+            z.ZodObject<{
+                action: z.ZodEnum<{
+                    ACCEPT: "ACCEPT";
+                    DROP: "DROP";
+                }>;
+                addresses: z.ZodObject<{
+                    ipv4: z.ZodArray<z.ZodString>;
+                    ipv6: z.ZodArray<z.ZodString>;
+                }, z.core.$strip>;
+                description: z.ZodOptional<z.ZodString>;
+                label: z.ZodOptional<z.ZodString>;
+                ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                protocol: z.ZodUnion<readonly [
+                    z.ZodLiteral<"TCP">,
+                    z.ZodLiteral<"UDP">,
+                    z.ZodLiteral<"ICMP">,
+                    z.ZodLiteral<"IPENCAP">,
+                    z.ZodLiteral<"ALL">,
+                    z.ZodString
+                ]>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                ruleset: z.ZodInt;
+            }, z.core.$strip>
+        ]>>>;
+        inbound_policy: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        outbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+            z.ZodObject<{
+                action: z.ZodEnum<{
+                    ACCEPT: "ACCEPT";
+                    DROP: "DROP";
+                }>;
+                addresses: z.ZodObject<{
+                    ipv4: z.ZodArray<z.ZodString>;
+                    ipv6: z.ZodArray<z.ZodString>;
+                }, z.core.$strip>;
+                description: z.ZodOptional<z.ZodString>;
+                label: z.ZodOptional<z.ZodString>;
+                ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                protocol: z.ZodUnion<readonly [
+                    z.ZodLiteral<"TCP">,
+                    z.ZodLiteral<"UDP">,
+                    z.ZodLiteral<"ICMP">,
+                    z.ZodLiteral<"IPENCAP">,
+                    z.ZodLiteral<"ALL">,
+                    z.ZodString
+                ]>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                ruleset: z.ZodInt;
+            }, z.core.$strip>
+        ]>>>;
+        outbound_policy: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    }, z.core.$strip>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        deleted: "deleted";
+        disabled: "disabled";
+        enabled: "enabled";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20224](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20224)_
+
+### `postIpv6RangeResponseSchema`
+
+IPv6 range created successfully.
+
+```ts
+z.ZodObject<{
+    range: z.ZodString;
+    route_target: z.ZodIPv6;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21652](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21652)_
+
+### `postNatgatewayAddressResponseSchema`
+
+The public IPv4 address assigned to the NAT Gateway.
+
+```ts
+z.ZodObject<{
+    address: z.ZodIPv4;
+    in_use: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+    interface_count: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    portset_assignments: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    portset_capacity: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21962](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21962)_
+
+### `postNatgatewaysResponseSchema`
+
+An object describing a NAT Gateway belonging to the account.
+
+```ts
+z.ZodObject<{
+    address_autoscale_max: z.ZodReadonly<z.ZodInt>;
+    addresses: z.ZodArray<z.ZodObject<{
+        address: z.ZodIPv4;
+        in_use: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+        interface_count: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        portset_assignments: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        portset_capacity: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    }, z.core.$strip>>;
+    default_ports_per_interface: z.ZodUnion<readonly [
+        z.ZodLiteral<64>,
+        z.ZodLiteral<128>,
+        z.ZodLiteral<256>,
+        z.ZodLiteral<512>,
+        z.ZodLiteral<1024>,
+        z.ZodLiteral<2048>,
+        z.ZodLiteral<4096>,
+        z.ZodLiteral<8192>,
+        z.ZodLiteral<16384>
+    ]>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    portset_assignments: z.ZodReadonly<z.ZodInt>;
+    portset_capacity: z.ZodReadonly<z.ZodInt>;
+    region: z.ZodString;
+    use_autoscaling: z.ZodBoolean;
+    vpc_subnet: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodReadonly<z.ZodString>;
+        vpc_id: z.ZodReadonly<z.ZodInt>;
+        vpc_label: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>>;
+    vpc_subnet_id: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21765](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21765)_
+
+### `postReservedIpResponseSchema`
+
+A reserved public IPv4 address that can be assigned to any Linode or NodeBalancer in the same region.
+
+```ts
+z.ZodObject<{
+    address: z.ZodReadonly<z.ZodString>;
+    assigned_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodEnum<{
+            linode: "linode";
+            natgateway: "natgateway";
+            nodebalancer: "nodebalancer";
+        }>;
+        url: z.ZodString;
+    }, z.core.$strip>>>;
+    gateway: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    interface_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    linode_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    prefix: z.ZodReadonly<z.ZodInt>;
+    public: z.ZodReadonly<z.ZodBoolean>;
+    rdns: z.ZodNullable<z.ZodString>;
+    region: z.ZodReadonly<z.ZodString>;
+    reserved: z.ZodReadonly<z.ZodBoolean>;
+    subnet_mask: z.ZodReadonly<z.ZodString>;
+    tags: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        ipv4: "ipv4";
+    }>>;
+    vpc_nat_1_1: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        address: z.ZodIPv4;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22135](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22135)_
+
+### `postRulesetResponseSchema`
+
+Rule Set
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    deleted: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+    description: z.ZodString;
+    id: z.ZodReadonly<z.ZodInt>;
+    is_service_defined: z.ZodReadonly<z.ZodBoolean>;
+    label: z.ZodNullable<z.ZodString>;
+    rules: z.ZodArray<z.ZodObject<{
+        action: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        addresses: z.ZodObject<{
+            ipv4: z.ZodArray<z.ZodString>;
+            ipv6: z.ZodArray<z.ZodString>;
+        }, z.core.$strip>;
+        description: z.ZodString;
+        label: z.ZodString;
+        ports: z.ZodNullable<z.ZodString>;
+        protocol: z.ZodEnum<{
+            ICMP: "ICMP";
+            IPENCAP: "IPENCAP";
+            TCP: "TCP";
+            UDP: "UDP";
+        }>;
+    }, z.core.$strip>>;
+    type: z.ZodEnum<{
+        inbound: "inbound";
+        outbound: "outbound";
+    }>;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+    version: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20375](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20375)_
+
+### `postShareIpsResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21483](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21483)_
+
+### `postShareIpv4sResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21601](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21601)_
+
+### `putFirewallResponseSchema`
+
+A resource that controls incoming and outgoing network traffic to a compute service. Only one enabled Firewall can be attached to a particular service at any given time. [Create a firewall device](https://techdocs.akamai.com/linode-api/reference/post-firewall-device) to assign a Firewall to a service. Currently, Firewalls can assigned to Linode compute instances and NodeBalancers.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    entities: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+        parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            id: z.ZodInt;
+            label: z.ZodString;
+            parent_entity: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+            type: z.ZodEnum<{
+                linode: "linode";
+            }>;
+            url: z.ZodString;
+        }, z.core.$strip>>>;
+        type: z.ZodEnum<{
+            linode: "linode";
+            linode_interface: "linode_interface";
+            nodebalancer: "nodebalancer";
+        }>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    rules: z.ZodObject<{
+        fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        inbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+            z.ZodObject<{
+                action: z.ZodEnum<{
+                    ACCEPT: "ACCEPT";
+                    DROP: "DROP";
+                }>;
+                addresses: z.ZodObject<{
+                    ipv4: z.ZodArray<z.ZodString>;
+                    ipv6: z.ZodArray<z.ZodString>;
+                }, z.core.$strip>;
+                description: z.ZodOptional<z.ZodString>;
+                label: z.ZodOptional<z.ZodString>;
+                ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                protocol: z.ZodUnion<readonly [
+                    z.ZodLiteral<"TCP">,
+                    z.ZodLiteral<"UDP">,
+                    z.ZodLiteral<"ICMP">,
+                    z.ZodLiteral<"IPENCAP">,
+                    z.ZodLiteral<"ALL">,
+                    z.ZodString
+                ]>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                ruleset: z.ZodInt;
+            }, z.core.$strip>
+        ]>>>;
+        inbound_policy: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        outbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+            z.ZodObject<{
+                action: z.ZodEnum<{
+                    ACCEPT: "ACCEPT";
+                    DROP: "DROP";
+                }>;
+                addresses: z.ZodObject<{
+                    ipv4: z.ZodArray<z.ZodString>;
+                    ipv6: z.ZodArray<z.ZodString>;
+                }, z.core.$strip>;
+                description: z.ZodOptional<z.ZodString>;
+                label: z.ZodOptional<z.ZodString>;
+                ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                protocol: z.ZodUnion<readonly [
+                    z.ZodLiteral<"TCP">,
+                    z.ZodLiteral<"UDP">,
+                    z.ZodLiteral<"ICMP">,
+                    z.ZodLiteral<"IPENCAP">,
+                    z.ZodLiteral<"ALL">,
+                    z.ZodString
+                ]>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                ruleset: z.ZodInt;
+            }, z.core.$strip>
+        ]>>>;
+        outbound_policy: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    }, z.core.$strip>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        deleted: "deleted";
+        disabled: "disabled";
+        enabled: "enabled";
+    }>>;
+    tags: z.ZodArray<z.ZodString>;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20762](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20762)_
+
+### `putFirewallRulesResponseSchema`
+
+The inbound and outbound access rules to apply to the firewall.
+
+A firewall can have up to 25 rules for both inbound and outbound traffic.
+
+A firewall can reference a Rule Set only once.
+
+Multiple rules are applied in order. If two rules conflict, the first rule takes precedence. For example, if the first rule accepts inbound traffic from an address, and the second rule drops inbound traffic the same address, the first rule applies and inbound traffic from that address is accepted.
+
+```ts
+z.ZodObject<{
+    fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    inbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+        z.ZodObject<{
+            action: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+            addresses: z.ZodObject<{
+                ipv4: z.ZodArray<z.ZodString>;
+                ipv6: z.ZodArray<z.ZodString>;
+            }, z.core.$strip>;
+            description: z.ZodOptional<z.ZodString>;
+            label: z.ZodOptional<z.ZodString>;
+            ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            protocol: z.ZodUnion<readonly [
+                z.ZodLiteral<"TCP">,
+                z.ZodLiteral<"UDP">,
+                z.ZodLiteral<"ICMP">,
+                z.ZodLiteral<"IPENCAP">,
+                z.ZodLiteral<"ALL">,
+                z.ZodString
+            ]>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            ruleset: z.ZodInt;
+        }, z.core.$strip>
+    ]>>>;
+    inbound_policy: z.ZodEnum<{
+        ACCEPT: "ACCEPT";
+        DROP: "DROP";
+    }>;
+    outbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+        z.ZodObject<{
+            action: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+            addresses: z.ZodObject<{
+                ipv4: z.ZodArray<z.ZodString>;
+                ipv6: z.ZodArray<z.ZodString>;
+            }, z.core.$strip>;
+            description: z.ZodOptional<z.ZodString>;
+            label: z.ZodOptional<z.ZodString>;
+            ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            protocol: z.ZodUnion<readonly [
+                z.ZodLiteral<"TCP">,
+                z.ZodLiteral<"UDP">,
+                z.ZodLiteral<"ICMP">,
+                z.ZodLiteral<"IPENCAP">,
+                z.ZodLiteral<"ALL">,
+                z.ZodString
+            ]>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            ruleset: z.ZodInt;
+        }, z.core.$strip>
+    ]>>>;
+    outbound_policy: z.ZodEnum<{
+        ACCEPT: "ACCEPT";
+        DROP: "DROP";
+    }>;
+    version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21260](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21260)_
+
+### `putFirewallSettingsResponseSchema`
+
+Default firewalls.
+
+```ts
+z.ZodObject<{
+    default_firewall_ids: z.ZodObject<{
+        linode: z.ZodInt;
+        nodebalancer: z.ZodInt;
+        public_interface: z.ZodInt;
+        vpc_interface: z.ZodInt;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20535](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20535)_
+
+### `putIpResponseSchema`
+
+An IP address that exists in Linode's system, either IPv4 or IPv6.
+
+```ts
+z.ZodObject<{
+    address: z.ZodReadonly<z.ZodString>;
+    assigned_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodEnum<{
+            linode: "linode";
+            natgateway: "natgateway";
+            nodebalancer: "nodebalancer";
+        }>;
+        url: z.ZodString;
+    }, z.core.$strip>>>;
+    gateway: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    interface_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    linode_id: z.ZodReadonly<z.ZodInt>;
+    prefix: z.ZodReadonly<z.ZodInt>;
+    public: z.ZodReadonly<z.ZodBoolean>;
+    rdns: z.ZodNullable<z.ZodString>;
+    region: z.ZodReadonly<z.ZodString>;
+    reserved: z.ZodReadonly<z.ZodBoolean>;
+    subnet_mask: z.ZodReadonly<z.ZodString>;
+    tags: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        ipv4: "ipv4";
+        ipv6: "ipv6";
+        "ipv6/pool": "ipv6/pool";
+        "ipv6/range": "ipv6/range";
+    }>>;
+    vpc_nat_1_1: z.ZodObject<{
+        address: z.ZodIPv4;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21539](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21539)_
+
+### `putNatgatewayResponseSchema`
+
+An object describing a NAT Gateway belonging to the account.
+
+```ts
+z.ZodObject<{
+    address_autoscale_max: z.ZodReadonly<z.ZodInt>;
+    addresses: z.ZodArray<z.ZodObject<{
+        address: z.ZodIPv4;
+        in_use: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+        interface_count: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        portset_assignments: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        portset_capacity: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    }, z.core.$strip>>;
+    default_ports_per_interface: z.ZodUnion<readonly [
+        z.ZodLiteral<64>,
+        z.ZodLiteral<128>,
+        z.ZodLiteral<256>,
+        z.ZodLiteral<512>,
+        z.ZodLiteral<1024>,
+        z.ZodLiteral<2048>,
+        z.ZodLiteral<4096>,
+        z.ZodLiteral<8192>,
+        z.ZodLiteral<16384>
+    ]>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    portset_assignments: z.ZodReadonly<z.ZodInt>;
+    portset_capacity: z.ZodReadonly<z.ZodInt>;
+    region: z.ZodString;
+    use_autoscaling: z.ZodBoolean;
+    vpc_subnet: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodReadonly<z.ZodString>;
+        vpc_id: z.ZodReadonly<z.ZodInt>;
+        vpc_label: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>>;
+    vpc_subnet_id: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21889](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21889)_
+
+### `putReservedIpResponseSchema`
+
+A reserved public IPv4 address that can be assigned to any Linode or NodeBalancer in the same region.
+
+```ts
+z.ZodObject<{
+    address: z.ZodReadonly<z.ZodString>;
+    assigned_entity: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        id: z.ZodInt;
+        label: z.ZodString;
+        type: z.ZodEnum<{
+            linode: "linode";
+            natgateway: "natgateway";
+            nodebalancer: "nodebalancer";
+        }>;
+        url: z.ZodString;
+    }, z.core.$strip>>>;
+    gateway: z.ZodNullable<z.ZodReadonly<z.ZodString>>;
+    interface_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    linode_id: z.ZodNullable<z.ZodReadonly<z.ZodInt>>;
+    prefix: z.ZodReadonly<z.ZodInt>;
+    public: z.ZodReadonly<z.ZodBoolean>;
+    rdns: z.ZodNullable<z.ZodString>;
+    region: z.ZodReadonly<z.ZodString>;
+    reserved: z.ZodReadonly<z.ZodBoolean>;
+    subnet_mask: z.ZodReadonly<z.ZodString>;
+    tags: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    type: z.ZodReadonly<z.ZodEnum<{
+        ipv4: "ipv4";
+    }>>;
+    vpc_nat_1_1: z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        address: z.ZodIPv4;
+        subnet_id: z.ZodInt;
+        vpc_id: z.ZodReadonly<z.ZodInt>;
+    }, z.core.$strip>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22245](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22245)_
+
+### `putRulesetResponseSchema`
+
+Rule Set
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodISODateTime>;
+    deleted: z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>;
+    description: z.ZodString;
+    id: z.ZodReadonly<z.ZodInt>;
+    is_service_defined: z.ZodReadonly<z.ZodBoolean>;
+    label: z.ZodNullable<z.ZodString>;
+    rules: z.ZodArray<z.ZodObject<{
+        action: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        addresses: z.ZodObject<{
+            ipv4: z.ZodArray<z.ZodString>;
+            ipv6: z.ZodArray<z.ZodString>;
+        }, z.core.$strip>;
+        description: z.ZodString;
+        label: z.ZodString;
+        ports: z.ZodNullable<z.ZodString>;
+        protocol: z.ZodEnum<{
+            ICMP: "ICMP";
+            IPENCAP: "IPENCAP";
+            TCP: "TCP";
+            UDP: "UDP";
+        }>;
+    }, z.core.$strip>>;
+    type: z.ZodEnum<{
+        inbound: "inbound";
+        outbound: "outbound";
+    }>;
+    updated: z.ZodReadonly<z.ZodISODateTime>;
+    version: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20475](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20475)_
+
+### `zPostAllocateIpBody`
+
+```ts
+z.ZodIntersection<z.ZodUnion<readonly [
+    z.ZodObject<{
+        linode_id: z.ZodInt;
+    }, z.core.$strip>,
+    z.ZodObject<{
+        linode_id: z.ZodOptional<z.ZodInt>;
+        region: z.ZodOptional<z.ZodString>;
+        reserved: z.ZodBoolean;
+    }, z.core.$strip>
+]>, z.ZodObject<{
+    public: z.ZodBoolean;
+    type: z.ZodEnum<{
+        ipv4: "ipv4";
+    }>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21404](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21404)_
+
+### `zPostAssignIpsBody`
+
+Request object for IP Addresses Assign (POST /networking/ips/assign).
+
+```ts
+z.ZodObject<{
+    assignments: z.ZodArray<z.ZodObject<{
+        address: z.ZodString;
+        linode_id: z.ZodInt;
+    }, z.core.$strip>>;
+    region: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21459](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21459)_
+
+### `zPostAssignIpv4sBody`
+
+Request object for IP Addresses Assign (POST /networking/ips/assign).
+
+```ts
+z.ZodObject<{
+    assignments: z.ZodArray<z.ZodObject<{
+        address: z.ZodString;
+        linode_id: z.ZodInt;
+    }, z.core.$strip>>;
+    region: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21577](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21577)_
+
+### `zPostFirewallDeviceBody`
+
+The Linode, NodeBalancer, or Linode interface this firewall is assigned to.
+
+```ts
+z.ZodObject<{
+    id: z.ZodInt;
+    label: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+    parent_entity: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        id: z.ZodOptional<z.ZodInt>;
+        label: z.ZodOptional<z.ZodString>;
+        parent_entity: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        type: z.ZodOptional<z.ZodEnum<{
+            linode: "linode";
+        }>>;
+        url: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>>>;
+    type: z.ZodEnum<{
+        linode: "linode";
+        linode_interface: "linode_interface";
+        nodebalancer: "nodebalancer";
+    }>;
+    url: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20881](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20881)_
+
+### `zPostFirewallsBody`
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    created: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    entities: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        id: z.ZodOptional<z.ZodInt>;
+        label: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+        parent_entity: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+            id: z.ZodOptional<z.ZodInt>;
+            label: z.ZodOptional<z.ZodString>;
+            parent_entity: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodString>>>;
+            type: z.ZodOptional<z.ZodEnum<{
+                linode: "linode";
+            }>>;
+            url: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>>>;
+        type: z.ZodOptional<z.ZodEnum<{
+            linode: "linode";
+            linode_interface: "linode_interface";
+            nodebalancer: "nodebalancer";
+        }>>;
+        url: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    label: z.ZodString;
+    rules: z.ZodObject<{
+        fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        inbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+            z.ZodObject<{
+                action: z.ZodEnum<{
+                    ACCEPT: "ACCEPT";
+                    DROP: "DROP";
+                }>;
+                addresses: z.ZodObject<{
+                    ipv4: z.ZodOptional<z.ZodArray<z.ZodString>>;
+                    ipv6: z.ZodOptional<z.ZodArray<z.ZodString>>;
+                }, z.core.$strip>;
+                description: z.ZodOptional<z.ZodString>;
+                label: z.ZodOptional<z.ZodString>;
+                ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                protocol: z.ZodUnion<readonly [
+                    z.ZodLiteral<"TCP">,
+                    z.ZodLiteral<"UDP">,
+                    z.ZodLiteral<"ICMP">,
+                    z.ZodLiteral<"IPENCAP">,
+                    z.ZodLiteral<"ALL">,
+                    z.ZodString
+                ]>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                ruleset: z.ZodOptional<z.ZodInt>;
+            }, z.core.$strip>
+        ]>>>;
+        inbound_policy: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        outbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+            z.ZodObject<{
+                action: z.ZodEnum<{
+                    ACCEPT: "ACCEPT";
+                    DROP: "DROP";
+                }>;
+                addresses: z.ZodObject<{
+                    ipv4: z.ZodOptional<z.ZodArray<z.ZodString>>;
+                    ipv6: z.ZodOptional<z.ZodArray<z.ZodString>>;
+                }, z.core.$strip>;
+                description: z.ZodOptional<z.ZodString>;
+                label: z.ZodOptional<z.ZodString>;
+                ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                protocol: z.ZodUnion<readonly [
+                    z.ZodLiteral<"TCP">,
+                    z.ZodLiteral<"UDP">,
+                    z.ZodLiteral<"ICMP">,
+                    z.ZodLiteral<"IPENCAP">,
+                    z.ZodLiteral<"ALL">,
+                    z.ZodString
+                ]>;
+            }, z.core.$strip>,
+            z.ZodObject<{
+                ruleset: z.ZodOptional<z.ZodInt>;
+            }, z.core.$strip>
+        ]>>>;
+        outbound_policy: z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>;
+        version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    }, z.core.$strip>;
+    status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+        deleted: "deleted";
+        disabled: "disabled";
+        enabled: "enabled";
+    }>>>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>, z.ZodObject<{
+    devices: z.ZodOptional<z.ZodObject<{
+        linode_interfaces: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+        linodes: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+        nodebalancers: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+    }, z.core.$strip>>;
+    rules: z.ZodObject<{
+        inbound: z.ZodOptional<z.ZodUnknown>;
+        outbound: z.ZodOptional<z.ZodUnknown>;
+    }, z.core.$strip>;
+    label: z.ZodString;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20134](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20134)_
+
+### `zPostIpv6RangeBody`
+
+```ts
+z.ZodObject<{
+    linode_id: z.ZodOptional<z.ZodInt>;
+    prefix_length: z.ZodUnion<readonly [
+        z.ZodLiteral<56>,
+        z.ZodLiteral<64>
+    ]>;
+    route_target: z.ZodOptional<z.ZodIPv6>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21643](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21643)_
+
+### `zPostNatgatewayAddressBody`
+
+The public IPv4 address assigned to the NAT Gateway.
+
+```ts
+z.ZodObject<{
+    address: z.ZodIPv4;
+    in_use: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+    interface_count: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    portset_assignments: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    portset_capacity: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21947](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21947)_
+
+### `zPostNatgatewaysBody`
+
+An object describing a NAT Gateway belonging to the account.
+
+```ts
+z.ZodObject<{
+    address_autoscale_max: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    addresses: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        address: z.ZodIPv4;
+        in_use: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+        interface_count: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        portset_assignments: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        portset_capacity: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    }, z.core.$strip>>>;
+    default_ports_per_interface: z.ZodOptional<z.ZodUnion<readonly [
+        z.ZodLiteral<64>,
+        z.ZodLiteral<128>,
+        z.ZodLiteral<256>,
+        z.ZodLiteral<512>,
+        z.ZodLiteral<1024>,
+        z.ZodLiteral<2048>,
+        z.ZodLiteral<4096>,
+        z.ZodLiteral<8192>,
+        z.ZodLiteral<16384>
+    ]>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    label: z.ZodString;
+    portset_assignments: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    portset_capacity: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    region: z.ZodString;
+    use_autoscaling: z.ZodOptional<z.ZodBoolean>;
+    vpc_subnet: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodObject<{
+        id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+        vpc_id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+        vpc_label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    }, z.core.$strip>>>>;
+    vpc_subnet_id: z.ZodOptional<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21727](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21727)_
+
+### `zPostReservedIpBody`
+
+```ts
+z.ZodObject<{
+    region: z.ZodString;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22127](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22127)_
+
+### `zPostRulesetBody`
+
+Rule Set
+
+```ts
+z.ZodObject<{
+    created: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    deleted: z.ZodOptional<z.ZodNullable<z.ZodReadonly<z.ZodISODateTime>>>;
+    description: z.ZodOptional<z.ZodString>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    is_service_defined: z.ZodOptional<z.ZodReadonly<z.ZodBoolean>>;
+    label: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        action: z.ZodOptional<z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>>;
+        addresses: z.ZodOptional<z.ZodObject<{
+            ipv4: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            ipv6: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        }, z.core.$strip>>;
+        description: z.ZodOptional<z.ZodString>;
+        label: z.ZodOptional<z.ZodString>;
+        ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        protocol: z.ZodOptional<z.ZodEnum<{
+            ICMP: "ICMP";
+            IPENCAP: "IPENCAP";
+            TCP: "TCP";
+            UDP: "UDP";
+        }>>;
+    }, z.core.$strip>>>;
+    type: z.ZodOptional<z.ZodEnum<{
+        inbound: "inbound";
+        outbound: "outbound";
+    }>>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodISODateTime>>;
+    version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20344](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20344)_
+
+### `zPostShareIpsBody`
+
+A request object IP Addresses Share (POST /networking/ips/share).
+
+```ts
+z.ZodObject<{
+    ips: z.ZodArray<z.ZodString>;
+    linode_id: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21475](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21475)_
+
+### `zPostShareIpv4sBody`
+
+A request object IP Addresses Share (POST /networking/ips/share).
+
+```ts
+z.ZodObject<{
+    ips: z.ZodArray<z.ZodString>;
+    linode_id: z.ZodInt;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21593](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21593)_
+
+### `zPutFirewallBody`
+
+```ts
+z.ZodObject<{
+    label: z.ZodOptional<z.ZodString>;
+    status: z.ZodOptional<z.ZodEnum<{
+        disabled: "disabled";
+        enabled: "enabled";
+    }>>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20749](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20749)_
+
+### `zPutFirewallRulesBody`
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    fingerprint: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    inbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+        z.ZodObject<{
+            action: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+            addresses: z.ZodObject<{
+                ipv4: z.ZodOptional<z.ZodArray<z.ZodString>>;
+                ipv6: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            }, z.core.$strip>;
+            description: z.ZodOptional<z.ZodString>;
+            label: z.ZodOptional<z.ZodString>;
+            ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            protocol: z.ZodUnion<readonly [
+                z.ZodLiteral<"TCP">,
+                z.ZodLiteral<"UDP">,
+                z.ZodLiteral<"ICMP">,
+                z.ZodLiteral<"IPENCAP">,
+                z.ZodLiteral<"ALL">,
+                z.ZodString
+            ]>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            ruleset: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>
+    ]>>>;
+    inbound_policy: z.ZodEnum<{
+        ACCEPT: "ACCEPT";
+        DROP: "DROP";
+    }>;
+    outbound: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [
+        z.ZodObject<{
+            action: z.ZodEnum<{
+                ACCEPT: "ACCEPT";
+                DROP: "DROP";
+            }>;
+            addresses: z.ZodObject<{
+                ipv4: z.ZodOptional<z.ZodArray<z.ZodString>>;
+                ipv6: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            }, z.core.$strip>;
+            description: z.ZodOptional<z.ZodString>;
+            label: z.ZodOptional<z.ZodString>;
+            ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            protocol: z.ZodUnion<readonly [
+                z.ZodLiteral<"TCP">,
+                z.ZodLiteral<"UDP">,
+                z.ZodLiteral<"ICMP">,
+                z.ZodLiteral<"IPENCAP">,
+                z.ZodLiteral<"ALL">,
+                z.ZodString
+            ]>;
+        }, z.core.$strip>,
+        z.ZodObject<{
+            ruleset: z.ZodOptional<z.ZodInt>;
+        }, z.core.$strip>
+    ]>>>;
+    outbound_policy: z.ZodEnum<{
+        ACCEPT: "ACCEPT";
+        DROP: "DROP";
+    }>;
+    version: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+}, z.core.$strip>, z.ZodObject<{
+    inbound: z.ZodOptional<z.ZodUnknown>;
+    outbound: z.ZodOptional<z.ZodUnknown>;
+}, z.core.$strip>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21197](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21197)_
+
+### `zPutFirewallSettingsBody`
+
+Default firewalls.
+
+```ts
+z.ZodObject<{
+    default_firewall_ids: z.ZodOptional<z.ZodObject<{
+        linode: z.ZodOptional<z.ZodInt>;
+        nodebalancer: z.ZodOptional<z.ZodInt>;
+        public_interface: z.ZodOptional<z.ZodInt>;
+        vpc_interface: z.ZodOptional<z.ZodInt>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20523](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20523)_
+
+### `zPutIpBody`
+
+```ts
+z.ZodObject<{
+    rdns: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    reserved: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21527](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21527)_
+
+### `zPutNatgatewayBody`
+
+```ts
+z.ZodObject<{
+    label: z.ZodString;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:21878](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L21878)_
+
+### `zPutReservedIpBody`
+
+```ts
+z.ZodObject<{
+    tags: z.ZodArray<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:22234](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L22234)_
+
+### `zPutRulesetBody`
+
+```ts
+z.ZodObject<{
+    description: z.ZodOptional<z.ZodString>;
+    label: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        action: z.ZodOptional<z.ZodEnum<{
+            ACCEPT: "ACCEPT";
+            DROP: "DROP";
+        }>>;
+        addresses: z.ZodOptional<z.ZodObject<{
+            ipv4: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            ipv6: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        }, z.core.$strip>>;
+        description: z.ZodOptional<z.ZodString>;
+        label: z.ZodOptional<z.ZodString>;
+        ports: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        protocol: z.ZodOptional<z.ZodEnum<{
+            ICMP: "ICMP";
+            IPENCAP: "IPENCAP";
+            TCP: "TCP";
+            UDP: "UDP";
+        }>>;
+    }, z.core.$strip>>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:20447](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L20447)_

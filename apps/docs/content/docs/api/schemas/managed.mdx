@@ -1,0 +1,708 @@
+---
+title: Managed
+description: Zod schemas for Managed API operations.
+---
+
+### `deleteManagedContactResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16716](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16716)_
+
+### `deleteManagedServiceResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17073](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17073)_
+
+### `getManagedContactResponseSchema`
+
+Information about someone Linode's special forces may contact in case an issue is detected with a manager service.
+
+```ts
+z.ZodObject<{
+    email: z.ZodEmail;
+    group: z.ZodNullable<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    name: z.ZodString;
+    phone: z.ZodObject<{
+        primary: z.ZodNullable<z.ZodString>;
+        secondary: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16725](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16725)_
+
+### `getManagedContactsResponseSchema`
+
+A paginated list of ManagedContacts.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        email: z.ZodEmail;
+        group: z.ZodNullable<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        name: z.ZodString;
+        phone: z.ZodObject<{
+            primary: z.ZodNullable<z.ZodString>;
+            secondary: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>;
+        updated: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16662](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16662)_
+
+### `getManagedCredentialResponseSchema`
+
+A securely stored Credential that allows Linode's special forces to access a Managed server to respond to Issues.
+
+```ts
+z.ZodObject<{
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    last_decrypted: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16819](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16819)_
+
+### `getManagedCredentialsResponseSchema`
+
+A paginated list of ManagedCredentials.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodString;
+        last_decrypted: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16779](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16779)_
+
+### `getManagedIssueResponseSchema`
+
+An Issue that was detected with a service Linode is managing.
+
+```ts
+z.ZodObject<{
+    created: z.ZodReadonly<z.ZodString>;
+    entity: z.ZodReadonly<z.ZodObject<{
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodReadonly<z.ZodString>;
+        type: z.ZodReadonly<z.ZodEnum<{
+            ticket: "ticket";
+        }>>;
+        url: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    id: z.ZodReadonly<z.ZodInt>;
+    services: z.ZodReadonly<z.ZodArray<z.ZodInt>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16902](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16902)_
+
+### `getManagedIssuesResponseSchema`
+
+A paginated list of open or ongoing Managed Issues.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        created: z.ZodReadonly<z.ZodString>;
+        entity: z.ZodReadonly<z.ZodObject<{
+            id: z.ZodReadonly<z.ZodInt>;
+            label: z.ZodReadonly<z.ZodString>;
+            type: z.ZodReadonly<z.ZodEnum<{
+                ticket: "ticket";
+            }>>;
+            url: z.ZodReadonly<z.ZodString>;
+        }, z.core.$strip>>;
+        id: z.ZodReadonly<z.ZodInt>;
+        services: z.ZodReadonly<z.ZodArray<z.ZodInt>>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16878](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16878)_
+
+### `getManagedLinodeSettingResponseSchema`
+
+Settings for a specific Linode related to Managed Services. There is one ManagedLinodeSettings object for each Linode on your Account.
+
+```ts
+z.ZodObject<{
+    group: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodReadonly<z.ZodString>;
+    ssh: z.ZodObject<{
+        access: z.ZodDefault<z.ZodBoolean>;
+        ip: z.ZodDefault<z.ZodString>;
+        port: z.ZodDefault<z.ZodNullable<z.ZodInt>>;
+        user: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16946](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16946)_
+
+### `getManagedLinodeSettingsResponseSchema`
+
+A paginated list of Managed settings for your Linodes.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        group: z.ZodReadonly<z.ZodString>;
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodReadonly<z.ZodString>;
+        ssh: z.ZodObject<{
+            access: z.ZodDefault<z.ZodBoolean>;
+            ip: z.ZodDefault<z.ZodString>;
+            port: z.ZodDefault<z.ZodNullable<z.ZodInt>>;
+            user: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+        }, z.core.$strip>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16922](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16922)_
+
+### `getManagedServiceResponseSchema`
+
+A service that Linode is monitoring as part of your Managed services. If issues are detected with this service, a ManagedIssue will be opened and, optionally, Linode special forces will attempt to resolve the Issue.
+
+```ts
+z.ZodObject<{
+    address: z.ZodString;
+    body: z.ZodNullable<z.ZodString>;
+    consultation_group: z.ZodString;
+    created: z.ZodReadonly<z.ZodString>;
+    credentials: z.ZodArray<z.ZodInt>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    notes: z.ZodNullable<z.ZodString>;
+    region: z.ZodNullable<z.ZodString>;
+    service_type: z.ZodEnum<{
+        tcp: "tcp";
+        url: "url";
+    }>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        ok: "ok";
+        pending: "pending";
+        problem: "problem";
+    }>>;
+    timeout: z.ZodInt;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17082](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17082)_
+
+### `getManagedServicesResponseSchema`
+
+A paginated list of Managed Services.
+
+```ts
+z.ZodObject<{
+    data: z.ZodArray<z.ZodObject<{
+        address: z.ZodString;
+        body: z.ZodNullable<z.ZodString>;
+        consultation_group: z.ZodString;
+        created: z.ZodReadonly<z.ZodString>;
+        credentials: z.ZodArray<z.ZodInt>;
+        id: z.ZodReadonly<z.ZodInt>;
+        label: z.ZodString;
+        notes: z.ZodNullable<z.ZodString>;
+        region: z.ZodNullable<z.ZodString>;
+        service_type: z.ZodEnum<{
+            tcp: "tcp";
+            url: "url";
+        }>;
+        status: z.ZodReadonly<z.ZodEnum<{
+            disabled: "disabled";
+            ok: "ok";
+            pending: "pending";
+            problem: "problem";
+        }>>;
+        timeout: z.ZodInt;
+        updated: z.ZodReadonly<z.ZodString>;
+    }, z.core.$strip>>;
+    page: z.ZodReadonly<z.ZodInt>;
+    pages: z.ZodReadonly<z.ZodInt>;
+    results: z.ZodReadonly<z.ZodInt>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16995](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16995)_
+
+### `getManagedSshKeyResponseSchema`
+
+A unique SSH public key that allows Linode's special forces to access a Managed server to respond to Issues.
+
+```ts
+z.ZodObject<{
+    ssh_key: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16808](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16808)_
+
+### `getManagedStatsResponseSchema`
+
+A list of Managed Stats from the last 24 hours.
+
+```ts
+z.ZodObject<{
+    data: z.ZodReadonly<z.ZodUnion<readonly [
+        z.ZodObject<{
+            cpu: z.ZodArray<z.ZodObject<{
+                x: z.ZodReadonly<z.ZodInt>;
+                y: z.ZodReadonly<z.ZodNumber>;
+            }, z.core.$strip>>;
+            disk: z.ZodArray<z.ZodObject<{
+                x: z.ZodReadonly<z.ZodInt>;
+                y: z.ZodReadonly<z.ZodNumber>;
+            }, z.core.$strip>>;
+            net_in: z.ZodArray<z.ZodObject<{
+                x: z.ZodReadonly<z.ZodInt>;
+                y: z.ZodReadonly<z.ZodNumber>;
+            }, z.core.$strip>>;
+            net_out: z.ZodArray<z.ZodObject<{
+                x: z.ZodReadonly<z.ZodInt>;
+                y: z.ZodReadonly<z.ZodNumber>;
+            }, z.core.$strip>>;
+            swap: z.ZodArray<z.ZodObject<{
+                x: z.ZodReadonly<z.ZodInt>;
+                y: z.ZodReadonly<z.ZodNumber>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>,
+        z.ZodArray<z.ZodString>
+    ]>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17214](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17214)_
+
+### `postDisableManagedServiceResponseSchema`
+
+A service that Linode is monitoring as part of your Managed services. If issues are detected with this service, a ManagedIssue will be opened and, optionally, Linode special forces will attempt to resolve the Issue.
+
+```ts
+z.ZodObject<{
+    address: z.ZodString;
+    body: z.ZodNullable<z.ZodString>;
+    consultation_group: z.ZodString;
+    created: z.ZodReadonly<z.ZodString>;
+    credentials: z.ZodArray<z.ZodInt>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    notes: z.ZodNullable<z.ZodString>;
+    region: z.ZodNullable<z.ZodString>;
+    service_type: z.ZodEnum<{
+        tcp: "tcp";
+        url: "url";
+    }>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        ok: "ok";
+        pending: "pending";
+        problem: "problem";
+    }>>;
+    timeout: z.ZodInt;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17162](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17162)_
+
+### `postEnableManagedServiceResponseSchema`
+
+A service that Linode is monitoring as part of your Managed services. If issues are detected with this service, a ManagedIssue will be opened and, optionally, Linode special forces will attempt to resolve the Issue.
+
+```ts
+z.ZodObject<{
+    address: z.ZodString;
+    body: z.ZodNullable<z.ZodString>;
+    consultation_group: z.ZodString;
+    created: z.ZodReadonly<z.ZodString>;
+    credentials: z.ZodArray<z.ZodInt>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    notes: z.ZodNullable<z.ZodString>;
+    region: z.ZodNullable<z.ZodString>;
+    service_type: z.ZodEnum<{
+        tcp: "tcp";
+        url: "url";
+    }>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        ok: "ok";
+        pending: "pending";
+        problem: "problem";
+    }>>;
+    timeout: z.ZodInt;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17190](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17190)_
+
+### `postManagedContactResponseSchema`
+
+Information about someone Linode's special forces may contact in case an issue is detected with a manager service.
+
+```ts
+z.ZodObject<{
+    email: z.ZodEmail;
+    group: z.ZodNullable<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    name: z.ZodString;
+    phone: z.ZodObject<{
+        primary: z.ZodNullable<z.ZodString>;
+        secondary: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16697](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16697)_
+
+### `postManagedCredentialResponseSchema`
+
+A securely stored Credential that allows Linode's special forces to access a Managed server to respond to Issues.
+
+```ts
+z.ZodObject<{
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    last_decrypted: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16799](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16799)_
+
+### `postManagedCredentialRevokeResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16854](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16854)_
+
+### `postManagedCredentialUsernamePasswordResponseSchema`
+
+The API responds with an empty object.
+
+```ts
+z.ZodRecord<z.ZodString, z.ZodUnknown>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16868](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16868)_
+
+### `postManagedServiceResponseSchema`
+
+A service that Linode is monitoring as part of your Managed services. If issues are detected with this service, a ManagedIssue will be opened and, optionally, Linode special forces will attempt to resolve the Issue.
+
+```ts
+z.ZodObject<{
+    address: z.ZodString;
+    body: z.ZodNullable<z.ZodString>;
+    consultation_group: z.ZodString;
+    created: z.ZodReadonly<z.ZodString>;
+    credentials: z.ZodArray<z.ZodInt>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    notes: z.ZodNullable<z.ZodString>;
+    region: z.ZodNullable<z.ZodString>;
+    service_type: z.ZodEnum<{
+        tcp: "tcp";
+        url: "url";
+    }>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        ok: "ok";
+        pending: "pending";
+        problem: "problem";
+    }>>;
+    timeout: z.ZodInt;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17045](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17045)_
+
+### `putManagedContactResponseSchema`
+
+Information about someone Linode's special forces may contact in case an issue is detected with a manager service.
+
+```ts
+z.ZodObject<{
+    email: z.ZodEmail;
+    group: z.ZodNullable<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    name: z.ZodString;
+    phone: z.ZodObject<{
+        primary: z.ZodNullable<z.ZodString>;
+        secondary: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16759](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16759)_
+
+### `putManagedCredentialResponseSchema`
+
+A securely stored Credential that allows Linode's special forces to access a Managed server to respond to Issues.
+
+```ts
+z.ZodObject<{
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    last_decrypted: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16841](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16841)_
+
+### `putManagedLinodeSettingResponseSchema`
+
+Settings for a specific Linode related to Managed Services. There is one ManagedLinodeSettings object for each Linode on your Account.
+
+```ts
+z.ZodObject<{
+    group: z.ZodReadonly<z.ZodString>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodReadonly<z.ZodString>;
+    ssh: z.ZodObject<{
+        access: z.ZodDefault<z.ZodBoolean>;
+        ip: z.ZodDefault<z.ZodString>;
+        port: z.ZodDefault<z.ZodNullable<z.ZodInt>>;
+        user: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16980](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16980)_
+
+### `putManagedServiceResponseSchema`
+
+A service that Linode is monitoring as part of your Managed services. If issues are detected with this service, a ManagedIssue will be opened and, optionally, Linode special forces will attempt to resolve the Issue.
+
+```ts
+z.ZodObject<{
+    address: z.ZodString;
+    body: z.ZodNullable<z.ZodString>;
+    consultation_group: z.ZodString;
+    created: z.ZodReadonly<z.ZodString>;
+    credentials: z.ZodArray<z.ZodInt>;
+    id: z.ZodReadonly<z.ZodInt>;
+    label: z.ZodString;
+    notes: z.ZodNullable<z.ZodString>;
+    region: z.ZodNullable<z.ZodString>;
+    service_type: z.ZodEnum<{
+        tcp: "tcp";
+        url: "url";
+    }>;
+    status: z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        ok: "ok";
+        pending: "pending";
+        problem: "problem";
+    }>>;
+    timeout: z.ZodInt;
+    updated: z.ZodReadonly<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17134](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17134)_
+
+### `zPostManagedContactBody`
+
+Information about someone Linode's special forces may contact in case an issue is detected with a manager service.
+
+```ts
+z.ZodObject<{
+    email: z.ZodOptional<z.ZodEmail>;
+    group: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    name: z.ZodOptional<z.ZodString>;
+    phone: z.ZodOptional<z.ZodObject<{
+        primary: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        secondary: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16682](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16682)_
+
+### `zPostManagedCredentialBody`
+
+```ts
+z.ZodObject<{
+    label: z.ZodString;
+    password: z.ZodString;
+    username: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16790](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16790)_
+
+### `zPostManagedCredentialUsernamePasswordBody`
+
+```ts
+z.ZodObject<{
+    password: z.ZodString;
+    username: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16856](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16856)_
+
+### `zPostManagedServiceBody`
+
+```ts
+z.ZodIntersection<z.ZodObject<{
+    address: z.ZodOptional<z.ZodString>;
+    body: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    consultation_group: z.ZodOptional<z.ZodString>;
+    created: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    credentials: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    label: z.ZodOptional<z.ZodString>;
+    notes: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    region: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    service_type: z.ZodOptional<z.ZodEnum<{
+        tcp: "tcp";
+        url: "url";
+    }>>;
+    status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        ok: "ok";
+        pending: "pending";
+        problem: "problem";
+    }>>>;
+    timeout: z.ZodOptional<z.ZodInt>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>, z.ZodRecord<z.ZodString, z.ZodUnknown>>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17021](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17021)_
+
+### `zPutManagedContactBody`
+
+Information about someone Linode's special forces may contact in case an issue is detected with a manager service.
+
+```ts
+z.ZodObject<{
+    email: z.ZodOptional<z.ZodEmail>;
+    group: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    name: z.ZodOptional<z.ZodString>;
+    phone: z.ZodOptional<z.ZodObject<{
+        primary: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        secondary: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16740](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16740)_
+
+### `zPutManagedCredentialBody`
+
+A securely stored Credential that allows Linode's special forces to access a Managed server to respond to Issues.
+
+```ts
+z.ZodObject<{
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    label: z.ZodOptional<z.ZodString>;
+    last_decrypted: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16828](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16828)_
+
+### `zPutManagedLinodeSettingBody`
+
+Settings for a specific Linode related to Managed Services. There is one ManagedLinodeSettings object for each Linode on your Account.
+
+```ts
+z.ZodObject<{
+    group: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    label: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    ssh: z.ZodOptional<z.ZodObject<{
+        access: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        ip: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+        port: z.ZodDefault<z.ZodOptional<z.ZodNullable<z.ZodInt>>>;
+        user: z.ZodDefault<z.ZodOptional<z.ZodNullable<z.ZodString>>>;
+    }, z.core.$strip>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:16961](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L16961)_
+
+### `zPutManagedServiceBody`
+
+A service that Linode is monitoring as part of your Managed services. If issues are detected with this service, a ManagedIssue will be opened and, optionally, Linode special forces will attempt to resolve the Issue.
+
+```ts
+z.ZodObject<{
+    address: z.ZodOptional<z.ZodString>;
+    body: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    consultation_group: z.ZodOptional<z.ZodString>;
+    created: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+    credentials: z.ZodOptional<z.ZodArray<z.ZodInt>>;
+    id: z.ZodOptional<z.ZodReadonly<z.ZodInt>>;
+    label: z.ZodOptional<z.ZodString>;
+    notes: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    region: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    service_type: z.ZodOptional<z.ZodEnum<{
+        tcp: "tcp";
+        url: "url";
+    }>>;
+    status: z.ZodOptional<z.ZodReadonly<z.ZodEnum<{
+        disabled: "disabled";
+        ok: "ok";
+        pending: "pending";
+        problem: "problem";
+    }>>>;
+    timeout: z.ZodOptional<z.ZodInt>;
+    updated: z.ZodOptional<z.ZodReadonly<z.ZodString>>;
+}, z.core.$strip>
+```
+
+_Source: [packages/api/src/generated/zod.gen.ts:17106](https://github.com/bnussman/linode/blob/main/packages/api/src/generated/zod.gen.ts#L17106)_

@@ -1,7 +1,12 @@
-import { mkdir, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as ts from 'typescript/async';
+import { getOpenAPIGroup } from '../src/lib/openapi-groups';
+import {
+  findOperationSource,
+  getOperationSources,
+  writeGroupedDocs,
+} from './api-docs';
 
 interface SymbolSource {
   file: string;
@@ -12,6 +17,7 @@ const docsRoot = fileURLToPath(new URL('../', import.meta.url));
 const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
 const entryPoint = join(repositoryRoot, 'packages/api/src/index.ts');
 const referenceDirectory = join(docsRoot, 'src/components');
+const typeDirectory = join(docsRoot, 'content/docs/api/types');
 const typeFlags =
   ts.SymbolFlags.Class |
   ts.SymbolFlags.Enum |
@@ -103,6 +109,16 @@ ${signature}
 \`\`\`${sourceLink}`;
 }
 
+function getTypeOperationName(name: string): string {
+  return name
+    .replace(/^Added/, '')
+    .replace(
+      /(?:Data|Response|Responses|Error|Errors|Writable|Body|Request)+$/,
+      '',
+    )
+    .replace(/\d{3}$/, '');
+}
+
 export async function generateTypeDocs(): Promise<void> {
   const api = new ts.API();
   let program: ts.Program | undefined;
@@ -164,18 +180,35 @@ export async function generateTypeDocs(): Promise<void> {
       symbols.push(symbol);
     }
 
-    const sections = await Promise.all(
-      symbols.map((symbol) =>
-        generateSymbolSection(symbol, checker, project, api),
-      ),
+    const operationSources = await getOperationSources();
+    const generatedSections = await Promise.all(
+      symbols.map(async (symbol) => {
+        const operation = findOperationSource(
+          getTypeOperationName(symbol.name),
+          operationSources,
+        );
+
+        return {
+          category: getOpenAPIGroup(operation?.path ?? ''),
+          section: await generateSymbolSection(
+            symbol,
+            checker,
+            project,
+            api,
+          ),
+        };
+      }),
     );
 
-    await mkdir(referenceDirectory, { recursive: true });
-    await writeFile(
-      join(referenceDirectory, 'api-types-reference.mdx'),
-      `${sections.join('\n\n')}\n`,
-      'utf8',
-    );
+    await writeGroupedDocs({
+      description: (category) =>
+        `TypeScript types for ${category} API operations.`,
+      indexComponent: 'api-types-reference-index.mdx',
+      pageDirectory: typeDirectory,
+      referenceDirectory,
+      route: '/docs/api/types',
+      sections: generatedSections,
+    });
   } finally {
     try {
       await program?.dispose();
