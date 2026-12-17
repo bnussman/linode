@@ -1,13 +1,13 @@
-import { deleteAlertDefinition, getLinodeInstance, GetLinodeInstanceResponse } from "../src";
+import { deleteAlertDefinition, getLinodeInstance, GetLinodeInstanceResponse, postCloneVolume, postDetachVolume, postLkeCluster } from "../src";
 import { http, HttpResponse } from 'msw'
 import { server } from "./msw";
 import { zPostLinodeInstanceBody } from '../src';
 import { describe, test, expect, expectTypeOf } from "bun:test";
 import { OpenAPIV3_1 } from "openapi-types";
-import { removeCliExamples } from "../scripts/transform-5";
+import { transformOperationDescriptions } from "../scripts/transform-operation-descriptions";
 
 describe("OpenAPI transformations", () => {
-  test("removes CLI headings and all examples from operation descriptions", () => {
+  test("removes CLI examples and quoted emojis from operation descriptions", () => {
     const spec: OpenAPIV3_1.Document = {
       openapi: "3.1.0",
       info: { title: "Test API", version: "1.0.0" },
@@ -21,20 +21,21 @@ describe("OpenAPI transformations", () => {
         },
         "/unchanged": {
           get: {
-            description: "An operation without CLI content.",
+            description:
+              "An operation without CLI content.\n\n> 📘\n>\n> Keep this informational text.\n\n> 🚧 Take care.\n\n> 👍\n>\n> ❗️ This cannot be undone.",
             responses: { "200": { description: "OK" } },
           },
         },
       },
     };
 
-    removeCliExamples({ spec });
+    transformOperationDescriptions({ spec });
 
     expect(spec.paths?.["/example"]?.get?.description).toBe(
       "Operation details.\n\n[Learn more](https://example.com/cli)",
     );
     expect(spec.paths?.["/unchanged"]?.get?.description).toBe(
-      "An operation without CLI content.",
+      "An operation without CLI content.\n\n> \n>\n> Keep this informational text.\n\n> Take care.\n\n> \n>\n> This cannot be undone.",
     );
   });
 });

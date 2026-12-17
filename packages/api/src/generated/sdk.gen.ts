@@ -48,7 +48,7 @@ export const getAccount = <ThrowOnError extends boolean = true>(options?: Option
  *
  * Updates contact and billing information related to your account. If you exclude any properties from the request, the operation leaves them unchanged.
  *
- * > 📘
+ * >
  * >
  * > When updating an account's `country` to `US`, you'll get an error if the account's `zip` is not a valid US zip code.
  *
@@ -276,7 +276,7 @@ export const getEnrolledBetaProgram = <ThrowOnError extends boolean = true>(opti
  *
  * Deletes an active account. Akamai attempts to charge the credit card on file for any remaining balance. An error occurs if this charge fails.
  *
- * > 🚧
+ * >
  * >
  * > This operation permanently deletes your account, which _can't_ be recovered. Also, there is no warning prompt after you execute this operation.
  *
@@ -313,7 +313,7 @@ export const postCancelAccount = <ThrowOnError extends boolean = true>(options: 
  *
  * __Deprecated__ Returns a paginated list of child accounts you're part of the account delegations for.
  *
- * > 🚧 Parent and child accounts feature in Identity and Access
+ * > Parent and child accounts feature in Identity and Access
  * >
  * > With the introduction of Identity and Access, the parent and child accounts feature has changed. This operation is now deprecated, so use the [List child accounts](https://techdocs.akamai.com/linode-api/reference/get-iam-delegation-all-child-accounts) operation instead. To learn more about the changes, see [Changes to the parent and child accounts feature for migrated partners](https://techdocs.akamai.com/cloud-computing/docs/parent-child-migration-partner).
  *
@@ -342,7 +342,7 @@ export const getChildAccounts = <ThrowOnError extends boolean = true>(options?: 
  *
  * __Deprecated__ Returns details of a specific child account that you're part of the account delegation for.
  *
- * > 🚧 Parent and child accounts feature in Identity and Access
+ * > Parent and child accounts feature in Identity and Access
  * >
  * > With the introduction of Identity and Access, the parent and child accounts feature has changed. This operation is now deprecated, so use the [Get a child account](https://techdocs.akamai.com/linode-api/reference/get-delegation-profile-child-account) operation instead. To learn more about the changes to the parent and child accounts feature, see [Changes for migrated partners](https://techdocs.akamai.com/cloud-computing/docs/parent-child-migration-partner).
  *
@@ -371,7 +371,7 @@ export const getChildAccount = <ThrowOnError extends boolean = true>(options: Op
  *
  * __Deprecated__ Creates a short-lived bearer token for a parent user on a specific child account.
  *
- * > 🚧 Parent and child accounts feature in Identity and Access
+ * > Parent and child accounts feature in Identity and Access
  * >
  * > With the introduction of Identity and Access, the parent and child accounts feature has changed. This operation is no longer available. Use the [Create a delegate user token](https://techdocs.akamai.com/linode-api/reference/post-iam-delegation-profile-child-account-token) operation instead. To learn more about the changes to the parent and child accounts feature, see [Changes for migrated partners](https://techdocs.akamai.com/cloud-computing/docs/parent-child-migration-partner).
  *
@@ -748,7 +748,7 @@ export const getAccountLogin = <ThrowOnError extends boolean = true>(options: Op
  *
  * Returns maintenance information for any entity your user has permissions to view. If a maintenance object has been canceled, it's not returned.
  *
- * > 📘
+ * >
  * >
  * > Currently, only Linodes are included as entities for viewing.
  *
@@ -1385,7 +1385,7 @@ export const getServiceTransfers = <ThrowOnError extends boolean = true>(options
  *
  * After you create a service transfer request, the email address assigned to your account will receive a message. The message also contains a transfer token you need to store, and instructions to complete the transfer.
  *
- * > 📘
+ * >
  * >
  * > A requested transfer expires 24 hours after creation.
  *
@@ -1510,7 +1510,7 @@ export const getServiceTransfer = <ThrowOnError extends boolean = true>(options:
  *
  * - have a [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set. You need to unlock the Linode by deleting the lock.
  *
- * > 📘
+ * >
  * >
  * > A requested transfer expires 24 hours after creation. You need to meet all of these conditions before this expiration to allow the transfer. Otherwise, you need to [request a service transfer](https://techdocs.akamai.com/linode-api/reference/post-service-transfer) again.
  *
@@ -1618,7 +1618,7 @@ export const postEnableAccountManaged = <ThrowOnError extends boolean = true>(op
  *
  * List users who can use two-factor authentication (2FA) optionally, regardless of the account-level policy setting.
  *
- * > 📘
+ * >
  * >
  * > This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
  *
@@ -1650,7 +1650,7 @@ export const getTfaOptionalUsers = <ThrowOnError extends boolean = true>(options
  *
  * The 200 response returns a count, not the full updated list. To confirm what you saved, run [List 2FA optional users](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users).
  *
- * > 📘
+ * >
  * >
  * > This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
  *
@@ -1710,7 +1710,7 @@ export const getTransfer = <ThrowOnError extends boolean = true>(options?: Optio
  *
  * - **Restricted access**. These users can only access entities or perform actions they've been given specific grants to.
  *
- * > 🚧 RBAC Identity and Access
+ * > RBAC Identity and Access
  * >
  * > If Identity and Access is enabled on your account, the *restricted* users have the `account_admin` role and *restricted* users have [specific roles assigned to them](https://techdocs.akamai.com/linode-api/reference/get-iam-users-role-permissions). To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
  *
@@ -1745,7 +1745,7 @@ export const getUsers = <ThrowOnError extends boolean = true>(options?: Options<
  *
  * After completion, the API sends a confirmation message containing password creation and login instructions to the user's `email` address.
  *
- * > 🚧 RBAC Identity and Access
+ * > RBAC Identity and Access
  * >
  * > If Identity and Access is enabled on your account, the *restricted* user is assigned the `account_admin` role and for *restricted* users you need follow this operation with [assigning roles to the user](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions). To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
  *
@@ -1832,7 +1832,7 @@ export const getUser = <ThrowOnError extends boolean = true>(options: Options<Ge
  *
  * Update information about a user on your account, including its restricted status. When setting a user to `restricted`, the API sets no grants for it. You need to set grants so that user can access things on the account.
  *
- * > 🚧 RBAC Identity and Access
+ * > RBAC Identity and Access
  * >
  * > If Identity and Access is enabled on your account, the *restricted* users have the `account_admin` role and *restricted* users have specific roles assigned to them. To update the role assignment, run the [Update a user's access level](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions) operation instead. To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
  *
@@ -1870,7 +1870,7 @@ export const putUser = <ThrowOnError extends boolean = true>(options: Options<Pu
  *
  * __Deprecated__ Returns the full grants structure for an account username you specify. This includes all entities on the account, and the level of access this user has to each of them. This doesn't apply to the account owner or the current authenticated user. You can run the [List grants](https://techdocs.akamai.com/linode-api/reference/get-profile-grants) operation to view those grants.
  *
- * > 🚧 RBAC Identity and Access
+ * > RBAC Identity and Access
  * >
  * > Grants are now replaced with RBAC Identity and Access. Use the [Get a user's access level](https://techdocs.akamai.com/linode-api/reference/get-iam-users-role-permissions) operation instead. To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
  *
@@ -1900,7 +1900,7 @@ export const getUserGrants = <ThrowOnError extends boolean = true>(options: Opti
  * __Deprecated__ Update the grants for a [restricted](https://techdocs.akamai.com/linode-api/reference/post-user) user. This can be used to give a user access to new entities or actions, or take access away. Omit a grant object from the request to keep its current setting.
  *
  *
- * > 🚧 RBAC Identity and Access
+ * > RBAC Identity and Access
  * >
  * > Grants are now replaced with RBAC Identity and Access. Use the [Update a user's access level](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions) operation instead. To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
  *
@@ -2001,7 +2001,7 @@ export const getDatabasesEngine = <ThrowOnError extends boolean = true>(options:
  *
  * Display information for all Managed Databases accessible to your user, regardless of engine type.
  *
- * > 👍
+ * >
  * >
  * > For more detailed information, you can list Managed Databases, based on the `engine`, [MySQL](https://techdocs.akamai.com/linode-api/reference/get-databases-mysql-instances), [PostgreSQL](https://techdocs.akamai.com/linode-api/reference/get-databases-postgre-sql-instances), or [Valkey](https://techdocs.akamai.com/linode-api/reference/get-databases-valkey-instances).
  *
@@ -2030,7 +2030,7 @@ export const getDatabasesInstances = <ThrowOnError extends boolean = true>(optio
  *
  * All advanced parameters you can apply to a MySQL Managed Database, via our partner [Aiven](https://aiven.io/docs/products/mysql/reference/advanced-params).
  *
- * > 📘
+ * >
  * >
  * > Aiven may offer other parameters, but Akamai Managed Databases only supports the ones listed in this operation.
  *
@@ -2101,7 +2101,7 @@ export const getDatabasesMysqlInstances = <ThrowOnError extends boolean = true>(
  *
  * - You can create a MySQL Managed Database in a VPC using the `private_network` object in the request.
  *
- * > 📘
+ * >
  * >
  * > Currently, VPC subnets associated with Managed Database instances don't automatically block outbound connections outside the subnet. To limit network exposure, you should configure Cloud Firewall rules to explicitly deny outbound connections beyond the intended subnet. For more details on configuring rules, see the [Cloud Firewall](https://techdocs.akamai.com/cloud-computing/docs/cloud-firewall) documentation.
  *
@@ -2109,11 +2109,11 @@ export const getDatabasesMysqlInstances = <ThrowOnError extends boolean = true>(
  *
  * Include the `fork` object in the request to target a backed-up database. The only required value is `source`. If you provide other values, the forked cluster will use those settings. You can't change `engine`.
  *
- * > 📘
+ * >
  * >
  * > Restoring from a backup creates a second running cluster, which incurs billing. Delete the first cluster after the restore is complete, to avoid this billing.
  *
- * > 👍 There's a tutorial
+ * > There's a tutorial
  * >
  * > We offer an example API workflow you can follow to [restore a Managed Database backup](https://techdocs.akamai.com/linode-api/reference/restore-a-managed-database-backup).
  *
@@ -2216,7 +2216,7 @@ export const getDatabasesMysqlInstance = <ThrowOnError extends boolean = true>(o
  *
  * - You can update an existing MySQL Managed Database to move it to a Virtual Private Cloud (VPC) using the `private_network` object in the request.
  *
- * > 📘
+ * >
  * >
  * > Currently, VPC subnets associated with Managed Database instances don't automatically block outbound connections outside the subnet. To limit network exposure, you should configure Cloud Firewall rules to explicitly deny outbound connections beyond the intended subnet. For more details on configuring rules, see the [Cloud Firewall](https://techdocs.akamai.com/cloud-computing/docs/cloud-firewall) documentation.
  *
@@ -2421,7 +2421,7 @@ export const suspendDatabasesMysqlInstance = <ThrowOnError extends boolean = tru
  *
  * All advanced parameters you can apply to a PostgreSQL Managed Database, via our partner [Aiven](https://aiven.io/docs/products/postgresql/reference/advanced-params).
  *
- * > 📘
+ * >
  * >
  * > Aiven may offer other parameters, but Akamai Managed Databases only supports the ones listed in this operation.
  *
@@ -2492,7 +2492,7 @@ export const getDatabasesPostgreSqlInstances = <ThrowOnError extends boolean = t
  *
  * - You can create a PostgreSQL Managed Database in a VPC using the `private_network` object in the request.
  *
- * > 📘
+ * >
  * >
  * > Currently, VPC subnets associated with Managed Database instances don't automatically block outbound connections outside the subnet. To limit network exposure, you should configure Cloud Firewall rules to explicitly deny outbound connections beyond the intended subnet. For more details on configuring rules, see the [Cloud Firewall](https://techdocs.akamai.com/cloud-computing/docs/cloud-firewall) documentation.
  *
@@ -2500,11 +2500,11 @@ export const getDatabasesPostgreSqlInstances = <ThrowOnError extends boolean = t
  *
  * Include the `fork` object in the request to target a backed-up database. The only required value is `source`. If you provide other values, the forked cluster will use those settings. You can't change `engine`.
  *
- * > 📘
+ * >
  * >
  * > Restoring from a backup creates a second running cluster, which incurs billing. Delete the first cluster after the restore is complete, to avoid this billing.
  *
- * > 👍 There's a tutorial
+ * > There's a tutorial
  * >
  * > We offer an example API workflow you can follow to [restore a Managed Database backup](https://techdocs.akamai.com/linode-api/reference/restore-a-managed-database-backup).
  *
@@ -2607,7 +2607,7 @@ export const getDatabasesPostgreSqlInstance = <ThrowOnError extends boolean = tr
  *
  * - You can update an existing PostgreSQL Managed Database to move it to a Virtual Private Cloud (VPC) using the `private_network` object in the request.
  *
- * > 📘
+ * >
  * >
  * > Currently, VPC subnets associated with Managed Database instances don't automatically block outbound connections outside the subnet. To limit network exposure, you should configure Cloud Firewall rules to explicitly deny outbound connections beyond the intended subnet. For more details on configuring rules, see the [Cloud Firewall](https://techdocs.akamai.com/cloud-computing/docs/cloud-firewall) documentation.
  *
@@ -2746,7 +2746,7 @@ export const getDatabasesPostgreSqlConnPool = <ThrowOnError extends boolean = tr
  *
  * Update PGBouncer connection pool settings for a PostgreSQL Managed Database, using our partner [Aiven's specification](https://aiven.io/docs/products/postgresql/reference/advanced-params#pgbouncer).
  *
- * > 🚧
+ * >
  * >
  * > This operation can cause sudden closure of an in-use connection pool.
  *
@@ -2989,7 +2989,7 @@ export const getDatabasesType = <ThrowOnError extends boolean = true>(options: O
  *
  * __Limited availability__ Lists all advanced parameters you can apply to a Valkey Managed Database, via our partner [Aiven](https://aiven.io/docs/products/valkey/reference/advanced-params).
  *
- * > 📘
+ * >
  * >
  * > Aiven may offer other parameters, but Akamai Managed Databases only supports the ones listed in this operation.
  *
@@ -3059,7 +3059,7 @@ export const getDatabasesValkeyInstances = <ThrowOnError extends boolean = true>
  *
  * Include the `fork` object in the request to target a backed-up database. The only required value is `source`. If you provide other values, the forked cluster will use those settings. You can't change `engine`.
  *
- * > 📘
+ * >
  * >
  * > Restoring from a backup creates a second running cluster, which incurs billing. Delete the first cluster after the restore is complete, to avoid this billing.
  *
@@ -3152,7 +3152,7 @@ export const getDatabasesValkeyInstance = <ThrowOnError extends boolean = true>(
  *
  * - You can update an existing Valkey Managed Database to move it to a Virtual Private Cloud (VPC) using the `private_network` object in the request.
  *
- * > 📘
+ * >
  * >
  * > Currently, VPC subnets associated with Managed Database instances don't automatically block outbound connections outside the subnet. To limit network exposure, you should configure Cloud Firewall rules to explicitly deny outbound connections beyond the intended subnet. For more details on configuring rules, see the [Cloud Firewall](https://techdocs.akamai.com/cloud-computing/docs/cloud-firewall) documentation.
  *
@@ -3699,7 +3699,7 @@ export const getDomainZone = <ThrowOnError extends boolean = true>(options: Opti
  *
  * Lists entities created on the account. An *entity* is an object that has a life-cycle and can be managed by an authorized user within an account, for example: a specific virtual machine or firewall. You can manage an entity over time by performing operations on it, based on your access level.
  *
- * > 📘 Before you begin
+ * > Before you begin
  * >
  * > Before you run this operation, read [Comparison of Linode API for grants and Identity and Access](https://techdocs.akamai.com/cloud-computing/docs/migration-grants-identity-and-access#comparison-of-linode-api-for-grants-and-identity-and-access) to learn about the new experience and recommended use of the Identity and Access endpoints.
  *
@@ -3723,7 +3723,7 @@ export const getEntities = <ThrowOnError extends boolean = true>(options?: Optio
  *
  * Returns the list of available child accounts under your parent account. With the `users` query parameter set to `true`, it also returns the account delegation for each child account. An *account delegation* is a group of parent account users, either admin or non-admin, delegated to manage a specific child account. The child account's admins manage the role assignment of delegate users on the child account. To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
  *
- * > 📘 Parent and child accounts feature
+ * > Parent and child accounts feature
  * >
  * > This operation is available only within the context of the parent and child accounts feature and can be run only on a parent account.
  *
@@ -3747,7 +3747,7 @@ export const getIamDelegationAllChildAccounts = <ThrowOnError extends boolean = 
  *
  * Returns the list of users added to the account delegation for a specific child account. An *account delegation* is a group of parent account users, either admin or non-admin, delegated to manage a specific child account. The child account's admins manage the role assignment of delegate users on the child account. To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
  *
- * > 📘 Parent and child accounts feature
+ * > Parent and child accounts feature
  * >
  * > This operation is available only within the context of the parent and child accounts feature and can be run only on a parent account.
  *
@@ -3771,7 +3771,7 @@ export const getIamDelegationChildAccountUsers = <ThrowOnError extends boolean =
  *
  * Updates the list of users added to the account delegation for a specific child account. An *account delegation* is a group of parent account users, either admin or non-admin, delegated to manage a specific child account. The child account's admins manage the role assignment of delegate users on the child account. To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
  *
- * > 📘 Parent and child accounts feature
+ * > Parent and child accounts feature
  * >
  * > This operation is available only within the context of the parent and child accounts feature and can be run only on a parent account.
  *
@@ -3799,7 +3799,7 @@ export const putIamDelegationChildAccountUsers = <ThrowOnError extends boolean =
  *
  * Returns roles assigned to new delegate users by default.  A *delegate user* is a user from the parent account delegated by a parent account's admin on the parent account to have access to your, child, account. Note that the delegate users' access can be modified just as a regular child account user, so the returned list doesn't provide the role assignment of all delegate users. To get the detailed role assignment of a delegate user, run the [Get a user's access level](https://techdocs.akamai.com/linode-api/reference/get-iam-users-role-permissions) operation. To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
  *
- * > 📘 Parent and child accounts feature
+ * > Parent and child accounts feature
  * >
  * > This operation is available only within the context of the parent and child accounts feature and can be run only on a child account.
  *
@@ -3823,7 +3823,7 @@ export const getIamDelegationDefaultRolePermissions = <ThrowOnError extends bool
  *
  * Updates the default role assignment for new delegate users on your child account. A *delegate user* is a user from the parent account delegated by a parent account's admin on the parent account to have access to your, child, account. Note that the change applies only to new delegate users coming to your account. To edit current delegate users' access, you need to run the [Update a user's access level](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions) operation. To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
  *
- * > 📘 Parent and child accounts feature
+ * > Parent and child accounts feature
  * >
  * > This operation is available only within the context of the parent and child accounts feature and can be run only on a child account by its admin.
  *
@@ -3851,7 +3851,7 @@ export const putIamDelegationDefaultRolePermissions = <ThrowOnError extends bool
  *
  * Returns the list of child accounts you are part of the account delegation for. An *account delegation* is a group of parent account users, either admin or non-admin, delegated to manage a specific child account. The child account's admins manage the role assignment of delegate users on the child account. To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
  *
- * > 📘 Parent and child accounts feature
+ * > Parent and child accounts feature
  * >
  * > This operation is available only within the context of the parent and child accounts feature and can be run only on a parent account.
  *
@@ -3875,7 +3875,7 @@ export const getIamDelegationProfileChildAccount = <ThrowOnError extends boolean
  *
  * Returns details on a specific child account you are part of the account delegation team for. To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
  *
- * > 📘 Parent and child accounts feature
+ * > Parent and child accounts feature
  * >
  * > This operation is available only within the context of the parent and child accounts feature and can be run only on a parent account.
  *
@@ -3903,7 +3903,7 @@ export const getDelegationProfileChildAccount = <ThrowOnError extends boolean = 
  *
  * These variables only use the first 15 and 16 characters of these values, respectively.
  *
- * > 📘
+ * >
  * >
  * > The API returns the raw token in the response. You can't get it again, so be sure to store it.
  *
@@ -3917,7 +3917,7 @@ export const getDelegationProfileChildAccount = <ThrowOnError extends boolean = 
  *
  * To manage a child account, you need to be added by a parent account admin to the *account delegation* for the specific child account. An *account delegation* is a group of parent account users, either admin or non-admin, delegated to manage a specific child account.     To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
  *
- * > 📘 Parent and child accounts feature
+ * > Parent and child accounts feature
  * >
  * > This operation is available only within the context of the parent and child accounts feature and can be run only on a parent account.
  *
@@ -3941,7 +3941,7 @@ export const postIamDelegationProfileChildAccountToken = <ThrowOnError extends b
  *
  * Returns the list of child accounts a specific user is part of the account delegation for. An *account delegation* is a group of parent account users, either admin or non-admin, delegated to manage a specific child account. The child account's admins manage the role assignment of delegate users on the child account. To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
  *
- * > 📘 Parent and child accounts feature
+ * > Parent and child accounts feature
  * >
  * > This operation is available only within the context of the parent and child accounts feature and can be run only on a parent account.
  *
@@ -3995,13 +3995,13 @@ export const getIdpConfigs = <ThrowOnError extends boolean = true>(options?: Opt
  * 1. To activate the SSO, set `enabled` to `true`.
  * 1. Enforce SSO for all users of your account with `enforce` set to `true`. The enforcement doesn't apply to users listed as [SSO user exceptions](https://techdocs.akamai.com/linode-api/reference/get-idp-config-users-excluded).
  *
- * > 📘
+ * >
  * >
  * > Set the enforcement to `false`, if you want to test SSO on a small subset of users. After you create this configuration, [add the SSO-required users](https://techdocs.akamai.com/linode-api/reference/put-idp-config-users-included) and test the login flow. If the test is successful, enforce the SSO login for all users with the [Update an IDP configuration](https://techdocs.akamai.com/linode-api/reference/put-idp-config) operation.
  *
  * 1. Specify the SAML configuration settings with details from the IDP metadata you got from the identity provider.
  *
- * > 👍 There's a tutorial
+ * > There's a tutorial
  * >
  * > We offer an example API [workflow](https://techdocs.akamai.com/linode-api/reference/configure-sso-login) you can follow to create an IDP configuration, test it, and configure an account with emergency access.
  *
@@ -4251,7 +4251,7 @@ export const putIdpConfigUsersIncluded = <ThrowOnError extends boolean = true>(o
  *
  * To learn more, see the [Identity and Access in Cloud Manager terminology](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm#terminology).
  *
- * > 📘 Before you begin
+ * > Before you begin
  * >
  * > Before you run this operation, read [Comparison of Linode API for grants and Identity and Access](https://techdocs.akamai.com/cloud-computing/docs/migration-grants-identity-and-access#comparison-of-linode-api-for-grants-and-identity-and-access) to learn about the new experience and recommended use of the Identity and Access endpoints.
  *
@@ -4281,7 +4281,7 @@ export const getRolePermissions = <ThrowOnError extends boolean = true>(options?
  *
  * To learn more, see the [Identity and Access in Cloud Manager terminology](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm#terminology).
  *
- * > 📘 Before you begin
+ * > Before you begin
  * >
  * > Before you run this operation, read [Comparison of Linode API for grants and Identity and Access](https://techdocs.akamai.com/cloud-computing/docs/migration-grants-identity-and-access#comparison-of-linode-api-for-grants-and-identity-and-access) to learn about the new experience and recommended use of the new Identity and Access endpoints.
  *
@@ -4311,7 +4311,7 @@ export const getIamUsersRolePermissions = <ThrowOnError extends boolean = true>(
  *
  * To learn more, see the [Identity and Access in Cloud Manager terminology](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm#terminology). This operation replaces any existing role assignment. To completely block user's access to the account, pass an empty list, `[]`. To get the list of available roles, run the [List available roles](https://techdocs.akamai.com/linode-api/reference/get-role-permissions) operation.
  *
- * > 📘 Before you begin
+ * > Before you begin
  * >
  * > Before you run this operation, read [Comparison of Linode API for grants and Identity and Access](https://techdocs.akamai.com/cloud-computing/docs/migration-grants-identity-and-access#comparison-of-linode-api-for-grants-and-identity-and-access) to learn about the new experience and recommended use of the new Identity and Access endpoints.
  *
@@ -4370,7 +4370,7 @@ export const getImages = <ThrowOnError extends boolean = true>(options?: Options
  *
  * Captures a private, gold image from a Linode disk and stores it for later use.
  *
- * > 👍 There's a tutorial
+ * > There's a tutorial
  * >
  * > This operation has specific requirements for use. Check out its [workflow](https://techdocs.akamai.com/linode-api/reference/capture-an-image) for details.
  *
@@ -4403,11 +4403,11 @@ export const postImage = <ThrowOnError extends boolean = true>(options?: Options
  *
  * __Beta__ Lists all owned groups with shared images.
  *
- * > 📘
+ * >
  * >
  * > This operation doesn't list groups you're a member of. Run [Get a token's share group](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-by-token) to find these share groups using your membership token.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4442,7 +4442,7 @@ export const getSharegroups = <ThrowOnError extends boolean = true>(options?: Op
  *
  * - Run the [Add members to a share group](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-members) to include other users in the group. Use the group's `uuid` from the response to [Create a token](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-tokens) for user authentication.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4473,7 +4473,7 @@ export const postSharegroups = <ThrowOnError extends boolean = true>(options?: O
  *
  * __Beta__ Get details about all the user's tokens.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4504,7 +4504,7 @@ export const getUserTokens = <ThrowOnError extends boolean = true>(options?: Opt
  *
  * - Share the `token` from the response with the share group owner. The owner can later use the token to [Add members to a share group](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-members) and manage the users' membership within the group.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4537,7 +4537,7 @@ export const postSharegroupTokens = <ThrowOnError extends boolean = true>(option
  *
  * - To get the `token_uuid`, run the [List tokens](https://techdocs.akamai.com/linode-api/reference/get-user-tokens) operation.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4564,7 +4564,7 @@ export const deleteSharegroupToken = <ThrowOnError extends boolean = true>(optio
  *
  * __Beta__ Get details about a membership token as a share group member. Run this operation to check the `status` of a pending membership request or your current group membership. To get the `token_uuid` value, run the [List tokens](https://techdocs.akamai.com/linode-api/reference/get-user-tokens) operation or [create a token](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-tokens) to generate one for the share group you want to join.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4593,7 +4593,7 @@ export const getSharegroupToken = <ThrowOnError extends boolean = true>(options:
  *
  * To get the `token_uuid`, run the [List tokens](https://techdocs.akamai.com/linode-api/reference/get-user-tokens) or [Create a token](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-tokens) operation to generate one for the share group you want to join.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4626,7 +4626,7 @@ export const putSharegroupToken = <ThrowOnError extends boolean = true>(options:
  *
  * To get the `token_uuid`, run the [Get a token](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-token) or [Create a token](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-tokens) for the share group you want to join and share it with the group owner. You have to be accepted as a share group member before running this operation.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4653,7 +4653,7 @@ export const getSharegroupByToken = <ThrowOnError extends boolean = true>(option
  *
  * __Beta__ Lists all the shared images a member can access within a share group, using a membership token. To get the `token_uuid`, run the [Get a token](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-token) operation.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4682,7 +4682,7 @@ export const getSharegroupImagesByToken = <ThrowOnError extends boolean = true>(
  *
  * - Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4709,7 +4709,7 @@ export const deleteSharegroup = <ThrowOnError extends boolean = true>(options: O
  *
  * __Beta__ Get information about an owned share group. Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group. If the `sharegroupId` in the request body belongs to a group you don't own, calling this API will result in a 404 error.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4740,7 +4740,7 @@ export const getSharegroup = <ThrowOnError extends boolean = true>(options: Opti
  *
  * - You can update either of the fields, but when you provide a new `label`, make sure that it's not an empty string.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4773,7 +4773,7 @@ export const putSharegroup = <ThrowOnError extends boolean = true>(options: Opti
  *
  * - Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4806,7 +4806,7 @@ export const getSharegroupImages = <ThrowOnError extends boolean = true>(options
  *
  * - You can set a `label` and `description` for each image, visible to all group members. If omitted, the shared image keeps the original image's details. Note that when you [Update the original image](https://techdocs.akamai.com/linode-api/reference/put-image), it has no effect on a shared image's details within any groups.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4841,7 +4841,7 @@ export const postSharegroupImages = <ThrowOnError extends boolean = true>(option
  *
  * - To add a private image back to a share group, run the [Add images to a share group](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-images).
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4872,7 +4872,7 @@ export const deleteSharegroupImageshare = <ThrowOnError extends boolean = true>(
  *
  * - You can update either of the fields, but when you provide a new `label`, make sure that it's not an empty string.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4905,7 +4905,7 @@ export const putSharegroupImageshare = <ThrowOnError extends boolean = true>(opt
  *
  * - Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4936,7 +4936,7 @@ export const getSharegroupMembers = <ThrowOnError extends boolean = true>(option
  *
  * - Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -4971,7 +4971,7 @@ export const postSharegroupMembers = <ThrowOnError extends boolean = true>(optio
  *
  * - Run the [List members by share group](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-members) operation to get the `token_uuid` for a current group member. After revoking a membership, you can run this operation to check its status.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -5004,7 +5004,7 @@ export const deleteSharegroupMemberToken = <ThrowOnError extends boolean = true>
  *
  * - To get details about a token as a current or pending group member, run the [Get a token](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-token) operation.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -5035,7 +5035,7 @@ export const getSharegroupMemberToken = <ThrowOnError extends boolean = true>(op
  *
  * - Run the [List members by share group](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-members) operation to get the `token_uuid` for a current group member.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -5066,7 +5066,7 @@ export const putSharegroupMemberToken = <ThrowOnError extends boolean = true>(op
  *
  * Creates a new private image container and returns a URL as the `upload_to` object in the response. Use this URL to upload your own disk image to the container.
  *
- * > 👍 There's a tutorial
+ * > There's a tutorial
  * >
  * > This operation has specific requirements for use. Check out its [workflow](https://techdocs.akamai.com/linode-api/reference/upload-an-image) for details.
  *
@@ -5099,7 +5099,7 @@ export const postUploadImage = <ThrowOnError extends boolean = true>(options?: O
  *
  * Deletes a private image.
  *
- * > 🚧
+ * >
  * >
  * > - You can't undo this delete action.
  * >
@@ -5161,7 +5161,7 @@ export const getImage = <ThrowOnError extends boolean = true>(options: Options<G
  *
  * Updates a private image.
  *
- * > 📘
+ * >
  * >
  * > You can't update the `regions` with this operation. Use the [Replicate an image](https://techdocs.akamai.com/linode-api/reference/post-replicate-image) operation to modify the existing regions for your image.
  *
@@ -5194,7 +5194,7 @@ export const putImage = <ThrowOnError extends boolean = true>(options: Options<P
  *
  * Target an existing image and replicate it to another compute region.
  *
- * > 📘
+ * >
  * >
  * > As part of our limited promotional period, image replicas are free of charge until November 1, 2025. After this date, replicas will be subject to our standard monthly rate of $0.10/GB. When replicas become billable, your monthly charge will be calculated using the value returned in `total_size`, divided by 100. [Learn more](https://www.linode.com/blog/compute/image-service-improvements-akamai-cdn/).
  *
@@ -5235,7 +5235,7 @@ export const postReplicateImage = <ThrowOnError extends boolean = true>(options:
  *
  * __Beta__ Lists all owned share groups where a given private image is currently shared. This operation returns an empty list for shared and distribution image IDs.
  *
- * > 📘
+ * >
  * >
  * > This operation is in Beta and available from the `v4beta` URL.
  *
@@ -5303,7 +5303,7 @@ export const getLinodeInstances = <ThrowOnError extends boolean = true>(options?
  *
  * This includes using a Linode public image distribution or a private image that you created, based on another Linode.
  *
- * > 👍 There are tutorials
+ * > There are tutorials
  * >
  * > We offer example API workflows you can follow for both [public image distributions](https://techdocs.akamai.com/linode-api/reference/create-a-linode-using-a-public-image) as well as [private images](https://techdocs.akamai.com/linode-api/reference/create-a-linode-using-a-private-image).
  *
@@ -5319,7 +5319,7 @@ export const getLinodeInstances = <ThrowOnError extends boolean = true>(options?
  *
  * You can use a StackScript to automate deployment of new systems, through a customized script.
  *
- * > 👍 There's a tutorial
+ * > There's a tutorial
  * >
  * > We offer an example API workflow you can follow to create a new Linode [using a StackScript](https://techdocs.akamai.com/linode-api/reference/create-a-linode-using-a-stackscript).
  *
@@ -5327,7 +5327,7 @@ export const getLinodeInstances = <ThrowOnError extends boolean = true>(options?
  *
  * You can create a backup of an existing Linode and restore it to a new one.
  *
- * > 👍 There's a tutorial
+ * > There's a tutorial
  * >
  * > We offer an example API workflow you can follow to create a new Linode [using a backup](https://techdocs.akamai.com/linode-api/reference/create-a-linode-using-a-backup).
  *
@@ -5339,7 +5339,7 @@ export const getLinodeInstances = <ThrowOnError extends boolean = true>(options?
  *
  * - Manually create the Linode's [disks](https://techdocs.akamai.com/linode-api/reference/post-add-linode-disk) and [configuration profiles](https://techdocs.akamai.com/linode-api/reference/post-add-linode-config) (legacy) or [configuration profile interfaces](https://techdocs.akamai.com/linode-api/reference/post-linode-config-interface).
  *
- * > 📘
+ * >
  * >
  * > You should only use this method for advanced use cases.
  *
@@ -5380,7 +5380,7 @@ export const postLinodeInstance = <ThrowOnError extends boolean = true>(options:
  *
  * Deletes a Linode.
  *
- * > 🚧
+ * >
  * >
  * > Deleting a Linode is a destructive action and can't be undone.
  *
@@ -5448,7 +5448,7 @@ export const getLinodeInstance = <ThrowOnError extends boolean = true>(options: 
  *
  * Updates a Linode.
  *
- * > 📘 Updating `tags`?
+ * > Updating `tags`?
  * >
  * > If you include the `tags` object in this operation to modify the Linode's tags, you need to include existing `tags` to maintain them. You can run the [List tagged objects](https://techdocs.akamai.com/linode-api/reference/get-tagged-objects) operation to view your Linode, based on its `label` and store its current `tags`.
  *
@@ -5506,7 +5506,7 @@ export const getBackups = <ThrowOnError extends boolean = true>(options: Options
  *
  * Creates a snapshot backup of a Linode.
  *
- * > 📘
+ * >
  * >
  * > - Backups aren't encrypted even when they're taken from an encrypted disk. When a backup is restored, and if encryption is enabled, the data stored on the disk is encrypted again.
  * >
@@ -5566,7 +5566,7 @@ export const postCancelBackups = <ThrowOnError extends boolean = true>(options: 
  *
  * Enables backups for the specified Linode.
  *
- * > 📘
+ * >
  * >
  * > Backups aren't encrypted even when they're taken from an encrypted disk. When a backup is restored, and if encryption is enabled, the data stored on the disk is encrypted again.
  *
@@ -5634,7 +5634,7 @@ export const getBackup = <ThrowOnError extends boolean = true>(options: Options<
  *
  * To learn more about block device assignments and viewing your disks' UUIDs, see our guide on [Configuration Profiles](https://www.linode.com/docs/products/compute/compute-instances/guides/configuration-profiles/#block-device-assignment).
  *
- * > 📘
+ * >
  * >
  * > Backups aren't encrypted even when they're taken from an encrypted disk. When a backup is restored, and if encryption is enabled, the data stored on the disk is encrypted again.
  *
@@ -5779,7 +5779,7 @@ export const getLinodeConfigs = <ThrowOnError extends boolean = true>(options: O
  *
  * Adds a new configuration profile to a Linode. Configuration profiles define the kernel, devices, and how much memory a Linode boots with.
  *
- * > 📘
+ * >
  * >
  * > This operation is for legacy configuration profiles only, and not [Linode interfaces](https://techdocs.akamai.com/linode-api/reference/post-linode-interface).
  *
@@ -6155,7 +6155,7 @@ export const postAddLinodeDisk = <ThrowOnError extends boolean = true>(options: 
  *
  * Delete a specific disk from a Linode.
  *
- * > 🚧
+ * >
  * >
  * > Deleting a disk is a destructive action and can't be undone.
  *
@@ -6451,7 +6451,7 @@ export const getLinodeInterfaces = <ThrowOnError extends boolean = true>(options
  *
  * If you create a VPC interface within a subnet that has an active NAT Gateway, the system automatically allocates one outbound portset to this interface. If no portsets are free and the gateway has autoscaling enabled, the system automatically attempts to scale up and provision a new public IP for the gateway.
  *
- * > 📘
+ * >
  * >
  * > Configuration profile VPC interfaces can't be used on subnets with an active NAT Gateway.
  *
@@ -6683,7 +6683,7 @@ export const getLinodeInterfaceFirewalls = <ThrowOnError extends boolean = true>
  *
  * Returns networking information for a single Linode.
  *
- * > 📘
+ * >
  * >
  * > If the target Linode has several configuration profiles that include a Virtual Private Cloud (VPC) interface, the response lists address information for all of the VPCs.
  *
@@ -7249,7 +7249,7 @@ export const getLinodeTransferByYearMonth = <ThrowOnError extends boolean = true
  *
  * Firewalls are applied to the Linode interface, not directly to the Linode itself.
  *
- * > ❗️ This upgrade is irreversible
+ * > This upgrade is irreversible
  * >
  * > Once you upgrade a Linode to use Linode interfaces, you can't use legacy config interfaces. This means you can no longer use the Linode with any Linode products that require private IPs, such as NodeBalancer. You can use `dry_run` to preview the upgrade.
  *
@@ -7322,7 +7322,7 @@ export const getLinodeVolumes = <ThrowOnError extends boolean = true>(options: O
  *
  * Lists available kernels on your Linodes.
  *
- * > 👍
+ * >
  * >
  * > With the extensive list of available kernels, keep [pagination](https://techdocs.akamai.com/linode-api/reference/pagination) controls in mind when managing responses to this operation.
  *
@@ -7597,7 +7597,7 @@ export const postLkeCluster = <ThrowOnError extends boolean = true>(options?: Op
  *
  * Deletes a cluster from your account.
  *
- * > 🚧
+ * >
  * >
  * > Deleting a cluster is a destructive action and can't be undone.
  *
@@ -7790,7 +7790,7 @@ export const putLkeClusterAcl = <ThrowOnError extends boolean = true>(options: O
  *
  * __Deprecated__ This operation has been deprecated. It previously returned the URL for the [Kubernetes Dashboard](https://github.com/kubernetes/dashboard) installed on your cluster, which enabled performance of administrative tasks through a web interface. See [Using the Kubernetes Dashboard on LKE](https://www.linode.com/docs/guides/using-the-kubernetes-dashboard-on-lke/).
  *
- * > ❗️ LKE’s Kubernetes Dashboard has been decommissioned
+ * > LKE’s Kubernetes Dashboard has been decommissioned
  * >
  * > Following the upstream archival of the Kubernetes Dashboard project, Akamai Cloud decommissioned the LKE-hosted Kubernetes Dashboard. This change occurred in May 2026. The Kubernetes Dashboard is no longer available for existing LKE clusters and can't deploy to new clusters.
  *
@@ -8153,7 +8153,7 @@ export const postLkeClusterRecycle = <ThrowOnError extends boolean = true>(optio
  *
  * When using this operation, at least one of `kubeconfig` or `servicetoken` is required.
  *
- * > 📘
+ * >
  * >
  * > When regenerating a service account token, the cluster's control plane components and Linode CSI drivers are also restarted and configured with the new token. High availability clusters shouldn't experience any disruption, while standard clusters may experience brief control plane downtime while components are restarted.
  *
@@ -8186,7 +8186,7 @@ export const postLkeClusterRegenerate = <ThrowOnError extends boolean = true>(op
  *
  * Delete and regenerate the service account token for a Cluster.
  *
- * > 📘
+ * >
  * >
  * > When you regenerate a service account token, the cluster's control plane components and Linode CSI drivers are also restarted and configured with the new token. High availability clusters shouldn't experience any disruption, while standard clusters may experience brief control plane downtime while components are restarted.
  *
@@ -8360,7 +8360,7 @@ export const getResourceLocks = <ThrowOnError extends boolean = true>(options?: 
  *
  * Once a resource has a lock, that resource (and its sub-resources, if applicable) can't be deleted, regardless of your user permission. You can unlock a resource by running the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation for the specific lock.
  *
- * > 👍 There's a tutorial
+ * > There's a tutorial
  * >
  * > We offer an example API [workflow](https://techdocs.akamai.com/linode-api/reference/create-a-resource-lock-for-a-linode) you can follow to set up a resource lock on a Linode.
  *
@@ -8391,7 +8391,7 @@ export const postResourceLock = <ThrowOnError extends boolean = true>(options: O
  *
  * __Beta__ Delete a specific resource lock. Once deleted, the resource it was assigned to is unlocked, and that resource can be deleted. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
  *
- * > 📘
+ * >
  * >
  * > For specific delete instructions and requirements, see the relevant resource's delete operation documentation.
  *
@@ -9374,7 +9374,7 @@ export const getManagedStats = <ThrowOnError extends boolean = true>(options?: O
  *
  * __Limited availability__ Returns all of the monitoring alert notification channels available to your user. A notification channel is a method of communication used to send a monitoring alert.
  *
- * > 📘
+ * >
  * >
  * > [Filtering](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) is supported for specific objects, labeled as **Filterable**. However, only the `+and` and `+or` operators are supported, and you can't nest filter operators.
  *
@@ -9505,7 +9505,7 @@ export const getNotificationChannel = <ThrowOnError extends boolean = true>(opti
  *
  * __Limited availability__ Update an existing monitoring alert notification channel. A notification channel is the method of communication used to send a monitoring alert.
  *
- * > 📘
+ * >
  * >
  * > - To maintain existing settings in a notification channel, you need to provide them when updating an object. For example, if you have a `channel_type` of `email` with `johndoe` and `janedoe` currently set as `usernames`, you need to include them if you're updating the `usernames` object with a new value. Run the [Get notification channel](https://techdocs.akamai.com/linode-api/reference/get-notification-channel) operation and review the channel's existing settings.
  * >
@@ -9565,7 +9565,7 @@ export const getNotificationChannelAlerts = <ThrowOnError extends boolean = true
  *
  * __Limited availability__ Returns all available alert definitions on your account.
  *
- * > 📘
+ * >
  * >
  * > [Filtering](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) is supported for specific objects, labeled as **Filterable**. However, only the `+and` and `+or` operators are supported, and you can't nest filter operators.
  *
@@ -9592,7 +9592,7 @@ export const getAlertDefinitions = <ThrowOnError extends boolean = true>(options
  *
  * __Limited availability__ Returns all available dashboards.
  *
- * > 📘
+ * >
  * >
  * > This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
  *
@@ -9619,7 +9619,7 @@ export const getDashboardsAll = <ThrowOnError extends boolean = true>(options?: 
  *
  * __Limited availability__ Returns a specific dashboard, based on its unique identifier.
  *
- * > 📘
+ * >
  * >
  * > This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
  *
@@ -9646,7 +9646,7 @@ export const getDashboardsById = <ThrowOnError extends boolean = true>(options: 
  *
  * __Limited availability__ Returns a paginated list of all current supported service types.
  *
- * > 📘
+ * >
  * >
  * > This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
  *
@@ -9673,7 +9673,7 @@ export const getMonitorServices = <ThrowOnError extends boolean = true>(options?
  *
  * __Limited availability__ Returns details for a specific service type.
  *
- * > 📘
+ * >
  * >
  * > - This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
  * >
@@ -9752,7 +9752,7 @@ export const postAlertDefinitionForServiceType = <ThrowOnError extends boolean =
  *
  * __Limited availability__ Delete a specific alert definition on your account.
  *
- * > 📘
+ * >
  * >
  * > - You need `read_only` access to the [OAuth scope](https://techdocs.akamai.com/linode-api/reference/get-started#oauth-reference) for the target `serviceType`.
  * >
@@ -9903,7 +9903,7 @@ export const getAlertDefinitionEntities = <ThrowOnError extends boolean = true>(
  *
  * __Limited availability__ Returns all available dashboards for a given service type.
  *
- * > 📘
+ * >
  * >
  * > This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
  *
@@ -9930,7 +9930,7 @@ export const getDashboards = <ThrowOnError extends boolean = true>(options: Opti
  *
  * __Limited availability__ Returns metrics for a specific service type.
  *
- * > 📘
+ * >
  * >
  * > - This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
  * >
@@ -9959,7 +9959,7 @@ export const getMonitorInformation = <ThrowOnError extends boolean = true>(optio
  *
  * __Limited availability__ Returns metrics information for the individual entities within a specific service type. This operation also requires an `authorization: Bearer` [token](https://techdocs.akamai.com/linode-api/reference/post-get-token) you've created for this `serviceType`.
  *
- * > 📘
+ * >
  * >
  * > - This operation uses a different URL and version from standard Linode API operations. Verify you're using the URL with the `monitor-api.linode.com` hostname and include `v2` (or `v2beta`) as the version in the URL.
  * >
@@ -9982,11 +9982,11 @@ export const postReadMetric = <ThrowOnError extends boolean = true>(options: Opt
  *
  * __Limited availability__ Returns a token that authenticates requests for the entities within a specific service type. To see your currently supported services, run the [List supported service types](https://techdocs.akamai.com/linode-api/reference/get-monitor-services) operation. The token has a lifetime of six hours after you create it.
  *
- * > 📘
+ * >
  * >
  * > When creating this token for Object Storage metrics, the token is accessible to all users on your account.
  *
- * > 👍 There's a tutorial
+ * > There's a tutorial
  * >
  * > We offer an [example](https://techdocs.akamai.com/linode-api/reference/get-started#authenticate-monitor-api-operations) you can follow to generate this token.
  *
@@ -10046,11 +10046,11 @@ export const getStreams = <ThrowOnError extends boolean = true>(options?: Option
  *
  * - This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
  *
- * > 🚧
+ * >
  * >
  * > By using this service, you acknowledge your obligations under the United States Department of Justice Bulk Sensitive Data Transaction Rule ("BSD Rule"). You also agree that you will not use the service to transfer, onward transfer, or otherwise make accessible any United States government-related data or bulk United States sensitive personal data to countries of concern or a covered person, as each of those terms and concepts are defined in the [BSD Rule](https://www.federalregister.gov/documents/2024/03/01/2024-04573/preventing-access-to-americans-bulk-sensitive-personal-data-and-united-states-government-related). Anyone using the service is solely responsible for compliance with the BSD Rule.
  *
- * > 👍 There's a tutorial
+ * > There's a tutorial
  * >
  * > We offer an example API [workflow](https://techdocs.akamai.com/linode-api/reference/config-audit-log-delivery) you can follow to set up a stream and its destination.
  *
@@ -10104,11 +10104,11 @@ export const getDestinations = <ThrowOnError extends boolean = true>(options?: O
  *
  * Create a new destination to serve as a sync point for logs data. You need a destination, before you can create a stream. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
  *
- * > 🚧
+ * >
  * >
  * > By using this service, you acknowledge your obligations under the United States Department of Justice Bulk Sensitive Data Transaction Rule ("BSD Rule"). You also agree that you will not use the service to transfer, onward transfer, or otherwise make accessible any United States government-related data or bulk United States sensitive personal data to countries of concern or a covered person, as each of those terms and concepts are defined in the [BSD Rule](https://www.federalregister.gov/documents/2024/03/01/2024-04573/preventing-access-to-americans-bulk-sensitive-personal-data-and-united-states-government-related). Anyone using the service is solely responsible for compliance with the BSD Rule.
  *
- * > 👍 There's a tutorial
+ * > There's a tutorial
  * >
  * > We offer an example API [workflow](https://techdocs.akamai.com/linode-api/reference/configure-audit-log-delivery) you can follow to set up a stream and its destination.
  *
@@ -10189,7 +10189,7 @@ export const getDestination = <ThrowOnError extends boolean = true>(options: Opt
  *
  * Update an existing logs destination. Include the appropriate `destinationId` as a path parameter. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
  *
- * > 🚧
+ * >
  * >
  * > By using this service, you acknowledge your obligations under the United States Department of Justice Bulk Sensitive Data Transaction Rule ("BSD Rule"). You also agree that you will not use the service to transfer, onward transfer, or otherwise make accessible any United States government-related data or bulk United States sensitive personal data to countries of concern or a covered person, as each of those terms and concepts are defined in the [BSD Rule](https://www.federalregister.gov/documents/2024/03/01/2024-04573/preventing-access-to-americans-bulk-sensitive-personal-data-and-united-states-government-related). Anyone using the service is solely responsible for compliance with the BSD Rule.
  *
@@ -10289,7 +10289,7 @@ export const getStream = <ThrowOnError extends boolean = true>(options: Options<
  *
  * Update an existing logs stream. You can't update a stream's `type`. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
  *
- * > 🚧
+ * >
  * >
  * > By using this service, you acknowledge your obligations under the United States Department of Justice Bulk Sensitive Data Transaction Rule ("BSD Rule"). You also agree that you will not use the service to transfer, onward transfer, or otherwise make accessible any United States government-related data or bulk United States sensitive personal data to countries of concern or a covered person, as each of those terms and concepts are defined in the [BSD Rule](https://www.federalregister.gov/documents/2024/03/01/2024-04573/preventing-access-to-americans-bulk-sensitive-personal-data-and-united-states-government-related). Anyone using the service is solely responsible for compliance with the BSD Rule.
  *
@@ -10615,7 +10615,7 @@ export const getFirewallSettings = <ThrowOnError extends boolean = true>(options
  *
  * If a firewall isn't provided during service creation, a default firewall is assigned, unless you have opted out of firewall protection.
  *
- * > 📘
+ * >
  * >
  * > Default firewalls on Linodes with Linode interfaces are applied to the interfaces, not the Linode itself.
  * >
@@ -11055,7 +11055,7 @@ export const getExpandedFirewallRules = <ThrowOnError extends boolean = true>(op
  *
  * Returns a paginated list of public IP addresses associated with your account. Private addresses are excluded.
  *
- * > 👍
+ * >
  * >
  * > if your application frequently accesses this operation and doesn't require IPv6 RDNS data, you can use the `skip_ipv6_rdns` query string to improve performance.
  *
@@ -11086,7 +11086,7 @@ export const getIps = <ThrowOnError extends boolean = true>(options?: Options<Ge
  *
  * Reserved IPs are static, permanent addresses ideal for services requiring a consistent entry point. A reserved IP is permanently locked to the specific region where it was created. You can create a reserved IP independently of a Linode, allowing it to exist on your account with or without an active assignment, but it can only be assigned to resources within that same region. Charges apply as soon as a reserved IP is added to your account, regardless of whether it's assigned to a resource.
  *
- * > 📘
+ * >
  * >
  * > You can run this operation for Linodes with legacy configuration interfaces. You can't use it for Linodes with Linode interfaces. To allocate an IP for a Linode with Linode interfaces, use the [Add a Linode interface](https://techdocs.akamai.com/linode-api/reference/post-linode-interface) operation.
  *
@@ -11130,7 +11130,7 @@ export const postAllocateIp = <ThrowOnError extends boolean = true>(options: Opt
  *
  * [Open a support ticket](https://techdocs.akamai.com/linode-api/reference/post-ticket) to request additional IPv4 addresses or IPv6 ranges beyond standard account limits.
  *
- * > 📘
+ * >
  * >
  * > Removing an IP address that has been set as a Managed Linode's `ssh.ip` causes the Managed Linode's SSH access settings to reset to their default values.
  *
@@ -11170,7 +11170,7 @@ export const postAssignIps = <ThrowOnError extends boolean = true>(options: Opti
  *
  * IP failover requires configuration of a [BGP based failover service](https://techdocs.akamai.com/cloud-computing/docs/configure-failover-on-a-compute-instance) within the internal system of the primary Linode.
  *
- * > 📘
+ * >
  * >
  * > A public IPv4 address can't be shared if:
  * > - It's configured for a 1:1 NAT on a legacy configuration profile VPC interface or on a Linode VPC interface.
@@ -11275,7 +11275,7 @@ export const putIp = <ThrowOnError extends boolean = true>(options: Options<PutI
  *
  * [Open a support ticket](https://techdocs.akamai.com/linode-api/reference/post-ticket) to request additional IPv4 addresses or IPv6 ranges beyond standard account limits.
  *
- * > 📘
+ * >
  * >
  * > Removing an IP address that has been set as a Managed Linode's `ssh.ip` causes the Managed Linode's SSH access settings to reset to their default values.
  *
@@ -11314,7 +11314,7 @@ export const postAssignIpv4S = <ThrowOnError extends boolean = true>(options: Op
  *
  * IP failover requires configuration of a [BGP based failover service](https://techdocs.akamai.com/cloud-computing/docs/configure-failover-on-a-compute-instance) within the internal system of the primary Linode.
  *
- * > 📘
+ * >
  * >
  * > A public IPv4 address can't be shared if it's configured for a 1:1 NAT on a legacy configuration profile VPC interface or on a Linode VPC interface.
  *
@@ -11401,7 +11401,7 @@ export const getIpv6Ranges = <ThrowOnError extends boolean = true>(options?: Opt
  * - Your Linode is responsible for routing individual addresses in the range, or handling traffic for all the addresses in the range.
  * - Run the [Assign IP addresses](https://techdocs.akamai.com/linode-api/reference/post-assign-ips) operation to re-assign IPv6 Ranges to your Linodes.
  *
- * > 📘
+ * >
  * >
  * > - A Linode can only have one IPv6 range targeting its SLAAC address.
  * > - An account can only have one IPv6 range in each [region](https://techdocs.akamai.com/linode-api/reference/get-regions).
@@ -11434,7 +11434,7 @@ export const postIpv6Range = <ThrowOnError extends boolean = true>(options: Opti
  *
  * Removes this IPv6 range from your account and disconnects the range from any assigned Linodes.
  *
- * > 📘
+ * >
  * >
  * > You can't delete shared IPv6 ranges. Contact Customer Support for assistance.
  *
@@ -12080,7 +12080,7 @@ export const putReservedIp = <ThrowOnError extends boolean = true>(options: Opti
  * - [Update a Linode interface](put-linode-interface-settings)
  * - [Delete a Linode interface](https://techdocs.akamai.com/linode-api/reference/delete-linode-interface) from a Linode.
  *
- * > 📘
+ * >
  * >
  * > - Only Next Generation Network (NGN) data centers support VLANs. Run the [List regions](https://techdocs.akamai.com/linode-api/reference/get-regions) operation to view the capabilities of data center regions. If a VLAN is attached to your Linode and you attempt to migrate or clone it to a non-NGN data center, the migration or cloning won't initiate. If a Linode cannot be migrated because of an incompatibility, you will be prompted to select a different data center or contact support.
  * >
@@ -12116,7 +12116,7 @@ export const getVlans = <ThrowOnError extends boolean = true>(options?: Options<
  *
  * A successful request triggers a `vlan_delete` event.
  *
- * > 📘
+ * >
  * >
  * > VLANs without any attached Linodes are periodically cleaned up by the system.
  *
@@ -12295,7 +12295,7 @@ export const getNodeBalancer = <ThrowOnError extends boolean = true>(options: Op
  *
  * Updates information about a NodeBalancer you can access.
  *
- * > 🚧
+ * >
  * >
  * > You can configure UDP on the same NodeBalancer that also uses TCP, HTTP, or HTTPS, but only when managing it through the API. If UDP is configured and you make changes to the TCP, HTTP or HTTPS settings in Cloud Manager, the existing UDP configuration will be overwritten. This is because Cloud Manager doesn't currently support UDP.
  *
@@ -12382,7 +12382,7 @@ export const getNodeBalancerConfigs = <ThrowOnError extends boolean = true>(opti
  *
  * Creates a NodeBalancer configuration, which allows the NodeBalancer to accept traffic on a new port. You will need to add NodeBalancer nodes to the new configuration before it can actually serve requests.
  *
- * > 🚧
+ * >
  * >
  * > You can configure UDP on the same NodeBalancer that also uses TCP, HTTP, or HTTPS, but only when managing it through the API. If UDP is configured and you make changes to the TCP, HTTP or HTTPS settings in Cloud Manager, the existing UDP configuration will be overwritten. This is because Cloud Manager doesn't currently support UDP.
  *
@@ -12473,7 +12473,7 @@ export const getNodeBalancerConfig = <ThrowOnError extends boolean = true>(optio
  *
  * Updates the configuration for a single port on a NodeBalancer.
  *
- * > 🚧
+ * >
  * >
  * > You can configure UDP on the same NodeBalancer that also uses TCP, HTTP, or HTTPS, but only when managing it through the API. If UDP is configured and you make changes to the TCP, HTTP or HTTPS settings in Cloud Manager, the existing UDP configuration will be overwritten. This is because Cloud Manager doesn't currently support UDP.
  *
@@ -12533,11 +12533,11 @@ export const getNodeBalancerConfigNodes = <ThrowOnError extends boolean = true>(
  *
  * After creating a NodeBalancer backend node, account administrators can add a lock to prevent accidental node deletion by using the [Create a resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) operation.
  *
- * > 🚧
+ * >
  * >
  * > You can configure UDP on the same NodeBalancer that also uses TCP, HTTP, or HTTPS, but only when managing it through the API. If UDP is configured and you make changes to the TCP, HTTP or HTTPS settings in Cloud Manager, the existing UDP configuration will be overwritten. This is because Cloud Manager doesn't currently support UDP.
  *
- * > 📘 NodeBalancers `backend_connectivity`
+ * > NodeBalancers `backend_connectivity`
  * >
  * > When you create a node, its `address` must match the `backend_connectivity` type. If they do not match, the system returns an error. For example, if a NodeBalancer has `backend_connectivity` set to `legacy`, which requires connectivity to backend nodes using a private IPv4 address, using a public IPv6 or VPC address will cause the operation to fail.
  *
@@ -12624,11 +12624,11 @@ export const getNodeBalancerNode = <ThrowOnError extends boolean = true>(options
  *
  * Updates information about a node, a backend for this NodeBalancer's configured port. The fields available for the backend node depend on the configuration's protocol, and if the backend node is in a VPC.
  *
- * > 🚧
+ * >
  * >
  * > You can configure UDP on the same NodeBalancer that also uses TCP, HTTP, or HTTPS, but only when managing it through the API. If UDP is configured and you make changes to the TCP, HTTP or HTTPS settings in Cloud Manager, the existing UDP configuration will be overwritten. This is because Cloud Manager doesn't currently support UDP.
  *
- * > 📘 NodeBalancers `backend_connectivity`
+ * > NodeBalancers `backend_connectivity`
  * >
  * > If you update a node’s `address`, it must match the `backend_connectivity` type. If they do not match, the system returns an error. For example, if a NodeBalancer has `backend_connectivity` set to `legacy`, which requires connectivity to backend nodes using a private IPv4 address, updating the address to a public IPv6 or VPC address will cause the operation to fail.
  *
@@ -12665,11 +12665,11 @@ export const putNodeBalancerNode = <ThrowOnError extends boolean = true>(options
  *
  * You can't rebuild a NodeBalancer config if it has a `cannot_delete_with_subresources` lock. Only account administrators can remove locks using the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
  *
- * > 🚧
+ * >
  * >
  * > You can configure UDP on the same NodeBalancer that also uses TCP, HTTP, or HTTPS, but only when managing it through the API. If UDP is configured and you make changes to the TCP, HTTP or HTTPS settings in Cloud Manager, the existing UDP configuration will be overwritten. This is because Cloud Manager doesn't currently support UDP.
  *
- * > 📘 NodeBalancers `backend_connectivity`
+ * > NodeBalancers `backend_connectivity`
  * >
  * > If you update a node’s `address` while rebuilding the configuration, the new address type must match the `backend_connectivity` type. Otherwise, the system returns an error. For example, if a node with a private IPv4 address has `backend_connectivity` set to `legacy`, updating the `address` to a public IPv6 address will cause the operation to fail.
  *
@@ -12850,7 +12850,7 @@ export const getObjectStorageBuckets = <ThrowOnError extends boolean = true>(opt
  *
  * Creates an Object Storage bucket in the specified data center ([region](https://techdocs.akamai.com/linode-api/reference/get-regions)). If the bucket already exists on your account, this operation returns a 200 response with that bucket as if the API just created it.
  *
- * > 📘
+ * >
  * >
  * > - Between October 6, 2026 and November 16, 2026, server-side encryption with Akamai-managed keys (also referred to as "SSE-S3") will be enabled by default for all [E2 and E3 endpoints](https://techdocs.akamai.com/cloud-computing/docs/endpoint-types). You no longer need to manually [create an Object Storage access key](https://techdocs.akamai.com/linode-api/reference/post-object-storage-keys) (SSE-C) to apply encryption to your uploaded objects. However, if your workflow requires it, you can still manually create and apply these keys. See [Default encryption at rest (SSE-S3)](https://techdocs.akamai.com/linode-api/reference/default-encryption-at-rest-sse-s3) for complete details.
  * >
@@ -12908,7 +12908,7 @@ export const getObjectStorageBucketinCluster = <ThrowOnError extends boolean = t
  *
  * Removes a single bucket.
  *
- * > 📘
+ * >
  * >
  * > You need to remove all objects from a bucket before you can delete it. While you can delete a bucket using the [CLI](https://techdocs.akamai.com/cloud-computing/docs/using-s3cmd-with-object-storage#delete-a-bucket), this operation fails if the bucket contains too many objects. The best way to empty large buckets is to configure lifecycle policies. Set a policy to remove all objects, wait a day or more for the system to remove all objects, then delete the bucket. For more details, see [Lifecycle policies](https://techdocs.akamai.com/cloud-computing/docs/lifecycle-policies).
  *
@@ -12954,7 +12954,7 @@ export const getObjectStorageBucket = <ThrowOnError extends boolean = true>(opti
  *
  * View the cross-origin resource sharing (CORS) and [S3 canned access control (ACL)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#canned-acl) settings for a specific Object Storage bucket.
  *
- * > 📘
+ * >
  * >
  * > You can use the S3 API to view more details on [CORS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enabling-cors-examples.html) or [S3 canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/managing-acls.html) settings.
  *
@@ -12979,7 +12979,7 @@ export const getObjectStorageBucketAccess = <ThrowOnError extends boolean = true
  *
  * Apply basic cross-origin resource sharing (CORS) and [S3 canned access control list (ACL)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#canned-acl) settings.
  *
- * > 📘
+ * >
  * >
  * > - CORS is only supported with [legacy endpoints (E0 and E1)](https://techdocs.akamai.com/cloud-computing/docs/endpoint-types).
  * >
@@ -13012,7 +13012,7 @@ export const postObjectStorageBucketAccess = <ThrowOnError extends boolean = tru
  *
  * Update basic cross-origin resource sharing (CORS) and [S3 canned access control list (ACL)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#canned-acl) settings.
  *
- * > 📘
+ * >
  * >
  * > - CORS is only supported with [legacy endpoints (E0 and E1)](https://techdocs.akamai.com/cloud-computing/docs/endpoint-types).
  * >
@@ -13066,7 +13066,7 @@ export const getObjectStorageBucketAcl = <ThrowOnError extends boolean = true>(o
  *
  * Update a specific object's access control list (ACL) settings. ACLs define who can access your buckets and objects, and specify the level of access granted to those users. See [Define access and permissions using ACLs (Access Control Lists)](https://techdocs.akamai.com/cloud-computing/docs/define-access-and-permissions-using-acls-access-control-lists).
  *
- * > 📘
+ * >
  * >
  * > The request header sent in an Object Storage operation can't exceed eight KB in total size.
  *
@@ -13116,7 +13116,7 @@ export const getObjectStorageBucketContent = <ThrowOnError extends boolean = tru
  *
  * Creates a pre-signed URL to access a single object in a bucket. Use it to share, create, or delete objects by using the appropriate HTTP method in your request body's `method` parameter.
  *
- * > 📘
+ * >
  * >
  * > The request header sent in an Object Storage operation can't exceed eight KB in total size.
  *
@@ -13168,7 +13168,7 @@ export const deleteObjectStorageSsl = <ThrowOnError extends boolean = true>(opti
  *
  * Whether this bucket has a corresponding TLS/SSL certificate that was uploaded by a user on your account.
  *
- * > 📘
+ * >
  * >
  * > TLS/SSL certificates are only supported with [legacy endpoints (E0 and E1)](https://techdocs.akamai.com/cloud-computing/docs/endpoint-types).
  *
@@ -13197,7 +13197,7 @@ export const getObjectStorageSsl = <ThrowOnError extends boolean = true>(options
  *
  * To replace an expired certificate, [delete your current certificates](https://techdocs.akamai.com/linode-api/reference/delete-object-storage-ssl) and upload a new one.
  *
- * > 📘
+ * >
  * >
  * > - TLS/SSL certificates are only supported with [legacy endpoints (E0 and E1)](https://techdocs.akamai.com/cloud-computing/docs/endpoint-types).
  * >
@@ -13230,7 +13230,7 @@ export const postObjectStorageSsl = <ThrowOnError extends boolean = true>(option
  *
  * Cancel Object Storage on an Account.
  *
- * > 🚧
+ * >
  * >
  * > This removes all buckets and their contents from your Account. This data is irretrievable once removed.
  *
@@ -13257,7 +13257,7 @@ export const postCancelObjectStorage = <ThrowOnError extends boolean = true>(opt
  *
  * __Deprecated__ Returns a paginated list of available Object Storage clusters.
  *
- * > 🚧
+ * >
  * >
  * > This displays deprecated `clusterId` values that represent regions used with older versions of the API. It's maintained for backward compatibility. Run [List Object Storage endpoints](https://techdocs.akamai.com/linode-api/reference/get-object-storage-endpoints) instead.
  *
@@ -13286,7 +13286,7 @@ export const getObjectStorageClusters = <ThrowOnError extends boolean = true>(op
  *
  * __Deprecated__ Returns a single Object Storage cluster.
  *
- * > 🚧
+ * >
  * >
  * > This displays deprecated `clusterId` values that represent regions used with older versions of the API. It's maintained for backward compatibility. Run [Get a region](https://techdocs.akamai.com/linode-api/reference/get-region) instead.
  *
@@ -13338,7 +13338,7 @@ export const getObjectStorageEndpoints = <ThrowOnError extends boolean = true>(o
  *
  * Returns the active Object Storage-related global quotas applied to your account, such as the maximum number of access keys. The operation includes any quota overrides in the response.
  *
- * > 📘
+ * >
  * >
  * > You can't combine parameters when [filtering](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) with this operation. Only a single filterable parameter can be used.
  *
@@ -13434,7 +13434,7 @@ export const getObjectStorageKeys = <ThrowOnError extends boolean = true>(option
  *
  * Generates a new Object Storage access key and an associated secret key, for use with customer key-based encryption (SSE-C). The secret key is only displayed when the access key is generated and can't be viewed again. A successful request triggers an `obj_access_key_create` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
  *
- * > 📘
+ * >
  * >
  * > - Between October 6, 2026 and November 16, 2026, server-side encryption with Akamai-managed keys (also referred to as "SSE-S3") will be enabled by default for all [E2 and E3 endpoints](https://techdocs.akamai.com/cloud-computing/docs/endpoint-types). If your workflow requires it, you can still manually create and apply SSE-C keys. These keys will take precedence over the default-created SSE-S3 keys. Existing SSE-C keys you've set up for your endpoints will still be valid. See [Default encryption at rest (SSE-S3)](https://techdocs.akamai.com/linode-api/reference/default-encryption-at-rest-sse-s3) for complete details.
  * >
@@ -13448,7 +13448,7 @@ export const getObjectStorageKeys = <ThrowOnError extends boolean = true>(option
  *
  * An unlimited access key grants full access to all of your buckets in each region you name, using the `regions` array. A limited access key lets you name specific buckets where you need to manage content, using the `bucket_access` array.
  *
- * > 👍 There's a tutorial
+ * > There's a tutorial
  * >
  * > We offer workflows for both an [unlimited access key](https://techdocs.akamai.com/linode-api/reference/create-an-unlimited-access-key) and a [limited access key](https://techdocs.akamai.com/linode-api/reference/create-a-limited-access-key).
  *
@@ -13479,7 +13479,7 @@ export const postObjectStorageKeys = <ThrowOnError extends boolean = true>(optio
  *
  * Revokes an Object Storage access key. Once revoked, the access key can no longer be used by third-party clients. A successful request triggers an `obj_access_key_delete` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
  *
- * > 📘
+ * >
  * >
  * > This operation has specific [rate limits](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
  *
@@ -13529,7 +13529,7 @@ export const getObjectStorageKey = <ThrowOnError extends boolean = true>(options
  *
  * Updates an Object Storage customer-generated access key (SSE-C) on your account. A successful request triggers an `obj_access_key_update` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
  *
- * > 📘
+ * >
  * >
  * > - The request header sent in an Object Storage operation can't exceed eight KB in total size.
  * >
@@ -13562,7 +13562,7 @@ export const putObjectStorageKey = <ThrowOnError extends boolean = true>(options
  *
  * Returns the active Object Storage-related quotas applied to your account. For example, you may have a quota for the maximum number of buckets you can have on a single endpoint. The operation includes any quota overrides in the response.
  *
- * > 📘
+ * >
  * >
  * > You can't combine parameters when [filtering](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) with this operation. Only a single filterable parameter can be used.
  *
@@ -13671,7 +13671,7 @@ export const getObjectStorageTypes = <ThrowOnError extends boolean = true>(optio
  *
  * Returns a paginated list of placement groups you have permission to view.
  *
- * > 📘
+ * >
  * >
  * > Your user needs at least `read-only` [permission](https://techdocs.akamai.com/linode-api/reference/get-user-grants) to all Linodes included in a placement group to view it. Placement groups that contain Linodes that you don't have this permission for are left out of the response. If all placement groups contain Linodes that lack this permission, the API returns a 403 error. Talk to your local account administrator about managing permissions.
  *
@@ -13704,7 +13704,7 @@ export const getPlacementGroups = <ThrowOnError extends boolean = true>(options?
  *
  * To run this operation, your user needs the `add_linodes` [grant](https://techdocs.akamai.com/linode-api/reference/get-user-grants). Talk to your local account administrator about grant management for your user.
  *
- * > 👍 There's a tutorial
+ * > There's a tutorial
  * >
  * > We offer an example API [workflow](https://techdocs.akamai.com/linode-api/reference/create-a-placement-group) you can follow to create a placement group and add Linodes to it.
  *
@@ -13743,7 +13743,7 @@ export const postPlacementGroup = <ThrowOnError extends boolean = true>(options:
  *
  * <<LB>>
  *
- * > 📘
+ * >
  * >
  * > To run this operation, your user needs the `add_linodes` [grant](https://techdocs.akamai.com/linode-api/reference/get-user-grants). Talk to your local account administrator about grant management for your user.
  *
@@ -13770,7 +13770,7 @@ export const deletePlacementGroup = <ThrowOnError extends boolean = true>(option
  *
  * View a specific placement group by ID.
  *
- * > 📘
+ * >
  * >
  * > Your user needs at least `read-only` [permission](https://techdocs.akamai.com/linode-api/reference/get-user-grants) to all Linodes included in a placement group to view it. If you don't have this access and call this operation, the API returns a 403 error. Talk to your local account administrator about managing permissions.
  *
@@ -13797,7 +13797,7 @@ export const getPlacementGroup = <ThrowOnError extends boolean = true>(options: 
  *
  * Change the `label` for a specific placement group. This is the only value you can update. However, you can [add](https://techdocs.akamai.com/linode-api/reference/post-group-add-linode) more Linodes or [remove](https://techdocs.akamai.com/linode-api/reference/post-group-unassign) existing ones.
  *
- * > 📘
+ * >
  * >
  * > To update a placement group, your [user grants](https://techdocs.akamai.com/linode-api/reference/get-user-grants) need to include `read_write` permission to all of the Linodes in the group. Talk to your local account administrator about grant management for your user.
  *
@@ -13828,7 +13828,7 @@ export const putPlacementGroup = <ThrowOnError extends boolean = true>(options: 
  *
  * Add a Linode to your placement group. Check out our [example API workflow](https://techdocs.akamai.com/linode-api/reference/create-a-placement-group) to create a placement group and add Linodes.
  *
- * > 📘
+ * >
  * >
  * > Your user needs the `add_linodes` [grant](https://techdocs.akamai.com/linode-api/reference/get-user-grants) and `read-write` [permission](https://techdocs.akamai.com/linode-api/reference/get-user-grants) to the Linodes you want to add to the group. Talk to your local account administrator about grant and permissions management.
  *
@@ -13859,7 +13859,7 @@ export const postGroupAddLinode = <ThrowOnError extends boolean = true>(options:
  *
  * Remove a Linode from your placement group.
  *
- * > 📘
+ * >
  * >
  * > To run this operation, your user needs the `add_linodes` [grant](https://techdocs.akamai.com/linode-api/reference/get-user-grants) and `read-write` [permission](https://techdocs.akamai.com/linode-api/reference/get-user-grants) to the Linodes you want to remove from the group. Talk to your local account administrator about grant and permissions management.
  *
@@ -13890,7 +13890,7 @@ export const postGroupUnassign = <ThrowOnError extends boolean = true>(options: 
  *
  * Returns information about the current user. Use this to see who is acting in applications where more than one token is managed, such as a third-party OAuth application.
  *
- * > 📘
+ * >
  * >
  * > A third-party OAuth application accessing a profile with this operation has full access to all aspects of that profile.
  *
@@ -14347,7 +14347,7 @@ export const getSecurityQuestions = <ThrowOnError extends boolean = true>(option
  *
  * Adds security question responses for your user. You need to use exactly three unique questions. Previous responses are overwritten if answered, or they're reset to `null` if unanswered.
  *
- * > 📘
+ * >
  * >
  * > You need to answer these security questions before you can access the [Create a two factor secret](https://techdocs.akamai.com/linode-api/reference/post-tfa-enable) operation.
  *
@@ -14432,7 +14432,7 @@ export const postAddSshKey = <ThrowOnError extends boolean = true>(options?: Opt
  *
  * Deletes an SSH Key you have access to.
  *
- * > 📘
+ * >
  * >
  * > This operation only deletes a key's association from your profile. It doesn't remove it from any Linode or disk that was deployed with `authorized_keys`. You need to manually delete the key on the Linode or disk.
  *
@@ -14515,7 +14515,7 @@ export const putSshKey = <ThrowOnError extends boolean = true>(options: Options<
  *
  * Disables two-factor authentication (2FA) for your user. Once successful, login attempts from untrusted computers only require a password. Keep 2FA enabled to protect your account.
  *
- * > 📘
+ * >
  * >
  * > You can't disable 2FA on your own profile when 2FA is enforced for the account unless your username is included in [List TFA optional users](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users).
  *
@@ -15014,7 +15014,7 @@ export const getTags = <ThrowOnError extends boolean = true>(options?: Options<G
  *
  * Creates a new tag and lets you optionally add it to specific objects. Tags are labels you can attach to objects in your account. Use them to specify and group attributes of objects that are relevant to you. Currently, you can add a tag to your `linodes`, your `nodebalancers`, your `reserved_ipv4_addresses`, the `domains` for your Linodes, and the `volumes` on your Linodes.
  *
- * > 📘
+ * >
  * >
  * > - This operation can only be accessed by account users with _unrestricted_ access. Talk to your local account administrator about access management.
  * >
@@ -15047,7 +15047,7 @@ export const postTag = <ThrowOnError extends boolean = true>(options?: Options<P
  *
  * Deletes the tag and removes it from all tagged objects and reserved IPs. This doesn't delete the objects or reserved IPs. This operation can only be accessed by account users with _unrestricted_ access. Talk to your local account administrator about access management.
  *
- * > 📘
+ * >
  * >
  * > Tags without any related objects are periodically cleaned up by the system.
  *
@@ -15152,7 +15152,7 @@ export const postVolume = <ThrowOnError extends boolean = true>(options: Options
  * Returns the active Block Storage volume quotas applied to your account. For example, you may have a quota maximum for the number of volumes you can have in a region. The response includes the effective quota limit, which incorporates any custom adjustments configured for your account.
  *
  *
- * > 📘
+ * >
  * >
  * > You can't combine parameters when [filtering](https://techdocs.akamai.com/linode-api/reference/filtering-and-sorting) with this operation. Filter by a single parameter.
  *
@@ -15332,7 +15332,7 @@ export const putVolume = <ThrowOnError extends boolean = true>(options: Options<
  *
  * Attach a Block Storage volume to an existing Linode.
  *
- * > 📘
+ * >
  * >
  * > - The volume and its target Linode need to exist in the same `region`. You can run the [List volumes](https://techdocs.akamai.com/linode-api/reference/get-volumes) and [List Linodes](https://techdocs.akamai.com/linode-api/reference/get-linode-instances) operations and review the `region` for each.
  * >
@@ -15367,7 +15367,7 @@ export const postAttachVolume = <ThrowOnError extends boolean = true>(options: O
  *
  * Target an existing Block Storage volume to create a new one. The resulting volume will be the same size and include the same data. A new volume will incur a charge on your account.
  *
- * > 📘
+ * >
  * >
  * > Only a volume with a `status` of `active` can be cloned. Run the [List volumes](https://techdocs.akamai.com/linode-api/reference/get-volumes) operation to view the `status` of each of your volumes.
  *
@@ -15425,7 +15425,7 @@ export const postDetachVolume = <ThrowOnError extends boolean = true>(options: O
  *
  * Increase the size of an existing Block Storage volume on your account.
  *
- * > 📘
+ * >
  * >
  * > - You can't decrease the size of an existing volume.
  * >
@@ -15499,7 +15499,7 @@ export const getVpcs = <ThrowOnError extends boolean = true>(options?: Options<G
  * - Ranges must be fully aggregated. Overlapping ranges or sub-ranges already contained within a larger prefix are not allowed. For example, you can't provide both `10.0.0.0/8` and `10.1.0.0/24`.
  * - The system automatically sorts the IPv4 ranges using standard Python network sorting logic, the primary sort is by network address, and then by prefix length.
  *
- * > 📘 Forbidden ranges
+ * > Forbidden ranges
  * >
  * > Some specific IP ranges are reserved for internal VPC infrastructure and services such as DNS and route management. These ranges are blocked from being assigned as top-level VPC CIDRs to prevent routing conflicts. You can view these forbidden ranges by checking the `forbidden_ipv4_ranges` field.
  *
@@ -15565,7 +15565,7 @@ export const getVpcsDefaultRanges = <ThrowOnError extends boolean = true>(option
  *
  * If a subnet inside the target VPC uses a NAT Gateway, this operation includes those NAT public IP addresses within the response as part of the `natgateway`.
  *
- * > 📘
+ * >
  * >
  * > If a Linode has several configuration profiles that include a VPC interface, address information for all of them is listed in the response. Since VPCs can use the same address space, you may see duplicate IP addresses.
  *
@@ -15594,7 +15594,7 @@ export const getVpcsIps = <ThrowOnError extends boolean = true>(options?: Option
  *
  * Returns a paginated list of all VPC IPv6 addresses and IPv6 address ranges on your account.
  *
- * > 📘
+ * >
  * >
  * > If a Linode has several configuration profiles that include a VPC interface, address information for all of them is listed in the response. Since VPCs can use the same address space, you may see duplicate IP addresses.
  *
@@ -15833,7 +15833,7 @@ export const postVpcSubnet = <ThrowOnError extends boolean = true>(options: Opti
  *
  * Delete a single VPC subnet. A successful request triggers a `subnet_delete` event.
  *
- * > 📘
+ * >
  * >
  * > You need to delete all network interfaces, managed databases, and NodeBalancers assigned to this subnet before you can delete it.
  * >
