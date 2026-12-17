@@ -16,7 +16,7 @@ function Home() {
             Linode Typescript SDK
           </h1>
           <p className="mt-4 text-base text-fd-muted-foreground sm:text-lg">
-            Unofficial TypeScript packages for building with the Linode API.
+            <u>Unofficial</u> TypeScript packages for building with the Linode API.
           </p>
           <Link
             to="/docs/$"
@@ -42,7 +42,7 @@ function Home() {
           />
           <Card
             title="OpenAPI reference"
-            description="Browse the Linode API profile endpoint."
+            description="Browse the Linode API documentation and try out endpoints in your browser."
             href="/docs/openapi/profile/get-profile"
             className="col-span-full"
           />

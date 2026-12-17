@@ -18,7 +18,10 @@ export const Route = createRootRoute({
         title: 'Linode Typescript SDK',
       },
     ],
-    links: [{ rel: 'stylesheet', href: appCss }],
+    links: [
+      { rel: 'stylesheet', href: appCss },
+      { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+    ],
   }),
   component: RootComponent,
 });
