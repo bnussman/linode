@@ -1,6 +1,6 @@
 import { createGetUrl } from 'fumadocs-core/source';
 
-export const appName = 'Typescript Toolkit for Linode';
+export const appName = 'Linode Typescript SDK';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 

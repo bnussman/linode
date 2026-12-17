@@ -7,7 +7,7 @@ description: Example search queries and their generated API filters.
 
 The contains operator searches for a substring.
 
-```ts
+```ts twoslash
 import { getAPIFilterFromQuery } from '@bnussman/linode-search';
 
 const result = getAPIFilterFromQuery(
@@ -35,7 +35,7 @@ console.log(result);
 
 The equal operator matches an exact value.
 
-```ts
+```ts twoslash
 import { getAPIFilterFromQuery } from '@bnussman/linode-search';
 
 const result = getAPIFilterFromQuery(
@@ -61,7 +61,7 @@ console.log(result);
 
 The not equal operator excludes a value.
 
-```ts
+```ts twoslash
 import { getAPIFilterFromQuery } from '@bnussman/linode-search';
 
 const result = getAPIFilterFromQuery(
@@ -87,7 +87,7 @@ console.log(result);
 
 ## Greater than (`>`)
 
-```ts
+```ts twoslash
 import { getAPIFilterFromQuery } from '@bnussman/linode-search';
 
 const result = getAPIFilterFromQuery(
@@ -113,7 +113,7 @@ console.log(result);
 
 ## Greater than or equal (`>=`)
 
-```ts
+```ts twoslash
 import { getAPIFilterFromQuery } from '@bnussman/linode-search';
 
 const result = getAPIFilterFromQuery(
@@ -139,7 +139,7 @@ console.log(result);
 
 ## Less than (`<`)
 
-```ts
+```ts twoslash
 import { getAPIFilterFromQuery } from '@bnussman/linode-search';
 
 const result = getAPIFilterFromQuery(
@@ -165,7 +165,7 @@ console.log(result);
 
 ## Less than or equal (`<=`)
 
-```ts
+```ts twoslash
 import { getAPIFilterFromQuery } from '@bnussman/linode-search';
 
 const result = getAPIFilterFromQuery(
@@ -193,7 +193,7 @@ console.log(result);
 
 The and operator combines expressions.
 
-```ts
+```ts twoslash
 import { getAPIFilterFromQuery } from '@bnussman/linode-search';
 
 const result = getAPIFilterFromQuery(
@@ -230,7 +230,7 @@ console.log(result);
 
 The or operator matches either expression.
 
-```ts
+```ts twoslash
 import { getAPIFilterFromQuery } from '@bnussman/linode-search';
 
 const result = getAPIFilterFromQuery(
@@ -267,7 +267,7 @@ console.log(result);
 
 When a query has no operator, `searchableFieldsWithoutOperator` defines the fields searched with `+contains`.
 
-```ts
+```ts twoslash
 import { getAPIFilterFromQuery } from '@bnussman/linode-search';
 
 const result = getAPIFilterFromQuery(
@@ -307,7 +307,7 @@ console.log(result);
 
 ### And with or
 
-```ts
+```ts twoslash
 import { getAPIFilterFromQuery } from '@bnussman/linode-search';
 
 const result = getAPIFilterFromQuery(
@@ -351,7 +351,7 @@ console.log(result);
 
 ### Nested and and or
 
-```ts
+```ts twoslash
 import { getAPIFilterFromQuery } from '@bnussman/linode-search';
 
 const result = getAPIFilterFromQuery(
@@ -406,7 +406,7 @@ console.log(result);
 
 An incomplete query returns an empty filter and a `SyntaxError`.
 
-```ts
+```ts twoslash
 import { getAPIFilterFromQuery } from '@bnussman/linode-search';
 
 const result = getAPIFilterFromQuery(

@@ -37,7 +37,7 @@ function renderSnippet(
     '\n  ',
   );
 
-  return `\`\`\`ts
+  return `\`\`\`ts twoslash
 import { getAPIFilterFromQuery } from '@bnussman/linode-search';
 
 const result = getAPIFilterFromQuery(
@@ -86,7 +86,7 @@ export async function generateSearchDocs(): Promise<void> {
     searchableFieldsWithoutOperator: [],
   });
   const usageResult = getAPIFilterFromQuery(
-    'tags: production or region: us-east',
+    'tags: production or region = us-east',
     { searchableFieldsWithoutOperator: [] },
   );
   const equalResult = getAPIFilterFromQuery('label = my-linode', {
@@ -135,6 +135,8 @@ title: Search
 description: Turn human-readable search queries into Linode API filters.
 ---
 
+## Overview
+
 \`@bnussman/linode-search\` parses human-readable search queries into filters accepted by the Linode API v4.
 
 ## Installation
@@ -146,7 +148,7 @@ bun install @bnussman/linode-search
 ## Usage
 
 ${generateSnippet(
-  'tags: production or region: us-east',
+  'tags: production or region = us-mia',
   { searchableFieldsWithoutOperator: [] },
   usageResult,
 )}

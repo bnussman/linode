@@ -1,9 +1,9 @@
 {
   "pages": [
-    "---Packages---",
+    "---[package]Packages---",
     "api",
     "search",
-    "---Documentation---",
+    "---[book]Documentation---",
     "openapi"
   ]
 }

@@ -1,7 +1,26 @@
 import { llms, loader, type LoaderPlugin } from 'fumadocs-core/source';
+import { createElement } from 'react';
 import { openapi } from './openapi';
 import { docs } from './collections';
 import { docsRoute } from './shared';
+
+function createIcon(paths: string[]) {
+  return createElement(
+    'svg',
+    {
+      'aria-hidden': true,
+      fill: 'none',
+      height: 16,
+      stroke: 'currentColor',
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+      strokeWidth: 2,
+      viewBox: '0 0 24 24',
+      width: 16,
+    },
+    ...paths.map((d) => createElement('path', { d })),
+  );
+}
 
 const openapiLabelPlugin: LoaderPlugin = {
   name: 'openapi-label',
@@ -99,6 +118,22 @@ export const source = loader(
   },
   {
     baseUrl: docsRoute,
+    icon: (name) => {
+      switch (name) {
+        case 'package':
+          return createIcon([
+            'M11 21.73a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73V7a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 7v9a2 2 0 0 0 1 1.73z',
+            'M12 22V12',
+            'M3.29 7 12 12l8.71-5',
+            'm7.5 4.27 9 5.15',
+          ]);
+        case 'book':
+          return createIcon([
+            'M4 19.5A2.5 2.5 0 0 1 6.5 17H20',
+            'M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z',
+          ]);
+      }
+    },
     plugins: [openapi.loaderPlugin(), openapiLabelPlugin],
   },
 );
