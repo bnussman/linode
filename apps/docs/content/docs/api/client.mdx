@@ -13,6 +13,50 @@ import { getAccount } from '@bnussman/linode-api';
 const account = await getAccount();
 ```
 
+## Authentication
+
+The `auth` configuration option allows you to easily provide an authentication token to the client.
+
+```ts twoslash
+import { client } from '@bnussman/linode-api';
+
+client.setConfig({
+  auth() {
+    return '<token>';
+  },
+});
+```
+
+## Interceptors
+
+Configure request and response interceptors to modify requests or handle responses globally.
+
+### Request
+
+```ts twoslash
+import { client } from '@bnussman/linode-api';
+
+client.interceptors.request.use((request) => {
+  request.headers.set('Authorization', `Bearer ${localStorage.getItem('token')}`);
+
+  return request;
+});
+```
+
+### Response
+
+```ts twoslash
+import { client } from '@bnussman/linode-api';
+
+client.interceptors.response.use((response) => {
+  if (response.status === 401) {
+    // If the user is not authenticated, redirect them to the OAuth flow
+  }
+
+  return response;
+});
+```
+
 ## Reference
 
 <include>../../../src/components/api-client-reference.mdx</include>
