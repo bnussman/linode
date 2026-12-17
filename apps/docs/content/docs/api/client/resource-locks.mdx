@@ -1,0 +1,140 @@
+---
+title: Resource Locks
+description: API client functions for Resource Locks.
+---
+
+### `getResourceLock`
+
+Get a resource lock
+
+__Beta__ Returns a specific resource lock. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getResourceLock } from "@bnussman/linode-api";
+
+const data = await getResourceLock({
+  path: {
+    resourceLockId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getResourceLocks`
+
+List resource locks
+
+__Beta__ Returns all available locks and information on the resources they protect. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getResourceLocks } from "@bnussman/linode-api";
+
+const data = await getResourceLocks();
+
+console.log(data);
+```
+
+
+### `postResourceLock`
+
+Create a resource lock
+
+__Beta__ Create a lock for a resource, to help prevent you from inadvertently deleting it or modifying some aspects of it. You can apply a lock to a single resource, or to a resource and all of its sub-resources. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+Once a resource has a lock, that resource (and its sub-resources, if applicable) can't be deleted, regardless of your user permission. You can unlock a resource by running the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation for the specific lock.
+
+> There's a tutorial
+>
+> We offer an example API [workflow](https://techdocs.akamai.com/linode-api/reference/create-a-resource-lock-for-a-linode) you can follow to set up a resource lock on a Linode.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postResourceLock } from "@bnussman/linode-api";
+
+const data = await postResourceLock({
+  body: {
+    entity_id: 1,
+    entity_type: "linode",
+    lock_type: "cannot_delete"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteResourceLock`
+
+Delete a resource lock
+
+__Beta__ Delete a specific resource lock. Once deleted, the resource it was assigned to is unlocked, and that resource can be deleted. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+>
+>
+> For specific delete instructions and requirements, see the relevant resource's delete operation documentation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteResourceLock } from "@bnussman/linode-api";
+
+const data = await deleteResourceLock({
+  path: {
+    resourceLockId: 1
+  }
+});
+
+console.log(data);
+```
+

@@ -1,0 +1,1033 @@
+---
+title: Profile
+description: API client functions for Profile.
+---
+
+### `getDevices`
+
+List trusted devices
+
+Returns a paginated list of active trusted devices for your user. Browsers with an active Remember Me Session are logged into your account until the session expires or is revoked.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_profile_devices`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getDevices } from "@bnussman/linode-api";
+
+const data = await getDevices();
+
+console.log(data);
+```
+
+
+### `getPersonalAccessToken`
+
+Get a personal access token
+
+Returns a single personal access token.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_profile_pat`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getPersonalAccessToken } from "@bnussman/linode-api";
+
+const data = await getPersonalAccessToken({
+  path: {
+    tokenId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getPersonalAccessTokens`
+
+List personal access tokens
+
+Returns a paginated list of personal access tokens currently active for your user.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_profile_pats`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getPersonalAccessTokens } from "@bnussman/linode-api";
+
+const data = await getPersonalAccessTokens();
+
+console.log(data);
+```
+
+
+### `getProfile`
+
+Get a profile
+
+Returns information about the current user. Use this to see who is acting in applications where more than one token is managed, such as a third-party OAuth application.
+
+>
+>
+> A third-party OAuth application accessing a profile with this operation has full access to all aspects of that profile.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_profile`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getProfile } from "@bnussman/linode-api";
+
+const data = await getProfile();
+
+console.log(data);
+```
+
+
+### `getProfileApp`
+
+Get an authorized app
+
+Returns information about a single app you've authorized to access your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_profile_app`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getProfileApp } from "@bnussman/linode-api";
+
+const data = await getProfileApp({
+  path: {
+    appId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getProfileApps`
+
+List authorized apps
+
+This is a collection of OAuth apps that you've given access to your account, and includes the level of access granted.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_profile_apps`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getProfileApps } from "@bnussman/linode-api";
+
+const data = await getProfileApps();
+
+console.log(data);
+```
+
+
+### `getProfileGrants`
+
+List grants
+
+This returns a GrantsResponse describing what the acting User has been granted access to.  For unrestricted users, this will return a  204 and no body because unrestricted users have access to everything without grants.  This will not return information about entities you do not have access to.  This operation is useful when writing third-party OAuth applications to see what options you should present to the acting User.
+
+For example, if they do not have `global.add_linodes`, you might not display a button to deploy a new Linode.
+
+Any client may run this operation; no OAuth scopes are required.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_profile_grants`
+
+
+
+```ts twoslash
+import { getProfileGrants } from "@bnussman/linode-api";
+
+const data = await getProfileGrants();
+
+console.log(data);
+```
+
+
+### `getProfileLogin`
+
+Get a profile's login
+
+Returns a login object displaying information about a successful account login from this user.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_profile_login`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getProfileLogin } from "@bnussman/linode-api";
+
+const data = await getProfileLogin({
+  path: {
+    loginId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getProfileLogins`
+
+List logins
+
+Returns a collection of successful account logins from this user during the last 90 days.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_profile_logins`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getProfileLogins } from "@bnussman/linode-api";
+
+const data = await getProfileLogins();
+
+console.log(data);
+```
+
+
+### `getSecurityQuestions`
+
+List security questions
+
+Returns a collection of security questions and their responses, if any, for your User Profile.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_profile_security_questions`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getSecurityQuestions } from "@bnussman/linode-api";
+
+const data = await getSecurityQuestions();
+
+console.log(data);
+```
+
+
+### `getSshKey`
+
+Get an SSH key
+
+Returns a single SSH Key object identified by `id` that you have access to view.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_profile_ssh_key`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getSshKey } from "@bnussman/linode-api";
+
+const data = await getSshKey({
+  path: {
+    sshKeyId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getSshKeys`
+
+List SSH keys
+
+Returns a collection of SSH Keys you've added to your Profile.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_profile_ssh_keys`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getSshKeys } from "@bnussman/linode-api";
+
+const data = await getSshKeys();
+
+console.log(data);
+```
+
+
+### `getTrustedDevice`
+
+Get a trusted device
+
+Returns a single active trusted device for your user.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_profile_device`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getTrustedDevice } from "@bnussman/linode-api";
+
+const data = await getTrustedDevice({
+  path: {
+    deviceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getUserPreferences`
+
+Get user OAuth preferences
+
+View a list of user preferences tied to the OAuth client that generated the token making the request. The user preferences endpoints allow consumers of the API to store arbitrary JSON data, such as a user's font size preference or preferred display name. User preferences are available for each OAuth client registered to your account, and as such an account can have multiple user preferences.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_user_preferences`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+
+
+```ts twoslash
+import { getUserPreferences } from "@bnussman/linode-api";
+
+const data = await getUserPreferences();
+
+console.log(data);
+```
+
+
+### `postAddSshKey`
+
+Add an SSH key
+
+Adds an SSH Key to your Account profile.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_profile_ssh_key`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postAddSshKey } from "@bnussman/linode-api";
+
+const data = await postAddSshKey();
+
+console.log(data);
+```
+
+
+### `postPersonalAccessToken`
+
+Create a personal access token
+
+Creates a personal access token for your User. The raw token will be returned in the response, but will never be returned again afterward so be sure to take note of it. You may create a token with _at most_ the scopes of your current token. The created token will be able to access your account until the given expiry, or until it's revoked.
+
+__Parent and child accounts__
+
+In the context of the [parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) feature, delegate users can't use personal access tokens on child accounts. You need to [create a delegate user token](https://techdocs.akamai.com/linode-api/reference/post-iam-delegation-profile-child-account-token) instead.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_profile_pat`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postPersonalAccessToken } from "@bnussman/linode-api";
+
+const data = await postPersonalAccessToken({
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `postProfilePhoneNumber`
+
+Send a phone number verification code
+
+Send a one-time verification code via SMS message to the submitted phone number. Providing your phone number helps ensure you can securely access your Account in case other ways to connect are lost. Your phone number is only used to verify your identity by sending an SMS message. Standard carrier messaging fees may apply.
+
+- By accessing this operation you are opting in to receive SMS messages. You can opt out of SMS messages by running the [Delete a phone number](https://techdocs.akamai.com/linode-api/reference/delete-profile-phone-number) operation after your phone number is verified.
+
+- Verification codes are valid for 10 minutes after they are sent.
+
+- Subsequent requests made prior to code expiration result in sending the same code.
+
+Once a verification code is received, verify your phone number with the [Verify a phone number](https://techdocs.akamai.com/linode-api/reference/post-profile-phone-number-verify) operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `send_profile_phone_number_verification_code`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postProfilePhoneNumber } from "@bnussman/linode-api";
+
+const data = await postProfilePhoneNumber({
+  body: {
+    iso_code: "example",
+    phone_number: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postProfilePhoneNumberVerify`
+
+Verify a phone number
+
+Verify a phone number by confirming the one-time code received via SMS message after running the [Send a phone number verification code](https://techdocs.akamai.com/linode-api/reference/post-profile-phone-number) operation.
+
+- Verification codes are valid for 10 minutes after they are sent.
+
+- Only the same User that made the verification code request can use that code with this operation.
+
+Once completed, the verified phone number is assigned to the User making the request. To change the verified phone number for a User, first run the [Delete a phone number](https://techdocs.akamai.com/linode-api/reference/delete-profile-phone-number) operation, then begin the verification process again with the [Send a phone number verification code](https://techdocs.akamai.com/linode-api/reference/post-profile-phone-number) operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `verify_profile_phone_number`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postProfilePhoneNumberVerify } from "@bnussman/linode-api";
+
+const data = await postProfilePhoneNumberVerify({
+  body: {
+    otp_code: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postSecurityQuestions`
+
+Answer security questions
+
+Adds security question responses for your user. You need to use exactly three unique questions. Previous responses are overwritten if answered, or they're reset to `null` if unanswered.
+
+>
+>
+> You need to answer these security questions before you can access the [Create a two factor secret](https://techdocs.akamai.com/linode-api/reference/post-tfa-enable) operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `answer_profile_security_questions`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+
+
+```ts twoslash
+import { postSecurityQuestions } from "@bnussman/linode-api";
+
+const data = await postSecurityQuestions();
+
+console.log(data);
+```
+
+
+### `postTfaConfirm`
+
+Enable two-factor authentication
+
+Confirms that you can successfully generate one-time codes. Once confirmed, 2FA is enabled on your account. Login attempts from untrusted computers will be required to provide a one-time code before they are successful.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `enable_profile_tfa`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postTfaConfirm } from "@bnussman/linode-api";
+
+const data = await postTfaConfirm({
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `postTfaDisable`
+
+Disable two-factor authentication
+
+Disables two-factor authentication (2FA) for your user. Once successful, login attempts from untrusted computers only require a password. Keep 2FA enabled to protect your account.
+
+>
+>
+> You can't disable 2FA on your own profile when 2FA is enforced for the account unless your username is included in [List TFA optional users](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `disable_profile_tfa`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postTfaDisable } from "@bnussman/linode-api";
+
+const data = await postTfaDisable();
+
+console.log(data);
+```
+
+
+### `postTfaEnable`
+
+Generate a secret key for two-factor authentication
+
+Generates a secret key for your user. To enable two-factor authentication (2FA), enter this secret into your third-party authenticator application. To complete the 2FA setup, use the [Enable two-factor authentication](https://techdocs.akamai.com/linode-api/reference/post-tfa-confirm) operation to enter a one-time passcode (OTP) from your authenticator app. Once enabled, logins from untrusted computers are required to provide an OTP before they are successful.
+
+Run the [Answer security questions](https://techdocs.akamai.com/linode-api/reference/post-security-questions) operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_profile_tfa_secret`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postTfaEnable } from "@bnussman/linode-api";
+
+const data = await postTfaEnable();
+
+console.log(data);
+```
+
+
+### `putPersonalAccessToken`
+
+Update a personal access token
+
+Updates a Personal Access Token.
+
+__Parent and child accounts__
+
+In the context of the [parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) feature, delegate users can't use personal access tokens on child accounts. You need to [create a delegate user token](https://techdocs.akamai.com/linode-api/reference/post-iam-delegation-profile-child-account-token) instead.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_profile_pat`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putPersonalAccessToken } from "@bnussman/linode-api";
+
+const data = await putPersonalAccessToken({
+  path: {
+    tokenId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putProfile`
+
+Update a profile
+
+Update information in your profile.
+
+__Parent and child accounts__
+
+In the context of the [parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) feature, delegate users on a child account can't change their email address.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_profile`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putProfile } from "@bnussman/linode-api";
+
+const data = await putProfile({
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putSshKey`
+
+Update an SSH key
+
+Updates an SSH Key. Only SSH key labels can be updated.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_profile_ssh_key`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putSshKey } from "@bnussman/linode-api";
+
+const data = await putSshKey({
+  path: {
+    sshKeyId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putUserPreferences`
+
+Update a user's OAuth preferences
+
+Updates a user's preferences. These preferences are tied to the OAuth client that generated the token making the request. The user preferences endpoints allow consumers of the API to store arbitrary JSON data, such as a user's font size preference or preferred display name. An account may have multiple preferences. Preferences, and the pertaining request body, may contain any arbitrary JSON data that the user would like to store.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_user_preferences`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+
+
+```ts twoslash
+import { putUserPreferences } from "@bnussman/linode-api";
+
+const data = await putUserPreferences({
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `deletePersonalAccessToken`
+
+Revoke a personal access token
+
+Revokes a personal access token. The token will be invalidated immediately, and requests using that token will fail with a 401. It is possible to revoke access to the token making the request to revoke a token, but keep in mind that doing so could lose you access to the api and require you to create a new token through some other means.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_profile_pat`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deletePersonalAccessToken } from "@bnussman/linode-api";
+
+const data = await deletePersonalAccessToken({
+  path: {
+    tokenId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteProfileApp`
+
+Revoke app access
+
+Expires this app token. This token can no longer be used to access your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `revoke_profile_app`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteProfileApp } from "@bnussman/linode-api";
+
+const data = await deleteProfileApp({
+  path: {
+    appId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteProfilePhoneNumber`
+
+Delete a phone number
+
+Delete the verified phone number for the User making this request.
+
+Use this operation to opt out of SMS messages for the requesting User after a phone number has been verified with the [Verify a phone number](https://techdocs.akamai.com/linode-api/reference/post-profile-phone-number-verify) operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_profile_phone_number`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteProfilePhoneNumber } from "@bnussman/linode-api";
+
+const data = await deleteProfilePhoneNumber();
+
+console.log(data);
+```
+
+
+### `deleteSshKey`
+
+Delete an SSH key
+
+Deletes an SSH Key you have access to.
+
+>
+>
+> This operation only deletes a key's association from your profile. It doesn't remove it from any Linode or disk that was deployed with `authorized_keys`. You need to manually delete the key on the Linode or disk.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_profile_ssh_key`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteSshKey } from "@bnussman/linode-api";
+
+const data = await deleteSshKey({
+  path: {
+    sshKeyId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteTrustedDevice`
+
+Revoke a trusted device
+
+Revoke an active trusted device for your user.  Once a trusted device is revoked, this device will have to log in again before accessing your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `revoke_profile_device`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteTrustedDevice } from "@bnussman/linode-api";
+
+const data = await deleteTrustedDevice({
+  path: {
+    deviceId: 1
+  }
+});
+
+console.log(data);
+```
+

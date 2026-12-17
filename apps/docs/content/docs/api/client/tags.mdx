@@ -1,0 +1,138 @@
+---
+title: Tags
+description: API client functions for Tags.
+---
+
+### `getTaggedObjects`
+
+List tagged objects
+
+Returns a paginated list of all objects you've tagged with the specified tag. The response includes a mixed collection of all object types. This operation can only be accessed by account users with _unrestricted_ access. Talk to your local account administrator about access management.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getTaggedObjects } from "@bnussman/linode-api";
+
+const data = await getTaggedObjects({
+  path: {
+    tagLabel: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getTags`
+
+List tags
+
+Returns a paginated list of tags you've [created](https://techdocs.akamai.com/linode-api/reference/post-tag) on your account. This operation can only be accessed by account users with _unrestricted_ access. Talk to your local account administrator about access management.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getTags } from "@bnussman/linode-api";
+
+const data = await getTags();
+
+console.log(data);
+```
+
+
+### `postTag`
+
+Create a tag
+
+Creates a new tag and lets you optionally add it to specific objects. Tags are labels you can attach to objects in your account. Use them to specify and group attributes of objects that are relevant to you. Currently, you can add a tag to your `linodes`, your `nodebalancers`, your `reserved_ipv4_addresses`, the `domains` for your Linodes, and the `volumes` on your Linodes.
+
+>
+>
+> - This operation can only be accessed by account users with _unrestricted_ access. Talk to your local account administrator about access management.
+>
+> - If you don't add a tag to a supported object with this operation, you can use that object's update operation to later add the tag you created.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postTag } from "@bnussman/linode-api";
+
+const data = await postTag({
+  body: {
+    label: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteTag`
+
+Delete a tag
+
+Deletes the tag and removes it from all tagged objects and reserved IPs. This doesn't delete the objects or reserved IPs. This operation can only be accessed by account users with _unrestricted_ access. Talk to your local account administrator about access management.
+
+>
+>
+> Tags without any related objects are periodically cleaned up by the system.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteTag } from "@bnussman/linode-api";
+
+const data = await deleteTag({
+  path: {
+    tagLabel: "example"
+  }
+});
+
+console.log(data);
+```
+

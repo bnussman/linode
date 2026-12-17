@@ -1,0 +1,830 @@
+---
+title: Managed
+description: API client functions for Managed.
+---
+
+### `getManagedContact`
+
+Get a managed contact
+
+Returns a single managed contact.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getManagedContact } from "@bnussman/linode-api";
+
+const data = await getManagedContact({
+  path: {
+    contactId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getManagedContacts`
+
+List managed contacts
+
+Returns a paginated list of managed contacts on your account.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getManagedContacts } from "@bnussman/linode-api";
+
+const data = await getManagedContacts();
+
+console.log(data);
+```
+
+
+### `getManagedCredential`
+
+Get a managed credential
+
+Returns a single Managed Credential.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getManagedCredential } from "@bnussman/linode-api";
+
+const data = await getManagedCredential({
+  path: {
+    credentialId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getManagedCredentials`
+
+List managed credentials
+
+Returns a paginated list of managed credentials on your account.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getManagedCredentials } from "@bnussman/linode-api";
+
+const data = await getManagedCredentials();
+
+console.log(data);
+```
+
+
+### `getManagedIssue`
+
+Get a managed issue
+
+Returns a single issue affecting one of your service monitors.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getManagedIssue } from "@bnussman/linode-api";
+
+const data = await getManagedIssue({
+  path: {
+    issueId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getManagedIssues`
+
+List managed issues
+
+Returns a paginated list of recent and ongoing issues detected on your service monitors.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getManagedIssues } from "@bnussman/linode-api";
+
+const data = await getManagedIssues();
+
+console.log(data);
+```
+
+
+### `getManagedLinodeSetting`
+
+Get a Linode's managed settings
+
+Returns the managed settings for a single Linode.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getManagedLinodeSetting } from "@bnussman/linode-api";
+
+const data = await getManagedLinodeSetting({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getManagedLinodeSettings`
+
+List managed Linode settings
+
+Returns a paginated list of managed settings for your Linodes (one entry per Linode).
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getManagedLinodeSettings } from "@bnussman/linode-api";
+
+const data = await getManagedLinodeSettings();
+
+console.log(data);
+```
+
+
+### `getManagedService`
+
+Get a managed service monitor
+
+Returns the configuration settings for a single service monitor. To learn more about service monitors, see [Create and edit service monitors for Linode Managed](https://techdocs.akamai.com/cloud-computing/docs/create-and-edit-service-monitors-for-linode-managed).
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getManagedService } from "@bnussman/linode-api";
+
+const data = await getManagedService({
+  path: {
+    serviceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getManagedServices`
+
+List managed services
+
+Returns a paginated list of service monitors on your account. These are the services on your Linodes monitored by Linode Managed.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getManagedServices } from "@bnussman/linode-api";
+
+const data = await getManagedServices();
+
+console.log(data);
+```
+
+
+### `getManagedSshKey`
+
+Get a managed SSH key
+
+Returns the unique SSH public key assigned to Linode Managed on your account. If you [add this public key](https://techdocs.akamai.com/cloud-computing/docs/configure-ssh-access-for-linode-managed) to a Linode on your account, Akamai Support can securely access that Linode to help resolve any issues.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getManagedSshKey } from "@bnussman/linode-api";
+
+const data = await getManagedSshKey();
+
+console.log(data);
+```
+
+
+### `getManagedStats`
+
+List managed stats
+
+Returns a list of metrics for the Linodes on your account in arrays of coordinates (_x_-axis and _y_-axis data points). You can use these data points to plot your own graph visualizations. These metrics reflect the last 24 hours of combined usage across all managed Linodes on your account, giving you a high-level snapshot of data for the following:
+
+- CPU
+- Disk I/O
+- Swap usage
+- Network in
+- Network out
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getManagedStats } from "@bnussman/linode-api";
+
+const data = await getManagedStats();
+
+console.log(data);
+```
+
+
+### `postDisableManagedService`
+
+Disable a managed service monitor
+
+Temporarily disables monitoring of a service on a managed Linode. To learn more about service monitors, see [Create and edit service monitors for Linode Managed](https://techdocs.akamai.com/cloud-computing/docs/create-and-edit-service-monitors-for-linode-managed).
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postDisableManagedService } from "@bnussman/linode-api";
+
+const data = await postDisableManagedService({
+  path: {
+    serviceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postEnableManagedService`
+
+Enable a managed service monitor
+
+Enables monitoring of a service on a managed Linode. To learn more about service monitors, see [Create and edit service monitors for Linode Managed](https://techdocs.akamai.com/cloud-computing/docs/create-and-edit-service-monitors-for-linode-managed).
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postEnableManagedService } from "@bnussman/linode-api";
+
+const data = await postEnableManagedService({
+  path: {
+    serviceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postManagedContact`
+
+Create a managed contact
+
+Creates a managed contact. When investigating or resolving an issue with a service monitor, Akamai Support may reach out to this contact.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postManagedContact } from "@bnussman/linode-api";
+
+const data = await postManagedContact();
+
+console.log(data);
+```
+
+
+### `postManagedCredential`
+
+Create a managed credential
+
+Creates a managed credential to store usernames and passwords for applications running on your Linode. Akamai Support can use these credentials to access your applications when investigating or resolving issues.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postManagedCredential } from "@bnussman/linode-api";
+
+const data = await postManagedCredential({
+  body: {
+    label: "example",
+    password: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postManagedCredentialRevoke`
+
+Delete a managed credential
+
+Deletes a managed credential.  Akamai Support will no longer have access to this credential when investigating or resolving issues.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postManagedCredentialRevoke } from "@bnussman/linode-api";
+
+const data = await postManagedCredentialRevoke({
+  path: {
+    credentialId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postManagedCredentialUsernamePassword`
+
+Update a managed credential's username and password
+
+Updates the username and password for a managed credential.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postManagedCredentialUsernamePassword } from "@bnussman/linode-api";
+
+const data = await postManagedCredentialUsernamePassword({
+  path: {
+    credentialId: 1
+  },
+  body: {
+    password: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postManagedService`
+
+Create a managed service
+
+Creates a service monitor. Linode Managed monitors this service and alerts Akamai Support when issues are detected. To learn more about service monitors, see [Create and edit service monitors for Linode Managed](https://techdocs.akamai.com/cloud-computing/docs/create-and-edit-service-monitors-for-linode-managed).
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postManagedService } from "@bnussman/linode-api";
+
+const data = await postManagedService();
+
+console.log(data);
+```
+
+
+### `putManagedContact`
+
+Update a managed contact
+
+Updates information for a managed contact.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putManagedContact } from "@bnussman/linode-api";
+
+const data = await putManagedContact({
+  path: {
+    contactId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putManagedCredential`
+
+Update a managed credential
+
+Updates the label of a Managed Credential. This operation does not update the username and password for a Managed Credential. To do this, run the [Update a managed credential's username and password](https://techdocs.akamai.com/linode-api/reference/post-managed-credential-username-password)) operation instead. This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putManagedCredential } from "@bnussman/linode-api";
+
+const data = await putManagedCredential({
+  path: {
+    credentialId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putManagedLinodeSetting`
+
+Update a Linode's managed settings
+
+Updates the managed settings for a Linode.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putManagedLinodeSetting } from "@bnussman/linode-api";
+
+const data = await putManagedLinodeSetting({
+  path: {
+    linodeId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putManagedService`
+
+Update a managed service monitor
+
+Updates a service monitor's configuration settings.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putManagedService } from "@bnussman/linode-api";
+
+const data = await putManagedService({
+  path: {
+    serviceId: 1
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `deleteManagedContact`
+
+Delete a managed contact
+
+Deletes a managed contact.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteManagedContact } from "@bnussman/linode-api";
+
+const data = await deleteManagedContact({
+  path: {
+    contactId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteManagedService`
+
+Delete a managed service monitor
+
+Deletes a service monitor, so that the service is no longer monitored by Linode Managed.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteManagedService } from "@bnussman/linode-api";
+
+const data = await deleteManagedService({
+  path: {
+    serviceId: 1
+  }
+});
+
+console.log(data);
+```
+

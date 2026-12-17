@@ -1,0 +1,1035 @@
+---
+title: Kubernetes
+description: API client functions for Kubernetes.
+---
+
+### `getLkeCluster`
+
+Get a Kubernetes cluster
+
+Get a specific Cluster by ID.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLkeCluster } from "@bnussman/linode-api";
+
+const data = await getLkeCluster({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLkeClusterAcl`
+
+Get the control plane access control list
+
+Get a specific cluster's control plane access control List.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLkeClusterAcl } from "@bnussman/linode-api";
+
+const data = await getLkeClusterAcl({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLkeClusterApiEndpoints`
+
+List Kubernetes API endpoints
+
+List the Kubernetes API server endpoints for this cluster. Please note that it often takes 2-5 minutes before the endpoint is ready after first [creating a new cluster](https://techdocs.akamai.com/linode-api/reference/post-lke-cluster).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLkeClusterApiEndpoints } from "@bnussman/linode-api";
+
+const data = await getLkeClusterApiEndpoints({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLkeClusterDashboard`
+
+Get a Kubernetes cluster dashboard URL
+
+__Deprecated__ This operation has been deprecated. It previously returned the URL for the [Kubernetes Dashboard](https://github.com/kubernetes/dashboard) installed on your cluster, which enabled performance of administrative tasks through a web interface. See [Using the Kubernetes Dashboard on LKE](https://www.linode.com/docs/guides/using-the-kubernetes-dashboard-on-lke/).
+
+> LKE’s Kubernetes Dashboard has been decommissioned
+>
+> Following the upstream archival of the Kubernetes Dashboard project, Akamai Cloud decommissioned the LKE-hosted Kubernetes Dashboard. This change occurred in May 2026. The Kubernetes Dashboard is no longer available for existing LKE clusters and can't deploy to new clusters.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLkeClusterDashboard } from "@bnussman/linode-api";
+
+const data = await getLkeClusterDashboard({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLkeClusterKubeconfig`
+
+Get a Kubeconfig
+
+Get the Kubeconfig file for a Cluster. Please note that it often takes 2-5 minutes before the Kubeconfig file is ready after first [creating a new cluster](https://techdocs.akamai.com/linode-api/reference/post-lke-cluster).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLkeClusterKubeconfig } from "@bnussman/linode-api";
+
+const data = await getLkeClusterKubeconfig({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLkeClusterNode`
+
+Get a node
+
+Returns the values for a specified node object.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLkeClusterNode } from "@bnussman/linode-api";
+
+const data = await getLkeClusterNode({
+  path: {
+    clusterId: 1,
+    nodeId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLkeClusterPools`
+
+List node pools
+
+Returns all active node pools on a Kubernetes cluster.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLkeClusterPools } from "@bnussman/linode-api";
+
+const data = await getLkeClusterPools({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLkeClusters`
+
+List Kubernetes clusters
+
+Lists current Kubernetes clusters available on your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLkeClusters } from "@bnussman/linode-api";
+
+const data = await getLkeClusters();
+
+console.log(data);
+```
+
+
+### `getLkeNodePool`
+
+Get a node pool
+
+Get a specific node pool.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLkeNodePool } from "@bnussman/linode-api";
+
+const data = await getLkeNodePool({
+  path: {
+    clusterId: 1,
+    poolId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLkeTiersVersion`
+
+Get an LKE Kubernetes version (any tier)
+
+View an LKE Kubernetes version available for deployment to a Kubernetes cluster (any tier)
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLkeTiersVersion } from "@bnussman/linode-api";
+
+const data = await getLkeTiersVersion({
+  path: {
+    tier: "enterprise",
+    version: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLkeTiersVersions`
+
+List LKE Kubernetes versions (any tier)
+
+List LKE Kubernetes versions available for deployment to a Kubernetes cluster (any tier).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLkeTiersVersions } from "@bnussman/linode-api";
+
+const data = await getLkeTiersVersions({
+  path: {
+    tier: "enterprise"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLkeTypes`
+
+List Kubernetes types
+
+Returns Kubernetes types and prices, including any region-specific rates.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLkeTypes } from "@bnussman/linode-api";
+
+const data = await getLkeTypes();
+
+console.log(data);
+```
+
+
+### `getLkeVersion`
+
+Get an LKE Kubernetes version (non-enterprise)
+
+View an LKE Kubernetes version available for deployment to a standard tier Kubernetes cluster.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLkeVersion } from "@bnussman/linode-api";
+
+const data = await getLkeVersion({
+  path: {
+    version: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getLkeVersions`
+
+List LKE Kubernetes versions (non-enterprise)
+
+List LKE Kubernetes versions available for deployment to a standard-tier Kubernetes cluster.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getLkeVersions } from "@bnussman/linode-api";
+
+const data = await getLkeVersions();
+
+console.log(data);
+```
+
+
+### `postLkeCluster`
+
+Create a Kubernetes cluster
+
+Creates a Kubernetes cluster. The Kubernetes cluster will be created asynchronously. You can use the events system to determine when the Kubernetes cluster is ready to use. Please note that it often takes 2-5 minutes before the [Kubernetes API endpoints](https://techdocs.akamai.com/linode-api/reference/get-lke-cluster-api-endpoints) and the [Kubeconfig file](https://techdocs.akamai.com/linode-api/reference/get-lke-cluster-kubeconfig) for the new cluster are ready.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `account_lkecluster_creator`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postLkeCluster } from "@bnussman/linode-api";
+
+const data = await postLkeCluster({
+  body: {
+    k8s_version: "example",
+    label: "example",
+    node_pools: [],
+    region: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postLkeClusterNodeRecycle`
+
+Recycle a node
+
+Recycles an individual Node in the designated Kubernetes Cluster. The Node will be deleted and replaced with a new Linode, which may take a few minutes. Replacement Nodes are installed with the latest available patch for the Cluster's Kubernetes Version.
+
+__Any local storage on deleted Linodes (such as `hostPath` and `emptyDir` volumes, or `local` PersistentVolumes) will be erased.__
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postLkeClusterNodeRecycle } from "@bnussman/linode-api";
+
+const data = await postLkeClusterNodeRecycle({
+  path: {
+    clusterId: 1,
+    nodeId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postLkeClusterPoolRecycle`
+
+Recycle a node pool
+
+Recycles a node pool for the designated Kubernetes cluster. All Linodes within the node pool will be deleted and replaced with new Linodes on a rolling basis, which may take several minutes. Replacement nodes are installed with the latest available patch for the cluster's Kubernetes version.
+
+__Any local storage on deleted Linodes (such as `hostPath` and `emptyDir` volumes, or `local` PersistentVolumes) will be erased.__
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postLkeClusterPoolRecycle } from "@bnussman/linode-api";
+
+const data = await postLkeClusterPoolRecycle({
+  path: {
+    clusterId: 1,
+    poolId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postLkeClusterPools`
+
+Create a node pool
+
+Creates a new node pool for the designated Kubernetes cluster.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postLkeClusterPools } from "@bnussman/linode-api";
+
+const data = await postLkeClusterPools({
+  path: {
+    clusterId: 1
+  },
+  body: {
+    count: 1,
+    type: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postLkeClusterRecycle`
+
+Recycle cluster nodes
+
+Recycles all nodes in all pools of a designated Kubernetes Cluster. All Linodes within the Cluster will be deleted and replaced with new Linodes on a rolling basis, which may take several minutes. Replacement Nodes are installed with the latest available patch version for the Cluster's current Kubernetes minor release.
+
+__Any local storage on deleted Linodes (such as `hostPath` and `emptyDir` volumes, or `local` PersistentVolumes) will be erased.__
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postLkeClusterRecycle } from "@bnussman/linode-api";
+
+const data = await postLkeClusterRecycle({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postLkeClusterRegenerate`
+
+Regenerate a Kubernetes cluster
+
+Regenerate the Kubeconfig file and/or the service account token for a Cluster.
+
+This is a helper operation that allows performing both the [Delete a Kubeconfig](https://techdocs.akamai.com/linode-api/reference/delete-lke-cluster-kubeconfig) and the [Delete a service token](https://techdocs.akamai.com/linode-api/reference/delete-lke-service-token) operations with a single request.
+
+When using this operation, at least one of `kubeconfig` or `servicetoken` is required.
+
+>
+>
+> When regenerating a service account token, the cluster's control plane components and Linode CSI drivers are also restarted and configured with the new token. High availability clusters shouldn't experience any disruption, while standard clusters may experience brief control plane downtime while components are restarted.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postLkeClusterRegenerate } from "@bnussman/linode-api";
+
+const data = await postLkeClusterRegenerate({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `putLkeCluster`
+
+Update a Kubernetes cluster
+
+Updates a Kubernetes cluster.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putLkeCluster } from "@bnussman/linode-api";
+
+const data = await putLkeCluster({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `putLkeClusterAcl`
+
+Update the control plane access control list
+
+Updates a specific cluster's control plane access control list.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putLkeClusterAcl } from "@bnussman/linode-api";
+
+const data = await putLkeClusterAcl({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `putLkeNodePool`
+
+Update a node pool
+
+Updates a node pool's count, labels, taints, and autoscaler configuration.
+
+Linodes are created or deleted to match changes to the node pool's count.
+
+Specifying labels or taints on update overwrites any previous values, and updates existing nodes with the new values without a recycle.
+
+__Any local storage on deleted Linodes (such as `hostPath` and `emptyDir` volumes, or `local` PersistentVolumes) will be erased.__
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putLkeNodePool } from "@bnussman/linode-api";
+
+const data = await putLkeNodePool({
+  path: {
+    clusterId: 1,
+    poolId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLkeCluster`
+
+Delete a Kubernetes cluster
+
+Deletes a cluster from your account.
+
+>
+>
+> Deleting a cluster is a destructive action and can't be undone.
+
+When a cluster is deleted, all supporting Kubernetes services are removed from your account along with all Linodes in your cluster's node pools. You must have `read_write` permission to the cluster to initiate deletion.
+
+Some additional services associated with your cluster remain active on your account. These services include NodeBalancers and Block Storage volumes. To avoid further charges, delete these services manually through Cloud Manager, the Linode CLI, or the Linode API.
+
+Account administrators can configure a resource lock with the [Create a resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) operation to prevent a cluster from being deleted. They can also remove the lock with the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLkeCluster } from "@bnussman/linode-api";
+
+const data = await deleteLkeCluster({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLkeClusterAcl`
+
+Delete the control plane access control list
+
+Disables control plane access controls and deletes all rules. It has the same effect as calling `PUT` with an ACL JSON map value of `&#123;"enabled": false&#125;`.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLkeClusterAcl } from "@bnussman/linode-api";
+
+const data = await deleteLkeClusterAcl({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLkeClusterKubeconfig`
+
+Delete a Kubeconfig
+
+Delete and regenerate the Kubeconfig file for a Cluster.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLkeClusterKubeconfig } from "@bnussman/linode-api";
+
+const data = await deleteLkeClusterKubeconfig({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLkeClusterNode`
+
+Delete a node
+
+Deletes a specific node from a node pool.
+
+__Deleting a Node is a destructive action and cannot be undone.__
+
+Deleting a node reduces the size of the node pool it belongs to.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLkeClusterNode } from "@bnussman/linode-api";
+
+const data = await deleteLkeClusterNode({
+  path: {
+    clusterId: 1,
+    nodeId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLkeNodePool`
+
+Delete a node pool
+
+Delete a specific node pool from a Kubernetes cluster.
+
+__Deleting a node pool is a destructive action and can't be undone.__
+
+Deleting a node pool deletes all Linodes within that pool.
+
+Account administrators can configure a resource lock with the [Create a resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) operation to prevent a node pool from being deleted. They can also remove the lock with the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLkeNodePool } from "@bnussman/linode-api";
+
+const data = await deleteLkeNodePool({
+  path: {
+    clusterId: 1,
+    poolId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLkeServiceToken`
+
+Delete a service token
+
+Delete and regenerate the service account token for a Cluster.
+
+>
+>
+> When you regenerate a service account token, the cluster's control plane components and Linode CSI drivers are also restarted and configured with the new token. High availability clusters shouldn't experience any disruption, while standard clusters may experience brief control plane downtime while components are restarted.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLkeServiceToken } from "@bnussman/linode-api";
+
+const data = await deleteLkeServiceToken({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+

@@ -1,0 +1,2419 @@
+---
+title: Account
+description: API client functions for Account.
+---
+
+### `getAccount`
+
+Get your account
+
+Returns the contact and billing information related to your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_account`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getAccount } from "@bnussman/linode-api";
+
+const data = await getAccount();
+
+console.log(data);
+```
+
+
+### `getAccountAgreements`
+
+List agreements
+
+Returns all agreements and their acceptance status for your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_account_agreements`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+
+
+```ts twoslash
+import { getAccountAgreements } from "@bnussman/linode-api";
+
+const data = await getAccountAgreements();
+
+console.log(data);
+```
+
+
+### `getAccountAvailability`
+
+Get available services for a region
+
+View the available services for your account, in a specific region.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_region_available_service`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getAccountAvailability } from "@bnussman/linode-api";
+
+const data = await getAccountAvailability({
+  path: {
+    regionId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getAccountLogin`
+
+Get an account login
+
+Returns a Login object that displays information about a successful login. The logins that can be viewed can be for any user on the account, and are not limited to only the logins of the user that is accessing this API endpoint.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_account_login`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getAccountLogin } from "@bnussman/linode-api";
+
+const data = await getAccountLogin({
+  path: {
+    loginId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getAccountLogins`
+
+List user logins
+
+Returns a collection of successful logins for all users on the account during the last 90 days.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_profile_logins`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getAccountLogins } from "@bnussman/linode-api";
+
+const data = await getAccountLogins();
+
+console.log(data);
+```
+
+
+### `getAccountSettings`
+
+Get account settings
+
+Returns information related to your Account settings: Managed service subscription, interface settings for new Linodes, Longview subscription, and Network Helper.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_account_settings`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getAccountSettings } from "@bnussman/linode-api";
+
+const data = await getAccountSettings();
+
+console.log(data);
+```
+
+
+### `getAvailability`
+
+List available services
+
+Returns a paginated list of the services available to you, for all Akamai Cloud Computing regions.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_available_services`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getAvailability } from "@bnussman/linode-api";
+
+const data = await getAvailability();
+
+console.log(data);
+```
+
+
+### `getBetaProgram`
+
+Get a Beta program
+
+Display information about a Beta program. You can use it to access inactive and active Beta programs. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getBetaProgram } from "@bnussman/linode-api";
+
+const data = await getBetaProgram({
+  path: {
+    betaId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getBetaPrograms`
+
+List Beta programs
+
+Display all active Beta programs. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getBetaPrograms } from "@bnussman/linode-api";
+
+const data = await getBetaPrograms();
+
+console.log(data);
+```
+
+
+### `getChildAccount`
+
+Get a child account (Deprecated)
+
+__Deprecated__ Returns details of a specific child account that you're part of the account delegation for.
+
+> Parent and child accounts feature in Identity and Access
+>
+> With the introduction of Identity and Access, the parent and child accounts feature has changed. This operation is now deprecated, so use the [Get a child account](https://techdocs.akamai.com/linode-api/reference/get-delegation-profile-child-account) operation instead. To learn more about the changes to the parent and child accounts feature, see [Changes for migrated partners](https://techdocs.akamai.com/cloud-computing/docs/parent-child-migration-partner).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `child_account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getChildAccount } from "@bnussman/linode-api";
+
+const data = await getChildAccount({
+  path: {
+    euuId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getChildAccounts`
+
+List child accounts (Deprecated)
+
+__Deprecated__ Returns a paginated list of child accounts you're part of the account delegations for.
+
+> Parent and child accounts feature in Identity and Access
+>
+> With the introduction of Identity and Access, the parent and child accounts feature has changed. This operation is now deprecated, so use the [List child accounts](https://techdocs.akamai.com/linode-api/reference/get-iam-delegation-all-child-accounts) operation instead. To learn more about the changes, see [Changes to the parent and child accounts feature for migrated partners](https://techdocs.akamai.com/cloud-computing/docs/parent-child-migration-partner).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `child_account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getChildAccounts } from "@bnussman/linode-api";
+
+const data = await getChildAccounts();
+
+console.log(data);
+```
+
+
+### `getClient`
+
+Get an OAuth client
+
+Returns information about a single OAuth client.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_oauth_client`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getClient } from "@bnussman/linode-api";
+
+const data = await getClient({
+  path: {
+    clientId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getClients`
+
+List OAuth clients
+
+Returns a paginated list of OAuth Clients registered to your Account.  OAuth Clients allow users to log into applications you write or host using their Linode Account, and may allow them to grant some level of access to their Linodes or other entities to your application.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_oauth_clients`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getClients } from "@bnussman/linode-api";
+
+const data = await getClients();
+
+console.log(data);
+```
+
+
+### `getClientThumbnail`
+
+Get an OAuth client's thumbnail
+
+Returns the PNG thumbnail for this OAuth client.  This is a publicly viewable operation, and you can access it without authentication.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. This operation is internet-facing. No permissions are required.
+
+
+
+```ts twoslash
+import { getClientThumbnail } from "@bnussman/linode-api";
+
+const data = await getClientThumbnail({
+  path: {
+    clientId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getEnrolledBetaProgram`
+
+Get an enrolled Beta program
+
+Display an enrolled Beta program for your account. The Beta program may be inactive.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_enrolled_beta_program`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getEnrolledBetaProgram } from "@bnussman/linode-api";
+
+const data = await getEnrolledBetaProgram({
+  path: {
+    betaId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getEnrolledBetaPrograms`
+
+List enrolled Beta programs
+
+Display all enrolled Beta programs for your account. This includes both inactive and active programs.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_enrolled_beta_programs`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getEnrolledBetaPrograms } from "@bnussman/linode-api";
+
+const data = await getEnrolledBetaPrograms();
+
+console.log(data);
+```
+
+
+### `getEntities`
+
+List entities
+
+Lists entities created on the account. An *entity* is an object that has a life-cycle and can be managed by an authorized user within an account, for example: a specific virtual machine or firewall. You can manage an entity over time by performing operations on it, based on your access level.
+
+> Before you begin
+>
+> Before you run this operation, read [Comparison of Linode API for grants and Identity and Access](https://techdocs.akamai.com/cloud-computing/docs/migration-grants-identity-and-access#comparison-of-linode-api-for-grants-and-identity-and-access) to learn about the new experience and recommended use of the Identity and Access endpoints.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_entities`
+
+
+
+```ts twoslash
+import { getEntities } from "@bnussman/linode-api";
+
+const data = await getEntities();
+
+console.log(data);
+```
+
+
+### `getEntityTransfer`
+
+Get an entity transfer
+
+__Deprecated__ Run the [Get a service transfer request](https://techdocs.akamai.com/linode-api/reference/get-service-transfer) operation instead.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+
+
+```ts twoslash
+import { getEntityTransfer } from "@bnussman/linode-api";
+
+const data = await getEntityTransfer({
+  path: {
+    token: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getEntityTransfers`
+
+List entity transfers
+
+__Deprecated__ Run the [List service transfers](https://techdocs.akamai.com/linode-api/reference/get-service-transfers) operation instead.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+
+
+```ts twoslash
+import { getEntityTransfers } from "@bnussman/linode-api";
+
+const data = await getEntityTransfers();
+
+console.log(data);
+```
+
+
+### `getEvent`
+
+Get an event
+
+Returns a single event object.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_event`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `events:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getEvent } from "@bnussman/linode-api";
+
+const data = await getEvent({
+  path: {
+    eventId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getEvents`
+
+List events
+
+Returns a collection of event objects that represent actions you've taken on your account, over the last 90 days. The events returned depend on your user permissions.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_events`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `events:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getEvents } from "@bnussman/linode-api";
+
+const data = await getEvents();
+
+console.log(data);
+```
+
+
+### `getInvoice`
+
+Get an invoice
+
+Returns a single Invoice object.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_billing_invoice`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getInvoice } from "@bnussman/linode-api";
+
+const data = await getInvoice({
+  path: {
+    invoiceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getInvoiceItems`
+
+List invoice items
+
+Returns a paginated list of Invoice items.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_invoice_items`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getInvoiceItems } from "@bnussman/linode-api";
+
+const data = await getInvoiceItems({
+  path: {
+    invoiceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getInvoices`
+
+List invoices
+
+Returns a paginated list of invoices against your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_billing_invoices`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getInvoices } from "@bnussman/linode-api";
+
+const data = await getInvoices();
+
+console.log(data);
+```
+
+
+### `getMaintenance`
+
+List maintenances
+
+Returns maintenance information for any entity your user has permissions to view. If a maintenance object has been canceled, it's not returned.
+
+>
+>
+> Currently, only Linodes are included as entities for viewing.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_maintenances`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getMaintenance } from "@bnussman/linode-api";
+
+const data = await getMaintenance();
+
+console.log(data);
+```
+
+
+### `getMaintenancePolicies`
+
+List maintenance policies
+
+List all available maintenance policies that can be applied to your Linodes.
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getMaintenancePolicies } from "@bnussman/linode-api";
+
+const data = await getMaintenancePolicies();
+
+console.log(data);
+```
+
+
+### `getNotifications`
+
+List notifications
+
+Returns notifications that represent important, often time-sensitive details about your account. You can't interact directly with notifications, and a notification disappears when you've resolved its cause. For example, if you have an important ticket open, you can respond to that ticket to dismiss its notification.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_notifications`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getNotifications } from "@bnussman/linode-api";
+
+const data = await getNotifications();
+
+console.log(data);
+```
+
+
+### `getPayment`
+
+Get a payment
+
+Returns information about a specific Payment.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_billing_payment`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getPayment } from "@bnussman/linode-api";
+
+const data = await getPayment({
+  path: {
+    paymentId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getPaymentMethod`
+
+Get a payment method
+
+View the details of the specified Payment Method.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_payment_method`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getPaymentMethod } from "@bnussman/linode-api";
+
+const data = await getPaymentMethod({
+  path: {
+    paymentMethodId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `getPaymentMethods`
+
+List payment methods
+
+Returns a paginated list of Payment Methods for this Account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_payment_methods`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getPaymentMethods } from "@bnussman/linode-api";
+
+const data = await getPaymentMethods();
+
+console.log(data);
+```
+
+
+### `getPayments`
+
+List payments
+
+Returns a paginated list of payments made on this Account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_billing_payments`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getPayments } from "@bnussman/linode-api";
+
+const data = await getPayments();
+
+console.log(data);
+```
+
+
+### `getServiceTransfer`
+
+Get a service transfer request
+
+Returns details for the service transfer for the provided `token`.
+
+- After a transfer has been [accepted](https://techdocs.akamai.com/linode-api/reference/post-accept-service-transfer), it can only be viewed by users on the accounts that [requested](https://techdocs.akamai.com/linode-api/reference/post-service-transfer) and [accepted](https://techdocs.akamai.com/linode-api/reference/post-accept-service-transfer) the transfer and have the corresponding permissions.
+
+- If [canceled](https://techdocs.akamai.com/linode-api/reference/delete-service-transfer) or expired, only users of the account that requested the transfer can view it and have the required permission.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_service_transfer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getServiceTransfer } from "@bnussman/linode-api";
+
+const data = await getServiceTransfer({
+  path: {
+    token: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getServiceTransfers`
+
+List service transfers
+
+Returns all [requested](https://techdocs.akamai.com/linode-api/reference/post-service-transfer) and [accepted](https://techdocs.akamai.com/linode-api/reference/post-accept-service-transfer) service transfers for this account, regardless of the user who requested or accepted the transfer.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_service_transfers`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getServiceTransfers } from "@bnussman/linode-api";
+
+const data = await getServiceTransfers();
+
+console.log(data);
+```
+
+
+### `getTfaOptionalUsers`
+
+List optional 2FA users
+
+List users who can use two-factor authentication (2FA) optionally, regardless of the account-level policy setting.
+
+>
+>
+> This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_tfa_optional_users`
+
+
+
+```ts twoslash
+import { getTfaOptionalUsers } from "@bnussman/linode-api";
+
+const data = await getTfaOptionalUsers();
+
+console.log(data);
+```
+
+
+### `getTransfer`
+
+Get network usage
+
+Returns a Transfer object showing your network utilization, in GB, for the current month.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_network_usage`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getTransfer } from "@bnussman/linode-api";
+
+const data = await getTransfer();
+
+console.log(data);
+```
+
+
+### `getUser`
+
+Get a user
+
+Returns information about a single user on your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_user`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getUser } from "@bnussman/linode-api";
+
+const data = await getUser({
+  path: {
+    username: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getUserGrants`
+
+List a user's grants
+
+__Deprecated__ Returns the full grants structure for an account username you specify. This includes all entities on the account, and the level of access this user has to each of them. This doesn't apply to the account owner or the current authenticated user. You can run the [List grants](https://techdocs.akamai.com/linode-api/reference/get-profile-grants) operation to view those grants.
+
+> RBAC Identity and Access
+>
+> Grants are now replaced with RBAC Identity and Access. Use the [Get a user's access level](https://techdocs.akamai.com/linode-api/reference/get-iam-users-role-permissions) operation instead. To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_user_grants`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+
+
+```ts twoslash
+import { getUserGrants } from "@bnussman/linode-api";
+
+const data = await getUserGrants({
+  path: {
+    username: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getUsers`
+
+List users
+
+Returns a paginated list of all users on your account. A user can access all or part of an account based on their role assignment:
+
+- **Unrestricted access**. These users can access everything on an account.
+
+- **Restricted access**. These users can only access entities or perform actions they've been given specific grants to.
+
+> RBAC Identity and Access
+>
+> If Identity and Access is enabled on your account, the *restricted* users have the `account_admin` role and *restricted* users have [specific roles assigned to them](https://techdocs.akamai.com/linode-api/reference/get-iam-users-role-permissions). To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_user`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getUsers } from "@bnussman/linode-api";
+
+const data = await getUsers();
+
+console.log(data);
+```
+
+
+### `postAcceptEntityTransfer`
+
+Accept an entity transfer
+
+__Deprecated__ Run the [Accept a service transfer](https://techdocs.akamai.com/linode-api/reference/post-accept-service-transfer) operation instead.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+
+
+```ts twoslash
+import { postAcceptEntityTransfer } from "@bnussman/linode-api";
+
+const data = await postAcceptEntityTransfer({
+  path: {
+    token: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postAcceptServiceTransfer`
+
+Accept a service transfer
+
+After you [request a service transfer](https://techdocs.akamai.com/linode-api/reference/post-service-transfer) to another account, use this operation along with the `token` from the transfer request email, to accept it for the target account. Currently, you can only transfer your Linode instances.
+
+After you accept a transfer, the email address assigned to your account will receive a message. The same message is sent to the email address assigned to the account that requested the transfer. Once the transfer completes, billing for transferred services ends for the account that made the request, and begins for your account.
+
+There are several conditions that need to be met to accept a transfer request:
+
+- Only transfers with a `pending` status can be accepted.
+
+- To accept a transfer, your account needs to have a registered payment method, and it can't have a past due balance or other limitations. It also can't have any active terms of service violations.
+
+- Any transferred service needs to be owned by the account that requested the transfer.
+
+- Linodes _can't_:
+
+- be assigned to a NodeBalancer, Firewall, VLAN, or Managed Service.
+
+- have a Reserved IPv4 address assigned to them. The initiating account must convert the address to an ephemeral IP or unassign it before the transfer can be completed.
+
+- have any attached Block Storage volumes.
+
+- have any shared IP addresses.
+
+- have any assigned /56, /64, or /116 IPv6 ranges.
+
+- have a [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set. You need to unlock the Linode by deleting the lock.
+
+>
+>
+> A requested transfer expires 24 hours after creation. You need to meet all of these conditions before this expiration to allow the transfer. Otherwise, you need to [request a service transfer](https://techdocs.akamai.com/linode-api/reference/post-service-transfer) again.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `accept_service_transfer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postAcceptServiceTransfer } from "@bnussman/linode-api";
+
+const data = await postAcceptServiceTransfer({
+  path: {
+    token: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postAccountAgreements`
+
+Acknowledge agreements
+
+Accept required agreements by setting them to `true`. This remains until the content of the agreement changes. If it does, you need to run this operation again to accept it. If you set this to `false`, the API rejects the request and you need to open a [support ticket](https://techdocs.akamai.com/linode-api/reference/post-ticket) to reset the agreement. Omitted agreements are left unchanged.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `acknowledge_account_agreement`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+
+
+```ts twoslash
+import { postAccountAgreements } from "@bnussman/linode-api";
+
+const data = await postAccountAgreements({
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `postBetaProgram`
+
+Enroll in a Beta program
+
+Enroll your account in an active Beta program.
+
+When running this operation, consider these points:
+
+- To view active Beta programs, run the [List beta programs](https://techdocs.akamai.com/linode-api/reference/get-beta-programs) operation.
+
+- Active Beta programs may have a limited number of enrollments. If a program has reached its maximum number of enrollments, you'll get an error even though the request is successful.
+
+- Beta programs with `"greenlight_only": true` can only be enrolled in by an accounts that participates in the [Greenlight](https://www.linode.com/green-light/) program.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `enroll_beta_program`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postBetaProgram } from "@bnussman/linode-api";
+
+const data = await postBetaProgram({
+  body: {
+    id: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postCancelAccount`
+
+Delete your account
+
+Deletes an active account. Akamai attempts to charge the credit card on file for any remaining balance. An error occurs if this charge fails.
+
+>
+>
+> This operation permanently deletes your account, which _can't_ be recovered. Also, there is no warning prompt after you execute this operation.
+
+__Parent and child accounts__
+
+In the context of the [parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) feature, you need to contact your Akamai account team to delete a child or parent account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `cancel_account`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postCancelAccount } from "@bnussman/linode-api";
+
+const data = await postCancelAccount({
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `postChildAccountToken`
+
+Create a proxy user token
+
+__Deprecated__ Creates a short-lived bearer token for a parent user on a specific child account.
+
+> Parent and child accounts feature in Identity and Access
+>
+> With the introduction of Identity and Access, the parent and child accounts feature has changed. This operation is no longer available. Use the [Create a delegate user token](https://techdocs.akamai.com/linode-api/reference/post-iam-delegation-profile-child-account-token) operation instead. To learn more about the changes to the parent and child accounts feature, see [Changes for migrated partners](https://techdocs.akamai.com/cloud-computing/docs/parent-child-migration-partner).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `child_account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postChildAccountToken } from "@bnussman/linode-api";
+
+const data = await postChildAccountToken({
+  path: {
+    euuId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postClient`
+
+Create an OAuth client
+
+Creates an OAuth Client, which can be used to allow users (using their Linode account) to log in to your own application, and optionally grant your application some amount of access to their Linodes or other entities.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_oauth_client`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postClient } from "@bnussman/linode-api";
+
+const data = await postClient({
+  body: {
+    label: "example",
+    redirect_uri: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postCreditCard`
+
+Add or edit a credit card
+
+__Deprecated__ Please run [Add a payment method](https://techdocs.akamai.com/linode-api/reference/post-payment-method).
+
+Adds or edits a credit card to your account and sets it as the default payment method.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+
+
+```ts twoslash
+import { postCreditCard } from "@bnussman/linode-api";
+
+const data = await postCreditCard({
+  body: {
+    card_number: "example",
+    cvv: "example",
+    expiry_month: 1,
+    expiry_year: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postEnableAccountManaged`
+
+Enable Linode Managed
+
+Enables Linode Managed for the entire account and sends a welcome email to the account's associated email address. Linode Managed can monitor any service or software stack reachable over TCP or HTTP. See our [Linode Managed guide](https://www.linode.com/docs/guides/linode-managed/) to learn more.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `enable_managed`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postEnableAccountManaged } from "@bnussman/linode-api";
+
+const data = await postEnableAccountManaged();
+
+console.log(data);
+```
+
+
+### `postEntityTransfer`
+
+Create an entity transfer
+
+__Deprecated__ Run the [Request a service transfer](https://techdocs.akamai.com/linode-api/reference/post-service-transfer) operation instead.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+
+
+```ts twoslash
+import { postEntityTransfer } from "@bnussman/linode-api";
+
+const data = await postEntityTransfer({
+  body: {
+    entities: {}
+  }
+});
+
+console.log(data);
+```
+
+
+### `postEventSeen`
+
+Mark an event as seen
+
+Acknowledge an event by marking it as seen.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `mark_event_seen`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `events:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postEventSeen } from "@bnussman/linode-api";
+
+const data = await postEventSeen({
+  path: {
+    eventId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postExecutePayPalPayment`
+
+Execute a PayPal payment
+
+__Deprecated__ This operation is disabled and no longer accessible. PayPal can be designated as a payment method for automated payments using Cloud Manager. See [Manage Payment Methods](https://www.linode.com/docs/products/platform/billing/guides/payment-methods/).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+
+
+```ts twoslash
+import { postExecutePayPalPayment } from "@bnussman/linode-api";
+
+const data = await postExecutePayPalPayment({
+  body: {
+    payer_id: "example",
+    payment_id: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postMakePaymentMethodDefault`
+
+Set a default payment method
+
+Make the specified Payment Method the default method for automatically processing payments. Removes the default status from any other Payment Method.
+
+__Parent and child accounts__
+
+In the context of the [parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) feature, this operation isn't available for child account users.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `set_default_payment_method`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postMakePaymentMethodDefault } from "@bnussman/linode-api";
+
+const data = await postMakePaymentMethodDefault({
+  path: {
+    paymentMethodId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `postPayment`
+
+Make a payment
+
+Makes a payment to your account.
+
+- The requested amount is charged to the default payment method if no `payment_method_id` is specified.
+
+- A `payment_submitted` event is generated when a payment is successfully submitted.
+
+__Parent and child accounts__
+
+In the context of the [parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) feature, this operation isn't available for child account users.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `make_billing_payment`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postPayment } from "@bnussman/linode-api";
+
+const data = await postPayment({
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `postPaymentMethod`
+
+Add a payment method
+
+Adds a Payment Method to your Account with the option to set it as the default method.
+
+- Adding a default Payment Method removes the default status from any other Payment Method.
+
+- An Account can have up to 6 active Payment Methods.
+
+- Up to 60 Payment Methods can be added each day.
+
+- Prior to adding a Payment Method, ensure that your billing address information is up-to-date with a valid `zip` by running the [Update your account](https://techdocs.akamai.com/linode-api/reference/put-account) operation.
+
+- A `payment_method_add` event is generated when a payment is successfully submitted.
+
+__Parent and child accounts__
+
+In the context of the [parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) feature, this operation isn't available for child account users.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_payment_method`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postPaymentMethod } from "@bnussman/linode-api";
+
+const data = await postPaymentMethod({
+  body: {
+    data: {
+      card_number: "example",
+      cvv: "example",
+      expiry_month: 1,
+      expiry_year: 1
+    },
+    is_default: true,
+    type: "credit_card"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postPayPalPayment`
+
+Stage a PayPal payment
+
+__Deprecated__ This operation is disabled and no longer accessible. PayPal can be designated as a payment method for automated payments using Cloud Manager. See [Manage Payment Methods](https://www.linode.com/docs/products/platform/billing/guides/payment-methods/).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+
+
+```ts twoslash
+import { postPayPalPayment } from "@bnussman/linode-api";
+
+const data = await postPayPalPayment({
+  body: {
+    cancel_url: "example",
+    redirect_url: "example",
+    usd: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postPromoCredit`
+
+Add a promo credit
+
+Adds an expiring Promo Credit to your account. The following restrictions apply:
+
+- Your account needs to be less than 90 days old.
+
+- You can't already have a Promo Credit on your account.
+
+- The `promo_code` needs to be valid and unexpired.
+
+__Parent and child accounts__
+
+In the context of the [parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) feature, this operation isn't available for child account users.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_promo_code`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postPromoCredit } from "@bnussman/linode-api";
+
+const data = await postPromoCredit({
+  body: {
+    promo_code: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postResetClientSecret`
+
+Reset an OAuth client secret
+
+Resets the OAuth Client secret for a client you own, and returns the OAuth Client with the plaintext secret. This secret is not supposed to be publicly known or disclosed anywhere. This can be used to generate a new secret in case the one you have has been leaked, or to get a new secret if you lost the original. The old secret is expired immediately, and logins to your client with the old secret will fail.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `reset_oauth_client_secret`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postResetClientSecret } from "@bnussman/linode-api";
+
+const data = await postResetClientSecret({
+  path: {
+    clientId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postServiceTransfer`
+
+Request a service transfer
+
+Creates a transfer request for one or more services you specify. A request can contain any of the eligible service types and any number of each service type. Currently, you can only transfer your Linode instances.
+
+**Create the service transfer**
+
+DNS records assigned to requested services _aren't_ transferred or updated. Ensure that you update any applicable DNS records or communicate them to the recipient before transfer.
+
+When creating a service transfer, consider these points:
+
+- Your account can't have a past due balance or other limitations. It also can't have any active terms of service violations.
+
+- On your account, you need to have access to any transferred service.
+
+- The service can't be assigned to another pending service transfer request or a request that's been [accepted](https://techdocs.akamai.com/linode-api/reference/post-accept-service-transfer), but is incomplete.
+
+- Linodes _can't_:
+
+- be assigned to a NodeBalancer, Firewall, VLAN, or Managed Service.
+
+- have a Reserved IPv4 address assigned to them. To transfer a Linode with a reserved IP, you must first convert the address to an ephemeral IP or unassign it.
+
+- have any attached Block Storage volumes.
+
+- have any shared IP addresses.
+
+- have any assigned `/32`, `/56`, `/64`, or `/116` IPv6 ranges.
+
+- have a [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set. You need to unlock the Linode by deleting the lock.
+
+After you create a service transfer request, the email address assigned to your account will receive a message. The message also contains a transfer token you need to store, and instructions to complete the transfer.
+
+>
+>
+> A requested transfer expires 24 hours after creation.
+
+**Accept a service transfer**
+
+You [accept](https://techdocs.akamai.com/linode-api/reference/post-accept-service-transfer) a transfer using a separate operation. Once you do, the requested services are moved to the target account. Your Akamai Cloud services aren't interrupted due to a transfer. Backups for Linode instances are transferred as well.
+
+A transfer can take up to three hours to complete once accepted. Once the transfer completes, billing for transferred services ends for your account, and begins for the account that accepted the request.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_service_transfer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postServiceTransfer } from "@bnussman/linode-api";
+
+const data = await postServiceTransfer({
+  body: {
+    entities: {}
+  }
+});
+
+console.log(data);
+```
+
+
+### `postUser`
+
+Create a user
+
+Creates a user on your account. You determine the new user's account access by setting it to restricted or unrestricted:
+
+- **Unrestricted access**. These users can access everything on an account.
+
+- **Restricted access**. These users can only access entities or perform actions they've been given specific grants to.
+
+After completion, the API sends a confirmation message containing password creation and login instructions to the user's `email` address.
+
+> RBAC Identity and Access
+>
+> If Identity and Access is enabled on your account, the *restricted* user is assigned the `account_admin` role and for *restricted* users you need follow this operation with [assigning roles to the user](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions). To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_user`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postUser } from "@bnussman/linode-api";
+
+const data = await postUser({
+  body: {
+    email: "example",
+    username: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `putAccount`
+
+Update your account
+
+Updates contact and billing information related to your account. If you exclude any properties from the request, the operation leaves them unchanged.
+
+>
+>
+> When updating an account's `country` to `US`, you'll get an error if the account's `zip` is not a valid US zip code.
+
+__Parent and child accounts__
+
+In the context of the [parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) feature:
+
+- You can't change the company for a parent account.
+
+- Child account users can't run this operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_account`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putAccount } from "@bnussman/linode-api";
+
+const data = await putAccount({
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putAccountSettings`
+
+Update account settings
+
+Updates your account settings. For a Longview subscription plan, see [Update a Longview plan](https://techdocs.akamai.com/linode-api/reference/put-longview-plan).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_account_settings`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putAccountSettings } from "@bnussman/linode-api";
+
+const data = await putAccountSettings({
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putClient`
+
+Update an OAuth client
+
+Update information about an OAuth Client on your Account. This can be especially useful to update the `redirect_uri` of your client in the event that the callback URL changed in your application.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_oauth_client`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putClient } from "@bnussman/linode-api";
+
+const data = await putClient({
+  path: {
+    clientId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `putClientThumbnail`
+
+Update an OAuth client's thumbnail
+
+Upload a thumbnail for a client you own. You need to upload a PNG image file that the Linode API returns when the thumbnail is retrieved. This image is publicly viewable.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_oauth_client_thumbnail`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+
+
+```ts twoslash
+import { putClientThumbnail } from "@bnussman/linode-api";
+
+const data = await putClientThumbnail({
+  path: {
+    clientId: "example"
+  },
+  body: new Blob()
+});
+
+console.log(data);
+```
+
+
+### `putTfaOptionalUsers`
+
+Update optional 2FA users
+
+Replaces the complete list of users for whom two-factor authentication (2FA) is optional. Users on this list can disable 2FA in their profiles even when the account-level enforcement policy requires it.
+
+This list only takes effect when account-level enforcement is on. Run [Update account settings](https://techdocs.akamai.com/linode-api/reference/put-account-settings) with `tfa_enforced: true` to enforce 2FA.
+
+Changes apply immediately. Users you remove from the optional list who haven't configured 2FA can't log in until they set it up.
+
+This operation fully replaces the entire data object. Any username you omit reverts to the account-level policy. Pass an empty `usernames` array to remove all exemptions.
+
+The 200 response returns a count, not the full updated list. To confirm what you saved, run [List 2FA optional users](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users).
+
+>
+>
+> This operation has a specific [rate limit](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_tfa_optional_users`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+
+
+```ts twoslash
+import { putTfaOptionalUsers } from "@bnussman/linode-api";
+
+const data = await putTfaOptionalUsers({
+  body: {
+    usernames: []
+  }
+});
+
+console.log(data);
+```
+
+
+### `putUser`
+
+Update a user
+
+Update information about a user on your account, including its restricted status. When setting a user to `restricted`, the API sets no grants for it. You need to set grants so that user can access things on the account.
+
+> RBAC Identity and Access
+>
+> If Identity and Access is enabled on your account, the *restricted* users have the `account_admin` role and *restricted* users have specific roles assigned to them. To update the role assignment, run the [Update a user's access level](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions) operation instead. To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
+
+
+__Parent and child accounts__
+
+In the context of the [parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) feature, on a child account, you can't edit the `username` or `email` values for delegate users.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_user`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putUser } from "@bnussman/linode-api";
+
+const data = await putUser({
+  path: {
+    username: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `putUserGrants`
+
+Update a user's grants
+
+__Deprecated__ Update the grants for a [restricted](https://techdocs.akamai.com/linode-api/reference/post-user) user. This can be used to give a user access to new entities or actions, or take access away. Omit a grant object from the request to keep its current setting.
+
+
+> RBAC Identity and Access
+>
+> Grants are now replaced with RBAC Identity and Access. Use the [Update a user's access level](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions) operation instead. To learn more, see [Identity and Access for Akamai Cloud](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_user_grants`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+
+
+```ts twoslash
+import { putUserGrants } from "@bnussman/linode-api";
+
+const data = await putUserGrants({
+  path: {
+    username: "example"
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `deleteClient`
+
+Delete an OAuth client
+
+Deletes an OAuth Client registered with Linode. The Client ID and Client secret will no longer be accepted by [login.linode.com](https://login.linode.com), and all tokens issued to this client will be invalidated (meaning that if your application was using a token, it will no longer work).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_oauth_client`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteClient } from "@bnussman/linode-api";
+
+const data = await deleteClient({
+  path: {
+    clientId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteEntityTransfer`
+
+Cancel an entity transfer
+
+__Deprecated__ Run the [Cancel a service transfer](https://techdocs.akamai.com/linode-api/reference/delete-service-transfer) operation instead.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+
+
+```ts twoslash
+import { deleteEntityTransfer } from "@bnussman/linode-api";
+
+const data = await deleteEntityTransfer({
+  path: {
+    token: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deletePaymentMethod`
+
+Delete a payment method
+
+Deactivate the specified Payment Method.
+
+The default Payment Method can not be deleted. To add a new default Payment Method, run the [Add a payment method](https://techdocs.akamai.com/linode-api/reference/post-payment-method) operation. To designate an existing Payment Method as the default method, run the [Set a default payment method](https://techdocs.akamai.com/linode-api/reference/post-make-payment-method-default) operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_payment_method`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deletePaymentMethod } from "@bnussman/linode-api";
+
+const data = await deletePaymentMethod({
+  path: {
+    paymentMethodId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteServiceTransfer`
+
+Cancel a service transfer
+
+Cancels the service transfer for the provided `token`.
+
+These points apply to canceling a service transfer:
+
+- An cancellation notification is sent to the email address that's assigned to the account that requested the transfer.
+
+- Once canceled, the transfer can't be accepted or acted on in any way. If you cancel by mistake, you need to [create](https://techdocs.akamai.com/linode-api/reference/post-service-transfer) a new service transfer.
+
+- You can't cancel a service transfer if it's expired or it's been [accepted](https://techdocs.akamai.com/linode-api/reference/post-accept-service-transfer).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `cancel_service_transfer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteServiceTransfer } from "@bnussman/linode-api";
+
+const data = await deleteServiceTransfer({
+  path: {
+    token: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteUser`
+
+Delete a user
+
+Deletes a user. The API immediately logs the user out and removes their access to all Akamai Cloud services.
+
+__Parent and child accounts__
+
+In the context of the [parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) feature, you can't delete a user with the `delegate` user type on a child account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_user`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteUser } from "@bnussman/linode-api";
+
+const data = await deleteUser({
+  path: {
+    username: "example"
+  }
+});
+
+console.log(data);
+```
+

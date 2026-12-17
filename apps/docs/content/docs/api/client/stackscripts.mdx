@@ -1,0 +1,176 @@
+---
+title: StackScripts
+description: API client functions for StackScripts.
+---
+
+### `getStackScript`
+
+Get a StackScript
+
+Returns all of the information about a specified StackScript, including the contents of the script.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `stackscript_viewer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `stackscripts:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getStackScript } from "@bnussman/linode-api";
+
+const data = await getStackScript({
+  path: {
+    stackscriptId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getStackScripts`
+
+List StackScripts
+
+If the request is not authenticated, only public StackScripts are returned.
+
+For more information on StackScripts, please read our [StackScripts documentation](https://techdocs.akamai.com/cloud-computing/docs/stackscripts).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `Public StackScripts are Internet facing, and Private StackScripts require the stackscript_viewer role`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `stackscripts:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { getStackScripts } from "@bnussman/linode-api";
+
+const data = await getStackScripts();
+
+console.log(data);
+```
+
+
+### `postAddStackScript`
+
+Create a StackScript
+
+Creates a StackScript in your Account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `account_stackscript_creator`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `stackscripts:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { postAddStackScript } from "@bnussman/linode-api";
+
+const data = await postAddStackScript({
+  body: {
+    images: [],
+    label: "example",
+    script: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `putStackScript`
+
+Update a StackScript
+
+Updates a StackScript.
+
+__Once a StackScript is made public, it cannot be made private.__
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `stackscript_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `stackscripts:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { putStackScript } from "@bnussman/linode-api";
+
+const data = await putStackScript({
+  path: {
+    stackscriptId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteStackScript`
+
+Delete a StackScript
+
+Deletes a private StackScript. You can't delete a public StackScript.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `stackscript_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `stackscripts:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteStackScript } from "@bnussman/linode-api";
+
+const data = await deleteStackScript({
+  path: {
+    stackscriptId: "example"
+  }
+});
+
+console.log(data);
+```
+

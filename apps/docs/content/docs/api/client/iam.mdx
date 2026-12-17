@@ -1,0 +1,807 @@
+---
+title: IAM
+description: API client functions for IAM.
+---
+
+### `getDelegationProfileChildAccount`
+
+Get a child account
+
+Returns details on a specific child account you are part of the account delegation team for. To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
+
+> Parent and child accounts feature
+>
+> This operation is available only within the context of the parent and child accounts feature and can be run only on a parent account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_all_child_accounts`
+
+
+
+```ts twoslash
+import { getDelegationProfileChildAccount } from "@bnussman/linode-api";
+
+const data = await getDelegationProfileChildAccount({
+  path: {
+    euuid: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getIamDelegationAllChildAccounts`
+
+List child accounts
+
+Returns the list of available child accounts under your parent account. With the `users` query parameter set to `true`, it also returns the account delegation for each child account. An *account delegation* is a group of parent account users, either admin or non-admin, delegated to manage a specific child account. The child account's admins manage the role assignment of delegate users on the child account. To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
+
+> Parent and child accounts feature
+>
+> This operation is available only within the context of the parent and child accounts feature and can be run only on a parent account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_all_child_accounts`
+
+
+
+```ts twoslash
+import { getIamDelegationAllChildAccounts } from "@bnussman/linode-api";
+
+const data = await getIamDelegationAllChildAccounts();
+
+console.log(data);
+```
+
+
+### `getIamDelegationChildAccountUsers`
+
+Get the account delegation for a child account
+
+Returns the list of users added to the account delegation for a specific child account. An *account delegation* is a group of parent account users, either admin or non-admin, delegated to manage a specific child account. The child account's admins manage the role assignment of delegate users on the child account. To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
+
+> Parent and child accounts feature
+>
+> This operation is available only within the context of the parent and child accounts feature and can be run only on a parent account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_delegate_users`
+
+
+
+```ts twoslash
+import { getIamDelegationChildAccountUsers } from "@bnussman/linode-api";
+
+const data = await getIamDelegationChildAccountUsers({
+  path: {
+    euuid: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getIamDelegationDefaultRolePermissions`
+
+Get the default role assignment for delegate users
+
+Returns roles assigned to new delegate users by default.  A *delegate user* is a user from the parent account delegated by a parent account's admin on the parent account to have access to your, child, account. Note that the delegate users' access can be modified just as a regular child account user, so the returned list doesn't provide the role assignment of all delegate users. To get the detailed role assignment of a delegate user, run the [Get a user's access level](https://techdocs.akamai.com/linode-api/reference/get-iam-users-role-permissions) operation. To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
+
+> Parent and child accounts feature
+>
+> This operation is available only within the context of the parent and child accounts feature and can be run only on a child account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_default_delegate_access`
+
+
+
+```ts twoslash
+import { getIamDelegationDefaultRolePermissions } from "@bnussman/linode-api";
+
+const data = await getIamDelegationDefaultRolePermissions();
+
+console.log(data);
+```
+
+
+### `getIamDelegationProfileChildAccount`
+
+Get your account delegations
+
+Returns the list of child accounts you are part of the account delegation for. An *account delegation* is a group of parent account users, either admin or non-admin, delegated to manage a specific child account. The child account's admins manage the role assignment of delegate users on the child account. To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
+
+> Parent and child accounts feature
+>
+> This operation is available only within the context of the parent and child accounts feature and can be run only on a parent account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_user_delegate_accounts`
+
+
+
+```ts twoslash
+import { getIamDelegationProfileChildAccount } from "@bnussman/linode-api";
+
+const data = await getIamDelegationProfileChildAccount();
+
+console.log(data);
+```
+
+
+### `getIamDelegationUserChildAccounts`
+
+Get user's account delegations
+
+Returns the list of child accounts a specific user is part of the account delegation for. An *account delegation* is a group of parent account users, either admin or non-admin, delegated to manage a specific child account. The child account's admins manage the role assignment of delegate users on the child account. To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
+
+> Parent and child accounts feature
+>
+> This operation is available only within the context of the parent and child accounts feature and can be run only on a parent account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_user_delegate_accounts`
+
+
+
+```ts twoslash
+import { getIamDelegationUserChildAccounts } from "@bnussman/linode-api";
+
+const data = await getIamDelegationUserChildAccounts({
+  path: {
+    username: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getIamUsersRolePermissions`
+
+Get a user's access level
+
+Returns a user's access level on the account. The response includes account access and entity access roles.
+
+- **Account access roles**. These roles give access to account level operations, entities in the account both existing and to be created in the future, and creation of new entities.
+
+- **Entity access roles**. These roles provide access to specific entities that are already available on the account.
+
+To learn more, see the [Identity and Access in Cloud Manager terminology](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm#terminology).
+
+> Before you begin
+>
+> Before you run this operation, read [Comparison of Linode API for grants and Identity and Access](https://techdocs.akamai.com/cloud-computing/docs/migration-grants-identity-and-access#comparison-of-linode-api-for-grants-and-identity-and-access) to learn about the new experience and recommended use of the new Identity and Access endpoints.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_user_permissions`
+
+
+
+```ts twoslash
+import { getIamUsersRolePermissions } from "@bnussman/linode-api";
+
+const data = await getIamUsersRolePermissions({
+  path: {
+    username: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getIdpConfig`
+
+Get an IDP configuration
+
+Returns the external identity provider (IDP) configuration for the account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_idp_config`
+
+
+
+```ts twoslash
+import { getIdpConfig } from "@bnussman/linode-api";
+
+const data = await getIdpConfig({
+  path: {
+    idpConfigId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getIdpConfigCertificates`
+
+List IDP certificates
+
+Returns the list of public certificates for the external identity provider (IDP) configuration. The IDP configuration needs to have at least one valid certificate at all times. You can [add several certificates](https://techdocs.akamai.com/linode-api/reference/post-idp-config-certificate) or [remove the expired ones](https://techdocs.akamai.com/linode-api/reference/delete-idp-config-certificate).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_idp_config_certs`
+
+
+
+```ts twoslash
+import { getIdpConfigCertificates } from "@bnussman/linode-api";
+
+const data = await getIdpConfigCertificates({
+  path: {
+    idpConfigId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getIdpConfigs`
+
+List IDP configurations
+
+Returns a list of all external identity provider (IDP) configurations for the account. For the initial release, the list contains only a single item.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_idp_config`
+
+
+
+```ts twoslash
+import { getIdpConfigs } from "@bnussman/linode-api";
+
+const data = await getIdpConfigs();
+
+console.log(data);
+```
+
+
+### `getIdpConfigUsersExcluded`
+
+List SSO user exceptions
+
+Returns the users excluded from SSO login. These users are part of the emergency account access (*break-glass user*) setup. They bypass the SSO enforcement and continue to log in with a password regardless if SSO is enabled or enforced for the whole account. To learn more, see [Emergency access accounts](https://techdocs.akamai.com/cloud-computing/docs/single-sign-on-cm#emergency-access-accounts).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_idp_config_user_excludes`
+
+
+
+```ts twoslash
+import { getIdpConfigUsersExcluded } from "@bnussman/linode-api";
+
+const data = await getIdpConfigUsersExcluded({
+  path: {
+    idpConfigId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getIdpConfigUsersIncluded`
+
+List SSO-required users
+
+Returns the list of users who are required to authenticate with SSO when the SSO enforcement is disabled. These users can test the IDP configuration before enforcing it for everyone.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `view_idp_config_user_includes`
+
+
+
+```ts twoslash
+import { getIdpConfigUsersIncluded } from "@bnussman/linode-api";
+
+const data = await getIdpConfigUsersIncluded({
+  path: {
+    idpConfigId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `getRolePermissions`
+
+List available roles
+
+Lists available account access and entity access roles, their descriptions, and included permissions. Use these roles to manage users' access level to specific services and entities.
+
+- **Account access roles**. These roles give access to account level operations, entities in the account both existing and to be created in the future, and creation of new entities.
+
+- **Entity access roles**. These roles provide access to specific entities that are already available on the account.
+
+To learn more, see the [Identity and Access in Cloud Manager terminology](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm#terminology).
+
+> Before you begin
+>
+> Before you run this operation, read [Comparison of Linode API for grants and Identity and Access](https://techdocs.akamai.com/cloud-computing/docs/migration-grants-identity-and-access#comparison-of-linode-api-for-grants-and-identity-and-access) to learn about the new experience and recommended use of the Identity and Access endpoints.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `list_role_permissions`
+
+
+
+```ts twoslash
+import { getRolePermissions } from "@bnussman/linode-api";
+
+const data = await getRolePermissions();
+
+console.log(data);
+```
+
+
+### `postIamDelegationProfileChildAccountToken`
+
+Create a delegate user token
+
+Creates a short-lived bearer token for you as a delegate user to run API operations on a specific child account. The token inherits the permissions set by a child account admin for your delegate user. Your username as the delegate user follows the specific naming convention:
+
+&lt;Delegate-Parent account usernaname>-&lt;SHA256 hash of parent `company` name and child account `euuId`>
+
+These variables only use the first 15 and 16 characters of these values, respectively.
+
+>
+>
+> The API returns the raw token in the response. You can't get it again, so be sure to store it.
+
+Example workflow:
+
+1. [List child accounts](https://techdocs.akamai.com/linode-api/reference/get-iam-delegation-all-child-accounts) and store the `euuid` for the applicable one.
+2. Run this operation and store the `token` that's created for the delegate user.
+3. Run operations on the child account using the stored `token` to authenticate API operations.
+
+**Prerequisite**:
+
+To manage a child account, you need to be added by a parent account admin to the *account delegation* for the specific child account. An *account delegation* is a group of parent account users, either admin or non-admin, delegated to manage a specific child account.     To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
+
+> Parent and child accounts feature
+>
+> This operation is available only within the context of the parent and child accounts feature and can be run only on a parent account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `No permission, the access is provided by adding a user to an account delegation`
+
+
+
+```ts twoslash
+import { postIamDelegationProfileChildAccountToken } from "@bnussman/linode-api";
+
+const data = await postIamDelegationProfileChildAccountToken({
+  path: {
+    euuid: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `postIdpConfig`
+
+Create an IDP configuration
+
+Creates an external identity provider (IDP) configuration for the account. You can have only one configuration per account. To learn more about the single sign-on for Akamai Cloud, including emergency access accounts setup, see [Single Sign-On](https://techdocs.akamai.com/cloud-computing/docs/single-sign-on-cm).
+
+**Prerequisite**
+
+You need to have IDP metadata from your identity provider.
+
+To create the IDP configuration:
+
+1. Provide a unique label for the configuration.
+1. To activate the SSO, set `enabled` to `true`.
+1. Enforce SSO for all users of your account with `enforce` set to `true`. The enforcement doesn't apply to users listed as [SSO user exceptions](https://techdocs.akamai.com/linode-api/reference/get-idp-config-users-excluded).
+
+>
+>
+> Set the enforcement to `false`, if you want to test SSO on a small subset of users. After you create this configuration, [add the SSO-required users](https://techdocs.akamai.com/linode-api/reference/put-idp-config-users-included) and test the login flow. If the test is successful, enforce the SSO login for all users with the [Update an IDP configuration](https://techdocs.akamai.com/linode-api/reference/put-idp-config) operation.
+
+1. Specify the SAML configuration settings with details from the IDP metadata you got from the identity provider.
+
+> There's a tutorial
+>
+> We offer an example API [workflow](https://techdocs.akamai.com/linode-api/reference/configure-sso-login) you can follow to create an IDP configuration, test it, and configure an account with emergency access.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_idp_config`
+
+
+
+```ts twoslash
+import { postIdpConfig } from "@bnussman/linode-api";
+
+const data = await postIdpConfig({
+  body: {
+    label: "example",
+    saml: {
+      entity_id: "example",
+      identity_element: "NAME_ID",
+      idp_url: "example",
+      public_certificates: []
+    }
+  }
+});
+
+console.log(data);
+```
+
+
+### `postIdpConfigCertificate`
+
+Add an IDP certificate
+
+Adds a new public certificate to the external identity provider (IDP) configuration. One configuration can have several certificates to support a certificate rotation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `create_idp_config_cert`
+
+
+
+```ts twoslash
+import { postIdpConfigCertificate } from "@bnussman/linode-api";
+
+const data = await postIdpConfigCertificate({
+  path: {
+    idpConfigId: "example"
+  },
+  body: {
+    certificate: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `putIamDelegationChildAccountUsers`
+
+Update the account delegation for a child account
+
+Updates the list of users added to the account delegation for a specific child account. An *account delegation* is a group of parent account users, either admin or non-admin, delegated to manage a specific child account. The child account's admins manage the role assignment of delegate users on the child account. To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
+
+> Parent and child accounts feature
+>
+> This operation is available only within the context of the parent and child accounts feature and can be run only on a parent account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_delegate_users`
+
+
+
+```ts twoslash
+import { putIamDelegationChildAccountUsers } from "@bnussman/linode-api";
+
+const data = await putIamDelegationChildAccountUsers({
+  path: {
+    euuid: "example"
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putIamDelegationDefaultRolePermissions`
+
+Update the default role assignment for delegate users
+
+Updates the default role assignment for new delegate users on your child account. A *delegate user* is a user from the parent account delegated by a parent account's admin on the parent account to have access to your, child, account. Note that the change applies only to new delegate users coming to your account. To edit current delegate users' access, you need to run the [Update a user's access level](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions) operation. To learn more about the parent and child accounts feature and account delegations, see [Parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners).
+
+> Parent and child accounts feature
+>
+> This operation is available only within the context of the parent and child accounts feature and can be run only on a child account by its admin.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_default_delegate_access`
+
+
+
+```ts twoslash
+import { putIamDelegationDefaultRolePermissions } from "@bnussman/linode-api";
+
+const data = await putIamDelegationDefaultRolePermissions({
+  body: {
+    account_access: [],
+    entity_access: []
+  }
+});
+
+console.log(data);
+```
+
+
+### `putIamUsersRolePermissions`
+
+Update a user's access level
+
+Updates a user's access level on the account. The request includes account access and entity access roles.
+
+- **Account access roles**. These roles give access to account level operations, entities in the account both existing and to be created in the future, and creation of new entities.
+
+- **Entity access roles**. These roles provide access to specific entities that are already available on the account.
+
+To learn more, see the [Identity and Access in Cloud Manager terminology](https://techdocs.akamai.com/cloud-computing/docs/identity-and-access-cm#terminology). This operation replaces any existing role assignment. To completely block user's access to the account, pass an empty list, `[]`. To get the list of available roles, run the [List available roles](https://techdocs.akamai.com/linode-api/reference/get-role-permissions) operation.
+
+> Before you begin
+>
+> Before you run this operation, read [Comparison of Linode API for grants and Identity and Access](https://techdocs.akamai.com/cloud-computing/docs/migration-grants-identity-and-access#comparison-of-linode-api-for-grants-and-identity-and-access) to learn about the new experience and recommended use of the new Identity and Access endpoints.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_user_permissions`
+
+
+
+```ts twoslash
+import { putIamUsersRolePermissions } from "@bnussman/linode-api";
+
+const data = await putIamUsersRolePermissions({
+  path: {
+    username: "example"
+  },
+  body: {
+    account_access: [],
+    entity_access: []
+  }
+});
+
+console.log(data);
+```
+
+
+### `putIdpConfig`
+
+Update an IDP configuration
+
+Updates the external identity provider (IDP) configuration for the account. Top-level properties can be passed individually or together.  When included, you need to provide the entire IDP config object and it will overwrite existing values. This operation triggers an `update_idp_config` event.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_idp_config`
+
+
+
+```ts twoslash
+import { putIdpConfig } from "@bnussman/linode-api";
+
+const data = await putIdpConfig({
+  path: {
+    idpConfigId: "example"
+  },
+  body: {}
+});
+
+console.log(data);
+```
+
+
+### `putIdpConfigUsersExcluded`
+
+Update SSO user exceptions
+
+Replaces the list of SSO user exceptions. These users are part of the emergency account access (*break-glass user*) setup. They bypass the SSO enforcement and continue to log in with a password. Pass an empty `usernames` array to clear the list. To learn more about emergency access accounts and their recommended setup, see [Emergency access accounts](https://techdocs.akamai.com/cloud-computing/docs/single-sign-on-cm#emergency-access-accounts).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_idp_config_user_excludes`
+
+
+
+```ts twoslash
+import { putIdpConfigUsersExcluded } from "@bnussman/linode-api";
+
+const data = await putIdpConfigUsersExcluded({
+  path: {
+    idpConfigId: "example"
+  },
+  body: {
+    usernames: []
+  }
+});
+
+console.log(data);
+```
+
+
+### `putIdpConfigUsersIncluded`
+
+Update SSO-required users
+
+Replaces the list of users who are required to authenticate with SSO when the SSO enforcement is disabled. These users can test the IDP configuration before enforcing it for everyone. Pass an empty `usernames` array to clear the list.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_idp_config_user_includes`
+
+
+
+```ts twoslash
+import { putIdpConfigUsersIncluded } from "@bnussman/linode-api";
+
+const data = await putIdpConfigUsersIncluded({
+  path: {
+    idpConfigId: "example"
+  },
+  body: {
+    usernames: []
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteIdpConfig`
+
+Delete an IDP configuration
+
+Deletes the external identity provider (IDP) configuration for the account. The configuration object is soft-deleted, while certificates and user lists for both SSO-required or SSO exceptions are permanently deleted.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_idp_config`
+
+
+
+```ts twoslash
+import { deleteIdpConfig } from "@bnussman/linode-api";
+
+const data = await deleteIdpConfig({
+  path: {
+    idpConfigId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteIdpConfigCertificate`
+
+Delete an IDP certificate
+
+Deletes a specific certificate from the external identity provider (IDP) configuration. The IDP configuration needs to have at least one valid certificate at all times. If all existing certificates are expired, [add a new valid one](https://techdocs.akamai.com/linode-api/reference/post-idp-config-certificate) before removing the expired ones.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_idp_config_cert`
+
+
+
+```ts twoslash
+import { deleteIdpConfigCertificate } from "@bnussman/linode-api";
+
+const data = await deleteIdpConfigCertificate({
+  path: {
+    idpConfigId: "example",
+    certificateId: "example"
+  }
+});
+
+console.log(data);
+```
+
