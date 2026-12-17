@@ -39,16 +39,6 @@ async function getSymbolDescription(
     .replaceAll('}', '&#125;');
 }
 
-function getSymbolKind(symbol: ts.Symbol): string {
-  if (symbol.flags & ts.SymbolFlags.Function) return 'Function';
-  if (symbol.flags & ts.SymbolFlags.Class) return 'Class';
-  if (symbol.flags & ts.SymbolFlags.Interface) return 'Interface';
-  if (symbol.flags & ts.SymbolFlags.TypeAlias) return 'Type';
-  if (symbol.flags & ts.SymbolFlags.Enum) return 'Enum';
-  if (symbol.flags & ts.SymbolFlags.Variable) return 'Variable';
-  return 'Export';
-}
-
 async function formatTypeSignature(
   api: ts.API,
   signature: string,
@@ -106,8 +96,6 @@ async function generateSymbolSection(
     : '';
 
   return `### \`${symbol.name}\`
-
-**${getSymbolKind(symbol)}**
 
 ${description ? `${description}\n\n` : ''}\`\`\`ts
 ${signature}
