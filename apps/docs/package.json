@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "bun run generate:docs && vite dev",
     "build": "bun run generate:docs && vite build",
-    "generate:docs": "bun run ./scripts/generate-package-docs.ts",
+    "generate:docs": "bun run ./scripts/index.ts",
     "start": "serve .output/public --config ../../serve.json",
     "preview": "vite preview",
     "types:check": "tsc --noEmit"
