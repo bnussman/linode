@@ -1,6 +1,12 @@
 {
   "name": "@bnussman/linode-api",
-  "version": "0.0.3",
+  "version": "0.0.4",
+  "keywords": ["linode", "akamai", "api-v4", "typescript", "sdk", "http"],
+  "description": "TypeScript client for Akamai Cloud (Linode) APIv4",
+  "author": {
+    "name": "Banks Nussman",
+    "url": "https://github.com/bnussman"
+  },
   "type": "module",
   "files": ["dist"],
   "sideEffects": false,
