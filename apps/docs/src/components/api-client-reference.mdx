@@ -1,2368 +1,3 @@
-### `deleteAlertDefinition`
-
-Delete an alert definition
-
-__Limited availability__ Delete a specific alert definition on your account.
-
->
->
-> - You need `read_only` access to the [OAuth scope](https://techdocs.akamai.com/linode-api/reference/get-started#oauth-reference) for the target `serviceType`.
->
-> - An [alert definition](https://techdocs.akamai.com/linode-api/reference/get-alert-definitions) with a `type` of `system` can't be deleted.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `monitor:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteAlertDefinition } from "@bnussman/linode-api";
-
-const data = await deleteAlertDefinition({
-  path: {
-    serviceType: "example",
-    alertId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteClient`
-
-Delete an OAuth client
-
-Deletes an OAuth Client registered with Linode. The Client ID and Client secret will no longer be accepted by [login.linode.com](https://login.linode.com), and all tokens issued to this client will be invalidated (meaning that if your application was using a token, it will no longer work).
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_oauth_client`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `account:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteClient } from "@bnussman/linode-api";
-
-const data = await deleteClient({
-  path: {
-    clientId: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteDatabasesMysqlInstance`
-
-Delete a MySQL Managed Database
-
-Deletes a MySQL Managed Database from your account.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_mysql_database`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `databases:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteDatabasesMysqlInstance } from "@bnussman/linode-api";
-
-const data = await deleteDatabasesMysqlInstance({
-  path: {
-    mysqlInstanceId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteDatabasesPostgreSqlConnPool`
-
-Delete a PostgreSQL connection pool
-
-Delete a specific connection pool from a PostgreSQL Managed Database.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_postgresql_database_connection_pools`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `databases:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteDatabasesPostgreSqlConnPool } from "@bnussman/linode-api";
-
-const data = await deleteDatabasesPostgreSqlConnPool({
-  path: {
-    postgresqlInstanceId: 1,
-    poolName: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteDatabasesPostgreSqlInstance`
-
-Delete a PostgreSQL Managed Database
-
-Deletes a PostgreSQL Managed Database from your account.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_postgresql_database`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `databases:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteDatabasesPostgreSqlInstance } from "@bnussman/linode-api";
-
-const data = await deleteDatabasesPostgreSqlInstance({
-  path: {
-    postgresqlInstanceId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteDatabasesValkeyInstance`
-
-Delete a Valkey Managed Database
-
-__Limited availability__ Deletes a Valkey Managed Database from your account.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_valkey_database`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `databases:read_write`
-
-
-
-```ts twoslash
-import { deleteDatabasesValkeyInstance } from "@bnussman/linode-api";
-
-const data = await deleteDatabasesValkeyInstance({
-  path: {
-    valkeyInstanceId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteDestination`
-
-Delete a destination
-
-Delete a specific logs destination. Include the appropriate `destinationId` as a path parameter. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management. You can't delete a destination that's part of an active logs stream:
-
-1. With your target `destinationId` stored, run the [List streams](https://techdocs.akamai.com/linode-api/reference/get-stream) operation and store the `id` for all streams that are using the destination.
-
-2. Run the [Update a stream](https://techdocs.akamai.com/linode-api/reference/put-stream) operation for each stored stream `id`, and remove the target destination.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `monitor:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteDestination } from "@bnussman/linode-api";
-
-const data = await deleteDestination({
-  path: {
-    destinationId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteDisk`
-
-Delete a disk
-
-Delete a specific disk from a Linode.
-
->
->
-> Deleting a disk is a destructive action and can't be undone.
-
-You can't delete a disk on a Linode that has a `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_linode_disk`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `linodes:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteDisk } from "@bnussman/linode-api";
-
-const data = await deleteDisk({
-  path: {
-    linodeId: 1,
-    diskId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteDomain`
-
-Delete a domain
-
-Deletes a domain from DNS Manager. The domain will be removed from our nameservers shortly after this operation completes. This also deletes all associated domain records.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Roles: `domain_admin`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `domains:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteDomain } from "@bnussman/linode-api";
-
-const data = await deleteDomain({
-  path: {
-    domainId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteDomainRecord`
-
-Delete a domain record
-
-Deletes a Record on this Domain.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Roles: `domain_admin`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `domains:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteDomainRecord } from "@bnussman/linode-api";
-
-const data = await deleteDomainRecord({
-  path: {
-    domainId: 1,
-    recordId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteEntityTransfer`
-
-Cancel an entity transfer
-
-__Deprecated__ Run the [Cancel a service transfer](https://techdocs.akamai.com/linode-api/reference/delete-service-transfer) operation instead.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `account:read_write`
-
-
-
-```ts twoslash
-import { deleteEntityTransfer } from "@bnussman/linode-api";
-
-const data = await deleteEntityTransfer({
-  path: {
-    token: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteFirewall`
-
-Delete a firewall
-
-Delete a firewall. This also removes all of the firewall's rules from any services the firewall was assigned to.
-
-- Assigned Linodes must not have any ongoing live migrations.
-
-- A `firewall_delete` event is generated when this operation returns successfully.
-
-- An assigned default firewall can't be deleted.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_firewall`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `firewall:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteFirewall } from "@bnussman/linode-api";
-
-const data = await deleteFirewall({
-  path: {
-    firewallId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteFirewallDevice`
-
-Delete a firewall device
-
-Removes a Firewall Device, which removes a Firewall from the service it was assigned to by the Device. This removes all of the Firewall's Rules from the service. If any other Firewalls have been assigned to the service, then those Rules remain in effect.
-
-- Assigned Linodes must not have any ongoing live migrations.
-
-- A `firewall_device_remove` Event is generated when the Firewall Device is removed successfully.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_firewall_device`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `firewall:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteFirewallDevice } from "@bnussman/linode-api";
-
-const data = await deleteFirewallDevice({
-  path: {
-    firewallId: 1,
-    deviceId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteIdpConfig`
-
-Delete an IDP configuration
-
-Deletes the external identity provider (IDP) configuration for the account. The configuration object is soft-deleted, while certificates and user lists for both SSO-required or SSO exceptions are permanently deleted.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_idp_config`
-
-
-
-```ts twoslash
-import { deleteIdpConfig } from "@bnussman/linode-api";
-
-const data = await deleteIdpConfig({
-  path: {
-    idpConfigId: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteIdpConfigCertificate`
-
-Delete an IDP certificate
-
-Deletes a specific certificate from the external identity provider (IDP) configuration. The IDP configuration needs to have at least one valid certificate at all times. If all existing certificates are expired, [add a new valid one](https://techdocs.akamai.com/linode-api/reference/post-idp-config-certificate) before removing the expired ones.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_idp_config_cert`
-
-
-
-```ts twoslash
-import { deleteIdpConfigCertificate } from "@bnussman/linode-api";
-
-const data = await deleteIdpConfigCertificate({
-  path: {
-    idpConfigId: "example",
-    certificateId: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteImage`
-
-Delete an image
-
-Deletes a private image.
-
->
->
-> - You can't undo this delete action.
->
-> - When you delete an image, all [replicated instances](https://techdocs.akamai.com/linode-api/reference/post-replicate-image) of that image are also deleted.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_image`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `images:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteImage } from "@bnussman/linode-api";
-
-const data = await deleteImage({
-  path: {
-    imageId: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteIpv6Range`
-
-Delete an IPv6 range
-
-Removes this IPv6 range from your account and disconnects the range from any assigned Linodes.
-
->
->
-> You can't delete shared IPv6 ranges. Contact Customer Support for assistance.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `ips:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteIpv6Range } from "@bnussman/linode-api";
-
-const data = await deleteIpv6Range({
-  path: {
-    range: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteLinodeConfig`
-
-Delete a configuration profile
-
-Delete a specific configuration profile from the specified Linode.
-
-You can't delete a configuration profile from a Linode that has a `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_linode_config_profile`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `linodes:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteLinodeConfig } from "@bnussman/linode-api";
-
-const data = await deleteLinodeConfig({
-  path: {
-    linodeId: 1,
-    configId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteLinodeConfigInterface`
-
-Delete a configuration profile interface
-
-Deletes a configuration profile interface from a specific configuration profile, on a specific Linode. A successful request triggers a `linode_config_update` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
-
-Consider these points before deleting a configuration profile interface:
-
-- You can't delete an active configuration profile interface. First, you need to shut down the associated Linode or restart it using another configuration profile.
-
-- You can't delete a configuration profile interface from a Linode that has a `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_linode_config_profile_interface`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `linodes:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteLinodeConfigInterface } from "@bnussman/linode-api";
-
-const data = await deleteLinodeConfigInterface({
-  path: {
-    linodeId: 1,
-    configId: 1,
-    interfaceId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteLinodeInstance`
-
-Delete a Linode
-
-Deletes a Linode.
-
->
->
-> Deleting a Linode is a destructive action and can't be undone.
-
-Consider these points before deleting a Linode:
-
-- Any unreserved (ephemeral) IP addresses assigned to the Linode are given up. Reserved IP addresses remain on your account and available to assign to another Linode or NodeBalancer within the same region. Reserved IP fees remain active as long as the address is held on your account, regardless of its assignment status.
-
-- All disks, backups, configuration profiles, and interfaces assigned to the Linode are also are deleted.
-
-- Any Block Storage volumes assigned to the Linode are detached.
-
-- Billing for the Linode and its associated services stops. You're billed for time used within the billing period the Linode was active.
-
-- You can't delete a Linode that's currently being [cloned](https://techdocs.akamai.com/linode-api/reference/post-clone-linode-instance) or [restored from a backup](https://techdocs.akamai.com/linode-api/reference/post-restore-backup).
-
-- You can't delete a Linode that has a `cannot_delete` or `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_linode`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `linodes:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteLinodeInstance } from "@bnussman/linode-api";
-
-const data = await deleteLinodeInstance({
-  path: {
-    linodeId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteLinodeInterface`
-
-Delete a Linode interface
-
-Deletes a Linode interface on a specific Linode. Consider these points when deleting a Linode interface:
-
-- You can't delete an active interface. First, you need to shut down the associated Linode.
-
-- You can't delete a Linode interface from a Linode that has a `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
-
-- NAT Gateway downscaling (VPC interfaces only)
-
-- If you delete a VPC interface on a subnet with an active NAT Gateway, and it was the last active portset utilizing a specific IP address on an autoscaled NAT Gateway, that IP address is immediately deallocated and returned to the shared platform pool.
-- Because autoscaled NAT Gateway IPs are released automatically, you may permanently lose ownership of these public IP addresses when deleting VPC interfaces. If your external systems rely on allowlisting these specific egress IPs, configure your NAT Gateway to use manual address management.
-- Powering down or shutting down a Linode doesn't free its NAT Gateway portset. Outbound ports remain strictly reserved for the VPC interface while it exists. To free up the portset and trigger downscaling, you must explicitly delete the VPC interface.
-
-- You can't delete an individual RDMA VPC interface. These interfaces are structurally linked to specialized GPU plans. To remove an RDMA VPC interface, you need to delete the Linode instance entirely, which automatically removes its associated virtual attachments.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `update_linode`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `linodes:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteLinodeInterface } from "@bnussman/linode-api";
-
-const data = await deleteLinodeInterface({
-  path: {
-    linodeId: 1,
-    interfaceId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteLinodeIp`
-
-Delete an IPv4 address
-
-Deletes a public or private IPv4 address assigned to this Linode. Consider these points before deleting an IPv4 address:
-
-- A delete will fail if the target address is the Linode's last remaining public IPv4 address, or if the address has a 1:1 NAT with an active VPC subnet address.
-
-- You can't use this operation to delete an IPv4 address assigned to a Linode interface. Run the [update the Linode interface](https://techdocs.akamai.com/linode-api/reference/put-linode-interface) operation instead.
-
-- You can't delete an IPv4 address from a Linode that has a `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `update_linode`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `linodes:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteLinodeIp } from "@bnussman/linode-api";
-
-const data = await deleteLinodeIp({
-  path: {
-    linodeId: 1,
-    address: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteLkeCluster`
-
-Delete a Kubernetes cluster
-
-Deletes a cluster from your account.
-
->
->
-> Deleting a cluster is a destructive action and can't be undone.
-
-When a cluster is deleted, all supporting Kubernetes services are removed from your account along with all Linodes in your cluster's node pools. You must have `read_write` permission to the cluster to initiate deletion.
-
-Some additional services associated with your cluster remain active on your account. These services include NodeBalancers and Block Storage volumes. To avoid further charges, delete these services manually through Cloud Manager, the Linode CLI, or the Linode API.
-
-Account administrators can configure a resource lock with the [Create a resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) operation to prevent a cluster from being deleted. They can also remove the lock with the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Roles: `lkecluster_admin`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `lke:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteLkeCluster } from "@bnussman/linode-api";
-
-const data = await deleteLkeCluster({
-  path: {
-    clusterId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteLkeClusterAcl`
-
-Delete the control plane access control list
-
-Disables control plane access controls and deletes all rules. It has the same effect as calling `PUT` with an ACL JSON map value of `&#123;"enabled": false&#125;`.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Roles: `lkecluster_admin`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `lke:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteLkeClusterAcl } from "@bnussman/linode-api";
-
-const data = await deleteLkeClusterAcl({
-  path: {
-    clusterId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteLkeClusterKubeconfig`
-
-Delete a Kubeconfig
-
-Delete and regenerate the Kubeconfig file for a Cluster.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Roles: `lkecluster_admin`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `lke:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteLkeClusterKubeconfig } from "@bnussman/linode-api";
-
-const data = await deleteLkeClusterKubeconfig({
-  path: {
-    clusterId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteLkeClusterNode`
-
-Delete a node
-
-Deletes a specific node from a node pool.
-
-__Deleting a Node is a destructive action and cannot be undone.__
-
-Deleting a node reduces the size of the node pool it belongs to.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Roles: `lkecluster_admin`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `lke:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteLkeClusterNode } from "@bnussman/linode-api";
-
-const data = await deleteLkeClusterNode({
-  path: {
-    clusterId: 1,
-    nodeId: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteLkeNodePool`
-
-Delete a node pool
-
-Delete a specific node pool from a Kubernetes cluster.
-
-__Deleting a node pool is a destructive action and can't be undone.__
-
-Deleting a node pool deletes all Linodes within that pool.
-
-Account administrators can configure a resource lock with the [Create a resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) operation to prevent a node pool from being deleted. They can also remove the lock with the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Roles: `lkecluster_admin`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `lke:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteLkeNodePool } from "@bnussman/linode-api";
-
-const data = await deleteLkeNodePool({
-  path: {
-    clusterId: 1,
-    poolId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteLkeServiceToken`
-
-Delete a service token
-
-Delete and regenerate the service account token for a Cluster.
-
->
->
-> When you regenerate a service account token, the cluster's control plane components and Linode CSI drivers are also restarted and configured with the new token. High availability clusters shouldn't experience any disruption, while standard clusters may experience brief control plane downtime while components are restarted.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Roles: `lkecluster_admin`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `lke:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteLkeServiceToken } from "@bnussman/linode-api";
-
-const data = await deleteLkeServiceToken({
-  path: {
-    clusterId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteLongviewClient`
-
-Delete a Longview client
-
-Deletes a Longview Client from your Account.
-
-__All information stored for this client will be lost.__
-
-This _does not_ uninstall the Longview Client application for your Linode - you must do that manually.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Roles: `longview_admin`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `longview:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteLongviewClient } from "@bnussman/linode-api";
-
-const data = await deleteLongviewClient({
-  path: {
-    clientId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteManagedContact`
-
-Delete a managed contact
-
-Deletes a managed contact.
-
-This operation can only be accessed by the unrestricted users of an account.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `account:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteManagedContact } from "@bnussman/linode-api";
-
-const data = await deleteManagedContact({
-  path: {
-    contactId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteManagedService`
-
-Delete a managed service monitor
-
-Deletes a service monitor, so that the service is no longer monitored by Linode Managed.
-
-This operation can only be accessed by the unrestricted users of an account.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `account:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteManagedService } from "@bnussman/linode-api";
-
-const data = await deleteManagedService({
-  path: {
-    serviceId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteNatgateway`
-
-Delete a NAT Gateway
-
-__Beta__ Deletes a specified NAT Gateway from your account.
-
-The NAT Gateway must not be attached to any active VPC subnets. If it's currently handling traffic or attached, the deletion request fails.
-- Upon deletion, any manually assigned, pre-reserved public IPv4 addresses are automatically detached but remain reserved in your account pool, generating a `reserved_ip_unassign` action.
-- Any automatically scaled public IP addresses are permanently released back to the platform.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `natgateways:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteNatgateway } from "@bnussman/linode-api";
-
-const data = await deleteNatgateway({
-  path: {
-    natgatewayId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteNatgatewayAddress`
-
-Remove a NAT Gateway IP address
-
-__Beta__ Removes a specific public IPv4 address from an existing NAT Gateway and returns it to your account's unassigned pool.
-
-- The NAT Gateway must exist and can't have autoscaling enabled.
-- The specified public IP address must be assigned to the targeted NAT Gateway.
-- The address must be unused, and `in_use` must be `false`. If any active network interfaces are still routed through this address, the delete request fails.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `natgateways:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteNatgatewayAddress } from "@bnussman/linode-api";
-
-const data = await deleteNatgatewayAddress({
-  path: {
-    natgatewayId: 1,
-    natgatewayAddress: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteNodeBalancer`
-
-Delete a NodeBalancer
-
-Deletes a NodeBalancer.
-
-__This is a destructive action and cannot be undone.__
-
-A NodeBalancer can't be deleted if it has a `cannot_delete` or a `cannot_delete_with_subresources` lock. Only account administrators can remove locks using the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
-
-Deleting a NodeBalancer also deletes all associated configurations and nodes. However, the backend servers represented by these nodes are not changed or removed.
-
-When you delete a NodeBalancer, you lose access to the ephemeral IP addresses assigned to it. When a NodeBalancer is deleted, any assigned reserved IP remains on your account in an unassigned state, preserving the address for future use. Conversely, ephemeral IPs are released and can't be recovered.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_nodebalancer`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `nodebalancers:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteNodeBalancer } from "@bnussman/linode-api";
-
-const data = await deleteNodeBalancer({
-  path: {
-    nodeBalancerId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteNodeBalancerConfig`
-
-Delete a config
-
-Deletes the configuration for a port of this NodeBalancer.
-
-__This can't be undone.__
-
-A NodeBalancer configuration can't be deleted if it has a `cannot_delete_with_subresources` lock. Only account administrators can remove locks using the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
-
-Once completed, this NodeBalancer will no longer respond to requests on the given port. This also deletes all associated NodeBalancerNodes, but the Linodes they were routing traffic to will be unchanged and will not be removed.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_nodebalancer_config`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `nodebalancers:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteNodeBalancerConfig } from "@bnussman/linode-api";
-
-const data = await deleteNodeBalancerConfig({
-  path: {
-    nodeBalancerId: 1,
-    configId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteNodeBalancerConfigNode`
-
-Delete a NodeBalancer's node
-
-Deletes a node from a configuration. This backend will no longer receive traffic for the configured port of this NodeBalancer.
-
-A NodeBalancer backend node can't be deleted if it has a `cannot_delete_with_subresources` lock. Only account administrators can remove locks using the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
-
-This does not change or remove the Linode whose address was used in the creation of this node.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_nodebalancer_config_node`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `nodebalancers:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteNodeBalancerConfigNode } from "@bnussman/linode-api";
-
-const data = await deleteNodeBalancerConfigNode({
-  path: {
-    nodeBalancerId: 1,
-    configId: 1,
-    nodeId: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteNotificationChannel`
-
-Delete a notification channel
-
-__Limited availability__ Delete a specific monitoring alert notification channel with a `type` of `user`. You can't delete a `system` notification channel. You also can't delete a `user` channel that's actively used in an alert:
-
-1. Run the [List alerts for a notification channel](https://techdocs.akamai.com/linode-api/reference/get-notification-channel-alerts) operation, using the stored `channelId` for your notification channel.
-
-2. Store the `id` for each alert that uses the notification channel.
-
-3. Run the [Update an alert definition](https://techdocs.akamai.com/linode-api/reference/put-alert-definition) operation for each stored alert `id`. Include the `channel_ids` object in the request and ensure that the notification `channelId` is _left out_. This removes the notification channel from the alert definition.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `monitor:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteNotificationChannel } from "@bnussman/linode-api";
-
-const data = await deleteNotificationChannel({
-  path: {
-    channelId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteObjectStorageBucket`
-
-Remove an Object Storage bucket
-
-Removes a single bucket.
-
->
->
-> You need to remove all objects from a bucket before you can delete it. While you can delete a bucket using the [CLI](https://techdocs.akamai.com/cloud-computing/docs/using-s3cmd-with-object-storage#delete-a-bucket), this operation fails if the bucket contains too many objects. The best way to empty large buckets is to configure lifecycle policies. Set a policy to remove all objects, wait a day or more for the system to remove all objects, then delete the bucket. For more details, see [Lifecycle policies](https://techdocs.akamai.com/cloud-computing/docs/lifecycle-policies).
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `object_storage:read_write`
-
-
-
-```ts twoslash
-import { deleteObjectStorageBucket } from "@bnussman/linode-api";
-
-const data = await deleteObjectStorageBucket({
-  path: {
-    regionId: "example",
-    bucket: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteObjectStorageKey`
-
-Revoke an Object Storage access key
-
-Revokes an Object Storage access key. Once revoked, the access key can no longer be used by third-party clients. A successful request triggers an `obj_access_key_delete` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
-
->
->
-> This operation has specific [rate limits](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `object_storage:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteObjectStorageKey } from "@bnussman/linode-api";
-
-const data = await deleteObjectStorageKey({
-  path: {
-    keyId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteObjectStorageSsl`
-
-Delete a bucket's TLS/SSL certificate
-
-Deletes this Object Storage bucket's user uploaded TLS/SSL certificate and private key.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `object_storage:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteObjectStorageSsl } from "@bnussman/linode-api";
-
-const data = await deleteObjectStorageSsl({
-  path: {
-    regionId: "example",
-    bucket: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deletePaymentMethod`
-
-Delete a payment method
-
-Deactivate the specified Payment Method.
-
-The default Payment Method can not be deleted. To add a new default Payment Method, run the [Add a payment method](https://techdocs.akamai.com/linode-api/reference/post-payment-method) operation. To designate an existing Payment Method as the default method, run the [Set a default payment method](https://techdocs.akamai.com/linode-api/reference/post-make-payment-method-default) operation.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_payment_method`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `account:read_only`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deletePaymentMethod } from "@bnussman/linode-api";
-
-const data = await deletePaymentMethod({
-  path: {
-    paymentMethodId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deletePersonalAccessToken`
-
-Revoke a personal access token
-
-Revokes a personal access token. The token will be invalidated immediately, and requests using that token will fail with a 401. It is possible to revoke access to the token making the request to revoke a token, but keep in mind that doing so could lose you access to the api and require you to create a new token through some other means.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_profile_pat`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `account:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deletePersonalAccessToken } from "@bnussman/linode-api";
-
-const data = await deletePersonalAccessToken({
-  path: {
-    tokenId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deletePlacementGroup`
-
-Delete a placement group
-
-Deletes a placement group you have permission to `read_write`.
-
-- Deleting a placement group can't be undone.
-
-- All Linodes need to be [removed](https://techdocs.akamai.com/linode-api/reference/post-group-unassign) before you can delete a placement group.
-
-- If your placement group is non-compliant, you can't delete it. You need to wait for our help to bring it [compliant](https://www.linode.com/docs/products/compute/compute-instances/guides/placement-groups/#non-compliance-precedence).
-
-&lt;&lt;LB>>
-
->
->
-> To run this operation, your user needs the `add_linodes` [grant](https://techdocs.akamai.com/linode-api/reference/get-user-grants). Talk to your local account administrator about grant management for your user.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `linodes:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deletePlacementGroup } from "@bnussman/linode-api";
-
-const data = await deletePlacementGroup({
-  path: {
-    groupId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteProfileApp`
-
-Revoke app access
-
-Expires this app token. This token can no longer be used to access your account.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `revoke_profile_app`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `account:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteProfileApp } from "@bnussman/linode-api";
-
-const data = await deleteProfileApp({
-  path: {
-    appId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteProfilePhoneNumber`
-
-Delete a phone number
-
-Delete the verified phone number for the User making this request.
-
-Use this operation to opt out of SMS messages for the requesting User after a phone number has been verified with the [Verify a phone number](https://techdocs.akamai.com/linode-api/reference/post-profile-phone-number-verify) operation.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_profile_phone_number`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `account:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteProfilePhoneNumber } from "@bnussman/linode-api";
-
-const data = await deleteProfilePhoneNumber();
-
-console.log(data);
-```
-
-
-### `deleteReservedIp`
-
-Unreserve an IP address
-
-Permanently removes the reserved IP address from your account and stops all associated charges. Once unreserved, the IP address can't be recovered.
-
-If you unreserve an IP address that is actively assigned to a NAT Gateway or a NodeBalancer:
-
-- The reservation is removed and billing stops. The IP address remains attached and actively used by the NAT Gateway.
-
-- NAT translation and outbound connectivity will not be interrupted. The IP simply transitions from a reserved state to an ephemeral state owned by the underlying platform service.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `ips:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteReservedIp } from "@bnussman/linode-api";
-
-const data = await deleteReservedIp({
-  path: {
-    address: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteResourceLock`
-
-Delete a resource lock
-
-__Beta__ Delete a specific resource lock. Once deleted, the resource it was assigned to is unlocked, and that resource can be deleted. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
-
->
->
-> For specific delete instructions and requirements, see the relevant resource's delete operation documentation.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `account:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteResourceLock } from "@bnussman/linode-api";
-
-const data = await deleteResourceLock({
-  path: {
-    resourceLockId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteRuleset`
-
-Delete a Rule Set
-
-Deletes a Rule Set that belongs to your account and is not referenced by any Cloud Firewall. If the Rule Set is still in use, it is marked for deletion and will be deleted once all references are removed.
-
-If the Rule Set was created by a managed service (`is_service_defined` is `true`), it can't be deleted using a non-service account.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `firewall:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteRuleset } from "@bnussman/linode-api";
-
-const data = await deleteRuleset({
-  path: {
-    ruleSetId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteServiceTransfer`
-
-Cancel a service transfer
-
-Cancels the service transfer for the provided `token`.
-
-These points apply to canceling a service transfer:
-
-- An cancellation notification is sent to the email address that's assigned to the account that requested the transfer.
-
-- Once canceled, the transfer can't be accepted or acted on in any way. If you cancel by mistake, you need to [create](https://techdocs.akamai.com/linode-api/reference/post-service-transfer) a new service transfer.
-
-- You can't cancel a service transfer if it's expired or it's been [accepted](https://techdocs.akamai.com/linode-api/reference/post-accept-service-transfer).
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `cancel_service_transfer`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `account:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteServiceTransfer } from "@bnussman/linode-api";
-
-const data = await deleteServiceTransfer({
-  path: {
-    token: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteSharegroup`
-
-Delete a share group
-
-__Beta__ Deletes an owned share group. All shared group members lose access to the images within the group upon deletion.
-
-- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
-
->
->
-> This operation is in Beta and available from the `v4beta` URL.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `images:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteSharegroup } from "@bnussman/linode-api";
-
-const data = await deleteSharegroup({
-  path: {
-    sharegroupId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteSharegroupImageshare`
-
-Revoke access to a shared image
-
-__Beta__ Revokes access to a shared image within an owned group for all members.
-
-- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group. To get the `imageId`, run the [List shared images by group](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-images) operation.
-
-- To add a private image back to a share group, run the [Add images to a share group](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-images).
-
->
->
-> This operation is in Beta and available from the `v4beta` URL.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `images:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteSharegroupImageshare } from "@bnussman/linode-api";
-
-const data = await deleteSharegroupImageshare({
-  path: {
-    sharegroupId: 1,
-    imageId: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteSharegroupMemberToken`
-
-Revoke a membership token
-
-__Beta__ Revokes a membership token accepted into a share group. Members with `revoked` status immediately lose access to shared images, and can't deploy them anymore.
-
-- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
-
-- Run the [List members by share group](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-members) operation to get the `token_uuid` for a current group member. After revoking a membership, you can run this operation to check its status.
-
->
->
-> This operation is in Beta and available from the `v4beta` URL.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `images:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteSharegroupMemberToken } from "@bnussman/linode-api";
-
-const data = await deleteSharegroupMemberToken({
-  path: {
-    sharegroupId: 1,
-    tokenUuid: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteSharegroupToken`
-
-Delete a token
-
-__Beta__ Removes an existing membership token for a share group member or a pending membership.
-
-- To get the `token_uuid`, run the [List tokens](https://techdocs.akamai.com/linode-api/reference/get-user-tokens) operation.
-
->
->
-> This operation is in Beta and available from the `v4beta` URL.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `images:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteSharegroupToken } from "@bnussman/linode-api";
-
-const data = await deleteSharegroupToken({
-  path: {
-    tokenUuid: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteSshKey`
-
-Delete an SSH key
-
-Deletes an SSH Key you have access to.
-
->
->
-> This operation only deletes a key's association from your profile. It doesn't remove it from any Linode or disk that was deployed with `authorized_keys`. You need to manually delete the key on the Linode or disk.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_profile_ssh_key`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `account:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteSshKey } from "@bnussman/linode-api";
-
-const data = await deleteSshKey({
-  path: {
-    sshKeyId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteStackScript`
-
-Delete a StackScript
-
-Deletes a private StackScript. You can't delete a public StackScript.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Roles: `stackscript_admin`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `stackscripts:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteStackScript } from "@bnussman/linode-api";
-
-const data = await deleteStackScript({
-  path: {
-    stackscriptId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteStream`
-
-Delete a stream
-
-Delete a specific logs stream. Include the appropriate `streamId` as a path parameter. Run the [List streams](https://techdocs.akamai.com/linode-api/reference/get-streams) operation and store the `id` for the applicable one. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `monitor:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteStream } from "@bnussman/linode-api";
-
-const data = await deleteStream({
-  path: {
-    streamId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteTag`
-
-Delete a tag
-
-Deletes the tag and removes it from all tagged objects and reserved IPs. This doesn't delete the objects or reserved IPs. This operation can only be accessed by account users with _unrestricted_ access. Talk to your local account administrator about access management.
-
->
->
-> Tags without any related objects are periodically cleaned up by the system.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `account:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteTag } from "@bnussman/linode-api";
-
-const data = await deleteTag({
-  path: {
-    tagLabel: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteTrustedDevice`
-
-Revoke a trusted device
-
-Revoke an active trusted device for your user.  Once a trusted device is revoked, this device will have to log in again before accessing your account.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `revoke_profile_device`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `account:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteTrustedDevice } from "@bnussman/linode-api";
-
-const data = await deleteTrustedDevice({
-  path: {
-    deviceId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteUser`
-
-Delete a user
-
-Deletes a user. The API immediately logs the user out and removes their access to all Akamai Cloud services.
-
-__Parent and child accounts__
-
-In the context of the [parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) feature, you can't delete a user with the `delegate` user type on a child account.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_user`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `account:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteUser } from "@bnussman/linode-api";
-
-const data = await deleteUser({
-  path: {
-    username: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteVlan`
-
-Delete a VLAN
-
-This operation deletes a legacy configuration profile VLAN interface. To delete a Linode interface VLAN, use the [Delete a Linode interface](https://techdocs.akamai.com/linode-api/reference/delete-linode-interface) operation.
-
-You can't delete a VLAN if it's still attached to a Linode. There are a few ways to detach it:
-- [Update](https://techdocs.akamai.com/linode-api/reference/put-linode-config) the active configuration profile to remove the VLAN interface, then [reboot](https://techdocs.akamai.com/linode-api/reference/post-reboot-linode-instance) the Linode.
-- [Create a config profile](https://techdocs.akamai.com/linode-api/reference/post-add-linode-config) without the VLAN interface, then [reboot](https://techdocs.akamai.com/linode-api/reference/post-reboot-linode-instance) the Linode into the new configuration profile.
-- [Delete](https://techdocs.akamai.com/linode-api/reference/delete-linode-instance) the Linode.
-
-A successful request triggers a `vlan_delete` event.
-
->
->
-> VLANs without any attached Linodes are periodically cleaned up by the system.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `linodes:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteVlan } from "@bnussman/linode-api";
-
-const data = await deleteVlan({
-  path: {
-    label: "example",
-    regionId: "example"
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteVolume`
-
-Delete a volume
-
-Delete a Block Storage volume. Some conditions apply when deleting a volume:
-
-- Deleting a volume can't be undone.
-
-- Deleting stops billing for the volume. You'll be billed for the time the volume was active during the current billing period.
-
-- You can't delete a volume that's attached to a Linode currently being [migrated](https://techdocs.akamai.com/linode-api/reference/post-migrate-linode-instance). You need to wait for the migration to complete.
-
-- You can't delete a volume that has a `cannot_delete` or `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_volume`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `volumes:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteVolume } from "@bnussman/linode-api";
-
-const data = await deleteVolume({
-  path: {
-    volumeId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteVpc`
-
-Delete a VPC
-
-Delete a single VPC and all of its subnets.
-
-- A successful request triggers a `vpc_delete` event and `subnet_delete` events for each deleted VPC subnet.
-- All of the VPC's subnets need to be eligible for deletion. You need to delete all network interfaces each subnet is assigned to. If those interfaces are active, you need to shut down the associated Linodes first. If any subnet can't be deleted, it prevents the VPC and its subnets from being deleted.
-- You can't delete a VPC if a NodeBalancer or a managed database is attached to one of its subnets.
-- A VPC can't be deleted if any of its subnets contain an active RDMA VPC interface. To remove an RDMA VPC interface from a subnet, you must either move the interface to a different subnet or delete the Linode instance it belongs to.
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_vpc`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `vpc:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteVpc } from "@bnussman/linode-api";
-
-const data = await deleteVpc({
-  path: {
-    vpcId: 1
-  }
-});
-
-console.log(data);
-```
-
-
-### `deleteVpcSubnet`
-
-Delete a VPC subnet
-
-Delete a single VPC subnet. A successful request triggers a `subnet_delete` event.
-
->
->
-> You need to delete all network interfaces, managed databases, and NodeBalancers assigned to this subnet before you can delete it.
->
-> - `public`, `vpc` and `vlan` interfaces: If interfaces are active, the associated Linode must be shut down before they can be removed.
-> - `rdma_vpc` interfaces: You can't delete an RDMA VPC interface directly. To remove RDMA VPC interfaces and delete an RDMA subnet, you must first delete the associated Linodes.
->
-> For more information, see:
->
-> - [Delete a Linode interface](https://techdocs.akamai.com/linode-api/reference/delete-linode-interface) and [Delete a configuration profile interface](https://techdocs.akamai.com/linode-api/reference/delete-linode-config-interface)
-> - [Delete a Linode](https://techdocs.akamai.com/linode-api/reference/delete-linode-instance)
-> - [Delete a MySQL Managed Database](https://techdocs.akamai.com/linode-api/reference/delete-databases-mysql-instance) and [Delete a PostgreSQL Managed Database](https://techdocs.akamai.com/linode-api/reference/delete-databases-postgre-sql-instance)
-> - [Delete a NodeBalancer](https://techdocs.akamai.com/linode-api/reference/delete-node-balancer)
-
-
-**Permissions and scopes**
-
-To call this operation, you need the following:
-
-- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
-- Permissions: `delete_vpc_subnet`
-- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
-
-- Scopes: `vpc:read_write`
-
-[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
-
-
-
-```ts twoslash
-import { deleteVpcSubnet } from "@bnussman/linode-api";
-
-const data = await deleteVpcSubnet({
-  path: {
-    vpcId: 1,
-    vpcSubnetId: 1
-  }
-});
-
-console.log(data);
-```
-
-
 ### `getAccount`
 
 Get your account
@@ -19784,6 +17419,2371 @@ const data = await putVpcSubnet({
     vpcSubnetId: 1
   },
   body: {}
+});
+
+console.log(data);
+```
+
+
+### `deleteAlertDefinition`
+
+Delete an alert definition
+
+__Limited availability__ Delete a specific alert definition on your account.
+
+>
+>
+> - You need `read_only` access to the [OAuth scope](https://techdocs.akamai.com/linode-api/reference/get-started#oauth-reference) for the target `serviceType`.
+>
+> - An [alert definition](https://techdocs.akamai.com/linode-api/reference/get-alert-definitions) with a `type` of `system` can't be deleted.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteAlertDefinition } from "@bnussman/linode-api";
+
+const data = await deleteAlertDefinition({
+  path: {
+    serviceType: "example",
+    alertId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteClient`
+
+Delete an OAuth client
+
+Deletes an OAuth Client registered with Linode. The Client ID and Client secret will no longer be accepted by [login.linode.com](https://login.linode.com), and all tokens issued to this client will be invalidated (meaning that if your application was using a token, it will no longer work).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_oauth_client`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteClient } from "@bnussman/linode-api";
+
+const data = await deleteClient({
+  path: {
+    clientId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteDatabasesMysqlInstance`
+
+Delete a MySQL Managed Database
+
+Deletes a MySQL Managed Database from your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_mysql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteDatabasesMysqlInstance } from "@bnussman/linode-api";
+
+const data = await deleteDatabasesMysqlInstance({
+  path: {
+    mysqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteDatabasesPostgreSqlConnPool`
+
+Delete a PostgreSQL connection pool
+
+Delete a specific connection pool from a PostgreSQL Managed Database.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_postgresql_database_connection_pools`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteDatabasesPostgreSqlConnPool } from "@bnussman/linode-api";
+
+const data = await deleteDatabasesPostgreSqlConnPool({
+  path: {
+    postgresqlInstanceId: 1,
+    poolName: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteDatabasesPostgreSqlInstance`
+
+Delete a PostgreSQL Managed Database
+
+Deletes a PostgreSQL Managed Database from your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_postgresql_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteDatabasesPostgreSqlInstance } from "@bnussman/linode-api";
+
+const data = await deleteDatabasesPostgreSqlInstance({
+  path: {
+    postgresqlInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteDatabasesValkeyInstance`
+
+Delete a Valkey Managed Database
+
+__Limited availability__ Deletes a Valkey Managed Database from your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_valkey_database`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `databases:read_write`
+
+
+
+```ts twoslash
+import { deleteDatabasesValkeyInstance } from "@bnussman/linode-api";
+
+const data = await deleteDatabasesValkeyInstance({
+  path: {
+    valkeyInstanceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteDestination`
+
+Delete a destination
+
+Delete a specific logs destination. Include the appropriate `destinationId` as a path parameter. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management. You can't delete a destination that's part of an active logs stream:
+
+1. With your target `destinationId` stored, run the [List streams](https://techdocs.akamai.com/linode-api/reference/get-stream) operation and store the `id` for all streams that are using the destination.
+
+2. Run the [Update a stream](https://techdocs.akamai.com/linode-api/reference/put-stream) operation for each stored stream `id`, and remove the target destination.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteDestination } from "@bnussman/linode-api";
+
+const data = await deleteDestination({
+  path: {
+    destinationId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteDisk`
+
+Delete a disk
+
+Delete a specific disk from a Linode.
+
+>
+>
+> Deleting a disk is a destructive action and can't be undone.
+
+You can't delete a disk on a Linode that has a `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_linode_disk`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteDisk } from "@bnussman/linode-api";
+
+const data = await deleteDisk({
+  path: {
+    linodeId: 1,
+    diskId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteDomain`
+
+Delete a domain
+
+Deletes a domain from DNS Manager. The domain will be removed from our nameservers shortly after this operation completes. This also deletes all associated domain records.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `domain_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `domains:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteDomain } from "@bnussman/linode-api";
+
+const data = await deleteDomain({
+  path: {
+    domainId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteDomainRecord`
+
+Delete a domain record
+
+Deletes a Record on this Domain.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `domain_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `domains:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteDomainRecord } from "@bnussman/linode-api";
+
+const data = await deleteDomainRecord({
+  path: {
+    domainId: 1,
+    recordId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteEntityTransfer`
+
+Cancel an entity transfer
+
+__Deprecated__ Run the [Cancel a service transfer](https://techdocs.akamai.com/linode-api/reference/delete-service-transfer) operation instead.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+
+
+```ts twoslash
+import { deleteEntityTransfer } from "@bnussman/linode-api";
+
+const data = await deleteEntityTransfer({
+  path: {
+    token: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteFirewall`
+
+Delete a firewall
+
+Delete a firewall. This also removes all of the firewall's rules from any services the firewall was assigned to.
+
+- Assigned Linodes must not have any ongoing live migrations.
+
+- A `firewall_delete` event is generated when this operation returns successfully.
+
+- An assigned default firewall can't be deleted.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_firewall`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteFirewall } from "@bnussman/linode-api";
+
+const data = await deleteFirewall({
+  path: {
+    firewallId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteFirewallDevice`
+
+Delete a firewall device
+
+Removes a Firewall Device, which removes a Firewall from the service it was assigned to by the Device. This removes all of the Firewall's Rules from the service. If any other Firewalls have been assigned to the service, then those Rules remain in effect.
+
+- Assigned Linodes must not have any ongoing live migrations.
+
+- A `firewall_device_remove` Event is generated when the Firewall Device is removed successfully.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_firewall_device`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteFirewallDevice } from "@bnussman/linode-api";
+
+const data = await deleteFirewallDevice({
+  path: {
+    firewallId: 1,
+    deviceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteIdpConfig`
+
+Delete an IDP configuration
+
+Deletes the external identity provider (IDP) configuration for the account. The configuration object is soft-deleted, while certificates and user lists for both SSO-required or SSO exceptions are permanently deleted.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_idp_config`
+
+
+
+```ts twoslash
+import { deleteIdpConfig } from "@bnussman/linode-api";
+
+const data = await deleteIdpConfig({
+  path: {
+    idpConfigId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteIdpConfigCertificate`
+
+Delete an IDP certificate
+
+Deletes a specific certificate from the external identity provider (IDP) configuration. The IDP configuration needs to have at least one valid certificate at all times. If all existing certificates are expired, [add a new valid one](https://techdocs.akamai.com/linode-api/reference/post-idp-config-certificate) before removing the expired ones.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_idp_config_cert`
+
+
+
+```ts twoslash
+import { deleteIdpConfigCertificate } from "@bnussman/linode-api";
+
+const data = await deleteIdpConfigCertificate({
+  path: {
+    idpConfigId: "example",
+    certificateId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteImage`
+
+Delete an image
+
+Deletes a private image.
+
+>
+>
+> - You can't undo this delete action.
+>
+> - When you delete an image, all [replicated instances](https://techdocs.akamai.com/linode-api/reference/post-replicate-image) of that image are also deleted.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_image`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteImage } from "@bnussman/linode-api";
+
+const data = await deleteImage({
+  path: {
+    imageId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteIpv6Range`
+
+Delete an IPv6 range
+
+Removes this IPv6 range from your account and disconnects the range from any assigned Linodes.
+
+>
+>
+> You can't delete shared IPv6 ranges. Contact Customer Support for assistance.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteIpv6Range } from "@bnussman/linode-api";
+
+const data = await deleteIpv6Range({
+  path: {
+    range: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLinodeConfig`
+
+Delete a configuration profile
+
+Delete a specific configuration profile from the specified Linode.
+
+You can't delete a configuration profile from a Linode that has a `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_linode_config_profile`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLinodeConfig } from "@bnussman/linode-api";
+
+const data = await deleteLinodeConfig({
+  path: {
+    linodeId: 1,
+    configId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLinodeConfigInterface`
+
+Delete a configuration profile interface
+
+Deletes a configuration profile interface from a specific configuration profile, on a specific Linode. A successful request triggers a `linode_config_update` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+Consider these points before deleting a configuration profile interface:
+
+- You can't delete an active configuration profile interface. First, you need to shut down the associated Linode or restart it using another configuration profile.
+
+- You can't delete a configuration profile interface from a Linode that has a `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_linode_config_profile_interface`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLinodeConfigInterface } from "@bnussman/linode-api";
+
+const data = await deleteLinodeConfigInterface({
+  path: {
+    linodeId: 1,
+    configId: 1,
+    interfaceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLinodeInstance`
+
+Delete a Linode
+
+Deletes a Linode.
+
+>
+>
+> Deleting a Linode is a destructive action and can't be undone.
+
+Consider these points before deleting a Linode:
+
+- Any unreserved (ephemeral) IP addresses assigned to the Linode are given up. Reserved IP addresses remain on your account and available to assign to another Linode or NodeBalancer within the same region. Reserved IP fees remain active as long as the address is held on your account, regardless of its assignment status.
+
+- All disks, backups, configuration profiles, and interfaces assigned to the Linode are also are deleted.
+
+- Any Block Storage volumes assigned to the Linode are detached.
+
+- Billing for the Linode and its associated services stops. You're billed for time used within the billing period the Linode was active.
+
+- You can't delete a Linode that's currently being [cloned](https://techdocs.akamai.com/linode-api/reference/post-clone-linode-instance) or [restored from a backup](https://techdocs.akamai.com/linode-api/reference/post-restore-backup).
+
+- You can't delete a Linode that has a `cannot_delete` or `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLinodeInstance } from "@bnussman/linode-api";
+
+const data = await deleteLinodeInstance({
+  path: {
+    linodeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLinodeInterface`
+
+Delete a Linode interface
+
+Deletes a Linode interface on a specific Linode. Consider these points when deleting a Linode interface:
+
+- You can't delete an active interface. First, you need to shut down the associated Linode.
+
+- You can't delete a Linode interface from a Linode that has a `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
+
+- NAT Gateway downscaling (VPC interfaces only)
+
+- If you delete a VPC interface on a subnet with an active NAT Gateway, and it was the last active portset utilizing a specific IP address on an autoscaled NAT Gateway, that IP address is immediately deallocated and returned to the shared platform pool.
+- Because autoscaled NAT Gateway IPs are released automatically, you may permanently lose ownership of these public IP addresses when deleting VPC interfaces. If your external systems rely on allowlisting these specific egress IPs, configure your NAT Gateway to use manual address management.
+- Powering down or shutting down a Linode doesn't free its NAT Gateway portset. Outbound ports remain strictly reserved for the VPC interface while it exists. To free up the portset and trigger downscaling, you must explicitly delete the VPC interface.
+
+- You can't delete an individual RDMA VPC interface. These interfaces are structurally linked to specialized GPU plans. To remove an RDMA VPC interface, you need to delete the Linode instance entirely, which automatically removes its associated virtual attachments.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLinodeInterface } from "@bnussman/linode-api";
+
+const data = await deleteLinodeInterface({
+  path: {
+    linodeId: 1,
+    interfaceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLinodeIp`
+
+Delete an IPv4 address
+
+Deletes a public or private IPv4 address assigned to this Linode. Consider these points before deleting an IPv4 address:
+
+- A delete will fail if the target address is the Linode's last remaining public IPv4 address, or if the address has a 1:1 NAT with an active VPC subnet address.
+
+- You can't use this operation to delete an IPv4 address assigned to a Linode interface. Run the [update the Linode interface](https://techdocs.akamai.com/linode-api/reference/put-linode-interface) operation instead.
+
+- You can't delete an IPv4 address from a Linode that has a `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `update_linode`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLinodeIp } from "@bnussman/linode-api";
+
+const data = await deleteLinodeIp({
+  path: {
+    linodeId: 1,
+    address: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLkeCluster`
+
+Delete a Kubernetes cluster
+
+Deletes a cluster from your account.
+
+>
+>
+> Deleting a cluster is a destructive action and can't be undone.
+
+When a cluster is deleted, all supporting Kubernetes services are removed from your account along with all Linodes in your cluster's node pools. You must have `read_write` permission to the cluster to initiate deletion.
+
+Some additional services associated with your cluster remain active on your account. These services include NodeBalancers and Block Storage volumes. To avoid further charges, delete these services manually through Cloud Manager, the Linode CLI, or the Linode API.
+
+Account administrators can configure a resource lock with the [Create a resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) operation to prevent a cluster from being deleted. They can also remove the lock with the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLkeCluster } from "@bnussman/linode-api";
+
+const data = await deleteLkeCluster({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLkeClusterAcl`
+
+Delete the control plane access control list
+
+Disables control plane access controls and deletes all rules. It has the same effect as calling `PUT` with an ACL JSON map value of `&#123;"enabled": false&#125;`.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLkeClusterAcl } from "@bnussman/linode-api";
+
+const data = await deleteLkeClusterAcl({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLkeClusterKubeconfig`
+
+Delete a Kubeconfig
+
+Delete and regenerate the Kubeconfig file for a Cluster.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLkeClusterKubeconfig } from "@bnussman/linode-api";
+
+const data = await deleteLkeClusterKubeconfig({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLkeClusterNode`
+
+Delete a node
+
+Deletes a specific node from a node pool.
+
+__Deleting a Node is a destructive action and cannot be undone.__
+
+Deleting a node reduces the size of the node pool it belongs to.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLkeClusterNode } from "@bnussman/linode-api";
+
+const data = await deleteLkeClusterNode({
+  path: {
+    clusterId: 1,
+    nodeId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLkeNodePool`
+
+Delete a node pool
+
+Delete a specific node pool from a Kubernetes cluster.
+
+__Deleting a node pool is a destructive action and can't be undone.__
+
+Deleting a node pool deletes all Linodes within that pool.
+
+Account administrators can configure a resource lock with the [Create a resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) operation to prevent a node pool from being deleted. They can also remove the lock with the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLkeNodePool } from "@bnussman/linode-api";
+
+const data = await deleteLkeNodePool({
+  path: {
+    clusterId: 1,
+    poolId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLkeServiceToken`
+
+Delete a service token
+
+Delete and regenerate the service account token for a Cluster.
+
+>
+>
+> When you regenerate a service account token, the cluster's control plane components and Linode CSI drivers are also restarted and configured with the new token. High availability clusters shouldn't experience any disruption, while standard clusters may experience brief control plane downtime while components are restarted.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `lkecluster_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `lke:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLkeServiceToken } from "@bnussman/linode-api";
+
+const data = await deleteLkeServiceToken({
+  path: {
+    clusterId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteLongviewClient`
+
+Delete a Longview client
+
+Deletes a Longview Client from your Account.
+
+__All information stored for this client will be lost.__
+
+This _does not_ uninstall the Longview Client application for your Linode - you must do that manually.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `longview_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `longview:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteLongviewClient } from "@bnussman/linode-api";
+
+const data = await deleteLongviewClient({
+  path: {
+    clientId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteManagedContact`
+
+Delete a managed contact
+
+Deletes a managed contact.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteManagedContact } from "@bnussman/linode-api";
+
+const data = await deleteManagedContact({
+  path: {
+    contactId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteManagedService`
+
+Delete a managed service monitor
+
+Deletes a service monitor, so that the service is no longer monitored by Linode Managed.
+
+This operation can only be accessed by the unrestricted users of an account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteManagedService } from "@bnussman/linode-api";
+
+const data = await deleteManagedService({
+  path: {
+    serviceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteNatgateway`
+
+Delete a NAT Gateway
+
+__Beta__ Deletes a specified NAT Gateway from your account.
+
+The NAT Gateway must not be attached to any active VPC subnets. If it's currently handling traffic or attached, the deletion request fails.
+- Upon deletion, any manually assigned, pre-reserved public IPv4 addresses are automatically detached but remain reserved in your account pool, generating a `reserved_ip_unassign` action.
+- Any automatically scaled public IP addresses are permanently released back to the platform.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `natgateways:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteNatgateway } from "@bnussman/linode-api";
+
+const data = await deleteNatgateway({
+  path: {
+    natgatewayId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteNatgatewayAddress`
+
+Remove a NAT Gateway IP address
+
+__Beta__ Removes a specific public IPv4 address from an existing NAT Gateway and returns it to your account's unassigned pool.
+
+- The NAT Gateway must exist and can't have autoscaling enabled.
+- The specified public IP address must be assigned to the targeted NAT Gateway.
+- The address must be unused, and `in_use` must be `false`. If any active network interfaces are still routed through this address, the delete request fails.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `natgateways:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteNatgatewayAddress } from "@bnussman/linode-api";
+
+const data = await deleteNatgatewayAddress({
+  path: {
+    natgatewayId: 1,
+    natgatewayAddress: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteNodeBalancer`
+
+Delete a NodeBalancer
+
+Deletes a NodeBalancer.
+
+__This is a destructive action and cannot be undone.__
+
+A NodeBalancer can't be deleted if it has a `cannot_delete` or a `cannot_delete_with_subresources` lock. Only account administrators can remove locks using the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
+
+Deleting a NodeBalancer also deletes all associated configurations and nodes. However, the backend servers represented by these nodes are not changed or removed.
+
+When you delete a NodeBalancer, you lose access to the ephemeral IP addresses assigned to it. When a NodeBalancer is deleted, any assigned reserved IP remains on your account in an unassigned state, preserving the address for future use. Conversely, ephemeral IPs are released and can't be recovered.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_nodebalancer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteNodeBalancer } from "@bnussman/linode-api";
+
+const data = await deleteNodeBalancer({
+  path: {
+    nodeBalancerId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteNodeBalancerConfig`
+
+Delete a config
+
+Deletes the configuration for a port of this NodeBalancer.
+
+__This can't be undone.__
+
+A NodeBalancer configuration can't be deleted if it has a `cannot_delete_with_subresources` lock. Only account administrators can remove locks using the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
+
+Once completed, this NodeBalancer will no longer respond to requests on the given port. This also deletes all associated NodeBalancerNodes, but the Linodes they were routing traffic to will be unchanged and will not be removed.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_nodebalancer_config`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteNodeBalancerConfig } from "@bnussman/linode-api";
+
+const data = await deleteNodeBalancerConfig({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteNodeBalancerConfigNode`
+
+Delete a NodeBalancer's node
+
+Deletes a node from a configuration. This backend will no longer receive traffic for the configured port of this NodeBalancer.
+
+A NodeBalancer backend node can't be deleted if it has a `cannot_delete_with_subresources` lock. Only account administrators can remove locks using the [Delete a resource lock](https://techdocs.akamai.com/linode-api/reference/delete-resource-lock) operation.
+
+This does not change or remove the Linode whose address was used in the creation of this node.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_nodebalancer_config_node`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `nodebalancers:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteNodeBalancerConfigNode } from "@bnussman/linode-api";
+
+const data = await deleteNodeBalancerConfigNode({
+  path: {
+    nodeBalancerId: 1,
+    configId: 1,
+    nodeId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteNotificationChannel`
+
+Delete a notification channel
+
+__Limited availability__ Delete a specific monitoring alert notification channel with a `type` of `user`. You can't delete a `system` notification channel. You also can't delete a `user` channel that's actively used in an alert:
+
+1. Run the [List alerts for a notification channel](https://techdocs.akamai.com/linode-api/reference/get-notification-channel-alerts) operation, using the stored `channelId` for your notification channel.
+
+2. Store the `id` for each alert that uses the notification channel.
+
+3. Run the [Update an alert definition](https://techdocs.akamai.com/linode-api/reference/put-alert-definition) operation for each stored alert `id`. Include the `channel_ids` object in the request and ensure that the notification `channelId` is _left out_. This removes the notification channel from the alert definition.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteNotificationChannel } from "@bnussman/linode-api";
+
+const data = await deleteNotificationChannel({
+  path: {
+    channelId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteObjectStorageBucket`
+
+Remove an Object Storage bucket
+
+Removes a single bucket.
+
+>
+>
+> You need to remove all objects from a bucket before you can delete it. While you can delete a bucket using the [CLI](https://techdocs.akamai.com/cloud-computing/docs/using-s3cmd-with-object-storage#delete-a-bucket), this operation fails if the bucket contains too many objects. The best way to empty large buckets is to configure lifecycle policies. Set a policy to remove all objects, wait a day or more for the system to remove all objects, then delete the bucket. For more details, see [Lifecycle policies](https://techdocs.akamai.com/cloud-computing/docs/lifecycle-policies).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_write`
+
+
+
+```ts twoslash
+import { deleteObjectStorageBucket } from "@bnussman/linode-api";
+
+const data = await deleteObjectStorageBucket({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteObjectStorageKey`
+
+Revoke an Object Storage access key
+
+Revokes an Object Storage access key. Once revoked, the access key can no longer be used by third-party clients. A successful request triggers an `obj_access_key_delete` [event](https://techdocs.akamai.com/linode-api/reference/get-events).
+
+>
+>
+> This operation has specific [rate limits](https://techdocs.akamai.com/linode-api/reference/rate-limits#specific-operation-rate-limits).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteObjectStorageKey } from "@bnussman/linode-api";
+
+const data = await deleteObjectStorageKey({
+  path: {
+    keyId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteObjectStorageSsl`
+
+Delete a bucket's TLS/SSL certificate
+
+Deletes this Object Storage bucket's user uploaded TLS/SSL certificate and private key.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `object_storage:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteObjectStorageSsl } from "@bnussman/linode-api";
+
+const data = await deleteObjectStorageSsl({
+  path: {
+    regionId: "example",
+    bucket: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deletePaymentMethod`
+
+Delete a payment method
+
+Deactivate the specified Payment Method.
+
+The default Payment Method can not be deleted. To add a new default Payment Method, run the [Add a payment method](https://techdocs.akamai.com/linode-api/reference/post-payment-method) operation. To designate an existing Payment Method as the default method, run the [Set a default payment method](https://techdocs.akamai.com/linode-api/reference/post-make-payment-method-default) operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_payment_method`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_only`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deletePaymentMethod } from "@bnussman/linode-api";
+
+const data = await deletePaymentMethod({
+  path: {
+    paymentMethodId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deletePersonalAccessToken`
+
+Revoke a personal access token
+
+Revokes a personal access token. The token will be invalidated immediately, and requests using that token will fail with a 401. It is possible to revoke access to the token making the request to revoke a token, but keep in mind that doing so could lose you access to the api and require you to create a new token through some other means.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_profile_pat`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deletePersonalAccessToken } from "@bnussman/linode-api";
+
+const data = await deletePersonalAccessToken({
+  path: {
+    tokenId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deletePlacementGroup`
+
+Delete a placement group
+
+Deletes a placement group you have permission to `read_write`.
+
+- Deleting a placement group can't be undone.
+
+- All Linodes need to be [removed](https://techdocs.akamai.com/linode-api/reference/post-group-unassign) before you can delete a placement group.
+
+- If your placement group is non-compliant, you can't delete it. You need to wait for our help to bring it [compliant](https://www.linode.com/docs/products/compute/compute-instances/guides/placement-groups/#non-compliance-precedence).
+
+&lt;&lt;LB>>
+
+>
+>
+> To run this operation, your user needs the `add_linodes` [grant](https://techdocs.akamai.com/linode-api/reference/get-user-grants). Talk to your local account administrator about grant management for your user.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deletePlacementGroup } from "@bnussman/linode-api";
+
+const data = await deletePlacementGroup({
+  path: {
+    groupId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteProfileApp`
+
+Revoke app access
+
+Expires this app token. This token can no longer be used to access your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `revoke_profile_app`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteProfileApp } from "@bnussman/linode-api";
+
+const data = await deleteProfileApp({
+  path: {
+    appId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteProfilePhoneNumber`
+
+Delete a phone number
+
+Delete the verified phone number for the User making this request.
+
+Use this operation to opt out of SMS messages for the requesting User after a phone number has been verified with the [Verify a phone number](https://techdocs.akamai.com/linode-api/reference/post-profile-phone-number-verify) operation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_profile_phone_number`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteProfilePhoneNumber } from "@bnussman/linode-api";
+
+const data = await deleteProfilePhoneNumber();
+
+console.log(data);
+```
+
+
+### `deleteReservedIp`
+
+Unreserve an IP address
+
+Permanently removes the reserved IP address from your account and stops all associated charges. Once unreserved, the IP address can't be recovered.
+
+If you unreserve an IP address that is actively assigned to a NAT Gateway or a NodeBalancer:
+
+- The reservation is removed and billing stops. The IP address remains attached and actively used by the NAT Gateway.
+
+- NAT translation and outbound connectivity will not be interrupted. The IP simply transitions from a reserved state to an ephemeral state owned by the underlying platform service.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `ips:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteReservedIp } from "@bnussman/linode-api";
+
+const data = await deleteReservedIp({
+  path: {
+    address: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteResourceLock`
+
+Delete a resource lock
+
+__Beta__ Delete a specific resource lock. Once deleted, the resource it was assigned to is unlocked, and that resource can be deleted. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+>
+>
+> For specific delete instructions and requirements, see the relevant resource's delete operation documentation.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteResourceLock } from "@bnussman/linode-api";
+
+const data = await deleteResourceLock({
+  path: {
+    resourceLockId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteRuleset`
+
+Delete a Rule Set
+
+Deletes a Rule Set that belongs to your account and is not referenced by any Cloud Firewall. If the Rule Set is still in use, it is marked for deletion and will be deleted once all references are removed.
+
+If the Rule Set was created by a managed service (`is_service_defined` is `true`), it can't be deleted using a non-service account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `firewall:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteRuleset } from "@bnussman/linode-api";
+
+const data = await deleteRuleset({
+  path: {
+    ruleSetId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteServiceTransfer`
+
+Cancel a service transfer
+
+Cancels the service transfer for the provided `token`.
+
+These points apply to canceling a service transfer:
+
+- An cancellation notification is sent to the email address that's assigned to the account that requested the transfer.
+
+- Once canceled, the transfer can't be accepted or acted on in any way. If you cancel by mistake, you need to [create](https://techdocs.akamai.com/linode-api/reference/post-service-transfer) a new service transfer.
+
+- You can't cancel a service transfer if it's expired or it's been [accepted](https://techdocs.akamai.com/linode-api/reference/post-accept-service-transfer).
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `cancel_service_transfer`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteServiceTransfer } from "@bnussman/linode-api";
+
+const data = await deleteServiceTransfer({
+  path: {
+    token: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteSharegroup`
+
+Delete a share group
+
+__Beta__ Deletes an owned share group. All shared group members lose access to the images within the group upon deletion.
+
+- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteSharegroup } from "@bnussman/linode-api";
+
+const data = await deleteSharegroup({
+  path: {
+    sharegroupId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteSharegroupImageshare`
+
+Revoke access to a shared image
+
+__Beta__ Revokes access to a shared image within an owned group for all members.
+
+- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group. To get the `imageId`, run the [List shared images by group](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-images) operation.
+
+- To add a private image back to a share group, run the [Add images to a share group](https://techdocs.akamai.com/linode-api/reference/post-sharegroup-images).
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteSharegroupImageshare } from "@bnussman/linode-api";
+
+const data = await deleteSharegroupImageshare({
+  path: {
+    sharegroupId: 1,
+    imageId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteSharegroupMemberToken`
+
+Revoke a membership token
+
+__Beta__ Revokes a membership token accepted into a share group. Members with `revoked` status immediately lose access to shared images, and can't deploy them anymore.
+
+- Run the [List share groups](https://techdocs.akamai.com/linode-api/reference/get-sharegroups) operation to get the `id` you should use as the `sharegroupId` path parameter that identifies an existing share group.
+
+- Run the [List members by share group](https://techdocs.akamai.com/linode-api/reference/get-sharegroup-members) operation to get the `token_uuid` for a current group member. After revoking a membership, you can run this operation to check its status.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteSharegroupMemberToken } from "@bnussman/linode-api";
+
+const data = await deleteSharegroupMemberToken({
+  path: {
+    sharegroupId: 1,
+    tokenUuid: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteSharegroupToken`
+
+Delete a token
+
+__Beta__ Removes an existing membership token for a share group member or a pending membership.
+
+- To get the `token_uuid`, run the [List tokens](https://techdocs.akamai.com/linode-api/reference/get-user-tokens) operation.
+
+>
+>
+> This operation is in Beta and available from the `v4beta` URL.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `images:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteSharegroupToken } from "@bnussman/linode-api";
+
+const data = await deleteSharegroupToken({
+  path: {
+    tokenUuid: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteSshKey`
+
+Delete an SSH key
+
+Deletes an SSH Key you have access to.
+
+>
+>
+> This operation only deletes a key's association from your profile. It doesn't remove it from any Linode or disk that was deployed with `authorized_keys`. You need to manually delete the key on the Linode or disk.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_profile_ssh_key`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteSshKey } from "@bnussman/linode-api";
+
+const data = await deleteSshKey({
+  path: {
+    sshKeyId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteStackScript`
+
+Delete a StackScript
+
+Deletes a private StackScript. You can't delete a public StackScript.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs these roles assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Roles: `stackscript_admin`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `stackscripts:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteStackScript } from "@bnussman/linode-api";
+
+const data = await deleteStackScript({
+  path: {
+    stackscriptId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteStream`
+
+Delete a stream
+
+Delete a specific logs stream. Include the appropriate `streamId` as a path parameter. Run the [List streams](https://techdocs.akamai.com/linode-api/reference/get-streams) operation and store the `id` for the applicable one. This operation can only be accessed by account [users](https://techdocs.akamai.com/linode-api/reference/get-users) with _unrestricted_ access. Talk to your local account administrator about access management.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `monitor:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteStream } from "@bnussman/linode-api";
+
+const data = await deleteStream({
+  path: {
+    streamId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteTag`
+
+Delete a tag
+
+Deletes the tag and removes it from all tagged objects and reserved IPs. This doesn't delete the objects or reserved IPs. This operation can only be accessed by account users with _unrestricted_ access. Talk to your local account administrator about access management.
+
+>
+>
+> Tags without any related objects are periodically cleaned up by the system.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteTag } from "@bnussman/linode-api";
+
+const data = await deleteTag({
+  path: {
+    tagLabel: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteTrustedDevice`
+
+Revoke a trusted device
+
+Revoke an active trusted device for your user.  Once a trusted device is revoked, this device will have to log in again before accessing your account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `revoke_profile_device`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteTrustedDevice } from "@bnussman/linode-api";
+
+const data = await deleteTrustedDevice({
+  path: {
+    deviceId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteUser`
+
+Delete a user
+
+Deletes a user. The API immediately logs the user out and removes their access to all Akamai Cloud services.
+
+__Parent and child accounts__
+
+In the context of the [parent and child accounts](https://techdocs.akamai.com/cloud-computing/docs/parent-and-child-accounts-for-akamai-partners) feature, you can't delete a user with the `delegate` user type on a child account.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_user`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `account:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteUser } from "@bnussman/linode-api";
+
+const data = await deleteUser({
+  path: {
+    username: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteVlan`
+
+Delete a VLAN
+
+This operation deletes a legacy configuration profile VLAN interface. To delete a Linode interface VLAN, use the [Delete a Linode interface](https://techdocs.akamai.com/linode-api/reference/delete-linode-interface) operation.
+
+You can't delete a VLAN if it's still attached to a Linode. There are a few ways to detach it:
+- [Update](https://techdocs.akamai.com/linode-api/reference/put-linode-config) the active configuration profile to remove the VLAN interface, then [reboot](https://techdocs.akamai.com/linode-api/reference/post-reboot-linode-instance) the Linode.
+- [Create a config profile](https://techdocs.akamai.com/linode-api/reference/post-add-linode-config) without the VLAN interface, then [reboot](https://techdocs.akamai.com/linode-api/reference/post-reboot-linode-instance) the Linode into the new configuration profile.
+- [Delete](https://techdocs.akamai.com/linode-api/reference/delete-linode-instance) the Linode.
+
+A successful request triggers a `vlan_delete` event.
+
+>
+>
+> VLANs without any attached Linodes are periodically cleaned up by the system.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `linodes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteVlan } from "@bnussman/linode-api";
+
+const data = await deleteVlan({
+  path: {
+    label: "example",
+    regionId: "example"
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteVolume`
+
+Delete a volume
+
+Delete a Block Storage volume. Some conditions apply when deleting a volume:
+
+- Deleting a volume can't be undone.
+
+- Deleting stops billing for the volume. You'll be billed for the time the volume was active during the current billing period.
+
+- You can't delete a volume that's attached to a Linode currently being [migrated](https://techdocs.akamai.com/linode-api/reference/post-migrate-linode-instance). You need to wait for the migration to complete.
+
+- You can't delete a volume that has a `cannot_delete` or `cannot_delete_with_subresources` [resource lock](https://techdocs.akamai.com/linode-api/reference/post-resource-lock) set for it.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_volume`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `volumes:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteVolume } from "@bnussman/linode-api";
+
+const data = await deleteVolume({
+  path: {
+    volumeId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteVpc`
+
+Delete a VPC
+
+Delete a single VPC and all of its subnets.
+
+- A successful request triggers a `vpc_delete` event and `subnet_delete` events for each deleted VPC subnet.
+- All of the VPC's subnets need to be eligible for deletion. You need to delete all network interfaces each subnet is assigned to. If those interfaces are active, you need to shut down the associated Linodes first. If any subnet can't be deleted, it prevents the VPC and its subnets from being deleted.
+- You can't delete a VPC if a NodeBalancer or a managed database is attached to one of its subnets.
+- A VPC can't be deleted if any of its subnets contain an active RDMA VPC interface. To remove an RDMA VPC interface from a subnet, you must either move the interface to a different subnet or delete the Linode instance it belongs to.
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_vpc`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `vpc:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteVpc } from "@bnussman/linode-api";
+
+const data = await deleteVpc({
+  path: {
+    vpcId: 1
+  }
+});
+
+console.log(data);
+```
+
+
+### `deleteVpcSubnet`
+
+Delete a VPC subnet
+
+Delete a single VPC subnet. A successful request triggers a `subnet_delete` event.
+
+>
+>
+> You need to delete all network interfaces, managed databases, and NodeBalancers assigned to this subnet before you can delete it.
+>
+> - `public`, `vpc` and `vlan` interfaces: If interfaces are active, the associated Linode must be shut down before they can be removed.
+> - `rdma_vpc` interfaces: You can't delete an RDMA VPC interface directly. To remove RDMA VPC interfaces and delete an RDMA subnet, you must first delete the associated Linodes.
+>
+> For more information, see:
+>
+> - [Delete a Linode interface](https://techdocs.akamai.com/linode-api/reference/delete-linode-interface) and [Delete a configuration profile interface](https://techdocs.akamai.com/linode-api/reference/delete-linode-config-interface)
+> - [Delete a Linode](https://techdocs.akamai.com/linode-api/reference/delete-linode-instance)
+> - [Delete a MySQL Managed Database](https://techdocs.akamai.com/linode-api/reference/delete-databases-mysql-instance) and [Delete a PostgreSQL Managed Database](https://techdocs.akamai.com/linode-api/reference/delete-databases-postgre-sql-instance)
+> - [Delete a NodeBalancer](https://techdocs.akamai.com/linode-api/reference/delete-node-balancer)
+
+
+**Permissions and scopes**
+
+To call this operation, you need the following:
+
+- **Identity and access permissions**. Your user needs a role with these permissions assigned. [Learn more](https://techdocs.akamai.com/cloud-computing/docs/identity-access-cm-available-roles).
+- Permissions: `delete_vpc_subnet`
+- **OAuth scopes**. Your user needs these scopes assigned. [Learn more](https://techdocs.akamai.com/linode-api/reference/get-started#oauth).
+
+- Scopes: `vpc:read_write`
+
+[Learn more](https://techdocs.akamai.com/cloud-computing/docs/getting-started-with-the-linode-cli)
+
+
+
+```ts twoslash
+import { deleteVpcSubnet } from "@bnussman/linode-api";
+
+const data = await deleteVpcSubnet({
+  path: {
+    vpcId: 1,
+    vpcSubnetId: 1
+  }
 });
 
 console.log(data);

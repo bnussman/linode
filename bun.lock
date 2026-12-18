@@ -63,7 +63,7 @@
     },
     "packages/api": {
       "name": "@bnussman/linode-api",
-      "version": "0.0.2",
+      "version": "0.0.3",
       "devDependencies": {
         "@bnussman/linode-tsconfig": "workspace:*",
         "@hey-api/openapi-ts": "0.97.1",

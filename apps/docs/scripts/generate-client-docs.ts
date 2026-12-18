@@ -18,6 +18,22 @@ const typeFlags =
   ts.SymbolFlags.Enum |
   ts.SymbolFlags.Interface |
   ts.SymbolFlags.TypeAlias;
+const httpMethodOrder = ['get', 'post', 'put', 'delete'] as const;
+
+function compareClientSymbols(left: ts.Symbol, right: ts.Symbol): number {
+  const leftMethod = httpMethodOrder.findIndex((method) =>
+    left.name.startsWith(method),
+  );
+  const rightMethod = httpMethodOrder.findIndex((method) =>
+    right.name.startsWith(method),
+  );
+
+  return (
+    (leftMethod === -1 ? httpMethodOrder.length : leftMethod) -
+      (rightMethod === -1 ? httpMethodOrder.length : rightMethod) ||
+    left.name.localeCompare(right.name)
+  );
+}
 
 async function getSymbolSource(
   symbol: ts.Symbol,
@@ -133,7 +149,7 @@ export async function generateClientDocs(): Promise<void> {
           symbols.findIndex((candidate) => candidate.name === symbol.name) ===
           index,
       )
-      .sort((left, right) => left.name.localeCompare(right.name));
+      .sort(compareClientSymbols);
 
     const symbols: ts.Symbol[] = [];
     for (const symbol of exports) {
